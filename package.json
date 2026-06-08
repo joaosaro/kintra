@@ -1,5 +1,5 @@
 {
-  "name": "users-joaosaro-git-kintra",
+  "name": "kintra",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,20 +9,22 @@
     "typecheck": "react-router typegen && tsc"
   },
   "dependencies": {
-    "@react-router/node": "7.16.0",
-    "@react-router/serve": "7.16.0",
+    "@react-router/node": "^7.17.0",
+    "@react-router/serve": "^7.17.0",
+    "@supabase/ssr": "^0.10.3",
+    "@supabase/supabase-js": "^2.108.0",
+    "@vanilla-extract/css": "^1.20.1",
     "isbot": "^5.1.36",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
-    "react-router": "7.16.0"
+    "react-router": "^7.17.0"
   },
   "devDependencies": {
-    "@react-router/dev": "7.16.0",
-    "@tailwindcss/vite": "^4.2.2",
+    "@react-router/dev": "^7.17.0",
     "@types/node": "^22",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "tailwindcss": "^4.2.2",
+    "@vanilla-extract/vite-plugin": "^5.2.2",
     "typescript": "^5.9.3",
     "vite": "^8.0.3"
   }
