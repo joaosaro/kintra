@@ -1,0 +1,24 @@
+import { globalStyle, keyframes, style } from "@vanilla-extract/css";
+import { vars } from "~/styles/theme.css";
+const enter = keyframes({ from: { opacity: 0, transform: "translateY(8px)" }, to: { opacity: 1, transform: "translateY(0)" } });
+export const preview = style({
+  position: "absolute", left: 24, bottom: 28, zIndex: 500, display: "grid",
+  gridTemplateColumns: "minmax(180px, 240px) minmax(260px, 1fr)", gap: 18,
+  width: "min(680px, calc(100% - 110px))", padding: 10, border: `1px solid ${vars.color.line}`,
+  borderRadius: vars.radius.control, background: "rgba(255,253,250,.96)", boxShadow: vars.shadow.floating,
+  animation: `${enter} 260ms ease both`,
+  "@media": { "screen and (max-width: 720px)": { left: 16, right: 16, bottom: 16, width: "auto", maxHeight: "calc(100% - 118px)", overflowY: "auto", gridTemplateColumns: "1fr" } },
+});
+export const image = style({ minHeight: 210, borderRadius: 6, background: "radial-gradient(circle at 22% 20%,#527b43 0 7%,transparent 7.5%),linear-gradient(160deg,#ead39d,#8e653d)", "@media": { "screen and (max-width: 720px)": { display: "none" } } });
+export const copy = style({ minWidth: 0, padding: "8px 8px 8px 0" });
+globalStyle(`${copy} h2`, { margin: "4px 0 8px", fontSize: 24 });
+globalStyle(`${copy} > p`, { lineHeight: 1.5 });
+export const category = style({ margin: 0, fontWeight: 700 });
+export const meta = style({ display: "flex", gap: 5, alignItems: "center", color: vars.color.muted });
+globalStyle(`${meta} svg`, { width: 17 });
+export const status = style({});
+globalStyle(`${status} strong`, { color: vars.color.positive });
+export const actions = style({ display: "flex", gap: 10, "@media": { "screen and (max-width: 620px)": { flexDirection: "column" } } });
+globalStyle(`${actions} a, ${actions} button`, { display: "inline-flex", minHeight: 44, alignItems: "center", justifyContent: "center", gap: 7, padding: "0 16px", border: `1px solid ${vars.color.line}`, borderRadius: 7, background: "white", fontWeight: 700 });
+globalStyle(`${actions} svg`, { width: 18, height: 18 });
+export const primary = style({ background: `${vars.color.ink} !important`, color: "white" });
