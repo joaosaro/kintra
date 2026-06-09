@@ -45,6 +45,9 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
                 <strong>{user.name}</strong>
                 <span className={styles.accountEmail}>{user.email}</span>
               </div>
+              <Link className={styles.accountLink} to="/profile">
+                View profile
+              </Link>
               <Form action="/logout" method="post">
                 <button className={styles.signOut} type="submit">
                   Sign out

@@ -102,9 +102,19 @@ export const accountEmail = style({
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
 });
+export const accountLink = style({
+  display: "block",
+  marginTop: 8,
+  padding: "10px 8px",
+  borderRadius: 10,
+  fontWeight: 650,
+  selectors: {
+    "&:hover": { background: "#f3efe8" },
+  },
+});
 export const signOut = style({
   width: "100%",
-  marginTop: 8,
+  marginTop: 2,
   padding: "10px 8px",
   border: 0,
   borderRadius: 10,

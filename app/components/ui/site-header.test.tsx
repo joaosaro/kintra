@@ -24,4 +24,30 @@ describe("SiteHeader", () => {
       "/login?next=%2F",
     );
   });
+
+  it("links signed-in users to their profile and preserves sign out", async () => {
+    const Stub = createRoutesStub([
+      {
+        id: "root",
+        path: "/",
+        loader: () => ({
+          user: {
+            avatarUrl: null,
+            email: "joao@example.com",
+            id: "user-1",
+            name: "Joao Saro",
+            role: "admin",
+          },
+        }),
+        Component: () => <SiteHeader mode="discovery" />,
+      },
+    ]);
+
+    render(<Stub initialEntries={["/"]} />);
+
+    expect(
+      await screen.findByRole("link", { name: "View profile" }),
+    ).toHaveAttribute("href", "/profile");
+    expect(screen.getByRole("button", { name: "Sign out" })).toBeInTheDocument();
+  });
 });
