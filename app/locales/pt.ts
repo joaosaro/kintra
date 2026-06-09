@@ -1,5 +1,8 @@
 const pt = {
   "About": "Sobre",
+  "About - Kintra": "Sobre - Kintra",
+  "About Kintra's purpose and values.": "Sobre a missão e valores do Kintrae.",
+  "About Kintrae": "Sobre o Kintrae",
   "About the group": "Sobre o grupo",
   "Activities": "Atividades",
   "Add a community group or initiative": "Adicionar um grupo ou iniciativa comunitária",

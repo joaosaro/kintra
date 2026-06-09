@@ -1,5 +1,8 @@
 const en = {
   "About": "About",
+  "About - Kintra": "About - Kintra",
+  "About Kintra's purpose and values.": "About Kintra's purpose and values.",
+  "About Kintrae": "About Kintrae",
   "About the group": "About the group",
   "Activities": "Activities",
   "Add a community group or initiative": "Add a community group or initiative",
