@@ -26,15 +26,20 @@ export const header = style({
 export const brand = style({
   minWidth: 0,
   display: "flex",
-  alignItems: "baseline",
+  alignItems: "center",
   gap: 24,
 });
 
 export const logo = style({
   flex: "0 0 auto",
-  fontSize: "clamp(22px, 2.6vw, 30px)",
-  fontWeight: 500,
-  letterSpacing: "-.035em",
+  display: "flex",
+  alignItems: "center",
+});
+
+export const logoImage = style({
+  height: "clamp(44px, 5.2vw, 60px)",
+  width: "auto",
+  display: "block",
 });
 
 export const tagline = style({
@@ -271,6 +276,12 @@ export const drawerLogo = style({
   fontSize: 24,
   fontWeight: 500,
   letterSpacing: "-.035em",
+});
+
+export const drawerLogoImage = style({
+  height: 52,
+  width: "auto",
+  display: "block",
 });
 export const closeButton = style({
   minHeight: 40,

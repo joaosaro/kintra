@@ -78,7 +78,7 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
           to={localizedPath("/")}
           aria-label={t("Kintra home")}
         >
-          KINTRA
+          <img src="/logo.svg" alt="Kintra" className={styles.logoImage} />
         </Link>
         <p className={styles.tagline}>
           {mode === "discovery"
@@ -189,7 +189,7 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
             aria-label={t("Mobile navigation")}
           >
             <div className={styles.drawerHeader}>
-              <span className={styles.drawerLogo}>KINTRA</span>
+              <img src="/logo.svg" alt="Kintra" className={styles.drawerLogoImage} />
               <button
                 className={styles.closeButton}
                 type="button"
