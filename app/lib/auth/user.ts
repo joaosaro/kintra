@@ -1,4 +1,5 @@
 import type { User } from "@supabase/supabase-js";
+import type { SupportedLocale } from "~/lib/i18n";
 
 export const appRoles = ["member", "curator", "admin"] as const;
 
@@ -9,6 +10,7 @@ export type AuthUser = {
   email: string;
   id: string;
   name: string;
+  locale: SupportedLocale;
   role: AppRole;
 };
 
@@ -27,6 +29,7 @@ export function isAppRole(value: unknown): value is AppRole {
 export function toAuthUser(
   user: User,
   role: AppRole = "member",
+  locale: SupportedLocale = "pt",
 ): AuthUser {
   const email = user.email ?? "";
 
@@ -40,6 +43,7 @@ export function toAuthUser(
       getStringMetadata(user.user_metadata, "full_name") ??
       getStringMetadata(user.user_metadata, "name") ??
       email,
+    locale,
     role,
   };
 }

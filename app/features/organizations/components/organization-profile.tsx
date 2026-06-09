@@ -1,8 +1,10 @@
 import { useMemo } from "react";
 import { Link } from "react-router";
+import { useTranslation } from "react-i18next";
 import { Icon, type IconName } from "~/components/icons";
 import { SiteHeader } from "~/components/ui/site-header";
 import { DiscoveryMap } from "~/features/discovery/components/discovery-map";
+import { useLocalizedPath } from "~/lib/i18n-react";
 import type { OrganizationDetail } from "~/lib/organizations/types";
 import * as styles from "./organization-profile.css";
 
@@ -31,6 +33,8 @@ export function OrganizationProfile({
 }: {
   organization: OrganizationDetail;
 }) {
+  const { t } = useTranslation();
+  const localizedPath = useLocalizedPath();
   const mapOrganizations = useMemo(() => [organization], [organization]);
 
   return (
@@ -38,9 +42,9 @@ export function OrganizationProfile({
       <SiteHeader mode="profile" />
       <div className={styles.layout}>
         <div className={styles.main}>
-          <Link className={styles.back} to="/">
+          <Link className={styles.back} to={localizedPath("/")}>
             <Icon name="arrow-left" />
-            Back to results
+            {t("Back to results")}
           </Link>
           <section className={styles.hero}>
             <div className={styles.heroCopy}>
@@ -50,49 +54,57 @@ export function OrganizationProfile({
               <h1 className={styles.title}>{organization.name}</h1>
               <p className={styles.meta}>
                 <Icon name="map-pin" />
-                {organization.neighborhood}, {organization.city} /{" "}
-                {organization.distanceLabel} from you
+                {organization.neighborhood}, {organization.city}
+                {organization.distanceLabel && (
+                  <> / {t("{{distance}} from you", { distance: organization.distanceLabel })}</>
+                )}
               </p>
               <p className={styles.description}>{organization.description}</p>
-              <p className={styles.status}>
-                <strong>{organization.activityLabel}</strong> /{" "}
-                {organization.hoursLabel}
-              </p>
+              {(organization.activityLabel || organization.hoursLabel) && (
+                <p className={styles.status}>
+                  {organization.activityLabel && (
+                    <strong>{organization.activityLabel}</strong>
+                  )}
+                  {organization.activityLabel && organization.hoursLabel && " / "}
+                  {organization.hoursLabel}
+                </p>
+              )}
               <div className={styles.actions}>
                 <a className={styles.primary} href="#about">
-                  View full profile
+                  {t("View full profile")}
                 </a>
                 <button type="button">
                   <Icon name="bookmark" />
-                  Save
+                  {t("Save")}
                 </button>
                 <button type="button">
                   <Icon name="share" />
-                  Share
+                  {t("Share")}
                 </button>
               </div>
             </div>
             <div
               className={styles.venue}
               role="img"
-              aria-label="Community venue interior"
+              aria-label={t("Community venue interior")}
             />
           </section>
-          <nav className={styles.tabs} aria-label="Profile sections">
-            <a href="#about">About</a>
-            <a href="#activities">Activities</a>
-            <a href="#support">How to help</a>
+          <nav className={styles.tabs} aria-label={t("Profile sections")}>
+            <a href="#about">{t("About")}</a>
+            <a href="#activities">{t("Activities")}</a>
+            <a href="#support">{t("How to help")}</a>
           </nav>
           <section
             className={`${styles.section} ${styles.aboutGrid}`}
             id="about"
           >
             <div>
-              <h2 className={styles.heading}>About</h2>
+              <h2 className={styles.heading}>{t("About")}</h2>
               <p className={styles.body}>
-                {organization.description} Kintra highlights the people,
-                practices, and neighborhood relationships that make this place
-                part of Lisbon's community life.
+                {organization.description}{" "}
+                {t(
+                  "Kintra highlights the people, practices, and neighborhood relationships that make this place part of Lisbon's community life.",
+                )}
               </p>
               <div className={styles.tags}>
                 {organization.tags.map((tag) => (
@@ -101,25 +113,25 @@ export function OrganizationProfile({
               </div>
             </div>
             <div>
-              <h2 className={styles.heading}>Practical information</h2>
+              <h2 className={styles.heading}>{t("Practical information")}</h2>
               <div className={styles.info}>
-                <Info icon="clock" title="Hours">
+                <Info icon="clock" title={t("Hours")}>
                   {organization.hoursLabel}
                 </Info>
-                <Info icon="map-pin" title="Address">
+                <Info icon="map-pin" title={t("Address")}>
                   {organization.address}
                   <br />
                   {organization.postalCode}
                 </Info>
-                <Info icon="world" title="Website">
+                <Info icon="world" title={t("Website")}>
                   <a href={organization.websiteUrl}>
                     {organization.websiteUrl.replace("https://", "")}
                   </a>
                 </Info>
-                <Info icon="mail" title="Email">
+                <Info icon="mail" title={t("Email")}>
                   {organization.email}
                 </Info>
-                <Info icon="phone" title="Phone">
+                <Info icon="phone" title={t("Phone")}>
                   {organization.phone}
                 </Info>
               </div>
@@ -127,7 +139,7 @@ export function OrganizationProfile({
           </section>
           {organization.activities.length > 0 && (
             <section className={styles.section} id="activities">
-              <h2 className={styles.heading}>Featured activities</h2>
+              <h2 className={styles.heading}>{t("Featured activities")}</h2>
               <div className={styles.activities}>
                 {organization.activities.map((activity) => (
                   <article className={styles.activity} key={activity.id}>
@@ -159,7 +171,7 @@ export function OrganizationProfile({
             <blockquote className={styles.quote}>
               {organization.quote}
             </blockquote>
-            <h2 className={styles.heading}>How to help</h2>
+            <h2 className={styles.heading}>{t("How to help")}</h2>
             <div className={styles.support}>
               {organization.supportOptions.map((option) => (
                 <a href="#about" key={option.id}>
@@ -174,10 +186,13 @@ export function OrganizationProfile({
           </section>
           {organization.recommendations.length > 0 && (
             <section className={styles.sideCard}>
-              <h2 className={styles.heading}>You may also like</h2>
+              <h2 className={styles.heading}>{t("You may also like")}</h2>
               <div className={styles.support}>
                 {organization.recommendations.map((item) => (
-                  <Link to="/" key={item.slug}>
+                  <Link
+                    to={localizedPath(`/organizations/${item.slug}`)}
+                    key={item.slug}
+                  >
                     <span>
                       <strong>{item.name}</strong>
                       {item.categoryLabel} / {item.neighborhood}

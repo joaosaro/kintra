@@ -3,6 +3,7 @@ import { data, redirect } from "react-router";
 import type { Route } from "./+types/profile";
 import { UserProfile } from "~/features/profile/components/user-profile";
 import { isAppRole } from "~/lib/auth/user";
+import { localizePath, normalizeLocale } from "~/lib/i18n";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
 export function meta() {
@@ -15,7 +16,8 @@ export function meta() {
   ];
 }
 
-export async function loader({ request }: Route.LoaderArgs) {
+export async function loader({ params, request }: Route.LoaderArgs) {
+  const locale = normalizeLocale(params?.locale) ?? "pt";
   const { headers, supabase } = createSupabaseServerClient(request);
   const {
     data: { user },
@@ -23,7 +25,9 @@ export async function loader({ request }: Route.LoaderArgs) {
   } = await supabase.auth.getUser();
 
   if (userError || !user) {
-    return redirect("/login?next=%2Fprofile", { headers });
+    const profilePath = localizePath(locale, "/profile");
+    const search = new URLSearchParams({ next: profilePath });
+    return redirect(`${localizePath(locale, "/login")}?${search}`, { headers });
   }
 
   const [profileResult, roleResult] = await Promise.all([

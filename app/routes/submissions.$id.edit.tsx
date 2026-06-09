@@ -2,6 +2,7 @@ import { data } from "react-router";
 import type { Route } from "./+types/submissions.$id.edit";
 import { SubmissionForm } from "~/features/submissions/components/submission-form";
 import { requireUser } from "~/lib/auth/require-user.server";
+import { localizePath, normalizeLocale } from "~/lib/i18n";
 import { handleSubmissionAction } from "~/lib/submissions/action.server";
 import {
   getSubmission,
@@ -13,7 +14,8 @@ export function meta() {
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {
-  const path = `/submissions/${params.id}/edit`;
+  const locale = normalizeLocale(params.locale) ?? "pt";
+  const path = localizePath(locale, `/submissions/${params.id}/edit`);
   const { headers, supabase, user } = await requireUser(request, path);
   const submission = await getSubmission(supabase, user.id, params.id);
   if (!submission) throw new Response("Not found", { headers, status: 404 });
@@ -29,13 +31,15 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 }
 
 export async function action({ params, request }: Route.ActionArgs) {
-  const path = `/submissions/${params.id}/edit`;
+  const locale = normalizeLocale(params.locale) ?? "pt";
+  const path = localizePath(locale, `/submissions/${params.id}/edit`);
   const { headers, supabase, user } = await requireUser(request, path);
   try {
     return await handleSubmissionAction({
       formData: await request.formData(),
       headers,
       id: params.id,
+      locale,
       supabase,
       user,
     });

@@ -1,6 +1,9 @@
 import { Form, Link } from "react-router";
+import { useTranslation } from "react-i18next";
 import { SiteHeader } from "~/components/ui/site-header";
+import { useLocalizedPath } from "~/lib/i18n-react";
 import { categories } from "~/lib/organizations/fixtures";
+import type en from "~/locales/en";
 import type {
   SubmissionFormValues,
   SubmissionPhoto,
@@ -24,10 +27,13 @@ const emptyValues: SubmissionFormValues = {
   websiteUrl: "",
 };
 
+type TKey = keyof typeof en;
+
 function ErrorText({ children }: { children?: string }) {
+  const { t } = useTranslation();
   return children ? (
     <span className={styles.error} role="alert">
-      {children}
+      {t(children as TKey)}
     </span>
   ) : null;
 }
@@ -41,40 +47,41 @@ export function SubmissionForm({
   photos?: SubmissionPhoto[];
   values?: SubmissionFormValues;
 }) {
+  const { t } = useTranslation();
+  const localizedPath = useLocalizedPath();
   return (
     <div className={styles.page}>
       <SiteHeader mode="profile" />
       <main className={styles.main}>
         <header className={styles.intro}>
-          <p className={styles.eyebrow}>Community knowledge</p>
+          <p className={styles.eyebrow}>{t("Community knowledge")}</p>
           <h1 className={styles.title}>
-            Submit a community group or initiative
+            {t("Submit a community group or initiative")}
           </h1>
           <p className={styles.description}>
-            Share what you know. Every submission is reviewed before it can
-            affect Kintra&apos;s public listings.
+            {t("Share what you know. Every submission is reviewed before it can affect Kintra's public listings.")}
           </p>
         </header>
 
         <Form method="post" encType="multipart/form-data" className={styles.form}>
-          {errors.form && <p className={styles.formError}>{errors.form}</p>}
+          {errors.form && <p className={styles.formError}>{t(errors.form as TKey)}</p>}
 
           <section className={styles.section}>
             <div className={styles.sectionHeading}>
               <span>01</span>
               <div>
-                <h2>About the group</h2>
-                <p>Basic information people will use to understand it.</p>
+                <h2>{t("About the group")}</h2>
+                <p>{t("Basic information people will use to understand it.")}</p>
               </div>
             </div>
             <div className={styles.fields}>
               <label className={styles.field}>
-                <span>Name</span>
+                <span>{t("Name")}</span>
                 <input name="name" defaultValue={values.name} />
                 <ErrorText>{errors.name}</ErrorText>
               </label>
               <label className={styles.field}>
-                <span>Description</span>
+                <span>{t("Description")}</span>
                 <textarea
                   name="description"
                   rows={6}
@@ -83,12 +90,12 @@ export function SubmissionForm({
                 <ErrorText>{errors.description}</ErrorText>
               </label>
               <label className={styles.field}>
-                <span>Category</span>
+                <span>{t("Category")}</span>
                 <select name="category" defaultValue={values.category ?? ""}>
-                  <option value="">Choose a category</option>
+                  <option value="">{t("Choose a category")}</option>
                   {categories.map((category) => (
                     <option key={category.key} value={category.key}>
-                      {category.label}
+                      {t(category.label)}
                     </option>
                   ))}
                 </select>
@@ -101,15 +108,13 @@ export function SubmissionForm({
             <div className={styles.sectionHeading}>
               <span>02</span>
               <div>
-                <h2>Place and privacy</h2>
-                <p>
-                  Choose how precisely the location may eventually be shown.
-                </p>
+                <h2>{t("Place and privacy")}</h2>
+                <p>{t("Choose how precisely the location may eventually be shown.")}</p>
               </div>
             </div>
             <div className={styles.fields}>
               <label className={styles.field}>
-                <span>Neighborhood</span>
+                <span>{t("Neighborhood")}</span>
                 <input
                   name="neighborhood"
                   defaultValue={values.neighborhood}
@@ -117,11 +122,11 @@ export function SubmissionForm({
                 <ErrorText>{errors.neighborhood}</ErrorText>
               </label>
               <label className={styles.field}>
-                <span>Address</span>
+                <span>{t("Address")}</span>
                 <input name="address" defaultValue={values.address} />
               </label>
               <fieldset className={styles.fieldset}>
-                <legend>Location privacy</legend>
+                <legend>{t("Location privacy")}</legend>
                 <label>
                   <input
                     type="radio"
@@ -129,7 +134,7 @@ export function SubmissionForm({
                     value="exact"
                     defaultChecked={values.locationVisibility === "exact"}
                   />
-                  Exact address
+                  {t("Exact address")}
                 </label>
                 <label>
                   <input
@@ -138,7 +143,7 @@ export function SubmissionForm({
                     value="approximate"
                     defaultChecked={values.locationVisibility === "approximate"}
                   />
-                  Approximate location
+                  {t("Approximate location")}
                 </label>
                 <label>
                   <input
@@ -149,7 +154,7 @@ export function SubmissionForm({
                       values.locationVisibility === "neighborhood_only"
                     }
                   />
-                  Neighborhood only
+                  {t("Neighborhood only")}
                 </label>
                 <ErrorText>
                   {errors.locationVisibility ?? errors.location}
@@ -157,7 +162,7 @@ export function SubmissionForm({
               </fieldset>
               <div className={styles.coordinates}>
                 <label className={styles.field}>
-                  <span>Latitude</span>
+                  <span>{t("Latitude")}</span>
                   <input
                     name="latitude"
                     inputMode="decimal"
@@ -166,7 +171,7 @@ export function SubmissionForm({
                   <ErrorText>{errors.latitude}</ErrorText>
                 </label>
                 <label className={styles.field}>
-                  <span>Longitude</span>
+                  <span>{t("Longitude")}</span>
                   <input
                     name="longitude"
                     inputMode="decimal"
@@ -182,13 +187,13 @@ export function SubmissionForm({
             <div className={styles.sectionHeading}>
               <span>03</span>
               <div>
-                <h2>Contact and context</h2>
-                <p>Help reviewers verify the information.</p>
+                <h2>{t("Contact and context")}</h2>
+                <p>{t("Help reviewers verify the information.")}</p>
               </div>
             </div>
             <div className={styles.fields}>
               <label className={styles.field}>
-                <span>Contact email</span>
+                <span>{t("Contact email")}</span>
                 <input
                   name="contactEmail"
                   type="email"
@@ -197,7 +202,7 @@ export function SubmissionForm({
                 <ErrorText>{errors.contactEmail}</ErrorText>
               </label>
               <label className={styles.field}>
-                <span>Website</span>
+                <span>{t("Website")}</span>
                 <input
                   name="websiteUrl"
                   type="url"
@@ -207,7 +212,7 @@ export function SubmissionForm({
                 <ErrorText>{errors.websiteUrl}</ErrorText>
               </label>
               <label className={styles.field}>
-                <span>Your relationship to this group or initiative</span>
+                <span>{t("Your relationship to this group or initiative")}</span>
                 <input
                   name="submitterRelationship"
                   defaultValue={values.submitterRelationship}
@@ -215,7 +220,7 @@ export function SubmissionForm({
                 <ErrorText>{errors.submitterRelationship}</ErrorText>
               </label>
               <label className={styles.field}>
-                <span>Source URL</span>
+                <span>{t("Source URL")}</span>
                 <input
                   name="sourceUrl"
                   type="url"
@@ -225,7 +230,7 @@ export function SubmissionForm({
                 <ErrorText>{errors.sourceUrl}</ErrorText>
               </label>
               <label className={styles.field}>
-                <span>Supporting note</span>
+                <span>{t("Supporting note")}</span>
                 <textarea
                   name="supportingNote"
                   rows={4}
@@ -240,8 +245,8 @@ export function SubmissionForm({
             <div className={styles.sectionHeading}>
               <span>04</span>
               <div>
-                <h2>Photos</h2>
-                <p>Optional. Add up to three JPEG, PNG, or WebP images.</p>
+                <h2>{t("Photos")}</h2>
+                <p>{t("Optional. Add up to three JPEG, PNG, or WebP images.")}</p>
               </div>
             </div>
             {photos.length > 0 && (
@@ -258,14 +263,14 @@ export function SubmissionForm({
                         name="removePhoto"
                         value={photo.id}
                       />
-                      Remove
+                      {t("Remove")}
                     </span>
                   </label>
                 ))}
               </div>
             )}
             <label className={styles.upload}>
-              <span>Choose photos</span>
+              <span>{t("Choose photos")}</span>
               <input
                 type="file"
                 name="photos"
@@ -277,7 +282,7 @@ export function SubmissionForm({
 
           <div className={styles.actions}>
             <button type="submit" name="intent" value="draft">
-              Save draft
+              {t("Save draft")}
             </button>
             <button
               className={styles.primary}
@@ -285,9 +290,9 @@ export function SubmissionForm({
               name="intent"
               value="submit"
             >
-              Submit for review
+              {t("Submit for review")}
             </button>
-            <Link to="/submissions">Cancel</Link>
+            <Link to={localizedPath("/submissions")}>{t("Cancel")}</Link>
           </div>
         </Form>
       </main>

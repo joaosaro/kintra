@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
-import { organizationFixtures } from "~/lib/organizations/fixtures";
+import { organizationTestFixtures } from "~/lib/organizations/test-fixtures";
 import { DiscoveryShell } from "./components/discovery-shell";
 
 vi.mock("./components/discovery-map", () => ({
@@ -22,7 +22,7 @@ describe("DiscoveryShell", () => {
     const Stub = createRoutesStub([
       {
         path: "/",
-        Component: () => <DiscoveryShell organizations={organizationFixtures} />,
+        Component: () => <DiscoveryShell organizations={organizationTestFixtures} />,
       },
     ]);
 
@@ -49,7 +49,7 @@ describe("DiscoveryShell", () => {
       {
         path: "/",
         Component: () => (
-          <DiscoveryShell organizations={organizationFixtures} />
+          <DiscoveryShell organizations={organizationTestFixtures} />
         ),
       },
     ]);

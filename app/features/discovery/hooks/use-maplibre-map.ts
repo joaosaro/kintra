@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import type {
   Map as MapLibreMap,
   Marker as MapLibreMarker,
@@ -36,6 +37,7 @@ export function useMapLibreMap({
   onSelect: (slug: string) => void;
   compact?: boolean;
 }) {
+  const { t } = useTranslation();
   const mapElementRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const markersRef = useRef(new Map<string, OrganizationMarker>());
@@ -80,7 +82,9 @@ export function useMapLibreMap({
           const category = getCategory(organization.primaryCategory);
           const element = document.createElement("button");
           element.type = "button";
-          element.ariaLabel = `Select ${organization.name}`;
+          element.ariaLabel = t("Select {{name}}", {
+            name: organization.name,
+          });
           element.title = organization.name;
           element.style.background = category.tone;
           element.style.borderColor = category.text;
@@ -120,7 +124,7 @@ export function useMapLibreMap({
       mapRef.current?.remove();
       mapRef.current = null;
     };
-  }, [compact, organizations]);
+  }, [compact, organizations, t]);
 
   useEffect(() => {
     markersRef.current.forEach(({ element }, slug) => {

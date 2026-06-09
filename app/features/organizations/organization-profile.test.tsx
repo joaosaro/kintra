@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
-import { organizationFixtures } from "~/lib/organizations/fixtures";
+import { organizationTestFixtures } from "~/lib/organizations/test-fixtures";
 import { OrganizationProfile } from "./components/organization-profile";
 
 vi.mock("~/features/discovery/components/discovery-map", () => ({
@@ -15,7 +15,7 @@ describe("OrganizationProfile", () => {
       {
         path: "/",
         Component: () => (
-          <OrganizationProfile organization={organizationFixtures[0]} />
+          <OrganizationProfile organization={organizationTestFixtures[0]} />
         ),
       },
     ]);

@@ -1,23 +1,29 @@
 import { Link } from "react-router";
+import { useTranslation } from "react-i18next";
 import { Icon } from "~/components/icons";
+import { useLocalizedPath } from "~/lib/i18n-react";
 import { getCategory } from "~/lib/organizations/fixtures";
 import type { OrganizationSummary } from "~/lib/organizations/types";
 import * as styles from "./organization-preview.css";
 
 export function OrganizationPreview({ organization }: { organization: OrganizationSummary }) {
+  const { t } = useTranslation();
+  const localizedPath = useLocalizedPath();
   const category = getCategory(organization.primaryCategory);
   return (
     <article className={styles.preview}>
-      <div className={styles.image} role="img" aria-label="Community venue interior" />
+      <div className={styles.image} role="img" aria-label={t("Community venue interior")} />
       <div className={styles.copy}>
         <p className={styles.category} style={{ color: category.text }}>{organization.categories.join(" / ")}</p>
         <h2>{organization.name}</h2>
         <p className={styles.meta}><Icon name="map-pin" />{organization.neighborhood}, {organization.city}</p>
         <p>{organization.shortDescription}</p>
-        <p className={styles.status}><strong>{organization.distanceLabel}</strong> from the city center</p>
+        {organization.distanceLabel && (
+          <p className={styles.status}>{t("{{distance}} from the city center", { distance: organization.distanceLabel })}</p>
+        )}
         <div className={styles.actions}>
-          <Link className={styles.primary} to={`/organizations/${organization.slug}`}>View profile</Link>
-          <button type="button"><Icon name="bookmark" /> Save</button>
+          <Link className={styles.primary} to={localizedPath(`/organizations/${organization.slug}`)}>{t("View profile")}</Link>
+          <button type="button"><Icon name="bookmark" /> {t("Save")}</button>
         </div>
       </div>
     </article>

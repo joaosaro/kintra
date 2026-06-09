@@ -1,30 +1,35 @@
 import { data, Link, redirect } from "react-router";
+import { useTranslation } from "react-i18next";
 
 import type { Route } from "./+types/login";
 import { getSafeReturnPath } from "~/lib/auth/redirects";
+import { normalizeLocale, translate } from "~/lib/i18n";
+import { useLocalizedPath } from "~/lib/i18n-react";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 import * as styles from "./login.css";
 
-const errorMessages: Record<string, string> = {
+const errorMessages = {
   missing_oauth_code:
     "Google did not return the information needed to sign you in. Please try again.",
   oauth_callback_failed:
     "We could not complete your Google sign-in. Please try again.",
   oauth_start_failed:
     "Google sign-in is not available right now. Please try again later.",
-};
+} as const;
 
-export function meta() {
+export function meta({ loaderData }: Route.MetaArgs) {
+  const locale = normalizeLocale(loaderData?.locale) ?? "pt";
   return [
-    { title: "Sign in - Kintra" },
+    { title: translate(locale, "Sign in - Kintra") },
     {
       name: "description",
-      content: "Sign in to Kintra with your Google account.",
+      content: translate(locale, "Sign in to Kintra with your Google account."),
     },
   ];
 }
 
-export async function loader({ request }: Route.LoaderArgs) {
+export async function loader({ params, request }: Route.LoaderArgs) {
+  const locale = normalizeLocale(params.locale) ?? "pt";
   const requestUrl = new URL(request.url);
   const next = getSafeReturnPath(requestUrl.searchParams.get("next"));
   const { headers, supabase } = createSupabaseServerClient(request);
@@ -37,7 +42,14 @@ export async function loader({ request }: Route.LoaderArgs) {
   const errorCode = requestUrl.searchParams.get("error") ?? "";
   return data(
     {
-      errorMessage: errorMessages[errorCode] ?? null,
+      errorMessage:
+        errorCode in errorMessages
+          ? translate(
+              locale,
+              errorMessages[errorCode as keyof typeof errorMessages],
+            )
+          : null,
+      locale,
       next,
     },
     { headers },
@@ -45,22 +57,23 @@ export async function loader({ request }: Route.LoaderArgs) {
 }
 
 export default function Login({ loaderData }: Route.ComponentProps) {
+  const { t } = useTranslation();
+  const localizedPath = useLocalizedPath();
   const search = new URLSearchParams({ next: loaderData.next });
 
   return (
     <main className={styles.page}>
       <section className={styles.card} aria-labelledby="login-title">
-        <Link className={styles.logo} to="/" aria-label="Kintra home">
+        <Link className={styles.logo} to={localizedPath("/")} aria-label={t("Kintra home")}>
           KINTRA
         </Link>
         <div className={styles.content}>
-          <p className={styles.eyebrow}>Your local network</p>
+          <p className={styles.eyebrow}>{t("Your local network")}</p>
           <h1 className={styles.title} id="login-title">
-            Sign in to Kintra
+            {t("Sign in to Kintra")}
           </h1>
           <p className={styles.description}>
-            Use your Google account to save organizations and take part in
-            local communities.
+            {t("Use your Google account to save organizations and take part in local communities.")}
           </p>
           {loaderData.errorMessage && (
             <p className={styles.error} role="alert">
@@ -74,13 +87,13 @@ export default function Login({ loaderData }: Route.ComponentProps) {
             <span className={styles.googleMark} aria-hidden="true">
               G
             </span>
-            Continue with Google
+            {t("Continue with Google")}
           </a>
           <p className={styles.privacy}>
-            Kintra receives your name, email, and profile photo from Google.
+            {t("Kintra receives your name, email, and profile photo from Google.")}
           </p>
-          <Link className={styles.back} to="/">
-            Back to map
+          <Link className={styles.back} to={localizedPath("/")}>
+            {t("Back to map")}
           </Link>
         </div>
       </section>

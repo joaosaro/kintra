@@ -1,17 +1,21 @@
 import type { Route } from "./+types/organizations.$slug";
 import { OrganizationProfile } from "~/features/organizations/components/organization-profile";
+import { normalizeLocale, translate } from "~/lib/i18n";
+import { createSupabaseServerClient } from "~/lib/supabase.server";
 import { getOrganizationBySlug } from "~/lib/organizations/organizations";
 
-export async function loader({ params }: Route.LoaderArgs) {
-  const organization = await getOrganizationBySlug(params.slug);
+export async function loader({ params, request }: Route.LoaderArgs) {
+  const { supabase } = createSupabaseServerClient(request);
+  const organization = await getOrganizationBySlug(supabase, params.slug);
   if (!organization) throw new Response("Organization not found", { status: 404 });
-  return { organization };
+  return { locale: normalizeLocale(params.locale) ?? "pt", organization };
 }
 
 export function meta({ loaderData }: Route.MetaArgs) {
+  const locale = normalizeLocale(loaderData?.locale) ?? "pt";
   return [
-    { title: loaderData ? `${loaderData.organization.name} - Kintra` : "Organization - Kintra" },
-    { name: "description", content: loaderData?.organization.description ?? "Local organization on Kintra." },
+    { title: loaderData ? `${loaderData.organization.name} - Kintra` : translate(locale, "Organization - Kintra") },
+    { name: "description", content: loaderData?.organization.description ?? translate(locale, "Local organization on Kintra.") },
   ];
 }
 
