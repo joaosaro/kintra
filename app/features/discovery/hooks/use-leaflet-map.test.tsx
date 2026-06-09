@@ -1,8 +1,31 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { organizationFixtures } from "~/lib/organizations/fixtures";
+import type { OrganizationSummary } from "~/lib/organizations/types";
 import { useLeafletMap } from "./use-leaflet-map";
+
+const mockOrganizations: OrganizationSummary[] = [
+  {
+    slug: "rizoma-cooperative",
+    name: "Rizoma Cooperative",
+    primaryCategory: "food",
+    categories: ["Food"],
+    neighborhood: "Arroios",
+    city: "Lisbon",
+    shortDescription: "Community kitchen.",
+    location: { latitude: 38.7303, longitude: -9.1328 },
+  },
+  {
+    slug: "bike-workshop",
+    name: "Bike Workshop",
+    primaryCategory: "mobility",
+    categories: ["Mobility"],
+    neighborhood: "Anjos",
+    city: "Lisbon",
+    shortDescription: "Community bike repairs.",
+    location: { latitude: 38.7266, longitude: -9.1354 },
+  },
+];
 
 const leaflet = vi.hoisted(() => {
   const markers = new Map<
@@ -51,7 +74,7 @@ vi.mock("leaflet", () => ({
 
 function Harness({ selectedSlug }: { selectedSlug: string | null }) {
   const { isReady, mapElementRef } = useLeafletMap({
-    organizations: organizationFixtures,
+    organizations: mockOrganizations,
     selectedSlug,
     onSelect: vi.fn(),
   });

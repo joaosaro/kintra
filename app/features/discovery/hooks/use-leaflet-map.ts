@@ -61,6 +61,7 @@ export function useLeafletMap({
       );
       mapRef.current = map;
       organizations.forEach((organization) => {
+        if (!organization.location) return;
         const color = getCategory(organization.primaryCategory);
         const marker = L.circleMarker(
           [organization.location.latitude, organization.location.longitude],

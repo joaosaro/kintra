@@ -11,5 +11,6 @@ export default defineConfig({
     globals: true,
     passWithNoTests: true,
     setupFiles: ["./app/test/setup.ts"],
+    css: false,
   },
 });

@@ -22,7 +22,7 @@ export function OrganizationProfile({ organization }: { organization: Organizati
           <div className={styles.heroCopy}>
             <p className={styles.category}>{organization.categories.join(" / ")}</p>
             <h1 className={styles.title}>{organization.name}</h1>
-            <p className={styles.meta}><Icon name="map-pin" />{organization.neighborhood}, {organization.city} / {organization.distanceLabel} from you</p>
+            <p className={styles.meta}><Icon name="map-pin" />{organization.neighborhood}, {organization.city}</p>
             <p className={styles.description}>{organization.description}</p>
             <p className={styles.status}><strong>{organization.activityLabel}</strong> / {organization.hoursLabel}</p>
             <div className={styles.actions}>
@@ -64,7 +64,7 @@ export function OrganizationProfile({ organization }: { organization: Organizati
           <h2 className={styles.heading}>How to help</h2>
           <div className={styles.support}>{organization.supportOptions.map((option) => <a href="#about" key={option.id}><span><strong>{option.title}</strong>{option.description}</span><Icon name="arrow-right" /></a>)}</div>
         </section>
-        {organization.recommendations.length > 0 && <section className={styles.sideCard}><h2 className={styles.heading}>You may also like</h2><div className={styles.support}>{organization.recommendations.map((item) => <Link to="/" key={item.slug}><span><strong>{item.name}</strong>{item.categoryLabel} / {item.neighborhood}</span>{item.distanceLabel}</Link>)}</div></section>}
+        {organization.recommendations.length > 0 && <section className={styles.sideCard}><h2 className={styles.heading}>You may also like</h2><div className={styles.support}>{organization.recommendations.map((item) => <Link to="/" key={item.slug}><span><strong>{item.name}</strong>{item.categoryLabel} / {item.neighborhood}</span></Link>)}</div></section>}
       </aside>
     </div>
   </main>;

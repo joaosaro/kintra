@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
-import { organizationFixtures } from "~/lib/organizations/fixtures";
+import type { OrganizationSummary } from "~/lib/organizations/types";
 import { DiscoveryShell } from "./components/discovery-shell";
 
 vi.mock("./components/discovery-map", () => ({
@@ -17,12 +17,35 @@ vi.mock("./components/discovery-map", () => ({
   ),
 }));
 
+const mockOrganizations: OrganizationSummary[] = [
+  {
+    slug: "rizoma-cooperative",
+    name: "Rizoma Cooperative",
+    primaryCategory: "food",
+    categories: ["Food", "Community"],
+    neighborhood: "Arroios",
+    city: "Lisbon",
+    shortDescription: "Community kitchen and cooperative grocery.",
+    location: { latitude: 38.7303, longitude: -9.1328 },
+  },
+  {
+    slug: "bike-workshop",
+    name: "Bike Workshop",
+    primaryCategory: "mobility",
+    categories: ["Mobility"],
+    neighborhood: "Anjos",
+    city: "Lisbon",
+    shortDescription: "Promoting sustainable urban mobility.",
+    location: { latitude: 38.7266, longitude: -9.1354 },
+  },
+];
+
 describe("DiscoveryShell", () => {
   it("filters results and synchronizes selection", () => {
     const Stub = createRoutesStub([
       {
         path: "/",
-        Component: () => <DiscoveryShell organizations={organizationFixtures} />,
+        Component: () => <DiscoveryShell organizations={mockOrganizations} isAuthenticated={false} />,
       },
     ]);
 
@@ -49,7 +72,7 @@ describe("DiscoveryShell", () => {
       {
         path: "/",
         Component: () => (
-          <DiscoveryShell organizations={organizationFixtures} />
+          <DiscoveryShell organizations={mockOrganizations} isAuthenticated={false} />
         ),
       },
     ]);

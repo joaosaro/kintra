@@ -14,7 +14,7 @@ export function OrganizationPreview({ organization }: { organization: Organizati
         <h2>{organization.name}</h2>
         <p className={styles.meta}><Icon name="map-pin" />{organization.neighborhood}, {organization.city}</p>
         <p>{organization.shortDescription}</p>
-        <p className={styles.status}><strong>{organization.distanceLabel}</strong> from the city center</p>
+        <p className={styles.status}>{organization.neighborhood}, {organization.city}</p>
         <div className={styles.actions}>
           <Link className={styles.primary} to={`/organizations/${organization.slug}`}>View profile</Link>
           <button type="button"><Icon name="bookmark" /> Save</button>
