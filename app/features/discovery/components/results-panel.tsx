@@ -13,7 +13,7 @@ export function ResultsPanel({ organizations, query, category, onQueryChange, on
   return (
     <aside className={styles.panel} aria-label={t("Organization results")}>
       <form className={styles.search} role="search" aria-label={t("Discover organizations")}>
-        <select aria-label={t("City")} defaultValue="lisbon"><option value="lisbon">Lisboa</option></select>
+        <select aria-label={t("City")} defaultValue="lisbon"><option value="lisbon">{t("Lisbon")}</option></select>
         <select aria-label={t("Category")} value={category} onChange={(event) => onCategoryChange(event.target.value as CategoryKey | "all")}>
           <option value="all">{t("All types")}</option>
           {categories.map((item) => <option key={item.key} value={item.key}>{t(item.label)}</option>)}

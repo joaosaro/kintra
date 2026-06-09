@@ -2,11 +2,12 @@ import { data } from "react-router";
 import type { Route } from "./+types/submissions";
 import { SubmissionsList } from "~/features/submissions/components/submissions-list";
 import { requireUser } from "~/lib/auth/require-user.server";
-import { localizePath, normalizeLocale } from "~/lib/i18n";
+import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
 import { listSubmissions } from "~/lib/submissions/submissions.server";
 
-export function meta() {
-  return [{ title: "My submissions - Kintra" }];
+export function meta({ loaderData }: Route.MetaArgs) {
+  const locale = normalizeLocale(loaderData?.locale) ?? "pt";
+  return [{ title: translate(locale, "My submissions - Kintra") }];
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {
@@ -16,7 +17,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     localizePath(locale, "/submissions"),
   );
   const submissions = await listSubmissions(supabase, user.id);
-  return data({ submissions }, { headers });
+  return data({ locale, submissions }, { headers });
 }
 
 export default function Submissions({ loaderData }: Route.ComponentProps) {
