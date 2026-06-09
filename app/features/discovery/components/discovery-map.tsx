@@ -5,9 +5,9 @@ import { OrganizationPreview } from "./organization-preview";
 import { useMapLibreMap } from "../hooks/use-maplibre-map";
 import * as styles from "./discovery-map.css";
 
-export function DiscoveryMap({ organizations, selectedOrganization, onSelect, compact = false }: { organizations: OrganizationSummary[]; selectedOrganization: OrganizationSummary | null; onSelect: (slug: string) => void; compact?: boolean }) {
+export function DiscoveryMap({ organizations, selectedOrganization, onSelect, compact = false, mapCenter, mapZoom }: { organizations: OrganizationSummary[]; selectedOrganization: OrganizationSummary | null; onSelect: (slug: string) => void; compact?: boolean; mapCenter?: [number, number]; mapZoom?: number }) {
   const { t } = useTranslation();
-  const { error, mapElementRef, isReady } = useMapLibreMap({ organizations, selectedSlug: selectedOrganization?.slug ?? null, onSelect, compact });
+  const { error, mapElementRef, isReady } = useMapLibreMap({ organizations, selectedSlug: selectedOrganization?.slug ?? null, onSelect, compact, mapCenter, mapZoom });
   return (
     <section className={styles.section} aria-label={t("Map of Lisbon")}>
       <div className={styles.map} ref={mapElementRef} />

@@ -9,17 +9,15 @@ export const panel = style({
 
 export const search = style({
   display: "grid",
-  gridTemplateColumns: "140px 150px minmax(180px,1fr)",
+  gridTemplateColumns: "140px minmax(180px,1fr)",
   gap: 12,
   padding: 28,
-  borderBottom: `1px solid ${vars.color.line}`,
+  paddingBottom: 20,
   "@media": {
-    "screen and (max-width: 1180px)": {
-      gridTemplateColumns: "1fr 1fr",
-    },
     "screen and (max-width: 620px)": {
       gridTemplateColumns: "1fr",
       padding: 16,
+      paddingBottom: 12,
     },
   },
 });
@@ -30,6 +28,74 @@ globalStyle(`${search} select, ${search} input`, {
   borderRadius: 8,
   background: "white",
   padding: "0 14px",
+});
+
+export const filters = style({
+  display: "flex",
+  gap: 8,
+  padding: "0 28px 20px",
+  borderBottom: `1px solid ${vars.color.line}`,
+  "@media": {
+    "screen and (max-width: 620px)": {
+      padding: "0 16px 16px",
+    },
+  },
+});
+
+export const filterChipWrap = style({ position: "relative" });
+
+export const filterChip = style({
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 6,
+  padding: "6px 14px",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: vars.radius.round,
+  background: "white",
+  fontSize: 13,
+  fontWeight: 600,
+  cursor: "pointer",
+  whiteSpace: "nowrap",
+  color: vars.color.ink,
+});
+
+export const filterChipActive = style({
+  borderColor: "currentColor",
+});
+
+export const popoverBackdrop = style({
+  position: "fixed",
+  inset: 0,
+  zIndex: 9,
+});
+
+export const popover = style({
+  position: "absolute",
+  top: "calc(100% + 6px)",
+  left: 0,
+  zIndex: 10,
+  minWidth: 180,
+  padding: "6px 0",
+  background: "#fff",
+  border: `1px solid ${vars.color.lineStrong}`,
+  borderRadius: vars.radius.control,
+  boxShadow: "0 4px 16px rgba(0,0,0,.10)",
+});
+
+export const popoverOption = style({
+  display: "block",
+  width: "100%",
+  padding: "9px 16px",
+  border: 0,
+  background: "transparent",
+  textAlign: "left",
+  font: "inherit",
+  fontSize: 14,
+  cursor: "pointer",
+  color: vars.color.ink,
+  selectors: {
+    "&:hover": { background: "#f5f5f3" },
+  },
 });
 
 export const meta = style({

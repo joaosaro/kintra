@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Form, Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import { SiteHeader } from "~/components/ui/site-header";
@@ -14,6 +15,7 @@ import * as styles from "./submission-form.css";
 const emptyValues: SubmissionFormValues = {
   address: "",
   category: null,
+  categories: [],
   contactEmail: "",
   description: "",
   latitude: null,
@@ -28,6 +30,104 @@ const emptyValues: SubmissionFormValues = {
 };
 
 type TKey = keyof typeof en;
+
+function CategoryCombobox({ initialSelected }: { initialSelected: string[] }) {
+  const { t } = useTranslation();
+  const [input, setInput] = useState("");
+  const [open, setOpen] = useState(false);
+  const [selected, setSelected] = useState<string[]>(initialSelected);
+
+  const filteredCategories = categories.filter(
+    (cat) =>
+      !selected.includes(cat.key) &&
+      (input.trim() === "" || t(cat.label).toLowerCase().includes(input.toLowerCase()))
+  );
+
+  const inputTrimmed = input.trim();
+  const canAddCustom =
+    inputTrimmed.length > 1 &&
+    !categories.some(
+      (c) => c.key === inputTrimmed || t(c.label).toLowerCase() === inputTrimmed.toLowerCase()
+    ) &&
+    !selected.includes(inputTrimmed);
+
+  const add = (value: string) => {
+    setSelected((prev) => [...prev, value]);
+    setInput("");
+    setOpen(false);
+  };
+
+  const remove = (value: string) => setSelected((prev) => prev.filter((v) => v !== value));
+
+  const getLabel = (value: string) => {
+    const cat = categories.find((c) => c.key === value);
+    return cat ? t(cat.label) : value;
+  };
+
+  return (
+    <div className={styles.combobox}>
+      {selected.length > 0 && (
+        <div className={styles.chips}>
+          {selected.map((value) => (
+            <span key={value} className={styles.chip}>
+              <input type="hidden" name="categories" value={value} />
+              {getLabel(value)}
+              <button
+                type="button"
+                className={styles.chipRemove}
+                onClick={() => remove(value)}
+                aria-label={`${t("Remove")} ${getLabel(value)}`}
+              >
+                ×
+              </button>
+            </span>
+          ))}
+        </div>
+      )}
+      <div className={styles.comboboxControl}>
+        <input
+          type="text"
+          className={styles.comboboxInput}
+          value={input}
+          placeholder={t("Search or add a category...")}
+          onChange={(e) => { setInput(e.target.value); setOpen(true); }}
+          onFocus={() => setOpen(true)}
+          onBlur={() => setTimeout(() => setOpen(false), 150)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              if (filteredCategories.length > 0) add(filteredCategories[0].key);
+              else if (canAddCustom) add(inputTrimmed);
+            }
+            if (e.key === "Escape") setOpen(false);
+          }}
+        />
+        {open && (filteredCategories.length > 0 || canAddCustom) && (
+          <ul className={styles.comboboxDropdown} role="listbox">
+            {filteredCategories.map((cat) => (
+              <li key={cat.key} role="option" aria-selected={false}>
+                <button type="button" className={styles.comboboxOption} onMouseDown={() => add(cat.key)}>
+                  {t(cat.label)}
+                </button>
+              </li>
+            ))}
+            {canAddCustom && (
+              <li role="option" aria-selected={false}>
+                <button
+                  type="button"
+                  className={`${styles.comboboxOption} ${styles.comboboxOptionCustom}`}
+                  onMouseDown={() => add(inputTrimmed)}
+                >
+                  {t('Add "{{value}}"', { value: inputTrimmed })}
+                </button>
+              </li>
+            )}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
 
 function ErrorText({ children }: { children?: string }) {
   const { t } = useTranslation();
@@ -89,18 +189,16 @@ export function SubmissionForm({
                 />
                 <ErrorText>{errors.description}</ErrorText>
               </label>
-              <label className={styles.field}>
-                <span>{t("Category")}</span>
-                <select name="category" defaultValue={values.category ?? ""}>
-                  <option value="">{t("Choose a category")}</option>
-                  {categories.map((category) => (
-                    <option key={category.key} value={category.key}>
-                      {t(category.label)}
-                    </option>
-                  ))}
-                </select>
+              <div className={styles.fieldset}>
+                <span className={styles.fieldLabel}>{t("Category")}</span>
+                <CategoryCombobox
+                  initialSelected={[
+                    ...(values.category ? [values.category] : []),
+                    ...values.categories,
+                  ]}
+                />
                 <ErrorText>{errors.category}</ErrorText>
-              </label>
+              </div>
             </div>
           </section>
 
