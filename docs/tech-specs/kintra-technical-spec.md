@@ -5,7 +5,7 @@
 - Stage: Initial architecture
 - Related product spec:
   [Kintra Product Specification](../product-specs/kintra-product-spec.md)
-- Last updated: June 8, 2026
+- Last updated: June 9, 2026
 
 ## Purpose
 
@@ -244,29 +244,28 @@ environments and should be unnecessary for ordinary request handling.
 
 ## Map Rendering
 
-Kintra will initially use the same map architecture as the current AtlasGuess
-implementation:
+Kintra uses MapLibre GL JS as its interactive map renderer and OpenFreeMap as
+its hosted vector basemap provider:
 
-- Leaflet 1.9.4 as the interactive map renderer
-- Bundled Natural Earth geometry for geographic shapes
-- GeoJSON layers rendered directly by Leaflet
+- MapLibre GL JS for browser rendering and interaction
+- OpenFreeMap's Liberty style for streets, buildings, neighborhoods, labels,
+  and points of interest
+- OpenStreetMap-derived vector data through OpenFreeMap
+- Application-owned DOM markers rendered above the basemap
 - No Mapbox dependency
-- No external raster or vector tile provider
 - No map API token
 
-The map module should dynamically load Leaflet in the browser because Leaflet
-depends on browser APIs. Leaflet CSS must be included once at the map
-component or application boundary.
+The map module dynamically loads MapLibre in the browser because it depends on
+browser and WebGL APIs. MapLibre CSS is included once at the map component
+boundary.
 
-Natural Earth data is suitable for geographic context and boundary rendering,
-but it does not provide detailed streets, buildings, or points of interest.
-Kintra organization markers and neighborhood data will be rendered as
-application-owned layers above the geographic geometry.
+OpenFreeMap requires attribution for OpenMapTiles and OpenStreetMap data. The
+MapLibre attribution control must remain visible and unobstructed.
 
-Required attribution for Natural Earth and Leaflet must be included in the
-application's legal or map attribution surface. Documentation must not claim
-that OpenStreetMap, CARTO, or another tile service is used unless a tile layer
-is actually introduced.
+The public OpenFreeMap instance has no SLA. If provider availability becomes a
+production concern, Kintra can self-host OpenFreeMap or migrate the MapLibre
+style URL to another compatible vector tile provider without replacing the
+application-owned marker layer.
 
 ## Geospatial Requirements
 
@@ -355,30 +354,28 @@ repository's migration workflow.
 
 ## Testing Strategy
 
-Expected coverage:
+Kintra's future automated testing strategy is intentionally narrow:
 
-- Unit tests for domain transformations and visibility rules
-- Database policy tests for anonymous, authenticated, owner, and staff access
-- Route loader and action tests
-- Integration tests for auth cookie refresh behavior
-- End-to-end tests for discovery, organization profiles, submissions, and
-  moderation
-- Accessibility checks for keyboard navigation, focus management, and map
-  alternatives
+- Cypress end-to-end tests cover only critical user journeys.
+- Vitest unit tests cover utility functions and other pure, framework-agnostic
+  logic.
+- Components must never have unit tests. Component behavior is tested only
+  when it is part of a critical Cypress journey.
+- Route, hook, snapshot, and broad integration suites are outside the default
+  strategy.
 
-Production changes should pass:
+The current test suite predates this decision. Existing component tests do not
+establish a precedent for new tests and should be removed or replaced when the
+future testing foundation is implemented. No test migration is required as
+part of this specification update.
 
-```bash
-npm run typecheck
-npm run build
-```
-
-Additional test and lint commands should be added when their tooling is
-introduced.
+See the
+[Kintra Testing Strategy](./kintra-testing-strategy.md)
+for scope, test selection rules, tooling, CI expectations, and migration
+guidance.
 
 ## Technical Decisions Pending
 
-- Natural Earth dataset resolution and simplification level
 - Marker clustering implementation
 - PostGIS schema and indexing strategy
 - Full-text search implementation

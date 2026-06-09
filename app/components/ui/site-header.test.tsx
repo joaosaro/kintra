@@ -19,6 +19,9 @@ describe("SiteHeader", () => {
     expect(
       screen.getByRole("navigation", { name: "Main navigation" }),
     ).toBeVisible();
-    expect(screen.getByRole("button", { name: "Account" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute(
+      "href",
+      "/login?next=%2F",
+    );
   });
 });

@@ -1,0 +1,132 @@
+import { useEffect, useRef, useState } from "react";
+import type {
+  Map as MapLibreMap,
+  Marker as MapLibreMarker,
+} from "maplibre-gl";
+
+import { getCategory } from "~/lib/organizations/fixtures";
+import type { OrganizationSummary } from "~/lib/organizations/types";
+
+const OPENFREEMAP_STYLE = "https://tiles.openfreemap.org/styles/liberty";
+
+type OrganizationMarker = {
+  element: HTMLButtonElement;
+  marker: MapLibreMarker;
+};
+
+function updateMarkerSelection(
+  element: HTMLButtonElement,
+  selected: boolean,
+) {
+  element.dataset.selected = String(selected);
+  element.style.width = selected ? "26px" : "20px";
+  element.style.height = selected ? "26px" : "20px";
+  element.style.borderWidth = selected ? "4px" : "2px";
+  element.style.zIndex = selected ? "2" : "1";
+}
+
+export function useMapLibreMap({
+  organizations,
+  selectedSlug,
+  onSelect,
+  compact = false,
+}: {
+  organizations: OrganizationSummary[];
+  selectedSlug: string | null;
+  onSelect: (slug: string) => void;
+  compact?: boolean;
+}) {
+  const mapElementRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<MapLibreMap | null>(null);
+  const markersRef = useRef(new Map<string, OrganizationMarker>());
+  const onSelectRef = useRef(onSelect);
+  const [error, setError] = useState<string | null>(null);
+  const [isReady, setIsReady] = useState(false);
+  onSelectRef.current = onSelect;
+
+  useEffect(() => {
+    let disposed = false;
+
+    async function mount() {
+      if (!mapElementRef.current || mapRef.current) return;
+
+      try {
+        const { Map, Marker } = await import("maplibre-gl");
+        if (disposed || !mapElementRef.current) return;
+
+        const map = new Map({
+          attributionControl: { compact: true },
+          center: [-9.1393, 38.7223],
+          container: mapElementRef.current,
+          maxZoom: 17,
+          minZoom: 3,
+          style: OPENFREEMAP_STYLE,
+          zoom: compact ? 12 : 13,
+        });
+        mapRef.current = map;
+        let loaded = false;
+
+        map.once("load", () => {
+          loaded = true;
+          if (!disposed) setIsReady(true);
+        });
+        map.once("error", () => {
+          if (!disposed && !loaded) {
+            setError("Map details could not be loaded.");
+          }
+        });
+
+        organizations.forEach((organization) => {
+          const category = getCategory(organization.primaryCategory);
+          const element = document.createElement("button");
+          element.type = "button";
+          element.ariaLabel = `Select ${organization.name}`;
+          element.title = organization.name;
+          element.style.background = category.tone;
+          element.style.borderColor = category.text;
+          element.style.borderRadius = "999px";
+          element.style.borderStyle = "solid";
+          element.style.boxShadow = "0 3px 8px rgba(17, 24, 39, 0.28)";
+          element.style.cursor = "pointer";
+          element.style.padding = "0";
+          updateMarkerSelection(
+            element,
+            organization.slug === selectedSlug,
+          );
+          element.addEventListener("click", () => {
+            onSelectRef.current(organization.slug);
+          });
+
+          const marker = new Marker({ element })
+            .setLngLat([
+              organization.location.longitude,
+              organization.location.latitude,
+            ])
+            .addTo(map);
+
+          markersRef.current.set(organization.slug, { element, marker });
+        });
+      } catch {
+        if (!disposed) setError("Map details could not be loaded.");
+      }
+    }
+
+    void mount();
+
+    return () => {
+      disposed = true;
+      markersRef.current.forEach(({ marker }) => marker.remove());
+      markersRef.current.clear();
+      mapRef.current?.remove();
+      mapRef.current = null;
+    };
+  }, [compact, organizations]);
+
+  useEffect(() => {
+    markersRef.current.forEach(({ element }, slug) => {
+      updateMarkerSelection(element, slug === selectedSlug);
+    });
+  }, [selectedSlug]);
+
+  return { error, isReady, mapElementRef };
+}

@@ -1,4 +1,5 @@
 import {
+  data,
   isRouteErrorResponse,
   Links,
   Meta,
@@ -8,6 +9,8 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
+import { isAppRole, toAuthUser } from "~/lib/auth/user";
+import { createSupabaseServerClient } from "~/lib/supabase.server";
 import "./styles/global.css";
 
 export const links: Route.LinksFunction = () => [
@@ -38,6 +41,30 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Scripts />
       </body>
     </html>
+  );
+}
+
+export async function loader({ request }: Route.LoaderArgs) {
+  const { headers, supabase } = createSupabaseServerClient(request);
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
+
+  if (error || !user) {
+    return data({ user: null }, { headers });
+  }
+
+  const { data: roleRecord } = await supabase
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", user.id)
+    .maybeSingle();
+  const role = isAppRole(roleRecord?.role) ? roleRecord.role : "member";
+
+  return data(
+    { user: toAuthUser(user, role) },
+    { headers },
   );
 }
 
