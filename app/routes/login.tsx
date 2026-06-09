@@ -65,7 +65,7 @@ export default function Login({ loaderData }: Route.ComponentProps) {
     <main className={styles.page}>
       <section className={styles.card} aria-labelledby="login-title">
         <Link className={styles.logo} to={localizedPath("/")} aria-label={t("Kintra home")}>
-          KINTRA
+          <img src="/logo.svg" alt="Kintra" className={styles.logoImage} />
         </Link>
         <div className={styles.content}>
           <p className={styles.eyebrow}>{t("Your local network")}</p>

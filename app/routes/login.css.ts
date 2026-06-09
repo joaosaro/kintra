@@ -21,12 +21,16 @@ export const card = style({
 });
 
 export const logo = style({
-  display: "block",
-  padding: "24px 28px",
+  display: "flex",
+  alignItems: "center",
+  padding: "20px 28px",
   borderBottom: `1px solid ${vars.color.line}`,
-  fontSize: 26,
-  fontWeight: 500,
-  letterSpacing: "-.03em",
+});
+
+export const logoImage = style({
+  height: 64,
+  width: "auto",
+  display: "block",
 });
 
 export const content = style({
