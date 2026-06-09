@@ -10,7 +10,7 @@ import {
 function completeForm() {
   return {
     address: "Rua da Esperanca 12",
-    category: "culture",
+    categories: ["culture"],
     contactEmail: "hello@example.org",
     description: "A neighborhood cultural collective.",
     latitude: "38.7223",

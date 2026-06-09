@@ -14,6 +14,7 @@ const submissionFields = `
   name,
   description,
   category,
+  categories,
   address,
   neighborhood,
   location_visibility,
@@ -45,6 +46,9 @@ function mapSubmission(row: DatabaseRow): SubmissionRecord {
   return {
     address: String(row.address ?? ""),
     category: (row.category as SubmissionRecord["category"]) ?? null,
+    categories: Array.isArray(row.categories)
+      ? (row.categories as SubmissionRecord["categories"])
+      : [],
     contactEmail: String(row.contact_email ?? ""),
     createdAt: String(row.created_at),
     description: String(row.description ?? ""),
@@ -84,6 +88,7 @@ function toDatabaseValues(values: SubmissionFormValues) {
   return {
     address: values.address,
     category: values.category,
+    categories: values.categories,
     contact_email: values.contactEmail,
     description: values.description,
     latitude: values.latitude,

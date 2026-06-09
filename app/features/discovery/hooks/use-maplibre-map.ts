@@ -31,11 +31,15 @@ export function useMapLibreMap({
   selectedSlug,
   onSelect,
   compact = false,
+  mapCenter,
+  mapZoom,
 }: {
   organizations: OrganizationSummary[];
   selectedSlug: string | null;
   onSelect: (slug: string) => void;
   compact?: boolean;
+  mapCenter?: [number, number];
+  mapZoom?: number;
 }) {
   const { t } = useTranslation();
   const mapElementRef = useRef<HTMLDivElement>(null);
@@ -58,12 +62,12 @@ export function useMapLibreMap({
 
         const map = new Map({
           attributionControl: { compact: true },
-          center: [-9.1393, 38.7223],
+          center: mapCenter ?? [-9.1393, 38.7223],
           container: mapElementRef.current,
           maxZoom: 17,
           minZoom: 3,
           style: OPENFREEMAP_STYLE,
-          zoom: compact ? 12 : 13,
+          zoom: compact ? 12 : (mapZoom ?? 13),
         });
         mapRef.current = map;
         let loaded = false;
@@ -78,7 +82,7 @@ export function useMapLibreMap({
           }
         });
 
-        organizations.forEach((organization) => {
+        organizations.filter((o): o is typeof o & { location: NonNullable<typeof o.location> } => o.location !== null).forEach((organization) => {
           const category = getCategory(organization.primaryCategory);
           const element = document.createElement("button");
           element.type = "button";
@@ -131,6 +135,11 @@ export function useMapLibreMap({
       updateMarkerSelection(element, slug === selectedSlug);
     });
   }, [selectedSlug]);
+
+  useEffect(() => {
+    if (!mapCenter || !mapRef.current) return;
+    mapRef.current.flyTo({ center: mapCenter, zoom: mapZoom ?? 13, duration: 800 });
+  }, [mapCenter, mapZoom]);
 
   return { error, isReady, mapElementRef };
 }

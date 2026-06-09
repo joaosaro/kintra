@@ -21,6 +21,7 @@ export type LocationVisibility = (typeof locationVisibilities)[number];
 export type SubmissionFormValues = {
   address: string;
   category: CategoryKey | null;
+  categories: string[];
   contactEmail: string;
   description: string;
   latitude: number | null;

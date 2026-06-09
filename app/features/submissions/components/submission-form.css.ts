@@ -92,6 +92,98 @@ globalStyle(`${fieldset} label`, {
   alignItems: "center",
   gap: 10,
 });
+
+export const fieldLabel = style({ fontWeight: 650 });
+
+export const combobox = style({ display: "grid", gap: 10 });
+
+export const chips = style({
+  display: "flex",
+  flexWrap: "wrap",
+  gap: 8,
+});
+
+export const chip = style({
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 6,
+  padding: "5px 10px 5px 12px",
+  background: "#f0f7ef",
+  border: `1px solid ${vars.color.positive}`,
+  borderRadius: vars.radius.round,
+  fontSize: 14,
+  fontWeight: 600,
+  color: vars.color.ink,
+});
+
+export const chipRemove = style({
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  width: 18,
+  height: 18,
+  border: 0,
+  background: "transparent",
+  cursor: "pointer",
+  fontSize: 16,
+  lineHeight: 1,
+  color: vars.color.muted,
+  padding: 0,
+  selectors: {
+    "&:hover": { color: vars.color.ink },
+  },
+});
+
+export const comboboxControl = style({ position: "relative" });
+
+export const comboboxInput = style({
+  width: "100%",
+  padding: "13px 14px",
+  border: `1px solid ${vars.color.lineStrong}`,
+  borderRadius: vars.radius.control,
+  background: "#fff",
+  color: vars.color.ink,
+  font: "inherit",
+  fontWeight: 450,
+});
+
+export const comboboxDropdown = style({
+  position: "absolute",
+  top: "calc(100% + 4px)",
+  left: 0,
+  right: 0,
+  zIndex: 20,
+  margin: 0,
+  padding: "6px 0",
+  listStyle: "none",
+  background: "#fff",
+  border: `1px solid ${vars.color.lineStrong}`,
+  borderRadius: vars.radius.control,
+  boxShadow: "0 4px 16px rgba(0,0,0,.10)",
+  maxHeight: 240,
+  overflowY: "auto",
+});
+
+export const comboboxOption = style({
+  display: "block",
+  width: "100%",
+  padding: "10px 16px",
+  border: 0,
+  background: "transparent",
+  textAlign: "left",
+  font: "inherit",
+  fontSize: 14,
+  cursor: "pointer",
+  color: vars.color.ink,
+  selectors: {
+    "&:hover": { background: "#f5f5f3" },
+  },
+});
+
+export const comboboxOptionCustom = style({
+  color: vars.color.muted,
+  fontStyle: "italic",
+});
 export const coordinates = style({
   display: "grid",
   gridTemplateColumns: "1fr 1fr",

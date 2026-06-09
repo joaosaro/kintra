@@ -1,11 +1,11 @@
-import { data, Link, redirect } from "react-router";
 import { useTranslation } from "react-i18next";
+import { data, Link, redirect } from "react-router";
 
-import type { Route } from "./+types/login";
 import { getSafeReturnPath } from "~/lib/auth/redirects";
 import { normalizeLocale, translate } from "~/lib/i18n";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
+import type { Route } from "./+types/login";
 import * as styles from "./login.css";
 
 const errorMessages = {
@@ -64,7 +64,11 @@ export default function Login({ loaderData }: Route.ComponentProps) {
   return (
     <main className={styles.page}>
       <section className={styles.card} aria-labelledby="login-title">
-        <Link className={styles.logo} to={localizedPath("/")} aria-label={t("Kintra home")}>
+        <Link
+          className={styles.logo}
+          to={localizedPath("/")}
+          aria-label={t("Kintra home")}
+        >
           <img src="/logo.svg" alt="Kintra" className={styles.logoImage} />
         </Link>
         <div className={styles.content}>
@@ -73,7 +77,9 @@ export default function Login({ loaderData }: Route.ComponentProps) {
             {t("Sign in to Kintra")}
           </h1>
           <p className={styles.description}>
-            {t("Use your Google account to save organizations and take part in local communities.")}
+            {t(
+              "Use your Google account to save organizations and take part in local communities.",
+            )}
           </p>
           {loaderData.errorMessage && (
             <p className={styles.error} role="alert">
@@ -90,7 +96,9 @@ export default function Login({ loaderData }: Route.ComponentProps) {
             {t("Continue with Google")}
           </a>
           <p className={styles.privacy}>
-            {t("Kintra receives your name, email, and profile photo from Google.")}
+            {t(
+              "Kintra receives your name, email, and profile photo from Google.",
+            )}
           </p>
           <Link className={styles.back} to={localizedPath("/")}>
             {t("Back to map")}

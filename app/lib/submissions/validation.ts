@@ -1,4 +1,5 @@
 import { categories } from "~/lib/organizations/fixtures";
+import type { CategoryKey } from "~/lib/organizations/types";
 import {
   locationVisibilities,
   type LocationVisibility,
@@ -19,11 +20,20 @@ export type SubmissionErrors = Partial<
   Record<keyof SubmissionFormValues | "evidence" | "location" | "form", string>
 >;
 
-type RawSubmissionForm = Record<keyof Omit<
-  SubmissionFormValues,
-  "category" | "latitude" | "locationVisibility" | "longitude" | "sourceUrl" | "supportingNote"
->, string> & {
-  category: string;
+type RawSubmissionForm = Record<
+  keyof Omit<
+    SubmissionFormValues,
+    | "category"
+    | "categories"
+    | "latitude"
+    | "locationVisibility"
+    | "longitude"
+    | "sourceUrl"
+    | "supportingNote"
+  >,
+  string
+> & {
+  categories: string[];
   latitude: string;
   locationVisibility: string;
   longitude: string;
@@ -59,9 +69,11 @@ function isEmail(value: string) {
 export function normalizeSubmissionForm(
   raw: RawSubmissionForm,
 ): SubmissionFormValues {
-  const category = categories.some((item) => item.key === raw.category)
-    ? (raw.category as SubmissionFormValues["category"])
-    : null;
+  const validKeys = new Set<string>(categories.map((c) => c.key));
+  const predefined = raw.categories.filter((k) => validKeys.has(k)) as CategoryKey[];
+  const custom = raw.categories.filter((k) => !validKeys.has(k) && k.trim().length > 0);
+  const category = predefined[0] ?? null;
+  const additionalCategories = [...predefined.slice(1), ...custom];
   const locationVisibility = locationVisibilities.includes(
     raw.locationVisibility as LocationVisibility,
   )
@@ -71,6 +83,7 @@ export function normalizeSubmissionForm(
   return {
     address: raw.address.trim(),
     category,
+    categories: additionalCategories,
     contactEmail: raw.contactEmail.trim(),
     description: raw.description.trim(),
     latitude: nullableNumber(raw.latitude),
@@ -89,7 +102,7 @@ export function submissionFormFromFormData(formData: FormData) {
   const value = (name: string) => String(formData.get(name) ?? "");
   return normalizeSubmissionForm({
     address: value("address"),
-    category: value("category"),
+    categories: formData.getAll("categories").map(String),
     contactEmail: value("contactEmail"),
     description: value("description"),
     latitude: value("latitude"),
@@ -159,9 +172,7 @@ export function validateSubmission(
 
   if (
     values.locationVisibility === "exact" &&
-    (!values.address ||
-      values.latitude === null ||
-      values.longitude === null)
+    (!values.address || values.latitude === null || values.longitude === null)
   ) {
     errors.location = "Exact locations require an address and coordinates.";
   }
