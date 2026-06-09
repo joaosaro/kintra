@@ -12,7 +12,12 @@ import * as styles from "./results-panel.css";
 function CategoryFilterChip({ category, onCategoryChange }: { category: CategoryKey | "all"; onCategoryChange: (value: CategoryKey | "all") => void }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
   const selectedCat = category !== "all" ? categories.find((c) => c.key === category) : null;
+  const filtered = categories.filter((c) => t(c.label).toLowerCase().includes(search.toLowerCase()));
+
+  const close = () => { setOpen(false); setSearch(""); };
+
   return (
     <div className={styles.filterChipWrap}>
       {selectedCat ? (
@@ -31,18 +36,28 @@ function CategoryFilterChip({ category, onCategoryChange }: { category: Category
       )}
       {open && (
         <>
-          <div className={styles.popoverBackdrop} onClick={() => setOpen(false)} />
+          <div className={styles.popoverBackdrop} onClick={close} />
           <div className={styles.popover} role="listbox">
-            {categories.map((item) => (
-              <button
-                key={item.key}
-                type="button"
-                className={styles.popoverOption}
-                onClick={() => { onCategoryChange(item.key); setOpen(false); }}
-              >
-                {t(item.label)}
-              </button>
-            ))}
+            <input
+              type="search"
+              className={styles.popoverSearch}
+              placeholder={t("Search categories...")}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              autoFocus
+            />
+            <div className={styles.popoverList}>
+              {filtered.map((item) => (
+                <button
+                  key={item.key}
+                  type="button"
+                  className={styles.popoverOption}
+                  onClick={() => { onCategoryChange(item.key); close(); }}
+                >
+                  {t(item.label)}
+                </button>
+              ))}
+            </div>
           </div>
         </>
       )}

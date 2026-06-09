@@ -132,6 +132,7 @@ const pt = {
   "Save": "Guardar",
   "Save draft": "Guardar rascunho",
   "Saved": "Guardados",
+  "Search categories...": "Pesquisar categorias...",
   "Search or add a category...": "Pesquisar ou adicionar uma categoria...",
   "Search organizations": "Pesquisar organizações",
   "Search places, initiatives...": "Pesquisar espaços, iniciativas...",

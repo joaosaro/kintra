@@ -74,12 +74,30 @@ export const popover = style({
   top: "calc(100% + 6px)",
   left: 0,
   zIndex: 10,
-  minWidth: 180,
-  padding: "6px 0",
+  minWidth: 200,
   background: "#fff",
   border: `1px solid ${vars.color.lineStrong}`,
   borderRadius: vars.radius.control,
   boxShadow: "0 4px 16px rgba(0,0,0,.10)",
+  overflow: "hidden",
+});
+
+export const popoverSearch = style({
+  display: "block",
+  width: "100%",
+  padding: "10px 14px",
+  border: 0,
+  borderBottom: `1px solid ${vars.color.line}`,
+  background: "transparent",
+  font: "inherit",
+  fontSize: 13,
+  color: vars.color.ink,
+  outline: "none",
+  boxSizing: "border-box",
+});
+
+export const popoverList = style({
+  padding: "4px 0",
 });
 
 export const popoverOption = style({

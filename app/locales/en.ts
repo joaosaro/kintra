@@ -133,6 +133,7 @@ const en = {
   "Save": "Save",
   "Save draft": "Save draft",
   "Saved": "Saved",
+  "Search categories...": "Search categories...",
   "Search or add a category...": "Search or add a category...",
   "Search organizations": "Search organizations",
   "Search places, initiatives...": "Search places, initiatives...",
