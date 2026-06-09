@@ -1,0 +1,45 @@
+import { data } from "react-router";
+import type { Route } from "./+types/submissions.$id";
+import { SubmissionDetail } from "~/features/submissions/components/submission-detail";
+import { requireUser } from "~/lib/auth/require-user.server";
+import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
+import {
+  getSubmission,
+  getSubmissionPhotos,
+} from "~/lib/submissions/submissions.server";
+
+export function meta({ data: loaderData }: Route.MetaArgs) {
+  return [
+    {
+      title: loaderData?.submission.name
+        ? `${loaderData.submission.name} submission - Kintra`
+        : "Submission - Kintra",
+    },
+  ];
+}
+
+export async function loader({ params, request }: Route.LoaderArgs) {
+  const locale = normalizeLocale(params.language) ?? "pt";
+  const path = localizePath(locale, `/submissions/${params.id}`);
+  const { headers, supabase, user } = await requireUser(request, path);
+  const submission = await getSubmission(supabase, user.id, params.id);
+  if (!submission) throw new Response("Not found", { headers, status: 404 });
+  const photos = await getSubmissionPhotos(supabase, submission.id, true);
+  const search = new URL(request.url).searchParams;
+  const message = search.has("submitted")
+    ? translate(locale, "Your submission is now under review.")
+    : search.has("saved")
+      ? translate(locale, "Your draft has been saved.")
+      : null;
+  return data({ message, photos, submission }, { headers });
+}
+
+export default function Submission({ loaderData }: Route.ComponentProps) {
+  return (
+    <SubmissionDetail
+      message={loaderData.message}
+      photos={loaderData.photos}
+      submission={loaderData.submission}
+    />
+  );
+}

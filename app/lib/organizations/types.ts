@@ -10,7 +10,7 @@ export type CategoryKey =
 
 export type Category = {
   key: CategoryKey;
-  label: string;
+  label: keyof typeof import("~/locales/en").default;
   tone: string;
   text: string;
 };
@@ -23,14 +23,15 @@ export type OrganizationSummary = {
   neighborhood: string;
   city: string;
   shortDescription: string;
+  distanceLabel?: string;
   location: { latitude: number; longitude: number } | null;
 };
 
 export type OrganizationDetail = OrganizationSummary & {
   acronym: string;
   description: string;
-  activityLabel: string;
-  hoursLabel: string;
+  activityLabel?: string;
+  hoursLabel?: string;
   address: string;
   postalCode: string;
   websiteUrl: string;
@@ -58,6 +59,11 @@ export type OrganizationDetail = OrganizationSummary & {
     category: CategoryKey;
     categoryLabel: string;
     neighborhood: string;
+    distanceLabel?: string;
   }>;
 };
 
+export type OrganizationFilters = {
+  query?: string;
+  category?: CategoryKey | "all";
+};

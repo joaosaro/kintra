@@ -1,0 +1,54 @@
+import type { CategoryKey } from "~/lib/organizations/types";
+
+export const submissionStatuses = [
+  "draft",
+  "pending_review",
+  "approved",
+  "rejected",
+  "archived",
+] as const;
+
+export type SubmissionStatus = (typeof submissionStatuses)[number];
+
+export const locationVisibilities = [
+  "exact",
+  "approximate",
+  "neighborhood_only",
+] as const;
+
+export type LocationVisibility = (typeof locationVisibilities)[number];
+
+export type SubmissionFormValues = {
+  address: string;
+  category: CategoryKey | null;
+  contactEmail: string;
+  description: string;
+  latitude: number | null;
+  locationVisibility: LocationVisibility | null;
+  longitude: number | null;
+  name: string;
+  neighborhood: string;
+  sourceUrl: string | null;
+  submitterRelationship: string;
+  supportingNote: string | null;
+  websiteUrl: string;
+};
+
+export type SubmissionRecord = SubmissionFormValues & {
+  createdAt: string;
+  id: string;
+  status: SubmissionStatus;
+  submittedAt: string | null;
+  submitterId: string;
+  updatedAt: string;
+};
+
+export type SubmissionPhoto = {
+  byteSize: number;
+  id: string;
+  mimeType: string;
+  objectPath: string;
+  originalName: string;
+  signedUrl?: string;
+  sortOrder: number;
+};

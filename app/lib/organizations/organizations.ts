@@ -1,27 +1,106 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { OrganizationDetail, OrganizationSummary } from "./types";
+import type {
+  CategoryKey,
+  OrganizationDetail,
+  OrganizationFilters,
+  OrganizationSummary,
+} from "./types";
 
-export async function listOrganizations(supabase: SupabaseClient): Promise<OrganizationSummary[]> {
-  const { data, error } = await supabase
-    .from("organizations")
-    .select("slug, name, primary_category, categories, neighborhood, city, short_description, latitude, longitude")
-    .order("name");
+const summaryFields = `
+  slug,
+  name,
+  primary_category,
+  categories,
+  neighborhood,
+  city,
+  short_description,
+  latitude,
+  longitude
+`;
 
-  if (error) throw error;
+const detailFields = `
+  ${summaryFields},
+  acronym,
+  description,
+  activity_label,
+  hours_label,
+  address,
+  postal_code,
+  website_url,
+  email,
+  phone,
+  tags,
+  quote,
+  activities,
+  support_options,
+  recommendations
+`;
 
-  return (data ?? []).map((row) => ({
-    slug: row.slug,
-    name: row.name,
-    primaryCategory: row.primary_category,
-    categories: row.categories,
-    neighborhood: row.neighborhood,
-    city: row.city,
-    shortDescription: row.short_description,
+type DatabaseRow = Record<string, unknown>;
+
+function mapSummary(row: DatabaseRow): OrganizationSummary {
+  return {
+    slug: String(row.slug),
+    name: String(row.name),
+    primaryCategory: row.primary_category as CategoryKey,
+    categories: (row.categories as string[]) ?? [],
+    neighborhood: String(row.neighborhood ?? ""),
+    city: String(row.city ?? ""),
+    shortDescription: String(row.short_description ?? ""),
     location:
       row.latitude != null && row.longitude != null
-        ? { latitude: row.latitude, longitude: row.longitude }
+        ? { latitude: Number(row.latitude), longitude: Number(row.longitude) }
         : null,
-  }));
+  };
+}
+
+function mapDetail(row: DatabaseRow): OrganizationDetail {
+  return {
+    ...mapSummary(row),
+    acronym: String(row.acronym ?? ""),
+    description: String(row.description ?? ""),
+    activityLabel: row.activity_label ? String(row.activity_label) : undefined,
+    hoursLabel: row.hours_label ? String(row.hours_label) : undefined,
+    address: String(row.address ?? ""),
+    postalCode: String(row.postal_code ?? ""),
+    websiteUrl: String(row.website_url ?? ""),
+    email: String(row.email ?? ""),
+    phone: String(row.phone ?? ""),
+    tags: (row.tags as string[]) ?? [],
+    quote: String(row.quote ?? ""),
+    activities: (row.activities as OrganizationDetail["activities"]) ?? [],
+    supportOptions:
+      (row.support_options as OrganizationDetail["supportOptions"]) ?? [],
+    recommendations:
+      (row.recommendations as OrganizationDetail["recommendations"]) ?? [],
+  };
+}
+
+export async function listOrganizations(
+  supabase: SupabaseClient,
+  filters: OrganizationFilters = {},
+): Promise<OrganizationSummary[]> {
+  let query = supabase.from("organizations").select(summaryFields);
+
+  if (filters.category && filters.category !== "all") {
+    query = query.eq("primary_category", filters.category);
+  }
+
+  const search = filters.query?.trim();
+  if (search) {
+    query = query.or(
+      [
+        `name.ilike.%${search}%`,
+        `neighborhood.ilike.%${search}%`,
+        `short_description.ilike.%${search}%`,
+      ].join(","),
+    );
+  }
+
+  const { data, error } = await query.order("name");
+
+  if (error) throw new Error(`Unable to load organizations: ${error.message}`);
+  return (data ?? []).map((row) => mapSummary(row as DatabaseRow));
 }
 
 export async function getOrganizationBySlug(
@@ -30,37 +109,10 @@ export async function getOrganizationBySlug(
 ): Promise<OrganizationDetail | null> {
   const { data, error } = await supabase
     .from("organizations")
-    .select("*")
+    .select(detailFields)
     .eq("slug", slug)
-    .single();
+    .maybeSingle();
 
-  if (error || !data) return null;
-
-  return {
-    slug: data.slug,
-    name: data.name,
-    acronym: data.acronym ?? "",
-    primaryCategory: data.primary_category,
-    categories: data.categories,
-    neighborhood: data.neighborhood,
-    city: data.city,
-    shortDescription: data.short_description,
-    description: data.description,
-    activityLabel: data.activity_label ?? "",
-    hoursLabel: data.hours_label ?? "",
-    address: data.address,
-    postalCode: data.postal_code,
-    websiteUrl: data.website_url ?? "",
-    email: data.email ?? "",
-    phone: data.phone ?? "",
-    location:
-      data.latitude != null && data.longitude != null
-        ? { latitude: data.latitude, longitude: data.longitude }
-        : null,
-    tags: data.tags,
-    quote: data.quote ?? "",
-    activities: data.activities ?? [],
-    supportOptions: data.support_options ?? [],
-    recommendations: data.recommendations ?? [],
-  };
+  if (error) throw new Error("Unable to load organization.");
+  return data ? mapDetail(data as DatabaseRow) : null;
 }

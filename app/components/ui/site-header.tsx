@@ -1,21 +1,286 @@
-import { Link } from "react-router";
+import { useEffect, useId, useState } from "react";
+import { Form, Link, useLocation, useRouteLoaderData } from "react-router";
+import { useTranslation } from "react-i18next";
 import { Icon } from "~/components/icons";
+import type { AuthUser } from "~/lib/auth/user";
+import { localeLabels, localizePath, unlocalizePath } from "~/lib/i18n";
+import { useLocale, useLocalizedPath } from "~/lib/i18n-react";
 import * as styles from "./site-header.css";
 
+function UserAvatar({ user }: { user: AuthUser }) {
+  return user.avatarUrl ? (
+    <img
+      className={styles.avatarImage}
+      src={user.avatarUrl}
+      alt=""
+      referrerPolicy="no-referrer"
+    />
+  ) : (
+    <span className={styles.avatarFallback} aria-hidden="true">
+      {user.name.slice(0, 1).toUpperCase()}
+    </span>
+  );
+}
+
 export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
+  const { t } = useTranslation();
+  const locale = useLocale();
+  const localizedPath = useLocalizedPath();
+  const location = useLocation();
+  const rootData = useRouteLoaderData("root") as
+    | { user: AuthUser | null }
+    | undefined;
+  const user = rootData?.user ?? null;
+  const [menuOpen, setMenuOpen] = useState(false);
+  const drawerId = useId();
+  const routePath = unlocalizePath(location.pathname);
+  const returnPath = `${location.pathname}${location.search}`;
+  const loginSearch = new URLSearchParams({ next: returnPath });
+  const loginPath = `${localizedPath("/login")}?${loginSearch.toString()}`;
+  const submissionPath = user
+    ? localizedPath("/submissions/new")
+    : `${localizedPath("/login")}?next=${encodeURIComponent(
+        localizedPath("/submissions/new"),
+      )}`;
+  const mapCurrent = routePath === "/";
+  const contributeCurrent = routePath === "/submissions/new";
+  const profileCurrent = routePath === "/profile";
+  const submissionsCurrent =
+    routePath === "/submissions" || routePath.startsWith("/submissions/");
+  const localeSwitchPath = (nextLocale: "en" | "pt") => {
+    const next = `${localizePath(nextLocale, routePath)}${location.search}`;
+    return `/locale/${nextLocale}?next=${encodeURIComponent(next)}`;
+  };
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [menuOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <header className={styles.header}>
-      <Link className={styles.logo} to="/" aria-label="Kintra home">KINTRA</Link>
-      <p className={styles.tagline}>
-        {mode === "discovery" ? "Local communities and initiatives." : "Explore Lisbon's social fabric."}
-      </p>
-      <nav className={styles.nav} aria-label="Main navigation">
-        <Link className={styles.secondary} to="/">Map</Link>
-        <a className={styles.secondary} href="#about">About</a>
-        <a className={styles.secondary} href="#organizations">For organizations</a>
-        <a className={styles.saved} href="#saved"><Icon className={styles.icon} name="bookmark" />Saved</a>
-        <button className={styles.avatar} type="button" aria-label="Account">K</button>
+      <div className={styles.brand}>
+        <Link
+          className={styles.logo}
+          to={localizedPath("/")}
+          aria-label={t("Kintra home")}
+        >
+          KINTRA
+        </Link>
+        <p className={styles.tagline}>
+          {mode === "discovery"
+            ? t("Local communities and initiatives.")
+            : t("Explore Lisbon's social fabric.")}
+        </p>
+      </div>
+
+      <nav className={styles.desktopNav} aria-label={t("Main navigation")}>
+        <Link
+          className={styles.secondary}
+          to={localizedPath("/")}
+          aria-current={mapCurrent ? "page" : undefined}
+        >
+          {t("Map")}
+        </Link>
+        <a className={styles.secondary} href="#about">
+          {t("About")}
+        </a>
+        <a className={styles.saved} href="#saved">
+          <Icon className={styles.icon} name="bookmark" />
+          {t("Saved")}
+        </a>
+        <Link
+          className={styles.contribute}
+          to={submissionPath}
+          aria-current={contributeCurrent ? "page" : undefined}
+        >
+          {t("Contribute")}
+        </Link>
+        {user ? (
+          <details className={styles.account}>
+            <summary className={styles.accountSummary}>
+              <UserAvatar user={user} />
+              <span className={styles.accountName}>{user.name}</span>
+            </summary>
+            <div className={styles.accountMenu}>
+              <div className={styles.accountIdentity}>
+                <strong>{user.name}</strong>
+                <span className={styles.accountEmail}>{user.email}</span>
+              </div>
+              <Link
+                className={styles.accountLink}
+                to={localizedPath("/profile")}
+                aria-current={profileCurrent ? "page" : undefined}
+              >
+                {t("View profile")}
+              </Link>
+              <Link
+                className={styles.accountLink}
+                to={localizedPath("/submissions")}
+                aria-current={submissionsCurrent ? "page" : undefined}
+              >
+                {t("My submissions")}
+              </Link>
+              <Form action="/logout" method="post">
+                <button className={styles.signOut} type="submit">
+                  {t("Sign out")}
+                </button>
+              </Form>
+            </div>
+          </details>
+        ) : (
+          <Link className={styles.signIn} to={loginPath}>
+            {t("Sign in")}
+          </Link>
+        )}
+        <div className={styles.language} aria-label={t("Language")}>
+          {(["pt", "en"] as const).map((supportedLocale) => (
+            <Link
+              aria-current={locale === supportedLocale ? "true" : undefined}
+              key={supportedLocale}
+              to={localeSwitchPath(supportedLocale)}
+            >
+              {localeLabels[supportedLocale]}
+            </Link>
+          ))}
+        </div>
       </nav>
+
+      <button
+        className={styles.menuButton}
+        type="button"
+        aria-expanded={menuOpen}
+        aria-controls={drawerId}
+        onClick={() => setMenuOpen(true)}
+      >
+        <span aria-hidden="true" className={styles.menuIcon}>
+          <i />
+          <i />
+        </span>
+        {t("Menu")}
+      </button>
+
+      {menuOpen && (
+        <div className={styles.mobileLayer}>
+          <button
+            className={styles.backdrop}
+            type="button"
+            aria-label={t("Dismiss mobile navigation")}
+            onClick={closeMenu}
+          />
+          <section
+            className={styles.drawer}
+            id={drawerId}
+            role="dialog"
+            aria-modal="true"
+            aria-label={t("Mobile navigation")}
+          >
+            <div className={styles.drawerHeader}>
+              <span className={styles.drawerLogo}>KINTRA</span>
+              <button
+                className={styles.closeButton}
+                type="button"
+                aria-label={t("Close menu")}
+                onClick={closeMenu}
+              >
+                {t("Close")}
+              </button>
+            </div>
+
+            <nav className={styles.mobileNav} aria-label={t("Mobile menu")}>
+              <Link
+                to={localizedPath("/")}
+                aria-current={mapCurrent ? "page" : undefined}
+                onClick={closeMenu}
+              >
+                {t("Map")}
+              </Link>
+              <a href="#about" onClick={closeMenu}>
+                {t("About")}
+              </a>
+              <a href="#saved" onClick={closeMenu}>
+                <Icon className={styles.icon} name="bookmark" />
+                {t("Saved")}
+              </a>
+              <Link
+                className={styles.mobileContribute}
+                to={submissionPath}
+                aria-current={contributeCurrent ? "page" : undefined}
+                onClick={closeMenu}
+              >
+                {t("Contribute")}
+              </Link>
+            </nav>
+
+            <div className={styles.mobileAccount}>
+              {user ? (
+                <>
+                  <div className={styles.mobileIdentity}>
+                    <UserAvatar user={user} />
+                    <div>
+                      <strong>{user.name}</strong>
+                      <span>{user.email}</span>
+                    </div>
+                  </div>
+                  <Link
+                    to={localizedPath("/profile")}
+                    aria-current={profileCurrent ? "page" : undefined}
+                    onClick={closeMenu}
+                  >
+                    {t("View profile")}
+                  </Link>
+                  <Link
+                    to={localizedPath("/submissions")}
+                    aria-current={submissionsCurrent ? "page" : undefined}
+                    onClick={closeMenu}
+                  >
+                    {t("My submissions")}
+                  </Link>
+                  <Form action="/logout" method="post">
+                    <button type="submit">{t("Sign out")}</button>
+                  </Form>
+                </>
+              ) : (
+                <Link
+                  className={styles.mobileSignIn}
+                  to={loginPath}
+                  onClick={closeMenu}
+                >
+                  {t("Sign in")}
+                </Link>
+              )}
+              <div className={styles.mobileLanguage}>
+                <span>{t("Language")}</span>
+                {(["pt", "en"] as const).map((supportedLocale) => (
+                  <Link
+                    aria-current={
+                      locale === supportedLocale ? "true" : undefined
+                    }
+                    key={supportedLocale}
+                    to={localeSwitchPath(supportedLocale)}
+                    onClick={closeMenu}
+                  >
+                    {localeLabels[supportedLocale]}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        </div>
+      )}
     </header>
   );
 }
