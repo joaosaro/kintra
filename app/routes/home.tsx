@@ -20,12 +20,22 @@ export function meta({ loaderData }: Route.MetaArgs) {
 
 export async function loader({ params, request }: Route.LoaderArgs) {
   const { supabase } = createSupabaseServerClient(request);
+  const [{ data: { user } }, organizations] = await Promise.all([
+    supabase.auth.getUser(),
+    listOrganizations(supabase),
+  ]);
   return {
-    locale: normalizeLocale(params.locale) ?? "pt",
-    organizations: await listOrganizations(supabase),
+    locale: normalizeLocale(params.language) ?? "pt",
+    organizations,
+    isAuthenticated: !!user,
   };
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-  return <DiscoveryShell organizations={loaderData.organizations} />;
+  return (
+    <DiscoveryShell
+      organizations={loaderData.organizations}
+      isAuthenticated={loaderData.isAuthenticated}
+    />
+  );
 }

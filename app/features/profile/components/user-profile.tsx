@@ -1,12 +1,7 @@
+import { useTranslation } from "react-i18next";
 import { SiteHeader } from "~/components/ui/site-header";
 import type { AppRole } from "~/lib/auth/user";
 import * as styles from "./user-profile.css";
-
-const roleLabels: Record<AppRole, string> = {
-  admin: "Admin",
-  curator: "Curator",
-  member: "Member",
-};
 
 type UserProfileProps = {
   profile: {
@@ -17,30 +12,31 @@ type UserProfileProps = {
 };
 
 export function UserProfile({ profile }: UserProfileProps) {
+  const { t } = useTranslation();
   return (
     <div className={styles.page}>
       <SiteHeader mode="profile" />
       <main className={styles.main}>
         <header className={styles.intro}>
-          <p className={styles.eyebrow}>Your account</p>
-          <h1 className={styles.title}>Profile</h1>
+          <p className={styles.eyebrow}>{t("Your account")}</p>
+          <h1 className={styles.title}>{t("Profile")}</h1>
           <p className={styles.description}>
-            Your account information is read-only for now.
+            {t("Your account information is read-only for now.")}
           </p>
         </header>
 
         <dl className={styles.details}>
           <div className={styles.row}>
-            <dt className={styles.label}>Name</dt>
+            <dt className={styles.label}>{t("Name")}</dt>
             <dd className={styles.value}>{profile.name}</dd>
           </div>
           <div className={styles.row}>
-            <dt className={styles.label}>Email</dt>
+            <dt className={styles.label}>{t("Email")}</dt>
             <dd className={styles.value}>{profile.email}</dd>
           </div>
           <div className={styles.row}>
-            <dt className={styles.label}>Role</dt>
-            <dd className={styles.value}>{roleLabels[profile.role]}</dd>
+            <dt className={styles.label}>{t("Role")}</dt>
+            <dd className={styles.value}>{t(profile.role === "admin" ? "Admin" : profile.role === "curator" ? "Curator" : "Member")}</dd>
           </div>
         </dl>
       </main>

@@ -47,10 +47,10 @@ function mapSummary(row: DatabaseRow): OrganizationSummary {
     neighborhood: String(row.neighborhood ?? ""),
     city: String(row.city ?? ""),
     shortDescription: String(row.short_description ?? ""),
-    location: {
-      latitude: Number(row.latitude),
-      longitude: Number(row.longitude),
-    },
+    location:
+      row.latitude != null && row.longitude != null
+        ? { latitude: Number(row.latitude), longitude: Number(row.longitude) }
+        : null,
   };
 }
 

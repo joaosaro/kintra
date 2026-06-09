@@ -7,10 +7,10 @@ import {
 } from "@react-router/dev/routes";
 
 export default [
-  index("routes/index-redirect.ts"),
+  index("routes/root-redirect.ts"),
   route("locale/:locale", "routes/locale.ts"),
-  layout("routes/locale-layout.tsx", [
-    ...prefix(":locale", [
+  layout("routes/language-layout.tsx", [
+    ...prefix(":language", [
       index("routes/home.tsx"),
       route("organizations/:slug", "routes/organizations.$slug.tsx"),
       route("profile", "routes/profile.tsx"),
@@ -37,6 +37,9 @@ export default [
   }),
   route("submissions/:id/edit", "routes/legacy-redirect.ts", {
     id: "legacy-submission-edit",
+  }),
+  route("submissions/:id/delete", "routes/legacy-redirect.ts", {
+    id: "legacy-submission-delete",
   }),
   route("login", "routes/legacy-redirect.ts", { id: "legacy-login" }),
   route("auth/google", "routes/auth.google.ts"),

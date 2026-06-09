@@ -19,7 +19,7 @@ export function meta({ data: loaderData }: Route.MetaArgs) {
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {
-  const locale = normalizeLocale(params.locale) ?? "pt";
+  const locale = normalizeLocale(params.language) ?? "pt";
   const path = localizePath(locale, `/submissions/${params.id}`);
   const { headers, supabase, user } = await requireUser(request, path);
   const submission = await getSubmission(supabase, user.id, params.id);

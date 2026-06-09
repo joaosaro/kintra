@@ -2,19 +2,20 @@ import { data } from "react-router";
 import type { Route } from "./+types/submissions.$id.edit";
 import { SubmissionForm } from "~/features/submissions/components/submission-form";
 import { requireUser } from "~/lib/auth/require-user.server";
-import { localizePath, normalizeLocale } from "~/lib/i18n";
+import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
 import { handleSubmissionAction } from "~/lib/submissions/action.server";
 import {
   getSubmission,
   getSubmissionPhotos,
 } from "~/lib/submissions/submissions.server";
 
-export function meta() {
-  return [{ title: "Edit submission - Kintra" }];
+export function meta({ loaderData }: Route.MetaArgs) {
+  const locale = normalizeLocale(loaderData?.locale) ?? "pt";
+  return [{ title: translate(locale, "Edit submission - Kintra") }];
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {
-  const locale = normalizeLocale(params.locale) ?? "pt";
+  const locale = normalizeLocale(params.language) ?? "pt";
   const path = localizePath(locale, `/submissions/${params.id}/edit`);
   const { headers, supabase, user } = await requireUser(request, path);
   const submission = await getSubmission(supabase, user.id, params.id);
@@ -27,11 +28,11 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   }
   const photos = await getSubmissionPhotos(supabase, submission.id, true);
   const errorMessage = new URL(request.url).searchParams.get("error");
-  return data({ errorMessage, photos, submission }, { headers });
+  return data({ errorMessage, locale, photos, submission }, { headers });
 }
 
 export async function action({ params, request }: Route.ActionArgs) {
-  const locale = normalizeLocale(params.locale) ?? "pt";
+  const locale = normalizeLocale(params.language) ?? "pt";
   const path = localizePath(locale, `/submissions/${params.id}/edit`);
   const { headers, supabase, user } = await requireUser(request, path);
   try {
@@ -47,7 +48,7 @@ export async function action({ params, request }: Route.ActionArgs) {
     if (error instanceof Response) throw error;
     return data(
       {
-        errors: { form: "We could not save your draft. Please try again." },
+        errors: { form: translate(locale, "We could not save your draft. Please try again.") },
         values: undefined,
       },
       { headers, status: 500 },

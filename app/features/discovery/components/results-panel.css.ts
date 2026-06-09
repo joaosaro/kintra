@@ -95,3 +95,27 @@ export const save = style({
   background: "transparent",
 });
 globalStyle(`${save} svg`, { width: 18 });
+
+export const empty = style({
+  padding: "48px 28px",
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  gap: 10,
+  textAlign: "center",
+  color: vars.color.muted,
+});
+globalStyle(`${empty} svg`, { width: 28, opacity: 0.4, marginBottom: 4 });
+globalStyle(`${empty} p`, { margin: 0, lineHeight: 1.5 });
+
+export const emptyAction = style({
+  marginTop: 12,
+  display: "inline-block",
+  padding: "10px 22px",
+  background: vars.color.ink,
+  color: vars.color.paper,
+  borderRadius: vars.radius.round,
+  textDecoration: "none",
+  fontSize: 14,
+  fontWeight: 600,
+});

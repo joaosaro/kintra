@@ -14,7 +14,7 @@ export async function action({ params, request }: Route.ActionArgs) {
       status: 405,
     });
   }
-  const locale = normalizeLocale(params.locale) ?? "pt";
+  const locale = normalizeLocale(params.language) ?? "pt";
   const path = localizePath(locale, `/submissions/${params.id}`);
   const { headers, supabase, user } = await requireUser(request, path);
   const submission = await getSubmission(supabase, user.id, params.id);

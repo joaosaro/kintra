@@ -1,4 +1,4 @@
-import type { Category } from "./types";
+import type { Category, CategoryKey } from "./types";
 
 export const categories: Category[] = [
   { key: "food", label: "Food", tone: "#c4dfb5", text: "#3e7c38" },
@@ -11,5 +11,5 @@ export const categories: Category[] = [
   { key: "other", label: "Other", tone: "#c9bdcd", text: "#625867" },
 ];
 
-export const getCategory = (key: import("./types").OrganizationDetail["primaryCategory"]) =>
+export const getCategory = (key: CategoryKey) =>
   categories.find((category) => category.key === key) ?? categories[7];

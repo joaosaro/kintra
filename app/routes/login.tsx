@@ -29,7 +29,7 @@ export function meta({ loaderData }: Route.MetaArgs) {
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {
-  const locale = normalizeLocale(params.locale) ?? "pt";
+  const locale = normalizeLocale(params.language) ?? "pt";
   const requestUrl = new URL(request.url);
   const next = getSafeReturnPath(requestUrl.searchParams.get("next"));
   const { headers, supabase } = createSupabaseServerClient(request);

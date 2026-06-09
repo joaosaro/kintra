@@ -22,7 +22,7 @@ describe("DiscoveryShell", () => {
     const Stub = createRoutesStub([
       {
         path: "/",
-        Component: () => <DiscoveryShell organizations={organizationTestFixtures} />,
+        Component: () => <DiscoveryShell organizations={organizationTestFixtures} isAuthenticated={false} />,
       },
     ]);
 
@@ -49,7 +49,7 @@ describe("DiscoveryShell", () => {
       {
         path: "/",
         Component: () => (
-          <DiscoveryShell organizations={organizationTestFixtures} />
+          <DiscoveryShell organizations={organizationTestFixtures} isAuthenticated={false} />
         ),
       },
     ]);

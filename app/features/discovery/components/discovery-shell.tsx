@@ -5,7 +5,7 @@ import { DiscoveryMap } from "./discovery-map";
 import { ResultsPanel } from "./results-panel";
 import * as styles from "./discovery-shell.css";
 
-export function DiscoveryShell({ organizations }: { organizations: OrganizationSummary[] }) {
+export function DiscoveryShell({ organizations, isAuthenticated }: { organizations: OrganizationSummary[]; isAuthenticated: boolean }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryKey | "all">("all");
   const [selectedSlug, setSelectedSlug] = useState<string | null>(organizations[0]?.slug ?? null);
@@ -24,7 +24,7 @@ export function DiscoveryShell({ organizations }: { organizations: OrganizationS
   return <main className={styles.page}>
     <SiteHeader mode="discovery" />
     <div className={styles.shell}>
-      <ResultsPanel organizations={filtered} query={query} category={category} onQueryChange={setQuery} onCategoryChange={setCategory} onSelect={setSelectedSlug} />
+      <ResultsPanel organizations={filtered} query={query} category={category} onQueryChange={setQuery} onCategoryChange={setCategory} onSelect={setSelectedSlug} isAuthenticated={isAuthenticated} />
       <DiscoveryMap organizations={organizations} selectedOrganization={selected} onSelect={setSelectedSlug} />
     </div>
   </main>;

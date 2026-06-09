@@ -1,14 +1,14 @@
-import type { Route } from "./+types/organizations.$slug";
 import { OrganizationProfile } from "~/features/organizations/components/organization-profile";
 import { normalizeLocale, translate } from "~/lib/i18n";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 import { getOrganizationBySlug } from "~/lib/organizations/organizations";
+import type { Route } from "./+types/organizations.$slug";
 
 export async function loader({ params, request }: Route.LoaderArgs) {
   const { supabase } = createSupabaseServerClient(request);
   const organization = await getOrganizationBySlug(supabase, params.slug);
   if (!organization) throw new Response("Organization not found", { status: 404 });
-  return { locale: normalizeLocale(params.locale) ?? "pt", organization };
+  return { locale: normalizeLocale(params.language) ?? "pt", organization };
 }
 
 export function meta({ loaderData }: Route.MetaArgs) {
@@ -19,6 +19,8 @@ export function meta({ loaderData }: Route.MetaArgs) {
   ];
 }
 
-export default function OrganizationRoute({ loaderData }: Route.ComponentProps) {
+export default function OrganizationRoute({
+  loaderData,
+}: Route.ComponentProps) {
   return <OrganizationProfile organization={loaderData.organization} />;
 }

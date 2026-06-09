@@ -24,10 +24,7 @@ export type OrganizationSummary = {
   city: string;
   shortDescription: string;
   distanceLabel?: string;
-  location: {
-    latitude: number;
-    longitude: number;
-  };
+  location: { latitude: number; longitude: number } | null;
 };
 
 export type OrganizationDetail = OrganizationSummary & {
@@ -62,7 +59,7 @@ export type OrganizationDetail = OrganizationSummary & {
     category: CategoryKey;
     categoryLabel: string;
     neighborhood: string;
-    distanceLabel: string;
+    distanceLabel?: string;
   }>;
 };
 

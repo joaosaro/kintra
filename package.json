@@ -15,14 +15,18 @@
     "@react-router/serve": "^7.17.0",
     "@supabase/ssr": "^0.10.3",
     "@supabase/supabase-js": "^2.108.0",
+    "@types/topojson-client": "^3.1.5",
     "@vanilla-extract/css": "^1.20.1",
     "i18next": "^26.3.1",
     "isbot": "^5.1.36",
+    "leaflet": "^1.9.4",
     "maplibre-gl": "^5.24.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-i18next": "^17.0.8",
-    "react-router": "^7.17.0"
+    "react-router": "^7.17.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   },
   "devDependencies": {
     "@react-router/dev": "^7.17.0",

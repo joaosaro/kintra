@@ -3,21 +3,22 @@ import { data, redirect } from "react-router";
 import type { Route } from "./+types/profile";
 import { UserProfile } from "~/features/profile/components/user-profile";
 import { isAppRole } from "~/lib/auth/user";
-import { localizePath, normalizeLocale } from "~/lib/i18n";
+import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
-export function meta() {
+export function meta({ loaderData }: Route.MetaArgs) {
+  const locale = normalizeLocale(loaderData?.locale) ?? "pt";
   return [
-    { title: "Profile - Kintra" },
+    { title: translate(locale, "Profile - Kintra") },
     {
       name: "description",
-      content: "View your Kintra account information.",
+      content: translate(locale, "View your Kintra account information."),
     },
   ];
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {
-  const locale = normalizeLocale(params?.locale) ?? "pt";
+  const locale = normalizeLocale(params.language) ?? "pt";
   const { headers, supabase } = createSupabaseServerClient(request);
   const {
     data: { user },
@@ -55,6 +56,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 
   return data(
     {
+      locale: normalizeLocale(params.language) ?? "pt",
       profile: {
         email: user.email ?? "",
         name: profileResult.data.display_name,
