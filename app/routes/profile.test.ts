@@ -56,7 +56,8 @@ function createLoaderClient({
 
 function loadProfile() {
   return loader({
-    request: new Request("https://kintra.example/profile"),
+    params: { locale: "pt" },
+    request: new Request("https://kintra.example/pt/profile"),
   } as never);
 }
 
@@ -75,7 +76,7 @@ describe("profile loader", () => {
     expect(response).toBeInstanceOf(Response);
     expect((response as Response).status).toBe(302);
     expect((response as Response).headers.get("Location")).toBe(
-      "/login?next=%2Fprofile",
+      "/pt/login?next=%2Fpt%2Fprofile",
     );
     expect((response as Response).headers.get("Set-Cookie")).toBe(
       "session=cleared",

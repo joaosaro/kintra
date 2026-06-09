@@ -1,6 +1,7 @@
 import { redirect } from "react-router";
 
 import type { Route } from "./+types/logout";
+import { localizePath, resolveRequestLocale } from "~/lib/i18n";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
 export async function action({ request }: Route.ActionArgs) {
@@ -14,7 +15,8 @@ export async function action({ request }: Route.ActionArgs) {
   const { headers, supabase } = createSupabaseServerClient(request);
   await supabase.auth.signOut();
 
-  return redirect("/", { headers });
+  const locale = await resolveRequestLocale(request);
+  return redirect(localizePath(locale, "/"), { headers });
 }
 
 export function loader() {

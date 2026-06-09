@@ -34,7 +34,7 @@ describe("requireUser", () => {
     expect(response).toBeInstanceOf(Response);
     expect((response as Response).status).toBe(302);
     expect((response as Response).headers.get("Location")).toBe(
-      "/login?next=%2Fsubmissions%2Fnew",
+      "/pt/login?next=%2Fsubmissions%2Fnew",
     );
     expect((response as Response).headers.get("Set-Cookie")).toBe(
       "session=cleared",

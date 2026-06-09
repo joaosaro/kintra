@@ -2,26 +2,33 @@ import { data } from "react-router";
 import type { Route } from "./+types/submissions.new";
 import { SubmissionForm } from "~/features/submissions/components/submission-form";
 import { requireUser } from "~/lib/auth/require-user.server";
+import { localizePath, normalizeLocale } from "~/lib/i18n";
 import { handleSubmissionAction } from "~/lib/submissions/action.server";
 
 export function meta() {
   return [{ title: "Submit a community group or initiative - Kintra" }];
 }
 
-export async function loader({ request }: Route.LoaderArgs) {
-  const { headers } = await requireUser(request, "/submissions/new");
+export async function loader({ params, request }: Route.LoaderArgs) {
+  const locale = normalizeLocale(params?.locale) ?? "pt";
+  const { headers } = await requireUser(
+    request,
+    localizePath(locale, "/submissions/new"),
+  );
   return data({}, { headers });
 }
 
-export async function action({ request }: Route.ActionArgs) {
+export async function action({ params, request }: Route.ActionArgs) {
+  const locale = normalizeLocale(params?.locale) ?? "pt";
   const { headers, supabase, user } = await requireUser(
     request,
-    "/submissions/new",
+    localizePath(locale, "/submissions/new"),
   );
   try {
     return await handleSubmissionAction({
       formData: await request.formData(),
       headers,
+      locale,
       supabase,
       user,
     });

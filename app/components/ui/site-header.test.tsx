@@ -21,7 +21,7 @@ describe("SiteHeader", () => {
     ).toBeVisible();
     expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute(
       "href",
-      "/login?next=%2F",
+      "/en/login?next=%2F",
     );
     expect(
       screen.getByRole("link", {
@@ -29,7 +29,7 @@ describe("SiteHeader", () => {
       }),
     ).toHaveAttribute(
       "href",
-      "/login?next=%2Fsubmissions%2Fnew",
+      "/en/login?next=%2Fen%2Fsubmissions%2Fnew",
     );
     expect(
       screen.queryByRole("link", { name: "For organizations" }),
@@ -61,15 +61,15 @@ describe("SiteHeader", () => {
 
     expect(
       await screen.findByRole("link", { name: "View profile" }),
-    ).toHaveAttribute("href", "/profile");
+    ).toHaveAttribute("href", "/en/profile");
     expect(
       screen.getByRole("link", { name: "My submissions" }),
-    ).toHaveAttribute("href", "/submissions");
+    ).toHaveAttribute("href", "/en/submissions");
     expect(
       screen.getByRole("link", {
         name: "Contribute",
       }),
-    ).toHaveAttribute("href", "/submissions/new");
+    ).toHaveAttribute("href", "/en/submissions/new");
     expect(screen.getByRole("button", { name: "Sign out" })).toBeInTheDocument();
   });
 

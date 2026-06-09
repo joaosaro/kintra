@@ -1,15 +1,44 @@
-import { type RouteConfig, index, route } from "@react-router/dev/routes";
+import {
+  type RouteConfig,
+  index,
+  layout,
+  prefix,
+  route,
+} from "@react-router/dev/routes";
 
 export default [
-  index("routes/home.tsx"),
-  route("organizations/:slug", "routes/organizations.$slug.tsx"),
-  route("profile", "routes/profile.tsx"),
-  route("submissions", "routes/submissions.tsx"),
-  route("submissions/new", "routes/submissions.new.tsx"),
-  route("submissions/:id", "routes/submissions.$id.tsx"),
-  route("submissions/:id/edit", "routes/submissions.$id.edit.tsx"),
-  route("submissions/:id/delete", "routes/submissions.$id.delete.tsx"),
-  route("login", "routes/login.tsx"),
+  index("routes/index-redirect.ts"),
+  route("locale/:locale", "routes/locale.ts"),
+  layout("routes/locale-layout.tsx", [
+    ...prefix(":locale", [
+      index("routes/home.tsx"),
+      route("organizations/:slug", "routes/organizations.$slug.tsx"),
+      route("profile", "routes/profile.tsx"),
+      route("submissions", "routes/submissions.tsx"),
+      route("submissions/new", "routes/submissions.new.tsx"),
+      route("submissions/:id", "routes/submissions.$id.tsx"),
+      route("submissions/:id/edit", "routes/submissions.$id.edit.tsx"),
+      route("submissions/:id/delete", "routes/submissions.$id.delete.tsx"),
+      route("login", "routes/login.tsx"),
+    ]),
+  ]),
+  route("organizations/:slug", "routes/legacy-redirect.ts", {
+    id: "legacy-organization",
+  }),
+  route("profile", "routes/legacy-redirect.ts", { id: "legacy-profile" }),
+  route("submissions", "routes/legacy-redirect.ts", {
+    id: "legacy-submissions",
+  }),
+  route("submissions/new", "routes/legacy-redirect.ts", {
+    id: "legacy-submission-new",
+  }),
+  route("submissions/:id", "routes/legacy-redirect.ts", {
+    id: "legacy-submission",
+  }),
+  route("submissions/:id/edit", "routes/legacy-redirect.ts", {
+    id: "legacy-submission-edit",
+  }),
+  route("login", "routes/legacy-redirect.ts", { id: "legacy-login" }),
   route("auth/google", "routes/auth.google.ts"),
   route("auth/callback", "routes/auth.callback.ts"),
   route("logout", "routes/logout.ts"),
