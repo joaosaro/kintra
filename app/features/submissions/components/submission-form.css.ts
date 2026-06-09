@@ -1,0 +1,157 @@
+import { globalStyle, style } from "@vanilla-extract/css";
+import { vars } from "~/styles/theme.css";
+
+export const page = style({ minHeight: "100vh", background: vars.color.paper });
+export const main = style({
+  width: "min(100% - 36px, 980px)",
+  margin: "0 auto",
+  padding: "clamp(48px, 7vw, 92px) 0 96px",
+});
+export const intro = style({ maxWidth: 760, marginBottom: 56 });
+export const eyebrow = style({
+  margin: "0 0 14px",
+  color: vars.color.positive,
+  fontSize: 13,
+  fontWeight: 750,
+  letterSpacing: ".12em",
+  textTransform: "uppercase",
+});
+export const title = style({
+  margin: 0,
+  fontSize: "clamp(42px, 7vw, 76px)",
+  fontWeight: 520,
+  letterSpacing: "-.055em",
+  lineHeight: 0.98,
+});
+export const description = style({
+  maxWidth: 610,
+  margin: "24px 0 0",
+  color: vars.color.muted,
+  fontSize: 18,
+  lineHeight: 1.65,
+});
+export const form = style({ display: "grid", gap: 0 });
+export const formError = style({
+  padding: 16,
+  border: "1px solid #b94f34",
+  color: "#8f341f",
+});
+export const section = style({
+  display: "grid",
+  gridTemplateColumns: "minmax(220px,.42fr) minmax(0,1fr)",
+  gap: 56,
+  padding: "42px 0",
+  borderTop: `1px solid ${vars.color.line}`,
+  "@media": {
+    "screen and (max-width: 720px)": {
+      gridTemplateColumns: "1fr",
+      gap: 24,
+    },
+  },
+});
+export const sectionHeading = style({
+  display: "grid",
+  gridTemplateColumns: "32px minmax(0,1fr)",
+  gap: 14,
+  alignContent: "start",
+});
+globalStyle(`${sectionHeading} > span`, {
+  color: vars.color.positive,
+  fontSize: 13,
+  fontWeight: 750,
+});
+globalStyle(`${sectionHeading} h2`, { margin: 0, fontSize: 22 });
+globalStyle(`${sectionHeading} p`, {
+  margin: "8px 0 0",
+  color: vars.color.muted,
+  lineHeight: 1.5,
+});
+export const fields = style({ display: "grid", gap: 22 });
+export const field = style({ display: "grid", gap: 8, fontWeight: 650 });
+globalStyle(`${field} input, ${field} textarea, ${field} select`, {
+  width: "100%",
+  padding: "13px 14px",
+  border: `1px solid ${vars.color.lineStrong}`,
+  borderRadius: vars.radius.control,
+  background: "#fff",
+  color: vars.color.ink,
+  font: "inherit",
+  fontWeight: 450,
+});
+globalStyle(`${field} textarea`, { resize: "vertical", lineHeight: 1.55 });
+export const fieldset = style({
+  display: "grid",
+  gap: 12,
+  margin: 0,
+  padding: 0,
+  border: 0,
+});
+globalStyle(`${fieldset} legend`, { marginBottom: 10, fontWeight: 650 });
+globalStyle(`${fieldset} label`, {
+  display: "flex",
+  alignItems: "center",
+  gap: 10,
+});
+export const coordinates = style({
+  display: "grid",
+  gridTemplateColumns: "1fr 1fr",
+  gap: 16,
+  "@media": { "screen and (max-width: 520px)": { gridTemplateColumns: "1fr" } },
+});
+export const error = style({ color: "#a33c24", fontSize: 13, fontWeight: 600 });
+export const photoList = style({
+  gridColumn: 2,
+  display: "grid",
+  gridTemplateColumns: "repeat(3,minmax(0,1fr))",
+  gap: 12,
+  "@media": {
+    "screen and (max-width: 720px)": { gridColumn: 1 },
+    "screen and (max-width: 520px)": { gridTemplateColumns: "1fr" },
+  },
+});
+export const photo = style({
+  display: "grid",
+  gap: 8,
+  padding: 10,
+  border: `1px solid ${vars.color.line}`,
+});
+globalStyle(`${photo} img`, {
+  width: "100%",
+  aspectRatio: "4/3",
+  objectFit: "cover",
+});
+globalStyle(`${photo} span`, { overflowWrap: "anywhere", fontSize: 13 });
+export const upload = style({
+  gridColumn: 2,
+  display: "grid",
+  gap: 8,
+  "@media": { "screen and (max-width: 720px)": { gridColumn: 1 } },
+});
+globalStyle(`${upload} > span`, { fontWeight: 650 });
+export const actions = style({
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  gap: 12,
+  paddingTop: 30,
+  borderTop: `1px solid ${vars.color.line}`,
+});
+globalStyle(`${actions} button, ${actions} a`, {
+  minHeight: 46,
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  padding: "0 18px",
+  border: `1px solid ${vars.color.lineStrong}`,
+  borderRadius: 8,
+  background: "#fff",
+  color: vars.color.ink,
+  font: "inherit",
+  fontWeight: 700,
+  cursor: "pointer",
+});
+export const primary = style({
+  borderColor: `${vars.color.ink} !important`,
+  background: `${vars.color.ink} !important`,
+  color: "#fff !important",
+});

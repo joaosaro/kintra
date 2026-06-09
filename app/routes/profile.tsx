@@ -1,0 +1,66 @@
+import { data, redirect } from "react-router";
+
+import type { Route } from "./+types/profile";
+import { UserProfile } from "~/features/profile/components/user-profile";
+import { isAppRole } from "~/lib/auth/user";
+import { createSupabaseServerClient } from "~/lib/supabase.server";
+
+export function meta() {
+  return [
+    { title: "Profile - Kintra" },
+    {
+      name: "description",
+      content: "View your Kintra account information.",
+    },
+  ];
+}
+
+export async function loader({ request }: Route.LoaderArgs) {
+  const { headers, supabase } = createSupabaseServerClient(request);
+  const {
+    data: { user },
+    error: userError,
+  } = await supabase.auth.getUser();
+
+  if (userError || !user) {
+    return redirect("/login?next=%2Fprofile", { headers });
+  }
+
+  const [profileResult, roleResult] = await Promise.all([
+    supabase
+      .from("profiles")
+      .select("display_name")
+      .eq("id", user.id)
+      .maybeSingle(),
+    supabase
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", user.id)
+      .maybeSingle(),
+  ]);
+
+  if (
+    profileResult.error ||
+    !profileResult.data ||
+    roleResult.error ||
+    !roleResult.data ||
+    !isAppRole(roleResult.data.role)
+  ) {
+    throw new Response("Unable to load profile", { headers, status: 500 });
+  }
+
+  return data(
+    {
+      profile: {
+        email: user.email ?? "",
+        name: profileResult.data.display_name,
+        role: roleResult.data.role,
+      },
+    },
+    { headers },
+  );
+}
+
+export default function Profile({ loaderData }: Route.ComponentProps) {
+  return <UserProfile profile={loaderData.profile} />;
+}
