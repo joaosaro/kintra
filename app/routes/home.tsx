@@ -1,20 +1,29 @@
 import type { Route } from "./+types/home";
 import { DiscoveryShell } from "~/features/discovery/components/discovery-shell";
+import { normalizeLocale, translate } from "~/lib/i18n";
+import { createSupabaseServerClient } from "~/lib/supabase.server";
 import { listOrganizations } from "~/lib/organizations/organizations";
 
-export function meta({}: Route.MetaArgs) {
+export function meta({ loaderData }: Route.MetaArgs) {
+  const locale = normalizeLocale(loaderData?.locale) ?? "pt";
   return [
-    { title: "Kintra - Local communities and initiatives" },
+    { title: translate(locale, "Kintra - Local communities and initiatives") },
     {
       name: "description",
-      content:
+      content: translate(
+        locale,
         "Explore associations, cooperatives, collectives, and community spaces in Lisbon.",
+      ),
     },
   ];
 }
 
-export async function loader() {
-  return { organizations: await listOrganizations() };
+export async function loader({ params, request }: Route.LoaderArgs) {
+  const { supabase } = createSupabaseServerClient(request);
+  return {
+    locale: normalizeLocale(params.locale) ?? "pt",
+    organizations: await listOrganizations(supabase),
+  };
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {

@@ -1,6 +1,11 @@
 import { data, redirect } from "react-router";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import {
+  localizePath,
+  translate,
+  type SupportedLocale,
+} from "~/lib/i18n";
+import {
   createDraft,
   getSubmissionPhotos,
   removeSubmissionPhotos,
@@ -20,12 +25,14 @@ export async function handleSubmissionAction({
   id,
   supabase,
   user,
+  locale,
 }: {
   formData: FormData;
   headers: Headers;
   id?: string;
   supabase: SupabaseClient;
   user: User;
+  locale: SupportedLocale;
 }) {
   const intent: SubmissionIntent =
     formData.get("intent") === "submit" ? "submit" : "draft";
@@ -67,7 +74,10 @@ export async function handleSubmissionAction({
 
   if (photoErrors.length > 0) {
     const search = new URLSearchParams({ error: photoErrors[0] });
-    return redirect(`/submissions/${submission.id}/edit?${search}`, { headers });
+    return redirect(
+      `${localizePath(locale, `/submissions/${submission.id}/edit`)}?${search}`,
+      { headers },
+    );
   }
 
   if (intent === "submit") {
@@ -75,14 +85,20 @@ export async function handleSubmissionAction({
       submission = await submitDraft(supabase, submission.id);
     } catch {
       const search = new URLSearchParams({
-        error: "Your draft was saved, but it could not be submitted. Review it and try again.",
+        error: translate(locale, "Your draft was saved, but it could not be submitted. Review it and try again."),
       });
-      return redirect(`/submissions/${submission.id}/edit?${search}`, {
+      return redirect(`${localizePath(locale, `/submissions/${submission.id}/edit`)}?${search}`, {
         headers,
       });
     }
-    return redirect(`/submissions/${submission.id}?submitted=1`, { headers });
+    return redirect(
+      `${localizePath(locale, `/submissions/${submission.id}`)}?submitted=1`,
+      { headers },
+    );
   }
 
-  return redirect(`/submissions/${submission.id}?saved=1`, { headers });
+  return redirect(
+    `${localizePath(locale, `/submissions/${submission.id}`)}?saved=1`,
+    { headers },
+  );
 }

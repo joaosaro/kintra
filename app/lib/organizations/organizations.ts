@@ -1,37 +1,118 @@
-import { organizationFixtures } from "./fixtures";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import type {
+  CategoryKey,
   OrganizationDetail,
   OrganizationFilters,
   OrganizationSummary,
 } from "./types";
 
+const summaryFields = `
+  slug,
+  name,
+  primary_category,
+  categories,
+  neighborhood,
+  city,
+  short_description,
+  latitude,
+  longitude
+`;
+
+const detailFields = `
+  ${summaryFields},
+  acronym,
+  description,
+  activity_label,
+  hours_label,
+  address,
+  postal_code,
+  website_url,
+  email,
+  phone,
+  tags,
+  quote,
+  activities,
+  support_options,
+  recommendations
+`;
+
+type DatabaseRow = Record<string, unknown>;
+
+function mapSummary(row: DatabaseRow): OrganizationSummary {
+  return {
+    slug: String(row.slug),
+    name: String(row.name),
+    primaryCategory: row.primary_category as CategoryKey,
+    categories: (row.categories as string[]) ?? [],
+    neighborhood: String(row.neighborhood ?? ""),
+    city: String(row.city ?? ""),
+    shortDescription: String(row.short_description ?? ""),
+    location: {
+      latitude: Number(row.latitude),
+      longitude: Number(row.longitude),
+    },
+  };
+}
+
+function mapDetail(row: DatabaseRow): OrganizationDetail {
+  return {
+    ...mapSummary(row),
+    acronym: String(row.acronym ?? ""),
+    description: String(row.description ?? ""),
+    activityLabel: row.activity_label ? String(row.activity_label) : undefined,
+    hoursLabel: row.hours_label ? String(row.hours_label) : undefined,
+    address: String(row.address ?? ""),
+    postalCode: String(row.postal_code ?? ""),
+    websiteUrl: String(row.website_url ?? ""),
+    email: String(row.email ?? ""),
+    phone: String(row.phone ?? ""),
+    tags: (row.tags as string[]) ?? [],
+    quote: String(row.quote ?? ""),
+    activities: (row.activities as OrganizationDetail["activities"]) ?? [],
+    supportOptions:
+      (row.support_options as OrganizationDetail["supportOptions"]) ?? [],
+    recommendations:
+      (row.recommendations as OrganizationDetail["recommendations"]) ?? [],
+  };
+}
+
 export async function listOrganizations(
+  supabase: SupabaseClient,
   filters: OrganizationFilters = {},
 ): Promise<OrganizationSummary[]> {
-  const query = filters.query?.trim().toLocaleLowerCase() ?? "";
-  const category = filters.category ?? "all";
+  let query = supabase.from("organizations").select(summaryFields);
 
-  return organizationFixtures.filter((organization) => {
-    const matchesCategory =
-      category === "all" || organization.primaryCategory === category;
-    const searchable = [
-      organization.name,
-      organization.neighborhood,
-      organization.shortDescription,
-      ...organization.categories,
-    ]
-      .join(" ")
-      .toLocaleLowerCase();
+  if (filters.category && filters.category !== "all") {
+    query = query.eq("primary_category", filters.category);
+  }
 
-    return matchesCategory && (!query || searchable.includes(query));
-  });
+  const search = filters.query?.trim();
+  if (search) {
+    query = query.or(
+      [
+        `name.ilike.%${search}%`,
+        `neighborhood.ilike.%${search}%`,
+        `short_description.ilike.%${search}%`,
+      ].join(","),
+    );
+  }
+
+  const { data, error } = await query.order("name");
+
+  if (error) throw new Error(`Unable to load organizations: ${error.message}`);
+  return (data ?? []).map((row) => mapSummary(row as DatabaseRow));
 }
 
 export async function getOrganizationBySlug(
+  supabase: SupabaseClient,
   slug: string,
 ): Promise<OrganizationDetail | null> {
-  return (
-    organizationFixtures.find((organization) => organization.slug === slug) ??
-    null
-  );
+  const { data, error } = await supabase
+    .from("organizations")
+    .select(detailFields)
+    .eq("slug", slug)
+    .maybeSingle();
+
+  if (error) throw new Error("Unable to load organization.");
+  return data ? mapDetail(data as DatabaseRow) : null;
 }

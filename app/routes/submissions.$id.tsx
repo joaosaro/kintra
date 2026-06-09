@@ -2,6 +2,7 @@ import { data } from "react-router";
 import type { Route } from "./+types/submissions.$id";
 import { SubmissionDetail } from "~/features/submissions/components/submission-detail";
 import { requireUser } from "~/lib/auth/require-user.server";
+import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
 import {
   getSubmission,
   getSubmissionPhotos,
@@ -18,16 +19,17 @@ export function meta({ data: loaderData }: Route.MetaArgs) {
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {
-  const path = `/submissions/${params.id}`;
+  const locale = normalizeLocale(params.locale) ?? "pt";
+  const path = localizePath(locale, `/submissions/${params.id}`);
   const { headers, supabase, user } = await requireUser(request, path);
   const submission = await getSubmission(supabase, user.id, params.id);
   if (!submission) throw new Response("Not found", { headers, status: 404 });
   const photos = await getSubmissionPhotos(supabase, submission.id, true);
   const search = new URL(request.url).searchParams;
   const message = search.has("submitted")
-    ? "Your submission is now under review."
+    ? translate(locale, "Your submission is now under review.")
     : search.has("saved")
-      ? "Your draft has been saved."
+      ? translate(locale, "Your draft has been saved.")
       : null;
   return data({ message, photos, submission }, { headers });
 }

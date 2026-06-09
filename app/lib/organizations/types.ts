@@ -10,7 +10,7 @@ export type CategoryKey =
 
 export type Category = {
   key: CategoryKey;
-  label: string;
+  label: keyof typeof import("~/locales/en").default;
   tone: string;
   text: string;
 };
@@ -23,7 +23,7 @@ export type OrganizationSummary = {
   neighborhood: string;
   city: string;
   shortDescription: string;
-  distanceLabel: string;
+  distanceLabel?: string;
   location: {
     latitude: number;
     longitude: number;
@@ -33,8 +33,8 @@ export type OrganizationSummary = {
 export type OrganizationDetail = OrganizationSummary & {
   acronym: string;
   description: string;
-  activityLabel: string;
-  hoursLabel: string;
+  activityLabel?: string;
+  hoursLabel?: string;
   address: string;
   postalCode: string;
   websiteUrl: string;
