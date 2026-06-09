@@ -43,6 +43,7 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
         localizedPath("/submissions/new"),
       )}`;
   const mapCurrent = routePath === "/";
+  const aboutCurrent = routePath === "/about";
   const contributeCurrent = routePath === "/submissions/new";
   const profileCurrent = routePath === "/profile";
   const submissionsCurrent =
@@ -95,9 +96,13 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
         >
           {t("Map")}
         </Link>
-        <a className={styles.secondary} href="#about">
+        <Link
+          className={styles.secondary}
+          to={localizedPath("/about")}
+          aria-current={aboutCurrent ? "page" : undefined}
+        >
           {t("About")}
-        </a>
+        </Link>
         <a className={styles.saved} href="#saved">
           <Icon className={styles.icon} name="bookmark" />
           {t("Saved")}
@@ -208,9 +213,13 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
               >
                 {t("Map")}
               </Link>
-              <a href="#about" onClick={closeMenu}>
+              <Link
+                to={localizedPath("/about")}
+                aria-current={aboutCurrent ? "page" : undefined}
+                onClick={closeMenu}
+              >
                 {t("About")}
-              </a>
+              </Link>
               <a href="#saved" onClick={closeMenu}>
                 <Icon className={styles.icon} name="bookmark" />
                 {t("Saved")}

@@ -12,6 +12,7 @@ export default [
   layout("routes/language-layout.tsx", [
     ...prefix(":language", [
       index("routes/home.tsx"),
+      route("about", "routes/about.tsx"),
       route("organizations/:slug", "routes/organizations.$slug.tsx"),
       route("profile", "routes/profile.tsx"),
       route("submissions", "routes/submissions.tsx"),
@@ -41,6 +42,7 @@ export default [
   route("submissions/:id/delete", "routes/legacy-redirect.ts", {
     id: "legacy-submission-delete",
   }),
+  route("about", "routes/legacy-redirect.ts", { id: "legacy-about" }),
   route("login", "routes/legacy-redirect.ts", { id: "legacy-login" }),
   route("auth/google", "routes/auth.google.ts"),
   route("auth/callback", "routes/auth.callback.ts"),
