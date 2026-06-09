@@ -1,0 +1,206 @@
+import { categories } from "~/lib/organizations/fixtures";
+import {
+  locationVisibilities,
+  type LocationVisibility,
+  type SubmissionFormValues,
+  type SubmissionStatus,
+} from "./types";
+
+export const MAX_SUBMISSION_PHOTOS = 3;
+export const MAX_SUBMISSION_PHOTO_BYTES = 10 * 1024 * 1024;
+export const SUBMISSION_PHOTO_TYPES = [
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+] as const;
+
+export type SubmissionIntent = "draft" | "submit";
+export type SubmissionErrors = Partial<
+  Record<keyof SubmissionFormValues | "evidence" | "location" | "form", string>
+>;
+
+type RawSubmissionForm = Record<keyof Omit<
+  SubmissionFormValues,
+  "category" | "latitude" | "locationVisibility" | "longitude" | "sourceUrl" | "supportingNote"
+>, string> & {
+  category: string;
+  latitude: string;
+  locationVisibility: string;
+  longitude: string;
+  sourceUrl: string;
+  supportingNote: string;
+};
+
+function nullableText(value: string) {
+  const normalized = value.trim();
+  return normalized ? normalized : null;
+}
+
+function nullableNumber(value: string) {
+  const normalized = value.trim();
+  if (!normalized) return null;
+  const number = Number(normalized);
+  return Number.isFinite(number) ? number : Number.NaN;
+}
+
+function isHttpUrl(value: string) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+function isEmail(value: string) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+export function normalizeSubmissionForm(
+  raw: RawSubmissionForm,
+): SubmissionFormValues {
+  const category = categories.some((item) => item.key === raw.category)
+    ? (raw.category as SubmissionFormValues["category"])
+    : null;
+  const locationVisibility = locationVisibilities.includes(
+    raw.locationVisibility as LocationVisibility,
+  )
+    ? (raw.locationVisibility as LocationVisibility)
+    : null;
+
+  return {
+    address: raw.address.trim(),
+    category,
+    contactEmail: raw.contactEmail.trim(),
+    description: raw.description.trim(),
+    latitude: nullableNumber(raw.latitude),
+    locationVisibility,
+    longitude: nullableNumber(raw.longitude),
+    name: raw.name.trim(),
+    neighborhood: raw.neighborhood.trim(),
+    sourceUrl: nullableText(raw.sourceUrl),
+    submitterRelationship: raw.submitterRelationship.trim(),
+    supportingNote: nullableText(raw.supportingNote),
+    websiteUrl: raw.websiteUrl.trim(),
+  };
+}
+
+export function submissionFormFromFormData(formData: FormData) {
+  const value = (name: string) => String(formData.get(name) ?? "");
+  return normalizeSubmissionForm({
+    address: value("address"),
+    category: value("category"),
+    contactEmail: value("contactEmail"),
+    description: value("description"),
+    latitude: value("latitude"),
+    locationVisibility: value("locationVisibility"),
+    longitude: value("longitude"),
+    name: value("name"),
+    neighborhood: value("neighborhood"),
+    sourceUrl: value("sourceUrl"),
+    submitterRelationship: value("submitterRelationship"),
+    supportingNote: value("supportingNote"),
+    websiteUrl: value("websiteUrl"),
+  });
+}
+
+export function validateSubmission(
+  values: SubmissionFormValues,
+  intent: SubmissionIntent,
+): SubmissionErrors {
+  const errors: SubmissionErrors = {};
+
+  if (values.contactEmail && !isEmail(values.contactEmail)) {
+    errors.contactEmail = "Enter a valid email address.";
+  }
+  if (values.websiteUrl && !isHttpUrl(values.websiteUrl)) {
+    errors.websiteUrl = "Enter a website beginning with http:// or https://.";
+  }
+  if (values.sourceUrl && !isHttpUrl(values.sourceUrl)) {
+    errors.sourceUrl = "Enter a source beginning with http:// or https://.";
+  }
+  if (
+    values.latitude !== null &&
+    (!Number.isFinite(values.latitude) ||
+      values.latitude < -90 ||
+      values.latitude > 90)
+  ) {
+    errors.latitude = "Latitude must be between -90 and 90.";
+  }
+  if (
+    values.longitude !== null &&
+    (!Number.isFinite(values.longitude) ||
+      values.longitude < -180 ||
+      values.longitude > 180)
+  ) {
+    errors.longitude = "Longitude must be between -180 and 180.";
+  }
+
+  if (intent === "draft") return errors;
+
+  const required: Array<[keyof SubmissionFormValues, string]> = [
+    ["name", "Add a name."],
+    ["description", "Add a description."],
+    ["category", "Choose a category."],
+    ["neighborhood", "Add a neighborhood."],
+    ["locationVisibility", "Choose a location privacy level."],
+    ["contactEmail", "Add a contact email."],
+    ["websiteUrl", "Add a website."],
+    ["submitterRelationship", "Describe your relationship."],
+  ];
+
+  for (const [field, message] of required) {
+    if (!values[field]) errors[field] = message;
+  }
+
+  if (!values.sourceUrl && !values.supportingNote) {
+    errors.evidence = "Add a source URL or a supporting note.";
+  }
+
+  if (
+    values.locationVisibility === "exact" &&
+    (!values.address ||
+      values.latitude === null ||
+      values.longitude === null)
+  ) {
+    errors.location = "Exact locations require an address and coordinates.";
+  }
+  if (
+    values.locationVisibility === "approximate" &&
+    (values.latitude === null || values.longitude === null)
+  ) {
+    errors.location = "Approximate locations require coordinates.";
+  }
+
+  return errors;
+}
+
+type PhotoLike = { name: string; size: number; type: string };
+
+export function validatePhotoFiles(files: PhotoLike[]) {
+  const errors: string[] = [];
+  if (files.length > MAX_SUBMISSION_PHOTOS) {
+    errors.push("Choose no more than 3 photos.");
+  }
+  for (const file of files.slice(0, MAX_SUBMISSION_PHOTOS)) {
+    if (!SUBMISSION_PHOTO_TYPES.includes(file.type as never)) {
+      errors.push(`${file.name} must be a JPEG, PNG, or WebP image.`);
+    }
+    if (file.size > MAX_SUBMISSION_PHOTO_BYTES) {
+      errors.push(`${file.name} must be 10 MB or smaller.`);
+    }
+  }
+  return errors;
+}
+
+const statusLabels: Record<SubmissionStatus, string> = {
+  approved: "Approved",
+  archived: "Archived",
+  draft: "Draft",
+  pending_review: "Under review",
+  rejected: "Rejected",
+};
+
+export function getSubmissionStatusLabel(status: SubmissionStatus) {
+  return statusLabels[status];
+}

@@ -1,0 +1,318 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type {
+  SubmissionFormValues,
+  SubmissionPhoto,
+  SubmissionRecord,
+  SubmissionStatus,
+} from "./types";
+import { validatePhotoFiles } from "./validation";
+
+const submissionFields = `
+  id,
+  submitter_id,
+  status,
+  name,
+  description,
+  category,
+  address,
+  neighborhood,
+  location_visibility,
+  latitude,
+  longitude,
+  contact_email,
+  website_url,
+  submitter_relationship,
+  source_url,
+  supporting_note,
+  created_at,
+  updated_at,
+  submitted_at
+`;
+
+const photoFields = `
+  id,
+  submission_id,
+  object_path,
+  original_name,
+  mime_type,
+  byte_size,
+  sort_order
+`;
+
+type DatabaseRow = Record<string, unknown>;
+
+function mapSubmission(row: DatabaseRow): SubmissionRecord {
+  return {
+    address: String(row.address ?? ""),
+    category: (row.category as SubmissionRecord["category"]) ?? null,
+    contactEmail: String(row.contact_email ?? ""),
+    createdAt: String(row.created_at),
+    description: String(row.description ?? ""),
+    id: String(row.id),
+    latitude: row.latitude === null ? null : Number(row.latitude),
+    locationVisibility:
+      (row.location_visibility as SubmissionRecord["locationVisibility"]) ??
+      null,
+    longitude: row.longitude === null ? null : Number(row.longitude),
+    name: String(row.name ?? ""),
+    neighborhood: String(row.neighborhood ?? ""),
+    sourceUrl: row.source_url ? String(row.source_url) : null,
+    status: row.status as SubmissionStatus,
+    submittedAt: row.submitted_at ? String(row.submitted_at) : null,
+    submitterId: String(row.submitter_id),
+    submitterRelationship: String(row.submitter_relationship ?? ""),
+    supportingNote: row.supporting_note
+      ? String(row.supporting_note)
+      : null,
+    updatedAt: String(row.updated_at),
+    websiteUrl: String(row.website_url ?? ""),
+  };
+}
+
+function mapPhoto(row: DatabaseRow): SubmissionPhoto {
+  return {
+    byteSize: Number(row.byte_size),
+    id: String(row.id),
+    mimeType: String(row.mime_type),
+    objectPath: String(row.object_path),
+    originalName: String(row.original_name),
+    sortOrder: Number(row.sort_order),
+  };
+}
+
+function toDatabaseValues(values: SubmissionFormValues) {
+  return {
+    address: values.address,
+    category: values.category,
+    contact_email: values.contactEmail,
+    description: values.description,
+    latitude: values.latitude,
+    location_visibility: values.locationVisibility,
+    longitude: values.longitude,
+    name: values.name,
+    neighborhood: values.neighborhood,
+    source_url: values.sourceUrl,
+    submitter_relationship: values.submitterRelationship,
+    supporting_note: values.supportingNote,
+    website_url: values.websiteUrl,
+  };
+}
+
+export async function listSubmissions(
+  supabase: SupabaseClient,
+  userId: string,
+) {
+  const { data, error } = await supabase
+    .from("submissions")
+    .select(submissionFields)
+    .eq("submitter_id", userId)
+    .order("updated_at", { ascending: false });
+
+  if (error) throw new Error("Unable to load submissions.");
+  return (data ?? []).map((row) => mapSubmission(row));
+}
+
+export async function getSubmission(
+  supabase: SupabaseClient,
+  userId: string,
+  id: string,
+) {
+  const { data, error } = await supabase
+    .from("submissions")
+    .select(submissionFields)
+    .eq("id", id)
+    .eq("submitter_id", userId)
+    .maybeSingle();
+
+  if (error) throw new Error("Unable to load submission.");
+  return data ? mapSubmission(data) : null;
+}
+
+export async function getSubmissionPhotos(
+  supabase: SupabaseClient,
+  submissionId: string,
+  withSignedUrls = false,
+) {
+  const { data, error } = await supabase
+    .from("submission_photos")
+    .select(photoFields)
+    .eq("submission_id", submissionId)
+    .order("sort_order");
+
+  if (error) throw new Error("Unable to load submission photos.");
+  const photos = (data ?? []).map((row) => mapPhoto(row));
+  if (!withSignedUrls || photos.length === 0) return photos;
+
+  const { data: signed, error: signedError } = await supabase.storage
+    .from("submission-photos")
+    .createSignedUrls(
+      photos.map((photo) => photo.objectPath),
+      60 * 15,
+    );
+
+  if (signedError) throw new Error("Unable to load submission photos.");
+  return photos.map((photo, index) => ({
+    ...photo,
+    signedUrl: signed[index]?.signedUrl ?? undefined,
+  }));
+}
+
+export async function createDraft(
+  supabase: SupabaseClient,
+  userId: string,
+  values: SubmissionFormValues,
+) {
+  const { data, error } = await supabase
+    .from("submissions")
+    .insert({
+      ...toDatabaseValues(values),
+      status: "draft",
+      submitter_id: userId,
+    })
+    .select(submissionFields)
+    .single();
+
+  if (error || !data) throw new Error("Unable to save draft.");
+  return mapSubmission(data);
+}
+
+export async function updateDraft(
+  supabase: SupabaseClient,
+  userId: string,
+  id: string,
+  values: SubmissionFormValues,
+) {
+  const { data, error } = await supabase
+    .from("submissions")
+    .update(toDatabaseValues(values))
+    .eq("id", id)
+    .eq("submitter_id", userId)
+    .eq("status", "draft")
+    .select(submissionFields)
+    .maybeSingle();
+
+  if (error) throw new Error("Unable to save draft.");
+  if (!data) return null;
+  return mapSubmission(data);
+}
+
+export async function submitDraft(
+  supabase: SupabaseClient,
+  id: string,
+) {
+  const { data, error } = await supabase.rpc("submit_submission", {
+    submission_to_submit: id,
+  });
+  const row = Array.isArray(data) ? data[0] : data;
+  if (error || !row) throw new Error("Unable to submit for review.");
+  return mapSubmission(row);
+}
+
+export async function uploadSubmissionPhotos(
+  supabase: SupabaseClient,
+  userId: string,
+  submissionId: string,
+  files: File[],
+  existingPhotos: SubmissionPhoto[],
+) {
+  const errors = validatePhotoFiles(files);
+  if (existingPhotos.length + files.length > 3) {
+    errors.unshift("A submission can have at most 3 photos.");
+  }
+  if (errors.length > 0) return errors;
+
+  const usedSortOrders = new Set(
+    existingPhotos.map((photo) => photo.sortOrder),
+  );
+  const availableSortOrders = [0, 1, 2].filter(
+    (sortOrder) => !usedSortOrders.has(sortOrder),
+  );
+
+  for (const [index, file] of files.entries()) {
+    const photoId = crypto.randomUUID();
+    const extension =
+      file.type === "image/png"
+        ? "png"
+        : file.type === "image/webp"
+          ? "webp"
+          : "jpg";
+    const objectPath = `${userId}/${submissionId}/${photoId}.${extension}`;
+    const { error: uploadError } = await supabase.storage
+      .from("submission-photos")
+      .upload(objectPath, file, { contentType: file.type, upsert: false });
+
+    if (uploadError) return [`Could not upload ${file.name}.`];
+
+    const { error: metadataError } = await supabase
+      .from("submission_photos")
+      .insert({
+        byte_size: file.size,
+        id: photoId,
+        mime_type: file.type,
+        object_path: objectPath,
+        original_name: file.name,
+        sort_order: availableSortOrders[index],
+        submission_id: submissionId,
+        submitter_id: userId,
+      });
+
+    if (metadataError) {
+      await supabase.storage.from("submission-photos").remove([objectPath]);
+      return [`Could not save ${file.name}.`];
+    }
+  }
+
+  return [];
+}
+
+export async function removeSubmissionPhotos(
+  supabase: SupabaseClient,
+  submissionId: string,
+  photoIds: string[],
+) {
+  if (photoIds.length === 0) return;
+  const { data, error } = await supabase
+    .from("submission_photos")
+    .select("id, object_path")
+    .eq("submission_id", submissionId)
+    .in("id", photoIds);
+  if (error) throw new Error("Unable to remove photos.");
+
+  const paths = (data ?? []).map((row) => String(row.object_path));
+  if (paths.length > 0) {
+    const { error: storageError } = await supabase.storage
+      .from("submission-photos")
+      .remove(paths);
+    if (storageError) throw new Error("Unable to remove photos.");
+  }
+
+  const { error: deleteError } = await supabase
+    .from("submission_photos")
+    .delete()
+    .eq("submission_id", submissionId)
+    .in("id", photoIds);
+  if (deleteError) throw new Error("Unable to remove photos.");
+}
+
+export async function deleteDraft(
+  supabase: SupabaseClient,
+  userId: string,
+  id: string,
+) {
+  const photos = await getSubmissionPhotos(supabase, id);
+  const paths = photos.map((photo) => photo.objectPath);
+  if (paths.length > 0) {
+    const { error: storageError } = await supabase.storage
+      .from("submission-photos")
+      .remove(paths);
+    if (storageError) throw new Error("Unable to delete draft photos.");
+  }
+
+  const { error } = await supabase
+    .from("submissions")
+    .delete()
+    .eq("id", id)
+    .eq("submitter_id", userId)
+    .eq("status", "draft");
+  if (error) throw new Error("Unable to delete draft.");
+}

@@ -1,0 +1,68 @@
+import { data } from "react-router";
+import type { Route } from "./+types/submissions.$id.edit";
+import { SubmissionForm } from "~/features/submissions/components/submission-form";
+import { requireUser } from "~/lib/auth/require-user.server";
+import { handleSubmissionAction } from "~/lib/submissions/action.server";
+import {
+  getSubmission,
+  getSubmissionPhotos,
+} from "~/lib/submissions/submissions.server";
+
+export function meta() {
+  return [{ title: "Edit submission - Kintra" }];
+}
+
+export async function loader({ params, request }: Route.LoaderArgs) {
+  const path = `/submissions/${params.id}/edit`;
+  const { headers, supabase, user } = await requireUser(request, path);
+  const submission = await getSubmission(supabase, user.id, params.id);
+  if (!submission) throw new Response("Not found", { headers, status: 404 });
+  if (submission.status !== "draft") {
+    throw new Response("This submission is read-only.", {
+      headers,
+      status: 403,
+    });
+  }
+  const photos = await getSubmissionPhotos(supabase, submission.id, true);
+  const errorMessage = new URL(request.url).searchParams.get("error");
+  return data({ errorMessage, photos, submission }, { headers });
+}
+
+export async function action({ params, request }: Route.ActionArgs) {
+  const path = `/submissions/${params.id}/edit`;
+  const { headers, supabase, user } = await requireUser(request, path);
+  try {
+    return await handleSubmissionAction({
+      formData: await request.formData(),
+      headers,
+      id: params.id,
+      supabase,
+      user,
+    });
+  } catch (error) {
+    if (error instanceof Response) throw error;
+    return data(
+      {
+        errors: { form: "We could not save your draft. Please try again." },
+        values: undefined,
+      },
+      { headers, status: 500 },
+    );
+  }
+}
+
+export default function EditSubmission({
+  actionData,
+  loaderData,
+}: Route.ComponentProps) {
+  return (
+    <SubmissionForm
+      errors={{
+        ...(actionData?.errors ?? {}),
+        form: actionData?.errors?.form ?? loaderData.errorMessage ?? undefined,
+      }}
+      photos={loaderData.photos}
+      values={actionData?.values ?? loaderData.submission}
+    />
+  );
+}
