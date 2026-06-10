@@ -89,6 +89,7 @@ const en = {
     "Kintra highlights the people, practices, and neighborhood relationships that make this place part of Lisbon's community life.",
   "Language": "Language",
   "Latitude": "Latitude",
+  "List": "List",
   "Latitude must be between -90 and 90.": "Latitude must be between -90 and 90.",
   "Lisbon": "Lisbon",
   "Loading map...": "Loading map...",

@@ -89,6 +89,7 @@ const pt = {
     "A Kintra destaca as pessoas, práticas e relações de vizinhança que tornam este espaço parte da vida comunitária de Lisboa.",
   "Language": "Idioma",
   "Latitude": "Latitude",
+  "List": "Lista",
   "Latitude must be between -90 and 90.": "A latitude deve estar entre -90 e 90.",
   "Lisbon": "Lisboa",
   "Loading map...": "A carregar o mapa...",

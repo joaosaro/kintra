@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Icon } from "~/components/icons";
 import { SiteHeader } from "~/components/ui/site-header";
 import { getCity } from "~/lib/organizations/cities";
 import type { CategoryKey, LocationFilter, OrganizationSummary } from "~/lib/organizations/types";
@@ -7,6 +9,8 @@ import { ResultsPanel } from "./results-panel";
 import * as styles from "./discovery-shell.css";
 
 export function DiscoveryShell({ organizations, isAuthenticated }: { organizations: OrganizationSummary[]; isAuthenticated: boolean }) {
+  const { t } = useTranslation();
+  const [view, setView] = useState<"list" | "map">("list");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryKey | "all">("all");
   const [locationFilter, setLocationFilter] = useState<LocationFilter>({ type: "city", city: "Lisbon" });
@@ -52,8 +56,16 @@ export function DiscoveryShell({ organizations, isAuthenticated }: { organizatio
   return <main className={styles.page}>
     <SiteHeader mode="discovery" />
     <div className={styles.shell}>
-      <ResultsPanel organizations={filtered} allOrganizations={organizations} query={query} category={category} locationFilter={locationFilter} onQueryChange={setQuery} onCategoryChange={setCategory} onLocationChange={handleLocationChange} onSelect={setSelectedSlug} isAuthenticated={isAuthenticated} />
-      <DiscoveryMap organizations={filtered} selectedOrganization={selected} onSelect={setSelectedSlug} onSearchArea={setViewportBounds} viewportActive={viewportBounds !== null} mapCenter={cityConfig.center} mapZoom={cityConfig.zoom} />
+      <div className={view === "map" ? `${styles.paneWrapper} ${styles.mobileHidden}` : styles.paneWrapper}>
+        <ResultsPanel organizations={filtered} allOrganizations={organizations} query={query} category={category} locationFilter={locationFilter} onQueryChange={setQuery} onCategoryChange={setCategory} onLocationChange={handleLocationChange} onSelect={setSelectedSlug} isAuthenticated={isAuthenticated} />
+      </div>
+      <div className={view === "list" ? `${styles.paneWrapper} ${styles.mobileHidden}` : styles.paneWrapper}>
+        <DiscoveryMap organizations={filtered} selectedOrganization={selected} onSelect={setSelectedSlug} onSearchArea={setViewportBounds} viewportActive={viewportBounds !== null} mapCenter={cityConfig.center} mapZoom={cityConfig.zoom} />
+      </div>
     </div>
+    <button type="button" className={styles.toggleButton} onClick={() => setView(v => v === "list" ? "map" : "list")}>
+      <Icon name={view === "list" ? "map-pin" : "grid"} />
+      {view === "list" ? t("Map") : t("List")}
+    </button>
   </main>;
 }
