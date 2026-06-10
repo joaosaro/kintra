@@ -8,26 +8,23 @@ export const panel = style({
 });
 
 export const search = style({
-  display: "grid",
-  gridTemplateColumns: "140px minmax(180px,1fr)",
-  gap: 12,
   padding: 28,
   paddingBottom: 20,
   "@media": {
     "screen and (max-width: 620px)": {
-      gridTemplateColumns: "1fr",
       padding: 16,
       paddingBottom: 12,
     },
   },
 });
-globalStyle(`${search} select, ${search} input`, {
+globalStyle(`${search} input`, {
   width: "100%",
   minHeight: 46,
   border: `1px solid ${vars.color.lineStrong}`,
   borderRadius: 8,
   background: "white",
   padding: "0 14px",
+  boxSizing: "border-box",
 });
 
 export const filters = style({
@@ -113,6 +110,19 @@ export const popoverOption = style({
   color: vars.color.ink,
   selectors: {
     "&:hover": { background: "#f5f5f3" },
+  },
+});
+
+export const popoverOptionCity = style({
+  fontWeight: 700,
+});
+
+export const popoverOptionNeighborhood = style({
+  paddingLeft: 28,
+  fontSize: 13,
+  color: vars.color.muted,
+  selectors: {
+    "&:hover": { color: vars.color.ink },
   },
 });
 

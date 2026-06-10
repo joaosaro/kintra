@@ -4,10 +4,96 @@ import { useTranslation } from "react-i18next";
 import { Icon } from "~/components/icons";
 import { CategoryMark } from "~/components/ui/category-mark";
 import { useLocalizedPath } from "~/lib/i18n-react";
-import { cities, type CityKey } from "~/lib/organizations/cities";
+import { cities } from "~/lib/organizations/cities";
 import { categories, getCategory } from "~/lib/organizations/fixtures";
-import type { CategoryKey, OrganizationSummary } from "~/lib/organizations/types";
+import type { CategoryKey, LocationFilter, OrganizationSummary } from "~/lib/organizations/types";
 import * as styles from "./results-panel.css";
+
+function LocationFilterChip({ locationFilter, allOrganizations, onLocationChange }: { locationFilter: LocationFilter; allOrganizations: OrganizationSummary[]; onLocationChange: (value: LocationFilter) => void }) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const close = () => { setOpen(false); setSearch(""); };
+
+  const neighborhoodsByCity = cities.reduce<Record<string, string[]>>((acc, city) => {
+    if (city.neighborhoods.length > 0) {
+      acc[city.key] = [...city.neighborhoods];
+    } else {
+      acc[city.key] = [...new Set(
+        allOrganizations
+          .filter((o) => o.city === city.key && o.neighborhood)
+          .map((o) => o.neighborhood)
+      )].sort();
+    }
+    return acc;
+  }, {});
+
+  const searchLower = search.toLowerCase();
+  const matchingCities = cities.filter((c) => t(c.label).toLowerCase().includes(searchLower));
+  const matchingGroups = cities
+    .map((c) => ({
+      city: c,
+      neighborhoods: (neighborhoodsByCity[c.key] ?? []).filter((n) => n.toLowerCase().includes(searchLower)),
+    }))
+    .filter((g) => g.neighborhoods.length > 0 || matchingCities.some((mc) => mc.key === g.city.key));
+
+  const cityObj = cities.find((c) => c.key === locationFilter.city);
+  const label = locationFilter.type === "neighborhood"
+    ? locationFilter.neighborhood
+    : cityObj ? t(cityObj.label) : locationFilter.city;
+
+  const isNeighborhood = locationFilter.type === "neighborhood";
+
+  return (
+    <div className={styles.filterChipWrap}>
+      <button
+        type="button"
+        className={`${styles.filterChip} ${isNeighborhood ? styles.filterChipActive : ""}`}
+        onClick={() => isNeighborhood ? onLocationChange({ type: "city", city: locationFilter.city }) : setOpen((v) => !v)}
+      >
+        {label}{isNeighborhood ? " ×" : " ▾"}
+      </button>
+      {open && (
+        <>
+          <div className={styles.popoverBackdrop} onClick={close} />
+          <div className={styles.popover} role="listbox">
+            <input
+              type="search"
+              className={styles.popoverSearch}
+              placeholder={t("Search cities or neighborhoods...")}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              autoFocus
+            />
+            <div className={styles.popoverList}>
+              {matchingGroups.map(({ city, neighborhoods }) => (
+                <div key={city.key}>
+                  <button
+                    type="button"
+                    className={`${styles.popoverOption} ${styles.popoverOptionCity}`}
+                    onClick={() => { onLocationChange({ type: "city", city: city.key }); close(); }}
+                  >
+                    {t(city.label)}
+                  </button>
+                  {neighborhoods.map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      className={`${styles.popoverOption} ${styles.popoverOptionNeighborhood}`}
+                      onClick={() => { onLocationChange({ type: "neighborhood", city: city.key, neighborhood: n }); close(); }}
+                    >
+                      {n}
+                    </button>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
 function CategoryFilterChip({ category, onCategoryChange }: { category: CategoryKey | "all"; onCategoryChange: (value: CategoryKey | "all") => void }) {
   const { t } = useTranslation();
@@ -65,18 +151,16 @@ function CategoryFilterChip({ category, onCategoryChange }: { category: Category
   );
 }
 
-export function ResultsPanel({ organizations, query, category, city, onQueryChange, onCategoryChange, onCityChange, onSelect, isAuthenticated }: { organizations: OrganizationSummary[]; query: string; category: CategoryKey | "all"; city: CityKey; onQueryChange: (value: string) => void; onCategoryChange: (value: CategoryKey | "all") => void; onCityChange: (value: CityKey) => void; onSelect: (slug: string) => void; isAuthenticated: boolean }) {
+export function ResultsPanel({ organizations, allOrganizations, query, category, locationFilter, onQueryChange, onCategoryChange, onLocationChange, onSelect, isAuthenticated }: { organizations: OrganizationSummary[]; allOrganizations: OrganizationSummary[]; query: string; category: CategoryKey | "all"; locationFilter: LocationFilter; onQueryChange: (value: string) => void; onCategoryChange: (value: CategoryKey | "all") => void; onLocationChange: (value: LocationFilter) => void; onSelect: (slug: string) => void; isAuthenticated: boolean }) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   return (
     <aside className={styles.panel} aria-label={t("Organization results")}>
       <form className={styles.search} role="search" aria-label={t("Discover organizations")}>
-        <select aria-label={t("City")} value={city} onChange={(e) => onCityChange(e.target.value as CityKey)}>
-          {cities.map((c) => <option key={c.key} value={c.key}>{t(c.label)}</option>)}
-        </select>
         <input type="search" aria-label={t("Search organizations")} placeholder={t("Search places, initiatives...")} value={query} onChange={(event) => onQueryChange(event.target.value)} />
       </form>
       <div className={styles.filters}>
+        <LocationFilterChip locationFilter={locationFilter} allOrganizations={allOrganizations} onLocationChange={onLocationChange} />
         <CategoryFilterChip category={category} onCategoryChange={onCategoryChange} />
       </div>
       <div className={styles.meta}><strong>{t(organizations.length === 1 ? "{{count}} result" : "{{count}} results", { count: organizations.length })}</strong><span>{t("Sort: Relevance")}</span></div>

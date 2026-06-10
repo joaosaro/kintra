@@ -22,6 +22,7 @@ export type SubmissionFormValues = {
   address: string;
   category: CategoryKey | null;
   categories: string[];
+  city: string;
   contactEmail: string;
   description: string;
   latitude: number | null;

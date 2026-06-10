@@ -1,9 +1,12 @@
-import { useState } from "react";
+import "maplibre-gl/dist/maplibre-gl.css";
+import { useEffect, useRef, useState } from "react";
 import { Form, Link } from "react-router";
+import type { Map as MapLibreMap, Marker as MapLibreMarker } from "maplibre-gl";
 import { useTranslation } from "react-i18next";
 import { SiteHeader } from "~/components/ui/site-header";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { categories } from "~/lib/organizations/fixtures";
+import { cities } from "~/lib/organizations/cities";
 import type en from "~/locales/en";
 import type {
   SubmissionFormValues,
@@ -16,6 +19,7 @@ const emptyValues: SubmissionFormValues = {
   address: "",
   category: null,
   categories: [],
+  city: "Lisbon",
   contactEmail: "",
   description: "",
   latitude: null,
@@ -129,6 +133,327 @@ function CategoryCombobox({ initialSelected }: { initialSelected: string[] }) {
   );
 }
 
+function NeighborhoodCombobox({
+  city,
+  initialValue
+}: {
+  city: string;
+  initialValue: string;
+}) {
+  const { t } = useTranslation();
+  const [input, setInput] = useState("");
+  const [open, setOpen] = useState(false);
+  const [selected, setSelected] = useState(initialValue);
+
+  const cityData = cities.find((c) => c.key === city) ?? cities[0];
+  const neighborhoods = (cityData.neighborhoods as string[]) || [];
+
+  const filteredNeighborhoods = neighborhoods.filter(
+    (n) => n.toLowerCase().includes(input.toLowerCase())
+  );
+
+  const inputTrimmed = input.trim();
+  const canAddCustom =
+    inputTrimmed.length > 0 &&
+    !neighborhoods.includes(inputTrimmed) &&
+    inputTrimmed !== selected;
+
+  const select = (value: string) => {
+    setSelected(value);
+    setInput("");
+    setOpen(false);
+  };
+
+  return (
+    <div className={styles.combobox}>
+      {selected && (
+        <div className={styles.chips}>
+          <span className={styles.chip}>
+            <input type="hidden" name="neighborhood" value={selected} />
+            {selected}
+            <button
+              type="button"
+              className={styles.chipRemove}
+              onClick={() => setSelected("")}
+              aria-label={`${t("Remove")} ${selected}`}
+            >
+              ×
+            </button>
+          </span>
+        </div>
+      )}
+      <div className={styles.comboboxControl}>
+        <input
+          type="text"
+          className={styles.comboboxInput}
+          value={input}
+          placeholder="Search neighborhoods..."
+          onChange={(e) => { setInput(e.target.value); setOpen(true); }}
+          onFocus={() => setOpen(true)}
+          onBlur={() => setTimeout(() => setOpen(false), 150)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              if (filteredNeighborhoods.length > 0) select(filteredNeighborhoods[0]);
+              else if (canAddCustom) select(inputTrimmed);
+            }
+            if (e.key === "Escape") setOpen(false);
+          }}
+        />
+        {open && (filteredNeighborhoods.length > 0 || canAddCustom) && (
+          <ul className={styles.comboboxDropdown} role="listbox">
+            {filteredNeighborhoods.map((n) => (
+              <li key={n} role="option" aria-selected={n === selected}>
+                <button
+                  type="button"
+                  className={styles.comboboxOption}
+                  onMouseDown={() => select(n)}
+                >
+                  {n}
+                </button>
+              </li>
+            ))}
+            {canAddCustom && (
+              <li role="option" aria-selected={false}>
+                <button
+                  type="button"
+                  className={`${styles.comboboxOption} ${styles.comboboxOptionCustom}`}
+                  onMouseDown={() => select(inputTrimmed)}
+                >
+                  {t('Add "{{value}}"', { value: inputTrimmed })}
+                </button>
+              </li>
+            )}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
+
+const LISBON: [number, number] = [-9.1393, 38.7223];
+const MAP_STYLE = "https://tiles.openfreemap.org/styles/liberty";
+const MARKER_COLOR = "#3e7c38";
+
+function LocationPickerMap({
+  lat,
+  lng,
+  onChange,
+}: {
+  lat: string;
+  lng: string;
+  onChange: (lat: string, lng: string) => void;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<MapLibreMap | null>(null);
+  const markerRef = useRef<MapLibreMarker | null>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  const parsedLat = parseFloat(lat);
+  const parsedLng = parseFloat(lng);
+  const hasCoords = !isNaN(parsedLat) && !isNaN(parsedLng);
+
+  useEffect(() => {
+    let cancelled = false;
+    const center: [number, number] = hasCoords ? [parsedLng, parsedLat] : LISBON;
+
+    async function mount() {
+      if (!containerRef.current) return;
+      const { Map, Marker } = await import("maplibre-gl");
+      if (cancelled || !containerRef.current) return;
+
+      const map = new Map({
+        attributionControl: { compact: true },
+        center,
+        container: containerRef.current,
+        style: MAP_STYLE,
+        zoom: hasCoords ? 15 : 13,
+      });
+      mapRef.current = map;
+
+      map.on("load", () => {
+        if (cancelled) return;
+        const marker = new Marker({ color: MARKER_COLOR, draggable: true })
+          .setLngLat(center)
+          .addTo(map);
+        markerRef.current = marker;
+
+        marker.on("dragend", () => {
+          const lngLat = marker.getLngLat();
+          onChange(lngLat.lat.toFixed(6), lngLat.lng.toFixed(6));
+        });
+
+        map.on("click", (e) => {
+          marker.setLngLat(e.lngLat);
+          onChange(e.lngLat.lat.toFixed(6), e.lngLat.lng.toFixed(6));
+        });
+
+        setIsLoaded(true);
+      });
+    }
+
+    void mount();
+    return () => {
+      cancelled = true;
+      markerRef.current?.remove();
+      markerRef.current = null;
+      mapRef.current?.remove();
+      mapRef.current = null;
+    };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (!isLoaded || !hasCoords || !mapRef.current || !markerRef.current) return;
+    const center: [number, number] = [parsedLng, parsedLat];
+    markerRef.current.setLngLat(center);
+    mapRef.current.flyTo({ center, zoom: 15, duration: 600 });
+  }, [isLoaded, parsedLat, parsedLng, hasCoords]);
+
+  return <div ref={containerRef} className={styles.locationMap} />;
+}
+
+type PhotonFeature = {
+  geometry: { coordinates: [number, number] };
+  properties: {
+    name?: string;
+    street?: string;
+    housenumber?: string;
+    district?: string;
+    city?: string;
+    country?: string;
+  };
+};
+
+function formatSuggestion(f: PhotonFeature): string {
+  const p = f.properties;
+  const parts: string[] = [];
+  if (p.name && p.name !== p.street) parts.push(p.name);
+  if (p.street) parts.push(p.housenumber ? `${p.street} ${p.housenumber}` : p.street);
+  if (p.city || p.district) parts.push((p.city ?? p.district)!);
+  if (p.country) parts.push(p.country);
+  return parts.filter(Boolean).join(", ");
+}
+
+function AddressAutocomplete({
+  initialAddress,
+  initialLat,
+  initialLng,
+  latError,
+}: {
+  initialAddress: string;
+  initialLat: number | null;
+  initialLng: number | null;
+  latError?: string;
+}) {
+  const { t } = useTranslation();
+  const [address, setAddress] = useState(initialAddress);
+  const [lat, setLat] = useState(initialLat != null ? String(initialLat) : "");
+  const [lng, setLng] = useState(initialLng != null ? String(initialLng) : "");
+  const [suggestions, setSuggestions] = useState<PhotonFeature[]>([]);
+  const [open, setOpen] = useState(false);
+  const [showMap, setShowMap] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const search = (query: string) => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    if (query.trim().length < 3) { setSuggestions([]); setOpen(false); return; }
+    timerRef.current = setTimeout(async () => {
+      try {
+        const res = await fetch(
+          `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=5`
+        );
+        const data = await res.json();
+        setSuggestions(data.features ?? []);
+        setOpen(true);
+      } catch {
+        setSuggestions([]);
+      }
+    }, 350);
+  };
+
+  const select = (feature: PhotonFeature) => {
+    const [lon, selectedLat] = feature.geometry.coordinates;
+    setAddress(formatSuggestion(feature));
+    setLat(selectedLat.toFixed(6));
+    setLng(lon.toFixed(6));
+    setSuggestions([]);
+    setOpen(false);
+  };
+
+  return (
+    <>
+      <div className={styles.fieldset}>
+        <span className={styles.fieldLabel}>{t("Address")}</span>
+        <div className={styles.comboboxControl}>
+          <input
+            name="address"
+            className={styles.comboboxInput}
+            value={address}
+            placeholder={t("Search for a street or place...")}
+            autoComplete="new-password"
+            onChange={(e) => { setAddress(e.target.value); search(e.target.value); }}
+            onBlur={() => setTimeout(() => setOpen(false), 150)}
+          />
+          {open && suggestions.length > 0 && (
+            <ul className={styles.comboboxDropdown} role="listbox">
+              {suggestions.map((f, i) => (
+                <li key={i} role="option" aria-selected={false}>
+                  <button
+                    type="button"
+                    className={styles.comboboxOption}
+                    onMouseDown={() => select(f)}
+                  >
+                    {formatSuggestion(f)}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+      <div className={styles.coordinates}>
+        <label className={styles.field}>
+          <span>{t("Latitude")}</span>
+          <input
+            name="latitude"
+            inputMode="decimal"
+            value={lat}
+            onChange={(e) => setLat(e.target.value)}
+          />
+          <ErrorText>{latError}</ErrorText>
+        </label>
+        <label className={styles.field}>
+          <span>{t("Longitude")}</span>
+          <input
+            name="longitude"
+            inputMode="decimal"
+            value={lng}
+            onChange={(e) => setLng(e.target.value)}
+          />
+        </label>
+      </div>
+      <button
+        type="button"
+        className={styles.mapToggle}
+        onClick={() => setShowMap((v) => !v)}
+      >
+        {showMap ? t("Hide map") : t("Pick on map")}
+      </button>
+      {showMap && (
+        <>
+          <p className={styles.mapHint}>{t("Click or drag the marker to set the location.")}</p>
+          <LocationPickerMap
+            lat={lat}
+            lng={lng}
+            onChange={(newLat, newLng) => { setLat(newLat); setLng(newLng); }}
+          />
+        </>
+      )}
+    </>
+  );
+}
+
 function ErrorText({ children }: { children?: string }) {
   const { t } = useTranslation();
   return children ? (
@@ -149,6 +474,7 @@ export function SubmissionForm({
 }) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
+  const [selectedCity, setSelectedCity] = useState(values.city ?? "Lisbon");
   return (
     <div className={styles.page}>
       <SiteHeader mode="profile" />
@@ -212,17 +538,33 @@ export function SubmissionForm({
             </div>
             <div className={styles.fields}>
               <label className={styles.field}>
-                <span>{t("Neighborhood")}</span>
-                <input
-                  name="neighborhood"
-                  defaultValue={values.neighborhood}
+                <span>{t("City")}</span>
+                <select
+                  name="city"
+                  value={selectedCity}
+                  onChange={(e) => setSelectedCity(e.target.value)}
+                >
+                  {cities.map((city) => (
+                    <option key={city.key} value={city.key}>
+                      {city.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <div className={styles.fieldset}>
+                <span className={styles.fieldLabel}>{t("Neighborhood")}</span>
+                <NeighborhoodCombobox
+                  city={selectedCity}
+                  initialValue={values.neighborhood}
                 />
                 <ErrorText>{errors.neighborhood}</ErrorText>
-              </label>
-              <label className={styles.field}>
-                <span>{t("Address")}</span>
-                <input name="address" defaultValue={values.address} />
-              </label>
+              </div>
+              <AddressAutocomplete
+                initialAddress={values.address}
+                initialLat={values.latitude}
+                initialLng={values.longitude}
+                latError={errors.latitude}
+              />
               <fieldset className={styles.fieldset}>
                 <legend>{t("Location privacy")}</legend>
                 <label>
@@ -258,26 +600,6 @@ export function SubmissionForm({
                   {errors.locationVisibility ?? errors.location}
                 </ErrorText>
               </fieldset>
-              <div className={styles.coordinates}>
-                <label className={styles.field}>
-                  <span>{t("Latitude")}</span>
-                  <input
-                    name="latitude"
-                    inputMode="decimal"
-                    defaultValue={values.latitude ?? ""}
-                  />
-                  <ErrorText>{errors.latitude}</ErrorText>
-                </label>
-                <label className={styles.field}>
-                  <span>{t("Longitude")}</span>
-                  <input
-                    name="longitude"
-                    inputMode="decimal"
-                    defaultValue={values.longitude ?? ""}
-                  />
-                  <ErrorText>{errors.longitude}</ErrorText>
-                </label>
-              </div>
             </div>
           </section>
 
@@ -317,25 +639,28 @@ export function SubmissionForm({
                 />
                 <ErrorText>{errors.submitterRelationship}</ErrorText>
               </label>
-              <label className={styles.field}>
-                <span>{t("Source URL")}</span>
-                <input
-                  name="sourceUrl"
-                  type="url"
-                  placeholder="https://"
-                  defaultValue={values.sourceUrl ?? ""}
-                />
-                <ErrorText>{errors.sourceUrl}</ErrorText>
-              </label>
-              <label className={styles.field}>
-                <span>{t("Supporting note")}</span>
-                <textarea
-                  name="supportingNote"
-                  rows={4}
-                  defaultValue={values.supportingNote ?? ""}
-                />
-                <ErrorText>{errors.evidence}</ErrorText>
-              </label>
+              <fieldset className={styles.sourceFieldset}>
+                <legend>{t("Add a source URL or a supporting note.")}</legend>
+                <label className={styles.field}>
+                  <span>{t("Source URL")}</span>
+                  <input
+                    name="sourceUrl"
+                    type="url"
+                    placeholder="https://"
+                    defaultValue={values.sourceUrl ?? ""}
+                  />
+                  <ErrorText>{errors.sourceUrl}</ErrorText>
+                </label>
+                <label className={styles.field}>
+                  <span>{t("Supporting note")}</span>
+                  <textarea
+                    name="supportingNote"
+                    rows={4}
+                    defaultValue={values.supportingNote ?? ""}
+                  />
+                  <ErrorText>{errors.evidence}</ErrorText>
+                </label>
+              </fieldset>
             </div>
           </section>
 
