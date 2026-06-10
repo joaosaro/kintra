@@ -52,7 +52,7 @@ export function OrganizationProfile({
             {isCurator && (
               <Link
                 className={styles.editLink}
-                to={localizedPath(`/review/${organization.id}/edit`)}
+                to={localizedPath(`/organizations/${organization.slug}/edit`)}
               >
                 Edit
               </Link>

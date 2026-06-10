@@ -29,10 +29,12 @@ function Field({
 }
 
 export function CuratorEditForm({
+  cancelPath = "/review",
   errors = {},
   photos = [],
   submission,
 }: {
+  cancelPath?: string;
   errors?: Partial<Record<string, string>>;
   photos?: SubmissionPhoto[];
   submission: SubmissionRecord;
@@ -214,8 +216,8 @@ export function CuratorEditForm({
 
           <div className={styles.actions}>
             <button type="submit" className={styles.saveBtn}>Save changes</button>
-            <Link to={localizedPath("/review")} className={styles.cancelLink}>
-              Back to review
+            <Link to={localizedPath(cancelPath)} className={styles.cancelLink}>
+              {cancelPath === "/review" ? "Back to review" : "Back to profile"}
             </Link>
           </div>
         </Form>
