@@ -1,46 +1,77 @@
 import { useState } from "react";
-import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 import { Icon } from "~/components/icons";
 import { CategoryMark } from "~/components/ui/category-mark";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { cities } from "~/lib/organizations/cities";
 import { categories, getCategory } from "~/lib/organizations/fixtures";
-import type { CategoryKey, LocationFilter, OrganizationSummary } from "~/lib/organizations/types";
+import type {
+  CategoryKey,
+  LocationFilter,
+  OrganizationSummary,
+} from "~/lib/organizations/types";
 import * as styles from "./results-panel.css";
 
-function LocationFilterChip({ locationFilter, allOrganizations, onLocationChange }: { locationFilter: LocationFilter; allOrganizations: OrganizationSummary[]; onLocationChange: (value: LocationFilter) => void }) {
+function LocationFilterChip({
+  locationFilter,
+  allOrganizations,
+  onLocationChange,
+}: {
+  locationFilter: LocationFilter;
+  allOrganizations: OrganizationSummary[];
+  onLocationChange: (value: LocationFilter) => void;
+}) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
-  const close = () => { setOpen(false); setSearch(""); };
+  const close = () => {
+    setOpen(false);
+    setSearch("");
+  };
 
-  const neighborhoodsByCity = cities.reduce<Record<string, string[]>>((acc, city) => {
-    if (city.neighborhoods.length > 0) {
-      acc[city.key] = [...city.neighborhoods];
-    } else {
-      acc[city.key] = [...new Set(
-        allOrganizations
-          .filter((o) => o.city === city.key && o.neighborhood)
-          .map((o) => o.neighborhood)
-      )].sort();
-    }
-    return acc;
-  }, {});
+  const neighborhoodsByCity = cities.reduce<Record<string, string[]>>(
+    (acc, city) => {
+      if (city.neighborhoods.length > 0) {
+        acc[city.key] = [...city.neighborhoods];
+      } else {
+        acc[city.key] = [
+          ...new Set(
+            allOrganizations
+              .filter((o) => o.city === city.key && o.neighborhood)
+              .map((o) => o.neighborhood),
+          ),
+        ].sort();
+      }
+      return acc;
+    },
+    {},
+  );
 
   const searchLower = search.toLowerCase();
-  const matchingCities = cities.filter((c) => t(c.label).toLowerCase().includes(searchLower));
+  const matchingCities = cities.filter((c) =>
+    t(c.label).toLowerCase().includes(searchLower),
+  );
   const matchingGroups = cities
     .map((c) => ({
       city: c,
-      neighborhoods: (neighborhoodsByCity[c.key] ?? []).filter((n) => n.toLowerCase().includes(searchLower)),
+      neighborhoods: (neighborhoodsByCity[c.key] ?? []).filter((n) =>
+        n.toLowerCase().includes(searchLower),
+      ),
     }))
-    .filter((g) => g.neighborhoods.length > 0 || matchingCities.some((mc) => mc.key === g.city.key));
+    .filter(
+      (g) =>
+        g.neighborhoods.length > 0 ||
+        matchingCities.some((mc) => mc.key === g.city.key),
+    );
 
   const cityObj = cities.find((c) => c.key === locationFilter.city);
-  const label = locationFilter.type === "neighborhood"
-    ? locationFilter.neighborhood
-    : cityObj ? t(cityObj.label) : locationFilter.city;
+  const label =
+    locationFilter.type === "neighborhood"
+      ? locationFilter.neighborhood
+      : cityObj
+        ? t(cityObj.label)
+        : locationFilter.city;
 
   const isNeighborhood = locationFilter.type === "neighborhood";
 
@@ -49,9 +80,14 @@ function LocationFilterChip({ locationFilter, allOrganizations, onLocationChange
       <button
         type="button"
         className={`${styles.filterChip} ${isNeighborhood ? styles.filterChipActive : ""}`}
-        onClick={() => isNeighborhood ? onLocationChange({ type: "city", city: locationFilter.city }) : setOpen((v) => !v)}
+        onClick={() =>
+          isNeighborhood
+            ? onLocationChange({ type: "city", city: locationFilter.city })
+            : setOpen((v) => !v)
+        }
       >
-        {label}{isNeighborhood ? " ×" : " ▾"}
+        {label}
+        {isNeighborhood ? " ×" : " ▾"}
       </button>
       {open && (
         <>
@@ -71,7 +107,10 @@ function LocationFilterChip({ locationFilter, allOrganizations, onLocationChange
                   <button
                     type="button"
                     className={`${styles.popoverOption} ${styles.popoverOptionCity}`}
-                    onClick={() => { onLocationChange({ type: "city", city: city.key }); close(); }}
+                    onClick={() => {
+                      onLocationChange({ type: "city", city: city.key });
+                      close();
+                    }}
                   >
                     {t(city.label)}
                   </button>
@@ -80,7 +119,14 @@ function LocationFilterChip({ locationFilter, allOrganizations, onLocationChange
                       key={n}
                       type="button"
                       className={`${styles.popoverOption} ${styles.popoverOptionNeighborhood}`}
-                      onClick={() => { onLocationChange({ type: "neighborhood", city: city.key, neighborhood: n }); close(); }}
+                      onClick={() => {
+                        onLocationChange({
+                          type: "neighborhood",
+                          city: city.key,
+                          neighborhood: n,
+                        });
+                        close();
+                      }}
                     >
                       {n}
                     </button>
@@ -95,14 +141,26 @@ function LocationFilterChip({ locationFilter, allOrganizations, onLocationChange
   );
 }
 
-function CategoryFilterChip({ category, onCategoryChange }: { category: CategoryKey | "all"; onCategoryChange: (value: CategoryKey | "all") => void }) {
+function CategoryFilterChip({
+  category,
+  onCategoryChange,
+}: {
+  category: CategoryKey | "all";
+  onCategoryChange: (value: CategoryKey | "all") => void;
+}) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
-  const selectedCat = category !== "all" ? categories.find((c) => c.key === category) : null;
-  const filtered = categories.filter((c) => t(c.label).toLowerCase().includes(search.toLowerCase()));
+  const selectedCat =
+    category !== "all" ? categories.find((c) => c.key === category) : null;
+  const filtered = categories.filter((c) =>
+    t(c.label).toLowerCase().includes(search.toLowerCase()),
+  );
 
-  const close = () => { setOpen(false); setSearch(""); };
+  const close = () => {
+    setOpen(false);
+    setSearch("");
+  };
 
   return (
     <div className={styles.filterChipWrap}>
@@ -110,13 +168,21 @@ function CategoryFilterChip({ category, onCategoryChange }: { category: Category
         <button
           type="button"
           className={`${styles.filterChip} ${styles.filterChipActive}`}
-          style={{ background: selectedCat.tone, color: selectedCat.text, borderColor: selectedCat.tone }}
+          style={{
+            background: selectedCat.tone,
+            color: selectedCat.text,
+            borderColor: selectedCat.tone,
+          }}
           onClick={() => onCategoryChange("all")}
         >
           {t(selectedCat.label)} ×
         </button>
       ) : (
-        <button type="button" className={styles.filterChip} onClick={() => setOpen((v) => !v)}>
+        <button
+          type="button"
+          className={styles.filterChip}
+          onClick={() => setOpen((v) => !v)}
+        >
           {t("Category")} ▾
         </button>
       )}
@@ -138,7 +204,10 @@ function CategoryFilterChip({ category, onCategoryChange }: { category: Category
                   key={item.key}
                   type="button"
                   className={styles.popoverOption}
-                  onClick={() => { onCategoryChange(item.key); close(); }}
+                  onClick={() => {
+                    onCategoryChange(item.key);
+                    close();
+                  }}
                 >
                   {t(item.label)}
                 </button>
@@ -151,43 +220,120 @@ function CategoryFilterChip({ category, onCategoryChange }: { category: Category
   );
 }
 
-export function ResultsPanel({ organizations, allOrganizations, query, category, locationFilter, onQueryChange, onCategoryChange, onLocationChange, onSelect, isAuthenticated }: { organizations: OrganizationSummary[]; allOrganizations: OrganizationSummary[]; query: string; category: CategoryKey | "all"; locationFilter: LocationFilter; onQueryChange: (value: string) => void; onCategoryChange: (value: CategoryKey | "all") => void; onLocationChange: (value: LocationFilter) => void; onSelect: (slug: string) => void; isAuthenticated: boolean }) {
+export function ResultsPanel({
+  organizations,
+  allOrganizations,
+  query,
+  category,
+  locationFilter,
+  onQueryChange,
+  onCategoryChange,
+  onLocationChange,
+  onSelect,
+  isAuthenticated,
+}: {
+  organizations: OrganizationSummary[];
+  allOrganizations: OrganizationSummary[];
+  query: string;
+  category: CategoryKey | "all";
+  locationFilter: LocationFilter;
+  onQueryChange: (value: string) => void;
+  onCategoryChange: (value: CategoryKey | "all") => void;
+  onLocationChange: (value: LocationFilter) => void;
+  onSelect: (slug: string) => void;
+  isAuthenticated: boolean;
+}) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   return (
     <aside className={styles.panel} aria-label={t("Organization results")}>
-      <form className={styles.search} role="search" aria-label={t("Discover organizations")}>
-        <input type="search" aria-label={t("Search organizations")} placeholder={t("Search places, initiatives...")} value={query} onChange={(event) => onQueryChange(event.target.value)} />
+      <form
+        className={styles.search}
+        role="search"
+        aria-label={t("Discover organizations")}
+      >
+        <input
+          type="search"
+          aria-label={t("Search organizations")}
+          placeholder={t("Search places, initiatives...")}
+          value={query}
+          onChange={(event) => onQueryChange(event.target.value)}
+        />
       </form>
       <div className={styles.filters}>
-        <LocationFilterChip locationFilter={locationFilter} allOrganizations={allOrganizations} onLocationChange={onLocationChange} />
-        <CategoryFilterChip category={category} onCategoryChange={onCategoryChange} />
+        <LocationFilterChip
+          locationFilter={locationFilter}
+          allOrganizations={allOrganizations}
+          onLocationChange={onLocationChange}
+        />
+        <CategoryFilterChip
+          category={category}
+          onCategoryChange={onCategoryChange}
+        />
       </div>
-      <div className={styles.meta}><strong>{t(organizations.length === 1 ? "{{count}} result" : "{{count}} results", { count: organizations.length })}</strong><span>{t("Sort: Relevance")}</span></div>
+      <div className={styles.meta}>
+        <strong>
+          {t(
+            organizations.length === 1
+              ? "{{count}} result"
+              : "{{count}} results",
+            { count: organizations.length },
+          )}
+        </strong>
+      </div>
       <div className={styles.list}>
         {organizations.length === 0 ? (
           <div className={styles.empty}>
             <Icon name="search" />
             <p>{t("No organizations found here yet.")}</p>
             {isAuthenticated ? (
-              <Link to={localizedPath("/submissions/new")} className={styles.emptyAction}>{t("Add your organization")}</Link>
+              <Link
+                to={localizedPath("/submissions/new")}
+                className={styles.emptyAction}
+              >
+                {t("Add your organization")}
+              </Link>
             ) : (
-              <Link to={localizedPath("/login")} className={styles.emptyAction}>{t("Sign in to add yours")}</Link>
+              <Link to={localizedPath("/login")} className={styles.emptyAction}>
+                {t("Sign in to add yours")}
+              </Link>
             )}
           </div>
         ) : (
           organizations.map((organization) => {
             const color = getCategory(organization.primaryCategory);
-            return <article className={styles.row} key={organization.slug}>
-              <button className={styles.select} type="button" aria-label={t("Select {{name}}", { name: organization.name })} onClick={() => onSelect(organization.slug)} />
-              <CategoryMark category={organization.primaryCategory} />
-              <div className={styles.copy}>
-                <div className={styles.heading}><Link to={localizedPath(`/organizations/${organization.slug}`)}>{organization.name}</Link><span>{organization.neighborhood}</span></div>
-                <p className={styles.category} style={{ color: color.text }}>{organization.categories.join(" / ")}</p>
-                <p>{organization.shortDescription}</p>
-              </div>
-              <button className={styles.save} type="button" aria-label={`${t("Save")} ${organization.name}`}><Icon name="bookmark" /></button>
-            </article>;
+            return (
+              <article className={styles.row} key={organization.slug}>
+                <button
+                  className={styles.select}
+                  type="button"
+                  aria-label={t("Select {{name}}", { name: organization.name })}
+                  onClick={() => onSelect(organization.slug)}
+                />
+                <CategoryMark category={organization.primaryCategory} />
+                <div className={styles.copy}>
+                  <div className={styles.heading}>
+                    <Link
+                      to={localizedPath(`/organizations/${organization.slug}`)}
+                    >
+                      {organization.name}
+                    </Link>
+                    <span>{organization.neighborhood}</span>
+                  </div>
+                  <p className={styles.category} style={{ color: color.text }}>
+                    {organization.categories.join(" / ")}
+                  </p>
+                  <p>{organization.shortDescription}</p>
+                </div>
+                <button
+                  className={styles.save}
+                  type="button"
+                  aria-label={`${t("Save")} ${organization.name}`}
+                >
+                  <Icon name="bookmark" />
+                </button>
+              </article>
+            );
           })
         )}
       </div>
