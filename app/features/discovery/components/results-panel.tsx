@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
+import { Link, useFetcher, useLocation } from "react-router";
 import { Icon } from "~/components/icons";
 import { CategoryMark } from "~/components/ui/category-mark";
 import { useLocalizedPath } from "~/lib/i18n-react";
@@ -220,6 +220,53 @@ function CategoryFilterChip({
   );
 }
 
+function SaveButton({
+  slug,
+  name,
+  isSaved,
+  isAuthenticated,
+}: {
+  slug: string;
+  name: string;
+  isSaved: boolean;
+  isAuthenticated: boolean;
+}) {
+  const { t } = useTranslation();
+  const localizedPath = useLocalizedPath();
+  const location = useLocation();
+  const saveFetcher = useFetcher<{ isSaved: boolean }>();
+  const optimisticSaved = saveFetcher.data?.isSaved ?? isSaved;
+
+  if (!isAuthenticated) {
+    return (
+      <a
+        href={`${localizedPath("/login")}?next=${encodeURIComponent(location.pathname)}`}
+        className={styles.save}
+        aria-label={`${t("Save")} ${name}`}
+      >
+        <Icon name="bookmark" />
+      </a>
+    );
+  }
+
+  return (
+    <saveFetcher.Form
+      method="post"
+      action={localizedPath(`/organizations/${slug}`)}
+      style={{ display: "contents" }}
+    >
+      <input type="hidden" name="intent" value={optimisticSaved ? "unsave" : "save"} />
+      <button
+        type="submit"
+        className={`${styles.save} ${optimisticSaved ? styles.saveActive : ""}`}
+        aria-label={`${t("Save")} ${name}`}
+      >
+        <Icon name="bookmark" />
+      </button>
+    </saveFetcher.Form>
+  );
+}
+
 export function ResultsPanel({
   organizations,
   allOrganizations,
@@ -231,6 +278,7 @@ export function ResultsPanel({
   onLocationChange,
   onSelect,
   isAuthenticated,
+  savedSlugs,
 }: {
   organizations: OrganizationSummary[];
   allOrganizations: OrganizationSummary[];
@@ -242,6 +290,7 @@ export function ResultsPanel({
   onLocationChange: (value: LocationFilter) => void;
   onSelect: (slug: string) => void;
   isAuthenticated: boolean;
+  savedSlugs: string[];
 }) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
@@ -327,13 +376,12 @@ export function ResultsPanel({
                   </p>
                   <p>{organization.shortDescription}</p>
                 </div>
-                <button
-                  className={styles.save}
-                  type="button"
-                  aria-label={`${t("Save")} ${organization.name}`}
-                >
-                  <Icon name="bookmark" />
-                </button>
+                <SaveButton
+                  slug={organization.slug}
+                  name={organization.name}
+                  isSaved={savedSlugs.includes(organization.slug)}
+                  isAuthenticated={isAuthenticated}
+                />
               </article>
             );
           })

@@ -72,6 +72,19 @@ export async function unsaveOrganization(
   if (error) throw new Error("Unable to unsave organization.");
 }
 
+export async function listSavedOrganizationSlugs(
+  supabase: SupabaseClient,
+  userId: string,
+): Promise<string[]> {
+  const { data, error } = await supabase
+    .from("saved_organizations")
+    .select(`organizations!inner(slug)`)
+    .eq("user_id", userId)
+    .eq("organizations.status", "approved");
+  if (error) throw new Error("Unable to load saved organizations.");
+  return (data ?? []).map((row) => (row.organizations as unknown as { slug: string }).slug);
+}
+
 export async function listSavedOrganizations(
   supabase: SupabaseClient,
   userId: string,
