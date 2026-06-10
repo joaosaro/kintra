@@ -1,0 +1,48 @@
+import { data, redirect } from "react-router";
+import type { Route } from "./+types/review";
+import { ReviewQueue } from "~/features/review/components/review-queue";
+import { requireCurator } from "~/lib/auth/require-curator.server";
+import { localizePath, normalizeLocale } from "~/lib/i18n";
+import {
+  approveSubmission,
+  listPendingSubmissions,
+  rejectSubmission,
+} from "~/lib/submissions/submissions.server";
+
+export function meta() {
+  return [{ title: "Review queue - Kintra" }];
+}
+
+export async function loader({ params, request }: Route.LoaderArgs) {
+  const locale = normalizeLocale(params.language) ?? "pt";
+  const { headers, supabase } = await requireCurator(
+    request,
+    localizePath(locale, "/review"),
+  );
+  const submissions = await listPendingSubmissions(supabase);
+  return data({ submissions }, { headers });
+}
+
+export async function action({ params, request }: Route.ActionArgs) {
+  const locale = normalizeLocale(params.language) ?? "pt";
+  const { headers, supabase } = await requireCurator(
+    request,
+    localizePath(locale, "/review"),
+  );
+  const formData = await request.formData();
+  const id = String(formData.get("id") ?? "");
+  const intent = formData.get("intent");
+
+  try {
+    if (intent === "approve") await approveSubmission(supabase, id);
+    else if (intent === "reject") await rejectSubmission(supabase, id);
+  } catch {
+    // submission may have already been reviewed — just reload
+  }
+
+  return redirect(localizePath(locale, "/review"), { headers });
+}
+
+export default function Review({ loaderData }: Route.ComponentProps) {
+  return <ReviewQueue submissions={loaderData.submissions} />;
+}

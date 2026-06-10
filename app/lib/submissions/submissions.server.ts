@@ -302,6 +302,35 @@ export async function removeSubmissionPhotos(
   if (deleteError) throw new Error("Unable to remove photos.");
 }
 
+export async function listPendingSubmissions(supabase: SupabaseClient) {
+  const { data, error } = await supabase
+    .from("submissions")
+    .select(submissionFields)
+    .eq("status", "pending_review")
+    .order("submitted_at", { ascending: true });
+
+  if (error) throw new Error("Unable to load pending submissions.");
+  return (data ?? []).map(mapSubmission);
+}
+
+export async function approveSubmission(supabase: SupabaseClient, id: string) {
+  const { data, error } = await supabase.rpc("approve_submission", {
+    submission_to_approve: id,
+  });
+  const row = Array.isArray(data) ? data[0] : data;
+  if (error || !row) throw new Error("Unable to approve submission.");
+  return mapSubmission(row);
+}
+
+export async function rejectSubmission(supabase: SupabaseClient, id: string) {
+  const { data, error } = await supabase.rpc("reject_submission", {
+    submission_to_reject: id,
+  });
+  const row = Array.isArray(data) ? data[0] : data;
+  if (error || !row) throw new Error("Unable to reject submission.");
+  return mapSubmission(row);
+}
+
 export async function deleteDraft(
   supabase: SupabaseClient,
   userId: string,
