@@ -263,6 +263,21 @@ export async function updateCuratorOrganization(
   return mapSubmission(data);
 }
 
+export async function getApprovedOrganizationBySlug(
+  supabase: SupabaseClient,
+  slug: string,
+) {
+  const { data, error } = await supabase
+    .from("organizations")
+    .select(submissionFields)
+    .eq("slug", slug)
+    .eq("status", "approved")
+    .maybeSingle();
+
+  if (error) throw new Error("Unable to load organization.");
+  return data ? mapSubmission(data) : null;
+}
+
 export async function listPendingSubmissions(supabase: SupabaseClient) {
   const { data, error } = await supabase
     .from("organizations")

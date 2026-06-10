@@ -14,6 +14,7 @@ export default [
       index("routes/home.tsx"),
       route("about", "routes/about.tsx"),
       route("organizations/:slug", "routes/organizations.$slug.tsx"),
+      route("organizations/:slug/edit", "routes/organizations.$slug.edit.tsx"),
       route("profile", "routes/profile.tsx"),
       route("submissions", "routes/submissions.tsx"),
       route("submissions/new", "routes/submissions.new.tsx"),
@@ -27,6 +28,9 @@ export default [
   ]),
   route("organizations/:slug", "routes/legacy-redirect.ts", {
     id: "legacy-organization",
+  }),
+  route("organizations/:slug/edit", "routes/legacy-redirect.ts", {
+    id: "legacy-organization-edit",
   }),
   route("profile", "routes/legacy-redirect.ts", { id: "legacy-profile" }),
   route("submissions", "routes/legacy-redirect.ts", {
