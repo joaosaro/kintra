@@ -1,10 +1,11 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 import { vars } from "~/styles/theme.css";
+import { zIndex } from "~/styles/z-index";
 
 export const header = style({
   position: "sticky",
   top: 0,
-  zIndex: 1000,
+  zIndex: zIndex.header,
   minHeight: 82,
   display: "flex",
   alignItems: "center",
@@ -167,7 +168,7 @@ export const accountMenu = style({
   position: "absolute",
   top: "calc(100% + 12px)",
   right: 0,
-  zIndex: 10,
+  zIndex: zIndex.popover,
   width: 240,
   padding: 12,
   border: `1px solid ${vars.color.line}`,
@@ -256,7 +257,7 @@ globalStyle(`${menuIcon} i`, {
 export const mobileLayer = style({
   position: "fixed",
   inset: 0,
-  zIndex: 1200,
+  zIndex: zIndex.drawer,
   display: "none",
   "@media": { "screen and (max-width: 900px)": { display: "block" } },
 });

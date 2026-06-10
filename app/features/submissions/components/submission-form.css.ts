@@ -1,5 +1,6 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 import { vars } from "~/styles/theme.css";
+import { zIndex } from "~/styles/z-index";
 
 export const page = style({ minHeight: "100vh", background: vars.color.paper });
 export const main = style({
@@ -173,7 +174,7 @@ export const comboboxDropdown = style({
   top: "calc(100% + 4px)",
   left: 0,
   right: 0,
-  zIndex: 20,
+  zIndex: zIndex.formDropdown,
   margin: 0,
   padding: "6px 0",
   listStyle: "none",

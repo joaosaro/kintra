@@ -1,5 +1,6 @@
 import { style } from "@vanilla-extract/css";
 import { vars } from "~/styles/theme.css";
+import { zIndex } from "~/styles/z-index";
 
 export const page = style({
   height: "100svh",
@@ -39,7 +40,7 @@ export const toggleButton = style({
       bottom: 28,
       left: "50%",
       transform: "translateX(-50%)",
-      zIndex: 600,
+      zIndex: zIndex.fab,
       padding: "13px 24px",
       background: vars.color.ink,
       color: vars.color.paper,

@@ -1,5 +1,6 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 import { vars } from "~/styles/theme.css";
+import { zIndex } from "~/styles/z-index";
 
 export const panel = style({
   minWidth: 0,
@@ -68,14 +69,14 @@ export const filterChipActive = style({
 export const popoverBackdrop = style({
   position: "fixed",
   inset: 0,
-  zIndex: 9,
+  zIndex: zIndex.popoverBackdrop,
 });
 
 export const popover = style({
   position: "absolute",
   top: "calc(100% + 6px)",
   left: 0,
-  zIndex: 10,
+  zIndex: zIndex.popover,
   minWidth: 200,
   background: "#fff",
   border: `1px solid ${vars.color.lineStrong}`,
