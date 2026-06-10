@@ -80,7 +80,7 @@ export async function listOrganizations(
   supabase: SupabaseClient,
   filters: OrganizationFilters = {},
 ): Promise<OrganizationSummary[]> {
-  let query = supabase.from("organizations").select(summaryFields);
+  let query = supabase.from("organizations").select(summaryFields).eq("status", "approved");
 
   if (filters.category && filters.category !== "all") {
     query = query.eq("primary_category", filters.category);
@@ -111,6 +111,7 @@ export async function getOrganizationBySlug(
     .from("organizations")
     .select(detailFields)
     .eq("slug", slug)
+    .eq("status", "approved")
     .maybeSingle();
 
   if (error) throw new Error("Unable to load organization.");

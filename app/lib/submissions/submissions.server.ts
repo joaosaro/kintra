@@ -7,13 +7,14 @@ import type {
 } from "./types";
 import { validatePhotoFiles } from "./validation";
 
+// Fields read from organizations table for a user's own submission record
 const submissionFields = `
   id,
   submitter_id,
   status,
   name,
   description,
-  category,
+  primary_category,
   categories,
   city,
   address,
@@ -33,7 +34,7 @@ const submissionFields = `
 
 const photoFields = `
   id,
-  submission_id,
+  organization_id,
   object_path,
   original_name,
   mime_type,
@@ -46,7 +47,7 @@ type DatabaseRow = Record<string, unknown>;
 function mapSubmission(row: DatabaseRow): SubmissionRecord {
   return {
     address: String(row.address ?? ""),
-    category: (row.category as SubmissionRecord["category"]) ?? null,
+    category: (row.primary_category as SubmissionRecord["category"]) ?? null,
     categories: Array.isArray(row.categories)
       ? (row.categories as SubmissionRecord["categories"])
       : [],
@@ -89,7 +90,7 @@ function mapPhoto(row: DatabaseRow): SubmissionPhoto {
 function toDatabaseValues(values: SubmissionFormValues) {
   return {
     address: values.address,
-    category: values.category,
+    primary_category: values.category,
     categories: values.categories,
     city: values.city,
     contact_email: values.contactEmail,
@@ -111,7 +112,7 @@ export async function listSubmissions(
   userId: string,
 ) {
   const { data, error } = await supabase
-    .from("submissions")
+    .from("organizations")
     .select(submissionFields)
     .eq("submitter_id", userId)
     .order("updated_at", { ascending: false });
@@ -126,7 +127,7 @@ export async function getSubmission(
   id: string,
 ) {
   const { data, error } = await supabase
-    .from("submissions")
+    .from("organizations")
     .select(submissionFields)
     .eq("id", id)
     .eq("submitter_id", userId)
@@ -138,13 +139,13 @@ export async function getSubmission(
 
 export async function getSubmissionPhotos(
   supabase: SupabaseClient,
-  submissionId: string,
+  organizationId: string,
   withSignedUrls = false,
 ) {
   const { data, error } = await supabase
-    .from("submission_photos")
+    .from("organization_photos")
     .select(photoFields)
-    .eq("submission_id", submissionId)
+    .eq("organization_id", organizationId)
     .order("sort_order");
 
   if (error) throw new Error("Unable to load submission photos.");
@@ -171,7 +172,7 @@ export async function createDraft(
   values: SubmissionFormValues,
 ) {
   const { data, error } = await supabase
-    .from("submissions")
+    .from("organizations")
     .insert({
       ...toDatabaseValues(values),
       status: "draft",
@@ -191,7 +192,7 @@ export async function updateDraft(
   values: SubmissionFormValues,
 ) {
   const { data, error } = await supabase
-    .from("submissions")
+    .from("organizations")
     .update(toDatabaseValues(values))
     .eq("id", id)
     .eq("submitter_id", userId)
@@ -204,22 +205,48 @@ export async function updateDraft(
   return mapSubmission(data);
 }
 
-export async function submitDraft(
-  supabase: SupabaseClient,
-  id: string,
-) {
-  const { data, error } = await supabase.rpc("submit_submission", {
-    submission_to_submit: id,
+export async function submitDraft(supabase: SupabaseClient, id: string) {
+  const { data, error } = await supabase.rpc("submit_organization", {
+    org_id: id,
   });
   const row = Array.isArray(data) ? data[0] : data;
   if (error || !row) throw new Error("Unable to submit for review.");
   return mapSubmission(row);
 }
 
+export async function listPendingSubmissions(supabase: SupabaseClient) {
+  const { data, error } = await supabase
+    .from("organizations")
+    .select(submissionFields)
+    .eq("status", "pending_review")
+    .order("submitted_at", { ascending: true });
+
+  if (error) throw new Error("Unable to load pending submissions.");
+  return (data ?? []).map(mapSubmission);
+}
+
+export async function approveSubmission(supabase: SupabaseClient, id: string) {
+  const { data, error } = await supabase.rpc("approve_organization", {
+    org_id: id,
+  });
+  const row = Array.isArray(data) ? data[0] : data;
+  if (error || !row) throw new Error("Unable to approve submission.");
+  return mapSubmission(row);
+}
+
+export async function rejectSubmission(supabase: SupabaseClient, id: string) {
+  const { data, error } = await supabase.rpc("reject_organization", {
+    org_id: id,
+  });
+  const row = Array.isArray(data) ? data[0] : data;
+  if (error || !row) throw new Error("Unable to reject submission.");
+  return mapSubmission(row);
+}
+
 export async function uploadSubmissionPhotos(
   supabase: SupabaseClient,
   userId: string,
-  submissionId: string,
+  organizationId: string,
   files: File[],
   existingPhotos: SubmissionPhoto[],
 ) {
@@ -244,7 +271,7 @@ export async function uploadSubmissionPhotos(
         : file.type === "image/webp"
           ? "webp"
           : "jpg";
-    const objectPath = `${userId}/${submissionId}/${photoId}.${extension}`;
+    const objectPath = `${userId}/${organizationId}/${photoId}.${extension}`;
     const { error: uploadError } = await supabase.storage
       .from("submission-photos")
       .upload(objectPath, file, { contentType: file.type, upsert: false });
@@ -252,15 +279,15 @@ export async function uploadSubmissionPhotos(
     if (uploadError) return [`Could not upload ${file.name}.`];
 
     const { error: metadataError } = await supabase
-      .from("submission_photos")
+      .from("organization_photos")
       .insert({
         byte_size: file.size,
         id: photoId,
         mime_type: file.type,
         object_path: objectPath,
+        organization_id: organizationId,
         original_name: file.name,
         sort_order: availableSortOrders[index],
-        submission_id: submissionId,
         submitter_id: userId,
       });
 
@@ -275,14 +302,14 @@ export async function uploadSubmissionPhotos(
 
 export async function removeSubmissionPhotos(
   supabase: SupabaseClient,
-  submissionId: string,
+  organizationId: string,
   photoIds: string[],
 ) {
   if (photoIds.length === 0) return;
   const { data, error } = await supabase
-    .from("submission_photos")
+    .from("organization_photos")
     .select("id, object_path")
-    .eq("submission_id", submissionId)
+    .eq("organization_id", organizationId)
     .in("id", photoIds);
   if (error) throw new Error("Unable to remove photos.");
 
@@ -295,40 +322,11 @@ export async function removeSubmissionPhotos(
   }
 
   const { error: deleteError } = await supabase
-    .from("submission_photos")
+    .from("organization_photos")
     .delete()
-    .eq("submission_id", submissionId)
+    .eq("organization_id", organizationId)
     .in("id", photoIds);
   if (deleteError) throw new Error("Unable to remove photos.");
-}
-
-export async function listPendingSubmissions(supabase: SupabaseClient) {
-  const { data, error } = await supabase
-    .from("submissions")
-    .select(submissionFields)
-    .eq("status", "pending_review")
-    .order("submitted_at", { ascending: true });
-
-  if (error) throw new Error("Unable to load pending submissions.");
-  return (data ?? []).map(mapSubmission);
-}
-
-export async function approveSubmission(supabase: SupabaseClient, id: string) {
-  const { data, error } = await supabase.rpc("approve_submission", {
-    submission_to_approve: id,
-  });
-  const row = Array.isArray(data) ? data[0] : data;
-  if (error || !row) throw new Error("Unable to approve submission.");
-  return mapSubmission(row);
-}
-
-export async function rejectSubmission(supabase: SupabaseClient, id: string) {
-  const { data, error } = await supabase.rpc("reject_submission", {
-    submission_to_reject: id,
-  });
-  const row = Array.isArray(data) ? data[0] : data;
-  if (error || !row) throw new Error("Unable to reject submission.");
-  return mapSubmission(row);
 }
 
 export async function deleteDraft(
@@ -346,7 +344,7 @@ export async function deleteDraft(
   }
 
   const { error } = await supabase
-    .from("submissions")
+    .from("organizations")
     .delete()
     .eq("id", id)
     .eq("submitter_id", userId)
