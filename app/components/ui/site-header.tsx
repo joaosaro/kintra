@@ -105,10 +105,14 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
         >
           {t("About")}
         </Link>
-        <a className={styles.saved} href="#saved">
+        <Link
+          className={styles.saved}
+          to={localizedPath("/saved")}
+          aria-current={routePath === "/saved" ? "page" : undefined}
+        >
           <Icon className={styles.icon} name="bookmark" />
           {t("Saved")}
-        </a>
+        </Link>
         <Link
           className={styles.contribute}
           to={submissionPath}
@@ -245,10 +249,14 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
               >
                 {t("About")}
               </Link>
-              <a href="#saved" onClick={closeMenu}>
+              <Link
+                to={localizedPath("/saved")}
+                aria-current={routePath === "/saved" ? "page" : undefined}
+                onClick={closeMenu}
+              >
                 <Icon className={styles.icon} name="bookmark" />
                 {t("Saved")}
-              </a>
+              </Link>
               <Link
                 className={styles.mobileContribute}
                 to={submissionPath}

@@ -105,6 +105,11 @@ export const primary = style({
   background: `${vars.color.ink} !important`,
   color: "white",
 });
+export const savedActive = style({
+  background: `${vars.color.positive} !important`,
+  borderColor: `${vars.color.positive} !important`,
+  color: "white",
+});
 export const venue = style({
   minHeight: 350,
   borderRadius: 9,

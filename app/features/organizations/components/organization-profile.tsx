@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Link } from "react-router";
+import { Link, useFetcher, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
 import { Icon, type IconName } from "~/components/icons";
 import { SiteHeader } from "~/components/ui/site-header";
@@ -29,15 +29,24 @@ function Info({
 }
 
 export function OrganizationProfile({
+  isAuthenticated = false,
   isCurator = false,
+  isSaved = false,
   organization,
 }: {
+  isAuthenticated?: boolean;
   isCurator?: boolean;
+  isSaved?: boolean;
   organization: OrganizationDetail;
 }) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
+  const location = useLocation();
   const mapOrganizations = useMemo(() => [organization], [organization]);
+
+  const saveFetcher = useFetcher<{ isSaved: boolean }>();
+  const optimisticSaved = saveFetcher.data?.isSaved ?? isSaved;
+  const loginWithNext = `${localizedPath("/login")}?next=${encodeURIComponent(location.pathname)}`;
 
   return (
     <main className={styles.page}>
@@ -85,10 +94,24 @@ export function OrganizationProfile({
                 <a className={styles.primary} href="#about">
                   {t("View full profile")}
                 </a>
-                <button type="button">
-                  <Icon name="bookmark" />
-                  {t("Save")}
-                </button>
+                {isAuthenticated ? (
+                  <saveFetcher.Form method="post">
+                    <input
+                      type="hidden"
+                      name="intent"
+                      value={optimisticSaved ? "unsave" : "save"}
+                    />
+                    <button type="submit" className={optimisticSaved ? styles.savedActive : undefined}>
+                      <Icon name="bookmark" />
+                      {optimisticSaved ? t("Saved") : t("Save")}
+                    </button>
+                  </saveFetcher.Form>
+                ) : (
+                  <a href={loginWithNext}>
+                    <Icon name="bookmark" />
+                    {t("Save")}
+                  </a>
+                )}
                 <button type="button">
                   <Icon name="share" />
                   {t("Share")}
