@@ -3,6 +3,7 @@ import { DiscoveryShell } from "~/features/discovery/components/discovery-shell"
 import { normalizeLocale, translate } from "~/lib/i18n";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 import { listOrganizations } from "~/lib/organizations/organizations";
+import { listSavedOrganizationSlugs } from "~/lib/saved/saved.server";
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
@@ -24,10 +25,12 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     supabase.auth.getUser(),
     listOrganizations(supabase),
   ]);
+  const savedSlugs = user ? await listSavedOrganizationSlugs(supabase, user.id) : [];
   return {
     locale: normalizeLocale(params.language) ?? "pt",
     organizations,
     isAuthenticated: !!user,
+    savedSlugs,
   };
 }
 
@@ -36,6 +39,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
     <DiscoveryShell
       organizations={loaderData.organizations}
       isAuthenticated={loaderData.isAuthenticated}
+      savedSlugs={loaderData.savedSlugs}
     />
   );
 }

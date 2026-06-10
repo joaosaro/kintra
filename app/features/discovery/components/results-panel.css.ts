@@ -195,8 +195,13 @@ export const save = style({
   alignSelf: "center",
   border: 0,
   background: "transparent",
+  cursor: "pointer",
+  padding: 0,
 });
 globalStyle(`${save} svg`, { width: 18 });
+
+export const saveActive = style({});
+globalStyle(`${saveActive} svg`, { fill: "currentColor" });
 
 export const empty = style({
   padding: "48px 28px",
