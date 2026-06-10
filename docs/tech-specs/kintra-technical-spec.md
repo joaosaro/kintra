@@ -5,7 +5,7 @@
 - Stage: Initial architecture
 - Related product spec:
   [Kintra Product Specification](../product-specs/kintra-product-spec.md)
-- Last updated: June 9, 2026
+- Last updated: June 10, 2026
 
 ## Purpose
 
@@ -169,10 +169,19 @@ Canonical organization identity and content:
 - `organization_type`
 - Website, Instagram, email, and phone
 - Accessibility notes
+- `public_position_status` — `public_position_status` enum: `unknown`,
+  `no_stated_public_position`, `has_stated_public_position`. Defaults to
+  `unknown`. Curator-only field.
+- `public_position_text` — nullable text. Present only when status is
+  `has_stated_public_position`. Curator-only field.
 - Created and updated timestamps
 
 An organization is independent of a city because it may have a presence in
 multiple cities.
+
+`public_position_status` and `public_position_text` are curator-managed.
+Submitters cannot set them via the submission form. Internal moderation notes
+about political sensitivity must not be exposed through public API queries.
 
 ### Organization City Presences
 

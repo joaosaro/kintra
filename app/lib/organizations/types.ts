@@ -41,6 +41,14 @@ export type Category = {
   text: string;
 };
 
+export const publicPositionStatuses = [
+  "unknown",
+  "no_stated_public_position",
+  "has_stated_public_position",
+] as const;
+
+export type PublicPositionStatus = (typeof publicPositionStatuses)[number];
+
 export type OrganizationSummary = {
   slug: string;
   name: string;
@@ -66,6 +74,8 @@ export type OrganizationDetail = OrganizationSummary & {
   phone: string;
   tags: string[];
   quote: string;
+  publicPositionStatus: PublicPositionStatus;
+  publicPositionText: string | null;
   activities: Array<{
     id: string;
     dateLabel: string;

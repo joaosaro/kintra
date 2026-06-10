@@ -6,6 +6,7 @@ import { SiteHeader } from "~/components/ui/site-header";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { categories } from "~/lib/organizations/fixtures";
 import { cities } from "~/lib/organizations/cities";
+import { publicPositionStatuses } from "~/lib/organizations/types";
 import type { SubmissionPhoto, SubmissionRecord } from "~/lib/submissions/types";
 import * as styles from "./curator-edit-form.css";
 
@@ -580,6 +581,42 @@ export function CuratorEditForm({
               </Field>
               <Field label="Supporting note" error={errors.evidence}>
                 <textarea name="supportingNote" rows={4} defaultValue={submission.supportingNote ?? ""} />
+              </Field>
+            </div>
+          </section>
+
+          {/* Public position */}
+          <section className={styles.section}>
+            <h2 className={styles.sectionTitle}>Public position</h2>
+            <div className={styles.fields}>
+              <Field
+                label="Status"
+                hint="Set to 'has stated public position' only when there is explicit public evidence or organization-provided text."
+              >
+                <div className={styles.radioGroup}>
+                  {publicPositionStatuses.map((v) => (
+                    <label key={v}>
+                      <input
+                        type="radio"
+                        name="publicPositionStatus"
+                        value={v}
+                        defaultChecked={submission.publicPositionStatus === v}
+                      />
+                      {v.replaceAll("_", " ")}
+                    </label>
+                  ))}
+                </div>
+              </Field>
+              <Field
+                label="Stated public position"
+                hint="Summarize in neutral editorial language. Do not assign left/right or partisan labels unless the organization uses them itself."
+              >
+                <textarea
+                  name="publicPositionText"
+                  rows={4}
+                  defaultValue={submission.publicPositionText ?? ""}
+                  placeholder="e.g. The organization advocates for tenant rights and housing justice in Lisbon."
+                />
               </Field>
             </div>
           </section>

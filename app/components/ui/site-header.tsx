@@ -74,6 +74,7 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
   const closeMenu = () => setMenuOpen(false);
 
   return (
+    <>
     <header className={styles.header}>
       <div className={styles.brand}>
         <Link
@@ -105,10 +106,14 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
         >
           {t("About")}
         </Link>
-        <a className={styles.saved} href="#saved">
+        <Link
+          className={styles.saved}
+          to={localizedPath("/saved")}
+          aria-current={routePath === "/saved" ? "page" : undefined}
+        >
           <Icon className={styles.icon} name="bookmark" />
           {t("Saved")}
-        </a>
+        </Link>
         <Link
           className={styles.contribute}
           to={submissionPath}
@@ -199,141 +204,146 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
         {t("Menu")}
       </button>
 
-      {menuOpen && (
-        <div className={styles.mobileLayer}>
-          <button
-            className={styles.backdrop}
-            type="button"
-            aria-label={t("Dismiss mobile navigation")}
-            onClick={closeMenu}
-          />
-          <section
-            className={styles.drawer}
-            id={drawerId}
-            role="dialog"
-            aria-modal="true"
-            aria-label={t("Mobile navigation")}
-          >
-            <div className={styles.drawerHeader}>
-              <img
-                src="/logo.svg"
-                alt="Kintra"
-                className={styles.drawerLogoImage}
-              />
-              <button
-                className={styles.closeButton}
-                type="button"
-                aria-label={t("Close menu")}
-                onClick={closeMenu}
-              >
-                {t("Close")}
-              </button>
-            </div>
+    </header>
+    {menuOpen && (
+      <div className={styles.mobileLayer}>
+        <button
+          className={styles.backdrop}
+          type="button"
+          aria-label={t("Dismiss mobile navigation")}
+          onClick={closeMenu}
+        />
+        <section
+          className={styles.drawer}
+          id={drawerId}
+          role="dialog"
+          aria-modal="true"
+          aria-label={t("Mobile navigation")}
+        >
+          <div className={styles.drawerHeader}>
+            <img
+              src="/logo.svg"
+              alt="Kintra"
+              className={styles.drawerLogoImage}
+            />
+            <button
+              className={styles.closeButton}
+              type="button"
+              aria-label={t("Close menu")}
+              onClick={closeMenu}
+            >
+              {t("Close")}
+            </button>
+          </div>
 
-            <nav className={styles.mobileNav} aria-label={t("Mobile menu")}>
-              <Link
-                to={localizedPath("/")}
-                aria-current={mapCurrent ? "page" : undefined}
-                onClick={closeMenu}
-              >
-                {t("Map")}
-              </Link>
-              <Link
-                to={localizedPath("/about")}
-                aria-current={aboutCurrent ? "page" : undefined}
-                onClick={closeMenu}
-              >
-                {t("About")}
-              </Link>
-              <a href="#saved" onClick={closeMenu}>
-                <Icon className={styles.icon} name="bookmark" />
-                {t("Saved")}
-              </a>
-              <Link
-                className={styles.mobileContribute}
-                to={submissionPath}
-                aria-current={contributeCurrent ? "page" : undefined}
-                onClick={closeMenu}
-              >
-                {t("Contribute")}
-              </Link>
-            </nav>
+          <nav className={styles.mobileNav} aria-label={t("Mobile menu")}>
+            <Link
+              to={localizedPath("/")}
+              aria-current={mapCurrent ? "page" : undefined}
+              onClick={closeMenu}
+            >
+              {t("Map")}
+            </Link>
+            <Link
+              to={localizedPath("/about")}
+              aria-current={aboutCurrent ? "page" : undefined}
+              onClick={closeMenu}
+            >
+              {t("About")}
+            </Link>
+            <Link
+              to={localizedPath("/saved")}
+              aria-current={routePath === "/saved" ? "page" : undefined}
+              onClick={closeMenu}
+            >
+              <Icon className={styles.icon} name="bookmark" />
+              {t("Saved")}
+            </Link>
+            <Link
+              className={styles.mobileContribute}
+              to={submissionPath}
+              aria-current={contributeCurrent ? "page" : undefined}
+              onClick={closeMenu}
+            >
+              {t("Contribute")}
+            </Link>
+          </nav>
 
-            <div className={styles.mobileAccount}>
-              {user ? (
-                <>
-                  <div className={styles.mobileIdentity}>
-                    <UserAvatar user={user} />
-                    <div>
-                      <strong>{user.name}</strong>
-                      <span>{user.email}</span>
-                    </div>
+          <div className={styles.mobileAccount}>
+            {user ? (
+              <>
+                <div className={styles.mobileIdentity}>
+                  <UserAvatar user={user} />
+                  <div>
+                    <strong>{user.name}</strong>
+                    <span>{user.email}</span>
                   </div>
-                  <Link
-                    to={localizedPath("/profile")}
-                    aria-current={profileCurrent ? "page" : undefined}
-                    onClick={closeMenu}
-                  >
-                    {t("View profile")}
-                  </Link>
-                  <Link
-                    to={localizedPath("/submissions")}
-                    aria-current={submissionsCurrent ? "page" : undefined}
-                    onClick={closeMenu}
-                  >
-                    {t("My submissions")}
-                  </Link>
-                  {pendingReviewCount !== null && (
-                    <Link
-                      to={localizedPath("/review")}
-                      aria-current={reviewCurrent ? "page" : undefined}
-                      onClick={closeMenu}
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                      }}
-                    >
-                      Review queue
-                      {pendingReviewCount > 0 && (
-                        <span className={styles.reviewPill}>
-                          {pendingReviewCount}
-                        </span>
-                      )}
-                    </Link>
-                  )}
-                  <Form action="/logout" method="post">
-                    <button type="submit">{t("Sign out")}</button>
-                  </Form>
-                </>
-              ) : (
+                </div>
                 <Link
-                  className={styles.mobileSignIn}
-                  to={loginPath}
+                  to={localizedPath("/profile")}
+                  aria-current={profileCurrent ? "page" : undefined}
                   onClick={closeMenu}
                 >
-                  {t("Sign in")}
+                  {t("View profile")}
                 </Link>
-              )}
-              <div className={styles.mobileLanguage}>
-                <span>{t("Language")}</span>
-                {(["pt", "en"] as const).map((supportedLocale) => (
+                <Link
+                  to={localizedPath("/submissions")}
+                  aria-current={submissionsCurrent ? "page" : undefined}
+                  onClick={closeMenu}
+                >
+                  {t("My submissions")}
+                </Link>
+                {pendingReviewCount !== null && (
                   <Link
-                    aria-current={
-                      locale === supportedLocale ? "true" : undefined
-                    }
-                    key={supportedLocale}
-                    to={localeSwitchPath(supportedLocale)}
+                    to={localizedPath("/review")}
+                    aria-current={reviewCurrent ? "page" : undefined}
                     onClick={closeMenu}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                    }}
                   >
-                    {localeLabels[supportedLocale]}
+                    Review queue
+                    {pendingReviewCount > 0 && (
+                      <span className={styles.reviewPill}>
+                        {pendingReviewCount}
+                      </span>
+                    )}
                   </Link>
-                ))}
-              </div>
+                )}
+                <Form action="/logout" method="post">
+                  <button type="submit">{t("Sign out")}</button>
+                </Form>
+              </>
+            ) : (
+              <Link
+                className={styles.mobileSignIn}
+                to={loginPath}
+                onClick={closeMenu}
+              >
+                {t("Sign in")}
+              </Link>
+            )}
+            <div className={styles.mobileLanguage}>
+              <span>{t("Language")}</span>
+              {(["pt", "en"] as const).map((supportedLocale) => (
+                <Link
+                  aria-current={
+                    locale === supportedLocale ? "true" : undefined
+                  }
+                  key={supportedLocale}
+                  to={localeSwitchPath(supportedLocale)}
+                  onClick={closeMenu}
+                >
+                  {localeLabels[supportedLocale]}
+                </Link>
+              ))}
             </div>
-          </section>
-        </div>
-      )}
-    </header>
+          </div>
+        </section>
+      </div>
+    )}
+    </>
   );
 }

@@ -4,6 +4,7 @@ import type {
   OrganizationDetail,
   OrganizationFilters,
   OrganizationSummary,
+  PublicPositionStatus,
 } from "./types";
 
 const summaryFields = `
@@ -32,6 +33,8 @@ const detailFields = `
   phone,
   tags,
   quote,
+  public_position_status,
+  public_position_text,
   activities,
   support_options,
   recommendations
@@ -70,6 +73,11 @@ function mapDetail(row: DatabaseRow): OrganizationDetail {
     phone: String(row.phone ?? ""),
     tags: (row.tags as string[]) ?? [],
     quote: String(row.quote ?? ""),
+    publicPositionStatus:
+      (row.public_position_status as PublicPositionStatus) ?? "unknown",
+    publicPositionText: row.public_position_text
+      ? String(row.public_position_text)
+      : null,
     activities: (row.activities as OrganizationDetail["activities"]) ?? [],
     supportOptions:
       (row.support_options as OrganizationDetail["supportOptions"]) ?? [],

@@ -89,7 +89,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 
   if (role === "curator" || role === "admin") {
     const { count } = await supabase
-      .from("submissions")
+      .from("organizations")
       .select("id", { count: "exact", head: true })
       .eq("status", "pending_review");
     pendingReviewCount = count ?? 0;

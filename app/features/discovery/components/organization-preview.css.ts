@@ -1,8 +1,9 @@
 import { globalStyle, keyframes, style } from "@vanilla-extract/css";
 import { vars } from "~/styles/theme.css";
+import { zIndex } from "~/styles/z-index";
 const enter = keyframes({ from: { opacity: 0, transform: "translateY(8px)" }, to: { opacity: 1, transform: "translateY(0)" } });
 export const preview = style({
-  position: "absolute", left: 24, bottom: 28, zIndex: 500, display: "grid",
+  position: "absolute", left: 24, bottom: 28, zIndex: zIndex.mapPopup, display: "grid",
   gridTemplateColumns: "minmax(180px, 240px) minmax(260px, 1fr)", gap: 18,
   width: "min(680px, calc(100% - 110px))", padding: 10, border: `1px solid ${vars.color.line}`,
   borderRadius: vars.radius.control, background: "rgba(255,253,250,.96)", boxShadow: vars.shadow.floating,

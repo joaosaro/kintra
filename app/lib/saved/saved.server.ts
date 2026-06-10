@@ -1,0 +1,95 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { OrganizationSummary, CategoryKey } from "~/lib/organizations/types";
+
+type SavedRow = {
+  saved_at: string;
+  organizations: {
+    slug: string;
+    name: string;
+    primary_category: string;
+    categories: string[];
+    neighborhood: string;
+    city: string;
+    short_description: string;
+    latitude: number | null;
+    longitude: number | null;
+  };
+};
+
+function mapSavedRow(row: SavedRow): OrganizationSummary & { savedAt: string } {
+  const org = row.organizations;
+  return {
+    slug: org.slug,
+    name: org.name,
+    primaryCategory: org.primary_category as CategoryKey,
+    categories: org.categories ?? [],
+    neighborhood: org.neighborhood ?? "",
+    city: org.city ?? "",
+    shortDescription: org.short_description ?? "",
+    location:
+      org.latitude != null && org.longitude != null
+        ? { latitude: org.latitude, longitude: org.longitude }
+        : null,
+    savedAt: row.saved_at,
+  };
+}
+
+export async function isOrganizationSaved(
+  supabase: SupabaseClient,
+  userId: string,
+  organizationId: string,
+): Promise<boolean> {
+  const { data } = await supabase
+    .from("saved_organizations")
+    .select("organization_id")
+    .eq("user_id", userId)
+    .eq("organization_id", organizationId)
+    .maybeSingle();
+  return data !== null;
+}
+
+export async function saveOrganization(
+  supabase: SupabaseClient,
+  userId: string,
+  organizationId: string,
+): Promise<void> {
+  const { error } = await supabase
+    .from("saved_organizations")
+    .upsert({ user_id: userId, organization_id: organizationId });
+  if (error) throw new Error("Unable to save organization.");
+}
+
+export async function unsaveOrganization(
+  supabase: SupabaseClient,
+  userId: string,
+  organizationId: string,
+): Promise<void> {
+  const { error } = await supabase
+    .from("saved_organizations")
+    .delete()
+    .eq("user_id", userId)
+    .eq("organization_id", organizationId);
+  if (error) throw new Error("Unable to unsave organization.");
+}
+
+export async function listSavedOrganizations(
+  supabase: SupabaseClient,
+  userId: string,
+): Promise<Array<OrganizationSummary & { savedAt: string }>> {
+  const { data, error } = await supabase
+    .from("saved_organizations")
+    .select(`
+      saved_at,
+      organizations!inner(
+        slug, name, primary_category, categories,
+        neighborhood, city, short_description,
+        latitude, longitude, status
+      )
+    `)
+    .eq("user_id", userId)
+    .eq("organizations.status", "approved")
+    .order("saved_at", { ascending: false });
+
+  if (error) throw new Error("Unable to load saved organizations.");
+  return (data ?? []).map((row) => mapSavedRow(row as unknown as SavedRow));
+}

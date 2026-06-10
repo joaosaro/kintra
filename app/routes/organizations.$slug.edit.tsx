@@ -2,7 +2,7 @@ import { data, redirect } from "react-router";
 import type { Route } from "./+types/organizations.$slug.edit";
 import { CuratorEditForm } from "~/features/review/components/curator-edit-form";
 import { requireCurator } from "~/lib/auth/require-curator.server";
-import { localizePath, normalizeLocale } from "~/lib/i18n";
+import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
 import {
   getApprovedOrganizationBySlug,
   getSubmissionPhotos,
@@ -11,6 +11,8 @@ import {
   uploadSubmissionPhotos,
 } from "~/lib/submissions/submissions.server";
 import { submissionFormFromFormData } from "~/lib/submissions/validation";
+import { publicPositionStatuses } from "~/lib/organizations/types";
+import type { PublicPositionStatus } from "~/lib/organizations/types";
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const name = loaderData?.submission?.name;
@@ -39,6 +41,13 @@ export async function action({ params, request }: Route.ActionArgs) {
   const values = submissionFormFromFormData(formData);
   const slug = String(formData.get("slug") ?? "").trim().toLowerCase() || null;
   const acronym = String(formData.get("acronym") ?? "").trim() || null;
+  const rawStatus = String(formData.get("publicPositionStatus") ?? "");
+  const publicPositionStatus: PublicPositionStatus =
+    publicPositionStatuses.includes(rawStatus as PublicPositionStatus)
+      ? (rawStatus as PublicPositionStatus)
+      : "unknown";
+  const publicPositionText =
+    String(formData.get("publicPositionText") ?? "").trim() || null;
 
   try {
     const submission = await getApprovedOrganizationBySlug(supabase, params.slug);
@@ -52,6 +61,8 @@ export async function action({ params, request }: Route.ActionArgs) {
       values,
       slug,
       acronym,
+      publicPositionStatus,
+      publicPositionText,
     );
 
     if (!updated) {
@@ -89,7 +100,7 @@ export async function action({ params, request }: Route.ActionArgs) {
   } catch (err) {
     if (err instanceof Response) throw err;
     return data(
-      { errors: { form: "Could not save changes. Please try again." }, values: undefined },
+      { errors: { form: translate(locale, "Could not save changes. Please try again.") }, values: undefined },
       { headers, status: 500 },
     );
   }

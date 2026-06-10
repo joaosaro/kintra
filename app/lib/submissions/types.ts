@@ -1,4 +1,4 @@
-import type { CategoryKey } from "~/lib/organizations/types";
+import type { CategoryKey, PublicPositionStatus } from "~/lib/organizations/types";
 
 export const submissionStatuses = [
   "draft",
@@ -40,6 +40,8 @@ export type SubmissionRecord = SubmissionFormValues & {
   acronym: string | null;
   createdAt: string;
   id: string;
+  publicPositionStatus: PublicPositionStatus;
+  publicPositionText: string | null;
   slug: string | null;
   status: SubmissionStatus;
   submittedAt: string | null;

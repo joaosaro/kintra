@@ -1,4 +1,7 @@
 import { style } from "@vanilla-extract/css";
+import { vars } from "~/styles/theme.css";
+import { zIndex } from "~/styles/z-index";
+
 export const page = style({
   height: "100svh",
   display: "flex",
@@ -16,5 +19,39 @@ export const shell = style({
   overflow: "hidden",
   "@media": {
     "screen and (max-width: 900px)": { gridTemplateColumns: "1fr", flex: "none", overflow: "visible" },
+  },
+});
+export const paneWrapper = style({
+  display: "contents",
+});
+export const mobileHidden = style({
+  "@media": {
+    "screen and (max-width: 900px)": { display: "none" },
+  },
+});
+export const toggleButton = style({
+  display: "none",
+  "@media": {
+    "screen and (max-width: 900px)": {
+      display: "flex",
+      alignItems: "center",
+      gap: 8,
+      position: "fixed",
+      bottom: 28,
+      left: "50%",
+      transform: "translateX(-50%)",
+      zIndex: zIndex.fab,
+      padding: "13px 24px",
+      background: vars.color.ink,
+      color: vars.color.paper,
+      border: 0,
+      borderRadius: vars.radius.round,
+      fontFamily: "inherit",
+      fontSize: 15,
+      fontWeight: 700,
+      cursor: "pointer",
+      boxShadow: "0 4px 20px rgba(0,0,0,.30)",
+      whiteSpace: "nowrap",
+    },
   },
 });

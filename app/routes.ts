@@ -21,6 +21,7 @@ export default [
       route("submissions/:id", "routes/submissions.$id.tsx"),
       route("submissions/:id/edit", "routes/submissions.$id.edit.tsx"),
       route("submissions/:id/delete", "routes/submissions.$id.delete.tsx"),
+      route("saved", "routes/saved.tsx"),
       route("review", "routes/review.tsx"),
       route("review/:id/edit", "routes/review.$id.edit.tsx"),
       route("login", "routes/login.tsx"),
@@ -48,6 +49,7 @@ export default [
   route("submissions/:id/delete", "routes/legacy-redirect.ts", {
     id: "legacy-submission-delete",
   }),
+  route("saved", "routes/legacy-redirect.ts", { id: "legacy-saved" }),
   route("review", "routes/legacy-redirect.ts", { id: "legacy-review" }),
   route("about", "routes/legacy-redirect.ts", { id: "legacy-about" }),
   route("login", "routes/legacy-redirect.ts", { id: "legacy-login" }),

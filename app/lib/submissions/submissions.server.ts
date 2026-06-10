@@ -6,6 +6,7 @@ import type {
   SubmissionRecord,
   SubmissionStatus,
 } from "./types";
+import type { PublicPositionStatus } from "~/lib/organizations/types";
 import { validatePhotoFiles } from "./validation";
 
 // Submissions are stored in the organizations table (merged schema).
@@ -30,6 +31,8 @@ const submissionFields = `
   submitter_relationship,
   source_url,
   supporting_note,
+  public_position_status,
+  public_position_text,
   created_at,
   updated_at,
   submitted_at
@@ -75,6 +78,11 @@ function mapSubmission(row: DatabaseRow): SubmissionRecord {
     submitterRelationship: String(row.submitter_relationship ?? ""),
     supportingNote: row.supporting_note
       ? String(row.supporting_note)
+      : null,
+    publicPositionStatus:
+      (row.public_position_status as PublicPositionStatus) ?? "unknown",
+    publicPositionText: row.public_position_text
+      ? String(row.public_position_text)
       : null,
     updatedAt: String(row.updated_at),
     websiteUrl: String(row.website_url ?? ""),
@@ -245,6 +253,8 @@ export async function updateCuratorOrganization(
   values: SubmissionFormValues,
   slug: string | null,
   acronym: string | null,
+  publicPositionStatus: PublicPositionStatus,
+  publicPositionText: string | null,
 ) {
   const { data, error } = await supabase
     .from("organizations")
@@ -252,6 +262,8 @@ export async function updateCuratorOrganization(
       ...toDatabaseValues(values),
       slug: slug || null,
       acronym: acronym || null,
+      public_position_status: publicPositionStatus,
+      public_position_text: publicPositionText,
     })
     .eq("id", id)
     .in("status", ["pending_review", "approved"])
