@@ -26,19 +26,19 @@ drop type if exists public.location_visibility cascade;
 
 -- Status (seeded orgs default to 'approved')
 alter table public.organizations
-  add column status text not null default 'approved'
+  add column if not exists status text not null default 'approved'
     check (status in ('draft', 'pending_review', 'approved', 'rejected', 'archived'));
 
 -- Submitter metadata (null for curator-seeded orgs)
 alter table public.organizations
-  add column submitter_id uuid references auth.users(id) on delete set null,
-  add column contact_email text not null default '',
-  add column submitter_relationship text not null default '',
-  add column source_url text,
-  add column supporting_note text,
-  add column location_visibility text
+  add column if not exists submitter_id uuid references auth.users(id) on delete set null,
+  add column if not exists contact_email text not null default '',
+  add column if not exists submitter_relationship text not null default '',
+  add column if not exists source_url text,
+  add column if not exists supporting_note text,
+  add column if not exists location_visibility text
     check (location_visibility in ('exact', 'approximate', 'neighborhood_only')),
-  add column submitted_at timestamptz;
+  add column if not exists submitted_at timestamptz;
 
 -- Drafts don't have a slug yet; curators assign one when approving
 alter table public.organizations alter column slug drop not null;
@@ -56,9 +56,10 @@ alter table public.organizations add constraint organizations_primary_category_c
 -- =============================================================
 -- Update RLS policies on organizations
 -- =============================================================
-drop policy "organizations_select_all" on public.organizations;
+drop policy if exists "organizations_select_all" on public.organizations;
 
 -- Anon and authenticated: only approved orgs (+ own drafts + curators see all)
+drop policy if exists "organizations_select_approved_or_own" on public.organizations;
 create policy "organizations_select_approved_or_own"
 on public.organizations
 for select
@@ -69,6 +70,7 @@ using (
 );
 
 -- Submitters may insert their own drafts
+drop policy if exists "organizations_insert_own_draft" on public.organizations;
 create policy "organizations_insert_own_draft"
 on public.organizations
 for insert
@@ -79,6 +81,7 @@ with check (
 );
 
 -- Submitters may update their own unsent drafts
+drop policy if exists "organizations_update_own_draft" on public.organizations;
 create policy "organizations_update_own_draft"
 on public.organizations
 for update
@@ -94,6 +97,7 @@ with check (
 );
 
 -- Submitters may delete their own drafts
+drop policy if exists "organizations_delete_own_draft" on public.organizations;
 create policy "organizations_delete_own_draft"
 on public.organizations
 for delete
@@ -115,7 +119,7 @@ grant update (
 -- =============================================================
 -- Organization photos (replaces submission_photos)
 -- =============================================================
-create table public.organization_photos (
+create table if not exists public.organization_photos (
   id uuid primary key default gen_random_uuid(),
   organization_id uuid not null references public.organizations (id) on delete cascade,
   submitter_id uuid not null references auth.users (id) on delete cascade,
@@ -128,8 +132,8 @@ create table public.organization_photos (
   unique (organization_id, sort_order)
 );
 
-create index organization_photos_org_idx on public.organization_photos (organization_id, sort_order);
-create index organization_photos_submitter_idx on public.organization_photos (submitter_id);
+create index if not exists organization_photos_org_idx on public.organization_photos (organization_id, sort_order);
+create index if not exists organization_photos_submitter_idx on public.organization_photos (submitter_id);
 
 alter table public.organization_photos enable row level security;
 
@@ -137,6 +141,7 @@ revoke all on table public.organization_photos from anon;
 revoke all on table public.organization_photos from authenticated;
 grant select, insert, delete on table public.organization_photos to authenticated;
 
+drop policy if exists "org_photos_select_own_or_curator" on public.organization_photos;
 create policy "org_photos_select_own_or_curator"
 on public.organization_photos
 for select
@@ -146,6 +151,7 @@ using (
   or (select private.has_role('curator'::public.app_role))
 );
 
+drop policy if exists "org_photos_insert_own_draft" on public.organization_photos;
 create policy "org_photos_insert_own_draft"
 on public.organization_photos
 for insert
@@ -160,6 +166,7 @@ with check (
   )
 );
 
+drop policy if exists "org_photos_delete_own_draft" on public.organization_photos;
 create policy "org_photos_delete_own_draft"
 on public.organization_photos
 for delete
@@ -202,6 +209,7 @@ $$;
 
 revoke all on function private.enforce_org_photo_limit() from public;
 
+drop trigger if exists org_photos_enforce_limit on public.organization_photos;
 create trigger org_photos_enforce_limit
 before insert on public.organization_photos
 for each row execute function private.enforce_org_photo_limit();
@@ -209,6 +217,7 @@ for each row execute function private.enforce_org_photo_limit();
 -- =============================================================
 -- Storage policies for submission-photos bucket (now org-scoped)
 -- =============================================================
+drop policy if exists "org_photo_objects_select_own_or_curator" on storage.objects;
 create policy "org_photo_objects_select_own_or_curator"
 on storage.objects
 for select
@@ -221,6 +230,7 @@ using (
   )
 );
 
+drop policy if exists "org_photo_objects_insert_own_draft" on storage.objects;
 create policy "org_photo_objects_insert_own_draft"
 on storage.objects
 for insert
@@ -230,12 +240,13 @@ with check (
   and (storage.foldername(name))[1] = (select auth.uid()::text)
   and exists (
     select 1 from public.organizations
-    where organizations.id::text = (storage.foldername(name))[2]
+    where organizations.id::text = (storage.foldername(objects.name))[2]
       and organizations.submitter_id = (select auth.uid())
       and organizations.status = 'draft'
   )
 );
 
+drop policy if exists "org_photo_objects_delete_own_draft" on storage.objects;
 create policy "org_photo_objects_delete_own_draft"
 on storage.objects
 for delete
@@ -245,7 +256,7 @@ using (
   and owner_id = (select auth.uid()::text)
   and exists (
     select 1 from public.organizations
-    where organizations.id::text = (storage.foldername(name))[2]
+    where organizations.id::text = (storage.foldername(objects.name))[2]
       and organizations.submitter_id = (select auth.uid())
       and organizations.status = 'draft'
   )
