@@ -45,11 +45,15 @@ export function useMapLibreMap({
   const mapElementRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const markersRef = useRef(new Map<string, OrganizationMarker>());
+  const MarkerRef = useRef<typeof MapLibreMarker | null>(null);
   const onSelectRef = useRef(onSelect);
+  const selectedSlugRef = useRef(selectedSlug);
   const [error, setError] = useState<string | null>(null);
   const [isReady, setIsReady] = useState(false);
   onSelectRef.current = onSelect;
+  selectedSlugRef.current = selectedSlug;
 
+  // Map init — runs once per compact change, never on organizations/query changes.
   useEffect(() => {
     let disposed = false;
 
@@ -59,6 +63,8 @@ export function useMapLibreMap({
       try {
         const { Map, Marker } = await import("maplibre-gl");
         if (disposed || !mapElementRef.current) return;
+
+        MarkerRef.current = Marker;
 
         const map = new Map({
           attributionControl: { compact: true },
@@ -81,39 +87,6 @@ export function useMapLibreMap({
             setError("Map details could not be loaded.");
           }
         });
-
-        organizations.filter((o): o is typeof o & { location: NonNullable<typeof o.location> } => o.location !== null).forEach((organization) => {
-          const category = getCategory(organization.primaryCategory);
-          const element = document.createElement("button");
-          element.type = "button";
-          element.ariaLabel = t("Select {{name}}", {
-            name: organization.name,
-          });
-          element.title = organization.name;
-          element.style.background = category.tone;
-          element.style.borderColor = category.text;
-          element.style.borderRadius = "999px";
-          element.style.borderStyle = "solid";
-          element.style.boxShadow = "0 3px 8px rgba(17, 24, 39, 0.28)";
-          element.style.cursor = "pointer";
-          element.style.padding = "0";
-          updateMarkerSelection(
-            element,
-            organization.slug === selectedSlug,
-          );
-          element.addEventListener("click", () => {
-            onSelectRef.current(organization.slug);
-          });
-
-          const marker = new Marker({ element })
-            .setLngLat([
-              organization.location.longitude,
-              organization.location.latitude,
-            ])
-            .addTo(map);
-
-          markersRef.current.set(organization.slug, { element, marker });
-        });
       } catch {
         if (!disposed) setError("Map details could not be loaded.");
       }
@@ -127,8 +100,62 @@ export function useMapLibreMap({
       markersRef.current.clear();
       mapRef.current?.remove();
       mapRef.current = null;
+      setIsReady(false);
     };
-  }, [compact, organizations, t]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [compact]);
+
+  // Marker sync — adds/removes markers when filtered organizations change.
+  useEffect(() => {
+    if (!isReady || !mapRef.current || !MarkerRef.current) return;
+
+    const Marker = MarkerRef.current;
+    const map = mapRef.current;
+
+    const visibleSlugs = new Set(
+      organizations
+        .filter((o): o is typeof o & { location: NonNullable<typeof o.location> } => o.location !== null)
+        .map((o) => o.slug),
+    );
+
+    // Remove markers for orgs no longer in the filtered list.
+    for (const [slug, { marker }] of markersRef.current) {
+      if (!visibleSlugs.has(slug)) {
+        marker.remove();
+        markersRef.current.delete(slug);
+      }
+    }
+
+    // Add markers for newly visible orgs.
+    organizations
+      .filter((o): o is typeof o & { location: NonNullable<typeof o.location> } => o.location !== null)
+      .forEach((organization) => {
+        if (markersRef.current.has(organization.slug)) return;
+
+        const category = getCategory(organization.primaryCategory);
+        const element = document.createElement("button");
+        element.type = "button";
+        element.ariaLabel = t("Select {{name}}", { name: organization.name });
+        element.title = organization.name;
+        element.style.background = category.tone;
+        element.style.borderColor = category.text;
+        element.style.borderRadius = "999px";
+        element.style.borderStyle = "solid";
+        element.style.boxShadow = "0 3px 8px rgba(17, 24, 39, 0.28)";
+        element.style.cursor = "pointer";
+        element.style.padding = "0";
+        updateMarkerSelection(element, organization.slug === selectedSlugRef.current);
+        element.addEventListener("click", () => {
+          onSelectRef.current(organization.slug);
+        });
+
+        const marker = new Marker({ element })
+          .setLngLat([organization.location.longitude, organization.location.latitude])
+          .addTo(map);
+
+        markersRef.current.set(organization.slug, { element, marker });
+      });
+  }, [isReady, organizations, t]);
 
   useEffect(() => {
     markersRef.current.forEach(({ element }, slug) => {

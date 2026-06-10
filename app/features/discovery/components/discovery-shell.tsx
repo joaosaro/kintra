@@ -15,13 +15,13 @@ export function DiscoveryShell({ organizations, isAuthenticated }: { organizatio
   const filtered = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     return organizations.filter((organization) => {
-      const cityMatches = organization.city === locationFilter.city;
-      const neighborhoodMatches = locationFilter.type === "neighborhood"
-        ? organization.neighborhood === locationFilter.neighborhood
-        : true;
+      const locationMatches = !organization.location || (
+        organization.city === locationFilter.city &&
+        (locationFilter.type !== "neighborhood" || organization.neighborhood === locationFilter.neighborhood)
+      );
       const categoryMatches = category === "all" || organization.primaryCategory === category;
       const text = [organization.name, organization.neighborhood, organization.shortDescription, ...organization.categories].join(" ").toLowerCase();
-      return cityMatches && neighborhoodMatches && categoryMatches && (!normalized || text.includes(normalized));
+      return locationMatches && categoryMatches && (!normalized || text.includes(normalized));
     });
   }, [category, locationFilter, organizations, query]);
 

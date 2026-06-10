@@ -304,12 +304,14 @@ export function ResultsPanel({
             const color = getCategory(organization.primaryCategory);
             return (
               <article className={styles.row} key={organization.slug}>
-                <button
-                  className={styles.select}
-                  type="button"
-                  aria-label={t("Select {{name}}", { name: organization.name })}
-                  onClick={() => onSelect(organization.slug)}
-                />
+                {organization.location && (
+                  <button
+                    className={styles.select}
+                    type="button"
+                    aria-label={t("Select {{name}}", { name: organization.name })}
+                    onClick={() => onSelect(organization.slug)}
+                  />
+                )}
                 <CategoryMark category={organization.primaryCategory} />
                 <div className={styles.copy}>
                   <div className={styles.heading}>
