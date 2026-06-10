@@ -79,6 +79,10 @@ globalStyle(`${field} input, ${field} textarea, ${field} select`, {
   fontWeight: 450,
 });
 globalStyle(`${field} textarea`, { resize: "vertical", lineHeight: 1.55 });
+globalStyle(`${field} select`, {
+  maxHeight: "clamp(200px, 50vh, 400px)",
+  overflowY: "auto",
+});
 export const fieldset = style({
   display: "grid",
   gap: 12,
