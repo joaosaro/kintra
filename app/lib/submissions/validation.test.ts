@@ -11,6 +11,7 @@ function completeForm() {
   return {
     address: "Rua da Esperanca 12",
     categories: ["culture"],
+    city: "Lisbon",
     contactEmail: "hello@example.org",
     description: "A neighborhood cultural collective.",
     latitude: "38.7223",

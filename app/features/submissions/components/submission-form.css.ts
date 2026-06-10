@@ -93,6 +93,23 @@ globalStyle(`${fieldset} label`, {
   gap: 10,
 });
 
+export const sourceFieldset = style({
+  display: "grid",
+  gap: 16,
+  padding: 20,
+  border: `2px solid ${vars.color.lineStrong}`,
+  borderRadius: vars.radius.control,
+  background: "rgba(62, 124, 56, 0.03)",
+  margin: "8px 0",
+});
+globalStyle(`${sourceFieldset} legend`, {
+  marginBottom: 6,
+  padding: "0 8px",
+  fontWeight: 700,
+  fontSize: 15,
+  color: vars.color.ink,
+});
+
 export const fieldLabel = style({ fontWeight: 650 });
 
 export const combobox = style({ display: "grid", gap: 10 });
@@ -189,6 +206,34 @@ export const coordinates = style({
   gridTemplateColumns: "1fr 1fr",
   gap: 16,
   "@media": { "screen and (max-width: 520px)": { gridTemplateColumns: "1fr" } },
+});
+export const mapToggle = style({
+  justifySelf: "start",
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 6,
+  padding: "8px 14px",
+  border: `1px solid ${vars.color.lineStrong}`,
+  borderRadius: vars.radius.control,
+  background: "#fff",
+  color: vars.color.muted,
+  font: "inherit",
+  fontSize: 14,
+  fontWeight: 600,
+  cursor: "pointer",
+  selectors: { "&:hover": { color: vars.color.ink } },
+});
+export const locationMap = style({
+  height: 280,
+  borderRadius: vars.radius.control,
+  overflow: "hidden",
+  border: `1px solid ${vars.color.lineStrong}`,
+});
+globalStyle(`${locationMap} .maplibregl-map`, { width: "100%", height: "100%" });
+export const mapHint = style({
+  margin: 0,
+  color: vars.color.muted,
+  fontSize: 13,
 });
 export const error = style({ color: "#a33c24", fontSize: 13, fontWeight: 600 });
 export const photoList = style({

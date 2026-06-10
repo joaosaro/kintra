@@ -8,6 +8,32 @@ export type CategoryKey =
   | "health"
   | "other";
 
+export type TagKey =
+  | "volunteering"
+  | "family-friendly"
+  | "children"
+  | "elderly"
+  | "accessible"
+  | "lgbtqia-plus"
+  | "migrant-friendly"
+  | "english-speaking"
+  | "portuguese-speaking"
+  | "women-led"
+  | "open-to-new-members"
+  | "recurring-events"
+  | "mutual-aid"
+  | "workshops"
+  | "advocacy"
+  | "political"
+  | "faith-based"
+  | "cooperative"
+  | "informal-collective"
+  | "registered-association"
+  | "nature"
+  | "cultural"
+  | "sports"
+  | "mobility";
+
 export type Category = {
   key: CategoryKey;
   label: keyof typeof import("~/locales/en").default;
@@ -62,6 +88,10 @@ export type OrganizationDetail = OrganizationSummary & {
     distanceLabel?: string;
   }>;
 };
+
+export type LocationFilter =
+  | { type: "city"; city: string }
+  | { type: "neighborhood"; city: string; neighborhood: string };
 
 export type OrganizationFilters = {
   query?: string;

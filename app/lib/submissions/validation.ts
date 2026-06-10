@@ -32,7 +32,8 @@ type RawSubmissionForm = Record<
     | "supportingNote"
   >,
   string
-> & {
+> &
+{
   categories: string[];
   latitude: string;
   locationVisibility: string;
@@ -84,6 +85,7 @@ export function normalizeSubmissionForm(
     address: raw.address.trim(),
     category,
     categories: additionalCategories,
+    city: raw.city.trim(),
     contactEmail: raw.contactEmail.trim(),
     description: raw.description.trim(),
     latitude: nullableNumber(raw.latitude),
@@ -103,6 +105,7 @@ export function submissionFormFromFormData(formData: FormData) {
   return normalizeSubmissionForm({
     address: value("address"),
     categories: formData.getAll("categories").map(String),
+    city: value("city"),
     contactEmail: value("contactEmail"),
     description: value("description"),
     latitude: value("latitude"),
