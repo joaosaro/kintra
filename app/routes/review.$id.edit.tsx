@@ -2,7 +2,7 @@ import { data, redirect } from "react-router";
 import type { Route } from "./+types/review.$id.edit";
 import { CuratorEditForm } from "~/features/review/components/curator-edit-form";
 import { requireCurator } from "~/lib/auth/require-curator.server";
-import { localizePath, normalizeLocale } from "~/lib/i18n";
+import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
 import {
   getCuratorSubmission,
   getSubmissionPhotos,
@@ -94,7 +94,7 @@ export async function action({ params, request }: Route.ActionArgs) {
   } catch (err) {
     if (err instanceof Response) throw err;
     return data(
-      { errors: { form: "Could not save changes. Please try again." }, values: undefined },
+      { errors: { form: translate(locale, "Could not save changes. Please try again.") }, values: undefined },
       { headers, status: 500 },
     );
   }
