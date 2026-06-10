@@ -117,3 +117,17 @@ export const field = style({
 
 globalStyle(`${field} dt`, { color: vars.color.muted, fontWeight: 650 });
 globalStyle(`${field} dd`, { margin: 0, overflowWrap: "anywhere", lineHeight: 1.5 });
+
+export const photos = style({
+  display: "flex",
+  gap: 12,
+  flexWrap: "wrap",
+});
+
+export const photo = style({
+  width: 180,
+  height: 130,
+  objectFit: "cover",
+  borderRadius: 8,
+  border: `1px solid ${vars.color.line}`,
+});
