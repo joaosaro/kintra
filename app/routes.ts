@@ -21,6 +21,7 @@ export default [
       route("submissions/:id/edit", "routes/submissions.$id.edit.tsx"),
       route("submissions/:id/delete", "routes/submissions.$id.delete.tsx"),
       route("review", "routes/review.tsx"),
+      route("review/:id/edit", "routes/review.$id.edit.tsx"),
       route("login", "routes/login.tsx"),
     ]),
   ]),

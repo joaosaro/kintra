@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { slugify } from "~/lib/utils/slugify";
 import type {
   SubmissionFormValues,
   SubmissionPhoto,
@@ -12,6 +13,8 @@ const submissionFields = `
   id,
   submitter_id,
   status,
+  slug,
+  acronym,
   name,
   description,
   primary_category,
@@ -46,6 +49,7 @@ type DatabaseRow = Record<string, unknown>;
 
 function mapSubmission(row: DatabaseRow): SubmissionRecord {
   return {
+    acronym: row.acronym ? String(row.acronym) : null,
     address: String(row.address ?? ""),
     category: (row.primary_category as SubmissionRecord["category"]) ?? null,
     categories: Array.isArray(row.categories)
@@ -63,6 +67,7 @@ function mapSubmission(row: DatabaseRow): SubmissionRecord {
     longitude: row.longitude === null ? null : Number(row.longitude),
     name: String(row.name ?? ""),
     neighborhood: String(row.neighborhood ?? ""),
+    slug: row.slug ? String(row.slug) : null,
     sourceUrl: row.source_url ? String(row.source_url) : null,
     status: row.status as SubmissionStatus,
     submittedAt: row.submitted_at ? String(row.submitted_at) : null,
@@ -205,13 +210,57 @@ export async function updateDraft(
   return mapSubmission(data);
 }
 
-export async function submitDraft(supabase: SupabaseClient, id: string) {
+export async function submitDraft(
+  supabase: SupabaseClient,
+  id: string,
+  name: string,
+) {
   const { data, error } = await supabase.rpc("submit_organization", {
     org_id: id,
+    org_slug: slugify(name),
   });
   const row = Array.isArray(data) ? data[0] : data;
   if (error || !row) throw new Error("Unable to submit for review.");
   return mapSubmission(row);
+}
+
+export async function getCuratorSubmission(
+  supabase: SupabaseClient,
+  id: string,
+) {
+  const { data, error } = await supabase
+    .from("organizations")
+    .select(submissionFields)
+    .eq("id", id)
+    .in("status", ["pending_review", "approved"])
+    .maybeSingle();
+
+  if (error) throw new Error("Unable to load submission.");
+  return data ? mapSubmission(data) : null;
+}
+
+export async function updateCuratorOrganization(
+  supabase: SupabaseClient,
+  id: string,
+  values: SubmissionFormValues,
+  slug: string | null,
+  acronym: string | null,
+) {
+  const { data, error } = await supabase
+    .from("organizations")
+    .update({
+      ...toDatabaseValues(values),
+      slug: slug || null,
+      acronym: acronym || null,
+    })
+    .eq("id", id)
+    .in("status", ["pending_review", "approved"])
+    .select(submissionFields)
+    .maybeSingle();
+
+  if (error) throw new Error("Unable to save changes.");
+  if (!data) return null;
+  return mapSubmission(data);
 }
 
 export async function listPendingSubmissions(supabase: SupabaseClient) {

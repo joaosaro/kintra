@@ -6,6 +6,7 @@ import type { OrganizationDetail } from "./types";
 
 export const organizationTestFixtures: OrganizationDetail[] = [
   {
+    id: "00000000-0000-0000-0000-000000000001",
     slug: "rizoma-cooperative",
     name: "Rizoma Cooperative",
     acronym: "Rizoma",
@@ -100,6 +101,7 @@ export const organizationTestFixtures: OrganizationDetail[] = [
     ],
   },
   {
+    id: "00000000-0000-0000-0000-000000000002",
     slug: "machine-cultural-association",
     name: "Machine Cultural Association",
     acronym: "Machine",
@@ -124,6 +126,7 @@ export const organizationTestFixtures: OrganizationDetail[] = [
     recommendations: [],
   },
   {
+    id: "00000000-0000-0000-0000-000000000003",
     slug: "bike-workshop",
     name: "Bike Workshop",
     acronym: "Workshop",

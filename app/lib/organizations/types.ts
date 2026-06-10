@@ -54,6 +54,7 @@ export type OrganizationSummary = {
 };
 
 export type OrganizationDetail = OrganizationSummary & {
+  id: string;
   acronym: string;
   description: string;
   activityLabel?: string;

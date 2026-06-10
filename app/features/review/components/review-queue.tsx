@@ -1,5 +1,6 @@
-import { Form } from "react-router";
+import { Form, Link } from "react-router";
 import { SiteHeader } from "~/components/ui/site-header";
+import { useLocalizedPath } from "~/lib/i18n-react";
 import { categories } from "~/lib/organizations/fixtures";
 import type { SubmissionPhoto, SubmissionRecord } from "~/lib/submissions/types";
 import * as styles from "./review-queue.css";
@@ -20,6 +21,7 @@ function SubmissionCard({
   submission: SubmissionRecord;
   photos: SubmissionPhoto[];
 }) {
+  const localizedPath = useLocalizedPath();
   const category = categories.find((c) => c.key === submission.category);
   const submittedAt = submission.submittedAt
     ? new Date(submission.submittedAt).toLocaleDateString("en-GB", {
@@ -46,9 +48,21 @@ function SubmissionCard({
             )}
             <span>·</span>
             <span>Submitted {submittedAt}</span>
+            {submission.slug && (
+              <>
+                <span>·</span>
+                <span className={styles.slug}>/{submission.slug}</span>
+              </>
+            )}
           </div>
         </div>
         <div className={styles.actions}>
+          <Link
+            to={localizedPath(`/review/${submission.id}/edit`)}
+            className={styles.editBtn}
+          >
+            Edit
+          </Link>
           <Form method="post">
             <input type="hidden" name="id" value={submission.id} />
             <button name="intent" value="reject" type="submit" className={styles.rejectBtn}>
