@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from "react";
-import { Form, Link, useLocation, useRouteLoaderData } from "react-router";
 import { useTranslation } from "react-i18next";
+import { Form, Link, useLocation, useRouteLoaderData } from "react-router";
 import { Icon } from "~/components/icons";
 import type { AuthUser } from "~/lib/auth/user";
 import { localeLabels, localizePath, unlocalizePath } from "~/lib/i18n";
@@ -28,9 +28,10 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
   const localizedPath = useLocalizedPath();
   const location = useLocation();
   const rootData = useRouteLoaderData("root") as
-    | { user: AuthUser | null }
+    | { user: AuthUser | null; pendingReviewCount: number | null }
     | undefined;
   const user = rootData?.user ?? null;
+  const pendingReviewCount = rootData?.pendingReviewCount ?? null;
   const [menuOpen, setMenuOpen] = useState(false);
   const drawerId = useId();
   const routePath = unlocalizePath(location.pathname);
@@ -48,6 +49,7 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
   const profileCurrent = routePath === "/profile";
   const submissionsCurrent =
     routePath === "/submissions" || routePath.startsWith("/submissions/");
+  const reviewCurrent = routePath === "/review";
   const localeSwitchPath = (nextLocale: "en" | "pt") => {
     const next = `${localizePath(nextLocale, routePath)}${location.search}`;
     return `/locale/${nextLocale}?next=${encodeURIComponent(next)}`;
@@ -139,6 +141,25 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
               >
                 {t("My submissions")}
               </Link>
+              {pendingReviewCount !== null && (
+                <Link
+                  className={styles.accountLink}
+                  to={localizedPath("/review")}
+                  aria-current={reviewCurrent ? "page" : undefined}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                  }}
+                >
+                  Review queue
+                  {pendingReviewCount > 0 && (
+                    <span className={styles.reviewPill}>
+                      {pendingReviewCount}
+                    </span>
+                  )}
+                </Link>
+              )}
               <Form action="/logout" method="post">
                 <button className={styles.signOut} type="submit">
                   {t("Sign out")}
@@ -194,7 +215,11 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
             aria-label={t("Mobile navigation")}
           >
             <div className={styles.drawerHeader}>
-              <img src="/logo.svg" alt="Kintra" className={styles.drawerLogoImage} />
+              <img
+                src="/logo.svg"
+                alt="Kintra"
+                className={styles.drawerLogoImage}
+              />
               <button
                 className={styles.closeButton}
                 type="button"
@@ -258,6 +283,25 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
                   >
                     {t("My submissions")}
                   </Link>
+                  {pendingReviewCount !== null && (
+                    <Link
+                      to={localizedPath("/review")}
+                      aria-current={reviewCurrent ? "page" : undefined}
+                      onClick={closeMenu}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                      }}
+                    >
+                      Review queue
+                      {pendingReviewCount > 0 && (
+                        <span className={styles.reviewPill}>
+                          {pendingReviewCount}
+                        </span>
+                      )}
+                    </Link>
+                  )}
                   <Form action="/logout" method="post">
                     <button type="submit">{t("Sign out")}</button>
                   </Form>

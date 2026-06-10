@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+import { I18nextProvider } from "react-i18next";
 import {
   data,
   isRouteErrorResponse,
@@ -8,10 +10,7 @@ import {
   ScrollRestoration,
   useRouteLoaderData,
 } from "react-router";
-import { useMemo } from "react";
-import { I18nextProvider } from "react-i18next";
 
-import type { Route } from "./+types/root";
 import { isAppRole, toAuthUser } from "~/lib/auth/user";
 import {
   createI18n,
@@ -20,6 +19,7 @@ import {
   translate,
 } from "~/lib/i18n";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
+import type { Route } from "./+types/root";
 import "./styles/global.css";
 
 export const links: Route.LinksFunction = () => [
@@ -80,17 +80,23 @@ export async function loader({ request }: Route.LoaderArgs) {
       .select("role")
       .eq("user_id", user.id)
       .maybeSingle(),
-    supabase
-      .from("profiles")
-      .select("locale")
-      .eq("id", user.id)
-      .maybeSingle(),
+    supabase.from("profiles").select("locale").eq("id", user.id).maybeSingle(),
   ]);
   const role = isAppRole(roleRecord?.role) ? roleRecord.role : "member";
   const locale = await resolveRequestLocale(request, profileRecord?.locale);
 
+  let pendingReviewCount: number | null = null;
+
+  if (role === "curator" || role === "admin") {
+    const { count } = await supabase
+      .from("submissions")
+      .select("id", { count: "exact", head: true })
+      .eq("status", "pending_review");
+    pendingReviewCount = count ?? 0;
+  }
+
   return data(
-    { locale, user: toAuthUser(user, role, locale) },
+    { locale, pendingReviewCount, user: toAuthUser(user, role, locale) },
     { headers },
   );
 }

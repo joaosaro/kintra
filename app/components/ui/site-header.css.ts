@@ -202,6 +202,21 @@ export const accountLink = style({
     },
   },
 });
+export const reviewPill = style({
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  minWidth: 18,
+  height: 18,
+  padding: "0 5px",
+  borderRadius: 99,
+  background: "#c0392b",
+  color: "#fff",
+  fontSize: 11,
+  fontWeight: 750,
+  lineHeight: 1,
+});
+
 export const signOut = style({
   width: "100%",
   marginTop: 2,
@@ -347,7 +362,11 @@ export const mobileIdentity = style({
   padding: "0 8px 18px",
   borderBottom: `1px solid ${vars.color.line}`,
 });
-globalStyle(`${mobileIdentity} > div`, { minWidth: 0, display: "grid", gap: 3 });
+globalStyle(`${mobileIdentity} > div`, {
+  minWidth: 0,
+  display: "grid",
+  gap: 3,
+});
 globalStyle(`${mobileIdentity} strong, ${mobileIdentity} span`, {
   overflow: "hidden",
   textOverflow: "ellipsis",
