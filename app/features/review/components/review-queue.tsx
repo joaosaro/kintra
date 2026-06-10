@@ -1,7 +1,7 @@
 import { Form } from "react-router";
 import { SiteHeader } from "~/components/ui/site-header";
 import { categories } from "~/lib/organizations/fixtures";
-import type { SubmissionRecord } from "~/lib/submissions/types";
+import type { SubmissionPhoto, SubmissionRecord } from "~/lib/submissions/types";
 import * as styles from "./review-queue.css";
 
 function field(label: string, value: string | number | null | undefined) {
@@ -13,7 +13,13 @@ function field(label: string, value: string | number | null | undefined) {
   );
 }
 
-function SubmissionCard({ submission }: { submission: SubmissionRecord }) {
+function SubmissionCard({
+  submission,
+  photos,
+}: {
+  submission: SubmissionRecord;
+  photos: SubmissionPhoto[];
+}) {
   const category = categories.find((c) => c.key === submission.category);
   const submittedAt = submission.submittedAt
     ? new Date(submission.submittedAt).toLocaleDateString("en-GB", {
@@ -69,11 +75,32 @@ function SubmissionCard({ submission }: { submission: SubmissionRecord }) {
         {field("Source URL", submission.sourceUrl)}
         {field("Supporting note", submission.supportingNote)}
       </dl>
+
+      {photos.length > 0 && (
+        <div className={styles.photos}>
+          {photos.map((photo) =>
+            photo.signedUrl ? (
+              <img
+                key={photo.id}
+                src={photo.signedUrl}
+                alt={photo.originalName}
+                className={styles.photo}
+              />
+            ) : null,
+          )}
+        </div>
+      )}
     </article>
   );
 }
 
-export function ReviewQueue({ submissions }: { submissions: SubmissionRecord[] }) {
+export function ReviewQueue({
+  submissions,
+  photosBySubmission,
+}: {
+  submissions: SubmissionRecord[];
+  photosBySubmission: Record<string, SubmissionPhoto[]>;
+}) {
   return (
     <div className={styles.page}>
       <SiteHeader mode="profile" />
@@ -90,7 +117,11 @@ export function ReviewQueue({ submissions }: { submissions: SubmissionRecord[] }
         ) : (
           <div className={styles.list}>
             {submissions.map((s) => (
-              <SubmissionCard key={s.id} submission={s} />
+              <SubmissionCard
+                key={s.id}
+                submission={s}
+                photos={photosBySubmission[s.id] ?? []}
+              />
             ))}
           </div>
         )}

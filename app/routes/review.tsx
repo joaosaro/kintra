@@ -5,6 +5,7 @@ import { requireCurator } from "~/lib/auth/require-curator.server";
 import { localizePath, normalizeLocale } from "~/lib/i18n";
 import {
   approveSubmission,
+  getSubmissionPhotos,
   listPendingSubmissions,
   rejectSubmission,
 } from "~/lib/submissions/submissions.server";
@@ -20,7 +21,13 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     localizePath(locale, "/review"),
   );
   const submissions = await listPendingSubmissions(supabase);
-  return data({ submissions }, { headers });
+  const photoArrays = await Promise.all(
+    submissions.map((s) => getSubmissionPhotos(supabase, s.id, true)),
+  );
+  const photosBySubmission = Object.fromEntries(
+    submissions.map((s, i) => [s.id, photoArrays[i]]),
+  );
+  return data({ submissions, photosBySubmission }, { headers });
 }
 
 export async function action({ params, request }: Route.ActionArgs) {
@@ -44,5 +51,10 @@ export async function action({ params, request }: Route.ActionArgs) {
 }
 
 export default function Review({ loaderData }: Route.ComponentProps) {
-  return <ReviewQueue submissions={loaderData.submissions} />;
+  return (
+    <ReviewQueue
+      submissions={loaderData.submissions}
+      photosBySubmission={loaderData.photosBySubmission}
+    />
+  );
 }

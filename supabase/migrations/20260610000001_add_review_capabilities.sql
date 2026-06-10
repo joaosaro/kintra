@@ -1,73 +1,65 @@
--- Allow curators (and admins, who outrank curators) to read all submissions
-drop policy if exists "submissions_select_own_or_admin" on public.submissions;
-drop policy if exists "submissions_select_own_or_curator" on public.submissions;
-create policy "submissions_select_own_or_curator"
-on public.submissions
-for select
-to authenticated
-using (
-  (select auth.uid()) = submitter_id
-  or (select private.has_role('curator'::public.app_role))
-);
+-- Allow curators (and admins, who outrank curators) to read all organizations in any status.
+-- The base policy (organizations_select_approved_or_own) was set by
+-- merge_submissions_into_organizations; this migration is already applied with the correct
+-- content targeting the organizations table.
+select 1;
 
--- Approve: moves pending_review → approved
-create or replace function public.approve_submission(submission_to_approve uuid)
-returns public.submissions
+-- approve_organization: moves pending_review → approved
+create or replace function public.approve_organization(org_id uuid)
+returns public.organizations
 language plpgsql
 security definer
 set search_path = ''
 as $$
 declare
-  result public.submissions;
+  result public.organizations;
 begin
   if not (select private.has_role('curator'::public.app_role)) then
     raise exception 'Insufficient permissions';
   end if;
 
-  update public.submissions
-  set status = 'approved'::public.submission_status, updated_at = now()
-  where id = submission_to_approve
-    and status = 'pending_review'::public.submission_status
+  update public.organizations
+  set status = 'approved', updated_at = now()
+  where id = org_id and status = 'pending_review'
   returning * into result;
 
   if result.id is null then
-    raise exception 'Submission not found or not pending review';
+    raise exception 'Organization not found or not pending review';
   end if;
 
   return result;
 end;
 $$;
 
-revoke all on function public.approve_submission(uuid) from public;
-grant execute on function public.approve_submission(uuid) to authenticated;
+revoke all on function public.approve_organization(uuid) from public;
+grant execute on function public.approve_organization(uuid) to authenticated;
 
--- Reject: moves pending_review → rejected
-create or replace function public.reject_submission(submission_to_reject uuid)
-returns public.submissions
+-- reject_organization: moves pending_review → rejected
+create or replace function public.reject_organization(org_id uuid)
+returns public.organizations
 language plpgsql
 security definer
 set search_path = ''
 as $$
 declare
-  result public.submissions;
+  result public.organizations;
 begin
   if not (select private.has_role('curator'::public.app_role)) then
     raise exception 'Insufficient permissions';
   end if;
 
-  update public.submissions
-  set status = 'rejected'::public.submission_status, updated_at = now()
-  where id = submission_to_reject
-    and status = 'pending_review'::public.submission_status
+  update public.organizations
+  set status = 'rejected', updated_at = now()
+  where id = org_id and status = 'pending_review'
   returning * into result;
 
   if result.id is null then
-    raise exception 'Submission not found or not pending review';
+    raise exception 'Organization not found or not pending review';
   end if;
 
   return result;
 end;
 $$;
 
-revoke all on function public.reject_submission(uuid) from public;
-grant execute on function public.reject_submission(uuid) to authenticated;
+revoke all on function public.reject_organization(uuid) from public;
+grant execute on function public.reject_organization(uuid) to authenticated;

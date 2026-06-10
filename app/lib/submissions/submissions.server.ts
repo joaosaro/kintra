@@ -7,7 +7,7 @@ import type {
 } from "./types";
 import { validatePhotoFiles } from "./validation";
 
-// Fields read from organizations table for a user's own submission record
+// Submissions are stored in the organizations table (merged schema).
 const submissionFields = `
   id,
   submitter_id,
