@@ -35,6 +35,8 @@ export const organizationTestFixtures: OrganizationDetail[] = [
     ],
     quote:
       "We believe fair, accessible, and sustainable food can transform people, communities, and places.",
+    publicPositionStatus: "unknown",
+    publicPositionText: null,
     activities: [
       {
         id: "community-brunch",
@@ -121,6 +123,8 @@ export const organizationTestFixtures: OrganizationDetail[] = [
     location: { latitude: 38.7349, longitude: -9.1087 },
     tags: ["Residencies", "Workshops", "Artistic creation"],
     quote: "Culture grows stronger when it stays close to the neighborhood.",
+    publicPositionStatus: "unknown",
+    publicPositionText: null,
     activities: [],
     supportOptions: [],
     recommendations: [],
@@ -146,6 +150,8 @@ export const organizationTestFixtures: OrganizationDetail[] = [
     location: { latitude: 38.7266, longitude: -9.1354 },
     tags: ["Bicycle", "Mobility", "Repairs"],
     quote: "The city becomes fairer when it moves slowly and locally.",
+    publicPositionStatus: "unknown",
+    publicPositionText: null,
     activities: [],
     supportOptions: [],
     recommendations: [],

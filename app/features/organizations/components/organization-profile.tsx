@@ -149,6 +149,13 @@ export function OrganizationProfile({
               </div>
             </div>
           </section>
+          {organization.publicPositionStatus === "has_stated_public_position" &&
+            organization.publicPositionText && (
+              <section className={styles.section}>
+                <h2 className={styles.heading}>{t("Stated public position")}</h2>
+                <p className={styles.body}>{organization.publicPositionText}</p>
+              </section>
+            )}
           {organization.activities.length > 0 && (
             <section className={styles.section} id="activities">
               <h2 className={styles.heading}>{t("Featured activities")}</h2>

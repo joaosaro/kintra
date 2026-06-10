@@ -4,7 +4,7 @@ import { Icon } from "~/components/icons";
 import { SiteHeader } from "~/components/ui/site-header";
 import { getCity } from "~/lib/organizations/cities";
 import type { CategoryKey, LocationFilter, OrganizationSummary } from "~/lib/organizations/types";
-import { DiscoveryMap, type ViewportBounds } from "./discovery-map";
+import { DiscoveryMap } from "./discovery-map";
 import { ResultsPanel } from "./results-panel";
 import * as styles from "./discovery-shell.css";
 
@@ -15,7 +15,6 @@ export function DiscoveryShell({ organizations, isAuthenticated }: { organizatio
   const [category, setCategory] = useState<CategoryKey | "all">("all");
   const [locationFilter, setLocationFilter] = useState<LocationFilter>({ type: "city", city: "Lisbon" });
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
-  const [viewportBounds, setViewportBounds] = useState<ViewportBounds | null>(null);
 
   const filtered = useMemo(() => {
     const normalized = query.trim().toLowerCase();
@@ -26,15 +25,9 @@ export function DiscoveryShell({ organizations, isAuthenticated }: { organizatio
       );
       const categoryMatches = category === "all" || organization.primaryCategory === category;
       const text = [organization.name, organization.neighborhood, organization.shortDescription, ...organization.categories].join(" ").toLowerCase();
-      const viewportMatches = !viewportBounds || !organization.location || (
-        organization.location.longitude >= viewportBounds.west &&
-        organization.location.longitude <= viewportBounds.east &&
-        organization.location.latitude >= viewportBounds.south &&
-        organization.location.latitude <= viewportBounds.north
-      );
-      return locationMatches && categoryMatches && viewportMatches && (!normalized || text.includes(normalized));
+      return locationMatches && categoryMatches && (!normalized || text.includes(normalized));
     });
-  }, [category, locationFilter, organizations, query, viewportBounds]);
+  }, [category, locationFilter, organizations, query]);
 
   useEffect(() => {
     setSelectedSlug(filtered[0]?.slug ?? null);
@@ -50,7 +43,7 @@ export function DiscoveryShell({ organizations, isAuthenticated }: { organizatio
   function handleLocationChange(next: LocationFilter) {
     const cityChanged = next.city !== locationFilter.city;
     setLocationFilter(next);
-    if (cityChanged) { setQuery(""); setCategory("all"); setViewportBounds(null); }
+    if (cityChanged) { setQuery(""); setCategory("all"); }
   }
 
   return <main className={styles.page}>
@@ -60,7 +53,7 @@ export function DiscoveryShell({ organizations, isAuthenticated }: { organizatio
         <ResultsPanel organizations={filtered} allOrganizations={organizations} query={query} category={category} locationFilter={locationFilter} onQueryChange={setQuery} onCategoryChange={setCategory} onLocationChange={handleLocationChange} onSelect={setSelectedSlug} isAuthenticated={isAuthenticated} />
       </div>
       <div className={view === "list" ? `${styles.paneWrapper} ${styles.mobileHidden}` : styles.paneWrapper}>
-        <DiscoveryMap organizations={filtered} selectedOrganization={selected} onSelect={setSelectedSlug} onSearchArea={setViewportBounds} viewportActive={viewportBounds !== null} mapCenter={cityConfig.center} mapZoom={cityConfig.zoom} />
+        <DiscoveryMap organizations={filtered} selectedOrganization={selected} onSelect={setSelectedSlug} mapCenter={cityConfig.center} mapZoom={cityConfig.zoom} />
       </div>
     </div>
     <button type="button" className={styles.toggleButton} onClick={() => setView(v => v === "list" ? "map" : "list")}>

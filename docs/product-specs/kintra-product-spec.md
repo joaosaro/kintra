@@ -5,7 +5,7 @@
 - Stage: Proof of concept
 - Initial market: Lisbon, Portugal
 - Product surface: Responsive web application
-- Last updated: June 8, 2026
+- Last updated: June 10, 2026
 
 Technical architecture and implementation details are documented separately in
 [Kintra Technical Specification](../tech-specs/kintra-technical-spec.md).
@@ -125,8 +125,15 @@ Each public organization profile should communicate:
 - Accessibility information
 - Activities or upcoming opportunities
 - Ways to participate or provide support
+- Public position status and stated public position text, when available
 - Related nearby organizations
 - Last verified date when available
+
+When `public_position_status` is `has_stated_public_position` and
+`public_position_text` is present, the profile should display a "Stated public
+position" section. When status is `unknown` or `no_stated_public_position`, the
+section may be hidden or omitted unless transparency copy is editorially
+desired.
 
 Profiles should provide clear paths back to the map and nearby discovery.
 
@@ -214,6 +221,54 @@ Locations can be presented at different precision levels:
 This distinction is required for organizations whose safety or operating model
 makes a public exact address inappropriate.
 
+### Public Position Status
+
+Kintra may list organizations that express civic, ideological, advocacy,
+rights-based, or political positions connected to their work. Kintra does not
+list political parties, electoral campaign structures, candidate platforms, or
+primarily electoral-party actors.
+
+The public position status records whether Kintra has assessed and listed a
+stated public position for an organization. Kintra does not describe
+organizations as "apolitical", "neutral", or "non-political".
+
+```ts
+public_position_status:
+  | "unknown"
+  | "no_stated_public_position"
+  | "has_stated_public_position"
+
+public_position_text: string | null
+```
+
+**`unknown`** — Kintra has not yet assessed whether the organization has a
+stated public civic or political position.
+
+**`no_stated_public_position`** — Kintra has not found an explicit public
+civic, ideological, advocacy, rights-based, or political position to list for
+the organization.
+
+**`has_stated_public_position`** — The organization publicly expresses a civic,
+ideological, advocacy, rights-based, or political position connected to its
+mission or work.
+
+#### Product Guidance
+
+- `unknown` should be the default state for imported or incomplete records.
+- `unknown` should not be used as a public discovery filter.
+- The public profile may hide the public position section when status is
+  `unknown`.
+- The public profile may hide the section when status is
+  `no_stated_public_position`, unless transparency copy is editorially desired.
+- When status is `has_stated_public_position` and `public_position_text` is
+  available, the profile should show a "Stated public position" section.
+- `public_position_text` should summarize the organization's stated position in
+  neutral editorial language, based on public sources or organization-provided
+  text.
+- `public_position_text` should not assign left/right labels, partisan labels,
+  or ideological labels unless the organization explicitly uses those terms
+  itself.
+
 ## Trust and Safety
 
 - Do not expose private or sensitive locations.
@@ -226,6 +281,23 @@ makes a public exact address inappropriate.
 - Preserve an audit trail for editorial and moderation actions.
 - Avoid public ratings, popularity rankings, or engagement mechanics that
   disadvantage smaller organizations.
+
+### Public Position Trust and Safety
+
+- Do not infer a public position from vague signals, visual identity, social
+  media follows, event attendance, or personal affiliations of members.
+- Do not set `has_stated_public_position` unless there is explicit public
+  evidence or organization-provided text.
+- Distinguish civic or political positions from party-political eligibility.
+  An organization expressing advocacy views connected to its work is not
+  disqualified by that fact alone.
+- Political parties, electoral campaign structures, candidate platforms, and
+  primarily electoral-party actors remain out of scope regardless of any
+  civic position they may also express.
+- Community organizations remain eligible when they express civic, ideological,
+  advocacy, rights-based, or political views connected to their work.
+- Internal moderation notes about political sensitivity should remain private
+  and must not be surfaced on public profiles.
 
 ## Content and Localization
 
@@ -291,3 +363,11 @@ follow after the curated discovery experience is reliable.
 - Which organization data can organization representatives manage directly?
 - How should Portuguese and English content be authored and reviewed?
 - What analytics are acceptable for a privacy-conscious civic product?
+- Should `public_position_status` be visible on public profiles when status is
+  `no_stated_public_position`, or should the section be hidden entirely?
+- What source evidence is required before setting `has_stated_public_position`?
+  Should a source URL be required, or is curator judgment sufficient?
+- Who is allowed to edit or approve `public_position_text`? Should it require
+  a second curator review before publishing?
+- Should an organization flagged for political sensitivity require an additional
+  moderation step before approval?

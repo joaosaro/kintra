@@ -142,12 +142,12 @@ const pt = {
   "Search or add a category...": "Pesquisar ou adicionar uma categoria...",
   "Search organizations": "Pesquisar organizações",
   "Search places, initiatives...": "Pesquisar espaços, iniciativas...",
-  "Search this area": "Pesquisar nesta área",
   "Select {{name}}": "Selecionar {{name}}",
   "Share": "Partilhar",
   "Share a community group or initiative that should be considered for Kintra.": "Partilha um grupo ou iniciativa comunitária que deva ser considerado para a Kintra.",
   "Share what you know. Every submission is reviewed before it can affect Kintra's public listings.": "Partilha o que sabes. Todas as contribuições são revistas antes de poderem aparecer na Kintra.",
   "Sign in": "Entrar",
+  "Stated public position": "Posição pública declarada",
   "Sign in - Kintra": "Entrar - Kintra",
   "Sign in to Kintra": "Entrar na Kintra",
   "Sign in to Kintra with your Google account.":

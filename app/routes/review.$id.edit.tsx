@@ -11,6 +11,8 @@ import {
   uploadSubmissionPhotos,
 } from "~/lib/submissions/submissions.server";
 import { submissionFormFromFormData } from "~/lib/submissions/validation";
+import { publicPositionStatuses } from "~/lib/organizations/types";
+import type { PublicPositionStatus } from "~/lib/organizations/types";
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const name = loaderData?.submission?.name;
@@ -39,6 +41,13 @@ export async function action({ params, request }: Route.ActionArgs) {
   const values = submissionFormFromFormData(formData);
   const slug = String(formData.get("slug") ?? "").trim().toLowerCase() || null;
   const acronym = String(formData.get("acronym") ?? "").trim() || null;
+  const rawStatus = String(formData.get("publicPositionStatus") ?? "");
+  const publicPositionStatus: PublicPositionStatus =
+    publicPositionStatuses.includes(rawStatus as PublicPositionStatus)
+      ? (rawStatus as PublicPositionStatus)
+      : "unknown";
+  const publicPositionText =
+    String(formData.get("publicPositionText") ?? "").trim() || null;
 
   try {
     const submission = await updateCuratorOrganization(
@@ -47,6 +56,8 @@ export async function action({ params, request }: Route.ActionArgs) {
       values,
       slug,
       acronym,
+      publicPositionStatus,
+      publicPositionText,
     );
 
     if (!submission) {

@@ -143,12 +143,12 @@ const en = {
   "Search or add a category...": "Search or add a category...",
   "Search organizations": "Search organizations",
   "Search places, initiatives...": "Search places, initiatives...",
-  "Search this area": "Search this area",
   "Select {{name}}": "Select {{name}}",
   "Share": "Share",
   "Share a community group or initiative that should be considered for Kintra.": "Share a community group or initiative that should be considered for Kintra.",
   "Share what you know. Every submission is reviewed before it can affect Kintra's public listings.": "Share what you know. Every submission is reviewed before it can affect Kintra's public listings.",
   "Sign in": "Sign in",
+  "Stated public position": "Stated public position",
   "Sign in - Kintra": "Sign in - Kintra",
   "Sign in to Kintra": "Sign in to Kintra",
   "Sign in to Kintra with your Google account.":
