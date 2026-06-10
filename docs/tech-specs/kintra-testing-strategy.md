@@ -175,6 +175,21 @@ npm run build
 Exact CI provider configuration will be defined when the testing foundation is
 implemented.
 
+```mermaid
+flowchart LR
+    PR[Pull Request] --> CI[CI Pipeline]
+    CI --> UT["npm run test:unit\nVitest — utility functions"]
+    CI --> E2E["npm run test:e2e\nCypress — critical journeys"]
+    CI --> TC["npm run typecheck\ntsc"]
+    CI --> B["npm run build\nproduction build"]
+    E2E --> ENV[Isolated test environment\nwith seeded data]
+    ENV --> SEED[(Seed data:\nanon public dataset\nstandard user\nsecond user for ownership checks\nstaff user\ndraft + submitted contributions\npublished orgs at all visibility levels)]
+    UT -->|all pass| MERGE[Ready to merge]
+    E2E -->|all pass| MERGE
+    TC -->|passes| MERGE
+    B -->|passes| MERGE
+```
+
 ## Adding a Test
 
 Before adding a test, the author must identify the risk it protects.
@@ -192,6 +207,17 @@ Use this decision:
 
 Every test should fail for one understandable product or domain reason and
 should be deleted when that risk no longer exists.
+
+```mermaid
+flowchart TD
+    A[New test candidate] --> B{Critical user journey,\nprivacy boundary,\nor auth boundary?}
+    B -->|Yes| C[Add or extend\na Cypress test]
+    B -->|No| D{Meaningful framework-agnostic\nutility logic?}
+    D -->|Yes| E[Add a Vitest\nunit test]
+    D -->|No| F{React component or\npresentation detail\noutside a critical journey?}
+    F -->|Yes| G[Do NOT add\nan automated test]
+    F -->|Needs extensive mocking| H[Reconsider the boundary:\nextract a utility or\ntest via a Cypress journey]
+```
 
 ## Existing Test Migration
 

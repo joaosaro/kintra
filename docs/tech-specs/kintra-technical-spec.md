@@ -55,6 +55,19 @@ never be included in browser bundles.
 
 Final route names may change as each feature is specified.
 
+```mermaid
+graph TD
+    root[/ → /en redirect] --> lang[/:language layout]
+    lang --> home["/ — map discovery"]
+    lang --> org["/organizations/:slug — public profile"]
+    lang --> login["/login — authentication"]
+    lang --> saved["/saved — saved organizations"]
+    lang --> submNew["/submissions/new — new submission"]
+    lang --> submId["/submissions/:id — submission status"]
+    lang --> staffQ["/staff/submissions — moderation queue\n🔒 curator only"]
+    lang --> staffId["/staff/submissions/:id — submission review\n🔒 curator only"]
+```
+
 ## Supabase Client Architecture
 
 ### Browser Client
@@ -78,6 +91,43 @@ Server loaders and actions must not share a Supabase client across requests.
 
 Use verified user identity for authorization decisions. Do not treat an
 unverified session payload as proof of identity.
+
+```mermaid
+sequenceDiagram
+    participant Browser
+    participant Loader/Action
+    participant SupabaseServer as Supabase Server Client
+    participant DB as Supabase DB
+
+    Browser->>Loader/Action: HTTP request (with auth cookies)
+    Loader/Action->>SupabaseServer: createSupabaseServerClient(request)
+    SupabaseServer-->>Loader/Action: { supabase, headers }
+    Loader/Action->>DB: query / mutation
+    DB-->>Loader/Action: data
+    Loader/Action-->>Browser: data() or redirect() — includes headers
+    Note over Loader/Action,Browser: headers carry refreshed session cookies
+```
+
+**Auth flow:**
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant App
+    participant Google
+    participant Supabase
+
+    User->>App: click "Sign in with Google"
+    App->>Google: OAuth redirect (/auth/google)
+    Google-->>User: login prompt
+    User->>Google: credentials
+    Google-->>App: callback with code (/auth/callback)
+    App->>Supabase: exchange code → session + user
+    Supabase-->>App: session
+    App->>DB: lookup user_roles for user.id
+    DB-->>App: role (member / curator / admin)
+    App-->>User: redirect to ?next= with session cookie
+```
 
 ## Proposed Data Model
 
@@ -157,6 +207,19 @@ Supported visibility values:
 Public queries must enforce visibility before returning coordinates. Hiding
 coordinates only in the UI is insufficient.
 
+```mermaid
+flowchart TD
+    Q[Public query for org location] --> V{location_visibility}
+    V -->|exact| EC[Return full lat/lng + address]
+    V -->|approximate| AC[Return jittered lat/lng\nno street address]
+    V -->|neighborhood_only| NC[Return null coordinates\nneighborhood name only]
+    EC --> RLS{RLS policy check}
+    AC --> RLS
+    NC --> RLS
+    RLS -->|passes| RESP[Return to client]
+    RLS -->|fails — private or unpublished| ERR[Row excluded from results]
+```
+
 ### Taxonomy
 
 Initial taxonomy tables:
@@ -170,6 +233,37 @@ Initial taxonomy tables:
 
 Categories drive primary filtering and marker styling. Tags provide more
 specific descriptors.
+
+### Entity Relationships
+
+```mermaid
+erDiagram
+    cities ||--o{ neighborhoods : contains
+    cities ||--o{ organization_city_presences : hosts
+
+    organizations ||--o{ organization_city_presences : has
+    organizations ||--o{ organization_categories : tagged_with
+    organizations ||--o{ organization_tags : tagged_with
+    organizations ||--o{ organization_languages : speaks
+    organizations ||--o{ organization_accessibility_features : offers
+
+    organization_city_presences ||--o{ organization_locations : has
+    neighborhoods ||--o{ organization_locations : places
+
+    categories ||--o{ organization_categories : categorizes
+    tags ||--o{ organization_tags : describes
+
+    user_profiles ||--o{ submissions : submits
+    user_profiles ||--o{ moderation_decisions : decides
+
+    cities ||--o{ submissions : targets
+    organizations ||--o{ submissions : modifies
+    organization_city_presences ||--o{ submissions : modifies
+
+    submissions ||--o{ moderation_decisions : receives
+    submissions ||--o{ audit_log : logged_in
+    moderation_decisions ||--o{ audit_log : logged_in
+```
 
 ### User Profiles
 
@@ -241,6 +335,30 @@ Policy goals:
 
 Service-role credentials are restricted to trusted server or administrative
 environments and should be unnecessary for ordinary request handling.
+
+```mermaid
+flowchart LR
+    subgraph Roles
+        ANON[Anonymous]
+        AUTH[Authenticated user]
+        CUR[Curator / Admin]
+    end
+
+    subgraph Data access
+        PUB[Published public data\nread-only]
+        OWN[Own draft submissions\nread + edit]
+        SUB[Submitted submissions\nread-only while under review]
+        MOD[Moderation decisions\nstaff write]
+        INT[Internal notes + audit log\nstaff only]
+    end
+
+    ANON -->|RLS: select| PUB
+    AUTH -->|RLS: select + insert/update| OWN
+    AUTH -->|RLS: select| SUB
+    CUR -->|RLS: select + insert/update/delete| PUB
+    CUR -->|RLS: select + insert| MOD
+    CUR -->|RLS: select| INT
+```
 
 ## Map Rendering
 
