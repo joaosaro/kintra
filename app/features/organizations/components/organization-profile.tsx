@@ -29,8 +29,10 @@ function Info({
 }
 
 export function OrganizationProfile({
+  isCurator = false,
   organization,
 }: {
+  isCurator?: boolean;
   organization: OrganizationDetail;
 }) {
   const { t } = useTranslation();
@@ -42,10 +44,20 @@ export function OrganizationProfile({
       <SiteHeader mode="profile" />
       <div className={styles.layout}>
         <div className={styles.main}>
-          <Link className={styles.back} to={localizedPath("/")}>
-            <Icon name="arrow-left" />
-            {t("Back to results")}
-          </Link>
+          <div className={styles.topBar}>
+            <Link className={styles.back} to={localizedPath("/")}>
+              <Icon name="arrow-left" />
+              {t("Back to results")}
+            </Link>
+            {isCurator && (
+              <Link
+                className={styles.editLink}
+                to={localizedPath(`/review/${organization.id}/edit`)}
+              >
+                Edit
+              </Link>
+            )}
+          </div>
           <section className={styles.hero}>
             <div className={styles.heroCopy}>
               <p className={styles.category}>

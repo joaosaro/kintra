@@ -20,13 +20,29 @@ export const side = style({
   background: "rgba(246,244,239,.7)",
   "@media": { "screen and (max-width: 1180px)": { borderLeft: 0 } },
 });
+export const topBar = style({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  marginBottom: 28,
+});
 export const back = style({
   display: "inline-flex",
   alignItems: "center",
   gap: 8,
-  marginBottom: 28,
 });
 globalStyle(`${back} svg`, { width: 18 });
+export const editLink = style({
+  fontSize: 13,
+  fontWeight: 650,
+  padding: "6px 12px",
+  border: `1px solid currentColor`,
+  borderRadius: 6,
+  textDecoration: "none",
+  color: "inherit",
+  opacity: 0.5,
+  selectors: { "&:hover": { opacity: 1 } },
+});
 export const hero = style({
   display: "grid",
   gridTemplateColumns: "minmax(280px,.8fr) minmax(340px,1.2fr)",

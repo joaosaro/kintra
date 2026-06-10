@@ -69,6 +69,29 @@ export const actions = style({
   flexShrink: 0,
 });
 
+export const editBtn = style({
+  minHeight: 40,
+  display: "inline-flex",
+  alignItems: "center",
+  padding: "0 16px",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 7,
+  background: "#fff",
+  color: vars.color.ink,
+  font: "inherit",
+  fontWeight: 650,
+  fontSize: 14,
+  textDecoration: "none",
+  cursor: "pointer",
+  selectors: { "&:hover": { borderColor: vars.color.lineStrong } },
+});
+
+export const slug = style({
+  fontFamily: "monospace",
+  fontSize: 12,
+  color: vars.color.muted,
+});
+
 export const approveBtn = style({
   minHeight: 40,
   display: "inline-flex",

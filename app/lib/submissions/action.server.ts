@@ -82,7 +82,7 @@ export async function handleSubmissionAction({
 
   if (intent === "submit") {
     try {
-      submission = await submitDraft(supabase, submission.id);
+      submission = await submitDraft(supabase, submission.id, submission.name);
     } catch {
       const search = new URLSearchParams({
         error: translate(locale, "Your draft was saved, but it could not be submitted. Review it and try again."),

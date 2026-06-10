@@ -20,6 +20,7 @@ const summaryFields = `
 
 const detailFields = `
   ${summaryFields},
+  id,
   acronym,
   description,
   activity_label,
@@ -57,6 +58,7 @@ function mapSummary(row: DatabaseRow): OrganizationSummary {
 function mapDetail(row: DatabaseRow): OrganizationDetail {
   return {
     ...mapSummary(row),
+    id: String(row.id),
     acronym: String(row.acronym ?? ""),
     description: String(row.description ?? ""),
     activityLabel: row.activity_label ? String(row.activity_label) : undefined,

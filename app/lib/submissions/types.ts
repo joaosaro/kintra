@@ -37,8 +37,10 @@ export type SubmissionFormValues = {
 };
 
 export type SubmissionRecord = SubmissionFormValues & {
+  acronym: string | null;
   createdAt: string;
   id: string;
+  slug: string | null;
   status: SubmissionStatus;
   submittedAt: string | null;
   submitterId: string;

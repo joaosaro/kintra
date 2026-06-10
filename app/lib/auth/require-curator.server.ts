@@ -1,4 +1,5 @@
 import { redirect } from "react-router";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { localizePath, resolveRequestLocale } from "~/lib/i18n";
 import { isAppRole } from "~/lib/auth/user";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
@@ -26,4 +27,15 @@ export async function requireCurator(request: Request, returnPath: string) {
   }
 
   return { headers, role, supabase, user };
+}
+
+export async function isCurator(supabase: SupabaseClient): Promise<boolean> {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return false;
+  const { data } = await supabase
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", user.id)
+    .maybeSingle();
+  return data?.role === "curator" || data?.role === "admin";
 }
