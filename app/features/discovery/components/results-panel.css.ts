@@ -95,6 +95,8 @@ export const popoverSearch = style({
 
 export const popoverList = style({
   padding: "4px 0",
+  maxHeight: "clamp(200px, 50vh, 400px)",
+  overflowY: "auto",
 });
 
 export const popoverOption = style({
