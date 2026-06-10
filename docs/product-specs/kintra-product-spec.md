@@ -98,6 +98,20 @@ Users should be able to:
 The map should remain visually dominant. Search, filters, and result lists
 support spatial exploration rather than replacing it.
 
+```mermaid
+flowchart LR
+    A[User arrives] --> B[Map centered on city]
+    B --> C{Explore}
+    C -->|search text| D[Filtered markers + list]
+    C -->|pick category| D
+    C -->|pan or zoom| E[Viewport query]
+    E --> D
+    D --> F[Click marker or result row]
+    F --> G[Preview panel]
+    G --> H[Full organization profile]
+    H -->|back to map| B
+```
+
 ### Organization Profile
 
 Each public organization profile should communicate:
@@ -129,6 +143,19 @@ Authenticated users should eventually be able to:
 
 Submissions must not publish directly. They enter a moderation workflow.
 
+```mermaid
+stateDiagram-v2
+    [*] --> draft : user creates submission
+    draft --> pending_review : user submits
+    pending_review --> approved : curator approves
+    pending_review --> rejected : curator rejects
+    pending_review --> draft : returned for revision
+    approved --> [*] : changes published
+    rejected --> draft : user revises and resubmits
+    draft --> archived : abandoned
+    pending_review --> archived : curator archives
+```
+
 ### Moderation
 
 Staff should eventually be able to:
@@ -140,6 +167,22 @@ Staff should eventually be able to:
 - Leave submitter-visible and internal notes
 - Record who made each moderation decision
 - Retain an audit trail of significant changes
+
+```mermaid
+flowchart TD
+    S[Submission arrives\npending_review] --> R[Curator opens review]
+    R --> C[Compare proposed vs current data]
+    C --> V[Check source URL]
+    V --> D{Decision}
+    D -->|approve| AP[Apply changes to published record]
+    D -->|reject| RJ[Record rejection + note to submitter]
+    D -->|return to draft| RT[Send back with revision note]
+    D -->|archive| AR[Archive without notifying submitter]
+    AP --> AL[Append audit log entry]
+    RJ --> AL
+    RT --> AL
+    AR --> AL
+```
 
 ## Product Areas
 

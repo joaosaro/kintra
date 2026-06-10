@@ -168,5 +168,11 @@ export function useMapLibreMap({
     mapRef.current.flyTo({ center: mapCenter, zoom: mapZoom ?? 13, duration: 800 });
   }, [mapCenter, mapZoom]);
 
-  return { error, isReady, mapElementRef };
+  function getViewportBounds() {
+    const bounds = mapRef.current?.getBounds();
+    if (!bounds) return null;
+    return { west: bounds.getWest(), south: bounds.getSouth(), east: bounds.getEast(), north: bounds.getNorth() };
+  }
+
+  return { error, isReady, mapElementRef, getViewportBounds };
 }
