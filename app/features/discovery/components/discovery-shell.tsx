@@ -8,6 +8,7 @@ import type {
   LocationFilter,
   OrganizationSummary,
 } from "~/lib/organizations/types";
+import { useHydrated, useIsMobileViewport } from "~/lib/utils/use-hydrated";
 import { DiscoveryMap } from "./discovery-map";
 import * as styles from "./discovery-shell.css";
 import { ResultsPanel } from "./results-panel";
@@ -22,6 +23,8 @@ export function DiscoveryShell({
   savedSlugs: string[];
 }) {
   const { t } = useTranslation();
+  const hydrated = useHydrated();
+  const isMobileViewport = useIsMobileViewport();
   const [view, setView] = useState<"list" | "map">("list");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryKey | "all">("all");
@@ -70,6 +73,7 @@ export function DiscoveryShell({
   const cityConfig = getCity(
     locationFilter.city as Parameters<typeof getCity>[0],
   );
+  const shouldMountMap = hydrated && (!isMobileViewport || view === "map");
 
   function handleLocationChange(next: LocationFilter) {
     const cityChanged = next.city !== locationFilter.city;
@@ -112,13 +116,15 @@ export function DiscoveryShell({
               : styles.paneWrapper
           }
         >
-          <DiscoveryMap
-            organizations={filtered}
-            selectedOrganization={selected}
-            onSelect={setSelectedSlug}
-            mapCenter={cityConfig.center}
-            mapZoom={cityConfig.zoom}
-          />
+          {shouldMountMap && (
+            <DiscoveryMap
+              organizations={filtered}
+              selectedOrganization={selected}
+              onSelect={setSelectedSlug}
+              mapCenter={cityConfig.center}
+              mapZoom={cityConfig.zoom}
+            />
+          )}
         </div>
       </div>
       <button
