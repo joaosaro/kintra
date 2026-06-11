@@ -108,7 +108,11 @@ export default function App({ loaderData }: Route.ComponentProps) {
   );
 
   useEffect(() => {
-    localStorage.setItem("kintra_locale", loaderData.locale);
+    try {
+      localStorage.setItem("kintra_locale", loaderData.locale);
+    } catch {
+      // Safari private browsing can block storage access.
+    }
   }, [loaderData.locale]);
 
   return (
@@ -133,9 +137,12 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
       error.status === 404
         ? translate(locale, "The requested page could not be found.")
         : error.statusText || details;
-  } else if (import.meta.env.DEV && error && error instanceof Error) {
+  } else if (error && error instanceof Error) {
     details = error.message;
-    stack = error.stack;
+    console.error(error);
+    if (import.meta.env.DEV) {
+      stack = error.stack;
+    }
   }
 
   return (
