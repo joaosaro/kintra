@@ -5,8 +5,13 @@ const mobileQuery = "(max-width: 900px)";
 function subscribeMobileViewport(onStoreChange: () => void) {
   if (typeof window.matchMedia !== "function") return () => {};
   const mediaQuery = window.matchMedia(mobileQuery);
-  mediaQuery.addEventListener("change", onStoreChange);
-  return () => mediaQuery.removeEventListener("change", onStoreChange);
+  if (typeof mediaQuery.addEventListener === "function") {
+    mediaQuery.addEventListener("change", onStoreChange);
+    return () => mediaQuery.removeEventListener("change", onStoreChange);
+  }
+
+  mediaQuery.addListener(onStoreChange);
+  return () => mediaQuery.removeListener(onStoreChange);
 }
 
 function getMobileViewportSnapshot() {
