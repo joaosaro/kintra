@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { PublicPositionStatus } from "~/lib/organizations/types";
 import { slugify } from "~/lib/utils/slugify";
 import type {
   SubmissionFormValues,
@@ -6,7 +7,6 @@ import type {
   SubmissionRecord,
   SubmissionStatus,
 } from "./types";
-import type { PublicPositionStatus } from "~/lib/organizations/types";
 import { validatePhotoFiles } from "./validation";
 
 // Submissions are stored in the organizations table (merged schema).
@@ -76,9 +76,7 @@ function mapSubmission(row: DatabaseRow): SubmissionRecord {
     submittedAt: row.submitted_at ? String(row.submitted_at) : null,
     submitterId: String(row.submitter_id),
     submitterRelationship: String(row.submitter_relationship ?? ""),
-    supportingNote: row.supporting_note
-      ? String(row.supporting_note)
-      : null,
+    supportingNote: row.supporting_note ? String(row.supporting_note) : null,
     publicPositionStatus:
       (row.public_position_status as PublicPositionStatus) ?? "unknown",
     publicPositionText: row.public_position_text
@@ -348,9 +346,13 @@ export async function uploadSubmissionPhotos(
           ? "webp"
           : "jpg";
     const objectPath = `${userId}/${organizationId}/${photoId}.${extension}`;
+    const fileBytes = await file.arrayBuffer();
     const { error: uploadError } = await supabase.storage
       .from("submission-photos")
-      .upload(objectPath, file, { contentType: file.type, upsert: false });
+      .upload(objectPath, fileBytes, {
+        contentType: file.type,
+        upsert: false,
+      });
 
     if (uploadError) return [`Could not upload ${file.name}.`];
 
@@ -382,19 +384,27 @@ export async function removeSubmissionPhotos(
   photoIds: string[],
 ) {
   if (photoIds.length === 0) return;
+
   const { data, error } = await supabase
     .from("organization_photos")
     .select("id, object_path")
     .eq("organization_id", organizationId)
     .in("id", photoIds);
-  if (error) throw new Error("Unable to remove photos.");
+
+  if (error) {
+    throw new Error("Unable to remove photos.");
+  }
 
   const paths = (data ?? []).map((row) => String(row.object_path));
+
   if (paths.length > 0) {
     const { error: storageError } = await supabase.storage
       .from("submission-photos")
       .remove(paths);
-    if (storageError) throw new Error("Unable to remove photos.");
+
+    if (storageError) {
+      throw new Error("Unable to remove photos.");
+    }
   }
 
   const { error: deleteError } = await supabase
@@ -402,7 +412,10 @@ export async function removeSubmissionPhotos(
     .delete()
     .eq("organization_id", organizationId)
     .in("id", photoIds);
-  if (deleteError) throw new Error("Unable to remove photos.");
+
+  if (deleteError) {
+    throw new Error("Unable to remove photos.");
+  }
 }
 
 export async function deleteDraft(
@@ -412,11 +425,15 @@ export async function deleteDraft(
 ) {
   const photos = await getSubmissionPhotos(supabase, id);
   const paths = photos.map((photo) => photo.objectPath);
+
   if (paths.length > 0) {
     const { error: storageError } = await supabase.storage
       .from("submission-photos")
       .remove(paths);
-    if (storageError) throw new Error("Unable to delete draft photos.");
+
+    if (storageError) {
+      throw new Error("Unable to delete draft photos.");
+    }
   }
 
   const { error } = await supabase
@@ -425,5 +442,8 @@ export async function deleteDraft(
     .eq("id", id)
     .eq("submitter_id", userId)
     .eq("status", "draft");
-  if (error) throw new Error("Unable to delete draft.");
+
+  if (error) {
+    throw new Error("Unable to delete draft.");
+  }
 }
