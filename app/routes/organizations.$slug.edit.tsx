@@ -10,6 +10,7 @@ import {
   updateCuratorOrganization,
   uploadSubmissionPhotos,
 } from "~/lib/submissions/submissions.server";
+import { getPhotoFiles } from "~/lib/submissions/files";
 import { submissionFormFromFormData } from "~/lib/submissions/validation";
 import { publicPositionStatuses } from "~/lib/organizations/types";
 import type { PublicPositionStatus } from "~/lib/organizations/types";
@@ -79,9 +80,7 @@ export async function action({ params, request }: Route.ActionArgs) {
     await removeSubmissionPhotos(supabase, updated.id, removePhotoIds);
 
     const existingPhotos = await getSubmissionPhotos(supabase, updated.id);
-    const files = formData
-      .getAll("photos")
-      .filter((v: FormDataEntryValue): v is File => v instanceof File && v.size > 0);
+    const files = getPhotoFiles(formData);
     const photoErrors = await uploadSubmissionPhotos(
       supabase,
       user.id,

@@ -18,6 +18,7 @@ import {
   validateSubmission,
   type SubmissionIntent,
 } from "./validation";
+import { getPhotoFiles } from "./files";
 
 export async function handleSubmissionAction({
   formData,
@@ -61,9 +62,7 @@ export async function handleSubmissionAction({
   await removeSubmissionPhotos(supabase, submission.id, removePhotoIds);
 
   const existingPhotos = await getSubmissionPhotos(supabase, submission.id);
-  const files = formData
-    .getAll("photos")
-    .filter((value): value is File => value instanceof File && value.size > 0);
+  const files = getPhotoFiles(formData);
   const photoErrors = await uploadSubmissionPhotos(
     supabase,
     user.id,
