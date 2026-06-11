@@ -6,6 +6,8 @@
     "build": "react-router build",
     "dev": "react-router dev",
     "start": "react-router-serve ./build/server/index.js",
+    "storybook": "storybook dev -p 6006 --disable-telemetry",
+    "storybook:build": "storybook build --disable-telemetry",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "react-router typegen && tsc"
@@ -30,6 +32,8 @@
   },
   "devDependencies": {
     "@react-router/dev": "^7.17.0",
+    "@storybook/addon-a11y": "^10.4.4",
+    "@storybook/react-vite": "^10.4.4",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@types/node": "^22",
@@ -37,6 +41,7 @@
     "@types/react-dom": "^19.2.3",
     "@vanilla-extract/vite-plugin": "^5.2.2",
     "jsdom": "^29.1.1",
+    "storybook": "^10.4.4",
     "supabase": "^2.105.0",
     "typescript": "^5.9.3",
     "vite": "^8.0.3",
