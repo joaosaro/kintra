@@ -1,13 +1,16 @@
+import type { Map as MapLibreMap, Marker as MapLibreMarker } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
 import { Form, Link } from "react-router";
-import type { Map as MapLibreMap, Marker as MapLibreMarker } from "maplibre-gl";
 import { SiteHeader } from "~/components/ui/site-header";
 import { useLocalizedPath } from "~/lib/i18n-react";
-import { categories } from "~/lib/organizations/fixtures";
 import { cities } from "~/lib/organizations/cities";
+import { categories } from "~/lib/organizations/fixtures";
 import { publicPositionStatuses } from "~/lib/organizations/types";
-import type { SubmissionPhoto, SubmissionRecord } from "~/lib/submissions/types";
+import type {
+  SubmissionPhoto,
+  SubmissionRecord,
+} from "~/lib/submissions/types";
 import * as styles from "./curator-edit-form.css";
 
 function Field({
@@ -39,14 +42,17 @@ function CategoryCombobox({ initialSelected }: { initialSelected: string[] }) {
   const filteredCategories = categories.filter(
     (cat) =>
       !selected.includes(cat.key) &&
-      (input.trim() === "" || cat.label.toLowerCase().includes(input.toLowerCase()))
+      (input.trim() === "" ||
+        cat.label.toLowerCase().includes(input.toLowerCase())),
   );
 
   const inputTrimmed = input.trim();
   const canAddCustom =
     inputTrimmed.length > 1 &&
     !categories.some(
-      (c) => c.key === inputTrimmed || c.label.toLowerCase() === inputTrimmed.toLowerCase()
+      (c) =>
+        c.key === inputTrimmed ||
+        c.label.toLowerCase() === inputTrimmed.toLowerCase(),
     ) &&
     !selected.includes(inputTrimmed);
 
@@ -56,7 +62,8 @@ function CategoryCombobox({ initialSelected }: { initialSelected: string[] }) {
     setOpen(false);
   };
 
-  const remove = (value: string) => setSelected((prev) => prev.filter((v) => v !== value));
+  const remove = (value: string) =>
+    setSelected((prev) => prev.filter((v) => v !== value));
 
   const getLabel = (value: string) => {
     const cat = categories.find((c) => c.key === value);
@@ -89,7 +96,10 @@ function CategoryCombobox({ initialSelected }: { initialSelected: string[] }) {
           className={styles.comboboxInput}
           value={input}
           placeholder="Search or add a category..."
-          onChange={(e) => { setInput(e.target.value); setOpen(true); }}
+          onChange={(e) => {
+            setInput(e.target.value);
+            setOpen(true);
+          }}
           onFocus={() => setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 150)}
           onKeyDown={(e) => {
@@ -105,7 +115,11 @@ function CategoryCombobox({ initialSelected }: { initialSelected: string[] }) {
           <ul className={styles.comboboxDropdown} role="listbox">
             {filteredCategories.map((cat) => (
               <li key={cat.key} role="option" aria-selected={false}>
-                <button type="button" className={styles.comboboxOption} onMouseDown={() => add(cat.key)}>
+                <button
+                  type="button"
+                  className={styles.comboboxOption}
+                  onMouseDown={() => add(cat.key)}
+                >
                   {cat.label}
                 </button>
               </li>
@@ -128,7 +142,13 @@ function CategoryCombobox({ initialSelected }: { initialSelected: string[] }) {
   );
 }
 
-function NeighborhoodCombobox({ city, initialValue }: { city: string; initialValue: string }) {
+function NeighborhoodCombobox({
+  city,
+  initialValue,
+}: {
+  city: string;
+  initialValue: string;
+}) {
   const [input, setInput] = useState("");
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState(initialValue);
@@ -136,8 +156,8 @@ function NeighborhoodCombobox({ city, initialValue }: { city: string; initialVal
   const cityData = cities.find((c) => c.key === city) ?? cities[0];
   const neighborhoods = (cityData.neighborhoods as string[]) || [];
 
-  const filteredNeighborhoods = neighborhoods.filter(
-    (n) => n.toLowerCase().includes(input.toLowerCase())
+  const filteredNeighborhoods = neighborhoods.filter((n) =>
+    n.toLowerCase().includes(input.toLowerCase()),
   );
 
   const inputTrimmed = input.trim();
@@ -176,13 +196,17 @@ function NeighborhoodCombobox({ city, initialValue }: { city: string; initialVal
           className={styles.comboboxInput}
           value={input}
           placeholder="Search neighborhoods..."
-          onChange={(e) => { setInput(e.target.value); setOpen(true); }}
+          onChange={(e) => {
+            setInput(e.target.value);
+            setOpen(true);
+          }}
           onFocus={() => setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 150)}
           onKeyDown={(e) => {
             if (e.key === "Enter") {
               e.preventDefault();
-              if (filteredNeighborhoods.length > 0) select(filteredNeighborhoods[0]);
+              if (filteredNeighborhoods.length > 0)
+                select(filteredNeighborhoods[0]);
               else if (canAddCustom) select(inputTrimmed);
             }
             if (e.key === "Escape") setOpen(false);
@@ -243,7 +267,9 @@ function LocationPickerMap({
 
   useEffect(() => {
     let cancelled = false;
-    const center: [number, number] = hasCoords ? [parsedLng, parsedLat] : LISBON;
+    const center: [number, number] = hasCoords
+      ? [parsedLng, parsedLat]
+      : LISBON;
 
     async function mount() {
       if (!containerRef.current) return;
@@ -288,11 +314,12 @@ function LocationPickerMap({
       mapRef.current?.remove();
       mapRef.current = null;
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
-    if (!isLoaded || !hasCoords || !mapRef.current || !markerRef.current) return;
+    if (!isLoaded || !hasCoords || !mapRef.current || !markerRef.current)
+      return;
     const center: [number, number] = [parsedLng, parsedLat];
     markerRef.current.setLngLat(center);
     mapRef.current.flyTo({ center, zoom: 15, duration: 600 });
@@ -317,7 +344,8 @@ function formatSuggestion(f: PhotonFeature): string {
   const p = f.properties;
   const parts: string[] = [];
   if (p.name && p.name !== p.street) parts.push(p.name);
-  if (p.street) parts.push(p.housenumber ? `${p.street} ${p.housenumber}` : p.street);
+  if (p.street)
+    parts.push(p.housenumber ? `${p.street} ${p.housenumber}` : p.street);
   if (p.city || p.district) parts.push((p.city ?? p.district)!);
   if (p.country) parts.push(p.country);
   return parts.filter(Boolean).join(", ");
@@ -344,11 +372,15 @@ function AddressAutocomplete({
 
   const search = (query: string) => {
     if (timerRef.current) clearTimeout(timerRef.current);
-    if (query.trim().length < 3) { setSuggestions([]); setOpen(false); return; }
+    if (query.trim().length < 3) {
+      setSuggestions([]);
+      setOpen(false);
+      return;
+    }
     timerRef.current = setTimeout(async () => {
       try {
         const res = await fetch(
-          `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=5`
+          `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=5`,
         );
         const data = await res.json();
         setSuggestions(data.features ?? []);
@@ -379,7 +411,10 @@ function AddressAutocomplete({
             value={address}
             placeholder="Search for a street or place..."
             autoComplete="new-password"
-            onChange={(e) => { setAddress(e.target.value); search(e.target.value); }}
+            onChange={(e) => {
+              setAddress(e.target.value);
+              search(e.target.value);
+            }}
             onBlur={() => setTimeout(() => setOpen(false), 150)}
           />
           {open && suggestions.length > 0 && (
@@ -430,11 +465,16 @@ function AddressAutocomplete({
       </button>
       {showMap && (
         <>
-          <p className={styles.mapHint}>Click or drag the marker to set the location.</p>
+          <p className={styles.mapHint}>
+            Click or drag the marker to set the location.
+          </p>
           <LocationPickerMap
             lat={lat}
             lng={lng}
-            onChange={(newLat, newLng) => { setLat(newLat); setLng(newLng); }}
+            onChange={(newLat, newLng) => {
+              setLat(newLat);
+              setLng(newLng);
+            }}
           />
         </>
       )}
@@ -466,7 +506,11 @@ export function CuratorEditForm({
           <h1>{submission.name || "Untitled submission"}</h1>
         </header>
 
-        <Form method="post" encType="multipart/form-data" className={styles.form}>
+        <Form
+          method="post"
+          encType="multipart/form-data"
+          className={styles.form}
+        >
           {errors.form && <p className={styles.formError}>{errors.form}</p>}
 
           {/* Curator fields */}
@@ -482,14 +526,27 @@ export function CuratorEditForm({
                   type="text"
                   name="slug"
                   value={slug}
-                  onChange={(e) => setSlug(e.target.value.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, ""))}
+                  onChange={(e) =>
+                    setSlug(
+                      e.target.value
+                        .toLowerCase()
+                        .replace(/\s+/g, "-")
+                        .replace(/[^a-z0-9-]/g, ""),
+                    )
+                  }
                   placeholder="e.g. rizoma-cooperativa"
                 />
                 {slug && (
-                  <span className={styles.slugPreview}>/organizations/{slug}</span>
+                  <span className={styles.slugPreview}>
+                    /organizations/{slug}
+                  </span>
                 )}
               </Field>
-              <Field label="Acronym" hint="Optional short name (e.g. CAIS, LxFactory)" error={errors.acronym}>
+              <Field
+                label="Acronym"
+                hint="Optional short name (e.g. CAIS, LxFactory)"
+                error={errors.acronym}
+              >
                 <input
                   type="text"
                   name="acronym"
@@ -508,7 +565,11 @@ export function CuratorEditForm({
                 <input type="text" name="name" defaultValue={submission.name} />
               </Field>
               <Field label="Description" error={errors.description}>
-                <textarea name="description" rows={5} defaultValue={submission.description} />
+                <textarea
+                  name="description"
+                  rows={5}
+                  defaultValue={submission.description}
+                />
               </Field>
               <Field label="Categories" error={errors.category}>
                 <CategoryCombobox
@@ -532,12 +593,17 @@ export function CuratorEditForm({
                   onChange={(e) => setSelectedCity(e.target.value)}
                 >
                   {cities.map((c) => (
-                    <option key={c.key} value={c.key}>{c.label}</option>
+                    <option key={c.key} value={c.key}>
+                      {c.label}
+                    </option>
                   ))}
                 </select>
               </Field>
               <Field label="Neighborhood" error={errors.neighborhood}>
-                <NeighborhoodCombobox city={selectedCity} initialValue={submission.neighborhood} />
+                <NeighborhoodCombobox
+                  city={selectedCity}
+                  initialValue={submission.neighborhood}
+                />
               </Field>
               <AddressAutocomplete
                 initialAddress={submission.address}
@@ -545,19 +611,24 @@ export function CuratorEditForm({
                 initialLng={submission.longitude}
                 latError={errors.latitude}
               />
-              <Field label="Location visibility" error={errors.locationVisibility}>
+              <Field
+                label="Location visibility"
+                error={errors.locationVisibility}
+              >
                 <div className={styles.radioGroup}>
-                  {(["exact", "approximate", "neighborhood_only"] as const).map((v) => (
-                    <label key={v}>
-                      <input
-                        type="radio"
-                        name="locationVisibility"
-                        value={v}
-                        defaultChecked={submission.locationVisibility === v}
-                      />
-                      {v.replaceAll("_", " ")}
-                    </label>
-                  ))}
+                  {(["exact", "approximate", "neighborhood_only"] as const).map(
+                    (v) => (
+                      <label key={v}>
+                        <input
+                          type="radio"
+                          name="locationVisibility"
+                          value={v}
+                          defaultChecked={submission.locationVisibility === v}
+                        />
+                        {v.replaceAll("_", " ")}
+                      </label>
+                    ),
+                  )}
                 </div>
               </Field>
             </div>
@@ -568,19 +639,44 @@ export function CuratorEditForm({
             <h2 className={styles.sectionTitle}>Contact &amp; context</h2>
             <div className={styles.fields}>
               <Field label="Contact email" error={errors.contactEmail}>
-                <input type="email" name="contactEmail" defaultValue={submission.contactEmail} />
+                <input
+                  type="email"
+                  name="contactEmail"
+                  defaultValue={submission.contactEmail}
+                />
               </Field>
               <Field label="Website" error={errors.websiteUrl}>
-                <input type="url" name="websiteUrl" defaultValue={submission.websiteUrl} placeholder="https://" />
+                <input
+                  type="url"
+                  name="websiteUrl"
+                  defaultValue={submission.websiteUrl}
+                  placeholder="https://"
+                />
               </Field>
-              <Field label="Submitter relationship" error={errors.submitterRelationship}>
-                <input type="text" name="submitterRelationship" defaultValue={submission.submitterRelationship} />
+              <Field
+                label="Submitter relationship"
+                error={errors.submitterRelationship}
+              >
+                <input
+                  type="text"
+                  name="submitterRelationship"
+                  defaultValue={submission.submitterRelationship}
+                />
               </Field>
               <Field label="Source URL" error={errors.sourceUrl}>
-                <input type="url" name="sourceUrl" defaultValue={submission.sourceUrl ?? ""} placeholder="https://" />
+                <input
+                  type="url"
+                  name="sourceUrl"
+                  defaultValue={submission.sourceUrl ?? ""}
+                  placeholder="https://"
+                />
               </Field>
               <Field label="Supporting note" error={errors.evidence}>
-                <textarea name="supportingNote" rows={4} defaultValue={submission.supportingNote ?? ""} />
+                <textarea
+                  name="supportingNote"
+                  rows={4}
+                  defaultValue={submission.supportingNote ?? ""}
+                />
               </Field>
             </div>
           </section>
@@ -607,10 +703,7 @@ export function CuratorEditForm({
                   ))}
                 </div>
               </Field>
-              <Field
-                label="Stated public position"
-                hint="Summarize in neutral editorial language. Do not assign left/right or partisan labels unless the organization uses them itself."
-              >
+              <Field label="Stated public position">
                 <textarea
                   name="publicPositionText"
                   rows={4}
@@ -632,7 +725,11 @@ export function CuratorEditForm({
                       <img src={photo.signedUrl} alt={photo.originalName} />
                     )}
                     <label>
-                      <input type="checkbox" name="removePhoto" value={photo.id} />
+                      <input
+                        type="checkbox"
+                        name="removePhoto"
+                        value={photo.id}
+                      />
                       Remove
                     </label>
                   </div>
@@ -651,7 +748,9 @@ export function CuratorEditForm({
           </section>
 
           <div className={styles.actions}>
-            <button type="submit" className={styles.saveBtn}>Save changes</button>
+            <button type="submit" className={styles.saveBtn}>
+              Save changes
+            </button>
             <Link to={localizedPath(cancelPath)} className={styles.cancelLink}>
               {cancelPath === "/review" ? "Back to review" : "Back to profile"}
             </Link>
