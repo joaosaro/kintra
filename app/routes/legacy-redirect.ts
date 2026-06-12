@@ -1,7 +1,8 @@
 import { redirect } from "react-router";
 
-import type { Route } from "./+types/legacy-redirect";
 import { localizePath, resolveRequestLocale } from "~/lib/i18n";
+
+import type { Route } from "./+types/legacy-redirect";
 
 export async function loader({ request }: Route.LoaderArgs) {
   const locale = await resolveRequestLocale(request);

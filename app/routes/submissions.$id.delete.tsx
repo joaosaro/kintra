@@ -1,11 +1,13 @@
 import { redirect } from "react-router";
-import type { Route } from "./+types/submissions.$id.delete";
+
 import { requireUser } from "~/lib/auth/require-user.server";
 import { localizePath, normalizeLocale } from "~/lib/i18n";
 import {
   deleteDraft,
   getSubmission,
 } from "~/lib/submissions/submissions.server";
+
+import type { Route } from "./+types/submissions.$id.delete";
 
 export async function action({ params, request }: Route.ActionArgs) {
   if (request.method !== "POST") {

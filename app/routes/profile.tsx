@@ -1,10 +1,11 @@
 import { data, redirect } from "react-router";
 
-import type { Route } from "./+types/profile";
 import { UserProfile } from "~/features/profile/components/user-profile";
 import { isAppRole } from "~/lib/auth/user";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
+
+import type { Route } from "./+types/profile";
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";

@@ -1,9 +1,11 @@
 import { data, redirect } from "react-router";
-import type { Route } from "./+types/saved";
+
 import { SavedPage } from "~/features/saved/components/saved-page";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
-import { createSupabaseServerClient } from "~/lib/supabase.server";
 import { listSavedOrganizations } from "~/lib/saved/saved.server";
+import { createSupabaseServerClient } from "~/lib/supabase.server";
+
+import type { Route } from "./+types/saved";
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";

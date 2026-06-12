@@ -1,6 +1,8 @@
 import { useState } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+
 import { Combobox } from "./combobox";
+
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const options = [
   { value: "community", label: "Community" },

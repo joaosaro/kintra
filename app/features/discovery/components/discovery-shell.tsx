@@ -1,17 +1,20 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+
 import { Icon } from "~/components/icons";
 import { SiteHeader } from "~/components/ui/site-header";
 import { getCity } from "~/lib/organizations/cities";
+import { useHydrated, useIsMobileViewport } from "~/lib/utils/use-hydrated";
+
+import { DiscoveryMap } from "./discovery-map";
+import * as styles from "./discovery-shell.css";
+import { ResultsPanel } from "./results-panel";
+
 import type {
   CategoryKey,
   LocationFilter,
   OrganizationSummary,
 } from "~/lib/organizations/types";
-import { useHydrated, useIsMobileViewport } from "~/lib/utils/use-hydrated";
-import { DiscoveryMap } from "./discovery-map";
-import * as styles from "./discovery-shell.css";
-import { ResultsPanel } from "./results-panel";
 
 function getFirstMappableSlug(organizations: OrganizationSummary[]) {
   return (

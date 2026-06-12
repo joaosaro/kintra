@@ -1,4 +1,5 @@
 import { globalStyle, style } from "@vanilla-extract/css";
+
 import { zIndex } from "~/styles/z-index";
 export const section = style({ position: "relative", minWidth: 0, height: "100%", overflow: "hidden", background: "#e8ebe5", "@media": { "screen and (max-width: 900px)": { height: "calc(100svh - 76px)" } } });
 export const map = style({ position: "absolute", inset: 0 });

@@ -2,6 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { organizationTestFixtures as organizationFixtures } from "~/lib/organizations/test-fixtures";
+
 import { useMapLibreMap } from "./use-maplibre-map";
 
 const maplibre = vi.hoisted(() => {

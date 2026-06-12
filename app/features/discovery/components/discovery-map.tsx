@@ -1,9 +1,11 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useTranslation } from "react-i18next";
-import type { OrganizationSummary } from "~/lib/organizations/types";
+
+import * as styles from "./discovery-map.css";
 import { OrganizationPreview } from "./organization-preview";
 import { useMapLibreMap } from "../hooks/use-maplibre-map";
-import * as styles from "./discovery-map.css";
+
+import type { OrganizationSummary } from "~/lib/organizations/types";
 
 export function DiscoveryMap({ organizations, selectedOrganization, onSelect, onCloseSelection, compact = false, mapCenter, mapZoom }: { organizations: OrganizationSummary[]; selectedOrganization: OrganizationSummary | null; onSelect: (slug: string) => void; onCloseSelection?: () => void; compact?: boolean; mapCenter?: [number, number]; mapZoom?: number }) {
   const { t } = useTranslation();

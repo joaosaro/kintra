@@ -1,8 +1,10 @@
-import type { CSSProperties } from "react";
-
 import { getCategory } from "~/lib/organizations/fixtures";
-import type { CategoryKey } from "~/lib/organizations/types";
+
 import { glyph, mark } from "./category-mark.css";
+
+import type { CSSProperties } from "react";
+import type { CategoryKey } from "~/lib/organizations/types";
+
 
 export function CategoryMark({ category, label }: { category: CategoryKey; label?: string }) {
   const color = getCategory(category);

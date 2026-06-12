@@ -1,6 +1,8 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
-import type { PublicPositionStatus } from "~/lib/organizations/types";
 import { slugify } from "~/lib/utils/slugify";
+
+import { validateLogoFile, validatePhotoFiles } from "./validation";
+
+import type { OrderedPhotoUploadData } from "./files";
 import type {
   SubmissionFormValues,
   SubmissionLogo,
@@ -8,8 +10,9 @@ import type {
   SubmissionRecord,
   SubmissionStatus,
 } from "./types";
-import type { OrderedPhotoUploadData } from "./files";
-import { validateLogoFile, validatePhotoFiles } from "./validation";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { PublicPositionStatus } from "~/lib/organizations/types";
+
 
 // Submissions are stored in the organizations table (merged schema).
 const submissionFields = `

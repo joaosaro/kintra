@@ -19,6 +19,7 @@ import {
   translate,
 } from "~/lib/i18n";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
+
 import type { Route } from "./+types/root";
 import "./styles/global.css";
 

@@ -3,6 +3,7 @@ import { createRoutesStub } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { organizationTestFixtures } from "~/lib/organizations/test-fixtures";
+
 import { DiscoveryShell } from "./components/discovery-shell";
 
 vi.mock("./components/discovery-map", () => ({

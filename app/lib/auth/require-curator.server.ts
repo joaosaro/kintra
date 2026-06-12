@@ -1,8 +1,10 @@
 import { redirect } from "react-router";
-import type { SupabaseClient } from "@supabase/supabase-js";
-import { localizePath, resolveRequestLocale } from "~/lib/i18n";
+
 import { isAppRole } from "~/lib/auth/user";
+import { localizePath, resolveRequestLocale } from "~/lib/i18n";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
+
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 export async function requireCurator(request: Request, returnPath: string) {
   const { headers, supabase } = createSupabaseServerClient(request);

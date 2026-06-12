@@ -1,11 +1,14 @@
 import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Form, Link, useLocation, useRouteLoaderData } from "react-router";
+
 import { Icon } from "~/components/icons";
-import type { AuthUser } from "~/lib/auth/user";
 import { localeLabels, localizePath, unlocalizePath } from "~/lib/i18n";
 import { useLocale, useLocalizedPath } from "~/lib/i18n-react";
+
 import * as styles from "./site-header.css";
+
+import type { AuthUser } from "~/lib/auth/user";
 
 function UserAvatar({ user }: { user: AuthUser }) {
   return user.avatarUrl ? (

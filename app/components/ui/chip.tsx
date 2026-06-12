@@ -1,5 +1,6 @@
-import type { HTMLAttributes, ReactNode } from "react";
 import * as styles from "./chip.css";
+
+import type { HTMLAttributes, ReactNode } from "react";
 
 export function Chip({
   children,

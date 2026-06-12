@@ -1,8 +1,9 @@
 import { redirect } from "react-router";
 
-import type { Route } from "./+types/logout";
 import { localizePath, resolveRequestLocale } from "~/lib/i18n";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
+
+import type { Route } from "./+types/logout";
 
 export async function action({ request }: Route.ActionArgs) {
   if (request.method !== "POST") {

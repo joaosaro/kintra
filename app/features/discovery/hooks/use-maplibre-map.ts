@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+
+import { getCategory } from "~/lib/organizations/fixtures";
+
 import type {
   Map as MapLibreMap,
   Marker as MapLibreMarker,
 } from "maplibre-gl";
-
-import { getCategory } from "~/lib/organizations/fixtures";
 import type { OrganizationSummary } from "~/lib/organizations/types";
 
 const OPENFREEMAP_STYLE = "https://tiles.openfreemap.org/styles/liberty";

@@ -1,7 +1,7 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
 import { Form, Link } from "react-router";
-import type { Map as MapLibreMap, Marker as MapLibreMarker } from "maplibre-gl";
+
 import { Alert } from "~/components/ui/alert";
 import { Button } from "~/components/ui/button";
 import { Combobox } from "~/components/ui/combobox";
@@ -9,15 +9,18 @@ import { Field, Select, TextArea, TextInput } from "~/components/ui/field";
 import { LogoDropzone, PhotoDropzone } from "~/components/ui/image-dropzone";
 import { SiteHeader } from "~/components/ui/site-header";
 import { useLocalizedPath } from "~/lib/i18n-react";
-import { categories } from "~/lib/organizations/fixtures";
 import { cities } from "~/lib/organizations/cities";
+import { categories } from "~/lib/organizations/fixtures";
 import { publicPositionStatuses } from "~/lib/organizations/types";
+
+import * as styles from "./curator-edit-form.css";
+
+import type { Map as MapLibreMap, Marker as MapLibreMarker } from "maplibre-gl";
 import type {
   SubmissionLogo,
   SubmissionPhoto,
   SubmissionRecord,
 } from "~/lib/submissions/types";
-import * as styles from "./curator-edit-form.css";
 
 function CategoryCombobox({ initialSelected }: { initialSelected: string[] }) {
   const [selected, setSelected] = useState<string[]>(initialSelected);

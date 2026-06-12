@@ -1,6 +1,8 @@
 import { Outlet } from "react-router";
-import type { Route } from "./+types/language-layout";
+
 import { normalizeLocale } from "~/lib/i18n";
+
+import type { Route } from "./+types/language-layout";
 
 export function loader({ params }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language);

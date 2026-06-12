@@ -1,9 +1,12 @@
 import { Form, Link } from "react-router";
+
 import { SiteHeader } from "~/components/ui/site-header";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { categories } from "~/lib/organizations/fixtures";
-import type { SubmissionPhoto, SubmissionRecord } from "~/lib/submissions/types";
+
 import * as styles from "./review-queue.css";
+
+import type { SubmissionPhoto, SubmissionRecord } from "~/lib/submissions/types";
 
 function field(label: string, value: string | number | null | undefined) {
   return (

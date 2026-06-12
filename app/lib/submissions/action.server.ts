@@ -1,10 +1,12 @@
 import { data, redirect } from "react-router";
-import type { SupabaseClient, User } from "@supabase/supabase-js";
+
 import {
   localizePath,
   translate,
   type SupportedLocale,
 } from "~/lib/i18n";
+
+import { getLogoFile, getOrderedPhotoUpload } from "./files";
 import {
   createDraft,
   getSubmissionPhotos,
@@ -19,7 +21,8 @@ import {
   validateSubmission,
   type SubmissionIntent,
 } from "./validation";
-import { getLogoFile, getOrderedPhotoUpload } from "./files";
+
+import type { SupabaseClient, User } from "@supabase/supabase-js";
 
 export async function handleSubmissionAction({
   formData,

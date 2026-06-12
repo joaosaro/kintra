@@ -1,8 +1,13 @@
 import { data, redirect } from "react-router";
-import type { Route } from "./+types/organizations.$slug.edit";
+
 import { CuratorEditForm } from "~/features/review/components/curator-edit-form";
 import { requireCurator } from "~/lib/auth/require-curator.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
+import { publicPositionStatuses } from "~/lib/organizations/types";
+import {
+  getLogoFile,
+  getOrderedPhotoUpload,
+} from "~/lib/submissions/files";
 import {
   getApprovedOrganizationBySlug,
   getSubmissionLogo,
@@ -12,12 +17,9 @@ import {
   updateCuratorOrganization,
   uploadOrganizationLogo,
 } from "~/lib/submissions/submissions.server";
-import {
-  getLogoFile,
-  getOrderedPhotoUpload,
-} from "~/lib/submissions/files";
 import { submissionFormFromFormData } from "~/lib/submissions/validation";
-import { publicPositionStatuses } from "~/lib/organizations/types";
+
+import type { Route } from "./+types/organizations.$slug.edit";
 import type { PublicPositionStatus } from "~/lib/organizations/types";
 
 export function meta({ loaderData }: Route.MetaArgs) {

@@ -1,17 +1,21 @@
-import { Form, Link } from "react-router";
 import { useTranslation } from "react-i18next";
+import { Form, Link } from "react-router";
+
 import { SiteHeader } from "~/components/ui/site-header";
 import { useLocalizedPath } from "~/lib/i18n-react";
+
 import type en from "~/locales/en";
 
 type TKey = keyof typeof en;
 import { categories } from "~/lib/organizations/fixtures";
+import { getSubmissionStatusLabel } from "~/lib/submissions/validation";
+
+import * as styles from "./submissions.css";
+
 import type {
   SubmissionPhoto,
   SubmissionRecord,
 } from "~/lib/submissions/types";
-import { getSubmissionStatusLabel } from "~/lib/submissions/validation";
-import * as styles from "./submissions.css";
 
 export function SubmissionDetail({
   message,

@@ -1,5 +1,5 @@
 import { data, redirect } from "react-router";
-import type { Route } from "./+types/review";
+
 import { ReviewQueue } from "~/features/review/components/review-queue";
 import { requireCurator } from "~/lib/auth/require-curator.server";
 import { localizePath, normalizeLocale } from "~/lib/i18n";
@@ -9,6 +9,8 @@ import {
   listPendingSubmissions,
   rejectSubmission,
 } from "~/lib/submissions/submissions.server";
+
+import type { Route } from "./+types/review";
 
 export function meta() {
   return [{ title: "Review queue - Kintra" }];

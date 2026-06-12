@@ -1,32 +1,16 @@
 import { useMemo } from "react";
-import { Link, useFetcher, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
-import { Icon, type IconName } from "~/components/icons";
+import { Link, useFetcher, useLocation } from "react-router";
+
+import { Icon } from "~/components/icons";
 import { SiteHeader } from "~/components/ui/site-header";
 import { DiscoveryMap } from "~/features/discovery/components/discovery-map";
 import { useLocalizedPath } from "~/lib/i18n-react";
-import type { OrganizationDetail } from "~/lib/organizations/types";
+
+import { Info } from "./organization-info";
 import * as styles from "./organization-profile.css";
 
-function Info({
-  icon,
-  title,
-  children,
-}: {
-  icon: IconName;
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className={styles.infoRow}>
-      <Icon name={icon} />
-      <div>
-        <strong>{title}</strong>
-        <p>{children}</p>
-      </div>
-    </div>
-  );
-}
+import type { OrganizationDetail } from "~/lib/organizations/types";
 
 export function OrganizationProfile({
   isAuthenticated = false,
@@ -88,7 +72,13 @@ export function OrganizationProfile({
                 <Icon name="map-pin" />
                 {organization.neighborhood}, {organization.city}
                 {organization.distanceLabel && (
-                  <> / {t("{{distance}} from you", { distance: organization.distanceLabel })}</>
+                  <>
+                    {" "}
+                    /{" "}
+                    {t("{{distance}} from you", {
+                      distance: organization.distanceLabel,
+                    })}
+                  </>
                 )}
               </p>
               <p className={styles.description}>{organization.description}</p>
@@ -97,7 +87,9 @@ export function OrganizationProfile({
                   {organization.activityLabel && (
                     <strong>{organization.activityLabel}</strong>
                   )}
-                  {organization.activityLabel && organization.hoursLabel && " / "}
+                  {organization.activityLabel &&
+                    organization.hoursLabel &&
+                    " / "}
                   {organization.hoursLabel}
                 </p>
               )}
@@ -112,7 +104,12 @@ export function OrganizationProfile({
                       name="intent"
                       value={optimisticSaved ? "unsave" : "save"}
                     />
-                    <button type="submit" className={optimisticSaved ? styles.savedActive : undefined}>
+                    <button
+                      type="submit"
+                      className={
+                        optimisticSaved ? styles.savedActive : undefined
+                      }
+                    >
                       <Icon name="bookmark" />
                       {optimisticSaved ? t("Saved") : t("Save")}
                     </button>
@@ -186,7 +183,9 @@ export function OrganizationProfile({
           {organization.publicPositionStatus === "has_stated_public_position" &&
             organization.publicPositionText && (
               <section className={styles.section}>
-                <h2 className={styles.heading}>{t("Stated public position")}</h2>
+                <h2 className={styles.heading}>
+                  {t("Stated public position")}
+                </h2>
                 <p className={styles.body}>{organization.publicPositionText}</p>
               </section>
             )}

@@ -1,17 +1,20 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useFetcher, useLocation } from "react-router";
+
 import { Icon } from "~/components/icons";
 import { CategoryMark } from "~/components/ui/category-mark";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { cities } from "~/lib/organizations/cities";
 import { categories, getCategory } from "~/lib/organizations/fixtures";
+
+import * as styles from "./results-panel.css";
+
 import type {
   CategoryKey,
   LocationFilter,
   OrganizationSummary,
 } from "~/lib/organizations/types";
-import * as styles from "./results-panel.css";
 
 function LocationFilterChip({
   locationFilter,

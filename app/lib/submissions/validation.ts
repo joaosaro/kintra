@@ -1,11 +1,13 @@
 import { categories } from "~/lib/organizations/fixtures";
-import type { CategoryKey } from "~/lib/organizations/types";
+
 import {
   locationVisibilities,
   type LocationVisibility,
   type SubmissionFormValues,
   type SubmissionStatus,
 } from "./types";
+
+import type { CategoryKey } from "~/lib/organizations/types";
 
 export const MAX_SUBMISSION_PHOTOS = 3;
 export const MAX_SUBMISSION_PHOTO_BYTES = 10 * 1024 * 1024;

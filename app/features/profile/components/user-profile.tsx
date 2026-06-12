@@ -1,7 +1,10 @@
 import { useTranslation } from "react-i18next";
+
 import { SiteHeader } from "~/components/ui/site-header";
-import type { AppRole } from "~/lib/auth/user";
+
 import * as styles from "./user-profile.css";
+
+import type { AppRole } from "~/lib/auth/user";
 
 type UserProfileProps = {
   profile: {
@@ -13,6 +16,7 @@ type UserProfileProps = {
 
 export function UserProfile({ profile }: UserProfileProps) {
   const { t } = useTranslation();
+
   return (
     <div className={styles.page}>
       <SiteHeader mode="profile" />
@@ -36,7 +40,15 @@ export function UserProfile({ profile }: UserProfileProps) {
           </div>
           <div className={styles.row}>
             <dt className={styles.label}>{t("Role")}</dt>
-            <dd className={styles.value}>{t(profile.role === "admin" ? "Admin" : profile.role === "curator" ? "Curator" : "Member")}</dd>
+            <dd className={styles.value}>
+              {t(
+                profile.role === "admin"
+                  ? "Admin"
+                  : profile.role === "curator"
+                    ? "Curator"
+                    : "Member",
+              )}
+            </dd>
           </div>
         </dl>
       </main>

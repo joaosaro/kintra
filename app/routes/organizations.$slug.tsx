@@ -1,14 +1,16 @@
 import { data } from "react-router";
+
 import { OrganizationProfile } from "~/features/organizations/components/organization-profile";
 import { isCurator } from "~/lib/auth/require-curator.server";
 import { normalizeLocale, translate } from "~/lib/i18n";
-import { createSupabaseServerClient } from "~/lib/supabase.server";
 import { getOrganizationBySlug } from "~/lib/organizations/organizations";
 import {
   isOrganizationSaved,
   saveOrganization,
   unsaveOrganization,
 } from "~/lib/saved/saved.server";
+import { createSupabaseServerClient } from "~/lib/supabase.server";
+
 import type { Route } from "./+types/organizations.$slug";
 
 export async function loader({ params, request }: Route.LoaderArgs) {

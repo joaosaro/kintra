@@ -1,5 +1,6 @@
-import type { HTMLAttributes } from "react";
 import * as styles from "./alert.css";
+
+import type { HTMLAttributes } from "react";
 
 export function Alert({
   className,

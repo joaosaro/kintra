@@ -5,6 +5,7 @@ import {
   type FocusEvent,
   type KeyboardEvent,
 } from "react";
+
 import { Chip } from "./chip";
 import * as styles from "./combobox.css";
 

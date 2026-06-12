@@ -5,8 +5,10 @@ import { getSafeReturnPath } from "~/lib/auth/redirects";
 import { normalizeLocale, translate } from "~/lib/i18n";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
-import type { Route } from "./+types/login";
+
 import * as styles from "./login.css";
+
+import type { Route } from "./+types/login";
 
 const errorMessages = {
   missing_oauth_code:

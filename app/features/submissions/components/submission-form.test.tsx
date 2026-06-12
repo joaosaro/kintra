@@ -1,6 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { describe, expect, it } from "vitest";
+
 import { SubmissionForm } from "./submission-form";
 
 describe("SubmissionForm image fields", () => {

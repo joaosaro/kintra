@@ -18,18 +18,21 @@ import { CSS } from "@dnd-kit/utilities";
 import { useEffect, useRef, useState } from "react";
 import { useDropzone, type FileRejection } from "react-dropzone";
 import { useTranslation } from "react-i18next";
+
 import { Icon } from "~/components/icons";
-import type {
-  SubmissionLogo,
-  SubmissionPhoto,
-} from "~/lib/submissions/types";
-import type en from "~/locales/en";
 import {
   MAX_ORGANIZATION_LOGO_BYTES,
   MAX_SUBMISSION_PHOTO_BYTES,
   MAX_SUBMISSION_PHOTOS,
 } from "~/lib/submissions/validation";
+
 import * as styles from "./image-dropzone.css";
+
+import type {
+  SubmissionLogo,
+  SubmissionPhoto,
+} from "~/lib/submissions/types";
+import type en from "~/locales/en";
 
 type TKey = keyof typeof en;
 

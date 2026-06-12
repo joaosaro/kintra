@@ -1,6 +1,5 @@
 import { redirect } from "react-router";
 
-import type { Route } from "./+types/auth.google";
 import { getSafeReturnPath } from "~/lib/auth/redirects";
 import {
   localeFromPathname,
@@ -8,6 +7,8 @@ import {
   resolveRequestLocale,
 } from "~/lib/i18n";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
+
+import type { Route } from "./+types/auth.google";
 
 export async function loader({ request }: Route.LoaderArgs) {
   const requestUrl = new URL(request.url);

@@ -1,7 +1,9 @@
-import type { Route } from "./+types/about";
 import { SiteHeader } from "~/components/ui/site-header";
 import { normalizeLocale, translate } from "~/lib/i18n";
+
 import * as styles from "./about.css";
+
+import type { Route } from "./+types/about";
 
 const manifestoPT = [
   "Acreditamos que uma cidade não se conhece apenas pelas suas ruas, edifícios ou serviços, mas pelas pessoas que se juntam para cuidar, criar, resistir, aprender e celebrar em comum.",

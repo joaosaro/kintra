@@ -1,10 +1,13 @@
-import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
+
 import { Icon } from "~/components/icons";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { getCategory } from "~/lib/organizations/fixtures";
-import type { OrganizationSummary } from "~/lib/organizations/types";
+
 import * as styles from "./organization-preview.css";
+
+import type { OrganizationSummary } from "~/lib/organizations/types";
 
 export function OrganizationPreview({
   organization,

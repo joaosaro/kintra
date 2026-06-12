@@ -1,12 +1,13 @@
 import { redirect } from "react-router";
 
-import type { Route } from "./+types/locale";
 import {
   localeCookie,
   localizePath,
   normalizeLocale,
   unlocalizePath,
 } from "~/lib/i18n";
+
+import type { Route } from "./+types/locale";
 
 export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.locale);

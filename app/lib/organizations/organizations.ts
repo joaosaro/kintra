@@ -1,4 +1,3 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
 import type {
   CategoryKey,
   OrganizationDetail,
@@ -6,6 +5,7 @@ import type {
   OrganizationSummary,
   PublicPositionStatus,
 } from "./types";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 const summaryFields = `
   slug,
