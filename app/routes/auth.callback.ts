@@ -1,23 +1,14 @@
 import { redirect } from "react-router";
 
 import { getSafeReturnPath } from "~/lib/auth/redirects";
-import {
-  localeFromPathname,
-  localizePath,
-  resolveRequestLocale,
-} from "~/lib/i18n";
+import { localeFromPathname, localizePath, resolveRequestLocale } from "~/lib/i18n";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/auth.callback";
 
-async function getLoginErrorRedirect(
-  error: string,
-  next: string,
-  request: Request,
-) {
+async function getLoginErrorRedirect(error: string, next: string, request: Request) {
   const search = new URLSearchParams({ error, next });
-  const locale =
-    localeFromPathname(next) ?? (await resolveRequestLocale(request));
+  const locale = localeFromPathname(next) ?? (await resolveRequestLocale(request));
   return `${localizePath(locale, "/login")}?${search.toString()}`;
 }
 

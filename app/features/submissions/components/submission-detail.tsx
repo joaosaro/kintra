@@ -12,10 +12,7 @@ import { getSubmissionStatusLabel } from "~/lib/submissions/validation";
 
 import * as styles from "./submissions.css";
 
-import type {
-  SubmissionPhoto,
-  SubmissionRecord,
-} from "~/lib/submissions/types";
+import type { SubmissionPhoto, SubmissionRecord } from "~/lib/submissions/types";
 
 export function SubmissionDetail({
   message,
@@ -31,9 +28,7 @@ export function SubmissionDetail({
   const category = categories.find((item) => item.key === submission.category);
 
   function display(value: string | number | null | undefined) {
-    return value === null || value === undefined || value === ""
-      ? t("Not added")
-      : value;
+    return value === null || value === undefined || value === "" ? t("Not added") : value;
   }
 
   return (
@@ -56,10 +51,7 @@ export function SubmissionDetail({
               <Link to={localizedPath(`/submissions/${submission.id}/edit`)}>
                 {t("Edit draft")}
               </Link>
-              <Form
-                action={localizedPath(`/submissions/${submission.id}/delete`)}
-                method="post"
-              >
+              <Form action={localizedPath(`/submissions/${submission.id}/delete`)} method="post">
                 <button type="submit">{t("Delete draft")}</button>
               </Form>
             </div>
@@ -67,17 +59,54 @@ export function SubmissionDetail({
         </header>
 
         <dl className={styles.details}>
-          <div><dt>{t("Description")}</dt><dd>{display(submission.description)}</dd></div>
-          <div><dt>{t("Category")}</dt><dd>{display(category ? t(category.label) : null)}</dd></div>
-          <div><dt>{t("Neighborhood")}</dt><dd>{display(submission.neighborhood)}</dd></div>
-          <div><dt>{t("Address")}</dt><dd>{display(submission.address)}</dd></div>
-          <div><dt>{t("Location privacy")}</dt><dd>{display(submission.locationVisibility?.replaceAll("_", " "))}</dd></div>
-          <div><dt>{t("Coordinates")}</dt><dd>{submission.latitude === null ? t("Not added") : `${submission.latitude}, ${submission.longitude}`}</dd></div>
-          <div><dt>{t("Contact email")}</dt><dd>{display(submission.contactEmail)}</dd></div>
-          <div><dt>{t("Website")}</dt><dd>{display(submission.websiteUrl)}</dd></div>
-          <div><dt>{t("Your relationship")}</dt><dd>{display(submission.submitterRelationship)}</dd></div>
-          <div><dt>{t("Source")}</dt><dd>{display(submission.sourceUrl)}</dd></div>
-          <div><dt>{t("Supporting note")}</dt><dd>{display(submission.supportingNote)}</dd></div>
+          <div>
+            <dt>{t("Description")}</dt>
+            <dd>{display(submission.description)}</dd>
+          </div>
+          <div>
+            <dt>{t("Category")}</dt>
+            <dd>{display(category ? t(category.label) : null)}</dd>
+          </div>
+          <div>
+            <dt>{t("Neighborhood")}</dt>
+            <dd>{display(submission.neighborhood)}</dd>
+          </div>
+          <div>
+            <dt>{t("Address")}</dt>
+            <dd>{display(submission.address)}</dd>
+          </div>
+          <div>
+            <dt>{t("Location privacy")}</dt>
+            <dd>{display(submission.locationVisibility?.replaceAll("_", " "))}</dd>
+          </div>
+          <div>
+            <dt>{t("Coordinates")}</dt>
+            <dd>
+              {submission.latitude === null
+                ? t("Not added")
+                : `${submission.latitude}, ${submission.longitude}`}
+            </dd>
+          </div>
+          <div>
+            <dt>{t("Contact email")}</dt>
+            <dd>{display(submission.contactEmail)}</dd>
+          </div>
+          <div>
+            <dt>{t("Website")}</dt>
+            <dd>{display(submission.websiteUrl)}</dd>
+          </div>
+          <div>
+            <dt>{t("Your relationship")}</dt>
+            <dd>{display(submission.submitterRelationship)}</dd>
+          </div>
+          <div>
+            <dt>{t("Source")}</dt>
+            <dd>{display(submission.sourceUrl)}</dd>
+          </div>
+          <div>
+            <dt>{t("Supporting note")}</dt>
+            <dd>{display(submission.supportingNote)}</dd>
+          </div>
         </dl>
 
         {photos.length > 0 && (

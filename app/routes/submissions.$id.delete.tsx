@@ -2,10 +2,7 @@ import { redirect } from "react-router";
 
 import { requireUser } from "~/lib/auth/require-user.server";
 import { localizePath, normalizeLocale } from "~/lib/i18n";
-import {
-  deleteDraft,
-  getSubmission,
-} from "~/lib/submissions/submissions.server";
+import { deleteDraft, getSubmission } from "~/lib/submissions/submissions.server";
 
 import type { Route } from "./+types/submissions.$id.delete";
 

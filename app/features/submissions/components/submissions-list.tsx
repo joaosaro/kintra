@@ -13,11 +13,7 @@ import * as styles from "./submissions.css";
 
 import type { SubmissionRecord } from "~/lib/submissions/types";
 
-export function SubmissionsList({
-  submissions,
-}: {
-  submissions: SubmissionRecord[];
-}) {
+export function SubmissionsList({ submissions }: { submissions: SubmissionRecord[] }) {
   const { t } = useTranslation();
   const locale = useLocale();
   const localizedPath = useLocalizedPath();
@@ -59,9 +55,7 @@ export function SubmissionsList({
                   </p>
                 </div>
                 <div className={styles.rowActions}>
-                  <Link to={localizedPath(`/submissions/${submission.id}`)}>
-                    {t("View")}
-                  </Link>
+                  <Link to={localizedPath(`/submissions/${submission.id}`)}>{t("View")}</Link>
                   {submission.status === "draft" && (
                     <>
                       <Link to={localizedPath(`/submissions/${submission.id}/edit`)}>

@@ -63,10 +63,7 @@ export async function action({ params, request }: Route.ActionArgs) {
     return data(
       {
         errors: {
-          form: translate(
-            locale,
-            "We could not save your draft. Please try again.",
-          ),
+          form: translate(locale, "We could not save your draft. Please try again."),
         },
         values: undefined,
       },
@@ -75,10 +72,7 @@ export async function action({ params, request }: Route.ActionArgs) {
   }
 }
 
-export default function EditSubmission({
-  actionData,
-  loaderData,
-}: Route.ComponentProps) {
+export default function EditSubmission({ actionData, loaderData }: Route.ComponentProps) {
   return (
     <SubmissionForm
       errors={{

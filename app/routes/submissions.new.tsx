@@ -11,20 +11,14 @@ export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
   return [
     {
-      title: translate(
-        locale,
-        "Submit a community group or initiative - Kintra",
-      ),
+      title: translate(locale, "Submit a community group or initiative - Kintra"),
     },
   ];
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
-  const { headers } = await requireUser(
-    request,
-    localizePath(locale, "/submissions/new"),
-  );
+  const { headers } = await requireUser(request, localizePath(locale, "/submissions/new"));
 
   return data({ locale }, { headers });
 }
@@ -52,10 +46,7 @@ export async function action({ params, request }: Route.ActionArgs) {
     return data(
       {
         errors: {
-          form: translate(
-            locale,
-            "We could not save your draft. Please try again.",
-          ),
+          form: translate(locale, "We could not save your draft. Please try again."),
         },
         values: undefined,
       },
@@ -65,7 +56,5 @@ export async function action({ params, request }: Route.ActionArgs) {
 }
 
 export default function NewSubmission({ actionData }: Route.ComponentProps) {
-  return (
-    <SubmissionForm errors={actionData?.errors} values={actionData?.values} />
-  );
+  return <SubmissionForm errors={actionData?.errors} values={actionData?.values} />;
 }

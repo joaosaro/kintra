@@ -1,10 +1,6 @@
 import { data, redirect } from "react-router";
 
-import {
-  localizePath,
-  translate,
-  type SupportedLocale,
-} from "~/lib/i18n";
+import { localizePath, translate, type SupportedLocale } from "~/lib/i18n";
 
 import { getLogoFile, getOrderedPhotoUpload } from "./files";
 import {
@@ -39,8 +35,7 @@ export async function handleSubmissionAction({
   user: User;
   locale: SupportedLocale;
 }) {
-  const intent: SubmissionIntent =
-    formData.get("intent") === "submit" ? "submit" : "draft";
+  const intent: SubmissionIntent = formData.get("intent") === "submit" ? "submit" : "draft";
   const values = submissionFormFromFormData(formData);
   const errors = validateSubmission(values, intent);
   const orderedPhotos = getOrderedPhotoUpload(formData);
@@ -74,10 +69,9 @@ export async function handleSubmissionAction({
     );
     if (logoErrors.length > 0) {
       const search = new URLSearchParams({ error: logoErrors[0] });
-      return redirect(
-        `${localizePath(locale, `/submissions/${submission.id}/edit`)}?${search}`,
-        { headers },
-      );
+      return redirect(`${localizePath(locale, `/submissions/${submission.id}/edit`)}?${search}`, {
+        headers,
+      });
     }
   } else if (formData.get("removeLogo") === "1") {
     await removeOrganizationLogo(supabase, submission.id, submission.logo);
@@ -94,10 +88,9 @@ export async function handleSubmissionAction({
 
   if (photoErrors.length > 0) {
     const search = new URLSearchParams({ error: photoErrors[0] });
-    return redirect(
-      `${localizePath(locale, `/submissions/${submission.id}/edit`)}?${search}`,
-      { headers },
-    );
+    return redirect(`${localizePath(locale, `/submissions/${submission.id}/edit`)}?${search}`, {
+      headers,
+    });
   }
 
   if (intent === "submit") {
@@ -105,20 +98,19 @@ export async function handleSubmissionAction({
       submission = await submitDraft(supabase, submission.id, submission.name);
     } catch {
       const search = new URLSearchParams({
-        error: translate(locale, "Your draft was saved, but it could not be submitted. Review it and try again."),
+        error: translate(
+          locale,
+          "Your draft was saved, but it could not be submitted. Review it and try again.",
+        ),
       });
       return redirect(`${localizePath(locale, `/submissions/${submission.id}/edit`)}?${search}`, {
         headers,
       });
     }
-    return redirect(
-      `${localizePath(locale, `/submissions/${submission.id}`)}?submitted=1`,
-      { headers },
-    );
+    return redirect(`${localizePath(locale, `/submissions/${submission.id}`)}?submitted=1`, {
+      headers,
+    });
   }
 
-  return redirect(
-    `${localizePath(locale, `/submissions/${submission.id}`)}?saved=1`,
-    { headers },
-  );
+  return redirect(`${localizePath(locale, `/submissions/${submission.id}`)}?saved=1`, { headers });
 }

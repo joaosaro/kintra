@@ -1,13 +1,5 @@
-export function getSafeReturnPath(
-  value: string | null | undefined,
-  fallback = "/",
-) {
-  if (
-    !value ||
-    !value.startsWith("/") ||
-    value.startsWith("//") ||
-    value.includes("\\")
-  ) {
+export function getSafeReturnPath(value: string | null | undefined, fallback = "/") {
+  if (!value || !value.startsWith("/") || value.startsWith("//") || value.includes("\\")) {
     return fallback;
   }
 

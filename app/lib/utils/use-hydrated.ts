@@ -26,9 +26,5 @@ export function useHydrated() {
 }
 
 export function useIsMobileViewport() {
-  return useSyncExternalStore(
-    subscribeMobileViewport,
-    getMobileViewportSnapshot,
-    () => false,
-  );
+  return useSyncExternalStore(subscribeMobileViewport, getMobileViewportSnapshot, () => false);
 }

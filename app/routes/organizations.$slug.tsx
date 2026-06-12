@@ -21,10 +21,10 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   ]);
   if (!organization) throw new Response("Organization not found", { headers, status: 404 });
 
-  const { data: { user } } = await supabase.auth.getUser();
-  const savedState = user
-    ? await isOrganizationSaved(supabase, user.id, organization.id)
-    : false;
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  const savedState = user ? await isOrganizationSaved(supabase, user.id, organization.id) : false;
 
   return data(
     {
@@ -40,7 +40,9 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 
 export async function action({ params, request }: Route.ActionArgs) {
   const { headers, supabase } = createSupabaseServerClient(request);
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   if (!user) {
     return data({ error: "unauthenticated", isSaved: false }, { headers, status: 401 });
@@ -66,14 +68,20 @@ export async function action({ params, request }: Route.ActionArgs) {
 export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
   return [
-    { title: loaderData ? `${loaderData.organization.name} - Kintra` : translate(locale, "Organization - Kintra") },
-    { name: "description", content: loaderData?.organization.description ?? translate(locale, "Local organization on Kintra.") },
+    {
+      title: loaderData
+        ? `${loaderData.organization.name} - Kintra`
+        : translate(locale, "Organization - Kintra"),
+    },
+    {
+      name: "description",
+      content:
+        loaderData?.organization.description ?? translate(locale, "Local organization on Kintra."),
+    },
   ];
 }
 
-export default function OrganizationRoute({
-  loaderData,
-}: Route.ComponentProps) {
+export default function OrganizationRoute({ loaderData }: Route.ComponentProps) {
   return (
     <OrganizationProfile
       isAuthenticated={loaderData.isAuthenticated}

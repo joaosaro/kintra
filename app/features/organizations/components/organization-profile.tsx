@@ -62,9 +62,7 @@ export function OrganizationProfile({
                   />
                 )}
                 <div>
-                  <p className={styles.category}>
-                    {organization.categories.join(" / ")}
-                  </p>
+                  <p className={styles.category}>{organization.categories.join(" / ")}</p>
                   <h1 className={styles.title}>{organization.name}</h1>
                 </div>
               </div>
@@ -84,12 +82,8 @@ export function OrganizationProfile({
               <p className={styles.description}>{organization.description}</p>
               {(organization.activityLabel || organization.hoursLabel) && (
                 <p className={styles.status}>
-                  {organization.activityLabel && (
-                    <strong>{organization.activityLabel}</strong>
-                  )}
-                  {organization.activityLabel &&
-                    organization.hoursLabel &&
-                    " / "}
+                  {organization.activityLabel && <strong>{organization.activityLabel}</strong>}
+                  {organization.activityLabel && organization.hoursLabel && " / "}
                   {organization.hoursLabel}
                 </p>
               )}
@@ -106,9 +100,7 @@ export function OrganizationProfile({
                     />
                     <button
                       type="submit"
-                      className={
-                        optimisticSaved ? styles.savedActive : undefined
-                      }
+                      className={optimisticSaved ? styles.savedActive : undefined}
                     >
                       <Icon name="bookmark" />
                       {optimisticSaved ? t("Saved") : t("Save")}
@@ -126,21 +118,14 @@ export function OrganizationProfile({
                 </button>
               </div>
             </div>
-            <div
-              className={styles.venue}
-              role="img"
-              aria-label={t("Community venue interior")}
-            />
+            <div className={styles.venue} role="img" aria-label={t("Community venue interior")} />
           </section>
           <nav className={styles.tabs} aria-label={t("Profile sections")}>
             <a href="#about">{t("About")}</a>
             <a href="#activities">{t("Activities")}</a>
             <a href="#support">{t("How to help")}</a>
           </nav>
-          <section
-            className={`${styles.section} ${styles.aboutGrid}`}
-            id="about"
-          >
+          <section className={`${styles.section} ${styles.aboutGrid}`} id="about">
             <div>
               <h2 className={styles.heading}>{t("About")}</h2>
               <p className={styles.body}>
@@ -183,9 +168,7 @@ export function OrganizationProfile({
           {organization.publicPositionStatus === "has_stated_public_position" &&
             organization.publicPositionText && (
               <section className={styles.section}>
-                <h2 className={styles.heading}>
-                  {t("Stated public position")}
-                </h2>
+                <h2 className={styles.heading}>{t("Stated public position")}</h2>
                 <p className={styles.body}>{organization.publicPositionText}</p>
               </section>
             )}
@@ -220,9 +203,7 @@ export function OrganizationProfile({
           </div>
           <section className={styles.sideCard} id="support">
             <p>{organization.acronym.toUpperCase()}</p>
-            <blockquote className={styles.quote}>
-              {organization.quote}
-            </blockquote>
+            <blockquote className={styles.quote}>{organization.quote}</blockquote>
             <h2 className={styles.heading}>{t("How to help")}</h2>
             <div className={styles.support}>
               {organization.supportOptions.map((option) => (
@@ -241,10 +222,7 @@ export function OrganizationProfile({
               <h2 className={styles.heading}>{t("You may also like")}</h2>
               <div className={styles.support}>
                 {organization.recommendations.map((item) => (
-                  <Link
-                    to={localizedPath(`/organizations/${item.slug}`)}
-                    key={item.slug}
-                  >
+                  <Link to={localizedPath(`/organizations/${item.slug}`)} key={item.slug}>
                     <span>
                       <strong>{item.name}</strong>
                       {item.categoryLabel} / {item.neighborhood}

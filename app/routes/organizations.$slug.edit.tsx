@@ -4,10 +4,7 @@ import { CuratorEditForm } from "~/features/review/components/curator-edit-form"
 import { requireCurator } from "~/lib/auth/require-curator.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
 import { publicPositionStatuses } from "~/lib/organizations/types";
-import {
-  getLogoFile,
-  getOrderedPhotoUpload,
-} from "~/lib/submissions/files";
+import { getLogoFile, getOrderedPhotoUpload } from "~/lib/submissions/files";
 import {
   getApprovedOrganizationBySlug,
   getSubmissionLogo,
@@ -57,15 +54,18 @@ export async function action({ params, request }: Route.ActionArgs) {
   }
 
   const values = submissionFormFromFormData(formData);
-  const slug = String(formData.get("slug") ?? "").trim().toLowerCase() || null;
+  const slug =
+    String(formData.get("slug") ?? "")
+      .trim()
+      .toLowerCase() || null;
   const acronym = String(formData.get("acronym") ?? "").trim() || null;
   const rawStatus = String(formData.get("publicPositionStatus") ?? "");
-  const publicPositionStatus: PublicPositionStatus =
-    publicPositionStatuses.includes(rawStatus as PublicPositionStatus)
-      ? (rawStatus as PublicPositionStatus)
-      : "unknown";
-  const publicPositionText =
-    String(formData.get("publicPositionText") ?? "").trim() || null;
+  const publicPositionStatus: PublicPositionStatus = publicPositionStatuses.includes(
+    rawStatus as PublicPositionStatus,
+  )
+    ? (rawStatus as PublicPositionStatus)
+    : "unknown";
+  const publicPositionText = String(formData.get("publicPositionText") ?? "").trim() || null;
 
   try {
     const submission = await getApprovedOrganizationBySlug(supabase, params.slug);
@@ -126,21 +126,24 @@ export async function action({ params, request }: Route.ActionArgs) {
   } catch (err) {
     if (err instanceof Response) throw err;
     return data(
-      { errors: { form: translate(locale, "Could not save changes. Please try again.") }, values: undefined },
+      {
+        errors: { form: translate(locale, "Could not save changes. Please try again.") },
+        values: undefined,
+      },
       { headers, status: 500 },
     );
   }
 }
 
-export default function OrganizationEditRoute({
-  actionData,
-  loaderData,
-}: Route.ComponentProps) {
+export default function OrganizationEditRoute({ actionData, loaderData }: Route.ComponentProps) {
   const cancelPath = `/organizations/${loaderData.submission.slug ?? ""}`;
   return (
     <CuratorEditForm
       cancelPath={cancelPath}
-      errors={{ ...(actionData?.errors ?? {}), form: actionData?.errors?.form ?? loaderData.errorMessage ?? undefined }}
+      errors={{
+        ...(actionData?.errors ?? {}),
+        form: actionData?.errors?.form ?? loaderData.errorMessage ?? undefined,
+      }}
       logo={loaderData.logo}
       photos={loaderData.photos}
       submission={loaderData.submission}

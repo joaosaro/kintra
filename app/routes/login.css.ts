@@ -7,8 +7,7 @@ export const page = style({
   display: "grid",
   placeItems: "center",
   padding: 24,
-  background:
-    "radial-gradient(circle at 12% 18%, rgba(196,223,181,.7), transparent 32%), #f7f3ec",
+  background: "radial-gradient(circle at 12% 18%, rgba(196,223,181,.7), transparent 32%), #f7f3ec",
 });
 
 export const card = style({
@@ -105,8 +104,7 @@ export const googleMark = style({
   display: "grid",
   placeItems: "center",
   borderRadius: "50%",
-  background:
-    "conic-gradient(from -45deg, #4285f4 0 25%, #34a853 0 50%, #fbbc05 0 75%, #ea4335 0)",
+  background: "conic-gradient(from -45deg, #4285f4 0 25%, #34a853 0 50%, #fbbc05 0 75%, #ea4335 0)",
   color: "#fff",
   fontWeight: 850,
 });

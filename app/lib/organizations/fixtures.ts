@@ -14,7 +14,10 @@ export const categories: Category[] = [
 export const getCategory = (key: CategoryKey) =>
   categories.find((category) => category.key === key) ?? categories[7];
 
-export const predefinedTags: Array<{ key: TagKey; label: keyof typeof import("~/locales/en").default }> = [
+export const predefinedTags: Array<{
+  key: TagKey;
+  label: keyof typeof import("~/locales/en").default;
+}> = [
   { key: "volunteering", label: "Volunteering" },
   { key: "family-friendly", label: "Family-friendly" },
   { key: "children", label: "Children" },

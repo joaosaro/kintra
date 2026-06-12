@@ -10,11 +10,7 @@ export const submissionStatuses = [
 
 export type SubmissionStatus = (typeof submissionStatuses)[number];
 
-export const locationVisibilities = [
-  "exact",
-  "approximate",
-  "neighborhood_only",
-] as const;
+export const locationVisibilities = ["exact", "approximate", "neighborhood_only"] as const;
 
 export type LocationVisibility = (typeof locationVisibilities)[number];
 

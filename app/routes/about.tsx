@@ -54,9 +54,7 @@ export default function About({ loaderData }: Route.ComponentProps) {
       <main className={styles.main}>
         <header className={styles.intro}>
           <p className={styles.eyebrow}>Manifesto</p>
-          <h1 className={styles.title}>
-            {locale === "en" ? "About Kintrae" : "Sobre o Kintrae"}
-          </h1>
+          <h1 className={styles.title}>{locale === "en" ? "About Kintrae" : "Sobre o Kintrae"}</h1>
         </header>
         <div className={styles.body}>
           {paragraphs.map((para, i) => (

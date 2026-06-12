@@ -11,7 +11,19 @@ export const alert = style({
 });
 export const tones = styleVariants({
   info: { color: vars.color.info, background: vars.color.infoSoft, borderColor: vars.color.info },
-  success: { color: vars.color.positive, background: vars.color.positiveSoft, borderColor: vars.color.positive },
-  warning: { color: vars.color.warning, background: vars.color.warningSoft, borderColor: vars.color.warning },
-  error: { color: vars.color.danger, background: vars.color.dangerSoft, borderColor: vars.color.danger },
+  success: {
+    color: vars.color.positive,
+    background: vars.color.positiveSoft,
+    borderColor: vars.color.positive,
+  },
+  warning: {
+    color: vars.color.warning,
+    background: vars.color.warningSoft,
+    borderColor: vars.color.warning,
+  },
+  error: {
+    color: vars.color.danger,
+    background: vars.color.dangerSoft,
+    borderColor: vars.color.danger,
+  },
 });

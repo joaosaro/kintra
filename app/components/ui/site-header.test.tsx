@@ -16,9 +16,7 @@ describe("SiteHeader", () => {
     render(<Stub initialEntries={["/"]} />);
 
     expect(screen.getByRole("link", { name: "Kintra home" })).toBeVisible();
-    expect(
-      screen.getByRole("navigation", { name: "Main navigation" }),
-    ).toBeVisible();
+    expect(screen.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute(
       "href",
       "/en/login?next=%2F",
@@ -27,16 +25,9 @@ describe("SiteHeader", () => {
       screen.getByRole("link", {
         name: "Contribute",
       }),
-    ).toHaveAttribute(
-      "href",
-      "/en/login?next=%2Fen%2Fsubmissions%2Fnew",
-    );
-    expect(
-      screen.queryByRole("link", { name: "For organizations" }),
-    ).not.toBeInTheDocument();
-    expect(
-      screen.queryByText("Add a community group or initiative"),
-    ).not.toBeInTheDocument();
+    ).toHaveAttribute("href", "/en/login?next=%2Fen%2Fsubmissions%2Fnew");
+    expect(screen.queryByRole("link", { name: "For organizations" })).not.toBeInTheDocument();
+    expect(screen.queryByText("Add a community group or initiative")).not.toBeInTheDocument();
   });
 
   it("links signed-in users to their profile and preserves sign out", async () => {
@@ -59,12 +50,14 @@ describe("SiteHeader", () => {
 
     render(<Stub initialEntries={["/"]} />);
 
-    expect(
-      await screen.findByRole("link", { name: "View profile" }),
-    ).toHaveAttribute("href", "/en/profile");
-    expect(
-      screen.getByRole("link", { name: "My submissions" }),
-    ).toHaveAttribute("href", "/en/submissions");
+    expect(await screen.findByRole("link", { name: "View profile" })).toHaveAttribute(
+      "href",
+      "/en/profile",
+    );
+    expect(screen.getByRole("link", { name: "My submissions" })).toHaveAttribute(
+      "href",
+      "/en/submissions",
+    );
     expect(
       screen.getByRole("link", {
         name: "Contribute",
@@ -130,9 +123,10 @@ describe("SiteHeader", () => {
 
     const drawer = screen.getByRole("dialog", { name: "Mobile navigation" });
     expect(within(drawer).getByRole("link", { name: "View profile" })).toBeVisible();
-    expect(
-      within(drawer).getByRole("link", { name: "My submissions" }),
-    ).toHaveAttribute("aria-current", "page");
+    expect(within(drawer).getByRole("link", { name: "My submissions" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
     expect(within(drawer).getByRole("button", { name: "Sign out" })).toBeVisible();
 
     fireEvent.click(screen.getByRole("button", { name: "Close menu" }));

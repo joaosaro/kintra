@@ -14,11 +14,13 @@ npm run test:watch   # Run Vitest in watch mode
 ```
 
 Run a single test file:
+
 ```bash
 npx vitest run app/lib/submissions/validation.test.ts
 ```
 
 Environment variables required (see `.env.example`):
+
 ```
 VITE_SUPABASE_URL=
 VITE_SUPABASE_PUBLISHABLE_KEY=
@@ -33,6 +35,7 @@ Kintra is a React Router 7 (Framework Mode) app with SSR, backed by Supabase. It
 All user-facing routes are nested under a `/:language` prefix (e.g. `/en/submissions`, `/pt/profile`). The `language-layout.tsx` layout validates the locale param. A `root-redirect.ts` loader sends `/` → `/en`. Legacy routes without the language prefix redirect to their localized equivalents via `legacy-redirect.ts`.
 
 Key routes:
+
 - `home.tsx` — discovery map (main entry point, dynamically imports map component)
 - `about.tsx` — about page
 - `login.tsx` / `logout.ts` — auth UI and sign-out action
@@ -58,6 +61,7 @@ Auth is Google OAuth via Supabase. The flow: `auth/google` → Google → `auth/
 Application roles (`member`, `curator`, `admin`) are stored in the `user_roles` table, not in Supabase user metadata. Role is resolved in the root loader and exposed via `AuthUser` type from `app/lib/auth/user.ts`. `AppRole` is `"member" | "curator" | "admin"`.
 
 Route guards:
+
 - `requireUser(request, returnPath)` — redirects to login if unauthenticated
 - `requireCurator(request, returnPath)` — additionally checks `user_roles` and throws 403 if not curator/admin
 

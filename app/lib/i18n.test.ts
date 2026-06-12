@@ -17,9 +17,7 @@ describe("i18n", () => {
   });
 
   it("adds, replaces, and removes locale path prefixes", () => {
-    expect(localizePath("pt", "/organizations/rizoma")).toBe(
-      "/pt/organizations/rizoma",
-    );
+    expect(localizePath("pt", "/organizations/rizoma")).toBe("/pt/organizations/rizoma");
     expect(localizePath("en", "/pt/profile")).toBe("/en/profile");
     expect(unlocalizePath("/pt/submissions/new")).toBe("/submissions/new");
   });
@@ -38,8 +36,6 @@ describe("i18n", () => {
   });
 
   it("translates bundled copy with interpolation", () => {
-    expect(translate("pt", "Select {{name}}", { name: "Rizoma" })).toBe(
-      "Selecionar Rizoma",
-    );
+    expect(translate("pt", "Select {{name}}", { name: "Rizoma" })).toBe("Selecionar Rizoma");
   });
 });

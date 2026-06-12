@@ -12,12 +12,7 @@ import type { AuthUser } from "~/lib/auth/user";
 
 function UserAvatar({ user }: { user: AuthUser }) {
   return user.avatarUrl ? (
-    <img
-      className={styles.avatarImage}
-      src={user.avatarUrl}
-      alt=""
-      referrerPolicy="no-referrer"
-    />
+    <img className={styles.avatarImage} src={user.avatarUrl} alt="" referrerPolicy="no-referrer" />
   ) : (
     <span className={styles.avatarFallback} aria-hidden="true">
       {user.name.slice(0, 1).toUpperCase()}
@@ -43,15 +38,12 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
   const loginPath = `${localizedPath("/login")}?${loginSearch.toString()}`;
   const submissionPath = user
     ? localizedPath("/submissions/new")
-    : `${localizedPath("/login")}?next=${encodeURIComponent(
-        localizedPath("/submissions/new"),
-      )}`;
+    : `${localizedPath("/login")}?next=${encodeURIComponent(localizedPath("/submissions/new"))}`;
   const mapCurrent = routePath === "/";
   const aboutCurrent = routePath === "/about";
   const contributeCurrent = routePath === "/submissions/new";
   const profileCurrent = routePath === "/profile";
-  const submissionsCurrent =
-    routePath === "/submissions" || routePath.startsWith("/submissions/");
+  const submissionsCurrent = routePath === "/submissions" || routePath.startsWith("/submissions/");
   const reviewCurrent = routePath === "/review";
   const localeSwitchPath = (nextLocale: "en" | "pt") => {
     const next = `${localizePath(nextLocale, routePath)}${location.search}`;
@@ -78,229 +70,78 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
 
   return (
     <>
-    <header className={styles.header}>
-      <div className={styles.brand}>
-        <Link
-          className={styles.logo}
-          to={localizedPath("/")}
-          aria-label={t("Kintra home")}
-        >
-          <img src="/logo.svg" alt="Kintra" className={styles.logoImage} />
-        </Link>
-        <p className={styles.tagline}>
-          {mode === "discovery"
-            ? t("Local communities and initiatives.")
-            : t("Explore Lisbon's social fabric.")}
-        </p>
-      </div>
-
-      <nav className={styles.desktopNav} aria-label={t("Main navigation")}>
-        <Link
-          className={styles.secondary}
-          to={localizedPath("/")}
-          aria-current={mapCurrent ? "page" : undefined}
-        >
-          {t("Map")}
-        </Link>
-        <Link
-          className={styles.secondary}
-          to={localizedPath("/about")}
-          aria-current={aboutCurrent ? "page" : undefined}
-        >
-          {t("About")}
-        </Link>
-        <Link
-          className={styles.saved}
-          to={localizedPath("/saved")}
-          aria-current={routePath === "/saved" ? "page" : undefined}
-        >
-          <Icon className={styles.icon} name="bookmark" />
-          {t("Saved")}
-        </Link>
-        <Link
-          className={styles.contribute}
-          to={submissionPath}
-          aria-current={contributeCurrent ? "page" : undefined}
-        >
-          {t("Contribute")}
-        </Link>
-        {user ? (
-          <details className={styles.account}>
-            <summary className={styles.accountSummary}>
-              <UserAvatar user={user} />
-              <span className={styles.accountName}>{user.name}</span>
-            </summary>
-            <div className={styles.accountMenu}>
-              <div className={styles.accountIdentity}>
-                <strong>{user.name}</strong>
-                <span className={styles.accountEmail}>{user.email}</span>
-              </div>
-              <Link
-                className={styles.accountLink}
-                to={localizedPath("/profile")}
-                aria-current={profileCurrent ? "page" : undefined}
-              >
-                {t("View profile")}
-              </Link>
-              <Link
-                className={styles.accountLink}
-                to={localizedPath("/submissions")}
-                aria-current={submissionsCurrent ? "page" : undefined}
-              >
-                {t("My submissions")}
-              </Link>
-              {pendingReviewCount !== null && (
-                <Link
-                  className={styles.accountLink}
-                  to={localizedPath("/review")}
-                  aria-current={reviewCurrent ? "page" : undefined}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  Review queue
-                  {pendingReviewCount > 0 && (
-                    <span className={styles.reviewPill}>
-                      {pendingReviewCount}
-                    </span>
-                  )}
-                </Link>
-              )}
-              <Form action="/logout" method="post">
-                <button className={styles.signOut} type="submit">
-                  {t("Sign out")}
-                </button>
-              </Form>
-            </div>
-          </details>
-        ) : (
-          <Link className={styles.signIn} to={loginPath}>
-            {t("Sign in")}
+      <header className={styles.header}>
+        <div className={styles.brand}>
+          <Link className={styles.logo} to={localizedPath("/")} aria-label={t("Kintra home")}>
+            <img src="/logo.svg" alt="Kintra" className={styles.logoImage} />
           </Link>
-        )}
-        <div className={styles.language} aria-label={t("Language")}>
-          {(["pt", "en"] as const).map((supportedLocale) => (
-            <Link
-              aria-current={locale === supportedLocale ? "true" : undefined}
-              key={supportedLocale}
-              to={localeSwitchPath(supportedLocale)}
-            >
-              {localeLabels[supportedLocale]}
-            </Link>
-          ))}
+          <p className={styles.tagline}>
+            {mode === "discovery"
+              ? t("Local communities and initiatives.")
+              : t("Explore Lisbon's social fabric.")}
+          </p>
         </div>
-      </nav>
 
-      <button
-        className={styles.menuButton}
-        type="button"
-        aria-expanded={menuOpen}
-        aria-controls={drawerId}
-        onClick={() => setMenuOpen(true)}
-      >
-        <span aria-hidden="true" className={styles.menuIcon}>
-          <i />
-          <i />
-        </span>
-        {t("Menu")}
-      </button>
-
-    </header>
-    {menuOpen && (
-      <div className={styles.mobileLayer}>
-        <button
-          className={styles.backdrop}
-          type="button"
-          aria-label={t("Dismiss mobile navigation")}
-          onClick={closeMenu}
-        />
-        <section
-          className={styles.drawer}
-          id={drawerId}
-          role="dialog"
-          aria-modal="true"
-          aria-label={t("Mobile navigation")}
-        >
-          <div className={styles.drawerHeader}>
-            <img
-              src="/logo.svg"
-              alt="Kintra"
-              className={styles.drawerLogoImage}
-            />
-            <button
-              className={styles.closeButton}
-              type="button"
-              aria-label={t("Close menu")}
-              onClick={closeMenu}
-            >
-              {t("Close")}
-            </button>
-          </div>
-
-          <nav className={styles.mobileNav} aria-label={t("Mobile menu")}>
-            <Link
-              to={localizedPath("/")}
-              aria-current={mapCurrent ? "page" : undefined}
-              onClick={closeMenu}
-            >
-              {t("Map")}
-            </Link>
-            <Link
-              to={localizedPath("/about")}
-              aria-current={aboutCurrent ? "page" : undefined}
-              onClick={closeMenu}
-            >
-              {t("About")}
-            </Link>
-            <Link
-              to={localizedPath("/saved")}
-              aria-current={routePath === "/saved" ? "page" : undefined}
-              onClick={closeMenu}
-            >
-              <Icon className={styles.icon} name="bookmark" />
-              {t("Saved")}
-            </Link>
-            <Link
-              className={styles.mobileContribute}
-              to={submissionPath}
-              aria-current={contributeCurrent ? "page" : undefined}
-              onClick={closeMenu}
-            >
-              {t("Contribute")}
-            </Link>
-          </nav>
-
-          <div className={styles.mobileAccount}>
-            {user ? (
-              <>
-                <div className={styles.mobileIdentity}>
-                  <UserAvatar user={user} />
-                  <div>
-                    <strong>{user.name}</strong>
-                    <span>{user.email}</span>
-                  </div>
+        <nav className={styles.desktopNav} aria-label={t("Main navigation")}>
+          <Link
+            className={styles.secondary}
+            to={localizedPath("/")}
+            aria-current={mapCurrent ? "page" : undefined}
+          >
+            {t("Map")}
+          </Link>
+          <Link
+            className={styles.secondary}
+            to={localizedPath("/about")}
+            aria-current={aboutCurrent ? "page" : undefined}
+          >
+            {t("About")}
+          </Link>
+          <Link
+            className={styles.saved}
+            to={localizedPath("/saved")}
+            aria-current={routePath === "/saved" ? "page" : undefined}
+          >
+            <Icon className={styles.icon} name="bookmark" />
+            {t("Saved")}
+          </Link>
+          <Link
+            className={styles.contribute}
+            to={submissionPath}
+            aria-current={contributeCurrent ? "page" : undefined}
+          >
+            {t("Contribute")}
+          </Link>
+          {user ? (
+            <details className={styles.account}>
+              <summary className={styles.accountSummary}>
+                <UserAvatar user={user} />
+                <span className={styles.accountName}>{user.name}</span>
+              </summary>
+              <div className={styles.accountMenu}>
+                <div className={styles.accountIdentity}>
+                  <strong>{user.name}</strong>
+                  <span className={styles.accountEmail}>{user.email}</span>
                 </div>
                 <Link
+                  className={styles.accountLink}
                   to={localizedPath("/profile")}
                   aria-current={profileCurrent ? "page" : undefined}
-                  onClick={closeMenu}
                 >
                   {t("View profile")}
                 </Link>
                 <Link
+                  className={styles.accountLink}
                   to={localizedPath("/submissions")}
                   aria-current={submissionsCurrent ? "page" : undefined}
-                  onClick={closeMenu}
                 >
                   {t("My submissions")}
                 </Link>
                 {pendingReviewCount !== null && (
                   <Link
+                    className={styles.accountLink}
                     to={localizedPath("/review")}
                     aria-current={reviewCurrent ? "page" : undefined}
-                    onClick={closeMenu}
                     style={{
                       display: "flex",
                       alignItems: "center",
@@ -309,44 +150,176 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
                   >
                     Review queue
                     {pendingReviewCount > 0 && (
-                      <span className={styles.reviewPill}>
-                        {pendingReviewCount}
-                      </span>
+                      <span className={styles.reviewPill}>{pendingReviewCount}</span>
                     )}
                   </Link>
                 )}
                 <Form action="/logout" method="post">
-                  <button type="submit">{t("Sign out")}</button>
+                  <button className={styles.signOut} type="submit">
+                    {t("Sign out")}
+                  </button>
                 </Form>
-              </>
-            ) : (
+              </div>
+            </details>
+          ) : (
+            <Link className={styles.signIn} to={loginPath}>
+              {t("Sign in")}
+            </Link>
+          )}
+          <div className={styles.language} aria-label={t("Language")}>
+            {(["pt", "en"] as const).map((supportedLocale) => (
               <Link
-                className={styles.mobileSignIn}
-                to={loginPath}
+                aria-current={locale === supportedLocale ? "true" : undefined}
+                key={supportedLocale}
+                to={localeSwitchPath(supportedLocale)}
+              >
+                {localeLabels[supportedLocale]}
+              </Link>
+            ))}
+          </div>
+        </nav>
+
+        <button
+          className={styles.menuButton}
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls={drawerId}
+          onClick={() => setMenuOpen(true)}
+        >
+          <span aria-hidden="true" className={styles.menuIcon}>
+            <i />
+            <i />
+          </span>
+          {t("Menu")}
+        </button>
+      </header>
+      {menuOpen && (
+        <div className={styles.mobileLayer}>
+          <button
+            className={styles.backdrop}
+            type="button"
+            aria-label={t("Dismiss mobile navigation")}
+            onClick={closeMenu}
+          />
+          <section
+            className={styles.drawer}
+            id={drawerId}
+            role="dialog"
+            aria-modal="true"
+            aria-label={t("Mobile navigation")}
+          >
+            <div className={styles.drawerHeader}>
+              <img src="/logo.svg" alt="Kintra" className={styles.drawerLogoImage} />
+              <button
+                className={styles.closeButton}
+                type="button"
+                aria-label={t("Close menu")}
                 onClick={closeMenu}
               >
-                {t("Sign in")}
-              </Link>
-            )}
-            <div className={styles.mobileLanguage}>
-              <span>{t("Language")}</span>
-              {(["pt", "en"] as const).map((supportedLocale) => (
-                <Link
-                  aria-current={
-                    locale === supportedLocale ? "true" : undefined
-                  }
-                  key={supportedLocale}
-                  to={localeSwitchPath(supportedLocale)}
-                  onClick={closeMenu}
-                >
-                  {localeLabels[supportedLocale]}
-                </Link>
-              ))}
+                {t("Close")}
+              </button>
             </div>
-          </div>
-        </section>
-      </div>
-    )}
+
+            <nav className={styles.mobileNav} aria-label={t("Mobile menu")}>
+              <Link
+                to={localizedPath("/")}
+                aria-current={mapCurrent ? "page" : undefined}
+                onClick={closeMenu}
+              >
+                {t("Map")}
+              </Link>
+              <Link
+                to={localizedPath("/about")}
+                aria-current={aboutCurrent ? "page" : undefined}
+                onClick={closeMenu}
+              >
+                {t("About")}
+              </Link>
+              <Link
+                to={localizedPath("/saved")}
+                aria-current={routePath === "/saved" ? "page" : undefined}
+                onClick={closeMenu}
+              >
+                <Icon className={styles.icon} name="bookmark" />
+                {t("Saved")}
+              </Link>
+              <Link
+                className={styles.mobileContribute}
+                to={submissionPath}
+                aria-current={contributeCurrent ? "page" : undefined}
+                onClick={closeMenu}
+              >
+                {t("Contribute")}
+              </Link>
+            </nav>
+
+            <div className={styles.mobileAccount}>
+              {user ? (
+                <>
+                  <div className={styles.mobileIdentity}>
+                    <UserAvatar user={user} />
+                    <div>
+                      <strong>{user.name}</strong>
+                      <span>{user.email}</span>
+                    </div>
+                  </div>
+                  <Link
+                    to={localizedPath("/profile")}
+                    aria-current={profileCurrent ? "page" : undefined}
+                    onClick={closeMenu}
+                  >
+                    {t("View profile")}
+                  </Link>
+                  <Link
+                    to={localizedPath("/submissions")}
+                    aria-current={submissionsCurrent ? "page" : undefined}
+                    onClick={closeMenu}
+                  >
+                    {t("My submissions")}
+                  </Link>
+                  {pendingReviewCount !== null && (
+                    <Link
+                      to={localizedPath("/review")}
+                      aria-current={reviewCurrent ? "page" : undefined}
+                      onClick={closeMenu}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                      }}
+                    >
+                      Review queue
+                      {pendingReviewCount > 0 && (
+                        <span className={styles.reviewPill}>{pendingReviewCount}</span>
+                      )}
+                    </Link>
+                  )}
+                  <Form action="/logout" method="post">
+                    <button type="submit">{t("Sign out")}</button>
+                  </Form>
+                </>
+              ) : (
+                <Link className={styles.mobileSignIn} to={loginPath} onClick={closeMenu}>
+                  {t("Sign in")}
+                </Link>
+              )}
+              <div className={styles.mobileLanguage}>
+                <span>{t("Language")}</span>
+                {(["pt", "en"] as const).map((supportedLocale) => (
+                  <Link
+                    aria-current={locale === supportedLocale ? "true" : undefined}
+                    key={supportedLocale}
+                    to={localeSwitchPath(supportedLocale)}
+                    onClick={closeMenu}
+                  >
+                    {localeLabels[supportedLocale]}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        </div>
+      )}
     </>
   );
 }

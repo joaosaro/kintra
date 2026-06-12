@@ -1,10 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import {
-  localizePath,
-  normalizeLocale,
-  type SupportedLocale,
-} from "~/lib/i18n";
+import { localizePath, normalizeLocale, type SupportedLocale } from "~/lib/i18n";
 
 export function useLocale(): SupportedLocale {
   const { i18n } = useTranslation();

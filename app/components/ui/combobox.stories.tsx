@@ -35,12 +35,7 @@ export const Multiple: Story = {
   render: (args) => {
     const [value, setValue] = useState<string[]>(["community"]);
     return (
-      <Combobox
-        {...args}
-        multiple
-        onChange={(next) => setValue(next as string[])}
-        value={value}
-      />
+      <Combobox {...args} multiple onChange={(next) => setValue(next as string[])} value={value} />
     );
   },
 };
@@ -49,12 +44,7 @@ export const CustomValues: Story = {
   render: (args) => {
     const [value, setValue] = useState<string[]>([]);
     return (
-      <Combobox
-        {...args}
-        multiple
-        onChange={(next) => setValue(next as string[])}
-        value={value}
-      />
+      <Combobox {...args} multiple onChange={(next) => setValue(next as string[])} value={value} />
     );
   },
 };

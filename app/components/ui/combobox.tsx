@@ -1,10 +1,4 @@
-import {
-  useId,
-  useMemo,
-  useState,
-  type FocusEvent,
-  type KeyboardEvent,
-} from "react";
+import { useId, useMemo, useState, type FocusEvent, type KeyboardEvent } from "react";
 
 import { Chip } from "./chip";
 import * as styles from "./combobox.css";
@@ -72,8 +66,7 @@ export function Combobox({
     customValue.length > 0 &&
     !selectedValues.includes(customValue) &&
     !options.some(
-      (option) =>
-        option.value.toLowerCase() === query || option.label.toLowerCase() === query,
+      (option) => option.value.toLowerCase() === query || option.label.toLowerCase() === query,
     );
   const visibleOptions: ComboboxOption[] = canCreate
     ? [...filteredOptions, { label: createLabel(customValue), value: customValue }]
@@ -157,10 +150,9 @@ export function Combobox({
               return (
                 <li key={`${option.value}-${isCustom ? "custom" : "option"}`} role="option">
                   <button
-                    className={[
-                      styles.option,
-                      isCustom ? styles.create : "",
-                    ].filter(Boolean).join(" ")}
+                    className={[styles.option, isCustom ? styles.create : ""]
+                      .filter(Boolean)
+                      .join(" ")}
                     data-highlighted={index === highlightedIndex}
                     onClick={() => select(option)}
                     onMouseEnter={() => setHighlightedIndex(index)}

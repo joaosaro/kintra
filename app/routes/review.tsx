@@ -18,26 +18,18 @@ export function meta() {
 
 export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
-  const { headers, supabase } = await requireCurator(
-    request,
-    localizePath(locale, "/review"),
-  );
+  const { headers, supabase } = await requireCurator(request, localizePath(locale, "/review"));
   const submissions = await listPendingSubmissions(supabase);
   const photoArrays = await Promise.all(
     submissions.map((s) => getSubmissionPhotos(supabase, s.id, true)),
   );
-  const photosBySubmission = Object.fromEntries(
-    submissions.map((s, i) => [s.id, photoArrays[i]]),
-  );
+  const photosBySubmission = Object.fromEntries(submissions.map((s, i) => [s.id, photoArrays[i]]));
   return data({ submissions, photosBySubmission }, { headers });
 }
 
 export async function action({ params, request }: Route.ActionArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
-  const { headers, supabase } = await requireCurator(
-    request,
-    localizePath(locale, "/review"),
-  );
+  const { headers, supabase } = await requireCurator(request, localizePath(locale, "/review"));
   const formData = await request.formData();
   const id = String(formData.get("id") ?? "");
   const intent = formData.get("intent");

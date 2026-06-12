@@ -7,15 +7,46 @@ import { useMapLibreMap } from "../hooks/use-maplibre-map";
 
 import type { OrganizationSummary } from "~/lib/organizations/types";
 
-export function DiscoveryMap({ organizations, selectedOrganization, onSelect, onCloseSelection, compact = false, mapCenter, mapZoom }: { organizations: OrganizationSummary[]; selectedOrganization: OrganizationSummary | null; onSelect: (slug: string) => void; onCloseSelection?: () => void; compact?: boolean; mapCenter?: [number, number]; mapZoom?: number }) {
+export function DiscoveryMap({
+  organizations,
+  selectedOrganization,
+  onSelect,
+  onCloseSelection,
+  compact = false,
+  mapCenter,
+  mapZoom,
+}: {
+  organizations: OrganizationSummary[];
+  selectedOrganization: OrganizationSummary | null;
+  onSelect: (slug: string) => void;
+  onCloseSelection?: () => void;
+  compact?: boolean;
+  mapCenter?: [number, number];
+  mapZoom?: number;
+}) {
   const { t } = useTranslation();
-  const { error, mapElementRef, isReady } = useMapLibreMap({ organizations, selectedSlug: selectedOrganization?.slug ?? null, onSelect, compact, mapCenter, mapZoom });
+  const { error, mapElementRef, isReady } = useMapLibreMap({
+    organizations,
+    selectedSlug: selectedOrganization?.slug ?? null,
+    onSelect,
+    compact,
+    mapCenter,
+    mapZoom,
+  });
 
   return (
     <section className={styles.section} aria-label={t("Map of Lisbon")}>
       <div className={styles.map} ref={mapElementRef} />
-      {!isReady && !error && <p className={styles.loading} role="status">{t("Loading map...")}</p>}
-      {error && <p className={styles.error} role="alert">{t("Map details could not be loaded.")}</p>}
+      {!isReady && !error && (
+        <p className={styles.loading} role="status">
+          {t("Loading map...")}
+        </p>
+      )}
+      {error && (
+        <p className={styles.error} role="alert">
+          {t("Map details could not be loaded.")}
+        </p>
+      )}
       {!compact && selectedOrganization && (
         <OrganizationPreview
           organization={selectedOrganization}

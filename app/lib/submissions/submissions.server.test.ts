@@ -194,18 +194,14 @@ describe("organization logos", () => {
 
     expect(errors).toEqual([]);
     expect(upload).toHaveBeenCalledWith(
-      expect.stringMatching(
-        /^user-id\/organization-id\/logo\/.+\.png$/,
-      ),
+      expect.stringMatching(/^user-id\/organization-id\/logo\/.+\.png$/),
       bytes,
       { contentType: "image/png", upsert: false },
     );
     expect(update).toHaveBeenCalledWith({
       logo_byte_size: bytes.byteLength,
       logo_mime_type: "image/png",
-      logo_object_path: expect.stringMatching(
-        /^user-id\/organization-id\/logo\/.+\.png$/,
-      ),
+      logo_object_path: expect.stringMatching(/^user-id\/organization-id\/logo\/.+\.png$/),
       logo_original_name: "logo.png",
     });
   });
@@ -235,23 +231,15 @@ describe("organization logos", () => {
       storage: { from: vi.fn(() => ({ remove, upload })) },
     };
 
-    await uploadOrganizationLogo(
-      supabase as never,
-      "user-id",
-      "organization-id",
-      file,
-      {
-        byteSize: 10,
-        mimeType: "image/png",
-        objectPath: "user-id/organization-id/logo/old.png",
-        originalName: "old.png",
-      },
-    );
+    await uploadOrganizationLogo(supabase as never, "user-id", "organization-id", file, {
+      byteSize: 10,
+      mimeType: "image/png",
+      objectPath: "user-id/organization-id/logo/old.png",
+      originalName: "old.png",
+    });
 
     expect(calls).toEqual(["upload", "update", "remove"]);
-    expect(remove).toHaveBeenCalledWith([
-      "user-id/organization-id/logo/old.png",
-    ]);
+    expect(remove).toHaveBeenCalledWith(["user-id/organization-id/logo/old.png"]);
   });
 
   it("creates a signed URL for stored logo metadata", async () => {
@@ -269,9 +257,7 @@ describe("organization logos", () => {
       originalName: "logo.png",
     };
 
-    await expect(
-      getSubmissionLogo(supabase as never, logo, true),
-    ).resolves.toEqual({
+    await expect(getSubmissionLogo(supabase as never, logo, true)).resolves.toEqual({
       ...logo,
       signedUrl: "https://example.test/signed-logo",
     });
@@ -299,11 +285,7 @@ describe("organization logos", () => {
       originalName: "logo.png",
     };
 
-    await removeOrganizationLogo(
-      supabase as never,
-      "organization-id",
-      logo,
-    );
+    await removeOrganizationLogo(supabase as never, "organization-id", logo);
 
     expect(calls).toEqual(["update", "remove"]);
     expect(remove).toHaveBeenCalledWith([logo.objectPath]);

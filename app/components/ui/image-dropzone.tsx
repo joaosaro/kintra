@@ -28,10 +28,7 @@ import {
 
 import * as styles from "./image-dropzone.css";
 
-import type {
-  SubmissionLogo,
-  SubmissionPhoto,
-} from "~/lib/submissions/types";
+import type { SubmissionLogo, SubmissionPhoto } from "~/lib/submissions/types";
 import type en from "~/locales/en";
 
 type TKey = keyof typeof en;
@@ -76,13 +73,7 @@ export function LogoDropzone({
     [previewUrl],
   );
 
-  const {
-    getInputProps,
-    getRootProps,
-    inputRef,
-    isDragAccept,
-    isDragReject,
-  } = useDropzone({
+  const { getInputProps, getRootProps, inputRef, isDragAccept, isDragReject } = useDropzone({
     accept: imageAccept,
     maxFiles: 1,
     maxSize: MAX_ORGANIZATION_LOGO_BYTES,
@@ -99,8 +90,7 @@ export function LogoDropzone({
     },
   });
 
-  const visibleUrl =
-    previewUrl ?? (!removeExisting ? existingLogo?.signedUrl : undefined);
+  const visibleUrl = previewUrl ?? (!removeExisting ? existingLogo?.signedUrl : undefined);
   const hasImage = Boolean(visibleUrl);
 
   return (
@@ -188,28 +178,15 @@ type PhotoItem =
     };
 
 function itemKey(item: PhotoItem) {
-  return item.kind === "existing"
-    ? `existing:${item.id}`
-    : `new:${item.token}`;
+  return item.kind === "existing" ? `existing:${item.id}` : `new:${item.token}`;
 }
 
-function SortablePhoto({
-  item,
-  onRemove,
-}: {
-  item: PhotoItem;
-  onRemove: () => void;
-}) {
+function SortablePhoto({ item, onRemove }: { item: PhotoItem; onRemove: () => void }) {
   const { t } = useTranslation();
   const key = itemKey(item);
-  const {
-    attributes,
-    isDragging,
-    listeners,
-    setNodeRef,
-    transform,
-    transition,
-  } = useSortable({ id: key });
+  const { attributes, isDragging, listeners, setNodeRef, transform, transition } = useSortable({
+    id: key,
+  });
 
   return (
     <div
@@ -244,11 +221,7 @@ function SortablePhoto({
   );
 }
 
-export function PhotoDropzone({
-  existingPhotos,
-}: {
-  existingPhotos: SubmissionPhoto[];
-}) {
+export function PhotoDropzone({ existingPhotos }: { existingPhotos: SubmissionPhoto[] }) {
   const { t } = useTranslation();
   const [items, setItems] = useState<PhotoItem[]>(() =>
     existingPhotos.map((photo) => ({
@@ -272,13 +245,7 @@ export function PhotoDropzone({
   );
   const atCapacity = items.length >= MAX_SUBMISSION_PHOTOS;
 
-  const {
-    getInputProps,
-    getRootProps,
-    inputRef,
-    isDragAccept,
-    isDragReject,
-  } = useDropzone({
+  const { getInputProps, getRootProps, inputRef, isDragAccept, isDragReject } = useDropzone({
     accept: imageAccept,
     disabled: atCapacity,
     maxSize: MAX_SUBMISSION_PHOTO_BYTES,
@@ -298,12 +265,8 @@ export function PhotoDropzone({
         };
       });
       setItems((current) => [...current, ...additions]);
-      setError(
-        files.length > remaining ? t("Choose no more than 3 photos.") : "",
-      );
-      setAnnouncement(
-        t("Added {{count}} photos", { count: additions.length }),
-      );
+      setError(files.length > remaining ? t("Choose no more than 3 photos.") : "");
+      setAnnouncement(t("Added {{count}} photos", { count: additions.length }));
     },
     onDropRejected: (rejections) => {
       setError(rejectionMessage(rejections, "Could not add these images."));
@@ -368,24 +331,10 @@ export function PhotoDropzone({
 
   return (
     <div className={styles.field}>
-      <input
-        type="hidden"
-        name="photoOrder"
-        value={JSON.stringify(order)}
-        readOnly
-      />
-      <input
-        type="hidden"
-        name="photoTokens"
-        value={JSON.stringify(tokens)}
-        readOnly
-      />
+      <input type="hidden" name="photoOrder" value={JSON.stringify(order)} readOnly />
+      <input type="hidden" name="photoTokens" value={JSON.stringify(tokens)} readOnly />
       {items.length > 0 && (
-        <DndContext
-          collisionDetection={closestCenter}
-          onDragEnd={handleDragEnd}
-          sensors={sensors}
-        >
+        <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd} sensors={sensors}>
           <SortableContext items={items.map(itemKey)}>
             <div className={styles.gallery}>
               {items.map((item) => (
@@ -424,9 +373,7 @@ export function PhotoDropzone({
           <span className={styles.promptStrong}>
             {atCapacity ? t("Photo limit reached") : t("Drop photos or browse")}
           </span>
-          <span>
-            {t("{{count}} of 3 photos selected", { count: items.length })}
-          </span>
+          <span>{t("{{count}} of 3 photos selected", { count: items.length })}</span>
         </span>
       </div>
       <p className={styles.hint}>

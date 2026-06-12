@@ -8,7 +8,10 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 export async function requireCurator(request: Request, returnPath: string) {
   const { headers, supabase } = createSupabaseServerClient(request);
-  const { data: { user }, error } = await supabase.auth.getUser();
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
 
   if (error || !user) {
     const search = new URLSearchParams({ next: returnPath });
@@ -32,7 +35,9 @@ export async function requireCurator(request: Request, returnPath: string) {
 }
 
 export async function isCurator(supabase: SupabaseClient): Promise<boolean> {
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   if (!user) return false;
   const { data } = await supabase
     .from("user_roles")

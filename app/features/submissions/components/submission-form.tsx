@@ -71,13 +71,7 @@ function CategoryCombobox({ initialSelected }: { initialSelected: string[] }) {
   );
 }
 
-function NeighborhoodCombobox({
-  city,
-  initialValue
-}: {
-  city: string;
-  initialValue: string;
-}) {
+function NeighborhoodCombobox({ city, initialValue }: { city: string; initialValue: string }) {
   const { t } = useTranslation();
   const [selected, setSelected] = useState(initialValue);
 
@@ -173,7 +167,7 @@ function LocationPickerMap({
       mapRef.current?.remove();
       mapRef.current = null;
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -230,11 +224,15 @@ function AddressAutocomplete({
 
   const search = (query: string) => {
     if (timerRef.current) clearTimeout(timerRef.current);
-    if (query.trim().length < 3) { setSuggestions([]); setOpen(false); return; }
+    if (query.trim().length < 3) {
+      setSuggestions([]);
+      setOpen(false);
+      return;
+    }
     timerRef.current = setTimeout(async () => {
       try {
         const res = await fetch(
-          `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=5`
+          `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=5`,
         );
         const data = await res.json();
         setSuggestions(data.features ?? []);
@@ -265,7 +263,10 @@ function AddressAutocomplete({
             value={address}
             placeholder={t("Search for a street or place...")}
             autoComplete="new-password"
-            onChange={(e) => { setAddress(e.target.value); search(e.target.value); }}
+            onChange={(e) => {
+              setAddress(e.target.value);
+              search(e.target.value);
+            }}
             onBlur={() => setTimeout(() => setOpen(false), 150)}
           />
           {open && suggestions.length > 0 && (
@@ -306,11 +307,7 @@ function AddressAutocomplete({
           />
         </label>
       </div>
-      <button
-        type="button"
-        className={styles.mapToggle}
-        onClick={() => setShowMap((v) => !v)}
-      >
+      <button type="button" className={styles.mapToggle} onClick={() => setShowMap((v) => !v)}>
         {showMap ? t("Hide map") : t("Pick on map")}
       </button>
       {showMap && (
@@ -319,7 +316,10 @@ function AddressAutocomplete({
           <LocationPickerMap
             lat={lat}
             lng={lng}
-            onChange={(newLat, newLng) => { setLat(newLat); setLng(newLng); }}
+            onChange={(newLat, newLng) => {
+              setLat(newLat);
+              setLng(newLng);
+            }}
           />
         </>
       )}
@@ -356,11 +356,11 @@ export function SubmissionForm({
       <main className={styles.main}>
         <header className={styles.intro}>
           <p className={styles.eyebrow}>{t("Community knowledge")}</p>
-          <h1 className={styles.title}>
-            {t("Submit a community group or initiative")}
-          </h1>
+          <h1 className={styles.title}>{t("Submit a community group or initiative")}</h1>
           <p className={styles.description}>
-            {t("Share what you know. Every submission is reviewed before it can affect Kintra's public listings.")}
+            {t(
+              "Share what you know. Every submission is reviewed before it can affect Kintra's public listings.",
+            )}
           </p>
         </header>
 
@@ -380,20 +380,13 @@ export function SubmissionForm({
                 <Field label={t("Name")} error={errors.name ? t(errors.name as TKey) : undefined}>
                   <TextInput name="name" defaultValue={values.name} />
                 </Field>
-                <LogoDropzone
-                  existingLogo={logo}
-                  organizationName={values.name}
-                />
+                <LogoDropzone existingLogo={logo} organizationName={values.name} />
               </div>
               <Field
                 label={t("Description")}
                 error={errors.description ? t(errors.description as TKey) : undefined}
               >
-                <TextArea
-                  name="description"
-                  rows={6}
-                  defaultValue={values.description}
-                />
+                <TextArea name="description" rows={6} defaultValue={values.description} />
               </Field>
               <div className={styles.fieldset}>
                 <span className={styles.fieldLabel}>{t("Category")}</span>
@@ -432,10 +425,7 @@ export function SubmissionForm({
               </Field>
               <div className={styles.fieldset}>
                 <span className={styles.fieldLabel}>{t("Neighborhood")}</span>
-                <NeighborhoodCombobox
-                  city={selectedCity}
-                  initialValue={values.neighborhood}
-                />
+                <NeighborhoodCombobox city={selectedCity} initialValue={values.neighborhood} />
                 <ErrorText>{errors.neighborhood}</ErrorText>
               </div>
               <AddressAutocomplete
@@ -469,15 +459,11 @@ export function SubmissionForm({
                     type="radio"
                     name="locationVisibility"
                     value="neighborhood_only"
-                    defaultChecked={
-                      values.locationVisibility === "neighborhood_only"
-                    }
+                    defaultChecked={values.locationVisibility === "neighborhood_only"}
                   />
                   {t("Neighborhood only")}
                 </label>
-                <ErrorText>
-                  {errors.locationVisibility ?? errors.location}
-                </ErrorText>
+                <ErrorText>{errors.locationVisibility ?? errors.location}</ErrorText>
               </fieldset>
             </div>
           </section>
@@ -495,11 +481,7 @@ export function SubmissionForm({
                 label={t("Contact email")}
                 error={errors.contactEmail ? t(errors.contactEmail as TKey) : undefined}
               >
-                <TextInput
-                  name="contactEmail"
-                  type="email"
-                  defaultValue={values.contactEmail}
-                />
+                <TextInput name="contactEmail" type="email" defaultValue={values.contactEmail} />
               </Field>
               <Field
                 label={t("Website")}
@@ -515,9 +497,7 @@ export function SubmissionForm({
               <Field
                 label={t("Your relationship to this group or initiative")}
                 error={
-                  errors.submitterRelationship
-                    ? t(errors.submitterRelationship as TKey)
-                    : undefined
+                  errors.submitterRelationship ? t(errors.submitterRelationship as TKey) : undefined
                 }
               >
                 <TextInput
@@ -567,12 +547,7 @@ export function SubmissionForm({
             <Button type="submit" name="intent" value="draft">
               {t("Save draft")}
             </Button>
-            <Button
-              type="submit"
-              name="intent"
-              value="submit"
-              variant="primary"
-            >
+            <Button type="submit" name="intent" value="submit" variant="primary">
               {t("Submit for review")}
             </Button>
             <Link to={localizedPath("/submissions")}>{t("Cancel")}</Link>

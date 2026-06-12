@@ -1,11 +1,6 @@
 import { redirect } from "react-router";
 
-import {
-  localeCookie,
-  localizePath,
-  normalizeLocale,
-  unlocalizePath,
-} from "~/lib/i18n";
+import { localeCookie, localizePath, normalizeLocale, unlocalizePath } from "~/lib/i18n";
 
 import type { Route } from "./+types/locale";
 

@@ -87,10 +87,7 @@ describe("PhotoDropzone", () => {
       />,
     );
 
-    expect(screen.getByDisplayValue(/"photo-1"/)).toHaveAttribute(
-      "name",
-      "photoOrder",
-    );
+    expect(screen.getByDisplayValue(/"photo-1"/)).toHaveAttribute("name", "photoOrder");
     fireEvent.click(screen.getByRole("button", { name: "Remove First.jpg" }));
     expect(screen.getByDisplayValue(/"photo-2"/)).not.toHaveValue(
       expect.stringContaining("photo-1"),

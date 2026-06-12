@@ -24,9 +24,10 @@ export function Field({ after, children, error, hint, label, required = false }:
   const generatedId = useId();
   const controlId = children.props.id ?? generatedId;
   const descriptionId = `${controlId}-description`;
-  const describedBy = [children.props["aria-describedby"], hint || error ? descriptionId : ""]
-    .filter(Boolean)
-    .join(" ") || undefined;
+  const describedBy =
+    [children.props["aria-describedby"], hint || error ? descriptionId : ""]
+      .filter(Boolean)
+      .join(" ") || undefined;
 
   const control = isValidElement(children)
     ? cloneElement(children, {
@@ -55,10 +56,7 @@ export function Field({ after, children, error, hint, label, required = false }:
 
 export function TextInput({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
   return (
-    <input
-      {...props}
-      className={[styles.control, className ?? ""].filter(Boolean).join(" ")}
-    />
+    <input {...props} className={[styles.control, className ?? ""].filter(Boolean).join(" ")} />
   );
 }
 
@@ -73,9 +71,6 @@ export function TextArea({ className, ...props }: TextareaHTMLAttributes<HTMLTex
 
 export function Select({ className, ...props }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <select
-      {...props}
-      className={[styles.control, className ?? ""].filter(Boolean).join(" ")}
-    />
+    <select {...props} className={[styles.control, className ?? ""].filter(Boolean).join(" ")} />
   );
 }

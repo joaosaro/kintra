@@ -62,7 +62,12 @@ export const row = style({
 globalStyle(`${row} h2`, { margin: "7px 0", fontSize: 23 });
 globalStyle(`${row} p`, { margin: 0, color: vars.color.muted });
 export const status = style({ color: vars.color.positive, fontSize: 13, fontWeight: 750 });
-export const rowActions = style({ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 9 });
+export const rowActions = style({
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  gap: 9,
+});
 globalStyle(`${rowActions} a, ${rowActions} button`, {
   minHeight: 40,
   display: "inline-flex",

@@ -36,9 +36,7 @@ describe("requireUser", () => {
     expect((response as Response).headers.get("Location")).toBe(
       "/pt/login?next=%2Fsubmissions%2Fnew",
     );
-    expect((response as Response).headers.get("Set-Cookie")).toBe(
-      "session=cleared",
-    );
+    expect((response as Response).headers.get("Set-Cookie")).toBe("session=cleared");
   });
 
   it("returns the verified user and request-bound client", async () => {
@@ -57,10 +55,7 @@ describe("requireUser", () => {
     });
 
     await expect(
-      requireUser(
-        new Request("https://kintra.example/submissions"),
-        "/submissions",
-      ),
+      requireUser(new Request("https://kintra.example/submissions"), "/submissions"),
     ).resolves.toMatchObject({ supabase, user });
   });
 });

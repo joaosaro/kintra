@@ -3,10 +3,7 @@ import { data } from "react-router";
 import { SubmissionDetail } from "~/features/submissions/components/submission-detail";
 import { requireUser } from "~/lib/auth/require-user.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
-import {
-  getSubmission,
-  getSubmissionPhotos,
-} from "~/lib/submissions/submissions.server";
+import { getSubmission, getSubmissionPhotos } from "~/lib/submissions/submissions.server";
 
 import type { Route } from "./+types/submissions.$id";
 

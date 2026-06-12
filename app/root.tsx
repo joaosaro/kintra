@@ -12,12 +12,7 @@ import {
 } from "react-router";
 
 import { isAppRole, toAuthUser } from "~/lib/auth/user";
-import {
-  createI18n,
-  normalizeLocale,
-  resolveRequestLocale,
-  translate,
-} from "~/lib/i18n";
+import { createI18n, normalizeLocale, resolveRequestLocale, translate } from "~/lib/i18n";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/root";
@@ -39,9 +34,7 @@ export const links: Route.LinksFunction = () => [
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
-  const rootData = useRouteLoaderData("root") as
-    | { locale: "en" | "pt" }
-    | undefined;
+  const rootData = useRouteLoaderData("root") as { locale: "en" | "pt" } | undefined;
   const locale = rootData?.locale ?? "pt";
 
   return (
@@ -69,18 +62,11 @@ export async function loader({ request }: Route.LoaderArgs) {
   } = await supabase.auth.getUser();
 
   if (error || !user) {
-    return data(
-      { locale: await resolveRequestLocale(request), user: null },
-      { headers },
-    );
+    return data({ locale: await resolveRequestLocale(request), user: null }, { headers });
   }
 
   const [{ data: roleRecord }, { data: profileRecord }] = await Promise.all([
-    supabase
-      .from("user_roles")
-      .select("role")
-      .eq("user_id", user.id)
-      .maybeSingle(),
+    supabase.from("user_roles").select("role").eq("user_id", user.id).maybeSingle(),
     supabase.from("profiles").select("locale").eq("id", user.id).maybeSingle(),
   ]);
   const role = isAppRole(roleRecord?.role) ? roleRecord.role : "member";
@@ -96,17 +82,11 @@ export async function loader({ request }: Route.LoaderArgs) {
     pendingReviewCount = count ?? 0;
   }
 
-  return data(
-    { locale, pendingReviewCount, user: toAuthUser(user, role, locale) },
-    { headers },
-  );
+  return data({ locale, pendingReviewCount, user: toAuthUser(user, role, locale) }, { headers });
 }
 
 export default function App({ loaderData }: Route.ComponentProps) {
-  const i18n = useMemo(
-    () => createI18n(loaderData.locale),
-    [loaderData.locale],
-  );
+  const i18n = useMemo(() => createI18n(loaderData.locale), [loaderData.locale]);
 
   useEffect(() => {
     try {
@@ -124,9 +104,7 @@ export default function App({ loaderData }: Route.ComponentProps) {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  const rootData = useRouteLoaderData("root") as
-    | { locale?: string }
-    | undefined;
+  const rootData = useRouteLoaderData("root") as { locale?: string } | undefined;
   const locale = normalizeLocale(rootData?.locale) ?? "pt";
   let message = translate(locale, "Oops!");
   let details = translate(locale, "An unexpected error occurred.");

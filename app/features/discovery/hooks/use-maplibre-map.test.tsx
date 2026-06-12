@@ -21,11 +21,7 @@ const maplibre = vi.hoisted(() => {
   const Map = vi.fn(function MapMock() {
     return mapInstance;
   });
-  const Marker = vi.fn(function MarkerMock({
-    element,
-  }: {
-    element: HTMLElement;
-  }) {
+  const Marker = vi.fn(function MarkerMock({ element }: { element: HTMLElement }) {
     const marker = {
       addTo: vi.fn(),
       element,
@@ -73,9 +69,7 @@ describe("useMapLibreMap", () => {
   });
 
   it("initializes the OpenFreeMap street style and removes map resources", async () => {
-    const { unmount } = render(
-      <Harness selectedSlug="rizoma-cooperative" />,
-    );
+    const { unmount } = render(<Harness selectedSlug="rizoma-cooperative" />);
 
     await screen.findByText("ready");
     expect(maplibre.Map).toHaveBeenCalledWith(
@@ -88,22 +82,13 @@ describe("useMapLibreMap", () => {
     expect(maplibre.markers).toHaveLength(organizationFixtures.length);
 
     unmount();
-    expect(
-      maplibre.markers.every(
-        (marker) => marker.remove.mock.calls.length === 1,
-      ),
-    ).toBe(true);
+    expect(maplibre.markers.every((marker) => marker.remove.mock.calls.length === 1)).toBe(true);
     expect(maplibre.mapInstance.remove).toHaveBeenCalledOnce();
   });
 
   it("forwards marker activation to the organization selection callback", async () => {
     const onSelect = vi.fn();
-    render(
-      <Harness
-        onSelect={onSelect}
-        selectedSlug="rizoma-cooperative"
-      />,
-    );
+    render(<Harness onSelect={onSelect} selectedSlug="rizoma-cooperative" />);
 
     await screen.findByText("ready");
     maplibre.markers[1].element.click();
@@ -112,9 +97,7 @@ describe("useMapLibreMap", () => {
   });
 
   it("updates marker selection without recreating the map", async () => {
-    const { rerender } = render(
-      <Harness selectedSlug="rizoma-cooperative" />,
-    );
+    const { rerender } = render(<Harness selectedSlug="rizoma-cooperative" />);
     await screen.findByText("ready");
 
     rerender(<Harness selectedSlug="bike-workshop" />);
@@ -125,9 +108,7 @@ describe("useMapLibreMap", () => {
 
     await waitFor(() => {
       expect(maplibre.Map).toHaveBeenCalledOnce();
-      expect(
-        maplibre.markers[selectedIndex].element.dataset.selected,
-      ).toBe("true");
+      expect(maplibre.markers[selectedIndex].element.dataset.selected).toBe("true");
       expect(maplibre.markers[0].element.dataset.selected).toBe("false");
     });
   });

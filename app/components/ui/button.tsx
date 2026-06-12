@@ -33,7 +33,9 @@ export function Button({
         styles.sizes[size],
         fullWidth ? styles.fullWidth : "",
         className ?? "",
-      ].filter(Boolean).join(" ")}
+      ]
+        .filter(Boolean)
+        .join(" ")}
       disabled={disabled || loading}
       type={type}
     >
@@ -53,10 +55,7 @@ export function IconButton({
   children: ReactNode;
 }) {
   return (
-    <Button
-      {...props}
-      className={[styles.iconOnly, className ?? ""].filter(Boolean).join(" ")}
-    >
+    <Button {...props} className={[styles.iconOnly, className ?? ""].filter(Boolean).join(" ")}>
       {children}
     </Button>
   );

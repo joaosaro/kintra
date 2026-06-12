@@ -127,18 +127,14 @@ describe("submission validation", () => {
     expect(
       validateLogoFile({ name: "logo.png", size: 2 * 1024 * 1024, type: "image/png" }),
     ).toEqual([]);
-    expect(
-      validateLogoFile({ name: "logo.jpg", size: 1, type: "image/jpeg" }),
-    ).toEqual([]);
-    expect(
-      validateLogoFile({ name: "logo.webp", size: 1, type: "image/webp" }),
-    ).toEqual([]);
+    expect(validateLogoFile({ name: "logo.jpg", size: 1, type: "image/jpeg" })).toEqual([]);
+    expect(validateLogoFile({ name: "logo.webp", size: 1, type: "image/webp" })).toEqual([]);
   });
 
   it("rejects unsupported or oversized logos", () => {
-    expect(
-      validateLogoFile({ name: "logo.svg", size: 1, type: "image/svg+xml" }),
-    ).toContain("logo.svg must be a JPEG, PNG, or WebP image.");
+    expect(validateLogoFile({ name: "logo.svg", size: 1, type: "image/svg+xml" })).toContain(
+      "logo.svg must be a JPEG, PNG, or WebP image.",
+    );
     expect(
       validateLogoFile({
         name: "large.png",

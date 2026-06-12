@@ -18,13 +18,8 @@ function SavedItem({ org }: { org: SavedOrganization }) {
 
   return (
     <div className={styles.item}>
-      <Link
-        to={localizedPath(`/organizations/${org.slug}`)}
-        className={styles.itemLink}
-      >
-        <p className={styles.itemCategory}>
-          {org.categories[0] ?? org.primaryCategory}
-        </p>
+      <Link to={localizedPath(`/organizations/${org.slug}`)} className={styles.itemLink}>
+        <p className={styles.itemCategory}>{org.categories[0] ?? org.primaryCategory}</p>
         <h2 className={styles.itemName}>{org.name}</h2>
         <p className={styles.itemMeta}>
           {org.neighborhood}, {org.city}
@@ -46,11 +41,7 @@ function SavedItem({ org }: { org: SavedOrganization }) {
   );
 }
 
-export function SavedPage({
-  organizations,
-}: {
-  organizations: SavedOrganization[];
-}) {
+export function SavedPage({ organizations }: { organizations: SavedOrganization[] }) {
   const { t } = useTranslation();
 
   return (
@@ -60,9 +51,7 @@ export function SavedPage({
         <p className={styles.eyebrow}>{t("Your saved organizations")}</p>
         <h1 className={styles.title}>{t("Saved")}</h1>
         {organizations.length === 0 ? (
-          <p className={styles.empty}>
-            {t("No saved organizations yet.")}
-          </p>
+          <p className={styles.empty}>{t("No saved organizations yet.")}</p>
         ) : (
           <ul className={styles.list} role="list">
             {organizations.map((org) => (

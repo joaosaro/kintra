@@ -3,10 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { getCategory } from "~/lib/organizations/fixtures";
 
-import type {
-  Map as MapLibreMap,
-  Marker as MapLibreMarker,
-} from "maplibre-gl";
+import type { Map as MapLibreMap, Marker as MapLibreMarker } from "maplibre-gl";
 import type { OrganizationSummary } from "~/lib/organizations/types";
 
 const OPENFREEMAP_STYLE = "https://tiles.openfreemap.org/styles/liberty";
@@ -16,10 +13,7 @@ type OrganizationMarker = {
   marker: MapLibreMarker;
 };
 
-function updateMarkerSelection(
-  element: HTMLButtonElement,
-  selected: boolean,
-) {
+function updateMarkerSelection(element: HTMLButtonElement, selected: boolean) {
   element.dataset.selected = String(selected);
   element.style.width = selected ? "26px" : "20px";
   element.style.height = selected ? "26px" : "20px";
@@ -103,7 +97,7 @@ export function useMapLibreMap({
       mapRef.current = null;
       setIsReady(false);
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [compact]);
 
   // Marker sync — adds/removes markers when filtered organizations change.
@@ -115,7 +109,9 @@ export function useMapLibreMap({
 
     const visibleSlugs = new Set(
       organizations
-        .filter((o): o is typeof o & { location: NonNullable<typeof o.location> } => o.location !== null)
+        .filter(
+          (o): o is typeof o & { location: NonNullable<typeof o.location> } => o.location !== null,
+        )
         .map((o) => o.slug),
     );
 
@@ -129,7 +125,9 @@ export function useMapLibreMap({
 
     // Add markers for newly visible orgs.
     organizations
-      .filter((o): o is typeof o & { location: NonNullable<typeof o.location> } => o.location !== null)
+      .filter(
+        (o): o is typeof o & { location: NonNullable<typeof o.location> } => o.location !== null,
+      )
       .forEach((organization) => {
         if (markersRef.current.has(organization.slug)) return;
 

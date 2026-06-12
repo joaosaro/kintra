@@ -19,7 +19,11 @@ export const shell = style({
   gridTemplateColumns: "minmax(420px,45vw) minmax(0,1fr)",
   overflow: "hidden",
   "@media": {
-    "screen and (max-width: 900px)": { gridTemplateColumns: "1fr", flex: "none", overflow: "visible" },
+    "screen and (max-width: 900px)": {
+      gridTemplateColumns: "1fr",
+      flex: "none",
+      overflow: "visible",
+    },
   },
 });
 export const paneWrapper = style({

@@ -16,8 +16,7 @@ export const organizationTestFixtures: OrganizationDetail[] = [
     neighborhood: "Arroios",
     city: "Lisbon",
     shortDescription: "Community kitchen and cooperative grocery.",
-    description:
-      "Community kitchen, cooperative grocery, and gatherings around sustainable food.",
+    description: "Community kitchen, cooperative grocery, and gatherings around sustainable food.",
     activityLabel: "Open now",
     hoursLabel: "Closes at 19:00",
     address: "Rua Leite de Vasconcelos 10A",

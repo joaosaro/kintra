@@ -75,12 +75,8 @@ describe("profile loader", () => {
 
     expect(response).toBeInstanceOf(Response);
     expect((response as Response).status).toBe(302);
-    expect((response as Response).headers.get("Location")).toBe(
-      "/pt/login?next=%2Fpt%2Fprofile",
-    );
-    expect((response as Response).headers.get("Set-Cookie")).toBe(
-      "session=cleared",
-    );
+    expect((response as Response).headers.get("Location")).toBe("/pt/login?next=%2Fpt%2Fprofile");
+    expect((response as Response).headers.get("Set-Cookie")).toBe("session=cleared");
   });
 
   it("loads the verified user's name, email, and role", async () => {
@@ -119,9 +115,7 @@ describe("profile loader", () => {
 
     expect(response).toBeInstanceOf(Response);
     expect((response as Response).status).toBe(500);
-    expect((response as Response).headers.get("Set-Cookie")).toBe(
-      "session=refreshed",
-    );
+    expect((response as Response).headers.get("Set-Cookie")).toBe("session=refreshed");
   });
 
   it("rejects an invalid application role", async () => {

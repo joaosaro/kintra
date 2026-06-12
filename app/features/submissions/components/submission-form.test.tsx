@@ -15,9 +15,7 @@ describe("SubmissionForm image fields", () => {
 
     render(<Stub initialEntries={["/submissions/new"]} />);
 
-    const about = screen
-      .getByRole("heading", { name: "About the group" })
-      .closest("section");
+    const about = screen.getByRole("heading", { name: "About the group" }).closest("section");
     expect(about).not.toBeNull();
     expect(within(about!).getByLabelText("Name")).toBeVisible();
     expect(within(about!).getByLabelText("Logo")).toBeInTheDocument();

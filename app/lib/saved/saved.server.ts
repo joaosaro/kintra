@@ -92,14 +92,16 @@ export async function listSavedOrganizations(
 ): Promise<Array<OrganizationSummary & { savedAt: string }>> {
   const { data, error } = await supabase
     .from("saved_organizations")
-    .select(`
+    .select(
+      `
       saved_at,
       organizations!inner(
         slug, name, primary_category, categories,
         neighborhood, city, short_description,
         latitude, longitude, status
       )
-    `)
+    `,
+    )
     .eq("user_id", userId)
     .eq("organizations.status", "approved")
     .order("saved_at", { ascending: false });

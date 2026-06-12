@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  getLogoFile,
-  getOrderedPhotoUpload,
-  getPhotoFiles,
-} from "./files";
+import { getLogoFile, getOrderedPhotoUpload, getPhotoFiles } from "./files";
 
 describe("getPhotoFiles", () => {
   it("accepts file entries from a different runtime realm", () => {
@@ -138,10 +134,7 @@ describe("getOrderedPhotoUpload", () => {
 
   it("rejects token and file count mismatches", () => {
     const formData = new FormData();
-    formData.append(
-      "photoOrder",
-      JSON.stringify([{ kind: "new", token: "new-1" }]),
-    );
+    formData.append("photoOrder", JSON.stringify([{ kind: "new", token: "new-1" }]));
     formData.append("photoTokens", JSON.stringify(["new-1"]));
 
     expect(getOrderedPhotoUpload(formData)).toEqual({

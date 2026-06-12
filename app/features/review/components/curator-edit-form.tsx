@@ -16,11 +16,7 @@ import { publicPositionStatuses } from "~/lib/organizations/types";
 import * as styles from "./curator-edit-form.css";
 
 import type { Map as MapLibreMap, Marker as MapLibreMarker } from "maplibre-gl";
-import type {
-  SubmissionLogo,
-  SubmissionPhoto,
-  SubmissionRecord,
-} from "~/lib/submissions/types";
+import type { SubmissionLogo, SubmissionPhoto, SubmissionRecord } from "~/lib/submissions/types";
 
 function CategoryCombobox({ initialSelected }: { initialSelected: string[] }) {
   const [selected, setSelected] = useState<string[]>(initialSelected);
@@ -139,7 +135,7 @@ function LocationPickerMap({
       mapRef.current?.remove();
       mapRef.current = null;
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -195,11 +191,15 @@ function AddressAutocomplete({
 
   const search = (query: string) => {
     if (timerRef.current) clearTimeout(timerRef.current);
-    if (query.trim().length < 3) { setSuggestions([]); setOpen(false); return; }
+    if (query.trim().length < 3) {
+      setSuggestions([]);
+      setOpen(false);
+      return;
+    }
     timerRef.current = setTimeout(async () => {
       try {
         const res = await fetch(
-          `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=5`
+          `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=5`,
         );
         const data = await res.json();
         setSuggestions(data.features ?? []);
@@ -229,7 +229,10 @@ function AddressAutocomplete({
             value={address}
             placeholder="Search for a street or place..."
             autoComplete="new-password"
-            onChange={(e) => { setAddress(e.target.value); search(e.target.value); }}
+            onChange={(e) => {
+              setAddress(e.target.value);
+              search(e.target.value);
+            }}
             onBlur={() => setTimeout(() => setOpen(false), 150)}
           />
           {open && suggestions.length > 0 && (
@@ -271,10 +274,7 @@ function AddressAutocomplete({
           />
         </Field>
       </div>
-      <Button
-        type="button"
-        onClick={() => setShowMap((v) => !v)}
-      >
+      <Button type="button" onClick={() => setShowMap((v) => !v)}>
         {showMap ? "Hide map" : "Pick on map"}
       </Button>
       {showMap && (
@@ -283,7 +283,10 @@ function AddressAutocomplete({
           <LocationPickerMap
             lat={lat}
             lng={lng}
-            onChange={(newLat, newLng) => { setLat(newLat); setLng(newLng); }}
+            onChange={(newLat, newLng) => {
+              setLat(newLat);
+              setLng(newLng);
+            }}
           />
         </>
       )}
@@ -338,11 +341,22 @@ export function CuratorEditForm({
                   type="text"
                   name="slug"
                   value={slug}
-                  onChange={(e) => setSlug(e.target.value.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, ""))}
+                  onChange={(e) =>
+                    setSlug(
+                      e.target.value
+                        .toLowerCase()
+                        .replace(/\s+/g, "-")
+                        .replace(/[^a-z0-9-]/g, ""),
+                    )
+                  }
                   placeholder="e.g. rizoma-cooperativa"
                 />
               </Field>
-              <Field label="Acronym" hint="Optional short name (e.g. CAIS, LxFactory)" error={errors.acronym}>
+              <Field
+                label="Acronym"
+                hint="Optional short name (e.g. CAIS, LxFactory)"
+                error={errors.acronym}
+              >
                 <TextInput
                   type="text"
                   name="acronym"
@@ -361,10 +375,7 @@ export function CuratorEditForm({
                 <Field label="Name" error={errors.name}>
                   <TextInput type="text" name="name" defaultValue={submission.name} />
                 </Field>
-                <LogoDropzone
-                  existingLogo={logo}
-                  organizationName={submission.name}
-                />
+                <LogoDropzone existingLogo={logo} organizationName={submission.name} />
               </div>
               <Field label="Description" error={errors.description}>
                 <TextArea name="description" rows={5} defaultValue={submission.description} />
@@ -391,7 +402,9 @@ export function CuratorEditForm({
                   onChange={(e) => setSelectedCity(e.target.value)}
                 >
                   {cities.map((c) => (
-                    <option key={c.key} value={c.key}>{c.label}</option>
+                    <option key={c.key} value={c.key}>
+                      {c.label}
+                    </option>
                   ))}
                 </Select>
               </Field>
@@ -427,19 +440,41 @@ export function CuratorEditForm({
             <h2 className={styles.sectionTitle}>Contact &amp; context</h2>
             <div className={styles.fields}>
               <Field label="Contact email" error={errors.contactEmail}>
-                <TextInput type="email" name="contactEmail" defaultValue={submission.contactEmail} />
+                <TextInput
+                  type="email"
+                  name="contactEmail"
+                  defaultValue={submission.contactEmail}
+                />
               </Field>
               <Field label="Website" error={errors.websiteUrl}>
-                <TextInput type="url" name="websiteUrl" defaultValue={submission.websiteUrl} placeholder="https://" />
+                <TextInput
+                  type="url"
+                  name="websiteUrl"
+                  defaultValue={submission.websiteUrl}
+                  placeholder="https://"
+                />
               </Field>
               <Field label="Submitter relationship" error={errors.submitterRelationship}>
-                <TextInput type="text" name="submitterRelationship" defaultValue={submission.submitterRelationship} />
+                <TextInput
+                  type="text"
+                  name="submitterRelationship"
+                  defaultValue={submission.submitterRelationship}
+                />
               </Field>
               <Field label="Source URL" error={errors.sourceUrl}>
-                <TextInput type="url" name="sourceUrl" defaultValue={submission.sourceUrl ?? ""} placeholder="https://" />
+                <TextInput
+                  type="url"
+                  name="sourceUrl"
+                  defaultValue={submission.sourceUrl ?? ""}
+                  placeholder="https://"
+                />
               </Field>
               <Field label="Supporting note" error={errors.evidence}>
-                <TextArea name="supportingNote" rows={4} defaultValue={submission.supportingNote ?? ""} />
+                <TextArea
+                  name="supportingNote"
+                  rows={4}
+                  defaultValue={submission.supportingNote ?? ""}
+                />
               </Field>
             </div>
           </section>
@@ -487,7 +522,9 @@ export function CuratorEditForm({
           </section>
 
           <div className={styles.actions}>
-            <Button type="submit" variant="primary">Save changes</Button>
+            <Button type="submit" variant="primary">
+              Save changes
+            </Button>
             <Link to={localizedPath(cancelPath)} className={styles.cancelLink}>
               {cancelPath === "/review" ? "Back to review" : "Back to profile"}
             </Link>

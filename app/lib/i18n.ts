@@ -28,14 +28,10 @@ const resources = {
   pt: { translation: pt },
 } as const;
 
-export function normalizeLocale(
-  value: string | null | undefined,
-): SupportedLocale | null {
+export function normalizeLocale(value: string | null | undefined): SupportedLocale | null {
   if (!value) return null;
   const [base] = value.trim().toLowerCase().split(/[-_]/);
-  return supportedLocales.includes(base as SupportedLocale)
-    ? (base as SupportedLocale)
-    : null;
+  return supportedLocales.includes(base as SupportedLocale) ? (base as SupportedLocale) : null;
 }
 
 export function localeFromPathname(pathname: string) {
@@ -67,10 +63,7 @@ function localeFromAcceptLanguage(value: string | null) {
   return null;
 }
 
-export async function resolveRequestLocale(
-  request: Request,
-  profileLocale?: string | null,
-) {
+export async function resolveRequestLocale(request: Request, profileLocale?: string | null) {
   return (
     localeFromPathname(new URL(request.url).pathname) ??
     normalizeLocale(await localeCookie.parse(request.headers.get("Cookie"))) ??
@@ -104,11 +97,7 @@ void i18next.use(initReactI18next).init({
   supportedLngs: [...supportedLocales],
 });
 
-export function translate(
-  locale: SupportedLocale,
-  key: keyof typeof en,
-  options?: TOptions,
-) {
+export function translate(locale: SupportedLocale, key: keyof typeof en, options?: TOptions) {
   return i18next.getFixedT(locale)(key, options);
 }
 

@@ -13,10 +13,8 @@ import type { Route } from "./+types/login";
 const errorMessages = {
   missing_oauth_code:
     "Google did not return the information needed to sign you in. Please try again.",
-  oauth_callback_failed:
-    "We could not complete your Google sign-in. Please try again.",
-  oauth_start_failed:
-    "Google sign-in is not available right now. Please try again later.",
+  oauth_callback_failed: "We could not complete your Google sign-in. Please try again.",
+  oauth_start_failed: "Google sign-in is not available right now. Please try again later.",
 } as const;
 
 export function meta({ loaderData }: Route.MetaArgs) {
@@ -46,10 +44,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     {
       errorMessage:
         errorCode in errorMessages
-          ? translate(
-              locale,
-              errorMessages[errorCode as keyof typeof errorMessages],
-            )
+          ? translate(locale, errorMessages[errorCode as keyof typeof errorMessages])
           : null,
       locale,
       next,
@@ -66,11 +61,7 @@ export default function Login({ loaderData }: Route.ComponentProps) {
   return (
     <main className={styles.page}>
       <section className={styles.card} aria-labelledby="login-title">
-        <Link
-          className={styles.logo}
-          to={localizedPath("/")}
-          aria-label={t("Kintra home")}
-        >
+        <Link className={styles.logo} to={localizedPath("/")} aria-label={t("Kintra home")}>
           <img src="/logo.svg" alt="Kintra" className={styles.logoImage} />
         </Link>
         <div className={styles.content}>
@@ -79,28 +70,21 @@ export default function Login({ loaderData }: Route.ComponentProps) {
             {t("Sign in to Kintra")}
           </h1>
           <p className={styles.description}>
-            {t(
-              "Use your Google account to save organizations and take part in local communities.",
-            )}
+            {t("Use your Google account to save organizations and take part in local communities.")}
           </p>
           {loaderData.errorMessage && (
             <p className={styles.error} role="alert">
               {loaderData.errorMessage}
             </p>
           )}
-          <a
-            className={styles.google}
-            href={`/auth/google?${search.toString()}`}
-          >
+          <a className={styles.google} href={`/auth/google?${search.toString()}`}>
             <span className={styles.googleMark} aria-hidden="true">
               G
             </span>
             {t("Continue with Google")}
           </a>
           <p className={styles.privacy}>
-            {t(
-              "Kintra receives your name, email, and profile photo from Google.",
-            )}
+            {t("Kintra receives your name, email, and profile photo from Google.")}
           </p>
           <Link className={styles.back} to={localizedPath("/")}>
             {t("Back to map")}

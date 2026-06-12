@@ -22,10 +22,12 @@ export function meta({ loaderData }: Route.MetaArgs) {
 
 export async function loader({ params, request }: Route.LoaderArgs) {
   const { supabase } = createSupabaseServerClient(request);
-  const [{ data: { user } }, organizations] = await Promise.all([
-    supabase.auth.getUser(),
-    listOrganizations(supabase),
-  ]);
+  const [
+    {
+      data: { user },
+    },
+    organizations,
+  ] = await Promise.all([supabase.auth.getUser(), listOrganizations(supabase)]);
   const savedSlugs = user ? await listSavedOrganizationSlugs(supabase, user.id) : [];
   return {
     locale: normalizeLocale(params.language) ?? "pt",

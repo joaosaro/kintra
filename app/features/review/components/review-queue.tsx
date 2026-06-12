@@ -60,10 +60,7 @@ function SubmissionCard({
           </div>
         </div>
         <div className={styles.actions}>
-          <Link
-            to={localizedPath(`/review/${submission.id}/edit`)}
-            className={styles.editBtn}
-          >
+          <Link to={localizedPath(`/review/${submission.id}/edit`)} className={styles.editBtn}>
             Edit
           </Link>
           <Form method="post">
@@ -87,7 +84,10 @@ function SubmissionCard({
         {field("Contact email", submission.contactEmail)}
         {field("Address", submission.address)}
         {field("Location privacy", submission.locationVisibility?.replaceAll("_", " "))}
-        {field("Coordinates", submission.latitude !== null ? `${submission.latitude}, ${submission.longitude}` : null)}
+        {field(
+          "Coordinates",
+          submission.latitude !== null ? `${submission.latitude}, ${submission.longitude}` : null,
+        )}
         {field("Relationship", submission.submitterRelationship)}
         {field("Source URL", submission.sourceUrl)}
         {field("Supporting note", submission.supportingNote)}
@@ -134,11 +134,7 @@ export function ReviewQueue({
         ) : (
           <div className={styles.list}>
             {submissions.map((s) => (
-              <SubmissionCard
-                key={s.id}
-                submission={s}
-                photos={photosBySubmission[s.id] ?? []}
-              />
+              <SubmissionCard key={s.id} submission={s} photos={photosBySubmission[s.id] ?? []} />
             ))}
           </div>
         )}

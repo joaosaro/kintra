@@ -34,7 +34,13 @@ describe("DiscoveryShell", () => {
     const Stub = createRoutesStub([
       {
         path: "/",
-        Component: () => <DiscoveryShell organizations={organizationTestFixtures} isAuthenticated={false} savedSlugs={[]} />,
+        Component: () => (
+          <DiscoveryShell
+            organizations={organizationTestFixtures}
+            isAuthenticated={false}
+            savedSlugs={[]}
+          />
+        ),
       },
     ]);
 
@@ -47,18 +53,14 @@ describe("DiscoveryShell", () => {
       name: "Organization results",
     });
     expect(within(results).getByText("Rizoma Cooperative")).toBeVisible();
-    expect(
-      within(results).queryByText("Bike Workshop"),
-    ).not.toBeInTheDocument();
+    expect(within(results).queryByText("Bike Workshop")).not.toBeInTheDocument();
 
     const selectButton = screen.getByRole("button", {
       name: "Show Rizoma Cooperative on map",
     });
     expect(selectButton).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(selectButton);
-    expect(screen.getByTestId("map-selection")).toHaveTextContent(
-      "Rizoma Cooperative",
-    );
+    expect(screen.getByTestId("map-selection")).toHaveTextContent("Rizoma Cooperative");
   });
 
   it("switches to the selected organization on the mobile map", () => {
@@ -88,13 +90,9 @@ describe("DiscoveryShell", () => {
     render(<Stub initialEntries={["/"]} />);
 
     expect(screen.queryByTestId("map-selection")).not.toBeInTheDocument();
-    fireEvent.click(
-      screen.getByRole("button", { name: "Show Bike Workshop on map" }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: "Show Bike Workshop on map" }));
 
-    expect(screen.getByTestId("map-selection")).toHaveTextContent(
-      "Bike Workshop",
-    );
+    expect(screen.getByTestId("map-selection")).toHaveTextContent("Bike Workshop");
   });
 
   it("provides named search, map, and results regions", () => {
@@ -102,22 +100,20 @@ describe("DiscoveryShell", () => {
       {
         path: "/",
         Component: () => (
-          <DiscoveryShell organizations={organizationTestFixtures} isAuthenticated={false} savedSlugs={[]} />
+          <DiscoveryShell
+            organizations={organizationTestFixtures}
+            isAuthenticated={false}
+            savedSlugs={[]}
+          />
         ),
       },
     ]);
 
     render(<Stub initialEntries={["/"]} />);
 
-    expect(
-      screen.getByRole("search", { name: "Discover organizations" }),
-    ).toBeVisible();
-    expect(
-      screen.getByRole("region", { name: "Map of Lisbon" }),
-    ).toBeVisible();
-    expect(
-      screen.getByRole("complementary", { name: "Organization results" }),
-    ).toBeVisible();
+    expect(screen.getByRole("search", { name: "Discover organizations" })).toBeVisible();
+    expect(screen.getByRole("region", { name: "Map of Lisbon" })).toBeVisible();
+    expect(screen.getByRole("complementary", { name: "Organization results" })).toBeVisible();
   });
 
   it("keeps profile navigation separate from map selection", () => {
@@ -136,18 +132,13 @@ describe("DiscoveryShell", () => {
 
     render(<Stub initialEntries={["/"]} />);
 
-    const bikeRow = screen
-      .getByRole("heading", { name: "Bike Workshop" })
-      .closest("article");
+    const bikeRow = screen.getByRole("heading", { name: "Bike Workshop" }).closest("article");
     expect(bikeRow).not.toBeNull();
 
     const profileLink = within(bikeRow as HTMLElement).getByRole("link", {
       name: "View profile",
     });
-    expect(profileLink).toHaveAttribute(
-      "href",
-      "/en/organizations/bike-workshop",
-    );
+    expect(profileLink).toHaveAttribute("href", "/en/organizations/bike-workshop");
     expect(
       within(bikeRow as HTMLElement).queryByRole("link", {
         name: "Bike Workshop",
@@ -164,11 +155,7 @@ describe("DiscoveryShell", () => {
       {
         path: "/",
         Component: () => (
-          <DiscoveryShell
-            organizations={organizations}
-            isAuthenticated={false}
-            savedSlugs={[]}
-          />
+          <DiscoveryShell organizations={organizations} isAuthenticated={false} savedSlugs={[]} />
         ),
       },
     ]);
@@ -185,9 +172,7 @@ describe("DiscoveryShell", () => {
         name: "Show Machine Cultural Association on map",
       }),
     ).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByTestId("map-selection")).toHaveTextContent(
-      "Machine Cultural Association",
-    );
+    expect(screen.getByTestId("map-selection")).toHaveTextContent("Machine Cultural Association");
   });
 
   it("clears the map organization card when it is closed", () => {
@@ -206,12 +191,8 @@ describe("DiscoveryShell", () => {
 
     render(<Stub initialEntries={["/"]} />);
 
-    expect(screen.getByTestId("map-selection")).toHaveTextContent(
-      "Rizoma Cooperative",
-    );
-    fireEvent.click(
-      screen.getByRole("button", { name: "Close organization card" }),
-    );
+    expect(screen.getByTestId("map-selection")).toHaveTextContent("Rizoma Cooperative");
+    fireEvent.click(screen.getByRole("button", { name: "Close organization card" }));
     expect(screen.getByTestId("map-selection")).toBeEmptyDOMElement();
   });
 });

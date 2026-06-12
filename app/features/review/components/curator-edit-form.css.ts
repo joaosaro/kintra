@@ -84,17 +84,20 @@ globalStyle(`${field} > label, ${field} > span`, {
   color: vars.color.muted,
 });
 
-globalStyle(`${field} input[type="text"], ${field} input[type="url"], ${field} input[type="email"], ${field} textarea`, {
-  display: "block",
-  width: "100%",
-  padding: "9px 12px",
-  border: `1px solid ${vars.color.line}`,
-  borderRadius: 6,
-  font: "inherit",
-  fontSize: 15,
-  background: "#fff",
-  boxSizing: "border-box",
-});
+globalStyle(
+  `${field} input[type="text"], ${field} input[type="url"], ${field} input[type="email"], ${field} textarea`,
+  {
+    display: "block",
+    width: "100%",
+    padding: "9px 12px",
+    border: `1px solid ${vars.color.line}`,
+    borderRadius: 6,
+    font: "inherit",
+    fontSize: 15,
+    background: "#fff",
+    boxSizing: "border-box",
+  },
+);
 
 export const slugRow = style({
   display: "grid",

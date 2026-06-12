@@ -11,17 +11,9 @@ import type { CategoryKey } from "~/lib/organizations/types";
 
 export const MAX_SUBMISSION_PHOTOS = 3;
 export const MAX_SUBMISSION_PHOTO_BYTES = 10 * 1024 * 1024;
-export const SUBMISSION_PHOTO_TYPES = [
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-] as const;
+export const SUBMISSION_PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 export const MAX_ORGANIZATION_LOGO_BYTES = 2 * 1024 * 1024;
-export const ORGANIZATION_LOGO_TYPES = [
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-] as const;
+export const ORGANIZATION_LOGO_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 
 export type SubmissionIntent = "draft" | "submit";
 export type SubmissionErrors = Partial<
@@ -40,8 +32,7 @@ type RawSubmissionForm = Record<
     | "supportingNote"
   >,
   string
-> &
-{
+> & {
   categories: string[];
   latitude: string;
   locationVisibility: string;
@@ -75,9 +66,7 @@ function isEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-export function normalizeSubmissionForm(
-  raw: RawSubmissionForm,
-): SubmissionFormValues {
+export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormValues {
   const validKeys = new Set<string>(categories.map((c) => c.key));
   const predefined = raw.categories.filter((k) => validKeys.has(k)) as CategoryKey[];
   const custom = raw.categories.filter((k) => !validKeys.has(k) && k.trim().length > 0);
@@ -145,17 +134,13 @@ export function validateSubmission(
   }
   if (
     values.latitude !== null &&
-    (!Number.isFinite(values.latitude) ||
-      values.latitude < -90 ||
-      values.latitude > 90)
+    (!Number.isFinite(values.latitude) || values.latitude < -90 || values.latitude > 90)
   ) {
     errors.latitude = "Latitude must be between -90 and 90.";
   }
   if (
     values.longitude !== null &&
-    (!Number.isFinite(values.longitude) ||
-      values.longitude < -180 ||
-      values.longitude > 180)
+    (!Number.isFinite(values.longitude) || values.longitude < -180 || values.longitude > 180)
   ) {
     errors.longitude = "Longitude must be between -180 and 180.";
   }

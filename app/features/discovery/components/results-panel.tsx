@@ -10,11 +10,7 @@ import { categories, getCategory } from "~/lib/organizations/fixtures";
 
 import * as styles from "./results-panel.css";
 
-import type {
-  CategoryKey,
-  LocationFilter,
-  OrganizationSummary,
-} from "~/lib/organizations/types";
+import type { CategoryKey, LocationFilter, OrganizationSummary } from "~/lib/organizations/types";
 
 function LocationFilterChip({
   locationFilter,
@@ -33,28 +29,23 @@ function LocationFilterChip({
     setSearch("");
   };
 
-  const neighborhoodsByCity = cities.reduce<Record<string, string[]>>(
-    (acc, city) => {
-      if (city.neighborhoods.length > 0) {
-        acc[city.key] = [...city.neighborhoods];
-      } else {
-        acc[city.key] = [
-          ...new Set(
-            allOrganizations
-              .filter((o) => o.city === city.key && o.neighborhood)
-              .map((o) => o.neighborhood),
-          ),
-        ].sort();
-      }
-      return acc;
-    },
-    {},
-  );
+  const neighborhoodsByCity = cities.reduce<Record<string, string[]>>((acc, city) => {
+    if (city.neighborhoods.length > 0) {
+      acc[city.key] = [...city.neighborhoods];
+    } else {
+      acc[city.key] = [
+        ...new Set(
+          allOrganizations
+            .filter((o) => o.city === city.key && o.neighborhood)
+            .map((o) => o.neighborhood),
+        ),
+      ].sort();
+    }
+    return acc;
+  }, {});
 
   const searchLower = search.toLowerCase();
-  const matchingCities = cities.filter((c) =>
-    t(c.label).toLowerCase().includes(searchLower),
-  );
+  const matchingCities = cities.filter((c) => t(c.label).toLowerCase().includes(searchLower));
   const matchingGroups = cities
     .map((c) => ({
       city: c,
@@ -63,9 +54,7 @@ function LocationFilterChip({
       ),
     }))
     .filter(
-      (g) =>
-        g.neighborhoods.length > 0 ||
-        matchingCities.some((mc) => mc.key === g.city.key),
+      (g) => g.neighborhoods.length > 0 || matchingCities.some((mc) => mc.key === g.city.key),
     );
 
   const cityObj = cities.find((c) => c.key === locationFilter.city);
@@ -154,8 +143,7 @@ function CategoryFilterChip({
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
-  const selectedCat =
-    category !== "all" ? categories.find((c) => c.key === category) : null;
+  const selectedCat = category !== "all" ? categories.find((c) => c.key === category) : null;
   const filtered = categories.filter((c) =>
     t(c.label).toLowerCase().includes(search.toLowerCase()),
   );
@@ -181,11 +169,7 @@ function CategoryFilterChip({
           {t(selectedCat.label)} ×
         </button>
       ) : (
-        <button
-          type="button"
-          className={styles.filterChip}
-          onClick={() => setOpen((v) => !v)}
-        >
+        <button type="button" className={styles.filterChip} onClick={() => setOpen((v) => !v)}>
           {t("Category")} ▾
         </button>
       )}
@@ -301,11 +285,7 @@ export function ResultsPanel({
   const localizedPath = useLocalizedPath();
   return (
     <aside className={styles.panel} aria-label={t("Organization results")}>
-      <form
-        className={styles.search}
-        role="search"
-        aria-label={t("Discover organizations")}
-      >
+      <form className={styles.search} role="search" aria-label={t("Discover organizations")}>
         <input
           type="search"
           aria-label={t("Search organizations")}
@@ -320,19 +300,13 @@ export function ResultsPanel({
           allOrganizations={allOrganizations}
           onLocationChange={onLocationChange}
         />
-        <CategoryFilterChip
-          category={category}
-          onCategoryChange={onCategoryChange}
-        />
+        <CategoryFilterChip category={category} onCategoryChange={onCategoryChange} />
       </div>
       <div className={styles.meta}>
         <strong>
-          {t(
-            organizations.length === 1
-              ? "{{count}} result"
-              : "{{count}} results",
-            { count: organizations.length },
-          )}
+          {t(organizations.length === 1 ? "{{count}} result" : "{{count}} results", {
+            count: organizations.length,
+          })}
         </strong>
       </div>
       <div className={styles.list}>
@@ -341,10 +315,7 @@ export function ResultsPanel({
             <Icon name="search" />
             <p>{t("No organizations found here yet.")}</p>
             {isAuthenticated ? (
-              <Link
-                to={localizedPath("/submissions/new")}
-                className={styles.emptyAction}
-              >
+              <Link to={localizedPath("/submissions/new")} className={styles.emptyAction}>
                 {t("Add your organization")}
               </Link>
             ) : (
@@ -356,9 +327,7 @@ export function ResultsPanel({
         ) : (
           organizations.map((organization) => {
             const color = getCategory(organization.primaryCategory);
-            const isSelected =
-              Boolean(organization.location) &&
-              selectedSlug === organization.slug;
+            const isSelected = Boolean(organization.location) && selectedSlug === organization.slug;
             return (
               <article
                 className={`${styles.row} ${isSelected ? styles.rowSelected : ""}`}

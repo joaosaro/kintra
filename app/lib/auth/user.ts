@@ -14,10 +14,7 @@ export type AuthUser = {
   role: AppRole;
 };
 
-function getStringMetadata(
-  metadata: User["user_metadata"],
-  key: string,
-) {
+function getStringMetadata(metadata: User["user_metadata"], key: string) {
   const value = metadata[key];
   return typeof value === "string" && value.trim() ? value : null;
 }

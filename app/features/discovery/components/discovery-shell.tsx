@@ -10,16 +10,10 @@ import { DiscoveryMap } from "./discovery-map";
 import * as styles from "./discovery-shell.css";
 import { ResultsPanel } from "./results-panel";
 
-import type {
-  CategoryKey,
-  LocationFilter,
-  OrganizationSummary,
-} from "~/lib/organizations/types";
+import type { CategoryKey, LocationFilter, OrganizationSummary } from "~/lib/organizations/types";
 
 function getFirstMappableSlug(organizations: OrganizationSummary[]) {
-  return (
-    organizations.find((organization) => organization.location)?.slug ?? null
-  );
+  return organizations.find((organization) => organization.location)?.slug ?? null;
 }
 
 export function DiscoveryShell({
@@ -50,8 +44,7 @@ export function DiscoveryShell({
         organization.city === locationFilter.city &&
         (locationFilter.type !== "neighborhood" ||
           organization.neighborhood === locationFilter.neighborhood);
-      const categoryMatches =
-        category === "all" || organization.primaryCategory === category;
+      const categoryMatches = category === "all" || organization.primaryCategory === category;
       const text = [
         organization.name,
         organization.neighborhood,
@@ -60,11 +53,7 @@ export function DiscoveryShell({
       ]
         .join(" ")
         .toLowerCase();
-      return (
-        locationMatches &&
-        categoryMatches &&
-        (!normalized || text.includes(normalized))
-      );
+      return locationMatches && categoryMatches && (!normalized || text.includes(normalized));
     });
   }, [category, locationFilter, organizations, query]);
 
@@ -73,18 +62,12 @@ export function DiscoveryShell({
   }, [locationFilter.city]);
 
   useEffect(() => {
-    if (
-      selectedSlug !== null &&
-      !filtered.some((item) => item.slug === selectedSlug)
-    )
+    if (selectedSlug !== null && !filtered.some((item) => item.slug === selectedSlug))
       setSelectedSlug(getFirstMappableSlug(filtered));
   }, [filtered, selectedSlug]);
 
-  const selected =
-    organizations.find((item) => item.slug === selectedSlug) ?? null;
-  const cityConfig = getCity(
-    locationFilter.city as Parameters<typeof getCity>[0],
-  );
+  const selected = organizations.find((item) => item.slug === selectedSlug) ?? null;
+  const cityConfig = getCity(locationFilter.city as Parameters<typeof getCity>[0]);
   const shouldMountMap = hydrated && (!isMobileViewport || view === "map");
 
   function handleLocationChange(next: LocationFilter) {
@@ -107,9 +90,7 @@ export function DiscoveryShell({
       <div className={styles.shell}>
         <div
           className={
-            view === "map"
-              ? `${styles.paneWrapper} ${styles.mobileHidden}`
-              : styles.paneWrapper
+            view === "map" ? `${styles.paneWrapper} ${styles.mobileHidden}` : styles.paneWrapper
           }
         >
           <ResultsPanel
@@ -129,9 +110,7 @@ export function DiscoveryShell({
         </div>
         <div
           className={
-            view === "list"
-              ? `${styles.paneWrapper} ${styles.mobileHidden}`
-              : styles.paneWrapper
+            view === "list" ? `${styles.paneWrapper} ${styles.mobileHidden}` : styles.paneWrapper
           }
         >
           {shouldMountMap && (

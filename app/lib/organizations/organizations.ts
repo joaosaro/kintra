@@ -60,10 +60,7 @@ function mapSummary(row: DatabaseRow): OrganizationSummary {
   };
 }
 
-function mapDetail(
-  row: DatabaseRow,
-  logoUrl: string | null = null,
-): OrganizationDetail {
+function mapDetail(row: DatabaseRow, logoUrl: string | null = null): OrganizationDetail {
   return {
     ...mapSummary(row),
     logoUrl,
@@ -79,16 +76,11 @@ function mapDetail(
     phone: String(row.phone ?? ""),
     tags: (row.tags as string[]) ?? [],
     quote: String(row.quote ?? ""),
-    publicPositionStatus:
-      (row.public_position_status as PublicPositionStatus) ?? "unknown",
-    publicPositionText: row.public_position_text
-      ? String(row.public_position_text)
-      : null,
+    publicPositionStatus: (row.public_position_status as PublicPositionStatus) ?? "unknown",
+    publicPositionText: row.public_position_text ? String(row.public_position_text) : null,
     activities: (row.activities as OrganizationDetail["activities"]) ?? [],
-    supportOptions:
-      (row.support_options as OrganizationDetail["supportOptions"]) ?? [],
-    recommendations:
-      (row.recommendations as OrganizationDetail["recommendations"]) ?? [],
+    supportOptions: (row.support_options as OrganizationDetail["supportOptions"]) ?? [],
+    recommendations: (row.recommendations as OrganizationDetail["recommendations"]) ?? [],
   };
 }
 
@@ -134,9 +126,7 @@ export async function getOrganizationBySlug(
   if (!data) return null;
 
   const row = data as DatabaseRow;
-  const objectPath = row.logo_object_path
-    ? String(row.logo_object_path)
-    : null;
+  const objectPath = row.logo_object_path ? String(row.logo_object_path) : null;
   if (!objectPath) return mapDetail(row);
 
   const { data: signed, error: signedError } = await supabase.storage

@@ -8,9 +8,7 @@ function isUploadedFile(value: FormDataEntryValue): value is File {
   );
 }
 
-export type PhotoOrderEntry =
-  | { kind: "existing"; id: string }
-  | { kind: "new"; token: string };
+export type PhotoOrderEntry = { kind: "existing"; id: string } | { kind: "new"; token: string };
 
 export type OrderedPhotoUploadData = {
   filesByToken: Map<string, File>;
@@ -31,9 +29,7 @@ function parseJsonArray(value: FormDataEntryValue | null) {
   }
 }
 
-export function getOrderedPhotoUpload(
-  formData: FormData,
-): OrderedPhotoUploadResult {
+export function getOrderedPhotoUpload(formData: FormData): OrderedPhotoUploadResult {
   const rawOrder = parseJsonArray(formData.get("photoOrder"));
   const rawTokens = parseJsonArray(formData.get("photoTokens"));
   if (!rawOrder || !rawTokens) {
@@ -50,19 +46,10 @@ export function getOrderedPhotoUpload(
   const existingIds = new Set<string>();
   const newTokens = new Set<string>();
   for (const entry of rawOrder) {
-    if (
-      typeof entry !== "object" ||
-      entry === null ||
-      !("kind" in entry)
-    ) {
+    if (typeof entry !== "object" || entry === null || !("kind" in entry)) {
       return { data: null, error: "The photo selection could not be read." };
     }
-    if (
-      entry.kind === "existing" &&
-      "id" in entry &&
-      typeof entry.id === "string" &&
-      entry.id
-    ) {
+    if (entry.kind === "existing" && "id" in entry && typeof entry.id === "string" && entry.id) {
       if (existingIds.has(entry.id)) {
         return { data: null, error: "The photo selection contains duplicates." };
       }
