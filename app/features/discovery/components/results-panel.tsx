@@ -353,8 +353,14 @@ export function ResultsPanel({
         ) : (
           organizations.map((organization) => {
             const color = getCategory(organization.primaryCategory);
+            const isSelected =
+              Boolean(organization.location) &&
+              selectedSlug === organization.slug;
             return (
-              <article className={styles.row} key={organization.slug}>
+              <article
+                className={`${styles.row} ${isSelected ? styles.rowSelected : ""}`}
+                key={organization.slug}
+              >
                 {organization.location && (
                   <button
                     className={styles.select}
@@ -369,17 +375,28 @@ export function ResultsPanel({
                 <CategoryMark category={organization.primaryCategory} />
                 <div className={styles.copy}>
                   <div className={styles.heading}>
-                    <Link
-                      to={localizedPath(`/organizations/${organization.slug}`)}
-                    >
-                      {organization.name}
-                    </Link>
+                    <h2>{organization.name}</h2>
                     <span>{organization.neighborhood}</span>
                   </div>
                   <p className={styles.category} style={{ color: color.text }}>
                     {organization.categories.join(" / ")}
                   </p>
                   <p>{organization.shortDescription}</p>
+                  <div className={styles.rowActions}>
+                    {organization.location && (
+                      <span className={styles.mapAction}>
+                        <Icon name="map-pin" />
+                        {t("Show on map")}
+                      </span>
+                    )}
+                    <Link
+                      className={styles.profileLink}
+                      to={localizedPath(`/organizations/${organization.slug}`)}
+                    >
+                      {t("View profile")}
+                      <Icon name="arrow-right" />
+                    </Link>
+                  </div>
                 </div>
                 <SaveButton
                   slug={organization.slug}

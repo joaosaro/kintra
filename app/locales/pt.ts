@@ -155,6 +155,7 @@ const pt = {
   "Search places, initiatives...": "Pesquisar espaços, iniciativas...",
   "Select {{name}}": "Selecionar {{name}}",
   "Show {{name}} on map": "Mostrar {{name}} no mapa",
+  "Show on map": "Mostrar no mapa",
   "Share": "Partilhar",
   "Share a community group or initiative that should be considered for Kintra.": "Partilha um grupo ou iniciativa comunitária que deva ser considerado para a Kintra.",
   "Share what you know. Every submission is reviewed before it can affect Kintra's public listings.": "Partilha o que sabes. Todas as contribuições são revistas antes de poderem aparecer na Kintra.",

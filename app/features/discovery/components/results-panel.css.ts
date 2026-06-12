@@ -152,8 +152,24 @@ export const row = style({
   display: "grid",
   gridTemplateColumns: "auto minmax(0,1fr) auto",
   gap: 18,
-  padding: "20px 0",
+  padding: "20px 10px",
+  margin: "0 -10px",
   borderBottom: `1px solid ${vars.color.line}`,
+  transition: "background 140ms ease",
+});
+
+export const rowSelected = style({
+  background: vars.color.positiveSoft,
+  selectors: {
+    "&::before": {
+      content: "",
+      position: "absolute",
+      inset: "12px auto 12px 0",
+      width: 3,
+      borderRadius: vars.radius.round,
+      background: vars.color.positive,
+    },
+  },
 });
 
 export const select = style({
@@ -163,6 +179,14 @@ export const select = style({
   border: 0,
   background: "transparent",
   fontSize: 0,
+  cursor: "pointer",
+  selectors: {
+    "&:hover": { background: "rgba(62, 124, 56, 0.045)" },
+    "&:focus-visible": {
+      outline: `2px solid ${vars.color.positive}`,
+      outlineOffset: -3,
+    },
+  },
 });
 
 export const copy = style({
@@ -171,7 +195,7 @@ export const copy = style({
   minWidth: 0,
   pointerEvents: "none",
 });
-globalStyle(`${copy} a`, { pointerEvents: "auto", fontWeight: 750 });
+globalStyle(`${copy} a`, { pointerEvents: "auto" });
 globalStyle(`${copy} p`, { margin: "4px 0 0", lineHeight: 1.4 });
 
 export const heading = style({
@@ -185,9 +209,44 @@ export const heading = style({
     },
   },
 });
+globalStyle(`${heading} h2`, {
+  margin: 0,
+  fontSize: 16,
+  lineHeight: 1.3,
+  fontWeight: 750,
+});
 globalStyle(`${heading} span`, { color: vars.color.muted, fontSize: 14 });
 
 export const category = style({ fontWeight: 700 });
+
+export const rowActions = style({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: 14,
+  marginTop: 12,
+});
+
+export const mapAction = style({
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 5,
+  color: vars.color.positive,
+  fontSize: 12,
+  fontWeight: 700,
+});
+globalStyle(`${mapAction} svg`, { width: 14, height: 14 });
+
+export const profileLink = style({
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 4,
+  color: vars.color.ink,
+  fontSize: 13,
+  fontWeight: 750,
+  textUnderlineOffset: 3,
+});
+globalStyle(`${profileLink} svg`, { width: 14, height: 14 });
 
 export const save = style({
   position: "relative",

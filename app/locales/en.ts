@@ -156,6 +156,7 @@ const en = {
   "Search places, initiatives...": "Search places, initiatives...",
   "Select {{name}}": "Select {{name}}",
   "Show {{name}} on map": "Show {{name}} on map",
+  "Show on map": "Show on map",
   "Share": "Share",
   "Share a community group or initiative that should be considered for Kintra.": "Share a community group or initiative that should be considered for Kintra.",
   "Share what you know. Every submission is reviewed before it can affect Kintra's public listings.": "Share what you know. Every submission is reviewed before it can affect Kintra's public listings.",

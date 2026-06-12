@@ -13,6 +13,12 @@ import { DiscoveryMap } from "./discovery-map";
 import * as styles from "./discovery-shell.css";
 import { ResultsPanel } from "./results-panel";
 
+function getFirstMappableSlug(organizations: OrganizationSummary[]) {
+  return (
+    organizations.find((organization) => organization.location)?.slug ?? null
+  );
+}
+
 export function DiscoveryShell({
   organizations,
   isAuthenticated,
@@ -60,7 +66,7 @@ export function DiscoveryShell({
   }, [category, locationFilter, organizations, query]);
 
   useEffect(() => {
-    setSelectedSlug(filtered[0]?.slug ?? null);
+    setSelectedSlug(getFirstMappableSlug(filtered));
   }, [locationFilter.city]);
 
   useEffect(() => {
@@ -68,7 +74,7 @@ export function DiscoveryShell({
       selectedSlug !== null &&
       !filtered.some((item) => item.slug === selectedSlug)
     )
-      setSelectedSlug(filtered[0]?.slug ?? null);
+      setSelectedSlug(getFirstMappableSlug(filtered));
   }, [filtered, selectedSlug]);
 
   const selected =

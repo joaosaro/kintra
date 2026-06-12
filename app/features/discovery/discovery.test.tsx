@@ -154,6 +154,41 @@ describe("DiscoveryShell", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("selects the first result that can be shown on the map", () => {
+    const organizations = [
+      { ...organizationTestFixtures[0], location: null },
+      organizationTestFixtures[1],
+    ];
+    const Stub = createRoutesStub([
+      {
+        path: "/",
+        Component: () => (
+          <DiscoveryShell
+            organizations={organizations}
+            isAuthenticated={false}
+            savedSlugs={[]}
+          />
+        ),
+      },
+    ]);
+
+    render(<Stub initialEntries={["/"]} />);
+
+    expect(
+      screen.queryByRole("button", {
+        name: "Show Rizoma Cooperative on map",
+      }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", {
+        name: "Show Machine Cultural Association on map",
+      }),
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByTestId("map-selection")).toHaveTextContent(
+      "Machine Cultural Association",
+    );
+  });
+
   it("clears the map organization card when it is closed", () => {
     const Stub = createRoutesStub([
       {
