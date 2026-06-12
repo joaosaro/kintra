@@ -7,13 +7,15 @@ import {
   getCuratorSubmission,
   getSubmissionLogo,
   getSubmissionPhotos,
+  reconcileSubmissionPhotos,
   removeOrganizationLogo,
-  removeSubmissionPhotos,
   updateCuratorOrganization,
   uploadOrganizationLogo,
-  uploadSubmissionPhotos,
 } from "~/lib/submissions/submissions.server";
-import { getLogoFile, getPhotoFiles } from "~/lib/submissions/files";
+import {
+  getLogoFile,
+  getOrderedPhotoUpload,
+} from "~/lib/submissions/files";
 import { submissionFormFromFormData } from "~/lib/submissions/validation";
 import { publicPositionStatuses } from "~/lib/organizations/types";
 import type { PublicPositionStatus } from "~/lib/organizations/types";
@@ -44,6 +46,13 @@ export async function action({ params, request }: Route.ActionArgs) {
   const redirectPath = localizePath(locale, `/review/${params.id}/edit`);
   const { headers, supabase, user } = await requireCurator(request, redirectPath);
   const formData = await request.formData();
+  const orderedPhotos = getOrderedPhotoUpload(formData);
+  if (orderedPhotos.error || !orderedPhotos.data) {
+    return data(
+      { errors: { form: orderedPhotos.error }, values: undefined },
+      { headers, status: 400 },
+    );
+  }
 
   const values = submissionFormFromFormData(formData);
   const slug = String(formData.get("slug") ?? "").trim().toLowerCase() || null;
@@ -91,19 +100,12 @@ export async function action({ params, request }: Route.ActionArgs) {
       await removeOrganizationLogo(supabase, submission.id, submission.logo);
     }
 
-    const removePhotoIds = formData
-      .getAll("removePhoto")
-      .map(String)
-      .filter(Boolean);
-    await removeSubmissionPhotos(supabase, submission.id, removePhotoIds);
-
     const existingPhotos = await getSubmissionPhotos(supabase, submission.id);
-    const files = getPhotoFiles(formData);
-    const photoErrors = await uploadSubmissionPhotos(
+    const photoErrors = await reconcileSubmissionPhotos(
       supabase,
       user.id,
       submission.id,
-      files,
+      orderedPhotos.data,
       existingPhotos,
     );
 

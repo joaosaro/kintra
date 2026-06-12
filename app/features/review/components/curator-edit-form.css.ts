@@ -60,6 +60,17 @@ export const sectionTitle = style({
 });
 
 export const fields = style({ display: "grid", gap: 16 });
+export const identityRow = style({
+  display: "grid",
+  gridTemplateColumns: "minmax(0,1fr) 148px",
+  gap: 18,
+  alignItems: "start",
+  "@media": {
+    "screen and (max-width: 560px)": {
+      gridTemplateColumns: "1fr",
+    },
+  },
+});
 
 export const field = style({
   display: "grid",
@@ -253,67 +264,6 @@ globalStyle(`${radioGroup} label`, {
   fontSize: 15,
   cursor: "pointer",
 });
-
-export const photoList = style({ display: "flex", gap: 12, flexWrap: "wrap" });
-
-export const logoPreview = style({
-  display: "flex",
-  alignItems: "center",
-  gap: 14,
-});
-globalStyle(`${logoPreview} img`, {
-  width: 104,
-  height: 104,
-  objectFit: "contain",
-  padding: 8,
-  border: `1px solid ${vars.color.line}`,
-  borderRadius: 8,
-  background: "#fff",
-  boxSizing: "border-box",
-});
-globalStyle(`${logoPreview} label`, {
-  display: "flex",
-  alignItems: "center",
-  gap: 6,
-  color: vars.color.muted,
-});
-
-export const photoItem = style({
-  display: "grid",
-  gap: 6,
-  fontSize: 13,
-});
-
-globalStyle(`${photoItem} img`, {
-  width: 160,
-  height: 120,
-  objectFit: "cover",
-  borderRadius: 6,
-  border: `1px solid ${vars.color.line}`,
-  display: "block",
-});
-
-globalStyle(`${photoItem} label`, {
-  display: "flex",
-  alignItems: "center",
-  gap: 6,
-  color: vars.color.muted,
-  cursor: "pointer",
-});
-
-export const upload = style({
-  display: "inline-flex",
-  alignItems: "center",
-  gap: 8,
-  padding: "9px 14px",
-  border: `1px dashed ${vars.color.line}`,
-  borderRadius: 6,
-  fontSize: 14,
-  cursor: "pointer",
-  marginTop: 8,
-});
-
-globalStyle(`${upload} input[type="file"]`, { display: "none" });
 
 export const actions = style({
   display: "flex",

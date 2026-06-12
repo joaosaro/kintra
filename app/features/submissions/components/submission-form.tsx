@@ -7,6 +7,7 @@ import { Alert } from "~/components/ui/alert";
 import { Button } from "~/components/ui/button";
 import { Combobox } from "~/components/ui/combobox";
 import { Field, Select, TextArea, TextInput } from "~/components/ui/field";
+import { LogoDropzone, PhotoDropzone } from "~/components/ui/image-dropzone";
 import { SiteHeader } from "~/components/ui/site-header";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { categories } from "~/lib/organizations/fixtures";
@@ -372,9 +373,15 @@ export function SubmissionForm({
               </div>
             </div>
             <div className={styles.fields}>
-              <Field label={t("Name")} error={errors.name ? t(errors.name as TKey) : undefined}>
-                <TextInput name="name" defaultValue={values.name} />
-              </Field>
+              <div className={styles.identityRow}>
+                <Field label={t("Name")} error={errors.name ? t(errors.name as TKey) : undefined}>
+                  <TextInput name="name" defaultValue={values.name} />
+                </Field>
+                <LogoDropzone
+                  existingLogo={logo}
+                  organizationName={values.name}
+                />
+              </div>
               <Field
                 label={t("Description")}
                 error={errors.description ? t(errors.description as TKey) : undefined}
@@ -546,71 +553,11 @@ export function SubmissionForm({
             <div className={styles.sectionHeading}>
               <span>04</span>
               <div>
-                <h2>{t("Logo")}</h2>
-                <p>{t("Optional. Add one JPEG, PNG, or WebP image up to 2 MB.")}</p>
-              </div>
-            </div>
-            <div className={styles.logoField}>
-              {logo?.signedUrl && (
-                <div className={styles.logoPreview}>
-                  <img
-                    src={logo.signedUrl}
-                    alt={t("{{name}} logo", { name: values.name })}
-                  />
-                  <label>
-                    <input type="checkbox" name="removeLogo" value="1" />
-                    {t("Remove")}
-                  </label>
-                </div>
-              )}
-              <label className={styles.logoUpload}>
-                <span>{logo ? t("Replace logo") : t("Choose logo")}</span>
-                <input
-                  type="file"
-                  name="logo"
-                  accept="image/jpeg,image/png,image/webp"
-                />
-              </label>
-            </div>
-          </section>
-
-          <section className={styles.section}>
-            <div className={styles.sectionHeading}>
-              <span>05</span>
-              <div>
                 <h2>{t("Photos")}</h2>
                 <p>{t("Optional. Add up to three JPEG, PNG, or WebP images.")}</p>
               </div>
             </div>
-            {photos.length > 0 && (
-              <div className={styles.photoList}>
-                {photos.map((photo) => (
-                  <label key={photo.id} className={styles.photo}>
-                    {photo.signedUrl && (
-                      <img src={photo.signedUrl} alt="" />
-                    )}
-                    <span>{photo.originalName}</span>
-                    <span>
-                      <input
-                        type="checkbox"
-                        name="removePhoto"
-                        value={photo.id}
-                      />
-                      {t("Remove")}
-                    </span>
-                  </label>
-                ))}
-              </div>
-            )}
-            <label className={styles.upload}>
-              <span>{t("Choose photos")}</span>
-              <input
-                type="file"
-                name="photos"
-                accept="image/jpeg,image/png,image/webp"
-                multiple
-              />
-            </label>
+            <PhotoDropzone existingPhotos={photos} />
           </section>
 
           <div className={styles.actions}>

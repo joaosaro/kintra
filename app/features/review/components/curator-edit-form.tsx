@@ -6,6 +6,7 @@ import { Alert } from "~/components/ui/alert";
 import { Button } from "~/components/ui/button";
 import { Combobox } from "~/components/ui/combobox";
 import { Field, Select, TextArea, TextInput } from "~/components/ui/field";
+import { LogoDropzone, PhotoDropzone } from "~/components/ui/image-dropzone";
 import { SiteHeader } from "~/components/ui/site-header";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { categories } from "~/lib/organizations/fixtures";
@@ -353,9 +354,15 @@ export function CuratorEditForm({
           <section className={styles.section}>
             <h2 className={styles.sectionTitle}>About the group</h2>
             <div className={styles.fields}>
-              <Field label="Name" error={errors.name}>
-                <TextInput type="text" name="name" defaultValue={submission.name} />
-              </Field>
+              <div className={styles.identityRow}>
+                <Field label="Name" error={errors.name}>
+                  <TextInput type="text" name="name" defaultValue={submission.name} />
+                </Field>
+                <LogoDropzone
+                  existingLogo={logo}
+                  organizationName={submission.name}
+                />
+              </div>
               <Field label="Description" error={errors.description}>
                 <TextArea name="description" rows={5} defaultValue={submission.description} />
               </Field>
@@ -470,58 +477,10 @@ export function CuratorEditForm({
             </div>
           </section>
 
-          {/* Logo */}
-          <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Logo</h2>
-            <p className={styles.hint}>
-              Optional. Add one JPEG, PNG, or WebP image up to 2 MB.
-            </p>
-            {logo?.signedUrl && (
-              <div className={styles.logoPreview}>
-                <img src={logo.signedUrl} alt={`${submission.name} logo`} />
-                <label>
-                  <input type="checkbox" name="removeLogo" value="1" />
-                  Remove
-                </label>
-              </div>
-            )}
-            <label className={styles.upload}>
-              {logo ? "Replace logo" : "Choose logo"}
-              <input
-                type="file"
-                name="logo"
-                accept="image/jpeg,image/png,image/webp"
-              />
-            </label>
-          </section>
-
           {/* Photos */}
           <section className={styles.section}>
             <h2 className={styles.sectionTitle}>Photos</h2>
-            {photos.length > 0 && (
-              <div className={styles.photoList}>
-                {photos.map((photo) => (
-                  <div key={photo.id} className={styles.photoItem}>
-                    {photo.signedUrl && (
-                      <img src={photo.signedUrl} alt={photo.originalName} />
-                    )}
-                    <label>
-                      <input type="checkbox" name="removePhoto" value={photo.id} />
-                      Remove
-                    </label>
-                  </div>
-                ))}
-              </div>
-            )}
-            <label className={styles.upload}>
-              Add photos
-              <input
-                type="file"
-                name="photos"
-                accept="image/jpeg,image/png,image/webp"
-                multiple
-              />
-            </label>
+            <PhotoDropzone existingPhotos={photos} />
           </section>
 
           <div className={styles.actions}>

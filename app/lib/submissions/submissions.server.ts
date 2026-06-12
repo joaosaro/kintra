@@ -8,6 +8,7 @@ import type {
   SubmissionRecord,
   SubmissionStatus,
 } from "./types";
+import type { OrderedPhotoUploadData } from "./files";
 import { validateLogoFile, validatePhotoFiles } from "./validation";
 
 // Submissions are stored in the organizations table (merged schema).
@@ -414,6 +415,158 @@ export async function uploadSubmissionPhotos(
     if (metadataError) {
       await supabase.storage.from("submission-photos").remove([objectPath]);
       return [`Could not save ${file.name}.`];
+    }
+  }
+
+  return [];
+}
+
+function photoExtension(mimeType: string) {
+  return mimeType === "image/png"
+    ? "png"
+    : mimeType === "image/webp"
+      ? "webp"
+      : "jpg";
+}
+
+function photoMetadata(
+  photo: SubmissionPhoto,
+  userId: string,
+  organizationId: string,
+  sortOrder: number,
+) {
+  return {
+    byte_size: photo.byteSize,
+    id: photo.id,
+    mime_type: photo.mimeType,
+    object_path: photo.objectPath,
+    organization_id: organizationId,
+    original_name: photo.originalName,
+    sort_order: sortOrder,
+    submitter_id: userId,
+  };
+}
+
+export async function reconcileSubmissionPhotos(
+  supabase: SupabaseClient,
+  userId: string,
+  organizationId: string,
+  upload: OrderedPhotoUploadData,
+  existingPhotos: SubmissionPhoto[],
+) {
+  const existingById = new Map(existingPhotos.map((photo) => [photo.id, photo]));
+  const orderedFiles = upload.order
+    .filter((entry) => entry.kind === "new")
+    .map((entry) => upload.filesByToken.get(entry.token))
+    .filter((file): file is File => Boolean(file));
+  const errors = validatePhotoFiles(orderedFiles);
+  if (
+    upload.order.length > 3 ||
+    orderedFiles.length !== upload.filesByToken.size
+  ) {
+    errors.unshift("A submission can have at most 3 photos.");
+  }
+  if (
+    upload.order.some(
+      (entry) => entry.kind === "existing" && !existingById.has(entry.id),
+    )
+  ) {
+    return ["The photo selection is no longer valid."];
+  }
+  if (errors.length > 0) return errors;
+
+  const storage = supabase.storage.from("submission-photos");
+  const newPhotos = new Map<string, SubmissionPhoto>();
+  for (const entry of upload.order) {
+    if (entry.kind !== "new") continue;
+    const file = upload.filesByToken.get(entry.token);
+    if (!file) return ["The selected photo files do not match."];
+    const id = crypto.randomUUID();
+    const objectPath = `${userId}/${organizationId}/${id}.${photoExtension(file.type)}`;
+    const { error } = await storage.upload(objectPath, await file.arrayBuffer(), {
+      contentType: file.type,
+      upsert: false,
+    });
+    if (error) {
+      await storage.remove(
+        [...newPhotos.values()].map((photo) => photo.objectPath),
+      );
+      return [`Could not upload ${file.name}.`];
+    }
+    newPhotos.set(entry.token, {
+      byteSize: file.size,
+      id,
+      mimeType: file.type,
+      objectPath,
+      originalName: file.name,
+      sortOrder: 0,
+    });
+  }
+
+  const finalPhotos = upload.order.map((entry, sortOrder) => {
+    const photo =
+      entry.kind === "existing"
+        ? existingById.get(entry.id)
+        : newPhotos.get(entry.token);
+    if (!photo) throw new Error("Photo reconciliation invariant failed.");
+    return { photo, sortOrder };
+  });
+  const uploadedPaths = [...newPhotos.values()].map((photo) => photo.objectPath);
+  const cleanupUploads = async () => {
+    if (uploadedPaths.length > 0) await storage.remove(uploadedPaths);
+  };
+
+  if (existingPhotos.length > 0) {
+    const { error } = await supabase
+      .from("organization_photos")
+      .delete()
+      .eq("organization_id", organizationId);
+    if (error) {
+      await cleanupUploads();
+      return ["Could not save photo order."];
+    }
+  }
+
+  if (finalPhotos.length > 0) {
+    const { error } = await supabase
+      .from("organization_photos")
+      .insert(
+        finalPhotos.map(({ photo, sortOrder }) =>
+          photoMetadata(photo, userId, organizationId, sortOrder),
+        ),
+      );
+    if (error) {
+      if (existingPhotos.length > 0) {
+        await supabase
+          .from("organization_photos")
+          .insert(
+            existingPhotos.map((photo) =>
+              photoMetadata(
+                photo,
+                userId,
+                organizationId,
+                photo.sortOrder,
+              ),
+            ),
+          );
+      }
+      await cleanupUploads();
+      return ["Could not save photo order."];
+    }
+  }
+
+  const retainedIds = new Set(
+    upload.order
+      .filter((entry) => entry.kind === "existing")
+      .map((entry) => entry.id),
+  );
+  const removedPaths = existingPhotos
+    .filter((photo) => !retainedIds.has(photo.id))
+    .map((photo) => photo.objectPath);
+  if (removedPaths.length > 0) {
+    const { error } = await storage.remove(removedPaths);
+    if (error) {
+      console.error("Unable to remove organization photos.", error);
     }
   }
 

@@ -7,13 +7,15 @@ import {
   getApprovedOrganizationBySlug,
   getSubmissionLogo,
   getSubmissionPhotos,
+  reconcileSubmissionPhotos,
   removeOrganizationLogo,
-  removeSubmissionPhotos,
   updateCuratorOrganization,
   uploadOrganizationLogo,
-  uploadSubmissionPhotos,
 } from "~/lib/submissions/submissions.server";
-import { getLogoFile, getPhotoFiles } from "~/lib/submissions/files";
+import {
+  getLogoFile,
+  getOrderedPhotoUpload,
+} from "~/lib/submissions/files";
 import { submissionFormFromFormData } from "~/lib/submissions/validation";
 import { publicPositionStatuses } from "~/lib/organizations/types";
 import type { PublicPositionStatus } from "~/lib/organizations/types";
@@ -44,6 +46,13 @@ export async function action({ params, request }: Route.ActionArgs) {
   const editPath = localizePath(locale, `/organizations/${params.slug}/edit`);
   const { headers, supabase, user } = await requireCurator(request, editPath);
   const formData = await request.formData();
+  const orderedPhotos = getOrderedPhotoUpload(formData);
+  if (orderedPhotos.error || !orderedPhotos.data) {
+    return data(
+      { errors: { form: orderedPhotos.error }, values: undefined },
+      { headers, status: 400 },
+    );
+  }
 
   const values = submissionFormFromFormData(formData);
   const slug = String(formData.get("slug") ?? "").trim().toLowerCase() || null;
@@ -96,19 +105,12 @@ export async function action({ params, request }: Route.ActionArgs) {
       await removeOrganizationLogo(supabase, updated.id, updated.logo);
     }
 
-    const removePhotoIds = formData
-      .getAll("removePhoto")
-      .map(String)
-      .filter(Boolean);
-    await removeSubmissionPhotos(supabase, updated.id, removePhotoIds);
-
     const existingPhotos = await getSubmissionPhotos(supabase, updated.id);
-    const files = getPhotoFiles(formData);
-    const photoErrors = await uploadSubmissionPhotos(
+    const photoErrors = await reconcileSubmissionPhotos(
       supabase,
       user.id,
       updated.id,
-      files,
+      orderedPhotos.data,
       existingPhotos,
     );
 

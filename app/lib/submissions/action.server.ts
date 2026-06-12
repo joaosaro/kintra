@@ -7,21 +7,19 @@ import {
 } from "~/lib/i18n";
 import {
   createDraft,
-  getSubmissionLogo,
   getSubmissionPhotos,
+  reconcileSubmissionPhotos,
   removeOrganizationLogo,
-  removeSubmissionPhotos,
   submitDraft,
   updateDraft,
   uploadOrganizationLogo,
-  uploadSubmissionPhotos,
 } from "./submissions.server";
 import {
   submissionFormFromFormData,
   validateSubmission,
   type SubmissionIntent,
 } from "./validation";
-import { getLogoFile, getPhotoFiles } from "./files";
+import { getLogoFile, getOrderedPhotoUpload } from "./files";
 
 export async function handleSubmissionAction({
   formData,
@@ -42,8 +40,12 @@ export async function handleSubmissionAction({
     formData.get("intent") === "submit" ? "submit" : "draft";
   const values = submissionFormFromFormData(formData);
   const errors = validateSubmission(values, intent);
+  const orderedPhotos = getOrderedPhotoUpload(formData);
 
-  if (Object.keys(errors).length > 0) {
+  if (orderedPhotos.error) {
+    errors.form = orderedPhotos.error;
+  }
+  if (Object.keys(errors).length > 0 || !orderedPhotos.data) {
     return data({ errors, values }, { headers, status: 400 });
   }
 
@@ -78,19 +80,12 @@ export async function handleSubmissionAction({
     await removeOrganizationLogo(supabase, submission.id, submission.logo);
   }
 
-  const removePhotoIds = formData
-    .getAll("removePhoto")
-    .map(String)
-    .filter(Boolean);
-  await removeSubmissionPhotos(supabase, submission.id, removePhotoIds);
-
   const existingPhotos = await getSubmissionPhotos(supabase, submission.id);
-  const files = getPhotoFiles(formData);
-  const photoErrors = await uploadSubmissionPhotos(
+  const photoErrors = await reconcileSubmissionPhotos(
     supabase,
     user.id,
     submission.id,
-    files,
+    orderedPhotos.data,
     existingPhotos,
   );
 

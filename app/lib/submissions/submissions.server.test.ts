@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   getSubmissionLogo,
+  reconcileSubmissionPhotos,
   removeOrganizationLogo,
   uploadOrganizationLogo,
   uploadSubmissionPhotos,
@@ -42,6 +43,95 @@ describe("uploadSubmissionPhotos", () => {
       bytes,
       { contentType: "image/jpeg", upsert: false },
     );
+  });
+});
+
+describe("reconcileSubmissionPhotos", () => {
+  const existingPhotos = [
+    {
+      byteSize: 10,
+      id: "existing-1",
+      mimeType: "image/jpeg",
+      objectPath: "user-id/organization-id/existing-1.jpg",
+      originalName: "first.jpg",
+      sortOrder: 0,
+    },
+    {
+      byteSize: 20,
+      id: "existing-2",
+      mimeType: "image/png",
+      objectPath: "user-id/organization-id/existing-2.png",
+      originalName: "second.png",
+      sortOrder: 1,
+    },
+  ];
+
+  it("replaces metadata with the submitted mixed photo order", async () => {
+    const file = new File(["new"], "new.webp", { type: "image/webp" });
+    const upload = vi.fn(async () => ({ error: null }));
+    const remove = vi.fn(async () => ({ error: null }));
+    const metadataDeleteEq = vi.fn(async () => ({ error: null }));
+    const metadataInsert = vi.fn(async () => ({ error: null }));
+    const supabase = {
+      from: vi.fn(() => ({
+        delete: vi.fn(() => ({ eq: metadataDeleteEq })),
+        insert: metadataInsert,
+      })),
+      storage: {
+        from: vi.fn(() => ({ remove, upload })),
+      },
+    };
+
+    const errors = await reconcileSubmissionPhotos(
+      supabase as never,
+      "user-id",
+      "organization-id",
+      {
+        filesByToken: new Map([["new-1", file]]),
+        order: [
+          { kind: "existing", id: "existing-2" },
+          { kind: "new", token: "new-1" },
+          { kind: "existing", id: "existing-1" },
+        ],
+      },
+      existingPhotos,
+    );
+
+    expect(errors).toEqual([]);
+    expect(metadataInsert).toHaveBeenCalledWith([
+      expect.objectContaining({ id: "existing-2", sort_order: 0 }),
+      expect.objectContaining({
+        original_name: "new.webp",
+        sort_order: 1,
+      }),
+      expect.objectContaining({ id: "existing-1", sort_order: 2 }),
+    ]);
+    expect(remove).not.toHaveBeenCalledWith(
+      expect.arrayContaining(existingPhotos.map((photo) => photo.objectPath)),
+    );
+  });
+
+  it("rejects existing photo IDs that do not belong to the organization", async () => {
+    const upload = vi.fn();
+    const supabase = {
+      from: vi.fn(),
+      storage: { from: vi.fn(() => ({ upload })) },
+    };
+
+    const errors = await reconcileSubmissionPhotos(
+      supabase as never,
+      "user-id",
+      "organization-id",
+      {
+        filesByToken: new Map(),
+        order: [{ kind: "existing", id: "unknown" }],
+      },
+      existingPhotos,
+    );
+
+    expect(errors).toEqual(["The photo selection is no longer valid."]);
+    expect(upload).not.toHaveBeenCalled();
+    expect(supabase.from).not.toHaveBeenCalled();
   });
 });
 

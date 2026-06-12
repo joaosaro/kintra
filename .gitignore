@@ -8,4 +8,5 @@
 /storybook-static/
 
 # Docs
-/docs/superpowers/
+/docs/superpowers/**
+/.superpowers/

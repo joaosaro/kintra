@@ -68,6 +68,17 @@ globalStyle(`${sectionHeading} p`, {
   lineHeight: 1.5,
 });
 export const fields = style({ display: "grid", gap: 22 });
+export const identityRow = style({
+  display: "grid",
+  gridTemplateColumns: "minmax(0,1fr) 148px",
+  gap: 22,
+  alignItems: "start",
+  "@media": {
+    "screen and (max-width: 560px)": {
+      gridTemplateColumns: "1fr",
+    },
+  },
+});
 export const field = style({ display: "grid", gap: 8, fontWeight: 650 });
 globalStyle(`${field} input, ${field} textarea, ${field} select`, {
   width: "100%",
@@ -241,68 +252,6 @@ export const mapHint = style({
   fontSize: 13,
 });
 export const error = style({ color: "#a33c24", fontSize: 13, fontWeight: 600 });
-export const logoField = style({
-  gridColumn: 2,
-  display: "grid",
-  gap: 16,
-  "@media": { "screen and (max-width: 720px)": { gridColumn: 1 } },
-});
-export const logoPreview = style({
-  display: "flex",
-  alignItems: "center",
-  gap: 14,
-});
-globalStyle(`${logoPreview} img`, {
-  width: 96,
-  height: 96,
-  objectFit: "contain",
-  padding: 8,
-  border: `1px solid ${vars.color.line}`,
-  borderRadius: 8,
-  background: "#fff",
-  boxSizing: "border-box",
-});
-globalStyle(`${logoPreview} label`, {
-  display: "flex",
-  alignItems: "center",
-  gap: 8,
-  color: vars.color.muted,
-});
-export const photoList = style({
-  gridColumn: 2,
-  display: "grid",
-  gridTemplateColumns: "repeat(3,minmax(0,1fr))",
-  gap: 12,
-  "@media": {
-    "screen and (max-width: 720px)": { gridColumn: 1 },
-    "screen and (max-width: 520px)": { gridTemplateColumns: "1fr" },
-  },
-});
-export const photo = style({
-  display: "grid",
-  gap: 8,
-  padding: 10,
-  border: `1px solid ${vars.color.line}`,
-});
-globalStyle(`${photo} img`, {
-  width: "100%",
-  aspectRatio: "4/3",
-  objectFit: "cover",
-});
-globalStyle(`${photo} span`, { overflowWrap: "anywhere", fontSize: 13 });
-export const upload = style({
-  gridColumn: 2,
-  display: "grid",
-  gap: 8,
-  "@media": { "screen and (max-width: 720px)": { gridColumn: 1 } },
-});
-export const logoUpload = style([
-  upload,
-  {
-    gridColumn: "auto",
-  },
-]);
-globalStyle(`${upload} > span`, { fontWeight: 650 });
 export const actions = style({
   display: "flex",
   flexWrap: "wrap",
