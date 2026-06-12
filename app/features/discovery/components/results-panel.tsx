@@ -277,6 +277,7 @@ export function ResultsPanel({
   onCategoryChange,
   onLocationChange,
   onSelect,
+  selectedSlug,
   isAuthenticated,
   savedSlugs,
 }: {
@@ -289,6 +290,7 @@ export function ResultsPanel({
   onCategoryChange: (value: CategoryKey | "all") => void;
   onLocationChange: (value: LocationFilter) => void;
   onSelect: (slug: string) => void;
+  selectedSlug: string | null;
   isAuthenticated: boolean;
   savedSlugs: string[];
 }) {
@@ -357,7 +359,10 @@ export function ResultsPanel({
                   <button
                     className={styles.select}
                     type="button"
-                    aria-label={t("Select {{name}}", { name: organization.name })}
+                    aria-label={t("Show {{name}} on map", {
+                      name: organization.name,
+                    })}
+                    aria-pressed={selectedSlug === organization.slug}
                     onClick={() => onSelect(organization.slug)}
                   />
                 )}

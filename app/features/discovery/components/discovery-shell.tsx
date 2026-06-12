@@ -87,6 +87,11 @@ export function DiscoveryShell({
     }
   }
 
+  function handleSelect(slug: string) {
+    setSelectedSlug(slug);
+    if (isMobileViewport) setView("map");
+  }
+
   return (
     <main className={styles.page}>
       <SiteHeader mode="discovery" />
@@ -107,7 +112,8 @@ export function DiscoveryShell({
             onQueryChange={setQuery}
             onCategoryChange={setCategory}
             onLocationChange={handleLocationChange}
-            onSelect={setSelectedSlug}
+            onSelect={handleSelect}
+            selectedSlug={selectedSlug}
             isAuthenticated={isAuthenticated}
             savedSlugs={savedSlugs}
           />
@@ -123,7 +129,7 @@ export function DiscoveryShell({
             <DiscoveryMap
               organizations={filtered}
               selectedOrganization={selected}
-              onSelect={setSelectedSlug}
+              onSelect={handleSelect}
               onCloseSelection={() => setSelectedSlug(null)}
               mapCenter={cityConfig.center}
               mapZoom={cityConfig.zoom}
