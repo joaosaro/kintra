@@ -52,6 +52,7 @@ export type PublicPositionStatus = (typeof publicPositionStatuses)[number];
 export type OrganizationSummary = {
   slug: string;
   name: string;
+  logoUrl: string | null;
   primaryCategory: CategoryKey;
   categories: string[];
   neighborhood: string;

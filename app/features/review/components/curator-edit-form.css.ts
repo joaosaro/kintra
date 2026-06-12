@@ -256,6 +256,28 @@ globalStyle(`${radioGroup} label`, {
 
 export const photoList = style({ display: "flex", gap: 12, flexWrap: "wrap" });
 
+export const logoPreview = style({
+  display: "flex",
+  alignItems: "center",
+  gap: 14,
+});
+globalStyle(`${logoPreview} img`, {
+  width: 104,
+  height: 104,
+  objectFit: "contain",
+  padding: 8,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: "#fff",
+  boxSizing: "border-box",
+});
+globalStyle(`${logoPreview} label`, {
+  display: "flex",
+  alignItems: "center",
+  gap: 6,
+  color: vars.color.muted,
+});
+
 export const photoItem = style({
   display: "grid",
   gap: 6,

@@ -34,6 +34,7 @@ const en = {
   "Choose a category.": "Choose a category.",
   "Choose a location privacy level.": "Choose a location privacy level.",
   "Choose how precisely the location may eventually be shown.": "Choose how precisely the location may eventually be shown.",
+  "Choose logo": "Choose logo",
   "Choose photos": "Choose photos",
   "City": "City",
   "Coimbra": "Coimbra",
@@ -97,6 +98,7 @@ const en = {
   "Local communities and initiatives.": "Local communities and initiatives.",
   "Local organization on Kintra.": "Local organization on Kintra.",
   "Location privacy": "Location privacy",
+  "Logo": "Logo",
   "Longitude": "Longitude",
   "Longitude must be between -180 and 180.": "Longitude must be between -180 and 180.",
   "Main navigation": "Main navigation",
@@ -120,6 +122,7 @@ const en = {
   "Oops!": "Oops!",
   "Profile": "Profile",
   "Profile - Kintra": "Profile - Kintra",
+  "Optional. Add one JPEG, PNG, or WebP image up to 2 MB.": "Optional. Add one JPEG, PNG, or WebP image up to 2 MB.",
   "Optional. Add up to three JPEG, PNG, or WebP images.": "Optional. Add up to three JPEG, PNG, or WebP images.",
   "Organization - Kintra": "Organization - Kintra",
   "Organization results": "Organization results",
@@ -130,6 +133,7 @@ const en = {
   "Practical information": "Practical information",
   "Profile sections": "Profile sections",
   "Rejected": "Rejected",
+  "Replace logo": "Replace logo",
   "Remove": "Remove",
   "Role": "Role",
   "Save": "Save",
@@ -221,6 +225,7 @@ const en = {
   "{{count}} results": "{{count}} results",
   "{{distance}} from the city center": "{{distance}} from the city center",
   "{{distance}} from you": "{{distance}} from you",
+  "{{name}} logo": "{{name}} logo",
 } as const;
 
 export default en;

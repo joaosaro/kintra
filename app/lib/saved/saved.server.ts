@@ -21,6 +21,7 @@ function mapSavedRow(row: SavedRow): OrganizationSummary & { savedAt: string } {
   return {
     slug: org.slug,
     name: org.name,
+    logoUrl: null,
     primaryCategory: org.primary_category as CategoryKey,
     categories: org.categories ?? [],
     neighborhood: org.neighborhood ?? "",

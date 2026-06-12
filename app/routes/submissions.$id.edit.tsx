@@ -6,6 +6,7 @@ import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
 import { handleSubmissionAction } from "~/lib/submissions/action.server";
 import {
   getSubmission,
+  getSubmissionLogo,
   getSubmissionPhotos,
 } from "~/lib/submissions/submissions.server";
 
@@ -26,9 +27,12 @@ export async function loader({ params, request }: Route.LoaderArgs) {
       status: 403,
     });
   }
-  const photos = await getSubmissionPhotos(supabase, submission.id, true);
+  const [logo, photos] = await Promise.all([
+    getSubmissionLogo(supabase, submission.logo, true),
+    getSubmissionPhotos(supabase, submission.id, true),
+  ]);
   const errorMessage = new URL(request.url).searchParams.get("error");
-  return data({ errorMessage, locale, photos, submission }, { headers });
+  return data({ errorMessage, locale, logo, photos, submission }, { headers });
 }
 
 export async function action({ params, request }: Route.ActionArgs) {
@@ -66,6 +70,7 @@ export default function EditSubmission({
         ...(actionData?.errors ?? {}),
         form: actionData?.errors?.form ?? loaderData.errorMessage ?? undefined,
       }}
+      logo={loaderData.logo}
       photos={loaderData.photos}
       values={actionData?.values ?? loaderData.submission}
     />

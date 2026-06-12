@@ -34,6 +34,7 @@ const pt = {
   "Choose a category.": "Escolhe uma categoria.",
   "Choose a location privacy level.": "Escolhe um nível de privacidade de localização.",
   "Choose how precisely the location may eventually be shown.": "Escolhe com que precisão a localização pode ser mostrada.",
+  "Choose logo": "Escolher logótipo",
   "Choose photos": "Escolher fotos",
   "City": "Cidade",
   "Coimbra": "Coimbra",
@@ -97,6 +98,7 @@ const pt = {
   "Local communities and initiatives.": "Comunidades e iniciativas locais.",
   "Local organization on Kintra.": "Organização local na Kintra.",
   "Location privacy": "Privacidade de localização",
+  "Logo": "Logótipo",
   "Longitude": "Longitude",
   "Longitude must be between -180 and 180.": "A longitude deve estar entre -180 e 180.",
   "Main navigation": "Navegação principal",
@@ -119,6 +121,7 @@ const pt = {
   "Oops!": "Ups!",
   "Profile": "Perfil",
   "Profile - Kintra": "Perfil - Kintra",
+  "Optional. Add one JPEG, PNG, or WebP image up to 2 MB.": "Opcional. Adiciona uma imagem JPEG, PNG ou WebP até 2 MB.",
   "Optional. Add up to three JPEG, PNG, or WebP images.": "Opcional. Adiciona até três imagens JPEG, PNG ou WebP.",
   "Organization - Kintra": "Organização - Kintra",
   "Organization results": "Resultados de organizações",
@@ -129,6 +132,7 @@ const pt = {
   "Practical information": "Informação prática",
   "Profile sections": "Secções do perfil",
   "Rejected": "Rejeitado",
+  "Replace logo": "Substituir logótipo",
   "Remove": "Remover",
   "Role": "Função",
   "Save": "Guardar",
@@ -220,6 +224,7 @@ const pt = {
   "{{count}} results": "{{count}} resultados",
   "{{distance}} from the city center": "{{distance}} do centro da cidade",
   "{{distance}} from you": "{{distance}} de ti",
+  "{{name}} logo": "Logótipo de {{name}}",
 } satisfies Record<keyof typeof import("./en").default, string>;
 
 export default pt;

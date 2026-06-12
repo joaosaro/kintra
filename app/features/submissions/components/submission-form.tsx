@@ -14,6 +14,7 @@ import { cities } from "~/lib/organizations/cities";
 import type en from "~/locales/en";
 import type {
   SubmissionFormValues,
+  SubmissionLogo,
   SubmissionPhoto,
 } from "~/lib/submissions/types";
 import type { SubmissionErrors } from "~/lib/submissions/validation";
@@ -333,10 +334,12 @@ function ErrorText({ children }: { children?: string }) {
 
 export function SubmissionForm({
   errors = {},
+  logo = null,
   photos = [],
   values = emptyValues,
 }: {
   errors?: SubmissionErrors;
+  logo?: SubmissionLogo | null;
   photos?: SubmissionPhoto[];
   values?: SubmissionFormValues;
 }) {
@@ -542,6 +545,38 @@ export function SubmissionForm({
           <section className={styles.section}>
             <div className={styles.sectionHeading}>
               <span>04</span>
+              <div>
+                <h2>{t("Logo")}</h2>
+                <p>{t("Optional. Add one JPEG, PNG, or WebP image up to 2 MB.")}</p>
+              </div>
+            </div>
+            <div className={styles.logoField}>
+              {logo?.signedUrl && (
+                <div className={styles.logoPreview}>
+                  <img
+                    src={logo.signedUrl}
+                    alt={t("{{name}} logo", { name: values.name })}
+                  />
+                  <label>
+                    <input type="checkbox" name="removeLogo" value="1" />
+                    {t("Remove")}
+                  </label>
+                </div>
+              )}
+              <label className={styles.logoUpload}>
+                <span>{logo ? t("Replace logo") : t("Choose logo")}</span>
+                <input
+                  type="file"
+                  name="logo"
+                  accept="image/jpeg,image/png,image/webp"
+                />
+              </label>
+            </div>
+          </section>
+
+          <section className={styles.section}>
+            <div className={styles.sectionHeading}>
+              <span>05</span>
               <div>
                 <h2>{t("Photos")}</h2>
                 <p>{t("Optional. Add up to three JPEG, PNG, or WebP images.")}</p>

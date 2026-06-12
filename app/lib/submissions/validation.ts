@@ -14,6 +14,12 @@ export const SUBMISSION_PHOTO_TYPES = [
   "image/png",
   "image/webp",
 ] as const;
+export const MAX_ORGANIZATION_LOGO_BYTES = 2 * 1024 * 1024;
+export const ORGANIZATION_LOGO_TYPES = [
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+] as const;
 
 export type SubmissionIntent = "draft" | "submit";
 export type SubmissionErrors = Partial<
@@ -203,6 +209,17 @@ export function validatePhotoFiles(files: PhotoLike[]) {
     if (file.size > MAX_SUBMISSION_PHOTO_BYTES) {
       errors.push(`${file.name} must be 10 MB or smaller.`);
     }
+  }
+  return errors;
+}
+
+export function validateLogoFile(file: PhotoLike) {
+  const errors: string[] = [];
+  if (!ORGANIZATION_LOGO_TYPES.includes(file.type as never)) {
+    errors.push(`${file.name} must be a JPEG, PNG, or WebP image.`);
+  }
+  if (file.size > MAX_ORGANIZATION_LOGO_BYTES) {
+    errors.push(`${file.name} must be 2 MB or smaller.`);
   }
   return errors;
 }

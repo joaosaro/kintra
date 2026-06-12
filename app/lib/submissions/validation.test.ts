@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   getSubmissionStatusLabel,
   normalizeSubmissionForm,
+  validateLogoFile,
   validatePhotoFiles,
   validateSubmission,
 } from "./validation";
@@ -120,6 +121,31 @@ describe("submission validation", () => {
         { name: "large.jpg", size: 10 * 1024 * 1024 + 1, type: "image/jpeg" },
       ]),
     ).toHaveLength(2);
+  });
+
+  it("accepts JPEG, PNG, and WebP logos up to 2 MB", () => {
+    expect(
+      validateLogoFile({ name: "logo.png", size: 2 * 1024 * 1024, type: "image/png" }),
+    ).toEqual([]);
+    expect(
+      validateLogoFile({ name: "logo.jpg", size: 1, type: "image/jpeg" }),
+    ).toEqual([]);
+    expect(
+      validateLogoFile({ name: "logo.webp", size: 1, type: "image/webp" }),
+    ).toEqual([]);
+  });
+
+  it("rejects unsupported or oversized logos", () => {
+    expect(
+      validateLogoFile({ name: "logo.svg", size: 1, type: "image/svg+xml" }),
+    ).toContain("logo.svg must be a JPEG, PNG, or WebP image.");
+    expect(
+      validateLogoFile({
+        name: "large.png",
+        size: 2 * 1024 * 1024 + 1,
+        type: "image/png",
+      }),
+    ).toContain("large.png must be 2 MB or smaller.");
   });
 
   it("formats submission statuses for users", () => {

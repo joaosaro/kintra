@@ -53,6 +53,30 @@ export const hero = style({
   "@media": { "screen and (max-width: 800px)": { gridTemplateColumns: "1fr" } },
 });
 export const heroCopy = style({ minWidth: 0 });
+export const identity = style({
+  display: "flex",
+  alignItems: "center",
+  gap: 16,
+});
+globalStyle(`${identity} > div`, { minWidth: 0 });
+export const logo = style({
+  width: 72,
+  height: 72,
+  flex: "0 0 auto",
+  objectFit: "contain",
+  padding: 8,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 10,
+  background: "#fff",
+  boxSizing: "border-box",
+  "@media": {
+    "screen and (max-width: 620px)": {
+      width: 60,
+      height: 60,
+      padding: 6,
+    },
+  },
+});
 export const category = style({
   margin: "0 0 10px",
   color: vars.color.positive,

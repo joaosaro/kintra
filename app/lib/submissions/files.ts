@@ -14,3 +14,8 @@ export function getPhotoFiles(formData: FormData) {
     .filter(isUploadedFile)
     .filter((file) => file.size > 0);
 }
+
+export function getLogoFile(formData: FormData) {
+  const file = formData.get("logo");
+  return file && isUploadedFile(file) && file.size > 0 ? file : null;
+}
