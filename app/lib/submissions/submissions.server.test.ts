@@ -175,10 +175,9 @@ describe("organization logos", () => {
     } as unknown as File;
     const upload = vi.fn(async () => ({ error: null }));
     const remove = vi.fn(async () => ({ error: null }));
-    const eq = vi.fn(async () => ({ error: null }));
-    const update = vi.fn(() => ({ eq }));
+    const rpc = vi.fn(async () => ({ error: null }));
     const supabase = {
-      from: vi.fn(() => ({ update })),
+      rpc,
       storage: {
         from: vi.fn(() => ({ remove, upload })),
       },
@@ -198,11 +197,12 @@ describe("organization logos", () => {
       bytes,
       { contentType: "image/png", upsert: false },
     );
-    expect(update).toHaveBeenCalledWith({
-      logo_byte_size: bytes.byteLength,
-      logo_mime_type: "image/png",
-      logo_object_path: expect.stringMatching(/^user-id\/organization-id\/logo\/.+\.png$/),
-      logo_original_name: "logo.png",
+    expect(rpc).toHaveBeenCalledWith("set_organization_logo", {
+      _logo_byte_size: bytes.byteLength,
+      _logo_mime_type: "image/png",
+      _logo_object_path: expect.stringMatching(/^user-id\/organization-id\/logo\/.+\.png$/),
+      _logo_original_name: "logo.png",
+      org_id: "organization-id",
     });
   });
 
@@ -222,12 +222,12 @@ describe("organization logos", () => {
       calls.push("remove");
       return { error: null };
     });
-    const eq = vi.fn(async () => {
+    const rpc = vi.fn(async () => {
       calls.push("update");
       return { error: null };
     });
     const supabase = {
-      from: vi.fn(() => ({ update: vi.fn(() => ({ eq })) })),
+      rpc,
       storage: { from: vi.fn(() => ({ remove, upload })) },
     };
 
@@ -266,7 +266,7 @@ describe("organization logos", () => {
 
   it("clears metadata before removing the stored logo object", async () => {
     const calls: string[] = [];
-    const eq = vi.fn(async () => {
+    const rpc = vi.fn(async () => {
       calls.push("update");
       return { error: null };
     });
@@ -275,7 +275,7 @@ describe("organization logos", () => {
       return { error: null };
     });
     const supabase = {
-      from: vi.fn(() => ({ update: vi.fn(() => ({ eq })) })),
+      rpc,
       storage: { from: vi.fn(() => ({ remove })) },
     };
     const logo = {

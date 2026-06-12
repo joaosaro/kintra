@@ -553,15 +553,13 @@ export async function uploadOrganizationLogo(
 
   if (uploadError) return [`Could not upload ${file.name}.`];
 
-  const { error: metadataError } = await supabase
-    .from("organizations")
-    .update({
-      logo_byte_size: file.size,
-      logo_mime_type: file.type,
-      logo_object_path: objectPath,
-      logo_original_name: file.name,
-    })
-    .eq("id", organizationId);
+  const { error: metadataError } = await supabase.rpc("set_organization_logo", {
+    _logo_byte_size: file.size,
+    _logo_mime_type: file.type,
+    _logo_object_path: objectPath,
+    _logo_original_name: file.name,
+    org_id: organizationId,
+  });
 
   if (metadataError) {
     await storage.remove([objectPath]);
@@ -585,15 +583,9 @@ export async function removeOrganizationLogo(
 ) {
   if (!currentLogo) return;
 
-  const { error: metadataError } = await supabase
-    .from("organizations")
-    .update({
-      logo_byte_size: null,
-      logo_mime_type: null,
-      logo_object_path: null,
-      logo_original_name: null,
-    })
-    .eq("id", organizationId);
+  const { error: metadataError } = await supabase.rpc("clear_organization_logo", {
+    org_id: organizationId,
+  });
 
   if (metadataError) {
     throw new Error("Unable to remove organization logo.");
