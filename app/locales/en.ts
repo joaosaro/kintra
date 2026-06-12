@@ -39,6 +39,7 @@ const en = {
   "City": "City",
   "Coimbra": "Coimbra",
   "Close": "Close",
+  "Close organization card": "Close organization card",
   "Close menu": "Close menu",
   "Community knowledge": "Community knowledge",
   "Contact and context": "Contact and context",

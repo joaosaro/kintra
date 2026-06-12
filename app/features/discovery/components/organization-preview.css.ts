@@ -10,6 +10,32 @@ export const preview = style({
   animation: `${enter} 260ms ease both`,
   "@media": { "screen and (max-width: 720px)": { left: 16, right: 16, bottom: 16, width: "auto", maxHeight: "calc(100% - 118px)", overflowY: "auto", gridTemplateColumns: "1fr" } },
 });
+export const close = style({
+  position: "absolute",
+  top: 8,
+  right: 8,
+  zIndex: 1,
+  display: "inline-flex",
+  width: 32,
+  height: 32,
+  alignItems: "center",
+  justifyContent: "center",
+  padding: 0,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: "50%",
+  background: "rgba(255,253,250,.96)",
+  color: vars.color.ink,
+  fontSize: 20,
+  lineHeight: 1,
+  cursor: "pointer",
+  selectors: {
+    "&:hover": { background: "#fff" },
+    "&:focus-visible": {
+      outline: `2px solid ${vars.color.positive}`,
+      outlineOffset: 2,
+    },
+  },
+});
 export const image = style({ minHeight: 210, borderRadius: 6, background: "radial-gradient(circle at 22% 20%,#527b43 0 7%,transparent 7.5%),linear-gradient(160deg,#ead39d,#8e653d)", "@media": { "screen and (max-width: 720px)": { display: "none" } } });
 export const copy = style({ minWidth: 0, padding: "8px 8px 8px 0" });
 globalStyle(`${copy} h2`, { margin: "4px 0 8px", fontSize: 24 });

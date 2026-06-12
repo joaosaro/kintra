@@ -39,6 +39,7 @@ const pt = {
   "City": "Cidade",
   "Coimbra": "Coimbra",
   "Close": "Fechar",
+  "Close organization card": "Fechar cartão da organização",
   "Close menu": "Fechar menu",
   "Community knowledge": "Conhecimento comunitário",
   "Contact and context": "Contacto e contexto",

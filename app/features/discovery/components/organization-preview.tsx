@@ -6,12 +6,26 @@ import { getCategory } from "~/lib/organizations/fixtures";
 import type { OrganizationSummary } from "~/lib/organizations/types";
 import * as styles from "./organization-preview.css";
 
-export function OrganizationPreview({ organization }: { organization: OrganizationSummary }) {
+export function OrganizationPreview({
+  organization,
+  onClose,
+}: {
+  organization: OrganizationSummary;
+  onClose: () => void;
+}) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   const category = getCategory(organization.primaryCategory);
   return (
     <article className={styles.preview}>
+      <button
+        type="button"
+        className={styles.close}
+        aria-label={t("Close organization card")}
+        onClick={onClose}
+      >
+        ×
+      </button>
       <div className={styles.image} role="img" aria-label={t("Community venue interior")} />
       <div className={styles.copy}>
         <p className={styles.category} style={{ color: category.text }}>{organization.categories.join(" / ")}</p>

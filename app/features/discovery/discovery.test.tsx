@@ -7,12 +7,19 @@ import { DiscoveryShell } from "./components/discovery-shell";
 
 vi.mock("./components/discovery-map", () => ({
   DiscoveryMap: ({
+    onCloseSelection,
     selectedOrganization,
   }: {
+    onCloseSelection: () => void;
     selectedOrganization: { name: string } | null;
   }) => (
     <section aria-label="Map of Lisbon" data-testid="map-selection">
       {selectedOrganization?.name}
+      {selectedOrganization && (
+        <button type="button" onClick={onCloseSelection}>
+          Close organization card
+        </button>
+      )}
     </section>
   ),
 }));
@@ -65,5 +72,30 @@ describe("DiscoveryShell", () => {
     expect(
       screen.getByRole("complementary", { name: "Organization results" }),
     ).toBeVisible();
+  });
+
+  it("clears the map organization card when it is closed", () => {
+    const Stub = createRoutesStub([
+      {
+        path: "/",
+        Component: () => (
+          <DiscoveryShell
+            organizations={organizationTestFixtures}
+            isAuthenticated={false}
+            savedSlugs={[]}
+          />
+        ),
+      },
+    ]);
+
+    render(<Stub initialEntries={["/"]} />);
+
+    expect(screen.getByTestId("map-selection")).toHaveTextContent(
+      "Rizoma Cooperative",
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: "Close organization card" }),
+    );
+    expect(screen.getByTestId("map-selection")).toBeEmptyDOMElement();
   });
 });

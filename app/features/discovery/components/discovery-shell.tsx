@@ -64,7 +64,10 @@ export function DiscoveryShell({
   }, [locationFilter.city]);
 
   useEffect(() => {
-    if (!filtered.some((item) => item.slug === selectedSlug))
+    if (
+      selectedSlug !== null &&
+      !filtered.some((item) => item.slug === selectedSlug)
+    )
       setSelectedSlug(filtered[0]?.slug ?? null);
   }, [filtered, selectedSlug]);
 
@@ -121,6 +124,7 @@ export function DiscoveryShell({
               organizations={filtered}
               selectedOrganization={selected}
               onSelect={setSelectedSlug}
+              onCloseSelection={() => setSelectedSlug(null)}
               mapCenter={cityConfig.center}
               mapZoom={cityConfig.zoom}
             />
