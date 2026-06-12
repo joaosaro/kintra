@@ -3,6 +3,10 @@ import { useEffect, useRef, useState } from "react";
 import { Form, Link } from "react-router";
 import type { Map as MapLibreMap, Marker as MapLibreMarker } from "maplibre-gl";
 import { useTranslation } from "react-i18next";
+import { Alert } from "~/components/ui/alert";
+import { Button } from "~/components/ui/button";
+import { Combobox } from "~/components/ui/combobox";
+import { Field, Select, TextArea, TextInput } from "~/components/ui/field";
 import { SiteHeader } from "~/components/ui/site-header";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { categories } from "~/lib/organizations/fixtures";
@@ -38,99 +42,28 @@ type TKey = keyof typeof en;
 
 function CategoryCombobox({ initialSelected }: { initialSelected: string[] }) {
   const { t } = useTranslation();
-  const [input, setInput] = useState("");
-  const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<string[]>(initialSelected);
 
-  const filteredCategories = categories.filter(
-    (cat) =>
-      !selected.includes(cat.key) &&
-      (input.trim() === "" || t(cat.label).toLowerCase().includes(input.toLowerCase()))
-  );
-
-  const inputTrimmed = input.trim();
-  const canAddCustom =
-    inputTrimmed.length > 1 &&
-    !categories.some(
-      (c) => c.key === inputTrimmed || t(c.label).toLowerCase() === inputTrimmed.toLowerCase()
-    ) &&
-    !selected.includes(inputTrimmed);
-
-  const add = (value: string) => {
-    setSelected((prev) => [...prev, value]);
-    setInput("");
-    setOpen(false);
-  };
-
-  const remove = (value: string) => setSelected((prev) => prev.filter((v) => v !== value));
-
-  const getLabel = (value: string) => {
-    const cat = categories.find((c) => c.key === value);
-    return cat ? t(cat.label) : value;
-  };
-
   return (
-    <div className={styles.combobox}>
-      {selected.length > 0 && (
-        <div className={styles.chips}>
-          {selected.map((value) => (
-            <span key={value} className={styles.chip}>
-              <input type="hidden" name="categories" value={value} />
-              {getLabel(value)}
-              <button
-                type="button"
-                className={styles.chipRemove}
-                onClick={() => remove(value)}
-                aria-label={`${t("Remove")} ${getLabel(value)}`}
-              >
-                ×
-              </button>
-            </span>
-          ))}
-        </div>
-      )}
-      <div className={styles.comboboxControl}>
-        <input
-          type="text"
-          className={styles.comboboxInput}
-          value={input}
-          placeholder={t("Search or add a category...")}
-          onChange={(e) => { setInput(e.target.value); setOpen(true); }}
-          onFocus={() => setOpen(true)}
-          onBlur={() => setTimeout(() => setOpen(false), 150)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              e.preventDefault();
-              if (filteredCategories.length > 0) add(filteredCategories[0].key);
-              else if (canAddCustom) add(inputTrimmed);
-            }
-            if (e.key === "Escape") setOpen(false);
-          }}
-        />
-        {open && (filteredCategories.length > 0 || canAddCustom) && (
-          <ul className={styles.comboboxDropdown} role="listbox">
-            {filteredCategories.map((cat) => (
-              <li key={cat.key} role="option" aria-selected={false}>
-                <button type="button" className={styles.comboboxOption} onMouseDown={() => add(cat.key)}>
-                  {t(cat.label)}
-                </button>
-              </li>
-            ))}
-            {canAddCustom && (
-              <li role="option" aria-selected={false}>
-                <button
-                  type="button"
-                  className={`${styles.comboboxOption} ${styles.comboboxOptionCustom}`}
-                  onMouseDown={() => add(inputTrimmed)}
-                >
-                  {t('Add "{{value}}"', { value: inputTrimmed })}
-                </button>
-              </li>
-            )}
-          </ul>
-        )}
-      </div>
-    </div>
+    <>
+      {selected.map((value) => (
+        <input key={value} type="hidden" name="categories" value={value} />
+      ))}
+      <Combobox
+        allowCustomValue
+        createLabel={(value) => t('Add "{{value}}"', { value })}
+        inputLabel={t("Category")}
+        multiple
+        onChange={(value) => setSelected(value as string[])}
+        options={categories.map((category) => ({
+          label: t(category.label),
+          value: category.key,
+        }))}
+        placeholder={t("Search or add a category...")}
+        removeLabel={(option) => `${t("Remove")} ${option.label}`}
+        value={selected}
+      />
+    </>
   );
 }
 
@@ -142,93 +75,28 @@ function NeighborhoodCombobox({
   initialValue: string;
 }) {
   const { t } = useTranslation();
-  const [input, setInput] = useState("");
-  const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState(initialValue);
 
   const cityData = cities.find((c) => c.key === city) ?? cities[0];
   const neighborhoods = (cityData.neighborhoods as string[]) || [];
 
-  const filteredNeighborhoods = neighborhoods.filter(
-    (n) => n.toLowerCase().includes(input.toLowerCase())
-  );
-
-  const inputTrimmed = input.trim();
-  const canAddCustom =
-    inputTrimmed.length > 0 &&
-    !neighborhoods.includes(inputTrimmed) &&
-    inputTrimmed !== selected;
-
-  const select = (value: string) => {
-    setSelected(value);
-    setInput("");
-    setOpen(false);
-  };
-
   return (
-    <div className={styles.combobox}>
-      {selected && (
-        <div className={styles.chips}>
-          <span className={styles.chip}>
-            <input type="hidden" name="neighborhood" value={selected} />
-            {selected}
-            <button
-              type="button"
-              className={styles.chipRemove}
-              onClick={() => setSelected("")}
-              aria-label={`${t("Remove")} ${selected}`}
-            >
-              ×
-            </button>
-          </span>
-        </div>
-      )}
-      <div className={styles.comboboxControl}>
-        <input
-          type="text"
-          className={styles.comboboxInput}
-          value={input}
-          placeholder="Search neighborhoods..."
-          onChange={(e) => { setInput(e.target.value); setOpen(true); }}
-          onFocus={() => setOpen(true)}
-          onBlur={() => setTimeout(() => setOpen(false), 150)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              e.preventDefault();
-              if (filteredNeighborhoods.length > 0) select(filteredNeighborhoods[0]);
-              else if (canAddCustom) select(inputTrimmed);
-            }
-            if (e.key === "Escape") setOpen(false);
-          }}
-        />
-        {open && (filteredNeighborhoods.length > 0 || canAddCustom) && (
-          <ul className={styles.comboboxDropdown} role="listbox">
-            {filteredNeighborhoods.map((n) => (
-              <li key={n} role="option" aria-selected={n === selected}>
-                <button
-                  type="button"
-                  className={styles.comboboxOption}
-                  onMouseDown={() => select(n)}
-                >
-                  {n}
-                </button>
-              </li>
-            ))}
-            {canAddCustom && (
-              <li role="option" aria-selected={false}>
-                <button
-                  type="button"
-                  className={`${styles.comboboxOption} ${styles.comboboxOptionCustom}`}
-                  onMouseDown={() => select(inputTrimmed)}
-                >
-                  {t('Add "{{value}}"', { value: inputTrimmed })}
-                </button>
-              </li>
-            )}
-          </ul>
-        )}
-      </div>
-    </div>
+    <>
+      {selected && <input type="hidden" name="neighborhood" value={selected} />}
+      <Combobox
+        allowCustomValue
+        createLabel={(value) => t('Add "{{value}}"', { value })}
+        inputLabel={t("Neighborhood")}
+        onChange={(value) => setSelected(value as string)}
+        options={neighborhoods.map((neighborhood) => ({
+          label: neighborhood,
+          value: neighborhood,
+        }))}
+        placeholder="Search neighborhoods..."
+        removeLabel={(option) => `${t("Remove")} ${option.label}`}
+        value={selected}
+      />
+    </>
   );
 }
 
@@ -493,7 +361,7 @@ export function SubmissionForm({
         </header>
 
         <Form method="post" encType="multipart/form-data" className={styles.form}>
-          {errors.form && <p className={styles.formError}>{t(errors.form as TKey)}</p>}
+          {errors.form && <Alert tone="error">{t(errors.form as TKey)}</Alert>}
 
           <section className={styles.section}>
             <div className={styles.sectionHeading}>
@@ -504,20 +372,19 @@ export function SubmissionForm({
               </div>
             </div>
             <div className={styles.fields}>
-              <label className={styles.field}>
-                <span>{t("Name")}</span>
-                <input name="name" defaultValue={values.name} />
-                <ErrorText>{errors.name}</ErrorText>
-              </label>
-              <label className={styles.field}>
-                <span>{t("Description")}</span>
-                <textarea
+              <Field label={t("Name")} error={errors.name ? t(errors.name as TKey) : undefined}>
+                <TextInput name="name" defaultValue={values.name} />
+              </Field>
+              <Field
+                label={t("Description")}
+                error={errors.description ? t(errors.description as TKey) : undefined}
+              >
+                <TextArea
                   name="description"
                   rows={6}
                   defaultValue={values.description}
                 />
-                <ErrorText>{errors.description}</ErrorText>
-              </label>
+              </Field>
               <div className={styles.fieldset}>
                 <span className={styles.fieldLabel}>{t("Category")}</span>
                 <CategoryCombobox
@@ -540,9 +407,8 @@ export function SubmissionForm({
               </div>
             </div>
             <div className={styles.fields}>
-              <label className={styles.field}>
-                <span>{t("City")}</span>
-                <select
+              <Field label={t("City")}>
+                <Select
                   name="city"
                   value={selectedCity}
                   onChange={(e) => setSelectedCity(e.target.value)}
@@ -552,8 +418,8 @@ export function SubmissionForm({
                       {city.label}
                     </option>
                   ))}
-                </select>
-              </label>
+                </Select>
+              </Field>
               <div className={styles.fieldset}>
                 <span className={styles.fieldLabel}>{t("Neighborhood")}</span>
                 <NeighborhoodCombobox
@@ -615,54 +481,63 @@ export function SubmissionForm({
               </div>
             </div>
             <div className={styles.fields}>
-              <label className={styles.field}>
-                <span>{t("Contact email")}</span>
-                <input
+              <Field
+                label={t("Contact email")}
+                error={errors.contactEmail ? t(errors.contactEmail as TKey) : undefined}
+              >
+                <TextInput
                   name="contactEmail"
                   type="email"
                   defaultValue={values.contactEmail}
                 />
-                <ErrorText>{errors.contactEmail}</ErrorText>
-              </label>
-              <label className={styles.field}>
-                <span>{t("Website")}</span>
-                <input
+              </Field>
+              <Field
+                label={t("Website")}
+                error={errors.websiteUrl ? t(errors.websiteUrl as TKey) : undefined}
+              >
+                <TextInput
                   name="websiteUrl"
                   type="url"
                   placeholder="https://"
                   defaultValue={values.websiteUrl}
                 />
-                <ErrorText>{errors.websiteUrl}</ErrorText>
-              </label>
-              <label className={styles.field}>
-                <span>{t("Your relationship to this group or initiative")}</span>
-                <input
+              </Field>
+              <Field
+                label={t("Your relationship to this group or initiative")}
+                error={
+                  errors.submitterRelationship
+                    ? t(errors.submitterRelationship as TKey)
+                    : undefined
+                }
+              >
+                <TextInput
                   name="submitterRelationship"
                   defaultValue={values.submitterRelationship}
                 />
-                <ErrorText>{errors.submitterRelationship}</ErrorText>
-              </label>
+              </Field>
               <fieldset className={styles.sourceFieldset}>
                 <legend>{t("Add a source URL or a supporting note.")}</legend>
-                <label className={styles.field}>
-                  <span>{t("Source URL")}</span>
-                  <input
+                <Field
+                  label={t("Source URL")}
+                  error={errors.sourceUrl ? t(errors.sourceUrl as TKey) : undefined}
+                >
+                  <TextInput
                     name="sourceUrl"
                     type="url"
                     placeholder="https://"
                     defaultValue={values.sourceUrl ?? ""}
                   />
-                  <ErrorText>{errors.sourceUrl}</ErrorText>
-                </label>
-                <label className={styles.field}>
-                  <span>{t("Supporting note")}</span>
-                  <textarea
+                </Field>
+                <Field
+                  label={t("Supporting note")}
+                  error={errors.evidence ? t(errors.evidence as TKey) : undefined}
+                >
+                  <TextArea
                     name="supportingNote"
                     rows={4}
                     defaultValue={values.supportingNote ?? ""}
                   />
-                  <ErrorText>{errors.evidence}</ErrorText>
-                </label>
+                </Field>
               </fieldset>
             </div>
           </section>
@@ -739,17 +614,17 @@ export function SubmissionForm({
           </section>
 
           <div className={styles.actions}>
-            <button type="submit" name="intent" value="draft">
+            <Button type="submit" name="intent" value="draft">
               {t("Save draft")}
-            </button>
-            <button
-              className={styles.primary}
+            </Button>
+            <Button
               type="submit"
               name="intent"
               value="submit"
+              variant="primary"
             >
               {t("Submit for review")}
-            </button>
+            </Button>
             <Link to={localizedPath("/submissions")}>{t("Cancel")}</Link>
           </div>
         </Form>
