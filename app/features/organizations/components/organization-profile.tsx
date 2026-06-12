@@ -69,10 +69,21 @@ export function OrganizationProfile({
           </div>
           <section className={styles.hero}>
             <div className={styles.heroCopy}>
-              <p className={styles.category}>
-                {organization.categories.join(" / ")}
-              </p>
-              <h1 className={styles.title}>{organization.name}</h1>
+              <div className={styles.identity}>
+                {organization.logoUrl && (
+                  <img
+                    className={styles.logo}
+                    src={organization.logoUrl}
+                    alt={`${organization.name} logo`}
+                  />
+                )}
+                <div>
+                  <p className={styles.category}>
+                    {organization.categories.join(" / ")}
+                  </p>
+                  <h1 className={styles.title}>{organization.name}</h1>
+                </div>
+              </div>
               <p className={styles.meta}>
                 <Icon name="map-pin" />
                 {organization.neighborhood}, {organization.city}

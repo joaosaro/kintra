@@ -35,6 +35,7 @@ const detailFields = `
   quote,
   public_position_status,
   public_position_text,
+  logo_object_path,
   activities,
   support_options,
   recommendations
@@ -46,6 +47,7 @@ function mapSummary(row: DatabaseRow): OrganizationSummary {
   return {
     slug: String(row.slug),
     name: String(row.name),
+    logoUrl: null,
     primaryCategory: row.primary_category as CategoryKey,
     categories: (row.categories as string[]) ?? [],
     neighborhood: String(row.neighborhood ?? ""),
@@ -58,9 +60,13 @@ function mapSummary(row: DatabaseRow): OrganizationSummary {
   };
 }
 
-function mapDetail(row: DatabaseRow): OrganizationDetail {
+function mapDetail(
+  row: DatabaseRow,
+  logoUrl: string | null = null,
+): OrganizationDetail {
   return {
     ...mapSummary(row),
+    logoUrl,
     id: String(row.id),
     acronym: String(row.acronym ?? ""),
     description: String(row.description ?? ""),
@@ -125,5 +131,21 @@ export async function getOrganizationBySlug(
     .maybeSingle();
 
   if (error) throw new Error("Unable to load organization.");
-  return data ? mapDetail(data as DatabaseRow) : null;
+  if (!data) return null;
+
+  const row = data as DatabaseRow;
+  const objectPath = row.logo_object_path
+    ? String(row.logo_object_path)
+    : null;
+  if (!objectPath) return mapDetail(row);
+
+  const { data: signed, error: signedError } = await supabase.storage
+    .from("submission-photos")
+    .createSignedUrl(objectPath, 60 * 15);
+
+  if (signedError || !signed?.signedUrl) {
+    throw new Error("Unable to load organization.");
+  }
+
+  return mapDetail(row, signed.signedUrl);
 }

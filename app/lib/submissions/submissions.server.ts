@@ -3,11 +3,12 @@ import type { PublicPositionStatus } from "~/lib/organizations/types";
 import { slugify } from "~/lib/utils/slugify";
 import type {
   SubmissionFormValues,
+  SubmissionLogo,
   SubmissionPhoto,
   SubmissionRecord,
   SubmissionStatus,
 } from "./types";
-import { validatePhotoFiles } from "./validation";
+import { validateLogoFile, validatePhotoFiles } from "./validation";
 
 // Submissions are stored in the organizations table (merged schema).
 const submissionFields = `
@@ -33,6 +34,10 @@ const submissionFields = `
   supporting_note,
   public_position_status,
   public_position_text,
+  logo_object_path,
+  logo_original_name,
+  logo_mime_type,
+  logo_byte_size,
   created_at,
   updated_at,
   submitted_at
@@ -49,6 +54,24 @@ const photoFields = `
 `;
 
 type DatabaseRow = Record<string, unknown>;
+
+function mapLogo(row: DatabaseRow): SubmissionLogo | null {
+  if (
+    !row.logo_object_path ||
+    !row.logo_original_name ||
+    !row.logo_mime_type ||
+    row.logo_byte_size == null
+  ) {
+    return null;
+  }
+
+  return {
+    byteSize: Number(row.logo_byte_size),
+    mimeType: String(row.logo_mime_type),
+    objectPath: String(row.logo_object_path),
+    originalName: String(row.logo_original_name),
+  };
+}
 
 function mapSubmission(row: DatabaseRow): SubmissionRecord {
   return {
@@ -68,6 +91,7 @@ function mapSubmission(row: DatabaseRow): SubmissionRecord {
       (row.location_visibility as SubmissionRecord["locationVisibility"]) ??
       null,
     longitude: row.longitude === null ? null : Number(row.longitude),
+    logo: mapLogo(row),
     name: String(row.name ?? ""),
     neighborhood: String(row.neighborhood ?? ""),
     slug: row.slug ? String(row.slug) : null,
@@ -85,6 +109,24 @@ function mapSubmission(row: DatabaseRow): SubmissionRecord {
     updatedAt: String(row.updated_at),
     websiteUrl: String(row.website_url ?? ""),
   };
+}
+
+export async function getSubmissionLogo(
+  supabase: SupabaseClient,
+  logo: SubmissionLogo | null,
+  withSignedUrl = false,
+) {
+  if (!logo || !withSignedUrl) return logo;
+
+  const { data, error } = await supabase.storage
+    .from("submission-photos")
+    .createSignedUrl(logo.objectPath, 60 * 15);
+
+  if (error || !data?.signedUrl) {
+    throw new Error("Unable to load organization logo.");
+  }
+
+  return { ...logo, signedUrl: data.signedUrl };
 }
 
 function mapPhoto(row: DatabaseRow): SubmissionPhoto {
@@ -378,6 +420,89 @@ export async function uploadSubmissionPhotos(
   return [];
 }
 
+export async function uploadOrganizationLogo(
+  supabase: SupabaseClient,
+  userId: string,
+  organizationId: string,
+  file: File,
+  currentLogo: SubmissionLogo | null,
+) {
+  const errors = validateLogoFile(file);
+  if (errors.length > 0) return errors;
+
+  const extension =
+    file.type === "image/png"
+      ? "png"
+      : file.type === "image/webp"
+        ? "webp"
+        : "jpg";
+  const objectPath = `${userId}/${organizationId}/logo/${crypto.randomUUID()}.${extension}`;
+  const fileBytes = await file.arrayBuffer();
+  const storage = supabase.storage.from("submission-photos");
+  const { error: uploadError } = await storage.upload(objectPath, fileBytes, {
+    contentType: file.type,
+    upsert: false,
+  });
+
+  if (uploadError) return [`Could not upload ${file.name}.`];
+
+  const { error: metadataError } = await supabase
+    .from("organizations")
+    .update({
+      logo_byte_size: file.size,
+      logo_mime_type: file.type,
+      logo_object_path: objectPath,
+      logo_original_name: file.name,
+    })
+    .eq("id", organizationId);
+
+  if (metadataError) {
+    await storage.remove([objectPath]);
+    return [`Could not save ${file.name}.`];
+  }
+
+  if (currentLogo) {
+    const { error: cleanupError } = await storage.remove([
+      currentLogo.objectPath,
+    ]);
+    if (cleanupError) {
+      console.error("Unable to remove replaced organization logo.", cleanupError);
+    }
+  }
+
+  return [];
+}
+
+export async function removeOrganizationLogo(
+  supabase: SupabaseClient,
+  organizationId: string,
+  currentLogo: SubmissionLogo | null,
+) {
+  if (!currentLogo) return;
+
+  const { error: metadataError } = await supabase
+    .from("organizations")
+    .update({
+      logo_byte_size: null,
+      logo_mime_type: null,
+      logo_object_path: null,
+      logo_original_name: null,
+    })
+    .eq("id", organizationId);
+
+  if (metadataError) {
+    throw new Error("Unable to remove organization logo.");
+  }
+
+  const { error: storageError } = await supabase.storage
+    .from("submission-photos")
+    .remove([currentLogo.objectPath]);
+
+  if (storageError) {
+    console.error("Unable to delete removed organization logo.", storageError);
+  }
+}
+
 export async function removeSubmissionPhotos(
   supabase: SupabaseClient,
   organizationId: string,
@@ -423,8 +548,10 @@ export async function deleteDraft(
   userId: string,
   id: string,
 ) {
+  const submission = await getSubmission(supabase, userId, id);
   const photos = await getSubmissionPhotos(supabase, id);
   const paths = photos.map((photo) => photo.objectPath);
+  if (submission?.logo) paths.push(submission.logo.objectPath);
 
   if (paths.length > 0) {
     const { error: storageError } = await supabase.storage

@@ -7,10 +7,13 @@ import {
 } from "~/lib/i18n";
 import {
   createDraft,
+  getSubmissionLogo,
   getSubmissionPhotos,
+  removeOrganizationLogo,
   removeSubmissionPhotos,
   submitDraft,
   updateDraft,
+  uploadOrganizationLogo,
   uploadSubmissionPhotos,
 } from "./submissions.server";
 import {
@@ -18,7 +21,7 @@ import {
   validateSubmission,
   type SubmissionIntent,
 } from "./validation";
-import { getPhotoFiles } from "./files";
+import { getLogoFile, getPhotoFiles } from "./files";
 
 export async function handleSubmissionAction({
   formData,
@@ -53,6 +56,26 @@ export async function handleSubmissionAction({
       headers,
       status: 404,
     });
+  }
+
+  const logoFile = getLogoFile(formData);
+  if (logoFile) {
+    const logoErrors = await uploadOrganizationLogo(
+      supabase,
+      user.id,
+      submission.id,
+      logoFile,
+      submission.logo,
+    );
+    if (logoErrors.length > 0) {
+      const search = new URLSearchParams({ error: logoErrors[0] });
+      return redirect(
+        `${localizePath(locale, `/submissions/${submission.id}/edit`)}?${search}`,
+        { headers },
+      );
+    }
+  } else if (formData.get("removeLogo") === "1") {
+    await removeOrganizationLogo(supabase, submission.id, submission.logo);
   }
 
   const removePhotoIds = formData

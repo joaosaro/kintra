@@ -29,4 +29,22 @@ describe("OrganizationProfile", () => {
     ).toBeVisible();
     expect(screen.getByRole("heading", { name: "How to help" })).toBeVisible();
   });
+
+  it("renders an organization logo beside the organization identity", () => {
+    const organization = {
+      ...organizationTestFixtures[0],
+      logoUrl: "https://example.test/rizoma-logo.png",
+    };
+    const Stub = createRoutesStub([
+      {
+        path: "/",
+        Component: () => <OrganizationProfile organization={organization} />,
+      },
+    ]);
+    render(<Stub initialEntries={["/"]} />);
+
+    expect(
+      screen.getByRole("img", { name: "Rizoma Cooperative logo" }),
+    ).toHaveAttribute("src", organization.logoUrl);
+  });
 });

@@ -40,6 +40,7 @@ export type SubmissionRecord = SubmissionFormValues & {
   acronym: string | null;
   createdAt: string;
   id: string;
+  logo: SubmissionLogo | null;
   publicPositionStatus: PublicPositionStatus;
   publicPositionText: string | null;
   slug: string | null;
@@ -57,4 +58,12 @@ export type SubmissionPhoto = {
   originalName: string;
   signedUrl?: string;
   sortOrder: number;
+};
+
+export type SubmissionLogo = {
+  byteSize: number;
+  mimeType: string;
+  objectPath: string;
+  originalName: string;
+  signedUrl?: string;
 };

@@ -5,12 +5,15 @@ import { requireCurator } from "~/lib/auth/require-curator.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
 import {
   getCuratorSubmission,
+  getSubmissionLogo,
   getSubmissionPhotos,
+  removeOrganizationLogo,
   removeSubmissionPhotos,
   updateCuratorOrganization,
+  uploadOrganizationLogo,
   uploadSubmissionPhotos,
 } from "~/lib/submissions/submissions.server";
-import { getPhotoFiles } from "~/lib/submissions/files";
+import { getLogoFile, getPhotoFiles } from "~/lib/submissions/files";
 import { submissionFormFromFormData } from "~/lib/submissions/validation";
 import { publicPositionStatuses } from "~/lib/organizations/types";
 import type { PublicPositionStatus } from "~/lib/organizations/types";
@@ -28,9 +31,12 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   );
   const submission = await getCuratorSubmission(supabase, params.id);
   if (!submission) throw new Response("Not found", { headers, status: 404 });
-  const photos = await getSubmissionPhotos(supabase, submission.id, true);
+  const [logo, photos] = await Promise.all([
+    getSubmissionLogo(supabase, submission.logo, true),
+    getSubmissionPhotos(supabase, submission.id, true),
+  ]);
   const errorMessage = new URL(request.url).searchParams.get("error");
-  return data({ errorMessage, locale, photos, submission }, { headers });
+  return data({ errorMessage, locale, logo, photos, submission }, { headers });
 }
 
 export async function action({ params, request }: Route.ActionArgs) {
@@ -66,6 +72,23 @@ export async function action({ params, request }: Route.ActionArgs) {
         headers,
         status: 404,
       });
+    }
+
+    const logoFile = getLogoFile(formData);
+    if (logoFile) {
+      const logoErrors = await uploadOrganizationLogo(
+        supabase,
+        user.id,
+        submission.id,
+        logoFile,
+        submission.logo,
+      );
+      if (logoErrors.length > 0) {
+        const search = new URLSearchParams({ error: logoErrors[0] });
+        return redirect(`${redirectPath}?${search}`, { headers });
+      }
+    } else if (formData.get("removeLogo") === "1") {
+      await removeOrganizationLogo(supabase, submission.id, submission.logo);
     }
 
     const removePhotoIds = formData
@@ -106,6 +129,7 @@ export default function CuratorEditSubmission({
   return (
     <CuratorEditForm
       errors={{ ...(actionData?.errors ?? {}), form: actionData?.errors?.form ?? loaderData.errorMessage ?? undefined }}
+      logo={loaderData.logo}
       photos={loaderData.photos}
       submission={loaderData.submission}
     />

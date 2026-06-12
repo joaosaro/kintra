@@ -241,6 +241,33 @@ export const mapHint = style({
   fontSize: 13,
 });
 export const error = style({ color: "#a33c24", fontSize: 13, fontWeight: 600 });
+export const logoField = style({
+  gridColumn: 2,
+  display: "grid",
+  gap: 16,
+  "@media": { "screen and (max-width: 720px)": { gridColumn: 1 } },
+});
+export const logoPreview = style({
+  display: "flex",
+  alignItems: "center",
+  gap: 14,
+});
+globalStyle(`${logoPreview} img`, {
+  width: 96,
+  height: 96,
+  objectFit: "contain",
+  padding: 8,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: "#fff",
+  boxSizing: "border-box",
+});
+globalStyle(`${logoPreview} label`, {
+  display: "flex",
+  alignItems: "center",
+  gap: 8,
+  color: vars.color.muted,
+});
 export const photoList = style({
   gridColumn: 2,
   display: "grid",
@@ -269,6 +296,12 @@ export const upload = style({
   gap: 8,
   "@media": { "screen and (max-width: 720px)": { gridColumn: 1 } },
 });
+export const logoUpload = style([
+  upload,
+  {
+    gridColumn: "auto",
+  },
+]);
 globalStyle(`${upload} > span`, { fontWeight: 650 });
 export const actions = style({
   display: "flex",

@@ -8,6 +8,7 @@ import { cities } from "~/lib/organizations/cities";
 import { categories } from "~/lib/organizations/fixtures";
 import { publicPositionStatuses } from "~/lib/organizations/types";
 import type {
+  SubmissionLogo,
   SubmissionPhoto,
   SubmissionRecord,
 } from "~/lib/submissions/types";
@@ -485,11 +486,13 @@ function AddressAutocomplete({
 export function CuratorEditForm({
   cancelPath = "/review",
   errors = {},
+  logo = null,
   photos = [],
   submission,
 }: {
   cancelPath?: string;
   errors?: Partial<Record<string, string>>;
+  logo?: SubmissionLogo | null;
   photos?: SubmissionPhoto[];
   submission: SubmissionRecord;
 }) {
@@ -712,6 +715,31 @@ export function CuratorEditForm({
                 />
               </Field>
             </div>
+          </section>
+
+          {/* Logo */}
+          <section className={styles.section}>
+            <h2 className={styles.sectionTitle}>Logo</h2>
+            <p className={styles.hint}>
+              Optional. Add one JPEG, PNG, or WebP image up to 2 MB.
+            </p>
+            {logo?.signedUrl && (
+              <div className={styles.logoPreview}>
+                <img src={logo.signedUrl} alt={`${submission.name} logo`} />
+                <label>
+                  <input type="checkbox" name="removeLogo" value="1" />
+                  Remove
+                </label>
+              </div>
+            )}
+            <label className={styles.upload}>
+              {logo ? "Replace logo" : "Choose logo"}
+              <input
+                type="file"
+                name="logo"
+                accept="image/jpeg,image/png,image/webp"
+              />
+            </label>
           </section>
 
           {/* Photos */}
