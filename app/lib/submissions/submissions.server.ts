@@ -455,6 +455,17 @@ export async function reconcileSubmissionPhotos(
   existingPhotos: SubmissionPhoto[],
 ) {
   const existingById = new Map(existingPhotos.map((photo) => [photo.id, photo]));
+  const orderedExistingIds = upload.order
+    .filter((entry): entry is Extract<(typeof entry), { kind: "existing" }> => entry.kind === "existing")
+    .map((entry) => entry.id);
+  const isNoop =
+    upload.filesByToken.size === 0 &&
+    orderedExistingIds.length === existingPhotos.length &&
+    orderedExistingIds.every(
+      (id, index) => id === existingPhotos[index]?.id,
+    );
+  if (isNoop) return [];
+
   const orderedFiles = upload.order
     .filter((entry) => entry.kind === "new")
     .map((entry) => upload.filesByToken.get(entry.token))

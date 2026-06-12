@@ -133,6 +133,34 @@ describe("reconcileSubmissionPhotos", () => {
     expect(upload).not.toHaveBeenCalled();
     expect(supabase.from).not.toHaveBeenCalled();
   });
+
+  it("skips photo writes when the submitted order matches the loaded order", async () => {
+    const upload = vi.fn();
+    const remove = vi.fn();
+    const supabase = {
+      from: vi.fn(),
+      storage: { from: vi.fn(() => ({ remove, upload })) },
+    };
+
+    const errors = await reconcileSubmissionPhotos(
+      supabase as never,
+      "user-id",
+      "organization-id",
+      {
+        filesByToken: new Map(),
+        order: [
+          { kind: "existing", id: "existing-1" },
+          { kind: "existing", id: "existing-2" },
+        ],
+      },
+      existingPhotos,
+    );
+
+    expect(errors).toEqual([]);
+    expect(upload).not.toHaveBeenCalled();
+    expect(remove).not.toHaveBeenCalled();
+    expect(supabase.from).not.toHaveBeenCalled();
+  });
 });
 
 describe("organization logos", () => {
