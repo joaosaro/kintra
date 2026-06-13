@@ -247,9 +247,11 @@ export function PhotoDropzone({ existingPhotos }: { existingPhotos: SubmissionPh
 
   const { getInputProps, getRootProps, inputRef, isDragAccept, isDragReject } = useDropzone({
     accept: imageAccept,
-    disabled: atCapacity,
     maxSize: MAX_SUBMISSION_PHOTO_BYTES,
     multiple: true,
+    noClick: atCapacity,
+    noDrag: atCapacity,
+    noKeyboard: atCapacity,
     onDropAccepted: (files) => {
       const remaining = MAX_SUBMISSION_PHOTOS - items.length;
       const accepted = files.slice(0, remaining);
@@ -364,7 +366,6 @@ export function PhotoDropzone({ existingPhotos }: { existingPhotos: SubmissionPh
           {...getInputProps({
             "aria-label": t("Photos"),
             className: styles.hiddenInput,
-            disabled: atCapacity,
             name: "photos",
           })}
         />
