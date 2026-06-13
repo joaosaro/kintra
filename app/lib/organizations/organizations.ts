@@ -85,14 +85,15 @@ const legacyDetailFields = `
 
 type DatabaseRow = Record<string, unknown>;
 
-function isMissingOrganizationTypeColumn(error: unknown) {
+function isMissingOrganizationColumns(error: unknown) {
   return (
     typeof error === "object" &&
     error !== null &&
     "message" in error &&
     typeof error.message === "string" &&
     (error.message.includes("organization_type") ||
-      error.message.includes("organization_legal_form"))
+      error.message.includes("organization_legal_form") ||
+      error.message.includes("entrance_criteria"))
   );
 }
 
@@ -189,7 +190,7 @@ export async function listOrganizations(
     error = result.error;
   }
 
-  if (error && isMissingOrganizationTypeColumn(error)) {
+  if (error && isMissingOrganizationColumns(error)) {
     let legacyQuery = supabase
       .from("organizations")
       .select(legacySummaryFields)
@@ -290,7 +291,7 @@ export async function getOrganizationBySlug(
     error = result.error;
   }
 
-  if (error && isMissingOrganizationTypeColumn(error)) {
+  if (error && isMissingOrganizationColumns(error)) {
     const legacyResult = await supabase
       .from("organizations")
       .select(legacyDetailFields)

@@ -47,6 +47,40 @@ const submissionFields = `
   submitted_at
 `;
 
+const legacySubmissionFields = `
+  id,
+  submitter_id,
+  status,
+  slug,
+  acronym,
+  name,
+  description,
+  primary_category,
+  categories,
+  city,
+  address,
+  neighborhood,
+  location_visibility,
+  latitude,
+  longitude,
+  organization_legal_form,
+  organization_type,
+  contact_email,
+  website_url,
+  submitter_relationship,
+  source_url,
+  supporting_note,
+  public_position_status,
+  public_position_text,
+  logo_object_path,
+  logo_original_name,
+  logo_mime_type,
+  logo_byte_size,
+  created_at,
+  updated_at,
+  submitted_at
+`;
+
 const photoFields = `
   id,
   organization_id,
@@ -58,6 +92,16 @@ const photoFields = `
 `;
 
 type DatabaseRow = Record<string, unknown>;
+
+function isMissingEntranceCriteriaColumn(error: unknown) {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "message" in error &&
+    typeof error.message === "string" &&
+    error.message.includes("entrance_criteria")
+  );
+}
 
 function mapLogo(row: DatabaseRow): SubmissionLogo | null {
   if (
@@ -167,23 +211,58 @@ function toDatabaseValues(values: SubmissionFormValues) {
 }
 
 export async function listSubmissions(supabase: SupabaseClient, userId: string) {
-  const { data, error } = await supabase
-    .from("organizations")
-    .select(submissionFields)
-    .eq("submitter_id", userId)
-    .order("updated_at", { ascending: false });
+  let data: DatabaseRow[] | null = null;
+  let error: { message: string } | null = null;
+
+  {
+    const result = await supabase
+      .from("organizations")
+      .select(submissionFields)
+      .eq("submitter_id", userId)
+      .order("updated_at", { ascending: false });
+    data = (result.data ?? null) as DatabaseRow[] | null;
+    error = result.error;
+  }
+
+  if (error && isMissingEntranceCriteriaColumn(error)) {
+    const fallback = await supabase
+      .from("organizations")
+      .select(legacySubmissionFields)
+      .eq("submitter_id", userId)
+      .order("updated_at", { ascending: false });
+    data = (fallback.data ?? null) as DatabaseRow[] | null;
+    error = fallback.error;
+  }
 
   if (error) throw new Error("Unable to load submissions.");
   return (data ?? []).map((row) => mapSubmission(row));
 }
 
 export async function getSubmission(supabase: SupabaseClient, userId: string, id: string) {
-  const { data, error } = await supabase
-    .from("organizations")
-    .select(submissionFields)
-    .eq("id", id)
-    .eq("submitter_id", userId)
-    .maybeSingle();
+  let data: DatabaseRow | null = null;
+  let error: { message: string } | null = null;
+
+  {
+    const result = await supabase
+      .from("organizations")
+      .select(submissionFields)
+      .eq("id", id)
+      .eq("submitter_id", userId)
+      .maybeSingle();
+    data = (result.data ?? null) as DatabaseRow | null;
+    error = result.error;
+  }
+
+  if (error && isMissingEntranceCriteriaColumn(error)) {
+    const fallback = await supabase
+      .from("organizations")
+      .select(legacySubmissionFields)
+      .eq("id", id)
+      .eq("submitter_id", userId)
+      .maybeSingle();
+    data = (fallback.data ?? null) as DatabaseRow | null;
+    error = fallback.error;
+  }
 
   if (error) throw new Error("Unable to load submission.");
   return data ? mapSubmission(data) : null;
@@ -223,16 +302,35 @@ export async function createSubmission(
   userId: string,
   values: SubmissionFormValues,
 ) {
-  const { data, error } = await supabase
-    .from("organizations")
-    .insert({
-      ...toDatabaseValues(values),
-      status: "pending_review",
-      submitted_at: new Date().toISOString(),
-      submitter_id: userId,
-    })
-    .select(submissionFields)
-    .single();
+  const payload = {
+    ...toDatabaseValues(values),
+    status: "pending_review",
+    submitted_at: new Date().toISOString(),
+    submitter_id: userId,
+  };
+  let data: DatabaseRow | null = null;
+  let error: { message: string } | null = null;
+
+  {
+    const result = await supabase
+      .from("organizations")
+      .insert(payload)
+      .select(submissionFields)
+      .single();
+    data = (result.data ?? null) as DatabaseRow | null;
+    error = result.error;
+  }
+
+  if (error && isMissingEntranceCriteriaColumn(error)) {
+    const { entrance_criteria: _entranceCriteria, ...legacyPayload } = payload;
+    const fallback = await supabase
+      .from("organizations")
+      .insert(legacyPayload)
+      .select(legacySubmissionFields)
+      .single();
+    data = (fallback.data ?? null) as DatabaseRow | null;
+    error = fallback.error;
+  }
 
   if (error || !data) throw new Error("Unable to create submission.");
   return mapSubmission(data);
@@ -244,14 +342,36 @@ export async function updateSubmission(
   id: string,
   values: SubmissionFormValues,
 ) {
-  const { data, error } = await supabase
-    .from("organizations")
-    .update(toDatabaseValues(values))
-    .eq("id", id)
-    .eq("submitter_id", userId)
-    .eq("status", "pending_review")
-    .select(submissionFields)
-    .maybeSingle();
+  const payload = toDatabaseValues(values);
+  let data: DatabaseRow | null = null;
+  let error: { message: string } | null = null;
+
+  {
+    const result = await supabase
+      .from("organizations")
+      .update(payload)
+      .eq("id", id)
+      .eq("submitter_id", userId)
+      .eq("status", "pending_review")
+      .select(submissionFields)
+      .maybeSingle();
+    data = (result.data ?? null) as DatabaseRow | null;
+    error = result.error;
+  }
+
+  if (error && isMissingEntranceCriteriaColumn(error)) {
+    const { entrance_criteria: _entranceCriteria, ...legacyPayload } = payload;
+    const fallback = await supabase
+      .from("organizations")
+      .update(legacyPayload)
+      .eq("id", id)
+      .eq("submitter_id", userId)
+      .eq("status", "pending_review")
+      .select(legacySubmissionFields)
+      .maybeSingle();
+    data = (fallback.data ?? null) as DatabaseRow | null;
+    error = fallback.error;
+  }
 
   if (error) throw new Error("Unable to update submission.");
   if (!data) return null;
@@ -259,12 +379,30 @@ export async function updateSubmission(
 }
 
 export async function getCuratorSubmission(supabase: SupabaseClient, id: string) {
-  const { data, error } = await supabase
-    .from("organizations")
-    .select(submissionFields)
-    .eq("id", id)
-    .in("status", ["pending_review", "approved"])
-    .maybeSingle();
+  let data: DatabaseRow | null = null;
+  let error: { message: string } | null = null;
+
+  {
+    const result = await supabase
+      .from("organizations")
+      .select(submissionFields)
+      .eq("id", id)
+      .in("status", ["pending_review", "approved"])
+      .maybeSingle();
+    data = (result.data ?? null) as DatabaseRow | null;
+    error = result.error;
+  }
+
+  if (error && isMissingEntranceCriteriaColumn(error)) {
+    const fallback = await supabase
+      .from("organizations")
+      .select(legacySubmissionFields)
+      .eq("id", id)
+      .in("status", ["pending_review", "approved"])
+      .maybeSingle();
+    data = (fallback.data ?? null) as DatabaseRow | null;
+    error = fallback.error;
+  }
 
   if (error) throw new Error("Unable to load submission.");
   return data ? mapSubmission(data) : null;
@@ -279,19 +417,40 @@ export async function updateCuratorOrganization(
   publicPositionStatus: PublicPositionStatus,
   publicPositionText: string | null,
 ) {
-  const { data, error } = await supabase
-    .from("organizations")
-    .update({
-      ...toDatabaseValues(values),
-      slug: slug || null,
-      acronym: acronym || null,
-      public_position_status: publicPositionStatus,
-      public_position_text: publicPositionText,
-    })
-    .eq("id", id)
-    .in("status", ["pending_review", "approved"])
-    .select(submissionFields)
-    .maybeSingle();
+  const payload = {
+    ...toDatabaseValues(values),
+    slug: slug || null,
+    acronym: acronym || null,
+    public_position_status: publicPositionStatus,
+    public_position_text: publicPositionText,
+  };
+  let data: DatabaseRow | null = null;
+  let error: { message: string } | null = null;
+
+  {
+    const result = await supabase
+      .from("organizations")
+      .update(payload)
+      .eq("id", id)
+      .in("status", ["pending_review", "approved"])
+      .select(submissionFields)
+      .maybeSingle();
+    data = (result.data ?? null) as DatabaseRow | null;
+    error = result.error;
+  }
+
+  if (error && isMissingEntranceCriteriaColumn(error)) {
+    const { entrance_criteria: _entranceCriteria, ...legacyPayload } = payload;
+    const fallback = await supabase
+      .from("organizations")
+      .update(legacyPayload)
+      .eq("id", id)
+      .in("status", ["pending_review", "approved"])
+      .select(legacySubmissionFields)
+      .maybeSingle();
+    data = (fallback.data ?? null) as DatabaseRow | null;
+    error = fallback.error;
+  }
 
   if (error) throw new Error("Unable to save changes.");
   if (!data) return null;
@@ -299,23 +458,58 @@ export async function updateCuratorOrganization(
 }
 
 export async function getApprovedOrganizationBySlug(supabase: SupabaseClient, slug: string) {
-  const { data, error } = await supabase
-    .from("organizations")
-    .select(submissionFields)
-    .eq("slug", slug)
-    .eq("status", "approved")
-    .maybeSingle();
+  let data: DatabaseRow | null = null;
+  let error: { message: string } | null = null;
+
+  {
+    const result = await supabase
+      .from("organizations")
+      .select(submissionFields)
+      .eq("slug", slug)
+      .eq("status", "approved")
+      .maybeSingle();
+    data = (result.data ?? null) as DatabaseRow | null;
+    error = result.error;
+  }
+
+  if (error && isMissingEntranceCriteriaColumn(error)) {
+    const fallback = await supabase
+      .from("organizations")
+      .select(legacySubmissionFields)
+      .eq("slug", slug)
+      .eq("status", "approved")
+      .maybeSingle();
+    data = (fallback.data ?? null) as DatabaseRow | null;
+    error = fallback.error;
+  }
 
   if (error) throw new Error("Unable to load organization.");
   return data ? mapSubmission(data) : null;
 }
 
 export async function listPendingSubmissions(supabase: SupabaseClient) {
-  const { data, error } = await supabase
-    .from("organizations")
-    .select(submissionFields)
-    .eq("status", "pending_review")
-    .order("submitted_at", { ascending: true });
+  let data: DatabaseRow[] | null = null;
+  let error: { message: string } | null = null;
+
+  {
+    const result = await supabase
+      .from("organizations")
+      .select(submissionFields)
+      .eq("status", "pending_review")
+      .order("submitted_at", { ascending: true });
+    data = (result.data ?? null) as DatabaseRow[] | null;
+    error = result.error;
+  }
+
+  if (error && isMissingEntranceCriteriaColumn(error)) {
+    const fallback = await supabase
+      .from("organizations")
+      .select(legacySubmissionFields)
+      .eq("status", "pending_review")
+      .order("submitted_at", { ascending: true });
+    data = (fallback.data ?? null) as DatabaseRow[] | null;
+    error = fallback.error;
+  }
 
   if (error) throw new Error("Unable to load pending submissions.");
   return (data ?? []).map(mapSubmission);
