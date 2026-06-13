@@ -481,25 +481,18 @@ repository's migration workflow.
 
 ## Testing Strategy
 
-Kintra's future automated testing strategy is intentionally narrow:
+Kintra does not maintain automated tests for UI, components, hooks, routes,
+server handlers, database access, browser behavior, or user journeys.
 
-- Cypress end-to-end tests cover only critical user journeys.
-- Vitest unit tests cover utility functions and other pure, framework-agnostic
-  logic.
-- Components must never have unit tests. Component behavior is tested only
-  when it is part of a critical Cypress journey.
-- Route, hook, snapshot, and broad integration suites are outside the default
-  strategy.
-
-The current test suite predates this decision. Existing component tests do not
-establish a precedent for new tests and should be removed or replaced when the
-future testing foundation is implemented. No test migration is required as
-part of this specification update.
+A test may be added only for a function that is completely agnostic to UI,
+frameworks, browser APIs, server/database clients, and application lifecycle.
+The repository intentionally has no dedicated test runner or shared test
+setup. Testing tooling should be introduced only when an eligible function
+actually requires a test.
 
 See the
 [Kintra Testing Strategy](./kintra-testing-strategy.md)
-for scope, test selection rules, tooling, CI expectations, and migration
-guidance.
+for the test selection rule.
 
 ## Technical Decisions Pending
 

@@ -9,14 +9,6 @@ npm run dev          # Start development server (http://localhost:5173)
 npm run build        # Production build
 npm run start        # Serve production build (react-router-serve)
 npm run typecheck    # Generate route types and run tsc
-npm run test         # Run all Vitest tests once
-npm run test:watch   # Run Vitest in watch mode
-```
-
-Run a single test file:
-
-```bash
-npx vitest run app/lib/submissions/validation.test.ts
 ```
 
 Environment variables required (see `.env.example`):
@@ -97,9 +89,13 @@ Translation keys are defined in `app/locales/en.ts`. The `translate()` function 
 
 ### Testing Strategy
 
-- **Unit tests (Vitest):** Only for pure, framework-agnostic utility functions. Colocated as `<name>.test.ts`. Do not add component unit tests.
-- **E2E tests (Cypress):** Not yet implemented; planned for critical user journeys only.
-- Existing component tests predate the current strategy and should not be treated as precedent for new tests.
+- Do not add tests for UI, components, hooks, routes, server handlers, database
+  access, browser behavior, or user journeys.
+- A test may be added only for a function that is completely agnostic to UI,
+  frameworks, browser APIs, server/database clients, and application
+  lifecycle.
+- The repository intentionally has no dedicated test runner or test setup. Add
+  tooling only when an eligible function actually needs a test.
 
 ### Organization Lifecycle
 
