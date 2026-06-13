@@ -215,17 +215,140 @@ globalStyle(`${heroFallback} > span`, {
   background: "rgba(255,255,255,.36)",
 });
 
+export const profileContent = style({
+  display: "grid",
+  gridTemplateColumns: "minmax(0, 1fr) 190px",
+  gap: 64,
+  alignItems: "start",
+  "@media": {
+    "screen and (max-width: 900px)": {
+      display: "flex",
+      flexDirection: "column",
+      gap: 0,
+    },
+  },
+});
+
+export const sections = style({
+  minWidth: 0,
+  gridColumn: 1,
+  gridRow: 1,
+  width: "100%",
+});
+
 export const tabs = style({
+  position: "sticky",
+  top: 112,
+  gridColumn: 2,
+  gridRow: 1,
+  display: "grid",
+  gap: 6,
+  marginTop: 32,
+  paddingLeft: 18,
+  borderLeft: `1px solid ${vars.color.line}`,
+  "@media": {
+    "screen and (max-width: 900px)": {
+      position: "static",
+      order: -1,
+      width: "100%",
+      display: "flex",
+      gap: 28,
+      overflowX: "auto",
+      marginTop: 0,
+      padding: "22px 0 14px",
+      borderLeft: 0,
+      borderBottom: `1px solid ${vars.color.line}`,
+      scrollbarWidth: "none",
+    },
+  },
+});
+
+globalStyle(`${tabs} a`, {
+  position: "relative",
   display: "flex",
-  gap: 34,
-  overflowX: "auto",
-  padding: "22px 0 14px",
-  borderBottom: `1px solid ${vars.color.line}`,
+  minHeight: 40,
+  alignItems: "center",
+  padding: "8px 12px",
+  borderRadius: 8,
+  color: vars.color.muted,
+  fontSize: 14,
+  fontWeight: 650,
+  transition: "background 180ms ease, color 180ms ease, transform 180ms ease",
+});
+
+globalStyle(`${tabs} a::before`, {
+  content: "",
+  position: "absolute",
+  top: "50%",
+  left: -19,
+  width: 3,
+  height: 22,
+  borderRadius: vars.radius.round,
+  background: vars.color.positive,
+  opacity: 0,
+  transform: "translateY(-50%) scaleY(.45)",
+  transition: "opacity 180ms ease, transform 180ms ease",
+});
+
+globalStyle(`${tabs} a:hover`, {
+  background: vars.color.soft,
+  color: vars.color.ink,
+  transform: "translateX(2px)",
+});
+
+globalStyle(`${tabs} a[aria-current="location"]`, {
+  background: vars.color.soft,
+  color: vars.color.positive,
+});
+
+globalStyle(`${tabs} a[aria-current="location"]::before`, {
+  opacity: 1,
+  transform: "translateY(-50%) scaleY(1)",
+});
+
+globalStyle(`${tabs}::-webkit-scrollbar`, {
+  display: "none",
+});
+
+globalStyle(`${tabs} a`, {
+  "@media": {
+    "screen and (max-width: 900px)": {
+      minHeight: "auto",
+      flex: "0 0 auto",
+      padding: "0 0 10px",
+      borderRadius: 0,
+      whiteSpace: "nowrap",
+      transform: "none",
+    },
+  },
+});
+
+globalStyle(`${tabs} a::before`, {
+  "@media": {
+    "screen and (max-width: 900px)": {
+      top: "auto",
+      right: 0,
+      bottom: -15,
+      left: 0,
+      width: "100%",
+      height: 3,
+      transform: "scaleX(.45)",
+    },
+  },
+});
+
+globalStyle(`${tabs} a[aria-current="location"]::before`, {
+  "@media": {
+    "screen and (max-width: 900px)": {
+      transform: "scaleX(1)",
+    },
+  },
 });
 
 export const section = style({
   padding: "32px 0",
   borderBottom: `1px solid ${vars.color.line}`,
+  scrollMarginTop: 112,
 });
 
 export const heading = style({
