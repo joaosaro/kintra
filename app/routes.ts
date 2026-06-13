@@ -1,7 +1,7 @@
 import { type RouteConfig, index, layout, prefix, route } from "@react-router/dev/routes";
 
 export default [
-  index("routes/root-redirect.ts"),
+  index("routes/index-redirect.ts"),
   route("locale/:locale", "routes/locale.ts"),
   layout("routes/language-layout.tsx", [
     ...prefix(":language", [
