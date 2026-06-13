@@ -14,7 +14,7 @@ import {
   updateCuratorOrganization,
   uploadOrganizationLogo,
 } from "~/lib/submissions/submissions.server";
-import { submissionFormFromFormData } from "~/lib/submissions/validation";
+import { submissionFormFromFormData, validateSubmission } from "~/lib/submissions/validation";
 
 import type { Route } from "./+types/review.$id.edit";
 import type { PublicPositionStatus } from "~/lib/organizations/types";
@@ -54,6 +54,13 @@ export async function action({ params, request }: Route.ActionArgs) {
   }
 
   const values = submissionFormFromFormData(formData);
+  const validationErrors = validateSubmission(values, {
+    organizationLegalForm: String(formData.get("organizationLegalForm") ?? ""),
+    organizationType: String(formData.get("organizationType") ?? ""),
+  });
+  if (Object.keys(validationErrors).length > 0) {
+    return data({ errors: validationErrors, values }, { headers, status: 400 });
+  }
   const slug =
     String(formData.get("slug") ?? "")
       .trim()

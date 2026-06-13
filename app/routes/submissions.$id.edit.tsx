@@ -28,7 +28,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     throw new Response("Not found", { headers, status: 404 });
   }
 
-  if (submission.status !== "draft") {
+  if (submission.status !== "pending_review") {
     throw new Response("This submission is read-only.", {
       headers,
       status: 403,
@@ -63,7 +63,7 @@ export async function action({ params, request }: Route.ActionArgs) {
     return data(
       {
         errors: {
-          form: translate(locale, "We could not save your draft. Please try again."),
+          form: translate(locale, "We could not update your submission. Please try again."),
         },
         values: undefined,
       },

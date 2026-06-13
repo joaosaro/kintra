@@ -12,6 +12,12 @@ import { SiteHeader } from "~/components/ui/site-header";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { cities } from "~/lib/organizations/cities";
 import { categories } from "~/lib/organizations/fixtures";
+import {
+  organizationLegalForms,
+  organizationTypes,
+  type OrganizationLegalForm,
+  type OrganizationType,
+} from "~/lib/organizations/types";
 
 import * as styles from "./submission-form.css";
 
@@ -36,6 +42,8 @@ const emptyValues: SubmissionFormValues = {
   longitude: null,
   name: "",
   neighborhood: "",
+  organizationLegalForm: null,
+  organizationType: null,
   sourceUrl: null,
   submitterRelationship: "",
   supportingNote: null,
@@ -43,6 +51,17 @@ const emptyValues: SubmissionFormValues = {
 };
 
 type TKey = keyof typeof en;
+
+const legalFormLabels: Record<OrganizationLegalForm, TKey> = {
+  association: "Association",
+  cooperative: "Cooperative",
+  informal: "Informal",
+};
+
+const organizationTypeLabels: Record<OrganizationType, TKey> = {
+  initiative: "Initiative",
+  space: "Space",
+};
 
 function CategoryCombobox({ initialSelected }: { initialSelected: string[] }) {
   const { t } = useTranslation();
@@ -388,6 +407,43 @@ export function SubmissionForm({
               >
                 <TextArea name="description" rows={6} defaultValue={values.description} />
               </Field>
+              <div className={styles.columns}>
+                <Field
+                  label={t("Legal form")}
+                  error={
+                    errors.organizationLegalForm
+                      ? t(errors.organizationLegalForm as TKey)
+                      : undefined
+                  }
+                  required
+                >
+                  <Select
+                    name="organizationLegalForm"
+                    defaultValue={values.organizationLegalForm ?? ""}
+                  >
+                    <option value="">{t("Select legal form")}</option>
+                    {organizationLegalForms.map((legalForm) => (
+                      <option key={legalForm} value={legalForm}>
+                        {t(legalFormLabels[legalForm])}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+                <Field
+                  label={t("Entity type")}
+                  hint={t("Optional")}
+                  error={errors.organizationType ? t(errors.organizationType as TKey) : undefined}
+                >
+                  <Select name="organizationType" defaultValue={values.organizationType ?? ""}>
+                    <option value="">{t("Regular organization")}</option>
+                    {organizationTypes.map((organizationType) => (
+                      <option key={organizationType} value={organizationType}>
+                        {t(organizationTypeLabels[organizationType])}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+              </div>
               <div className={styles.fieldset}>
                 <span className={styles.fieldLabel}>{t("Category")}</span>
                 <CategoryCombobox
@@ -544,10 +600,7 @@ export function SubmissionForm({
           </section>
 
           <div className={styles.actions}>
-            <Button type="submit" name="intent" value="draft">
-              {t("Save draft")}
-            </Button>
-            <Button type="submit" name="intent" value="submit" variant="primary">
+            <Button type="submit" variant="primary">
               {t("Submit for review")}
             </Button>
             <Link to={localizedPath("/submissions")}>{t("Cancel")}</Link>

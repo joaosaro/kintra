@@ -1,12 +1,11 @@
-import type { CategoryKey, PublicPositionStatus } from "~/lib/organizations/types";
+import type {
+  CategoryKey,
+  OrganizationLegalForm,
+  OrganizationType,
+  PublicPositionStatus,
+} from "~/lib/organizations/types";
 
-export const submissionStatuses = [
-  "draft",
-  "pending_review",
-  "approved",
-  "rejected",
-  "archived",
-] as const;
+export const submissionStatuses = ["pending_review", "approved", "rejected", "archived"] as const;
 
 export type SubmissionStatus = (typeof submissionStatuses)[number];
 
@@ -26,6 +25,8 @@ export type SubmissionFormValues = {
   longitude: number | null;
   name: string;
   neighborhood: string;
+  organizationLegalForm: OrganizationLegalForm | null;
+  organizationType: OrganizationType | null;
   sourceUrl: string | null;
   submitterRelationship: string;
   supportingNote: string | null;

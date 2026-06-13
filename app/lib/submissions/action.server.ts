@@ -1,22 +1,17 @@
 import { data, redirect } from "react-router";
 
-import { localizePath, translate, type SupportedLocale } from "~/lib/i18n";
+import { localizePath, type SupportedLocale } from "~/lib/i18n";
 
 import { getLogoFile, getOrderedPhotoUpload } from "./files";
 import {
-  createDraft,
+  createSubmission,
   getSubmissionPhotos,
   reconcileSubmissionPhotos,
   removeOrganizationLogo,
-  submitDraft,
-  updateDraft,
+  updateSubmission,
   uploadOrganizationLogo,
 } from "./submissions.server";
-import {
-  submissionFormFromFormData,
-  validateSubmission,
-  type SubmissionIntent,
-} from "./validation";
+import { submissionFormFromFormData, validateSubmission } from "./validation";
 
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 
@@ -35,9 +30,12 @@ export async function handleSubmissionAction({
   user: User;
   locale: SupportedLocale;
 }) {
-  const intent: SubmissionIntent = formData.get("intent") === "submit" ? "submit" : "draft";
+  const value = (name: string) => String(formData.get(name) ?? "");
   const values = submissionFormFromFormData(formData);
-  const errors = validateSubmission(values, intent);
+  const errors = validateSubmission(values, {
+    organizationLegalForm: value("organizationLegalForm"),
+    organizationType: value("organizationType"),
+  });
   const orderedPhotos = getOrderedPhotoUpload(formData);
 
   if (orderedPhotos.error) {
@@ -47,9 +45,9 @@ export async function handleSubmissionAction({
     return data({ errors, values }, { headers, status: 400 });
   }
 
-  let submission = id
-    ? await updateDraft(supabase, user.id, id, values)
-    : await createDraft(supabase, user.id, values);
+  const submission = id
+    ? await updateSubmission(supabase, user.id, id, values)
+    : await createSubmission(supabase, user.id, values);
 
   if (!submission) {
     throw new Response("Submission not found or no longer editable.", {
@@ -93,24 +91,13 @@ export async function handleSubmissionAction({
     });
   }
 
-  if (intent === "submit") {
-    try {
-      submission = await submitDraft(supabase, submission.id, submission.name);
-    } catch {
-      const search = new URLSearchParams({
-        error: translate(
-          locale,
-          "Your draft was saved, but it could not be submitted. Review it and try again.",
-        ),
-      });
-      return redirect(`${localizePath(locale, `/submissions/${submission.id}/edit`)}?${search}`, {
-        headers,
-      });
-    }
+  if (!id) {
     return redirect(`${localizePath(locale, `/submissions/${submission.id}`)}?submitted=1`, {
       headers,
     });
   }
 
-  return redirect(`${localizePath(locale, `/submissions/${submission.id}`)}?saved=1`, { headers });
+  return redirect(`${localizePath(locale, `/submissions/${submission.id}`)}?updated=1`, {
+    headers,
+  });
 }

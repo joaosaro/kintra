@@ -14,6 +14,23 @@ import * as styles from "./organization-profile.css";
 
 import type { OrganizationDetail } from "~/lib/organizations/types";
 
+const organizationLegalFormLabels = {
+  association: "Association",
+  cooperative: "Cooperative",
+  informal: "Informal",
+} as const;
+
+const organizationTypeLabels = {
+  initiative: "Initiative",
+  space: "Space",
+} as const;
+
+const publicPositionStatusLabels = {
+  has_stated_public_position: "Has stated public position",
+  no_stated_public_position: "No stated public position",
+  unknown: "Public position unknown",
+} as const;
+
 const profileSections = [
   { id: "about", label: "About" },
   { id: "activities", label: "Activities" },
@@ -302,6 +319,19 @@ export function OrganizationProfile({
               <div className={styles.infoSection}>
                 <h3 className={styles.subheading}>{t("Practical information")}</h3>
                 <div className={styles.info}>
+                  {organization.organizationLegalForm && (
+                    <Info icon="users" title={t("Legal form")}>
+                      {t(organizationLegalFormLabels[organization.organizationLegalForm])}
+                    </Info>
+                  )}
+                  {organization.organizationType && (
+                    <Info icon="target" title={t("Entity type")}>
+                      {t(organizationTypeLabels[organization.organizationType])}
+                    </Info>
+                  )}
+                  <Info icon="spark" title={t("Public position")}>
+                    {t(publicPositionStatusLabels[organization.publicPositionStatus])}
+                  </Info>
                   <Info icon="map-pin" title={t("Address")}>
                     {organization.address}
                     <br />

@@ -1,4 +1,11 @@
 import { categories } from "~/lib/organizations/fixtures";
+import {
+  organizationLegalForms,
+  organizationTypes,
+  type CategoryKey,
+  type OrganizationLegalForm,
+  type OrganizationType,
+} from "~/lib/organizations/types";
 
 import {
   locationVisibilities,
@@ -7,15 +14,12 @@ import {
   type SubmissionStatus,
 } from "./types";
 
-import type { CategoryKey } from "~/lib/organizations/types";
-
 export const MAX_SUBMISSION_PHOTOS = 3;
 export const MAX_SUBMISSION_PHOTO_BYTES = 10 * 1024 * 1024;
 export const SUBMISSION_PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 export const MAX_ORGANIZATION_LOGO_BYTES = 2 * 1024 * 1024;
 export const ORGANIZATION_LOGO_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 
-export type SubmissionIntent = "draft" | "submit";
 export type SubmissionErrors = Partial<
   Record<keyof SubmissionFormValues | "evidence" | "location" | "form", string>
 >;
@@ -28,6 +32,8 @@ type RawSubmissionForm = Record<
     | "latitude"
     | "locationVisibility"
     | "longitude"
+    | "organizationLegalForm"
+    | "organizationType"
     | "sourceUrl"
     | "supportingNote"
   >,
@@ -37,6 +43,8 @@ type RawSubmissionForm = Record<
   latitude: string;
   locationVisibility: string;
   longitude: string;
+  organizationLegalForm: string;
+  organizationType: string;
   sourceUrl: string;
   supportingNote: string;
 };
@@ -51,6 +59,16 @@ function nullableNumber(value: string) {
   if (!normalized) return null;
   const number = Number(normalized);
   return Number.isFinite(number) ? number : Number.NaN;
+}
+
+function nullableOrganizationLegalForm(value: string) {
+  return organizationLegalForms.includes(value as OrganizationLegalForm)
+    ? (value as OrganizationLegalForm)
+    : null;
+}
+
+function nullableOrganizationType(value: string) {
+  return organizationTypes.includes(value as OrganizationType) ? (value as OrganizationType) : null;
 }
 
 function isHttpUrl(value: string) {
@@ -91,6 +109,8 @@ export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormV
     longitude: nullableNumber(raw.longitude),
     name: raw.name.trim(),
     neighborhood: raw.neighborhood.trim(),
+    organizationLegalForm: nullableOrganizationLegalForm(raw.organizationLegalForm.trim()),
+    organizationType: nullableOrganizationType(raw.organizationType.trim()),
     sourceUrl: nullableText(raw.sourceUrl),
     submitterRelationship: raw.submitterRelationship.trim(),
     supportingNote: nullableText(raw.supportingNote),
@@ -111,6 +131,8 @@ export function submissionFormFromFormData(formData: FormData) {
     longitude: value("longitude"),
     name: value("name"),
     neighborhood: value("neighborhood"),
+    organizationLegalForm: value("organizationLegalForm"),
+    organizationType: value("organizationType"),
     sourceUrl: value("sourceUrl"),
     submitterRelationship: value("submitterRelationship"),
     supportingNote: value("supportingNote"),
@@ -120,10 +142,17 @@ export function submissionFormFromFormData(formData: FormData) {
 
 export function validateSubmission(
   values: SubmissionFormValues,
-  intent: SubmissionIntent,
+  raw?: { organizationLegalForm?: string; organizationType?: string },
 ): SubmissionErrors {
   const errors: SubmissionErrors = {};
+  const rawOrganizationType = raw?.organizationType?.trim() ?? "";
 
+  if (!values.organizationLegalForm) {
+    errors.organizationLegalForm = "Choose a legal form.";
+  }
+  if (rawOrganizationType && !values.organizationType) {
+    errors.organizationType = "Choose a valid entity type.";
+  }
   if (values.contactEmail && !isEmail(values.contactEmail)) {
     errors.contactEmail = "Enter a valid email address.";
   }
@@ -145,8 +174,6 @@ export function validateSubmission(
   ) {
     errors.longitude = "Longitude must be between -180 and 180.";
   }
-
-  if (intent === "draft") return errors;
 
   const required: Array<[keyof SubmissionFormValues, string]> = [
     ["name", "Add a name."],
@@ -215,7 +242,6 @@ export function validateLogoFile(file: PhotoLike) {
 const statusLabels: Record<SubmissionStatus, string> = {
   approved: "Approved",
   archived: "Archived",
-  draft: "Draft",
   pending_review: "Under review",
   rejected: "Rejected",
 };

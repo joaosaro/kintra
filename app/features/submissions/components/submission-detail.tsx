@@ -13,6 +13,17 @@ import type en from "~/locales/en";
 
 type TKey = keyof typeof en;
 
+const legalFormLabels = {
+  association: "Association",
+  cooperative: "Cooperative",
+  informal: "Informal",
+} as const;
+
+const organizationTypeLabels = {
+  initiative: "Initiative",
+  space: "Space",
+} as const;
+
 export function SubmissionDetail({
   message,
   photos,
@@ -43,15 +54,15 @@ export function SubmissionDetail({
             <p className={styles.eyebrow}>
               {t(getSubmissionStatusLabel(submission.status) as TKey)}
             </p>
-            <h1>{submission.name || t("Untitled draft")}</h1>
+            <h1>{submission.name || t("Untitled submission")}</h1>
           </div>
-          {submission.status === "draft" && (
+          {submission.status === "pending_review" && (
             <div className={styles.rowActions}>
               <Link to={localizedPath(`/submissions/${submission.id}/edit`)}>
-                {t("Edit draft")}
+                {t("Edit submission")}
               </Link>
               <Form action={localizedPath(`/submissions/${submission.id}/delete`)} method="post">
-                <button type="submit">{t("Delete draft")}</button>
+                <button type="submit">{t("Delete submission")}</button>
               </Form>
             </div>
           )}
@@ -65,6 +76,26 @@ export function SubmissionDetail({
           <div>
             <dt>{t("Category")}</dt>
             <dd>{display(category ? t(category.label) : null)}</dd>
+          </div>
+          <div>
+            <dt>{t("Legal form")}</dt>
+            <dd>
+              {display(
+                submission.organizationLegalForm
+                  ? t(legalFormLabels[submission.organizationLegalForm] as TKey)
+                  : null,
+              )}
+            </dd>
+          </div>
+          <div>
+            <dt>{t("Entity type")}</dt>
+            <dd>
+              {display(
+                submission.organizationType
+                  ? t(organizationTypeLabels[submission.organizationType] as TKey)
+                  : null,
+              )}
+            </dd>
           </div>
           <div>
             <dt>{t("Neighborhood")}</dt>

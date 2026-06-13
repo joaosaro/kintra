@@ -10,7 +10,13 @@ import { categories, getCategory } from "~/lib/organizations/fixtures";
 
 import * as styles from "./results-panel.css";
 
-import type { CategoryKey, LocationFilter, OrganizationSummary } from "~/lib/organizations/types";
+import type {
+  CategoryKey,
+  LocationFilter,
+  OrganizationLegalForm,
+  OrganizationSummary,
+  OrganizationType,
+} from "~/lib/organizations/types";
 
 function LocationFilterChip({
   locationFilter,
@@ -228,6 +234,122 @@ function CategoryFilterChip({
   );
 }
 
+function OrganizationTypeFilterChip({
+  organizationType,
+  onOrganizationTypeChange,
+}: {
+  organizationType: OrganizationType | "all";
+  onOrganizationTypeChange: (value: OrganizationType | "all") => void;
+}) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const label =
+    organizationType === "all"
+      ? t("All types")
+      : organizationType === "space"
+        ? t("Space")
+        : t("Initiative");
+
+  return (
+    <div className={styles.filterChipWrap}>
+      <button type="button" className={styles.filterChip} onClick={() => setOpen((value) => !value)}>
+        {label} ▾
+      </button>
+      {open && (
+        <>
+          <button
+            aria-label={t("Close")}
+            className={styles.popoverBackdrop}
+            onClick={() => setOpen(false)}
+            type="button"
+          />
+          <div className={styles.popover} role="listbox">
+            <div className={styles.popoverList}>
+              {(["space", "initiative", "all"] as const).map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  className={styles.popoverOption}
+                  onClick={() => {
+                    onOrganizationTypeChange(value);
+                    setOpen(false);
+                  }}
+                >
+                  {value === "all"
+                    ? t("All types")
+                    : value === "space"
+                      ? t("Space")
+                      : t("Initiative")}
+                </button>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function OrganizationLegalFormFilterChip({
+  organizationLegalForm,
+  onOrganizationLegalFormChange,
+}: {
+  organizationLegalForm: OrganizationLegalForm | "all";
+  onOrganizationLegalFormChange: (value: OrganizationLegalForm | "all") => void;
+}) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const label =
+    organizationLegalForm === "all"
+      ? t("All legal forms")
+      : organizationLegalForm === "association"
+        ? t("Association")
+        : organizationLegalForm === "cooperative"
+          ? t("Cooperative")
+          : t("Informal");
+
+  return (
+    <div className={styles.filterChipWrap}>
+      <button type="button" className={styles.filterChip} onClick={() => setOpen((value) => !value)}>
+        {label} ▾
+      </button>
+      {open && (
+        <>
+          <button
+            aria-label={t("Close")}
+            className={styles.popoverBackdrop}
+            onClick={() => setOpen(false)}
+            type="button"
+          />
+          <div className={styles.popover} role="listbox">
+            <div className={styles.popoverList}>
+              {(["all", "association", "cooperative", "informal"] as const).map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  className={styles.popoverOption}
+                  onClick={() => {
+                    onOrganizationLegalFormChange(value);
+                    setOpen(false);
+                  }}
+                >
+                  {value === "all"
+                    ? t("All legal forms")
+                    : value === "association"
+                      ? t("Association")
+                      : value === "cooperative"
+                        ? t("Cooperative")
+                        : t("Informal")}
+                </button>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 function SaveButton({
   slug,
   name,
@@ -280,9 +402,13 @@ export function ResultsPanel({
   allOrganizations,
   query,
   category,
+  organizationLegalForm,
+  organizationType,
   locationFilter,
   onQueryChange,
   onCategoryChange,
+  onOrganizationLegalFormChange,
+  onOrganizationTypeChange,
   onLocationChange,
   onSelect,
   selectedSlug,
@@ -293,9 +419,13 @@ export function ResultsPanel({
   allOrganizations: OrganizationSummary[];
   query: string;
   category: CategoryKey | "all";
+  organizationLegalForm: OrganizationLegalForm | "all";
+  organizationType: OrganizationType | "all";
   locationFilter: LocationFilter;
   onQueryChange: (value: string) => void;
   onCategoryChange: (value: CategoryKey | "all") => void;
+  onOrganizationLegalFormChange: (value: OrganizationLegalForm | "all") => void;
+  onOrganizationTypeChange: (value: OrganizationType | "all") => void;
   onLocationChange: (value: LocationFilter) => void;
   onSelect: (slug: string) => void;
   selectedSlug: string | null;
@@ -322,6 +452,14 @@ export function ResultsPanel({
           onLocationChange={onLocationChange}
         />
         <CategoryFilterChip category={category} onCategoryChange={onCategoryChange} />
+        <OrganizationLegalFormFilterChip
+          organizationLegalForm={organizationLegalForm}
+          onOrganizationLegalFormChange={onOrganizationLegalFormChange}
+        />
+        <OrganizationTypeFilterChip
+          organizationType={organizationType}
+          onOrganizationTypeChange={onOrganizationTypeChange}
+        />
       </div>
       <div className={styles.meta}>
         <strong>

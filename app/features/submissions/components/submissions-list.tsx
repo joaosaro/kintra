@@ -45,7 +45,7 @@ export function SubmissionsList({ submissions }: { submissions: SubmissionRecord
                   <span className={styles.status}>
                     {t(getSubmissionStatusLabel(submission.status) as TKey)}
                   </span>
-                  <h2>{submission.name || t("Untitled draft")}</h2>
+                  <h2>{submission.name || t("Untitled submission")}</h2>
                   <p>
                     {t("Updated")}{" "}
                     {new Intl.DateTimeFormat(locale, {
@@ -55,16 +55,16 @@ export function SubmissionsList({ submissions }: { submissions: SubmissionRecord
                 </div>
                 <div className={styles.rowActions}>
                   <Link to={localizedPath(`/submissions/${submission.id}`)}>{t("View")}</Link>
-                  {submission.status === "draft" && (
+                  {submission.status === "pending_review" && (
                     <>
                       <Link to={localizedPath(`/submissions/${submission.id}/edit`)}>
-                        {t("Edit")}
+                        {t("Edit submission")}
                       </Link>
                       <Form
                         action={localizedPath(`/submissions/${submission.id}/delete`)}
                         method="post"
                       >
-                        <button type="submit">{t("Delete")}</button>
+                        <button type="submit">{t("Delete submission")}</button>
                       </Form>
                     </>
                   )}

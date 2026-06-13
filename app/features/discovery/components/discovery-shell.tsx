@@ -10,7 +10,13 @@ import { DiscoveryMap } from "./discovery-map";
 import * as styles from "./discovery-shell.css";
 import { ResultsPanel } from "./results-panel";
 
-import type { CategoryKey, LocationFilter, OrganizationSummary } from "~/lib/organizations/types";
+import type {
+  CategoryKey,
+  LocationFilter,
+  OrganizationLegalForm,
+  OrganizationSummary,
+  OrganizationType,
+} from "~/lib/organizations/types";
 
 function getFirstMappableSlug(organizations: OrganizationSummary[]) {
   return organizations.find((organization) => organization.location)?.slug ?? null;
@@ -31,6 +37,9 @@ export function DiscoveryShell({
   const [view, setView] = useState<"list" | "map">("list");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryKey | "all">("all");
+  const [organizationLegalForm, setOrganizationLegalForm] =
+    useState<OrganizationLegalForm | "all">("all");
+  const [organizationType, setOrganizationType] = useState<OrganizationType | "all">("space");
   const [locationFilter, setLocationFilter] = useState<LocationFilter>({
     type: "city",
     city: "Lisbon",
@@ -45,6 +54,11 @@ export function DiscoveryShell({
         (locationFilter.type !== "neighborhood" ||
           organization.neighborhood === locationFilter.neighborhood);
       const categoryMatches = category === "all" || organization.primaryCategory === category;
+      const organizationLegalFormMatches =
+        organizationLegalForm === "all" ||
+        organization.organizationLegalForm === organizationLegalForm;
+      const organizationTypeMatches =
+        organizationType === "all" || organization.organizationType === organizationType;
       const text = [
         organization.name,
         organization.neighborhood,
@@ -53,9 +67,15 @@ export function DiscoveryShell({
       ]
         .join(" ")
         .toLowerCase();
-      return locationMatches && categoryMatches && (!normalized || text.includes(normalized));
+      return (
+        locationMatches &&
+        categoryMatches &&
+        organizationLegalFormMatches &&
+        organizationTypeMatches &&
+        (!normalized || text.includes(normalized))
+      );
     });
-  }, [category, locationFilter, organizations, query]);
+  }, [category, locationFilter, organizationLegalForm, organizationType, organizations, query]);
 
   const visibleSelectedSlug =
     selectedSlug !== null && !filtered.some((item) => item.slug === selectedSlug)
@@ -71,6 +91,8 @@ export function DiscoveryShell({
     if (cityChanged) {
       setQuery("");
       setCategory("all");
+      setOrganizationLegalForm("all");
+      setOrganizationType("space");
       setSelectedSlug(
         getFirstMappableSlug(
           organizations.filter((organization) => organization.city === next.city),
@@ -98,9 +120,13 @@ export function DiscoveryShell({
             allOrganizations={organizations}
             query={query}
             category={category}
+            organizationLegalForm={organizationLegalForm}
+            organizationType={organizationType}
             locationFilter={locationFilter}
             onQueryChange={setQuery}
             onCategoryChange={setCategory}
+            onOrganizationLegalFormChange={setOrganizationLegalForm}
+            onOrganizationTypeChange={setOrganizationType}
             onLocationChange={handleLocationChange}
             onSelect={handleSelect}
             selectedSlug={visibleSelectedSlug}

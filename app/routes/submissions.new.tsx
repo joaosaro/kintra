@@ -46,7 +46,7 @@ export async function action({ params, request }: Route.ActionArgs) {
     return data(
       {
         errors: {
-          form: translate(locale, "We could not save your draft. Please try again."),
+          form: translate(locale, "We could not submit your contribution. Please try again."),
         },
         values: undefined,
       },

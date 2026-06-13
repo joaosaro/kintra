@@ -31,8 +31,8 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const search = new URL(request.url).searchParams;
   const message = search.has("submitted")
     ? translate(locale, "Your submission is now under review.")
-    : search.has("saved")
-      ? translate(locale, "Your draft has been saved.")
+    : search.has("updated")
+      ? translate(locale, "Your submission has been updated.")
       : null;
 
   return data({ message, photos, submission }, { headers });

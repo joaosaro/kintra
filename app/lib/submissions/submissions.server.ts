@@ -1,5 +1,3 @@
-import { slugify } from "~/lib/utils/slugify";
-
 import { validateLogoFile, validatePhotoFiles } from "./validation";
 
 import type { OrderedPhotoUploadData } from "./files";
@@ -30,6 +28,8 @@ const submissionFields = `
   location_visibility,
   latitude,
   longitude,
+  organization_legal_form,
+  organization_type,
   contact_email,
   website_url,
   submitter_relationship,
@@ -95,6 +95,9 @@ function mapSubmission(row: DatabaseRow): SubmissionRecord {
     logo: mapLogo(row),
     name: String(row.name ?? ""),
     neighborhood: String(row.neighborhood ?? ""),
+    organizationLegalForm:
+      (row.organization_legal_form as SubmissionRecord["organizationLegalForm"]) ?? null,
+    organizationType: (row.organization_type as SubmissionRecord["organizationType"]) ?? null,
     slug: row.slug ? String(row.slug) : null,
     sourceUrl: row.source_url ? String(row.source_url) : null,
     status: row.status as SubmissionStatus,
@@ -151,6 +154,8 @@ function toDatabaseValues(values: SubmissionFormValues) {
     longitude: values.longitude,
     name: values.name,
     neighborhood: values.neighborhood,
+    organization_legal_form: values.organizationLegalForm,
+    organization_type: values.organizationType,
     source_url: values.sourceUrl,
     submitter_relationship: values.submitterRelationship,
     supporting_note: values.supportingNote,
@@ -210,7 +215,7 @@ export async function getSubmissionPhotos(
   }));
 }
 
-export async function createDraft(
+export async function createSubmission(
   supabase: SupabaseClient,
   userId: string,
   values: SubmissionFormValues,
@@ -219,17 +224,18 @@ export async function createDraft(
     .from("organizations")
     .insert({
       ...toDatabaseValues(values),
-      status: "draft",
+      status: "pending_review",
+      submitted_at: new Date().toISOString(),
       submitter_id: userId,
     })
     .select(submissionFields)
     .single();
 
-  if (error || !data) throw new Error("Unable to save draft.");
+  if (error || !data) throw new Error("Unable to create submission.");
   return mapSubmission(data);
 }
 
-export async function updateDraft(
+export async function updateSubmission(
   supabase: SupabaseClient,
   userId: string,
   id: string,
@@ -240,23 +246,13 @@ export async function updateDraft(
     .update(toDatabaseValues(values))
     .eq("id", id)
     .eq("submitter_id", userId)
-    .eq("status", "draft")
+    .eq("status", "pending_review")
     .select(submissionFields)
     .maybeSingle();
 
-  if (error) throw new Error("Unable to save draft.");
+  if (error) throw new Error("Unable to update submission.");
   if (!data) return null;
   return mapSubmission(data);
-}
-
-export async function submitDraft(supabase: SupabaseClient, id: string, name: string) {
-  const { data, error } = await supabase.rpc("submit_organization", {
-    org_id: id,
-    org_slug: slugify(name),
-  });
-  const row = Array.isArray(data) ? data[0] : data;
-  if (error || !row) throw new Error("Unable to submit for review.");
-  return mapSubmission(row);
 }
 
 export async function getCuratorSubmission(supabase: SupabaseClient, id: string) {
@@ -638,7 +634,7 @@ export async function removeSubmissionPhotos(
   }
 }
 
-export async function deleteDraft(supabase: SupabaseClient, userId: string, id: string) {
+export async function deleteSubmission(supabase: SupabaseClient, userId: string, id: string) {
   const submission = await getSubmission(supabase, userId, id);
   const photos = await getSubmissionPhotos(supabase, id);
   const paths = photos.map((photo) => photo.objectPath);
@@ -648,7 +644,7 @@ export async function deleteDraft(supabase: SupabaseClient, userId: string, id: 
     const { error: storageError } = await supabase.storage.from("submission-photos").remove(paths);
 
     if (storageError) {
-      throw new Error("Unable to delete draft photos.");
+      throw new Error("Unable to delete submission photos.");
     }
   }
 
@@ -657,9 +653,9 @@ export async function deleteDraft(supabase: SupabaseClient, userId: string, id: 
     .delete()
     .eq("id", id)
     .eq("submitter_id", userId)
-    .eq("status", "draft");
+    .eq("status", "pending_review");
 
   if (error) {
-    throw new Error("Unable to delete draft.");
+    throw new Error("Unable to delete submission.");
   }
 }

@@ -6,6 +6,8 @@ type SavedRow = {
   organizations: {
     slug: string;
     name: string;
+    organization_legal_form: string | null;
+    organization_type: string | null;
     primary_category: string;
     categories: string[];
     neighborhood: string;
@@ -22,6 +24,9 @@ function mapSavedRow(row: SavedRow): OrganizationSummary & { savedAt: string } {
     slug: org.slug,
     name: org.name,
     logoUrl: null,
+    organizationLegalForm:
+      org.organization_legal_form as OrganizationSummary["organizationLegalForm"],
+    organizationType: org.organization_type as OrganizationSummary["organizationType"],
     primaryCategory: org.primary_category as CategoryKey,
     categories: org.categories ?? [],
     neighborhood: org.neighborhood ?? "",
@@ -96,7 +101,7 @@ export async function listSavedOrganizations(
       `
       saved_at,
       organizations!inner(
-        slug, name, primary_category, categories,
+        slug, name, organization_legal_form, organization_type, primary_category, categories,
         neighborhood, city, short_description,
         latitude, longitude, status
       )

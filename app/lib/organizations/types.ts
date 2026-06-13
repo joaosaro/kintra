@@ -49,10 +49,20 @@ export const publicPositionStatuses = [
 
 export type PublicPositionStatus = (typeof publicPositionStatuses)[number];
 
+export const organizationLegalForms = ["association", "cooperative", "informal"] as const;
+
+export type OrganizationLegalForm = (typeof organizationLegalForms)[number];
+
+export const organizationTypes = ["space", "initiative"] as const;
+
+export type OrganizationType = (typeof organizationTypes)[number];
+
 export type OrganizationSummary = {
   slug: string;
   name: string;
   logoUrl: string | null;
+  organizationLegalForm: OrganizationLegalForm | null;
+  organizationType: OrganizationType | null;
   primaryCategory: CategoryKey;
   categories: string[];
   neighborhood: string;
@@ -67,6 +77,7 @@ export type OrganizationDetail = OrganizationSummary & {
   acronym: string;
   heroImageUrl: string | null;
   description: string;
+  organizationLegalForm: OrganizationLegalForm | null;
   activityLabel?: string;
   hoursLabel?: string;
   address: string;
@@ -109,4 +120,6 @@ export type LocationFilter =
 export type OrganizationFilters = {
   query?: string;
   category?: CategoryKey | "all";
+  organizationLegalForm?: OrganizationLegalForm | "all";
+  organizationType?: OrganizationType | "all";
 };

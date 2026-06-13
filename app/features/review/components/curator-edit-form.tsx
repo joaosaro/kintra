@@ -1,5 +1,6 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Form, Link } from "react-router";
 
 import { Alert } from "~/components/ui/alert";
@@ -11,12 +12,32 @@ import { SiteHeader } from "~/components/ui/site-header";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { cities } from "~/lib/organizations/cities";
 import { categories } from "~/lib/organizations/fixtures";
-import { publicPositionStatuses } from "~/lib/organizations/types";
+import {
+  organizationLegalForms,
+  organizationTypes,
+  publicPositionStatuses,
+  type OrganizationLegalForm,
+  type OrganizationType,
+} from "~/lib/organizations/types";
 
 import * as styles from "./curator-edit-form.css";
 
 import type { Map as MapLibreMap, Marker as MapLibreMarker } from "maplibre-gl";
 import type { SubmissionLogo, SubmissionPhoto, SubmissionRecord } from "~/lib/submissions/types";
+import type en from "~/locales/en";
+
+type TKey = keyof typeof en;
+
+const legalFormLabels: Record<OrganizationLegalForm, TKey> = {
+  association: "Association",
+  cooperative: "Cooperative",
+  informal: "Informal",
+};
+
+const organizationTypeLabels: Record<OrganizationType, TKey> = {
+  initiative: "Initiative",
+  space: "Space",
+};
 
 function CategoryCombobox({ initialSelected }: { initialSelected: string[] }) {
   const [selected, setSelected] = useState<string[]>(() => [...new Set(initialSelected)]);
@@ -307,6 +328,7 @@ export function CuratorEditForm({
   photos?: SubmissionPhoto[];
   submission: SubmissionRecord;
 }) {
+  const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   const [slug, setSlug] = useState(submission.slug ?? "");
   const [selectedCity, setSelectedCity] = useState(submission.city ?? "Lisbon");
@@ -316,8 +338,8 @@ export function CuratorEditForm({
       <SiteHeader mode="profile" />
       <main className={styles.main}>
         <header className={styles.header}>
-          <p className={styles.eyebrow}>Curator</p>
-          <h1>{submission.name || "Untitled submission"}</h1>
+          <p className={styles.eyebrow}>{t("Curator")}</p>
+          <h1>{submission.name || t("Untitled submission")}</h1>
         </header>
 
         <Form method="post" encType="multipart/form-data" className={styles.form}>
@@ -325,11 +347,11 @@ export function CuratorEditForm({
 
           {/* Curator fields */}
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Publication settings</h2>
+            <h2 className={styles.sectionTitle}>{t("Publication settings")}</h2>
             <div className={styles.fields}>
               <Field
-                label="URL slug"
-                hint="Used in the public URL: /organizations/{slug}"
+                label={t("URL slug")}
+                hint={t("Used in the public URL: /organizations/{slug}")}
                 error={errors.slug}
                 after={
                   slug ? (
@@ -353,15 +375,15 @@ export function CuratorEditForm({
                 />
               </Field>
               <Field
-                label="Acronym"
-                hint="Optional short name (e.g. CAIS, LxFactory)"
+                label={t("Acronym")}
+                hint={t("Optional short name (e.g. CAIS, LxFactory)")}
                 error={errors.acronym}
               >
                 <TextInput
                   type="text"
                   name="acronym"
                   defaultValue={submission.acronym ?? ""}
-                  placeholder="Optional"
+                  placeholder={t("Optional")}
                 />
               </Field>
             </div>
@@ -369,18 +391,47 @@ export function CuratorEditForm({
 
           {/* Basic info */}
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>About the group</h2>
+            <h2 className={styles.sectionTitle}>{t("About the group")}</h2>
             <div className={styles.fields}>
               <div className={styles.identityRow}>
-                <Field label="Name" error={errors.name}>
+                <Field label={t("Name")} error={errors.name}>
                   <TextInput type="text" name="name" defaultValue={submission.name} />
                 </Field>
                 <LogoDropzone existingLogo={logo} organizationName={submission.name} />
               </div>
-              <Field label="Description" error={errors.description}>
+              <Field label={t("Description")} error={errors.description}>
                 <TextArea name="description" rows={5} defaultValue={submission.description} />
               </Field>
-              <Field label="Categories" error={errors.category}>
+              <div className={styles.columns}>
+                <Field label={t("Legal form")} error={errors.organizationLegalForm} required>
+                  <Select
+                    name="organizationLegalForm"
+                    defaultValue={submission.organizationLegalForm ?? ""}
+                  >
+                    <option value="">{t("Select legal form")}</option>
+                    {organizationLegalForms.map((legalForm) => (
+                      <option key={legalForm} value={legalForm}>
+                        {t(legalFormLabels[legalForm])}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+                <Field
+                  label={t("Entity type")}
+                  hint={t("Optional")}
+                  error={errors.organizationType}
+                >
+                  <Select name="organizationType" defaultValue={submission.organizationType ?? ""}>
+                    <option value="">{t("Regular organization")}</option>
+                    {organizationTypes.map((organizationType) => (
+                      <option key={organizationType} value={organizationType}>
+                        {t(organizationTypeLabels[organizationType])}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+              </div>
+              <Field label={t("Categories")} error={errors.category}>
                 <CategoryCombobox
                   initialSelected={[
                     ...(submission.category ? [submission.category] : []),
@@ -393,9 +444,9 @@ export function CuratorEditForm({
 
           {/* Location */}
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Location</h2>
+            <h2 className={styles.sectionTitle}>{t("Location")}</h2>
             <div className={styles.fields}>
-              <Field label="City">
+              <Field label={t("City")}>
                 <Select
                   name="city"
                   value={selectedCity}
@@ -408,7 +459,7 @@ export function CuratorEditForm({
                   ))}
                 </Select>
               </Field>
-              <Field label="Neighborhood" error={errors.neighborhood}>
+              <Field label={t("Neighborhood")} error={errors.neighborhood}>
                 <NeighborhoodCombobox city={selectedCity} initialValue={submission.neighborhood} />
               </Field>
               <AddressAutocomplete
@@ -417,7 +468,10 @@ export function CuratorEditForm({
                 initialLng={submission.longitude}
                 latError={errors.latitude}
               />
-              <Field label="Location visibility" error={errors.locationVisibility}>
+              <Field
+                label={t("Location visibility")}
+                error={errors.locationVisibility ?? errors.location}
+              >
                 <div className={styles.radioGroup}>
                   {(["exact", "approximate", "neighborhood_only"] as const).map((v) => (
                     <label key={v}>
@@ -437,16 +491,16 @@ export function CuratorEditForm({
 
           {/* Contact & context */}
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Contact &amp; context</h2>
+            <h2 className={styles.sectionTitle}>{t("Contact and context")}</h2>
             <div className={styles.fields}>
-              <Field label="Contact email" error={errors.contactEmail}>
+              <Field label={t("Contact email")} error={errors.contactEmail}>
                 <TextInput
                   type="email"
                   name="contactEmail"
                   defaultValue={submission.contactEmail}
                 />
               </Field>
-              <Field label="Website" error={errors.websiteUrl}>
+              <Field label={t("Website")} error={errors.websiteUrl}>
                 <TextInput
                   type="url"
                   name="websiteUrl"
@@ -454,14 +508,14 @@ export function CuratorEditForm({
                   placeholder="https://"
                 />
               </Field>
-              <Field label="Submitter relationship" error={errors.submitterRelationship}>
+              <Field label={t("Submitter relationship")} error={errors.submitterRelationship}>
                 <TextInput
                   type="text"
                   name="submitterRelationship"
                   defaultValue={submission.submitterRelationship}
                 />
               </Field>
-              <Field label="Source URL" error={errors.sourceUrl}>
+              <Field label={t("Source URL")} error={errors.sourceUrl}>
                 <TextInput
                   type="url"
                   name="sourceUrl"
@@ -469,7 +523,7 @@ export function CuratorEditForm({
                   placeholder="https://"
                 />
               </Field>
-              <Field label="Supporting note" error={errors.evidence}>
+              <Field label={t("Supporting note")} error={errors.evidence}>
                 <TextArea
                   name="supportingNote"
                   rows={4}
@@ -481,11 +535,13 @@ export function CuratorEditForm({
 
           {/* Public position */}
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Public position</h2>
+            <h2 className={styles.sectionTitle}>{t("Public position")}</h2>
             <div className={styles.fields}>
               <Field
-                label="Status"
-                hint="Set to 'has stated public position' only when there is explicit public evidence or organization-provided text."
+                label={t("Status")}
+                hint={t(
+                  "Set to 'has stated public position' only when there is explicit public evidence or organization-provided text.",
+                )}
               >
                 <div className={styles.radioGroup}>
                   {publicPositionStatuses.map((v) => (
@@ -502,14 +558,18 @@ export function CuratorEditForm({
                 </div>
               </Field>
               <Field
-                label="Stated public position"
-                hint="Summarize in neutral editorial language. Do not assign left/right or partisan labels unless the organization uses them itself."
+                label={t("Stated public position")}
+                hint={t(
+                  "Summarize in neutral editorial language. Do not assign left/right or partisan labels unless the organization uses them itself.",
+                )}
               >
                 <TextArea
                   name="publicPositionText"
                   rows={4}
                   defaultValue={submission.publicPositionText ?? ""}
-                  placeholder="e.g. The organization advocates for tenant rights and housing justice in Lisbon."
+                  placeholder={t(
+                    "e.g. The organization advocates for tenant rights and housing justice in Lisbon.",
+                  )}
                 />
               </Field>
             </div>
@@ -517,16 +577,16 @@ export function CuratorEditForm({
 
           {/* Photos */}
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Photos</h2>
+            <h2 className={styles.sectionTitle}>{t("Photos")}</h2>
             <PhotoDropzone existingPhotos={photos} />
           </section>
 
           <div className={styles.actions}>
             <Button type="submit" variant="primary">
-              Save changes
+              {t("Save changes")}
             </Button>
             <Link to={localizedPath(cancelPath)} className={styles.cancelLink}>
-              {cancelPath === "/review" ? "Back to review" : "Back to profile"}
+              {cancelPath === "/review" ? t("Back to review") : t("Back to profile")}
             </Link>
           </div>
         </Form>

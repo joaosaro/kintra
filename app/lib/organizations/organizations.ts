@@ -1,6 +1,8 @@
 import type {
   CategoryKey,
   OrganizationDetail,
+  OrganizationLegalForm,
+  OrganizationType,
   OrganizationFilters,
   OrganizationSummary,
   PublicPositionStatus,
@@ -8,6 +10,21 @@ import type {
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 const summaryFields = `
+  slug,
+  name,
+  organization_legal_form,
+  organization_type,
+  primary_category,
+  categories,
+  neighborhood,
+  city,
+  short_description,
+  latitude,
+  longitude,
+  logo_object_path
+`;
+
+const legacySummaryFields = `
   slug,
   name,
   primary_category,
@@ -22,6 +39,29 @@ const summaryFields = `
 
 const detailFields = `
   ${summaryFields},
+  id,
+  acronym,
+  description,
+  organization_legal_form,
+  activity_label,
+  hours_label,
+  address,
+  postal_code,
+  website_url,
+  email,
+  phone,
+  tags,
+  quote,
+  public_position_status,
+  public_position_text,
+  logo_object_path,
+  activities,
+  support_options,
+  recommendations
+`;
+
+const legacyDetailFields = `
+  ${legacySummaryFields},
   id,
   acronym,
   description,
@@ -44,11 +84,24 @@ const detailFields = `
 
 type DatabaseRow = Record<string, unknown>;
 
+function isMissingOrganizationTypeColumn(error: unknown) {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "message" in error &&
+    typeof error.message === "string" &&
+    (error.message.includes("organization_type") ||
+      error.message.includes("organization_legal_form"))
+  );
+}
+
 function mapSummary(row: DatabaseRow): OrganizationSummary {
   return {
     slug: String(row.slug),
     name: String(row.name),
     logoUrl: null,
+    organizationLegalForm: (row.organization_legal_form as OrganizationLegalForm | null) ?? null,
+    organizationType: (row.organization_type as OrganizationType | null) ?? null,
     primaryCategory: row.primary_category as CategoryKey,
     categories: (row.categories as string[]) ?? [],
     neighborhood: String(row.neighborhood ?? ""),
@@ -75,6 +128,8 @@ function mapDetail(
     id: String(row.id),
     acronym: String(row.acronym ?? ""),
     description: String(row.description ?? ""),
+    organizationLegalForm:
+      (row.organization_legal_form as OrganizationDetail["organizationLegalForm"]) ?? null,
     activityLabel: row.activity_label ? String(row.activity_label) : undefined,
     hoursLabel: row.hours_label ? String(row.hours_label) : undefined,
     address: String(row.address ?? ""),
@@ -102,6 +157,14 @@ export async function listOrganizations(
     query = query.eq("primary_category", filters.category);
   }
 
+  if (filters.organizationLegalForm && filters.organizationLegalForm !== "all") {
+    query = query.eq("organization_legal_form", filters.organizationLegalForm);
+  }
+
+  if (filters.organizationType && filters.organizationType !== "all") {
+    query = query.eq("organization_type", filters.organizationType);
+  }
+
   const search = filters.query?.trim();
   if (search) {
     query = query.or(
@@ -113,10 +176,43 @@ export async function listOrganizations(
     );
   }
 
-  const { data, error } = await query.order("name");
+  let data: DatabaseRow[] | null = null;
+  let error: { message: string } | null = null;
+
+  {
+    const result = await query.order("name");
+    data = (result.data ?? null) as DatabaseRow[] | null;
+    error = result.error;
+  }
+
+  if (error && isMissingOrganizationTypeColumn(error)) {
+    let legacyQuery = supabase
+      .from("organizations")
+      .select(legacySummaryFields)
+      .eq("status", "approved");
+
+    if (filters.category && filters.category !== "all") {
+      legacyQuery = legacyQuery.eq("primary_category", filters.category);
+    }
+
+    const search = filters.query?.trim();
+    if (search) {
+      legacyQuery = legacyQuery.or(
+        [
+          `name.ilike.%${search}%`,
+          `neighborhood.ilike.%${search}%`,
+          `short_description.ilike.%${search}%`,
+        ].join(","),
+      );
+    }
+
+    const legacyResult = await legacyQuery.order("name");
+    data = (legacyResult.data ?? null) as DatabaseRow[] | null;
+    error = legacyResult.error;
+  }
 
   if (error) throw new Error(`Unable to load organizations: ${error.message}`);
-  const rows = (data ?? []) as DatabaseRow[];
+  const rows = data ?? [];
   const organizations = rows.map(mapSummary);
   const logoRows = rows
     .map((row, index) => ({
@@ -169,17 +265,35 @@ export async function getOrganizationBySlug(
   supabase: SupabaseClient,
   slug: string,
 ): Promise<OrganizationDetail | null> {
-  const { data, error } = await supabase
-    .from("organizations")
-    .select(detailFields)
-    .eq("slug", slug)
-    .eq("status", "approved")
-    .maybeSingle();
+  let data: DatabaseRow | null = null;
+  let error: { message: string } | null = null;
+
+  {
+    const result = await supabase
+      .from("organizations")
+      .select(detailFields)
+      .eq("slug", slug)
+      .eq("status", "approved")
+      .maybeSingle();
+    data = (result.data ?? null) as DatabaseRow | null;
+    error = result.error;
+  }
+
+  if (error && isMissingOrganizationTypeColumn(error)) {
+    const legacyResult = await supabase
+      .from("organizations")
+      .select(legacyDetailFields)
+      .eq("slug", slug)
+      .eq("status", "approved")
+      .maybeSingle();
+    data = (legacyResult.data ?? null) as DatabaseRow | null;
+    error = legacyResult.error;
+  }
 
   if (error) throw new Error("Unable to load organization.");
   if (!data) return null;
 
-  const row = data as DatabaseRow;
+  const row = data;
   const objectPath = row.logo_object_path ? String(row.logo_object_path) : null;
   const organizationId = String(row.id);
   const [heroImageUrl, logoUrl] = await Promise.all([

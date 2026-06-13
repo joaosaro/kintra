@@ -61,6 +61,16 @@ export const sectionTitle = style({
 });
 
 export const fields = style({ display: "grid", gap: 16 });
+export const columns = style({
+  display: "grid",
+  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+  gap: 16,
+  "@media": {
+    "screen and (max-width: 560px)": {
+      gridTemplateColumns: "1fr",
+    },
+  },
+});
 export const identityRow = style({
   display: "grid",
   gridTemplateColumns: "minmax(0,1fr) 148px",
