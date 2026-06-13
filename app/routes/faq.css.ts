@@ -46,6 +46,18 @@ export const description = style({
   lineHeight: 1.65,
 });
 
+export const betaNote = style({
+  margin: 0,
+  maxWidth: 720,
+  padding: "14px 16px",
+  borderRadius: 16,
+  background: "rgba(62, 124, 56, 0.08)",
+  border: `1px solid ${vars.color.line}`,
+  color: vars.color.ink,
+  fontSize: 14,
+  lineHeight: 1.6,
+});
+
 export const list = style({
   display: "grid",
   gap: 18,

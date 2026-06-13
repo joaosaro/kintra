@@ -45,6 +45,10 @@ export default function Faq() {
         "FAQ: An initiative is primarily an organization, practice, program, network, or project that is open beyond its organizing core.",
     },
     {
+      question: "FAQ: What is excluded from Kintra?",
+      answer: "FAQ: Examples of groups that are excluded from Kintra.",
+    },
+    {
       question: "FAQ: What are some examples of spaces that fit Kintra?",
       answer: "FAQ: Examples of spaces that fit Kintra.",
     },
@@ -62,6 +66,11 @@ export default function Faq() {
           <p className={styles.eyebrow}>FAQ</p>
           <h1 className={styles.title}>{t("Frequently Asked Questions")}</h1>
           <p className={styles.description}>{t("How Kintra decides what belongs on the map.")}</p>
+          <p className={styles.betaNote}>
+            {t(
+              "These criteria are still under beta consideration and may be revised as Kintra evolves.",
+            )}
+          </p>
         </header>
         <div className={styles.list}>
           {faqs.map((item) => (

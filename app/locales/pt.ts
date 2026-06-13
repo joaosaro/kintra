@@ -78,6 +78,8 @@ const pt = {
   "Delete submission": "Eliminar contribuição",
   "Describe your relationship.": "Descreve a tua relação.",
   Description: "Descrição",
+  "These criteria are still under beta consideration and may be revised as Kintra evolves.":
+    "Estes critérios estão ainda em fase beta e poderão ser revistos à medida que a Kintra evolui.",
   "Discover organizations": "Descobrir organizações",
   Draft: "Rascunho",
   "Dismiss mobile navigation": "Fechar navegação móvel",
@@ -346,10 +348,13 @@ const pt = {
     "Na Kintra, um espaço ou iniciativa deve estar aberto ao exterior. Isso significa que não basta existir um grupo fechado, privado, ou apenas interno aos seus membros fundadores. Tem de haver alguma forma clara de participação, acesso, inscrição, visita, colaboração, apoio, ou envolvimento para pessoas de fora.",
   "FAQ: An initiative is primarily an organization, practice, program, network, or project that is open beyond its organizing core.":
     "Uma iniciativa é sobretudo uma organização, prática, programa, rede, ou projeto aberto à participação para além do núcleo organizador. Pode não ter um espaço próprio e ainda assim caber na Kintra, desde que pessoas de fora possam descobrir a iniciativa e perceber como participar, apoiar, juntar-se, ou aparecer.",
+  "FAQ: Examples of groups that are excluded from Kintra.":
+    "Exemplos de exclusões: partidos políticos, estruturas de campanha eleitoral, plataformas de candidatos, igrejas, e grupos que existem apenas para uma pertença interna fechada sem um caminho real de participação para pessoas de fora. Em contraste, iniciativas podem continuar a ser elegíveis quando têm causas cívicas ou políticas sem serem partidárias, como passeios de bicicleta em grupo, defesa da mobilidade, movimentos de escuteiros, redes de apoio mútuo de bairro, ou campanhas de interesse público.",
   "FAQ: Examples of initiatives that fit Kintra.":
-    "Exemplos: uma rede de apoio mútuo, um grupo de caminhadas aberto, uma campanha comunitária, um programa de distribuição alimentar, um grupo de apoio com novas inscrições, ou um coletivo que organiza encontros públicos em locais diferentes.",
+    "Exemplos: um grupo de jogos de tabuleiro aberto a novas pessoas, uma rede de apoio mútuo, um grupo de caminhadas aberto, uma campanha comunitária, um programa de distribuição alimentar, um grupo de apoio com novas inscrições, ou um coletivo que organiza encontros públicos em locais diferentes.",
   "FAQ: Examples of spaces that fit Kintra.":
     "Exemplos: um centro social com bar e agenda pública, uma livraria cooperativa, uma cozinha comunitária, um atelier aberto com oficinas, uma sede associativa com atendimento regular, ou um espaço cultural com programação acessível ao público.",
+  "FAQ: What is excluded from Kintra?": "O que fica excluído da Kintra?",
   "FAQ: What are some examples of initiatives that fit Kintra?":
     "Que exemplos de iniciativas podem entrar na Kintra?",
   "FAQ: What are some examples of spaces that fit Kintra?":

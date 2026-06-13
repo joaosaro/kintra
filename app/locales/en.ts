@@ -77,6 +77,8 @@ const en = {
   "Delete submission": "Delete submission",
   "Describe your relationship.": "Describe your relationship.",
   Description: "Description",
+  "These criteria are still under beta consideration and may be revised as Kintra evolves.":
+    "These criteria are still under beta consideration and may be revised as Kintra evolves.",
   "Discover organizations": "Discover organizations",
   Draft: "Draft",
   "Dismiss mobile navigation": "Dismiss mobile navigation",
@@ -342,10 +344,13 @@ const en = {
     "On Kintra, a space or initiative must be open outward. That means it is not enough for a group to exist only as a closed, private, or purely internal circle. There needs to be some clear way for people from outside the founding group to participate, access, register, visit, collaborate, support, or otherwise get involved.",
   "FAQ: An initiative is primarily an organization, practice, program, network, or project that is open beyond its organizing core.":
     "An initiative is primarily an organization, practice, program, network, or project that is open to participation beyond its organizing core. It may not have its own venue and can still belong on Kintra, as long as people from outside can discover it and understand how to participate, support it, join, or show up.",
+  "FAQ: Examples of groups that are excluded from Kintra.":
+    "Examples of exclusions: political parties, electoral campaign structures, candidate platforms, churches, and groups that exist only for a closed internal membership without any real path for outside people to participate. By contrast, initiatives can still be eligible when they have civic or political causes without being party-political, such as group bike rides, mobility advocacy, scout movements, neighborhood mutual-aid, or public-interest campaigns.",
   "FAQ: Examples of initiatives that fit Kintra.":
-    "Examples: a mutual-aid network, an open walking group, a community campaign, a food distribution program, a support group that accepts new registrations, or a collective that organizes public gatherings in different venues.",
+    "Examples: a board games group open to newcomers, a mutual-aid network, an open walking group, a community campaign, a food distribution program, a support group that accepts new registrations, or a collective that organizes public gatherings in different venues.",
   "FAQ: Examples of spaces that fit Kintra.":
     "Examples: a social center with a public bar and calendar, a cooperative bookstore, a community kitchen, an open studio with workshops, an association headquarters with regular public-facing hours, or a cultural venue with public programming.",
+  "FAQ: What is excluded from Kintra?": "What is excluded from Kintra?",
   "FAQ: What are some examples of initiatives that fit Kintra?":
     "What are some examples of initiatives that fit Kintra?",
   "FAQ: What are some examples of spaces that fit Kintra?":
