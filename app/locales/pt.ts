@@ -180,6 +180,8 @@ const pt = {
   "Show {{name}} on map": "Mostrar {{name}} no mapa",
   "Show on map": "Mostrar no mapa",
   Share: "Partilhar",
+  "Link copied": "Ligação copiada",
+  "Could not copy link": "Não foi possível copiar a ligação",
   "Share a community group or initiative that should be considered for Kintra.":
     "Partilha um grupo ou iniciativa comunitária que deva ser considerado para a Kintra.",
   "Share what you know. Every submission is reviewed before it can affect Kintra's public listings.":

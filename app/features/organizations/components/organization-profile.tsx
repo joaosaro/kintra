@@ -22,6 +22,7 @@ const profileSections = [
 ] as const;
 
 type ProfileSectionId = (typeof profileSections)[number]["id"];
+type ShareStatus = "idle" | "copied" | "error";
 
 function isProfileSectionId(value: string): value is ProfileSectionId {
   return profileSections.some((section) => section.id === value);
@@ -54,6 +55,7 @@ export function OrganizationProfile({
   const mapOrganizations = useMemo(() => [organization], [organization]);
   const category = getCategory(organization.primaryCategory);
   const [activeSection, setActiveSection] = useState<ProfileSectionId>(getHashSection);
+  const [shareStatus, setShareStatus] = useState<ShareStatus>("idle");
 
   const saveFetcher = useFetcher<{ isSaved: boolean }>();
   const optimisticSaved = saveFetcher.data?.isSaved ?? isSaved;
@@ -68,6 +70,13 @@ export function OrganizationProfile({
       window.removeEventListener("popstate", updateFromHash);
     };
   }, []);
+
+  useEffect(() => {
+    if (shareStatus === "idle") return;
+
+    const timeoutId = window.setTimeout(() => setShareStatus("idle"), 2500);
+    return () => window.clearTimeout(timeoutId);
+  }, [shareStatus]);
 
   useEffect(() => {
     const sections = profileSections
@@ -121,6 +130,34 @@ export function OrganizationProfile({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       block: "start",
     });
+  }
+
+  async function handleShare() {
+    const shareUrl = new URL(window.location.href);
+    shareUrl.hash = "";
+    const shareData = {
+      text: organization.description,
+      title: organization.name,
+      url: shareUrl.toString(),
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") {
+          return;
+        }
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareData.url);
+      setShareStatus("copied");
+    } catch {
+      setShareStatus("error");
+    }
   }
 
   return (
@@ -196,10 +233,21 @@ export function OrganizationProfile({
                 {t("Save")}
               </a>
             )}
-            <button type="button">
+            <button type="button" onClick={handleShare}>
               <Icon name="share" />
-              {t("Share")}
+              {shareStatus === "copied"
+                ? t("Link copied")
+                : shareStatus === "error"
+                  ? t("Could not copy link")
+                  : t("Share")}
             </button>
+            <span className={styles.shareStatus} aria-live="polite">
+              {shareStatus === "copied"
+                ? t("Link copied")
+                : shareStatus === "error"
+                  ? t("Could not copy link")
+                  : ""}
+            </span>
           </div>
           {organization.heroImageUrl ? (
             <img

@@ -181,6 +181,18 @@ globalStyle(`${actions} a, ${actions} button`, {
 
 globalStyle(`${actions} svg`, { width: 18, height: 18 });
 
+export const shareStatus = style({
+  position: "absolute",
+  width: 1,
+  height: 1,
+  padding: 0,
+  margin: -1,
+  overflow: "hidden",
+  clip: "rect(0, 0, 0, 0)",
+  whiteSpace: "nowrap",
+  border: 0,
+});
+
 export const primary = style({
   background: `${vars.color.ink} !important`,
   color: "white",

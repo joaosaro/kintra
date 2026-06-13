@@ -179,6 +179,8 @@ const en = {
   "Show {{name}} on map": "Show {{name}} on map",
   "Show on map": "Show on map",
   Share: "Share",
+  "Link copied": "Link copied",
+  "Could not copy link": "Could not copy link",
   "Share a community group or initiative that should be considered for Kintra.":
     "Share a community group or initiative that should be considered for Kintra.",
   "Share what you know. Every submission is reviewed before it can affect Kintra's public listings.":
