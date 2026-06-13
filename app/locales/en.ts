@@ -82,16 +82,23 @@ const en = {
   "Enter a website beginning with http:// or https://.":
     "Enter a website beginning with http:// or https://.",
   Environment: "Environment",
+  "e.g. Open to anyone, membership fee required, or prior registration needed.":
+    "e.g. Open to anyone, membership fee required, or prior registration needed.",
   "Entity type": "Entity type",
   Error: "Error",
   "Exact address": "Exact address",
   "Exact locations require an address and coordinates.":
     "Exact locations require an address and coordinates.",
+  "Entrance criteria": "Entrance criteria",
   "Explore Lisbon's social fabric.": "Explore Lisbon's social fabric.",
   "Explore associations, cooperatives, collectives, and community spaces in Lisbon.":
     "Explore associations, cooperatives, collectives, and community spaces in Lisbon.",
   "Featured activities": "Featured activities",
+  FAQ: "FAQ",
+  "FAQ - Kintra": "FAQ - Kintra",
   "Filter by category": "Filter by category",
+  "Frequently asked questions about how Kintra classifies organizations.":
+    "Frequently asked questions about how Kintra classifies organizations.",
   Association: "Association",
   Food: "Food",
   "Google did not return the information needed to sign you in. Please try again.":

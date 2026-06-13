@@ -42,6 +42,7 @@ const detailFields = `
   id,
   acronym,
   description,
+  entrance_criteria,
   organization_legal_form,
   activity_label,
   hours_label,
@@ -130,6 +131,7 @@ function mapDetail(
     id: String(row.id),
     acronym: String(row.acronym ?? ""),
     description: String(row.description ?? ""),
+    entranceCriteria: row.entrance_criteria ? String(row.entrance_criteria) : null,
     organizationLegalForm:
       (row.organization_legal_form as OrganizationDetail["organizationLegalForm"]) ?? null,
     activityLabel: row.activity_label ? String(row.activity_label) : undefined,

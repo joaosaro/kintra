@@ -78,6 +78,7 @@ export type OrganizationDetail = OrganizationSummary & {
   heroImageUrl: string | null;
   heroImageUrls: string[];
   description: string;
+  entranceCriteria: string | null;
   organizationLegalForm: OrganizationLegalForm | null;
   activityLabel?: string;
   hoursLabel?: string;

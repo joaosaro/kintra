@@ -62,6 +62,36 @@ export const footer = style({
   borderTop: `1px solid ${vars.color.line}`,
 });
 
+export const callout = style({
+  marginTop: "clamp(40px, 6vw, 64px)",
+  padding: "24px",
+  borderRadius: 24,
+  background: vars.color.soft,
+  border: `1px solid ${vars.color.line}`,
+  display: "grid",
+  gap: 12,
+});
+
+export const calloutTitle = style({
+  margin: 0,
+  fontSize: 18,
+  fontWeight: 650,
+  color: vars.color.ink,
+});
+
+export const calloutText = style({
+  margin: 0,
+  fontSize: 15,
+  lineHeight: 1.7,
+  color: vars.color.muted,
+});
+
+export const calloutLink = style({
+  color: vars.color.positive,
+  fontWeight: 700,
+  textDecoration: "none",
+});
+
 export const notice = style({
   margin: 0,
   color: vars.color.muted,

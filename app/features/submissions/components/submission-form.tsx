@@ -37,6 +37,7 @@ const emptyValues: SubmissionFormValues = {
   city: "Lisbon",
   contactEmail: "",
   description: "",
+  entranceCriteria: null,
   latitude: null,
   locationVisibility: null,
   longitude: null,
@@ -407,6 +408,16 @@ export function SubmissionForm({
               >
                 <TextArea name="description" rows={6} defaultValue={values.description} />
               </Field>
+              <Field label={t("Entrance criteria")} hint={t("Optional")}>
+                <TextArea
+                  name="entranceCriteria"
+                  rows={4}
+                  defaultValue={values.entranceCriteria ?? ""}
+                  placeholder={t(
+                    "e.g. Open to anyone, membership fee required, or prior registration needed.",
+                  )}
+                />
+              </Field>
               <div className={styles.columns}>
                 <Field
                   label={t("Legal form")}
@@ -535,6 +546,7 @@ export function SubmissionForm({
             <div className={styles.fields}>
               <Field
                 label={t("Contact email")}
+                hint={t("Optional")}
                 error={errors.contactEmail ? t(errors.contactEmail as TKey) : undefined}
               >
                 <TextInput name="contactEmail" type="email" defaultValue={values.contactEmail} />

@@ -1,5 +1,8 @@
+import { Link } from "react-router";
+
 import { SiteHeader } from "~/components/ui/site-header";
 import { normalizeLocale, translate } from "~/lib/i18n";
+import { useLocalizedPath } from "~/lib/i18n-react";
 
 import * as styles from "./about.css";
 
@@ -38,6 +41,7 @@ export function loader({ params }: Route.LoaderArgs) {
 
 export default function About({ loaderData }: Route.ComponentProps) {
   const { locale } = loaderData;
+  const localizedPath = useLocalizedPath();
   const paragraphs = locale === "en" ? manifestoEN : manifestoPT;
   const closing =
     locale === "en"
@@ -64,6 +68,19 @@ export default function About({ loaderData }: Route.ComponentProps) {
           ))}
           <p className={styles.closing}>{closing}</p>
         </div>
+        <aside className={styles.callout}>
+          <p className={styles.calloutTitle}>
+            {locale === "en" ? "Questions and criteria" : "Perguntas e criterios"}
+          </p>
+          <p className={styles.calloutText}>
+            {locale === "en"
+              ? "Read the FAQ for how Kintra distinguishes spaces from initiatives and what kinds of groups fit the platform."
+              : "Le a FAQ para perceber como a Kintra distingue espacos de iniciativas e que tipos de grupos cabem na plataforma."}
+          </p>
+          <Link className={styles.calloutLink} to={localizedPath("/faq")}>
+            {locale === "en" ? "Open FAQ" : "Abrir FAQ"}
+          </Link>
+        </aside>
         <footer className={styles.footer}>
           <p className={styles.notice}>{notice}</p>
         </footer>

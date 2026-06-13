@@ -74,6 +74,10 @@ export function SubmissionDetail({
             <dd>{display(submission.description)}</dd>
           </div>
           <div>
+            <dt>{t("Entrance criteria")}</dt>
+            <dd>{display(submission.entranceCriteria)}</dd>
+          </div>
+          <div>
             <dt>{t("Category")}</dt>
             <dd>{display(category ? t(category.label) : null)}</dd>
           </div>

@@ -20,6 +20,7 @@ export type SubmissionFormValues = {
   city: string;
   contactEmail: string;
   description: string;
+  entranceCriteria: string | null;
   latitude: number | null;
   locationVisibility: LocationVisibility | null;
   longitude: number | null;

@@ -83,16 +83,23 @@ const pt = {
   "Enter a website beginning with http:// or https://.":
     "Introduz um site que comece por http:// ou https://.",
   Environment: "Ambiente",
+  "e.g. Open to anyone, membership fee required, or prior registration needed.":
+    "ex.: Aberto a qualquer pessoa, quota de membro obrigatória, ou inscrição prévia necessária.",
   "Entity type": "Tipo de entidade",
   Error: "Erro",
   "Exact address": "Morada exata",
   "Exact locations require an address and coordinates.":
     "Localizações exatas requerem morada e coordenadas.",
+  "Entrance criteria": "Critérios de entrada",
   "Explore Lisbon's social fabric.": "Explora o tecido social de Lisboa.",
   "Explore associations, cooperatives, collectives, and community spaces in Lisbon.":
     "Explora associações, cooperativas, coletivos e espaços comunitários em Lisboa.",
   "Featured activities": "Atividades em destaque",
+  FAQ: "FAQ",
+  "FAQ - Kintra": "FAQ - Kintra",
   "Filter by category": "Filtrar por categoria",
+  "Frequently asked questions about how Kintra classifies organizations.":
+    "Perguntas frequentes sobre como a Kintra classifica organizações.",
   Association: "Associação",
   Food: "Alimentação",
   "Google did not return the information needed to sign you in. Please try again.":

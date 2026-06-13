@@ -337,6 +337,11 @@ export function OrganizationProfile({
                       {t(organizationTypeLabels[organization.organizationType])}
                     </Info>
                   )}
+                  {organization.entranceCriteria && (
+                    <Info icon="users" title={t("Entrance criteria")}>
+                      {organization.entranceCriteria}
+                    </Info>
+                  )}
                   <Info icon="spark" title={t("Public position")}>
                     {t(publicPositionStatusLabels[organization.publicPositionStatus])}
                   </Info>

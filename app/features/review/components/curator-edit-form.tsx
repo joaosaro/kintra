@@ -402,6 +402,16 @@ export function CuratorEditForm({
               <Field label={t("Description")} error={errors.description}>
                 <TextArea name="description" rows={5} defaultValue={submission.description} />
               </Field>
+              <Field label={t("Entrance criteria")} hint={t("Optional")}>
+                <TextArea
+                  name="entranceCriteria"
+                  rows={4}
+                  defaultValue={submission.entranceCriteria ?? ""}
+                  placeholder={t(
+                    "e.g. Open to anyone, membership fee required, or prior registration needed.",
+                  )}
+                />
+              </Field>
               <div className={styles.columns}>
                 <Field label={t("Legal form")} error={errors.organizationLegalForm} required>
                   <Select
@@ -493,7 +503,7 @@ export function CuratorEditForm({
           <section className={styles.section}>
             <h2 className={styles.sectionTitle}>{t("Contact and context")}</h2>
             <div className={styles.fields}>
-              <Field label={t("Contact email")} error={errors.contactEmail}>
+              <Field label={t("Contact email")} hint={t("Optional")} error={errors.contactEmail}>
                 <TextInput
                   type="email"
                   name="contactEmail"

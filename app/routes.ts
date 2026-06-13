@@ -7,6 +7,7 @@ export default [
     ...prefix(":language", [
       index("routes/home.tsx"),
       route("about", "routes/about.tsx"),
+      route("faq", "routes/faq.tsx"),
       route("organizations/:slug", "routes/organizations.$slug.tsx"),
       route("organizations/:slug/edit", "routes/organizations.$slug.edit.tsx"),
       route("profile", "routes/profile.tsx"),
@@ -48,6 +49,7 @@ export default [
   route("saved", "routes/legacy-redirect.ts", { id: "legacy-saved" }),
   route("review", "routes/legacy-redirect.ts", { id: "legacy-review" }),
   route("about", "routes/legacy-redirect.ts", { id: "legacy-about" }),
+  route("faq", "routes/legacy-redirect.ts", { id: "legacy-faq" }),
   route("login", "routes/legacy-redirect.ts", { id: "legacy-login" }),
   route("auth/google", "routes/auth.google.ts"),
   route("auth/callback", "routes/auth.callback.ts"),

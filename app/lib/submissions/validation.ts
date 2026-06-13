@@ -34,11 +34,13 @@ type RawSubmissionForm = Record<
     | "longitude"
     | "organizationLegalForm"
     | "organizationType"
+    | "entranceCriteria"
     | "sourceUrl"
     | "supportingNote"
   >,
   string
 > & {
+  entranceCriteria: string;
   categories: string[];
   latitude: string;
   locationVisibility: string;
@@ -104,6 +106,7 @@ export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormV
     city: raw.city.trim(),
     contactEmail: raw.contactEmail.trim(),
     description: raw.description.trim(),
+    entranceCriteria: nullableText(raw.entranceCriteria),
     latitude: nullableNumber(raw.latitude),
     locationVisibility,
     longitude: nullableNumber(raw.longitude),
@@ -126,6 +129,7 @@ export function submissionFormFromFormData(formData: FormData) {
     city: value("city"),
     contactEmail: value("contactEmail"),
     description: value("description"),
+    entranceCriteria: value("entranceCriteria"),
     latitude: value("latitude"),
     locationVisibility: value("locationVisibility"),
     longitude: value("longitude"),
@@ -181,7 +185,6 @@ export function validateSubmission(
     ["category", "Choose a category."],
     ["neighborhood", "Add a neighborhood."],
     ["locationVisibility", "Choose a location privacy level."],
-    ["contactEmail", "Add a contact email."],
     ["websiteUrl", "Add a website."],
     ["submitterRelationship", "Describe your relationship."],
   ];
