@@ -87,5 +87,18 @@ export default tseslint.config(
     },
   },
 
+  {
+    files: ["app/root.tsx", "app/routes/**/*.{ts,tsx}"],
+    rules: {
+      "react-refresh/only-export-components": [
+        "warn",
+        {
+          allowConstantExport: true,
+          allowExportNames: ["action", "headers", "links", "loader", "meta"],
+        },
+      ],
+    },
+  },
+
   prettier,
 );
