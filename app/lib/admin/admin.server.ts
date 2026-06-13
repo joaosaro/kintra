@@ -1,0 +1,106 @@
+import { isAppRole } from "~/lib/auth/user";
+
+import type { AdminDirectoryRoleFilter, AdminDirectoryUser, AdminRoleAuditEntry } from "./types";
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+type RpcUserRow = {
+  user_id: string;
+  display_name: string | null;
+  email: string | null;
+  role: string;
+  created_at: string;
+  last_role_changed_at: string | null;
+};
+
+type RpcAuditRow = {
+  id: string;
+  target_user_id: string;
+  target_display_name: string | null;
+  target_email: string | null;
+  previous_role: string;
+  new_role: string;
+  changed_by_user_id: string;
+  changed_by_display_name: string | null;
+  changed_by_email: string | null;
+  created_at: string;
+};
+
+export function parseAdminDirectoryRoleFilter(value: string | null): AdminDirectoryRoleFilter {
+  return value === "all" || isAppRole(value) ? value : "all";
+}
+
+export async function listAdminDirectoryUsers(
+  supabase: SupabaseClient,
+  options: { query: string; role: AdminDirectoryRoleFilter; limit?: number },
+) {
+  const { data, error } = await supabase.rpc("admin_list_users", {
+    result_limit: options.limit ?? 50,
+    role_filter: options.role === "all" ? null : options.role,
+    search_query: options.query || null,
+  });
+
+  if (error) throw new Error("Unable to load users.");
+
+  return ((data ?? []) as RpcUserRow[]).map(
+    (row): AdminDirectoryUser => ({
+      createdAt: row.created_at,
+      displayName: row.display_name?.trim() || row.email || "Unknown user",
+      email: row.email ?? "",
+      lastRoleChangedAt: row.last_role_changed_at,
+      role: isAppRole(row.role) ? row.role : "member",
+      userId: row.user_id,
+    }),
+  );
+}
+
+export async function listAdminRoleAudit(supabase: SupabaseClient, limit = 12) {
+  const { data, error } = await supabase.rpc("admin_list_role_change_audit", {
+    result_limit: limit,
+  });
+
+  if (error) throw new Error("Unable to load role changes.");
+
+  return ((data ?? []) as RpcAuditRow[]).flatMap((row): AdminRoleAuditEntry[] => {
+    if (!isAppRole(row.previous_role) || !isAppRole(row.new_role)) return [];
+
+    return [
+      {
+        changedByDisplayName: row.changed_by_display_name?.trim() || row.changed_by_email || "",
+        changedByEmail: row.changed_by_email ?? "",
+        changedByUserId: row.changed_by_user_id,
+        createdAt: row.created_at,
+        id: row.id,
+        newRole: row.new_role,
+        previousRole: row.previous_role,
+        targetDisplayName: row.target_display_name?.trim() || row.target_email || "",
+        targetEmail: row.target_email ?? "",
+        targetUserId: row.target_user_id,
+      },
+    ];
+  });
+}
+
+export async function setAdminUserRole(
+  supabase: SupabaseClient,
+  targetUserId: string,
+  nextRole: "member" | "curator",
+) {
+  const { data, error } = await supabase.rpc("admin_set_user_role", {
+    next_role: nextRole,
+    target_user_id: targetUserId,
+  });
+
+  if (error) throw error;
+
+  const [row] = (data ?? []) as Array<{ changed_at: string; role: string; user_id: string }>;
+
+  if (!row || !isAppRole(row.role)) {
+    throw new Error("Unable to update role.");
+  }
+
+  return {
+    changedAt: row.changed_at,
+    role: row.role,
+    userId: row.user_id,
+  };
+}

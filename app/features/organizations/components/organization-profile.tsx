@@ -77,6 +77,7 @@ export function OrganizationProfile({
   const saveFetcher = useFetcher<{ isSaved: boolean }>();
   const optimisticSaved = saveFetcher.data?.isSaved ?? isSaved;
   const loginWithNext = `${localizedPath("/login")}?next=${encodeURIComponent(location.pathname)}`;
+  const heroImages = organization.heroImageUrls;
 
   useEffect(() => {
     const updateFromHash = () => setActiveSection(getHashSection());
@@ -266,12 +267,19 @@ export function OrganizationProfile({
                   : ""}
             </span>
           </div>
-          {organization.heroImageUrl ? (
-            <img
-              className={styles.heroImage}
-              src={organization.heroImageUrl}
-              alt={organization.name}
-            />
+          {heroImages.length > 0 ? (
+            <div className={heroImages.length > 1 ? styles.heroImageGrid : styles.heroImageSingle}>
+              {heroImages.map((imageUrl, index) => (
+                <img
+                  key={imageUrl}
+                  className={styles.heroImage}
+                  src={imageUrl}
+                  alt={
+                    heroImages.length > 1 ? `${organization.name} ${index + 1}` : organization.name
+                  }
+                />
+              ))}
+            </div>
           ) : (
             <div
               className={styles.heroFallback}

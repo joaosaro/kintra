@@ -204,6 +204,21 @@ export const savedActive = style({
   color: "white",
 });
 
+export const heroImageSingle = style({
+  width: "100%",
+});
+
+export const heroImageGrid = style({
+  display: "grid",
+  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+  gap: 14,
+  "@media": {
+    "screen and (max-width: 700px)": {
+      gridTemplateColumns: "1fr",
+    },
+  },
+});
+
 export const heroImage = style({
   width: "100%",
   minHeight: 320,

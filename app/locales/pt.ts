@@ -231,13 +231,56 @@ const pt = {
   "{{count}} of 2 photos selected": "{{count}} de 2 fotos selecionadas",
   "The requested page could not be found.": "Não foi possível encontrar a página pedida.",
   "An unexpected error occurred.": "Ocorreu um erro inesperado.",
+  Administration: "Administração",
+  Action: "Ação",
+  "Admin accounts cannot be edited": "Contas admin não podem ser editadas",
+  "Admin accounts remain visible but cannot be edited here.":
+    "As contas admin permanecem visíveis mas não podem ser editadas aqui.",
+  "All roles": "Todos os papéis",
+  "Apply filters": "Aplicar filtros",
+  Audit: "Auditoria",
+  changed: "alterou",
+  "Choose a valid user before changing a role.":
+    "Escolhe um utilizador válido antes de alterar um papel.",
+  "Could not update the role. Please try again.":
+    "Não foi possível atualizar o papel. Tenta novamente.",
+  Demote: "Despromover",
+  Directory: "Diretório",
+  "Every successful role update is recorded with the actor and timestamp.":
+    "Cada alteração bem-sucedida de papel é registada com o autor e o momento.",
+  Filter: "Filtro",
+  from: "de",
+  Joined: "Entrou",
+  "Last role change": "Última alteração de papel",
+  "Manage registered users and role assignments.":
+    "Gerir utilizadores registados e atribuições de papéis.",
+  "No role changes yet.": "Ainda não há alterações de papel.",
+  "No users matched this search.": "Nenhum utilizador correspondeu a esta pesquisa.",
+  "Only member and curator roles can be assigned here.":
+    "Aqui só podem ser atribuídos os papéis membro e curador.",
+  "Promote to curator": "Promover a curador",
+  "Demote to member": "Despromover para membro",
+  "Recent role changes": "Alterações recentes de papel",
+  "Registered users": "Utilizadores registados",
+  Search: "Pesquisar",
+  "Search by name or email": "Pesquisar por nome ou email",
+  "Search registered users, adjust member and curator access, and keep a lightweight audit trail of role changes.":
+    "Pesquisa utilizadores registados, ajusta o acesso de membros e curadores, e mantém um registo leve das alterações de papel.",
+  "Role updated successfully.": "Papel atualizado com sucesso.",
+  "Role filter": "Filtro de papel",
+  "Showing {{count}} users": "A mostrar {{count}} utilizadores",
+  "That role was already set. Reloaded the latest data.":
+    "Esse papel já estava definido. Os dados mais recentes foram recarregados.",
+  to: "para",
+  "User administration": "Administração de utilizadores",
+  "User administration - Kintra": "Administração de utilizadores - Kintra",
+  User: "Utilizador",
   "Under review": "Em revisão",
   "Untitled draft": "Rascunho sem título",
   "Untitled submission": "Contribuição sem título",
   Updated: "Atualizado",
   "URL slug": "Slug do URL",
-  "Used in the public URL: /organizations/{slug}":
-    "Usado no URL público: /organizations/{slug}",
+  "Used in the public URL: /organizations/{slug}": "Usado no URL público: /organizations/{slug}",
   "Use your Google account to save organizations and take part in local communities.":
     "Usa a tua conta Google para guardar organizações e participar em comunidades locais.",
   Accessible: "Acessível",
@@ -286,8 +329,7 @@ const pt = {
   "e.g. The organization advocates for tenant rights and housing justice in Lisbon.":
     "ex.: A organização defende os direitos dos inquilinos e a justiça habitacional em Lisboa.",
   "Save changes": "Guardar alterações",
-  "Optional short name (e.g. CAIS, LxFactory)":
-    "Nome curto opcional (ex.: CAIS, LxFactory)",
+  "Optional short name (e.g. CAIS, LxFactory)": "Nome curto opcional (ex.: CAIS, LxFactory)",
   "You may also like": "Também podes gostar",
   "Your account": "A tua conta",
   "Your account information is read-only for now.":
