@@ -3,6 +3,16 @@ const pt = {
   "About - Kintra": "Sobre - Kintra",
   "About Kintra's purpose and values.": "Sobre a missão e valores do Kintrae.",
   "About Kintrae": "Sobre o Kintrae",
+  "About manifesto paragraph 1":
+    "Acreditamos que uma cidade não se conhece apenas pelas suas ruas, edifícios ou serviços, mas pelas pessoas que se juntam para cuidar, criar, resistir, aprender e celebrar em comum.",
+  "About manifesto paragraph 2":
+    "O Kintrae nasce para tornar visíveis associações, colectivos, cooperativas, espaços culturais e iniciativas locais que constroem comunidade todos os dias. Queremos facilitar o encontro entre quem procura pertença e quem já está a criar lugares de participação, apoio e vida colectiva.",
+  "About manifesto paragraph 3":
+    "A plataforma não existe para substituir essas comunidades, nem para falar por elas. Existe para as aproximar das pessoas, respeitando a sua autonomia, diversidade e identidade própria.",
+  "About manifesto paragraph 4":
+    "O Kintrae não defende uma linha partidária ou ideológica única. Cada colectivo poderá ter a sua visão, a sua causa e a sua forma de actuar. A plataforma, em si, não será activista para além do seu objectivo central: mapear, dar visibilidade e facilitar o acesso à vida comunitária. Ainda assim, assume de forma clara a defesa dos direitos humanos, das liberdades fundamentais, da comunidade, da fraternidade e da dignidade de todas as pessoas.",
+  "About manifesto paragraph 5":
+    "Queremos uma ferramenta simples, aberta e cuidada, que ajude mais pessoas a encontrar o seu lugar na vida colectiva da cidade.",
   "About the group": "Sobre o grupo",
   Activities: "Atividades",
   "Add a community group or initiative": "Adicionar um grupo ou iniciativa comunitária",
@@ -329,6 +339,32 @@ const pt = {
   "We could not update your submission. Please try again.":
     "Não foi possível atualizar a tua contribuição. Tenta novamente.",
   Website: "Site",
+  "Because belonging is also participating.": "Porque pertencer também é participar.",
+  "FAQ: A space is primarily a place people can go to.":
+    "Um espaço é sobretudo um lugar a que as pessoas podem ir: uma sede, centro, oficina, loja cooperativa, espaço cultural, cozinha comunitária, ou outro ponto físico de encontro. Mesmo que tenha programação ou membros, o elemento central é existir um local reconhecível e acessível ao público exterior em algum grau.",
+  "FAQ: A space or initiative must be open outward.":
+    "Na Kintra, um espaço ou iniciativa deve estar aberto ao exterior. Isso significa que não basta existir um grupo fechado, privado, ou apenas interno aos seus membros fundadores. Tem de haver alguma forma clara de participação, acesso, inscrição, visita, colaboração, apoio, ou envolvimento para pessoas de fora.",
+  "FAQ: An initiative is primarily an organization, practice, program, network, or project that is open beyond its organizing core.":
+    "Uma iniciativa é sobretudo uma organização, prática, programa, rede, ou projeto aberto à participação para além do núcleo organizador. Pode não ter um espaço próprio e ainda assim caber na Kintra, desde que pessoas de fora possam descobrir a iniciativa e perceber como participar, apoiar, juntar-se, ou aparecer.",
+  "FAQ: Examples of initiatives that fit Kintra.":
+    "Exemplos: uma rede de apoio mútuo, um grupo de caminhadas aberto, uma campanha comunitária, um programa de distribuição alimentar, um grupo de apoio com novas inscrições, ou um coletivo que organiza encontros públicos em locais diferentes.",
+  "FAQ: Examples of spaces that fit Kintra.":
+    "Exemplos: um centro social com bar e agenda pública, uma livraria cooperativa, uma cozinha comunitária, um atelier aberto com oficinas, uma sede associativa com atendimento regular, ou um espaço cultural com programação acessível ao público.",
+  "FAQ: What are some examples of initiatives that fit Kintra?":
+    "Que exemplos de iniciativas podem entrar na Kintra?",
+  "FAQ: What are some examples of spaces that fit Kintra?":
+    "Que exemplos de espaços podem entrar na Kintra?",
+  "FAQ: What counts as a space or initiative on Kintra?":
+    "O que conta como espaço ou iniciativa na Kintra?",
+  "FAQ: What is a space?": "O que é um espaço?",
+  "FAQ: What is an initiative?": "O que é uma iniciativa?",
+  "Frequently Asked Questions": "Perguntas Frequentes",
+  "How Kintra decides what belongs on the map.": "Como a Kintra decide o que pertence ao mapa.",
+  Manifesto: "Manifesto",
+  "Open FAQ": "Abrir FAQ",
+  "Questions and criteria": "Perguntas e critérios",
+  "Read the FAQ for how Kintra distinguishes spaces from initiatives and what kinds of groups fit the platform.":
+    "Lê a FAQ para perceber como a Kintra distingue espaços de iniciativas e que tipos de grupos cabem na plataforma.",
   "Set to 'has stated public position' only when there is explicit public evidence or organization-provided text.":
     "Define como 'tem posição pública declarada' apenas quando exista evidência pública explícita ou texto fornecido pela organização.",
   "Summarize in neutral editorial language. Do not assign left/right or partisan labels unless the organization uses them itself.":
@@ -350,6 +386,8 @@ const pt = {
   "Your relationship to this group or initiative": "A tua relação com este grupo ou iniciativa",
   "Your submission has been updated.": "A tua contribuição foi atualizada.",
   "Your submission is now under review.": "A tua contribuição está agora em revisão.",
+  "This manifesto is a working draft, co-written with AI assistance as part of the MVP.":
+    "Este manifesto é um rascunho provisório, co-redigido com apoio de IA no âmbito do MVP.",
   "{{count}} result": "{{count}} resultado",
   "{{count}} results": "{{count}} resultados",
   "{{distance}} from the city center": "{{distance}} do centro da cidade",

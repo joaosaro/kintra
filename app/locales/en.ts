@@ -3,6 +3,16 @@ const en = {
   "About - Kintra": "About - Kintra",
   "About Kintra's purpose and values.": "About Kintra's purpose and values.",
   "About Kintrae": "About Kintrae",
+  "About manifesto paragraph 1":
+    "We believe a city is not known only by its streets, buildings, or services — but by the people who come together to care, create, resist, learn, and celebrate in common.",
+  "About manifesto paragraph 2":
+    "Kintrae was born to make visible the associations, collectives, cooperatives, cultural spaces, and local initiatives that build community every day. We want to ease the connection between those seeking belonging and those already creating spaces for participation, support, and collective life.",
+  "About manifesto paragraph 3":
+    "The platform does not exist to replace these communities, or to speak for them. It exists to bring them closer to people, respecting their autonomy, diversity, and own identity.",
+  "About manifesto paragraph 4":
+    "Kintrae does not champion any single party line or ideology. Each collective may hold its own vision, its own cause, and its own way of acting. The platform itself will not be activist beyond its central purpose: to map, give visibility, and facilitate access to community life. Even so, it clearly stands for human rights, fundamental freedoms, community, fraternity, and the dignity of all people.",
+  "About manifesto paragraph 5":
+    "We want a simple, open, and careful tool that helps more people find their place in the collective life of the city.",
   "About the group": "About the group",
   Activities: "Activities",
   "Add a community group or initiative": "Add a community group or initiative",
@@ -325,6 +335,32 @@ const en = {
   "We could not update your submission. Please try again.":
     "We could not update your submission. Please try again.",
   Website: "Website",
+  "Because belonging is also participating.": "Because belonging is also participating.",
+  "FAQ: A space is primarily a place people can go to.":
+    "A space is primarily a place people can go to: a headquarters, center, workshop, cooperative shop, cultural venue, community kitchen, or another physical point of gathering. Even if it has members or programming, the defining feature is that there is a recognizable place that is accessible to people beyond the core organizers in some way.",
+  "FAQ: A space or initiative must be open outward.":
+    "On Kintra, a space or initiative must be open outward. That means it is not enough for a group to exist only as a closed, private, or purely internal circle. There needs to be some clear way for people from outside the founding group to participate, access, register, visit, collaborate, support, or otherwise get involved.",
+  "FAQ: An initiative is primarily an organization, practice, program, network, or project that is open beyond its organizing core.":
+    "An initiative is primarily an organization, practice, program, network, or project that is open to participation beyond its organizing core. It may not have its own venue and can still belong on Kintra, as long as people from outside can discover it and understand how to participate, support it, join, or show up.",
+  "FAQ: Examples of initiatives that fit Kintra.":
+    "Examples: a mutual-aid network, an open walking group, a community campaign, a food distribution program, a support group that accepts new registrations, or a collective that organizes public gatherings in different venues.",
+  "FAQ: Examples of spaces that fit Kintra.":
+    "Examples: a social center with a public bar and calendar, a cooperative bookstore, a community kitchen, an open studio with workshops, an association headquarters with regular public-facing hours, or a cultural venue with public programming.",
+  "FAQ: What are some examples of initiatives that fit Kintra?":
+    "What are some examples of initiatives that fit Kintra?",
+  "FAQ: What are some examples of spaces that fit Kintra?":
+    "What are some examples of spaces that fit Kintra?",
+  "FAQ: What counts as a space or initiative on Kintra?":
+    "What counts as a space or initiative on Kintra?",
+  "FAQ: What is a space?": "What is a space?",
+  "FAQ: What is an initiative?": "What is an initiative?",
+  "Frequently Asked Questions": "Frequently Asked Questions",
+  "How Kintra decides what belongs on the map.": "How Kintra decides what belongs on the map.",
+  Manifesto: "Manifesto",
+  "Open FAQ": "Open FAQ",
+  "Questions and criteria": "Questions and criteria",
+  "Read the FAQ for how Kintra distinguishes spaces from initiatives and what kinds of groups fit the platform.":
+    "Read the FAQ for how Kintra distinguishes spaces from initiatives and what kinds of groups fit the platform.",
   "Set to 'has stated public position' only when there is explicit public evidence or organization-provided text.":
     "Set to 'has stated public position' only when there is explicit public evidence or organization-provided text.",
   "Summarize in neutral editorial language. Do not assign left/right or partisan labels unless the organization uses them itself.":
@@ -346,6 +382,8 @@ const en = {
   "Your relationship to this group or initiative": "Your relationship to this group or initiative",
   "Your submission has been updated.": "Your submission has been updated.",
   "Your submission is now under review.": "Your submission is now under review.",
+  "This manifesto is a working draft, co-written with AI assistance as part of the MVP.":
+    "This manifesto is a working draft, co-written with AI assistance as part of the MVP.",
   "{{count}} result": "{{count}} result",
   "{{count}} results": "{{count}} results",
   "{{distance}} from the city center": "{{distance}} from the city center",
