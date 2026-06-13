@@ -53,7 +53,7 @@ export function SavedPage({ organizations }: { organizations: SavedOrganization[
         {organizations.length === 0 ? (
           <p className={styles.empty}>{t("No saved organizations yet.")}</p>
         ) : (
-          <ul className={styles.list} role="list">
+          <ul className={styles.list}>
             {organizations.map((org) => (
               <li key={org.slug}>
                 <SavedItem org={org} />

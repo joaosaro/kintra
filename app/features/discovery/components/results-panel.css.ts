@@ -71,6 +71,8 @@ export const popoverBackdrop = style({
   position: "fixed",
   inset: 0,
   zIndex: zIndex.popoverBackdrop,
+  border: 0,
+  background: "transparent",
 });
 
 export const popover = style({

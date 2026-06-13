@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useFetcher, useLocation } from "react-router";
 
@@ -24,6 +24,12 @@ function LocationFilterChip({
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (open) searchInputRef.current?.focus();
+  }, [open]);
+
   const close = () => {
     setOpen(false);
     setSearch("");
@@ -83,15 +89,20 @@ function LocationFilterChip({
       </button>
       {open && (
         <>
-          <div className={styles.popoverBackdrop} onClick={close} />
+          <button
+            aria-label={t("Close")}
+            className={styles.popoverBackdrop}
+            onClick={close}
+            type="button"
+          />
           <div className={styles.popover} role="listbox">
             <input
+              ref={searchInputRef}
               type="search"
               className={styles.popoverSearch}
               placeholder={t("Search cities or neighborhoods...")}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              autoFocus
             />
             <div className={styles.popoverList}>
               {matchingGroups.map(({ city, neighborhoods }) => (
@@ -143,6 +154,7 @@ function CategoryFilterChip({
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const selectedCat = category !== "all" ? categories.find((c) => c.key === category) : null;
   const filtered = categories.filter((c) =>
     t(c.label).toLowerCase().includes(search.toLowerCase()),
@@ -152,6 +164,10 @@ function CategoryFilterChip({
     setOpen(false);
     setSearch("");
   };
+
+  useEffect(() => {
+    if (open) searchInputRef.current?.focus();
+  }, [open]);
 
   return (
     <div className={styles.filterChipWrap}>
@@ -175,15 +191,20 @@ function CategoryFilterChip({
       )}
       {open && (
         <>
-          <div className={styles.popoverBackdrop} onClick={close} />
+          <button
+            aria-label={t("Close")}
+            className={styles.popoverBackdrop}
+            onClick={close}
+            type="button"
+          />
           <div className={styles.popover} role="listbox">
             <input
+              ref={searchInputRef}
               type="search"
               className={styles.popoverSearch}
               placeholder={t("Search categories...")}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              autoFocus
             />
             <div className={styles.popoverList}>
               {filtered.map((item) => (

@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 
 const mobileQuery = "(max-width: 900px)";
 
@@ -19,10 +19,16 @@ function getMobileViewportSnapshot() {
   return window.matchMedia(mobileQuery).matches;
 }
 
+function subscribeHydration() {
+  return () => {};
+}
+
 export function useHydrated() {
-  const [hydrated, setHydrated] = useState(false);
-  useEffect(() => setHydrated(true), []);
-  return hydrated;
+  return useSyncExternalStore(
+    subscribeHydration,
+    () => true,
+    () => false,
+  );
 }
 
 export function useIsMobileViewport() {

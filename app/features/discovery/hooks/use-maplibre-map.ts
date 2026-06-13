@@ -58,12 +58,19 @@ export function useMapLibreMap({
   const selectedSlugRef = useRef(selectedSlug);
   const [error, setError] = useState<string | null>(null);
   const [isReady, setIsReady] = useState(false);
-  onSelectRef.current = onSelect;
-  selectedSlugRef.current = selectedSlug;
+
+  useEffect(() => {
+    onSelectRef.current = onSelect;
+  }, [onSelect]);
+
+  useEffect(() => {
+    selectedSlugRef.current = selectedSlug;
+  }, [selectedSlug]);
 
   // Map init — runs once per compact change, never on organizations/query changes.
   useEffect(() => {
     let disposed = false;
+    const markers = markersRef.current;
 
     async function mount() {
       if (!mapElementRef.current || mapRef.current) return;
@@ -106,13 +113,12 @@ export function useMapLibreMap({
 
     return () => {
       disposed = true;
-      markersRef.current.forEach(({ marker }) => marker.remove());
-      markersRef.current.clear();
+      markers.forEach(({ marker }) => marker.remove());
+      markers.clear();
       mapRef.current?.remove();
       mapRef.current = null;
       setIsReady(false);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [compact, mapCenter, mapZoom, organizations]);
 
   // Marker sync — adds/removes markers when filtered organizations change.

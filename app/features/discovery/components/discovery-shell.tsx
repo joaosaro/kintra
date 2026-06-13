@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/icons";
@@ -35,7 +35,9 @@ export function DiscoveryShell({
     type: "city",
     city: "Lisbon",
   });
-  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(() =>
+    getFirstMappableSlug(organizations.filter((organization) => organization.city === "Lisbon")),
+  );
 
   const filtered = useMemo(() => {
     const normalized = query.trim().toLowerCase();
@@ -57,16 +59,11 @@ export function DiscoveryShell({
     });
   }, [category, locationFilter, organizations, query]);
 
-  useEffect(() => {
-    setSelectedSlug(getFirstMappableSlug(filtered));
-  }, [locationFilter.city]);
-
-  useEffect(() => {
-    if (selectedSlug !== null && !filtered.some((item) => item.slug === selectedSlug))
-      setSelectedSlug(getFirstMappableSlug(filtered));
-  }, [filtered, selectedSlug]);
-
-  const selected = organizations.find((item) => item.slug === selectedSlug) ?? null;
+  const visibleSelectedSlug =
+    selectedSlug !== null && !filtered.some((item) => item.slug === selectedSlug)
+      ? getFirstMappableSlug(filtered)
+      : selectedSlug;
+  const selected = organizations.find((item) => item.slug === visibleSelectedSlug) ?? null;
   const cityConfig = getCity(locationFilter.city as Parameters<typeof getCity>[0]);
   const shouldMountMap = hydrated && (!isMobileViewport || view === "map");
 
@@ -76,6 +73,11 @@ export function DiscoveryShell({
     if (cityChanged) {
       setQuery("");
       setCategory("all");
+      setSelectedSlug(
+        getFirstMappableSlug(
+          organizations.filter((organization) => organization.city === next.city),
+        ),
+      );
     }
   }
 
@@ -103,7 +105,7 @@ export function DiscoveryShell({
             onCategoryChange={setCategory}
             onLocationChange={handleLocationChange}
             onSelect={handleSelect}
-            selectedSlug={selectedSlug}
+            selectedSlug={visibleSelectedSlug}
             isAuthenticated={isAuthenticated}
             savedSlugs={savedSlugs}
           />

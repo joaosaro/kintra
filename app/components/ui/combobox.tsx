@@ -40,7 +40,10 @@ export function Combobox({
   const [input, setInput] = useState("");
   const [open, setOpen] = useState(false);
   const [highlightedIndex, setHighlightedIndex] = useState(0);
-  const selectedValues = Array.isArray(value) ? value : value ? [value] : [];
+  const selectedValues = useMemo(
+    () => (Array.isArray(value) ? value : value ? [value] : []),
+    [value],
+  );
   const selectedOptions = selectedValues.map(
     (selectedValue) =>
       options.find((option) => option.value === selectedValue) ?? {
@@ -148,7 +151,11 @@ export function Combobox({
             {visibleOptions.map((option, index) => {
               const isCustom = canCreate && index === visibleOptions.length - 1;
               return (
-                <li key={`${option.value}-${isCustom ? "custom" : "option"}`} role="option">
+                <li
+                  aria-selected={false}
+                  key={`${option.value}-${isCustom ? "custom" : "option"}`}
+                  role="option"
+                >
                   <button
                     className={[styles.option, isCustom ? styles.create : ""]
                       .filter(Boolean)
