@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { I18nextProvider } from "react-i18next";
 import {
   data,
@@ -70,7 +70,10 @@ export async function loader({ request }: Route.LoaderArgs) {
     supabase.from("profiles").select("locale").eq("id", user.id).maybeSingle(),
   ]);
   const role = isAppRole(roleRecord?.role) ? roleRecord.role : "member";
-  const locale = await resolveRequestLocale(request, profileRecord?.locale);
+  const locale = await resolveRequestLocale(request, {
+    preferProfileLocale: true,
+    profileLocale: profileRecord?.locale,
+  });
 
   let pendingReviewCount: number | null = null;
 
@@ -87,14 +90,6 @@ export async function loader({ request }: Route.LoaderArgs) {
 
 export default function App({ loaderData }: Route.ComponentProps) {
   const i18n = useMemo(() => createI18n(loaderData.locale), [loaderData.locale]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem("kintra_locale", loaderData.locale);
-    } catch {
-      // Safari private browsing can block storage access.
-    }
-  }, [loaderData.locale]);
 
   return (
     <I18nextProvider i18n={i18n}>

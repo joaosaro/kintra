@@ -63,11 +63,23 @@ function localeFromAcceptLanguage(value: string | null) {
   return null;
 }
 
-export async function resolveRequestLocale(request: Request, profileLocale?: string | null) {
+type ResolveRequestLocaleOptions = {
+  preferProfileLocale?: boolean;
+  profileLocale?: string | null;
+};
+
+export async function resolveRequestLocale(
+  request: Request,
+  { preferProfileLocale = false, profileLocale }: ResolveRequestLocaleOptions = {},
+) {
+  const cookieLocale = normalizeLocale(await localeCookie.parse(request.headers.get("Cookie")));
+  const normalizedProfileLocale = normalizeLocale(profileLocale);
+
   return (
     localeFromPathname(new URL(request.url).pathname) ??
-    normalizeLocale(await localeCookie.parse(request.headers.get("Cookie"))) ??
-    normalizeLocale(profileLocale) ??
+    (preferProfileLocale
+      ? (normalizedProfileLocale ?? cookieLocale)
+      : (cookieLocale ?? normalizedProfileLocale)) ??
     localeFromAcceptLanguage(request.headers.get("Accept-Language")) ??
     defaultLocale
   );

@@ -1,8 +1,8 @@
 import { redirect } from "react-router";
 
 import { getSafeReturnPath } from "~/lib/auth/redirects";
-import { localeFromPathname, localizePath, resolveRequestLocale } from "~/lib/i18n";
-import { createSupabaseServerClient } from "~/lib/supabase.server";
+import { localeFromPathname, localizePath } from "~/lib/i18n";
+import { createSupabaseServerClient, resolveSupabaseRequestLocale } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/auth.google";
 
@@ -22,10 +22,12 @@ export async function loader({ request }: Route.LoaderArgs) {
   });
 
   if (error || !data.url) {
-    const locale = localeFromPathname(next) ?? (await resolveRequestLocale(request));
+    const locale =
+      localeFromPathname(next) ?? (await resolveSupabaseRequestLocale(request, supabase));
     const loginUrl = new URL(localizePath(locale, "/login"), requestUrl.origin);
     loginUrl.searchParams.set("error", "oauth_start_failed");
     loginUrl.searchParams.set("next", next);
+
     return redirect(`${loginUrl.pathname}${loginUrl.search}`, { headers });
   }
 

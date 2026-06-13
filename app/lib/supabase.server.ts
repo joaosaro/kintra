@@ -1,5 +1,7 @@
 import { createServerClient, parseCookieHeader, serializeCookieHeader } from "@supabase/ssr";
 
+import { resolveRequestLocale } from "~/lib/i18n";
+
 function getSupabaseEnvironment() {
   const url = import.meta.env.VITE_SUPABASE_URL;
   const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
@@ -36,4 +38,29 @@ export function createSupabaseServerClient(request: Request) {
   });
 
   return { headers, supabase };
+}
+
+export async function resolveSupabaseRequestLocale(
+  request: Request,
+  supabase: ReturnType<typeof createSupabaseServerClient>["supabase"],
+) {
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
+
+  if (error || !user) {
+    return resolveRequestLocale(request);
+  }
+
+  const { data: profileRecord } = await supabase
+    .from("profiles")
+    .select("locale")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  return resolveRequestLocale(request, {
+    preferProfileLocale: true,
+    profileLocale: profileRecord?.locale,
+  });
 }

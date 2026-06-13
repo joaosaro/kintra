@@ -1,8 +1,10 @@
 import { redirect } from "react-router";
 
-import { resolveRequestLocale } from "~/lib/i18n";
+import { createSupabaseServerClient, resolveSupabaseRequestLocale } from "~/lib/supabase.server";
 
 export async function loader({ request }: { request: Request }) {
-  const locale = await resolveRequestLocale(request);
-  return redirect(`/${locale}`);
+  const { headers, supabase } = createSupabaseServerClient(request);
+  const locale = await resolveSupabaseRequestLocale(request, supabase);
+
+  return redirect(`/${locale}`, { headers });
 }
