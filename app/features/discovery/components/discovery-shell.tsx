@@ -35,9 +35,7 @@ export function DiscoveryShell({
     type: "city",
     city: "Lisbon",
   });
-  const [selectedSlug, setSelectedSlug] = useState<string | null>(() =>
-    getFirstMappableSlug(organizations.filter((organization) => organization.city === "Lisbon")),
-  );
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
 
   const filtered = useMemo(() => {
     const normalized = query.trim().toLowerCase();
