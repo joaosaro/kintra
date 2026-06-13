@@ -68,8 +68,9 @@ function isEmail(value: string) {
 
 export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormValues {
   const validKeys = new Set<string>(categories.map((c) => c.key));
-  const predefined = raw.categories.filter((k) => validKeys.has(k)) as CategoryKey[];
-  const custom = raw.categories.filter((k) => !validKeys.has(k) && k.trim().length > 0);
+  const uniqueCategories = [...new Set(raw.categories)];
+  const predefined = uniqueCategories.filter((k) => validKeys.has(k)) as CategoryKey[];
+  const custom = uniqueCategories.filter((k) => !validKeys.has(k) && k.trim().length > 0);
   const category = predefined[0] ?? null;
   const additionalCategories = [...predefined.slice(1), ...custom];
   const locationVisibility = locationVisibilities.includes(

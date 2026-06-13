@@ -46,7 +46,7 @@ type TKey = keyof typeof en;
 
 function CategoryCombobox({ initialSelected }: { initialSelected: string[] }) {
   const { t } = useTranslation();
-  const [selected, setSelected] = useState<string[]>(initialSelected);
+  const [selected, setSelected] = useState<string[]>(() => [...new Set(initialSelected)]);
 
   return (
     <>

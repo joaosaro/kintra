@@ -19,7 +19,7 @@ import type { Map as MapLibreMap, Marker as MapLibreMarker } from "maplibre-gl";
 import type { SubmissionLogo, SubmissionPhoto, SubmissionRecord } from "~/lib/submissions/types";
 
 function CategoryCombobox({ initialSelected }: { initialSelected: string[] }) {
-  const [selected, setSelected] = useState<string[]>(initialSelected);
+  const [selected, setSelected] = useState<string[]>(() => [...new Set(initialSelected)]);
 
   return (
     <>

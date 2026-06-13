@@ -44,6 +44,7 @@ end;
 $$;
 
 revoke all on function public.set_organization_logo(uuid, text, text, text, bigint) from public;
+revoke all on function public.set_organization_logo(uuid, text, text, text, bigint) from anon;
 grant execute on function public.set_organization_logo(uuid, text, text, text, bigint) to authenticated;
 
 create or replace function public.clear_organization_logo(org_id uuid)
@@ -82,4 +83,5 @@ end;
 $$;
 
 revoke all on function public.clear_organization_logo(uuid) from public;
+revoke all on function public.clear_organization_logo(uuid) from anon;
 grant execute on function public.clear_organization_logo(uuid) to authenticated;
