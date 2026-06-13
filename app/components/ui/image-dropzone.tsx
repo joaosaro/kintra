@@ -43,7 +43,7 @@ function rejectionMessage(rejections: FileRejection[], fallback: TKey): TKey {
   const code = rejections[0]?.errors[0]?.code;
   if (code === "file-too-large") return "This image is too large.";
   if (code === "file-invalid-type") return "Choose a JPEG, PNG, or WebP image.";
-  if (code === "too-many-files") return "Choose no more than 3 photos.";
+  if (code === "too-many-files") return "Choose no more than 2 photos.";
   return fallback;
 }
 
@@ -131,7 +131,7 @@ export function LogoDropzone({
           <span className={styles.prompt}>
             <Icon name="upload" className={styles.icon} />
             <span className={styles.promptStrong}>{t("Drop logo or browse")}</span>
-            <span>{t("JPEG, PNG or WebP up to 2 MB")}</span>
+            <span>{t("JPEG, PNG or WebP up to 100 KB")}</span>
           </span>
         )}
       </div>
@@ -265,7 +265,7 @@ export function PhotoDropzone({ existingPhotos }: { existingPhotos: SubmissionPh
         };
       });
       setItems((current) => [...current, ...additions]);
-      setError(files.length > remaining ? t("Choose no more than 3 photos.") : "");
+      setError(files.length > remaining ? t("Choose no more than 2 photos.") : "");
       setAnnouncement(t("Added {{count}} photos", { count: additions.length }));
     },
     onDropRejected: (rejections) => {
@@ -373,11 +373,11 @@ export function PhotoDropzone({ existingPhotos }: { existingPhotos: SubmissionPh
           <span className={styles.promptStrong}>
             {atCapacity ? t("Photo limit reached") : t("Drop photos or browse")}
           </span>
-          <span>{t("{{count}} of 3 photos selected", { count: items.length })}</span>
+          <span>{t("{{count}} of 2 photos selected", { count: items.length })}</span>
         </span>
       </div>
       <p className={styles.hint}>
-        {t("JPEG, PNG or WebP up to 10 MB each. Drag photos to reorder them.")}
+        {t("JPEG, PNG or WebP up to 500 KB each. Drag photos to reorder them.")}
       </p>
       {error && (
         <p className={styles.error} role="alert">

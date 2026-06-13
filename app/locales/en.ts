@@ -48,7 +48,7 @@ const en = {
   "Choose logo": "Choose logo",
   "Choose photos": "Choose photos",
   "Choose a JPEG, PNG, or WebP image.": "Choose a JPEG, PNG, or WebP image.",
-  "Choose no more than 3 photos.": "Choose no more than 3 photos.",
+  "Choose no more than 2 photos.": "Choose no more than 2 photos.",
   City: "City",
   Coimbra: "Coimbra",
   Close: "Close",
@@ -129,9 +129,9 @@ const en = {
   "Public position unknown": "Public position unknown",
   "Drop logo or browse": "Drop logo or browse",
   "Drop photos or browse": "Drop photos or browse",
-  "JPEG, PNG or WebP up to 2 MB": "JPEG, PNG or WebP up to 2 MB",
-  "JPEG, PNG or WebP up to 10 MB each. Drag photos to reorder them.":
-    "JPEG, PNG or WebP up to 10 MB each. Drag photos to reorder them.",
+  "JPEG, PNG or WebP up to 100 KB": "JPEG, PNG or WebP up to 100 KB",
+  "JPEG, PNG or WebP up to 500 KB each. Drag photos to reorder them.":
+    "JPEG, PNG or WebP up to 500 KB each. Drag photos to reorder them.",
   Longitude: "Longitude",
   "Longitude must be between -180 and 180.": "Longitude must be between -180 and 180.",
   "Main navigation": "Main navigation",
@@ -156,10 +156,10 @@ const en = {
   "Oops!": "Oops!",
   Profile: "Profile",
   "Profile - Kintra": "Profile - Kintra",
-  "Optional. Add one JPEG, PNG, or WebP image up to 2 MB.":
-    "Optional. Add one JPEG, PNG, or WebP image up to 2 MB.",
-  "Optional. Add up to three JPEG, PNG, or WebP images.":
-    "Optional. Add up to three JPEG, PNG, or WebP images.",
+  "Optional. Add one JPEG, PNG, or WebP image up to 100 KB.":
+    "Optional. Add one JPEG, PNG, or WebP image up to 100 KB.",
+  "Optional. Add up to two JPEG, PNG, or WebP images.":
+    "Optional. Add up to two JPEG, PNG, or WebP images.",
   "Organization - Kintra": "Organization - Kintra",
   Organization: "Organization",
   "Organization results": "Organization results",
@@ -227,7 +227,7 @@ const en = {
   "This image is too large.": "This image is too large.",
   "Added {{count}} photos": "Added {{count}} photos",
   "Drag {{name}} to reorder": "Drag {{name}} to reorder",
-  "{{count}} of 3 photos selected": "{{count}} of 3 photos selected",
+  "{{count}} of 2 photos selected": "{{count}} of 2 photos selected",
   "The requested page could not be found.": "The requested page could not be found.",
   "An unexpected error occurred.": "An unexpected error occurred.",
   "Under review": "Under review",

@@ -36,7 +36,7 @@ export function getOrderedPhotoUpload(formData: FormData): OrderedPhotoUploadRes
     return { data: null, error: "The photo selection could not be read." };
   }
   if (rawOrder.length > 3) {
-    return { data: null, error: "A submission can have at most 3 photos." };
+    return { data: null, error: "A submission can have at most 2 photos." };
   }
   if (!rawTokens.every((token): token is string => typeof token === "string")) {
     return { data: null, error: "The photo selection could not be read." };

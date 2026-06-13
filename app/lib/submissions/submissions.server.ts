@@ -344,13 +344,13 @@ export async function uploadSubmissionPhotos(
   existingPhotos: SubmissionPhoto[],
 ) {
   const errors = validatePhotoFiles(files);
-  if (existingPhotos.length + files.length > 3) {
-    errors.unshift("A submission can have at most 3 photos.");
+  if (existingPhotos.length + files.length > 2) {
+    errors.unshift("A submission can have at most 2 photos.");
   }
   if (errors.length > 0) return errors;
 
   const usedSortOrders = new Set(existingPhotos.map((photo) => photo.sortOrder));
-  const availableSortOrders = [0, 1, 2].filter((sortOrder) => !usedSortOrders.has(sortOrder));
+  const availableSortOrders = [0, 1].filter((sortOrder) => !usedSortOrders.has(sortOrder));
 
   for (const [index, file] of files.entries()) {
     const photoId = crypto.randomUUID();
@@ -433,8 +433,8 @@ export async function reconcileSubmissionPhotos(
     .map((entry) => upload.filesByToken.get(entry.token))
     .filter((file): file is File => Boolean(file));
   const errors = validatePhotoFiles(orderedFiles);
-  if (upload.order.length > 3 || orderedFiles.length !== upload.filesByToken.size) {
-    errors.unshift("A submission can have at most 3 photos.");
+  if (upload.order.length > 2 || orderedFiles.length !== upload.filesByToken.size) {
+    errors.unshift("A submission can have at most 2 photos.");
   }
   if (upload.order.some((entry) => entry.kind === "existing" && !existingById.has(entry.id))) {
     return ["The photo selection is no longer valid."];

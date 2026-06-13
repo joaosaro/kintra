@@ -14,10 +14,10 @@ import {
   type SubmissionStatus,
 } from "./types";
 
-export const MAX_SUBMISSION_PHOTOS = 3;
-export const MAX_SUBMISSION_PHOTO_BYTES = 10 * 1024 * 1024;
+export const MAX_SUBMISSION_PHOTOS = 2;
+export const MAX_SUBMISSION_PHOTO_BYTES = 500 * 1024;
 export const SUBMISSION_PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
-export const MAX_ORGANIZATION_LOGO_BYTES = 2 * 1024 * 1024;
+export const MAX_ORGANIZATION_LOGO_BYTES = 100 * 1024;
 export const ORGANIZATION_LOGO_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 
 export type SubmissionErrors = Partial<
@@ -215,14 +215,14 @@ type PhotoLike = { name: string; size: number; type: string };
 export function validatePhotoFiles(files: PhotoLike[]) {
   const errors: string[] = [];
   if (files.length > MAX_SUBMISSION_PHOTOS) {
-    errors.push("Choose no more than 3 photos.");
+    errors.push("Choose no more than 2 photos.");
   }
   for (const file of files.slice(0, MAX_SUBMISSION_PHOTOS)) {
     if (!SUBMISSION_PHOTO_TYPES.includes(file.type as never)) {
       errors.push(`${file.name} must be a JPEG, PNG, or WebP image.`);
     }
     if (file.size > MAX_SUBMISSION_PHOTO_BYTES) {
-      errors.push(`${file.name} must be 10 MB or smaller.`);
+      errors.push(`${file.name} must be 500 KB or smaller.`);
     }
   }
   return errors;
@@ -234,7 +234,7 @@ export function validateLogoFile(file: PhotoLike) {
     errors.push(`${file.name} must be a JPEG, PNG, or WebP image.`);
   }
   if (file.size > MAX_ORGANIZATION_LOGO_BYTES) {
-    errors.push(`${file.name} must be 2 MB or smaller.`);
+    errors.push(`${file.name} must be 100 KB or smaller.`);
   }
   return errors;
 }

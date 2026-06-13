@@ -593,7 +593,7 @@ export function SubmissionForm({
               <span>04</span>
               <div>
                 <h2>{t("Photos")}</h2>
-                <p>{t("Optional. Add up to three JPEG, PNG, or WebP images.")}</p>
+                <p>{t("Optional. Add up to two JPEG, PNG, or WebP images.")}</p>
               </div>
             </div>
             <PhotoDropzone existingPhotos={photos} />

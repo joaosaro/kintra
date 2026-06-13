@@ -49,7 +49,7 @@ const pt = {
   "Choose logo": "Escolher logótipo",
   "Choose photos": "Escolher fotos",
   "Choose a JPEG, PNG, or WebP image.": "Escolhe uma imagem JPEG, PNG ou WebP.",
-  "Choose no more than 3 photos.": "Escolhe no máximo 3 fotos.",
+  "Choose no more than 2 photos.": "Escolhe no máximo 2 fotos.",
   City: "Cidade",
   Coimbra: "Coimbra",
   Close: "Fechar",
@@ -130,9 +130,9 @@ const pt = {
   "Public position unknown": "Posição pública desconhecida",
   "Drop logo or browse": "Larga o logótipo ou procura um ficheiro",
   "Drop photos or browse": "Larga fotos ou procura ficheiros",
-  "JPEG, PNG or WebP up to 2 MB": "JPEG, PNG ou WebP até 2 MB",
-  "JPEG, PNG or WebP up to 10 MB each. Drag photos to reorder them.":
-    "JPEG, PNG ou WebP até 10 MB cada. Arrasta as fotos para as reordenar.",
+  "JPEG, PNG or WebP up to 100 KB": "JPEG, PNG ou WebP até 100 KB",
+  "JPEG, PNG or WebP up to 500 KB each. Drag photos to reorder them.":
+    "JPEG, PNG ou WebP até 500 KB cada. Arrasta as fotos para as reordenar.",
   Longitude: "Longitude",
   "Longitude must be between -180 and 180.": "A longitude deve estar entre -180 e 180.",
   "Main navigation": "Navegação principal",
@@ -156,10 +156,10 @@ const pt = {
   "Oops!": "Ups!",
   Profile: "Perfil",
   "Profile - Kintra": "Perfil - Kintra",
-  "Optional. Add one JPEG, PNG, or WebP image up to 2 MB.":
-    "Opcional. Adiciona uma imagem JPEG, PNG ou WebP até 2 MB.",
-  "Optional. Add up to three JPEG, PNG, or WebP images.":
-    "Opcional. Adiciona até três imagens JPEG, PNG ou WebP.",
+  "Optional. Add one JPEG, PNG, or WebP image up to 100 KB.":
+    "Opcional. Adiciona uma imagem JPEG, PNG ou WebP até 100 KB.",
+  "Optional. Add up to two JPEG, PNG, or WebP images.":
+    "Opcional. Adiciona até duas imagens JPEG, PNG ou WebP.",
   "Organization - Kintra": "Organização - Kintra",
   Organization: "Organização",
   "Organization results": "Resultados de organizações",
@@ -228,7 +228,7 @@ const pt = {
   "This image is too large.": "Esta imagem é demasiado grande.",
   "Added {{count}} photos": "{{count}} fotos adicionadas",
   "Drag {{name}} to reorder": "Arrastar {{name}} para reordenar",
-  "{{count}} of 3 photos selected": "{{count}} de 3 fotos selecionadas",
+  "{{count}} of 2 photos selected": "{{count}} de 2 fotos selecionadas",
   "The requested page could not be found.": "Não foi possível encontrar a página pedida.",
   "An unexpected error occurred.": "Ocorreu um erro inesperado.",
   "Under review": "Em revisão",
