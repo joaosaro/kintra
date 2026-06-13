@@ -3,9 +3,11 @@ import { useTranslation } from "react-i18next";
 import { Link, useFetcher, useLocation } from "react-router";
 
 import { Icon } from "~/components/icons";
+import { CategoryMark } from "~/components/ui/category-mark";
 import { SiteHeader } from "~/components/ui/site-header";
 import { DiscoveryMap } from "~/features/discovery/components/discovery-map";
 import { useLocalizedPath } from "~/lib/i18n-react";
+import { getCategory } from "~/lib/organizations/fixtures";
 
 import { Info } from "./organization-info";
 import * as styles from "./organization-profile.css";
@@ -27,6 +29,7 @@ export function OrganizationProfile({
   const localizedPath = useLocalizedPath();
   const location = useLocation();
   const mapOrganizations = useMemo(() => [organization], [organization]);
+  const category = getCategory(organization.primaryCategory);
 
   const saveFetcher = useFetcher<{ isSaved: boolean }>();
   const optimisticSaved = saveFetcher.data?.isSaved ?? isSaved;
@@ -35,37 +38,40 @@ export function OrganizationProfile({
   return (
     <main className={styles.page}>
       <SiteHeader mode="profile" />
-      <div className={styles.layout}>
-        <div className={styles.main}>
-          <div className={styles.topBar}>
-            <Link className={styles.back} to={localizedPath("/")}>
-              <Icon name="arrow-left" />
-              {t("Back to results")}
+      <div className={styles.main}>
+        <div className={styles.topBar}>
+          <Link className={styles.back} to={localizedPath("/")}>
+            <Icon name="arrow-left" />
+            {t("Back to results")}
+          </Link>
+          {isCurator && (
+            <Link
+              className={styles.editLink}
+              to={localizedPath(`/organizations/${organization.slug}/edit`)}
+            >
+              Edit
             </Link>
-            {isCurator && (
-              <Link
-                className={styles.editLink}
-                to={localizedPath(`/organizations/${organization.slug}/edit`)}
+          )}
+        </div>
+        <section className={styles.hero}>
+          <div className={styles.identity}>
+            {organization.logoUrl ? (
+              <img
+                className={styles.logo}
+                src={organization.logoUrl}
+                alt={`${organization.name} logo`}
+              />
+            ) : (
+              <div
+                className={styles.logoFallback}
+                aria-hidden="true"
+                style={{ background: category.tone }}
               >
-                Edit
-              </Link>
-            )}
-          </div>
-          <section className={styles.hero}>
-            <div className={styles.heroCopy}>
-              <div className={styles.identity}>
-                {organization.logoUrl && (
-                  <img
-                    className={styles.logo}
-                    src={organization.logoUrl}
-                    alt={`${organization.name} logo`}
-                  />
-                )}
-                <div>
-                  <p className={styles.category}>{organization.categories.join(" / ")}</p>
-                  <h1 className={styles.title}>{organization.name}</h1>
-                </div>
+                <CategoryMark category={organization.primaryCategory} />
               </div>
+            )}
+            <div>
+              <h1 className={styles.title}>{organization.name}</h1>
               <p className={styles.meta}>
                 <Icon name="map-pin" />
                 {organization.neighborhood}, {organization.city}
@@ -79,161 +85,153 @@ export function OrganizationProfile({
                   </>
                 )}
               </p>
-              <p className={styles.description}>{organization.description}</p>
-              {(organization.activityLabel || organization.hoursLabel) && (
-                <p className={styles.status}>
-                  {organization.activityLabel && <strong>{organization.activityLabel}</strong>}
-                  {organization.activityLabel && organization.hoursLabel && " / "}
-                  {organization.hoursLabel}
-                </p>
-              )}
-              <div className={styles.actions}>
-                <a className={styles.primary} href="#about">
-                  {t("View full profile")}
-                </a>
-                {isAuthenticated ? (
-                  <saveFetcher.Form method="post">
-                    <input
-                      type="hidden"
-                      name="intent"
-                      value={optimisticSaved ? "unsave" : "save"}
-                    />
-                    <button
-                      type="submit"
-                      className={optimisticSaved ? styles.savedActive : undefined}
-                    >
-                      <Icon name="bookmark" />
-                      {optimisticSaved ? t("Saved") : t("Save")}
-                    </button>
-                  </saveFetcher.Form>
-                ) : (
-                  <a href={loginWithNext}>
-                    <Icon name="bookmark" />
-                    {t("Save")}
-                  </a>
-                )}
-                <button type="button">
-                  <Icon name="share" />
-                  {t("Share")}
+            </div>
+          </div>
+          <p className={styles.description}>{organization.description}</p>
+          <div className={styles.categoryList}>
+            {organization.categories.map((item) => (
+              <span key={item}>{item}</span>
+            ))}
+          </div>
+          <div className={styles.actions}>
+            {isAuthenticated ? (
+              <saveFetcher.Form method="post">
+                <input type="hidden" name="intent" value={optimisticSaved ? "unsave" : "save"} />
+                <button type="submit" className={optimisticSaved ? styles.savedActive : undefined}>
+                  <Icon name="bookmark" />
+                  {optimisticSaved ? t("Saved") : t("Save")}
                 </button>
-              </div>
+              </saveFetcher.Form>
+            ) : (
+              <a href={loginWithNext}>
+                <Icon name="bookmark" />
+                {t("Save")}
+              </a>
+            )}
+            <button type="button">
+              <Icon name="share" />
+              {t("Share")}
+            </button>
+          </div>
+          {organization.heroImageUrl ? (
+            <img
+              className={styles.heroImage}
+              src={organization.heroImageUrl}
+              alt={organization.name}
+            />
+          ) : (
+            <div
+              className={styles.heroFallback}
+              aria-hidden="true"
+              style={{ background: category.tone }}
+            >
+              <CategoryMark category={organization.primaryCategory} />
             </div>
-            <div className={styles.venue} role="img" aria-label={t("Community venue interior")} />
-          </section>
-          <nav className={styles.tabs} aria-label={t("Profile sections")}>
-            <a href="#about">{t("About")}</a>
-            <a href="#activities">{t("Activities")}</a>
-            <a href="#support">{t("How to help")}</a>
-          </nav>
-          <section className={`${styles.section} ${styles.aboutGrid}`} id="about">
-            <div>
-              <h2 className={styles.heading}>{t("About")}</h2>
-              <p className={styles.body}>
-                {organization.description}{" "}
-                {t(
-                  "Kintra highlights the people, practices, and neighborhood relationships that make this place part of Lisbon's community life.",
-                )}
-              </p>
-              <div className={styles.tags}>
-                {organization.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
-            </div>
-            <div>
-              <h2 className={styles.heading}>{t("Practical information")}</h2>
-              <div className={styles.info}>
-                <Info icon="clock" title={t("Hours")}>
-                  {organization.hoursLabel}
-                </Info>
-                <Info icon="map-pin" title={t("Address")}>
-                  {organization.address}
-                  <br />
-                  {organization.postalCode}
-                </Info>
-                <Info icon="world" title={t("Website")}>
-                  <a href={organization.websiteUrl}>
-                    {organization.websiteUrl.replace("https://", "")}
-                  </a>
-                </Info>
-                <Info icon="mail" title={t("Email")}>
-                  {organization.email}
-                </Info>
-                <Info icon="phone" title={t("Phone")}>
-                  {organization.phone}
-                </Info>
-              </div>
-            </div>
-          </section>
+          )}
+        </section>
+        <nav className={styles.tabs} aria-label={t("Profile sections")}>
+          <a href="#about">{t("About")}</a>
+          <a href="#activities">{t("Activities")}</a>
+          <a href="#support">{t("How to help")}</a>
+          <a href="#map">{t("Map")}</a>
+        </nav>
+        <section className={styles.section} id="about">
+          <h2 className={styles.heading}>{t("About")}</h2>
+          <p className={styles.body}>
+            {organization.description}{" "}
+            {t(
+              "Kintra highlights the people, practices, and neighborhood relationships that make this place part of Lisbon's community life.",
+            )}
+          </p>
+          <div className={styles.tags}>
+            {organization.tags.map((tag) => (
+              <span key={tag}>{tag}</span>
+            ))}
+          </div>
           {organization.publicPositionStatus === "has_stated_public_position" &&
             organization.publicPositionText && (
-              <section className={styles.section}>
-                <h2 className={styles.heading}>{t("Stated public position")}</h2>
+              <div className={styles.publicPosition}>
+                <h3>{t("Stated public position")}</h3>
                 <p className={styles.body}>{organization.publicPositionText}</p>
-              </section>
-            )}
-          {organization.activities.length > 0 && (
-            <section className={styles.section} id="activities">
-              <h2 className={styles.heading}>{t("Featured activities")}</h2>
-              <div className={styles.activities}>
-                {organization.activities.map((activity) => (
-                  <article className={styles.activity} key={activity.id}>
-                    <div className={styles.activityImage} />
-                    <div>
-                      <time>
-                        {activity.dateLabel} / {activity.timeLabel}
-                      </time>
-                      <h3>{activity.title}</h3>
-                      <p>{activity.description}</p>
-                    </div>
-                  </article>
-                ))}
               </div>
-            </section>
+            )}
+          <div className={styles.infoSection}>
+            <h3 className={styles.subheading}>{t("Practical information")}</h3>
+            <div className={styles.info}>
+              <Info icon="map-pin" title={t("Address")}>
+                {organization.address}
+                <br />
+                {organization.postalCode}
+              </Info>
+              <Info icon="world" title={t("Website")}>
+                <a href={organization.websiteUrl}>
+                  {organization.websiteUrl.replace("https://", "")}
+                </a>
+              </Info>
+              <Info icon="mail" title={t("Email")}>
+                {organization.email}
+              </Info>
+              <Info icon="phone" title={t("Phone")}>
+                {organization.phone}
+              </Info>
+            </div>
+          </div>
+        </section>
+        <section className={styles.section} id="activities">
+          <h2 className={styles.heading}>{t("Featured activities")}</h2>
+          {organization.activities.length > 0 ? (
+            <div className={styles.activities}>
+              {organization.activities.map((activity) => (
+                <article className={styles.activity} key={activity.id}>
+                  <div className={styles.activityImage} />
+                  <div>
+                    <time>
+                      {activity.dateLabel} / {activity.timeLabel}
+                    </time>
+                    <h3>{activity.title}</h3>
+                    <p>{activity.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p className={styles.body}>No activities shared on Kintra yet.</p>
           )}
-        </div>
-        <aside className={styles.side}>
-          <div className={styles.sideMap}>
+        </section>
+        <section className={styles.section} id="support">
+          {organization.quote && (
+            <blockquote className={styles.quote}>{organization.quote}</blockquote>
+          )}
+          <h2 className={styles.heading}>{t("How to help")}</h2>
+          <div className={styles.support}>
+            {organization.supportOptions.map((option) => (
+              <a href="#about" key={option.id}>
+                <span>
+                  <strong>{option.title}</strong>
+                  {option.description}
+                </span>
+                <Icon name="arrow-right" />
+              </a>
+            ))}
+          </div>
+        </section>
+        <section className={styles.section} id="map">
+          <h2 className={styles.heading}>{t("Map")}</h2>
+          <div className={styles.mapSection}>
             <DiscoveryMap
               compact
               organizations={mapOrganizations}
               selectedOrganization={organization}
               onSelect={() => undefined}
+              mapCenter={
+                organization.location
+                  ? [organization.location.longitude, organization.location.latitude]
+                  : undefined
+              }
+              mapZoom={15}
             />
           </div>
-          <section className={styles.sideCard} id="support">
-            <p>{organization.acronym.toUpperCase()}</p>
-            <blockquote className={styles.quote}>{organization.quote}</blockquote>
-            <h2 className={styles.heading}>{t("How to help")}</h2>
-            <div className={styles.support}>
-              {organization.supportOptions.map((option) => (
-                <a href="#about" key={option.id}>
-                  <span>
-                    <strong>{option.title}</strong>
-                    {option.description}
-                  </span>
-                  <Icon name="arrow-right" />
-                </a>
-              ))}
-            </div>
-          </section>
-          {organization.recommendations.length > 0 && (
-            <section className={styles.sideCard}>
-              <h2 className={styles.heading}>{t("You may also like")}</h2>
-              <div className={styles.support}>
-                {organization.recommendations.map((item) => (
-                  <Link to={localizedPath(`/organizations/${item.slug}`)} key={item.slug}>
-                    <span>
-                      <strong>{item.name}</strong>
-                      {item.categoryLabel} / {item.neighborhood}
-                    </span>
-                    {item.distanceLabel}
-                  </Link>
-                ))}
-              </div>
-            </section>
-          )}
-        </aside>
+        </section>
       </div>
     </main>
   );

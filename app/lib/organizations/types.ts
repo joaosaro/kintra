@@ -65,6 +65,7 @@ export type OrganizationSummary = {
 export type OrganizationDetail = OrganizationSummary & {
   id: string;
   acronym: string;
+  heroImageUrl: string | null;
   description: string;
   activityLabel?: string;
   hoursLabel?: string;

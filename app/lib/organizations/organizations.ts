@@ -61,9 +61,16 @@ function mapSummary(row: DatabaseRow): OrganizationSummary {
   };
 }
 
-function mapDetail(row: DatabaseRow, logoUrl: string | null = null): OrganizationDetail {
+function mapDetail(
+  row: DatabaseRow,
+  {
+    heroImageUrl = null,
+    logoUrl = null,
+  }: { heroImageUrl?: string | null; logoUrl?: string | null } = {},
+): OrganizationDetail {
   return {
     ...mapSummary(row),
+    heroImageUrl,
     logoUrl,
     id: String(row.id),
     acronym: String(row.acronym ?? ""),
@@ -116,9 +123,7 @@ export async function listOrganizations(
       index,
       objectPath: row.logo_object_path ? String(row.logo_object_path) : null,
     }))
-    .filter(
-      (entry): entry is { index: number; objectPath: string } => entry.objectPath !== null,
-    );
+    .filter((entry): entry is { index: number; objectPath: string } => entry.objectPath !== null);
 
   if (logoRows.length === 0) return organizations;
 
@@ -138,6 +143,28 @@ export async function listOrganizations(
   return organizations;
 }
 
+async function getOrganizationHeroImageUrl(supabase: SupabaseClient, organizationId: string) {
+  const { data, error } = await supabase
+    .from("organization_photos")
+    .select("object_path")
+    .eq("organization_id", organizationId)
+    .order("sort_order")
+    .limit(1)
+    .maybeSingle();
+
+  if (error || !data?.object_path) return null;
+
+  const { data: signed, error: signedError } = await supabase.storage
+    .from("submission-photos")
+    .createSignedUrl(String(data.object_path), 60 * 15);
+
+  if (signedError || !signed?.signedUrl) {
+    return null;
+  }
+
+  return signed.signedUrl;
+}
+
 export async function getOrganizationBySlug(
   supabase: SupabaseClient,
   slug: string,
@@ -154,15 +181,22 @@ export async function getOrganizationBySlug(
 
   const row = data as DatabaseRow;
   const objectPath = row.logo_object_path ? String(row.logo_object_path) : null;
-  if (!objectPath) return mapDetail(row);
+  const organizationId = String(row.id);
+  const [heroImageUrl, logoUrl] = await Promise.all([
+    getOrganizationHeroImageUrl(supabase, organizationId),
+    objectPath
+      ? supabase.storage
+          .from("submission-photos")
+          .createSignedUrl(objectPath, 60 * 15)
+          .then(({ data: signed, error: signedError }) =>
+            signedError || !signed?.signedUrl ? null : signed.signedUrl,
+          )
+      : Promise.resolve(null),
+  ]);
 
-  const { data: signed, error: signedError } = await supabase.storage
-    .from("submission-photos")
-    .createSignedUrl(objectPath, 60 * 15);
-
-  if (signedError || !signed?.signedUrl) {
+  if (objectPath && !logoUrl) {
     throw new Error("Unable to load organization.");
   }
 
-  return mapDetail(row, signed.signedUrl);
+  return mapDetail(row, { heroImageUrl, logoUrl });
 }

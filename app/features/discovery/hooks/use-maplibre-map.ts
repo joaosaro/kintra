@@ -21,6 +21,19 @@ function updateMarkerSelection(element: HTMLButtonElement, selected: boolean) {
   element.style.zIndex = selected ? "2" : "1";
 }
 
+function fallbackCenter(organizations: OrganizationSummary[]): [number, number] {
+  const firstWithLocation = organizations.find(
+    (
+      organization,
+    ): organization is OrganizationSummary & {
+      location: NonNullable<OrganizationSummary["location"]>;
+    } => organization.location !== null,
+  );
+  return firstWithLocation
+    ? [firstWithLocation.location.longitude, firstWithLocation.location.latitude]
+    : [-9.1393, 38.7223];
+}
+
 export function useMapLibreMap({
   organizations,
   selectedSlug,
@@ -60,15 +73,17 @@ export function useMapLibreMap({
         if (disposed || !mapElementRef.current) return;
 
         MarkerRef.current = Marker;
+        const center = mapCenter ?? fallbackCenter(organizations);
+        const zoom = mapZoom ?? (compact ? 12 : 13);
 
         const map = new Map({
           attributionControl: { compact: true },
-          center: mapCenter ?? [-9.1393, 38.7223],
+          center,
           container: mapElementRef.current,
           maxZoom: 17,
           minZoom: 3,
           style: OPENFREEMAP_STYLE,
-          zoom: compact ? 12 : (mapZoom ?? 13),
+          zoom,
         });
         mapRef.current = map;
         let loaded = false;
@@ -98,7 +113,7 @@ export function useMapLibreMap({
       setIsReady(false);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [compact]);
+  }, [compact, mapCenter, mapZoom, organizations]);
 
   // Marker sync — adds/removes markers when filtered organizations change.
   useEffect(() => {

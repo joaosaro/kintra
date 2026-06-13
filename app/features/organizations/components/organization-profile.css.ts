@@ -7,32 +7,15 @@ export const page = style({
   backgroundColor: vars.color.paper,
 });
 
-export const layout = style({
-  display: "grid",
-  gridTemplateColumns: "minmax(0,1fr) minmax(360px,34vw)",
-  "@media": {
-    "screen and (max-width: 1180px)": {
-      gridTemplateColumns: "1fr",
-    },
-  },
-});
 export const main = style({
   minWidth: 0,
-  padding: "28px 38px 52px",
+  width: "min(100% - 48px, 1120px)",
+  margin: "0 auto",
+  padding: "28px 0 52px",
   "@media": {
     "screen and (max-width: 620px)": {
-      padding: "20px 18px 40px",
-    },
-  },
-});
-
-export const side = style({
-  minWidth: 0,
-  borderLeft: `1px solid ${vars.color.line}`,
-  background: "rgba(246,244,239,.7)",
-  "@media": {
-    "screen and (max-width: 1180px)": {
-      borderLeft: 0,
+      width: "min(100% - 32px, 1120px)",
+      padding: "20px 0 40px",
     },
   },
 });
@@ -72,25 +55,14 @@ export const editLink = style({
 
 export const hero = style({
   display: "grid",
-  gridTemplateColumns: "minmax(280px,.8fr) minmax(340px,1.2fr)",
-  gap: 34,
-  alignItems: "center",
+  gap: 24,
   paddingBottom: 32,
   borderBottom: `1px solid ${vars.color.line}`,
-  "@media": {
-    "screen and (max-width: 800px)": {
-      gridTemplateColumns: "1fr",
-    },
-  },
-});
-
-export const heroCopy = style({
-  minWidth: 0,
 });
 
 export const identity = style({
   display: "flex",
-  alignItems: "center",
+  alignItems: "flex-start",
   gap: 16,
 });
 
@@ -117,6 +89,25 @@ export const logo = style({
   },
 });
 
+export const logoFallback = style({
+  width: 72,
+  height: 72,
+  flex: "0 0 auto",
+  display: "grid",
+  placeItems: "center",
+  borderRadius: 10,
+  "@media": {
+    "screen and (max-width: 620px)": {
+      width: 60,
+      height: 60,
+    },
+  },
+});
+
+globalStyle(`${logoFallback} > span`, {
+  background: "rgba(255,255,255,.32)",
+});
+
 export const category = style({
   margin: "0 0 10px",
   color: vars.color.positive,
@@ -125,7 +116,7 @@ export const category = style({
 
 export const title = style({
   margin: 0,
-  fontSize: "clamp(38px,5vw,68px)",
+  fontSize: "clamp(38px,5vw,64px)",
   lineHeight: 0.95,
   letterSpacing: "-.055em",
 });
@@ -144,18 +135,23 @@ globalStyle(`${meta} svg`, {
 });
 
 export const description = style({
-  maxWidth: 540,
-  margin: "24px 0 16px",
+  maxWidth: 760,
+  margin: 0,
   fontSize: 18,
   lineHeight: 1.6,
 });
 
-export const status = style({
-  color: vars.color.muted,
+export const categoryList = style({
+  display: "flex",
+  flexWrap: "wrap",
+  gap: 8,
 });
 
-globalStyle(`${status} strong`, {
-  color: vars.color.positive,
+globalStyle(`${categoryList} span`, {
+  padding: "7px 11px",
+  border: "1px solid rgba(62,124,56,.22)",
+  borderRadius: 999,
+  color: "#4d7a45",
 });
 
 export const actions = style({
@@ -196,17 +192,27 @@ export const savedActive = style({
   color: "white",
 });
 
-export const venue = style({
-  minHeight: 350,
-  borderRadius: 9,
-  background:
-    "radial-gradient(circle at 20% 18%,#527b43 0 6%,transparent 6.5%),radial-gradient(circle at 70% 70%,#6d8c52 0 7%,transparent 7.5%),linear-gradient(160deg,#f0d89d,#98683e)",
-  "@media": {
-    "screen and (max-width: 800px)": {
-      gridRow: 1,
-      minHeight: 260,
-    },
-  },
+export const heroImage = style({
+  width: "100%",
+  minHeight: 320,
+  maxHeight: 520,
+  objectFit: "cover",
+  borderRadius: 14,
+  border: `1px solid ${vars.color.line}`,
+  background: "#fff",
+});
+
+export const heroFallback = style({
+  minHeight: 320,
+  display: "grid",
+  placeItems: "center",
+  borderRadius: 14,
+});
+
+globalStyle(`${heroFallback} > span`, {
+  width: 104,
+  height: 104,
+  background: "rgba(255,255,255,.36)",
 });
 
 export const tabs = style({
@@ -222,20 +228,15 @@ export const section = style({
   borderBottom: `1px solid ${vars.color.line}`,
 });
 
-export const aboutGrid = style({
-  display: "grid",
-  gridTemplateColumns: "minmax(0,1fr) minmax(280px,.8fr)",
-  gap: 48,
-  "@media": {
-    "screen and (max-width: 800px)": {
-      gridTemplateColumns: "1fr",
-    },
-  },
-});
-
 export const heading = style({
   margin: "0 0 16px",
   fontSize: 22,
+});
+
+export const subheading = style({
+  margin: "0 0 14px",
+  fontSize: 16,
+  fontWeight: 750,
 });
 
 export const body = style({
@@ -260,11 +261,17 @@ globalStyle(`${tags} span`, {
 export const info = style({
   display: "grid",
   gap: 16,
+  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+  "@media": {
+    "screen and (max-width: 800px)": {
+      gridTemplateColumns: "1fr",
+    },
+  },
 });
 
 export const activities = style({
   display: "grid",
-  gridTemplateColumns: "repeat(3,minmax(0,1fr))",
+  gridTemplateColumns: "repeat(2,minmax(0,1fr))",
   gap: 14,
   "@media": {
     "screen and (max-width: 900px)": {
@@ -300,19 +307,21 @@ globalStyle(`${activity} p`, {
   lineHeight: 1.45,
 });
 
-export const sideMap = style({
-  minHeight: 350,
+export const publicPosition = style({
+  marginTop: 28,
 });
-export const sideCard = style({
-  margin: 16,
-  padding: 20,
-  border: `1px solid ${vars.color.line}`,
-  borderRadius: 8,
-  background: "rgba(255,253,250,.95)",
+
+globalStyle(`${publicPosition} h3`, {
+  margin: "0 0 12px",
+  fontSize: 16,
+});
+
+export const infoSection = style({
+  marginTop: 32,
 });
 
 export const quote = style({
-  margin: "18px 0",
+  margin: "0 0 24px",
   padding: "20px 0",
   borderTop: `1px solid ${vars.color.line}`,
   borderBottom: `1px solid ${vars.color.line}`,
@@ -342,4 +351,16 @@ globalStyle(`${support} span`, {
 
 globalStyle(`${support} strong`, {
   color: vars.color.ink,
+});
+
+export const mapSection = style({
+  height: 420,
+  overflow: "hidden",
+  borderRadius: 14,
+  border: `1px solid ${vars.color.line}`,
+  "@media": {
+    "screen and (max-width: 900px)": {
+      height: 360,
+    },
+  },
 });
