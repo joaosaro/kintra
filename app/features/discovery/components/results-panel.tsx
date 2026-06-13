@@ -344,7 +344,20 @@ export function ResultsPanel({
                     onClick={() => onSelect(organization.slug)}
                   />
                 )}
-                <CategoryMark category={organization.primaryCategory} />
+                {organization.logoUrl ? (
+                  <span className={styles.rowLogo}>
+                    <img src={organization.logoUrl} alt={`${organization.name} logo`} />
+                  </span>
+                ) : (
+                  <span
+                    className={styles.rowFallback}
+                    data-testid="organization-category-fallback"
+                    aria-hidden="true"
+                    style={{ background: color.tone }}
+                  >
+                    <CategoryMark category={organization.primaryCategory} />
+                  </span>
+                )}
                 <div className={styles.copy}>
                   <div className={styles.heading}>
                     <h2>{organization.name}</h2>

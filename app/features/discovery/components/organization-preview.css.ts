@@ -59,12 +59,38 @@ export const close = style({
     },
   },
 });
-export const image = style({
+export const media = style({
+  display: "grid",
   minHeight: 210,
+  placeItems: "center",
+  overflow: "hidden",
   borderRadius: 6,
-  background:
-    "radial-gradient(circle at 22% 20%,#527b43 0 7%,transparent 7.5%),linear-gradient(160deg,#ead39d,#8e653d)",
-  "@media": { "screen and (max-width: 720px)": { display: "none" } },
+  border: `1px solid ${vars.color.line}`,
+  background: "#fff",
+  "@media": { "screen and (max-width: 720px)": { minHeight: 140 } },
+});
+globalStyle(`${media} img`, {
+  width: "100%",
+  height: "100%",
+  maxHeight: 210,
+  padding: 18,
+  boxSizing: "border-box",
+  objectFit: "contain",
+});
+export const mediaFallback = style([
+  media,
+  {
+    border: 0,
+  },
+]);
+globalStyle(`${mediaFallback} > span`, {
+  width: 76,
+  height: 76,
+  background: "rgba(255, 255, 255, 0.35)",
+});
+globalStyle(`${mediaFallback} svg`, {
+  width: 40,
+  height: 40,
 });
 export const copy = style({ minWidth: 0, padding: "8px 8px 8px 0" });
 globalStyle(`${copy} h2`, { margin: "4px 0 8px", fontSize: 24 });

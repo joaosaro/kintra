@@ -16,7 +16,8 @@ const summaryFields = `
   city,
   short_description,
   latitude,
-  longitude
+  longitude,
+  logo_object_path
 `;
 
 const detailFields = `
@@ -108,7 +109,33 @@ export async function listOrganizations(
   const { data, error } = await query.order("name");
 
   if (error) throw new Error(`Unable to load organizations: ${error.message}`);
-  return (data ?? []).map((row) => mapSummary(row as DatabaseRow));
+  const rows = (data ?? []) as DatabaseRow[];
+  const organizations = rows.map(mapSummary);
+  const logoRows = rows
+    .map((row, index) => ({
+      index,
+      objectPath: row.logo_object_path ? String(row.logo_object_path) : null,
+    }))
+    .filter(
+      (entry): entry is { index: number; objectPath: string } => entry.objectPath !== null,
+    );
+
+  if (logoRows.length === 0) return organizations;
+
+  const { data: signed, error: signedError } = await supabase.storage
+    .from("submission-photos")
+    .createSignedUrls(
+      logoRows.map((entry) => entry.objectPath),
+      60 * 15,
+    );
+
+  if (signedError || !signed) return organizations;
+
+  for (const [signedIndex, entry] of logoRows.entries()) {
+    organizations[entry.index].logoUrl = signed[signedIndex]?.signedUrl ?? null;
+  }
+
+  return organizations;
 }
 
 export async function getOrganizationBySlug(

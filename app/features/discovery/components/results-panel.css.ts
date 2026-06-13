@@ -173,6 +173,36 @@ export const rowSelected = style({
   },
 });
 
+const rowVisual = {
+  position: "relative",
+  zIndex: 1,
+  display: "grid",
+  width: 56,
+  height: 56,
+  alignSelf: "start",
+  placeItems: "center",
+  overflow: "hidden",
+  borderRadius: 10,
+} as const;
+
+export const rowLogo = style({
+  ...rowVisual,
+  border: `1px solid ${vars.color.line}`,
+  background: "#fff",
+});
+globalStyle(`${rowLogo} img`, {
+  width: "100%",
+  height: "100%",
+  padding: 5,
+  boxSizing: "border-box",
+  objectFit: "contain",
+});
+
+export const rowFallback = style(rowVisual);
+globalStyle(`${rowFallback} > span`, {
+  background: "transparent",
+});
+
 export const select = style({
   position: "absolute",
   inset: 0,

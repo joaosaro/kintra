@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { Icon } from "~/components/icons";
+import { CategoryMark } from "~/components/ui/category-mark";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { getCategory } from "~/lib/organizations/fixtures";
 
@@ -29,7 +30,20 @@ export function OrganizationPreview({
       >
         ×
       </button>
-      <div className={styles.image} role="img" aria-label={t("Community venue interior")} />
+      {organization.logoUrl ? (
+        <div className={styles.media}>
+          <img src={organization.logoUrl} alt={`${organization.name} logo`} />
+        </div>
+      ) : (
+        <div
+          className={styles.mediaFallback}
+          data-testid="preview-category-fallback"
+          aria-hidden="true"
+          style={{ background: category.tone }}
+        >
+          <CategoryMark category={organization.primaryCategory} />
+        </div>
+      )}
       <div className={styles.copy}>
         <p className={styles.category} style={{ color: category.text }}>
           {organization.categories.join(" / ")}
