@@ -103,6 +103,14 @@ function isMissingEntranceCriteriaColumn(error: unknown) {
   );
 }
 
+function withoutEntranceCriteria<T extends { entrance_criteria?: unknown }>(
+  payload: T,
+): Omit<T, "entrance_criteria"> {
+  const legacyPayload = { ...payload };
+  delete legacyPayload.entrance_criteria;
+  return legacyPayload;
+}
+
 function mapLogo(row: DatabaseRow): SubmissionLogo | null {
   if (
     !row.logo_object_path ||
@@ -322,7 +330,7 @@ export async function createSubmission(
   }
 
   if (error && isMissingEntranceCriteriaColumn(error)) {
-    const { entrance_criteria: _entranceCriteria, ...legacyPayload } = payload;
+    const legacyPayload = withoutEntranceCriteria(payload);
     const fallback = await supabase
       .from("organizations")
       .insert(legacyPayload)
@@ -360,7 +368,7 @@ export async function updateSubmission(
   }
 
   if (error && isMissingEntranceCriteriaColumn(error)) {
-    const { entrance_criteria: _entranceCriteria, ...legacyPayload } = payload;
+    const legacyPayload = withoutEntranceCriteria(payload);
     const fallback = await supabase
       .from("organizations")
       .update(legacyPayload)
@@ -440,7 +448,7 @@ export async function updateCuratorOrganization(
   }
 
   if (error && isMissingEntranceCriteriaColumn(error)) {
-    const { entrance_criteria: _entranceCriteria, ...legacyPayload } = payload;
+    const legacyPayload = withoutEntranceCriteria(payload);
     const fallback = await supabase
       .from("organizations")
       .update(legacyPayload)

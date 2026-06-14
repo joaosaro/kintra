@@ -254,6 +254,8 @@ const en = {
   "Admin accounts cannot be edited": "Admin accounts cannot be edited",
   "Admin accounts remain visible but cannot be edited here.":
     "Admin accounts remain visible but cannot be edited here.",
+  "Admin role management is unavailable until the admin role management migration is applied.":
+    "Admin role management is unavailable until the admin role management migration is applied.",
   "All roles": "All roles",
   "Apply filters": "Apply filters",
   Audit: "Audit",

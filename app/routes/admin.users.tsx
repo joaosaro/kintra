@@ -82,6 +82,16 @@ function feedbackMessage(
     };
   }
 
+  if (error === "admin-setup") {
+    return {
+      message: translate(
+        locale,
+        "Admin role management is unavailable until the admin role management migration is applied.",
+      ),
+      tone: "error",
+    };
+  }
+
   return null;
 }
 
@@ -105,21 +115,45 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const query = searchParams.get("q")?.trim() ?? "";
   const role = parseAdminDirectoryRoleFilter(searchParams.get("role"));
 
-  const [directoryUsers, auditEntries] = await Promise.all([
-    listAdminDirectoryUsers(supabase, { query, role }),
-    listAdminRoleAudit(supabase),
-  ]);
+  try {
+    const [directoryUsers, auditEntries] = await Promise.all([
+      listAdminDirectoryUsers(supabase, { query, role }),
+      listAdminRoleAudit(supabase),
+    ]);
 
-  return data(
-    {
-      auditEntries,
-      directoryUsers,
-      feedback: feedbackMessage(locale, searchParams),
-      filters: { query, role },
-      locale,
-    },
-    { headers },
-  );
+    return data(
+      {
+        auditEntries,
+        directoryUsers,
+        feedback: feedbackMessage(locale, searchParams),
+        filters: { query, role },
+        locale,
+      },
+      { headers },
+    );
+  } catch (error) {
+    const isSetupError = error instanceof Error && error.message.includes("not available");
+    return data(
+      {
+        auditEntries: [],
+        directoryUsers: [],
+        feedback:
+          feedbackMessage(locale, searchParams) ??
+          (isSetupError
+            ? {
+                message: translate(
+                  locale,
+                  "Admin role management is unavailable until the admin role management migration is applied.",
+                ),
+                tone: "error" as const,
+              }
+            : null),
+        filters: { query, role },
+        locale,
+      },
+      { headers, status: isSetupError ? 200 : 500 },
+    );
+  }
 }
 
 export async function action({ params, request }: Route.ActionArgs) {
@@ -157,7 +191,9 @@ export async function action({ params, request }: Route.ActionArgs) {
       ? "admin-target"
       : message.includes("Role is already set")
         ? "stale-role"
-        : "update-failed";
+        : message.includes("not available")
+          ? "admin-setup"
+          : "update-failed";
 
     return redirect(buildAdminUsersPath(locale, { error: errorCode, query, role }), { headers });
   }

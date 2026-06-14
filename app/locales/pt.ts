@@ -255,6 +255,8 @@ const pt = {
   "Admin accounts cannot be edited": "Contas admin não podem ser editadas",
   "Admin accounts remain visible but cannot be edited here.":
     "As contas admin permanecem visíveis mas não podem ser editadas aqui.",
+  "Admin role management is unavailable until the admin role management migration is applied.":
+    "A gestão de papéis de administração não está disponível até que a migração de gestão de papéis de administração seja aplicada.",
   "All roles": "Todos os papéis",
   "Apply filters": "Aplicar filtros",
   Audit: "Auditoria",

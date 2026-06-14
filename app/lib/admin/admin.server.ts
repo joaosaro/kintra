@@ -25,6 +25,24 @@ type RpcAuditRow = {
   created_at: string;
 };
 
+function isMissingAdminRoleManagement(error: unknown) {
+  if (
+    typeof error !== "object" ||
+    error === null ||
+    !("message" in error) ||
+    typeof error.message !== "string"
+  ) {
+    return false;
+  }
+
+  return (
+    error.message.includes("admin_list_users") ||
+    error.message.includes("admin_list_role_change_audit") ||
+    error.message.includes("admin_set_user_role") ||
+    error.message.includes("role_change_audit")
+  );
+}
+
 export function parseAdminDirectoryRoleFilter(value: string | null): AdminDirectoryRoleFilter {
   return value === "all" || isAppRole(value) ? value : "all";
 }
@@ -39,7 +57,12 @@ export async function listAdminDirectoryUsers(
     search_query: options.query || null,
   });
 
-  if (error) throw new Error("Unable to load users.");
+  if (error) {
+    if (isMissingAdminRoleManagement(error)) {
+      throw new Error("Admin role management is not available.");
+    }
+    throw new Error("Unable to load users.");
+  }
 
   return ((data ?? []) as RpcUserRow[]).map(
     (row): AdminDirectoryUser => ({
@@ -58,7 +81,12 @@ export async function listAdminRoleAudit(supabase: SupabaseClient, limit = 12) {
     result_limit: limit,
   });
 
-  if (error) throw new Error("Unable to load role changes.");
+  if (error) {
+    if (isMissingAdminRoleManagement(error)) {
+      throw new Error("Admin role management is not available.");
+    }
+    throw new Error("Unable to load role changes.");
+  }
 
   return ((data ?? []) as RpcAuditRow[]).flatMap((row): AdminRoleAuditEntry[] => {
     if (!isAppRole(row.previous_role) || !isAppRole(row.new_role)) return [];
@@ -90,7 +118,12 @@ export async function setAdminUserRole(
     target_user_id: targetUserId,
   });
 
-  if (error) throw error;
+  if (error) {
+    if (isMissingAdminRoleManagement(error)) {
+      throw new Error("Admin role management is not available.");
+    }
+    throw error;
+  }
 
   const [row] = (data ?? []) as Array<{ changed_at: string; role: string; user_id: string }>;
 
