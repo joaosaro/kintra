@@ -293,7 +293,7 @@ const pt = {
   "That role was already set. Reloaded the latest data.":
     "Esse papel já estava definido. Os dados mais recentes foram recarregados.",
   to: "para",
-  "User administration": "Administração de utilizadores",
+  "User administration": "Admin de utilizadores",
   "User administration - Kintra": "Administração de utilizadores - Kintra",
   User: "Utilizador",
   "Under review": "Em revisão",

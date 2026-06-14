@@ -74,7 +74,7 @@ returns table (
 language plpgsql
 security definer
 set search_path = ''
-as $$
+as $admin_list_users$
 declare
   normalized_query text := nullif(btrim(search_query), '');
   effective_limit integer := least(greatest(coalesce(result_limit, 50), 1), 200);
@@ -115,7 +115,7 @@ begin
     lower(coalesce(users.email, ''))
   limit effective_limit;
 end;
-$$;
+$admin_list_users$;
 
 create or replace function public.admin_list_users(
   search_query text default null,
@@ -132,6 +132,6 @@ returns table (
 )
 language sql
 set search_path = ''
-as $$
+as $public_admin_list_users$
   select * from private.admin_list_users(search_query, role_filter, result_limit);
-$$;
+$public_admin_list_users$;
