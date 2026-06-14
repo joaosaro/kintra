@@ -124,6 +124,14 @@ export const filterForm = style({
   },
 });
 
+export const filterTitle = style({
+  gridColumn: "1 / -1",
+  margin: 0,
+  color: vars.color.ink,
+  fontSize: 15,
+  fontWeight: 700,
+});
+
 export const field = style({
   display: "grid",
   gap: 7,
@@ -163,6 +171,24 @@ export const filterActions = style({
     "screen and (max-width: 720px)": {
       alignItems: "stretch",
       justifyContent: "stretch",
+    },
+  },
+});
+
+export const clearFilters = style({
+  display: "inline-flex",
+  minHeight: vars.control.md,
+  alignItems: "center",
+  justifyContent: "center",
+  padding: "0 12px",
+  color: vars.color.muted,
+  fontSize: 14,
+  fontWeight: 700,
+  textDecoration: "none",
+  selectors: {
+    "&:hover": {
+      color: vars.color.ink,
+      textDecoration: "underline",
     },
   },
 });

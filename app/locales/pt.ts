@@ -263,6 +263,7 @@ const pt = {
   changed: "alterou",
   "Choose a valid user before changing a role.":
     "Escolhe um utilizador válido antes de alterar um papel.",
+  "Clear filters": "Limpar filtros",
   "Could not update the role. Please try again.":
     "Não foi possível atualizar o papel. Tenta novamente.",
   Demote: "Despromover",
@@ -270,12 +271,15 @@ const pt = {
   "Every successful role update is recorded with the actor and timestamp.":
     "Cada alteração bem-sucedida de papel é registada com o autor e o momento.",
   Filter: "Filtro",
+  "Filter users": "Filtrar utilizadores",
   from: "de",
   Joined: "Entrou",
   "Last role change": "Última alteração de papel",
   "Manage registered users and role assignments.":
     "Gerir utilizadores registados e atribuições de papéis.",
+  "No registered users found.": "Não foram encontrados utilizadores registados.",
   "No role changes yet.": "Ainda não há alterações de papel.",
+  "No users match these filters.": "Nenhum utilizador corresponde a estes filtros.",
   "No users matched this search.": "Nenhum utilizador correspondeu a esta pesquisa.",
   "Only member and curator roles can be assigned here.":
     "Aqui só podem ser atribuídos os papéis membro e curador.",

@@ -1,10 +1,11 @@
-import { Form } from "react-router";
 import { useTranslation } from "react-i18next";
+import { Form, Link } from "react-router";
 
-import { SiteHeader } from "~/components/ui/site-header";
 import { Alert } from "~/components/ui/alert";
 import { Button } from "~/components/ui/button";
+import { SiteHeader } from "~/components/ui/site-header";
 import { appRoles } from "~/lib/auth/user";
+import { useLocalizedPath } from "~/lib/i18n-react";
 
 import * as styles from "./admin-users-page.css";
 
@@ -50,6 +51,8 @@ export function AdminUsersPage({
   locale,
 }: AdminUsersPageProps) {
   const { t } = useTranslation();
+  const localizedPath = useLocalizedPath();
+  const hasActiveFilters = filters.query.length > 0 || filters.role !== "all";
 
   return (
     <div className={styles.page}>
@@ -84,6 +87,8 @@ export function AdminUsersPage({
             </header>
 
             <Form className={styles.filterForm} method="get">
+              <h3 className={styles.filterTitle}>{t("Filter users")}</h3>
+
               <label className={styles.field}>
                 <span className={styles.fieldLabel}>{t("Search")}</span>
                 <input
@@ -111,6 +116,11 @@ export function AdminUsersPage({
                 <Button type="submit" variant="primary">
                   {t("Apply filters")}
                 </Button>
+                {hasActiveFilters && (
+                  <Link className={styles.clearFilters} to={localizedPath("/admin/users")}>
+                    {t("Clear filters")}
+                  </Link>
+                )}
               </div>
             </Form>
 
@@ -122,7 +132,11 @@ export function AdminUsersPage({
             </div>
 
             {directoryUsers.length === 0 ? (
-              <p className={styles.emptyState}>{t("No users matched this search.")}</p>
+              <p className={styles.emptyState}>
+                {t(
+                  hasActiveFilters ? "No users match these filters." : "No registered users found.",
+                )}
+              </p>
             ) : (
               <div className={styles.tableWrap}>
                 <table className={styles.table}>
