@@ -14,10 +14,12 @@ Add a new first section to the existing single-page submission form:
 - Description: `Choose the option that best describes it.`
 - Required radio options: `Space` and `Initiative`
 - Supporting line:
-  `A space is a place people can visit; an initiative is an organization, program, network, or project people can join or support.`
+  `Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or neighborhood collective.`
 
-The supporting line condenses the existing FAQ definitions. The controls use the
-existing `organizationType` form field and values (`space` and `initiative`).
+The supporting line distinguishes the types by whether the organization is
+centered on a permanent venue and gives two examples of each. The controls use
+the existing `organizationType` form field and values (`space` and
+`initiative`).
 
 Remove the current optional entity type select from section `01`. The
 `Regular organization` option will no longer appear in the contributor form.
