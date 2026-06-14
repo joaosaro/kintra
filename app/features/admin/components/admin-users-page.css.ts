@@ -198,7 +198,8 @@ export const directoryMeta = style({
   alignItems: "center",
   justifyContent: "space-between",
   gap: 16,
-  padding: "0 24px 18px",
+  padding: "18px 24px",
+  borderBottom: `1px solid ${vars.color.line}`,
   color: vars.color.muted,
   fontSize: 14,
 });

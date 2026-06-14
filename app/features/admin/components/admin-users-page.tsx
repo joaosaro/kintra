@@ -86,6 +86,15 @@ export function AdminUsersPage({
               </div>
             </header>
 
+            <div className={styles.directoryMeta}>
+              <span>{t("Showing {{count}} users", { count: directoryUsers.length })}</span>
+              {hasActiveFilters && (
+                <span>
+                  {t("Filter")}: {t(roleTranslationKey(filters.role))}
+                </span>
+              )}
+            </div>
+
             <Form className={styles.filterForm} method="get">
               <h3 className={styles.filterTitle}>{t("Filter users")}</h3>
 
@@ -123,13 +132,6 @@ export function AdminUsersPage({
                 )}
               </div>
             </Form>
-
-            <div className={styles.directoryMeta}>
-              <span>{t("Showing {{count}} users", { count: directoryUsers.length })}</span>
-              <span>
-                {t("Filter")}: {t(roleTranslationKey(filters.role))}
-              </span>
-            </div>
 
             {directoryUsers.length === 0 ? (
               <p className={styles.emptyState}>
