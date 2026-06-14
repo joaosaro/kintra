@@ -120,6 +120,36 @@ globalStyle(`${fieldset} label`, {
   gap: 10,
 });
 
+export const entityTypeFieldset = style([
+  fieldset,
+  {
+    alignContent: "start",
+  },
+]);
+globalStyle(`${entityTypeFieldset} legend`, {
+  marginBottom: 8,
+  fontWeight: 650,
+});
+globalStyle(`${entityTypeFieldset} legend span`, {
+  color: vars.color.positive,
+});
+export const entityTypeDescription = style({
+  margin: 0,
+  color: vars.color.muted,
+  lineHeight: 1.55,
+});
+export const entityTypeOptions = style({
+  display: "flex",
+  flexWrap: "wrap",
+  gap: "12px 28px",
+});
+globalStyle(`${entityTypeOptions} label`, {
+  display: "flex",
+  alignItems: "center",
+  gap: 10,
+  fontWeight: 650,
+});
+
 export const sourceFieldset = style({
   display: "grid",
   gap: 16,
@@ -138,6 +168,11 @@ globalStyle(`${sourceFieldset} legend`, {
 });
 
 export const fieldLabel = style({ fontWeight: 650 });
+export const fieldHint = style({
+  color: vars.color.muted,
+  fontSize: 14,
+  lineHeight: 1.5,
+});
 
 export const combobox = style({ display: "grid", gap: 10 });
 

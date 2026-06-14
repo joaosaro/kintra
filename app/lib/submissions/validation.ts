@@ -7,6 +7,7 @@ import {
   type OrganizationType,
 } from "~/lib/organizations/types";
 
+import { validateOrganizationType } from "./organization-type-validation";
 import {
   locationVisibilities,
   type LocationVisibility,
@@ -154,9 +155,15 @@ export function validateSubmission(
   if (!values.organizationLegalForm) {
     errors.organizationLegalForm = "Choose a legal form.";
   }
-  if (rawOrganizationType && !values.organizationType) {
-    errors.organizationType = "Choose a valid entity type.";
+
+  const organizationTypeError =
+    rawOrganizationType && !values.organizationType
+      ? "Choose a valid entity type."
+      : validateOrganizationType(values.organizationType);
+  if (organizationTypeError) {
+    errors.organizationType = organizationTypeError;
   }
+
   if (values.contactEmail && !isEmail(values.contactEmail)) {
     errors.contactEmail = "Enter a valid email address.";
   }

@@ -389,6 +389,41 @@ export function SubmissionForm({
 
           <section className={styles.section}>
             <div className={styles.sectionHeading}>
+              <span>00</span>
+              <div>
+                <h2>{t("What are you submitting?")}</h2>
+                <p>{t("Choose the option that best describes it.")}</p>
+              </div>
+            </div>
+            <fieldset className={styles.entityTypeFieldset}>
+              <legend>
+                {t("Entity type")} <span aria-hidden="true">*</span>
+              </legend>
+              <p className={styles.entityTypeDescription}>
+                {t(
+                  "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.",
+                )}
+              </p>
+              <div className={styles.entityTypeOptions}>
+                {organizationTypes.map((organizationType) => (
+                  <label key={organizationType}>
+                    <input
+                      type="radio"
+                      name="organizationType"
+                      value={organizationType}
+                      defaultChecked={values.organizationType === organizationType}
+                      required
+                    />
+                    {t(organizationTypeLabels[organizationType])}
+                  </label>
+                ))}
+              </div>
+              <ErrorText>{errors.organizationType}</ErrorText>
+            </fieldset>
+          </section>
+
+          <section className={styles.section}>
+            <div className={styles.sectionHeading}>
               <span>01</span>
               <div>
                 <h2>{t("About the group")}</h2>
@@ -418,45 +453,30 @@ export function SubmissionForm({
                   )}
                 />
               </Field>
-              <div className={styles.columns}>
-                <Field
-                  label={t("Legal form")}
-                  error={
-                    errors.organizationLegalForm
-                      ? t(errors.organizationLegalForm as TKey)
-                      : undefined
-                  }
-                  required
+              <Field
+                label={t("Legal form")}
+                error={
+                  errors.organizationLegalForm ? t(errors.organizationLegalForm as TKey) : undefined
+                }
+                required
+              >
+                <Select
+                  name="organizationLegalForm"
+                  defaultValue={values.organizationLegalForm ?? ""}
                 >
-                  <Select
-                    name="organizationLegalForm"
-                    defaultValue={values.organizationLegalForm ?? ""}
-                  >
-                    <option value="">{t("Select legal form")}</option>
-                    {organizationLegalForms.map((legalForm) => (
-                      <option key={legalForm} value={legalForm}>
-                        {t(legalFormLabels[legalForm])}
-                      </option>
-                    ))}
-                  </Select>
-                </Field>
-                <Field
-                  label={t("Entity type")}
-                  hint={t("Optional")}
-                  error={errors.organizationType ? t(errors.organizationType as TKey) : undefined}
-                >
-                  <Select name="organizationType" defaultValue={values.organizationType ?? ""}>
-                    <option value="">{t("Regular organization")}</option>
-                    {organizationTypes.map((organizationType) => (
-                      <option key={organizationType} value={organizationType}>
-                        {t(organizationTypeLabels[organizationType])}
-                      </option>
-                    ))}
-                  </Select>
-                </Field>
-              </div>
+                  <option value="">{t("Select legal form")}</option>
+                  {organizationLegalForms.map((legalForm) => (
+                    <option key={legalForm} value={legalForm}>
+                      {t(legalFormLabels[legalForm])}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
               <div className={styles.fieldset}>
                 <span className={styles.fieldLabel}>{t("Category")}</span>
+                <span className={styles.fieldHint}>
+                  {t("You can select or add multiple categories.")}
+                </span>
                 <CategoryCombobox
                   initialSelected={[
                     ...(values.category ? [values.category] : []),

@@ -50,9 +50,11 @@ const en = {
   Category: "Category",
   "Choose a category": "Choose a category",
   "Choose a category.": "Choose a category.",
+  "Choose an entity type.": "Choose an entity type.",
   "Choose a legal form.": "Choose a legal form.",
   "Choose a valid entity type.": "Choose a valid entity type.",
   "Choose a location privacy level.": "Choose a location privacy level.",
+  "Choose the option that best describes it.": "Choose the option that best describes it.",
   "Choose how precisely the location may eventually be shown.":
     "Choose how precisely the location may eventually be shown.",
   "Choose logo": "Choose logo",
@@ -243,6 +245,8 @@ const en = {
   "Submit a community group or initiative - Kintra":
     "Submit a community group or initiative - Kintra",
   "Submit for review": "Submit for review",
+  "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.":
+    "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.",
   "Supporting note": "Supporting note",
   "Submitter relationship": "Submitter relationship",
   "This image is too large.": "This image is too large.",
@@ -345,6 +349,8 @@ const en = {
   "We could not update your submission. Please try again.":
     "We could not update your submission. Please try again.",
   Website: "Website",
+  "What are you submitting?": "What are you submitting?",
+  "You can select or add multiple categories.": "You can select or add multiple categories.",
   "Because belonging is also participating.": "Because belonging is also participating.",
   "FAQ: A space is primarily a place people can go to.":
     "A space is primarily a place people can go to: a headquarters, center, workshop, cooperative shop, cultural venue, community kitchen, or another physical point of gathering. Even if it has members or programming, the defining feature is that there is a recognizable place that is accessible to people beyond the core organizers in some way.",

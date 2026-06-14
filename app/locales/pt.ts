@@ -51,9 +51,11 @@ const pt = {
   Category: "Categoria",
   "Choose a category": "Escolhe uma categoria",
   "Choose a category.": "Escolhe uma categoria.",
+  "Choose an entity type.": "Escolhe um tipo de entidade.",
   "Choose a legal form.": "Escolhe uma forma legal.",
   "Choose a valid entity type.": "Escolhe um tipo de entidade válido.",
   "Choose a location privacy level.": "Escolhe um nível de privacidade de localização.",
+  "Choose the option that best describes it.": "Escolhe a opção que melhor o descreve.",
   "Choose how precisely the location may eventually be shown.":
     "Escolhe com que precisão a localização pode ser mostrada.",
   "Choose logo": "Escolher logótipo",
@@ -244,6 +246,8 @@ const pt = {
   "Submit a community group or initiative - Kintra":
     "Submeter um grupo ou iniciativa comunitária - Kintra",
   "Submit for review": "Submeter para revisão",
+  "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.":
+    "Espaço: centrado num local permanente, como uma associação cultural ou livraria cooperativa. Iniciativa: não definida por um único local, como uma rede de apoio mútuo ou comunidade regular de jogos de tabuleiro.",
   "Supporting note": "Nota de suporte",
   "Submitter relationship": "Relação do autor da contribuição",
   "This image is too large.": "Esta imagem é demasiado grande.",
@@ -349,6 +353,8 @@ const pt = {
   "We could not update your submission. Please try again.":
     "Não foi possível atualizar a tua contribuição. Tenta novamente.",
   Website: "Site",
+  "What are you submitting?": "O que estás a submeter?",
+  "You can select or add multiple categories.": "Podes selecionar ou adicionar várias categorias.",
   "Because belonging is also participating.": "Porque pertencer também é participar.",
   "FAQ: A space is primarily a place people can go to.":
     "Um espaço é sobretudo um lugar a que as pessoas podem ir: uma sede, centro, oficina, loja cooperativa, espaço cultural, cozinha comunitária, ou outro ponto físico de encontro. Mesmo que tenha programação ou membros, o elemento central é existir um local reconhecível e acessível ao público exterior em algum grau.",
