@@ -1,7 +1,8 @@
 import { data, redirect } from "react-router";
 
 import { CuratorEditForm } from "~/features/review/components/curator-edit-form";
-import { requireCurator } from "~/lib/auth/require-curator.server";
+import { isCurator } from "~/lib/auth/require-curator.server";
+import { requireUser } from "~/lib/auth/require-user.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
 import { publicPositionStatuses } from "~/lib/organizations/types";
 import { getLogoFile, getOrderedPhotoUpload } from "~/lib/submissions/files";
@@ -12,6 +13,7 @@ import {
   reconcileSubmissionPhotos,
   removeOrganizationLogo,
   updateCuratorOrganization,
+  updateOwnedOrganization,
   uploadOrganizationLogo,
 } from "~/lib/submissions/submissions.server";
 import { submissionFormFromFormData } from "~/lib/submissions/validation";
@@ -26,24 +28,40 @@ export function meta({ loaderData }: Route.MetaArgs) {
 
 export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
-  const { headers, supabase } = await requireCurator(
+  const { headers, supabase, user } = await requireUser(
     request,
     localizePath(locale, `/organizations/${params.slug}/edit`),
   );
+  const curatorAccess = await isCurator(supabase);
   const submission = await getApprovedOrganizationBySlug(supabase, params.slug);
   if (!submission) throw new Response("Not found", { headers, status: 404 });
-  const [logo, photos] = await Promise.all([
-    getSubmissionLogo(supabase, submission.logo, true),
-    getSubmissionPhotos(supabase, submission.id, true),
-  ]);
+  const { data: ownership } = await supabase
+    .from("organizations")
+    .select("owner_user_id")
+    .eq("id", submission.id)
+    .maybeSingle();
+  const ownerAccess = ownership?.owner_user_id === user.id;
+  if (!curatorAccess && !ownerAccess) {
+    throw new Response("Forbidden", { headers, status: 403 });
+  }
+  const [logo, photos] = curatorAccess
+    ? await Promise.all([
+        getSubmissionLogo(supabase, submission.logo, true),
+        getSubmissionPhotos(supabase, submission.id, true),
+      ])
+    : [null, []];
   const errorMessage = new URL(request.url).searchParams.get("error");
-  return data({ errorMessage, locale, logo, photos, submission }, { headers });
+  return data(
+    { curatorAccess, errorMessage, locale, logo, ownerAccess, photos, submission },
+    { headers },
+  );
 }
 
 export async function action({ params, request }: Route.ActionArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
   const editPath = localizePath(locale, `/organizations/${params.slug}/edit`);
-  const { headers, supabase, user } = await requireCurator(request, editPath);
+  const { headers, supabase, user } = await requireUser(request, editPath);
+  const curatorAccess = await isCurator(supabase);
   const formData = await request.formData();
   const orderedPhotos = getOrderedPhotoUpload(formData);
   if (orderedPhotos.error || !orderedPhotos.data) {
@@ -73,15 +91,27 @@ export async function action({ params, request }: Route.ActionArgs) {
       throw new Response("Organization not found.", { headers, status: 404 });
     }
 
-    const updated = await updateCuratorOrganization(
-      supabase,
-      submission.id,
-      values,
-      slug,
-      acronym,
-      publicPositionStatus,
-      publicPositionText,
-    );
+    const { data: ownership } = await supabase
+      .from("organizations")
+      .select("owner_user_id")
+      .eq("id", submission.id)
+      .maybeSingle();
+    const ownerAccess = ownership?.owner_user_id === user.id;
+    if (!curatorAccess && !ownerAccess) {
+      throw new Response("Forbidden", { headers, status: 403 });
+    }
+
+    const updated = curatorAccess
+      ? await updateCuratorOrganization(
+          supabase,
+          submission.id,
+          values,
+          slug,
+          acronym,
+          publicPositionStatus,
+          publicPositionText,
+        )
+      : await updateOwnedOrganization(supabase, submission.id, values);
 
     if (!updated) {
       throw new Response("Organization not found or no longer editable.", {
@@ -90,7 +120,7 @@ export async function action({ params, request }: Route.ActionArgs) {
       });
     }
 
-    const logoFile = getLogoFile(formData);
+    const logoFile = curatorAccess ? getLogoFile(formData) : null;
     if (logoFile) {
       const logoErrors = await uploadOrganizationLogo(
         supabase,
@@ -107,14 +137,17 @@ export async function action({ params, request }: Route.ActionArgs) {
       await removeOrganizationLogo(supabase, updated.id, updated.logo);
     }
 
-    const existingPhotos = await getSubmissionPhotos(supabase, updated.id);
-    const photoErrors = await reconcileSubmissionPhotos(
-      supabase,
-      user.id,
-      updated.id,
-      orderedPhotos.data,
-      existingPhotos,
-    );
+    const photoErrors = curatorAccess
+      ? await getSubmissionPhotos(supabase, updated.id).then((existingPhotos) =>
+          reconcileSubmissionPhotos(
+            supabase,
+            user.id,
+            updated.id,
+            orderedPhotos.data,
+            existingPhotos,
+          ),
+        )
+      : [];
 
     if (photoErrors.length > 0) {
       const search = new URLSearchParams({ error: photoErrors[0] });
@@ -139,6 +172,8 @@ export default function OrganizationEditRoute({ actionData, loaderData }: Route.
   const cancelPath = `/organizations/${loaderData.submission.slug ?? ""}`;
   return (
     <CuratorEditForm
+      canEditModeration={loaderData.curatorAccess}
+      canManageMedia={loaderData.curatorAccess}
       cancelPath={cancelPath}
       errors={{
         ...(actionData?.errors ?? {}),

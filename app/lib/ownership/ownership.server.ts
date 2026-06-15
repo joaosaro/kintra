@@ -1,0 +1,106 @@
+import type { ManagedOrganization, OrganizationClaim } from "./types";
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+type Row = Record<string, unknown>;
+
+function mapClaim(row: Row): OrganizationClaim {
+  const organization = row.organizations as Row | null;
+  return {
+    claimantEmail: row.claimant_email ? String(row.claimant_email) : undefined,
+    createdAt: String(row.created_at),
+    id: String(row.id),
+    organizationEmail: String(row.organization_email),
+    organizationId: String(row.organization_id),
+    organizationName: String(organization?.name ?? ""),
+    organizationSlug: String(organization?.slug ?? ""),
+    relationship: String(row.relationship),
+    reviewNote: row.review_note ? String(row.review_note) : null,
+    roleTitle: row.role_title ? String(row.role_title) : null,
+    status: row.status as OrganizationClaim["status"],
+    verificationNote: String(row.verification_note),
+  };
+}
+
+export async function createOrganizationClaim(
+  supabase: SupabaseClient,
+  userId: string,
+  organizationId: string,
+  values: {
+    organizationEmail: string;
+    relationship: string;
+    roleTitle: string | null;
+    verificationNote: string;
+  },
+) {
+  const { error } = await supabase.from("organization_claims").insert({
+    claimant_user_id: userId,
+    organization_email: values.organizationEmail,
+    organization_id: organizationId,
+    relationship: values.relationship,
+    role_title: values.roleTitle,
+    verification_note: values.verificationNote,
+  });
+  if (error) throw error;
+}
+
+export async function listManagedOrganizations(supabase: SupabaseClient, userId: string) {
+  const { data, error } = await supabase
+    .from("organizations")
+    .select("id, name, slug, updated_at")
+    .eq("owner_user_id", userId)
+    .eq("status", "approved")
+    .order("name");
+  if (error) throw new Error("Unable to load managed organizations.");
+  return ((data ?? []) as Row[]).map(
+    (row): ManagedOrganization => ({
+      id: String(row.id),
+      name: String(row.name),
+      slug: String(row.slug),
+      updatedAt: String(row.updated_at),
+    }),
+  );
+}
+
+export async function listOwnOrganizationClaims(supabase: SupabaseClient, userId: string) {
+  const { data, error } = await supabase
+    .from("organization_claims")
+    .select("*, organizations(name, slug)")
+    .eq("claimant_user_id", userId)
+    .order("created_at", { ascending: false });
+  if (error) throw new Error("Unable to load organization claims.");
+  return ((data ?? []) as Row[]).map(mapClaim);
+}
+
+export async function listPendingOrganizationClaims(supabase: SupabaseClient) {
+  const { data, error } = await supabase
+    .from("organization_claims")
+    .select("*, organizations(name, slug)")
+    .in("status", ["pending", "needs_information"])
+    .order("created_at");
+  if (error) throw new Error("Unable to load ownership claims.");
+  return ((data ?? []) as Row[]).map(mapClaim);
+}
+
+export async function reviewOrganizationClaim(
+  supabase: SupabaseClient,
+  claimId: string,
+  decision: "approved" | "rejected" | "needs_information",
+  reviewNote: string | null,
+) {
+  const { error } = await supabase.rpc("review_organization_claim", {
+    claim_id: claimId,
+    decision,
+    reviewer_note: reviewNote,
+  });
+  if (error) throw error;
+}
+
+export async function relinquishOrganizationOwnership(
+  supabase: SupabaseClient,
+  organizationId: string,
+) {
+  const { error } = await supabase.rpc("relinquish_organization_ownership", {
+    org_id: organizationId,
+  });
+  if (error) throw error;
+}

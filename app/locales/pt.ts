@@ -404,6 +404,50 @@ const pt = {
   "{{distance}} from the city center": "{{distance}} do centro da cidade",
   "{{distance}} from you": "{{distance}} de ti",
   "{{name}} logo": "Logótipo de {{name}}",
+  "Active member or volunteer": "Membro ativo ou voluntário",
+  "Approve ownership": "Aprovar propriedade",
+  "Choose a relationship": "Escolhe uma relação",
+  "Claim {{name}}": "Reivindicar {{name}}",
+  "Communications or account administrator": "Responsável de comunicação ou da conta",
+  "Complete the required claim information.": "Preenche a informação obrigatória.",
+  "Do you represent this organization? Claim it.": "Representas esta organização? Reivindica-a.",
+  "Founder or board member": "Fundador ou membro da direção",
+  "How can Kintra verify your relationship?": "Como pode a Kintra verificar a tua relação?",
+  "Manage organization": "Gerir organização",
+  "Manage organization profiles you own and follow the status of ownership claims.":
+    "Gere os perfis das organizações que representas e acompanha os pedidos de propriedade.",
+  "My organizations": "As minhas organizações",
+  "No ownership claims need review.": "Não há pedidos de propriedade por rever.",
+  "Organization email": "Email da organização",
+  "Organization ownership": "Propriedade da organização",
+  "Organizations you manage": "Organizações que geres",
+  Owner: "Proprietário",
+  "Ownership claims": "Pedidos de propriedade",
+  "Other representative": "Outro representante",
+  "Prefer an email address that will remain with the organization.":
+    "Dá preferência a um email que permaneça com a organização.",
+  "Reject claim": "Rejeitar pedido",
+  Relationship: "Relação",
+  "Request more information": "Pedir mais informação",
+  "Review note": "Nota de revisão",
+  "Role or title": "Função ou cargo",
+  "Staff member": "Membro da equipa",
+  "Stop managing": "Deixar de gerir",
+  "Submit claim": "Submeter pedido",
+  "Tell Kintra how you represent this organization. A curator will review your request before ownership is granted.":
+    "Explica como representas esta organização. Um curador irá rever o pedido antes de atribuir a propriedade.",
+  "This claim could not be submitted. You may already have an open claim.":
+    "Não foi possível submeter o pedido. Poderás já ter um pedido em aberto.",
+  "This profile is maintained by Kintra's community.":
+    "Este perfil é mantido pela comunidade Kintra.",
+  "This profile is managed by a verified organization representative.":
+    "Este perfil é gerido por um representante verificado da organização.",
+  "Verification note": "Nota de verificação",
+  "Verify that claimants represent an organization before granting management access.":
+    "Confirma que os requerentes representam a organização antes de conceder acesso.",
+  "You do not manage an organization yet.": "Ainda não geres nenhuma organização.",
+  "You have not submitted any ownership claims.": "Ainda não submeteste pedidos de propriedade.",
+  "Your relationship to the organization": "A tua relação com a organização",
 } satisfies Record<keyof typeof import("./en").default, string>;
 
 export default pt;

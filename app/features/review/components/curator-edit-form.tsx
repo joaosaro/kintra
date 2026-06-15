@@ -316,12 +316,16 @@ function AddressAutocomplete({
 }
 
 export function CuratorEditForm({
+  canEditModeration = true,
+  canManageMedia = true,
   cancelPath = "/review",
   errors = {},
   logo = null,
   photos = [],
   submission,
 }: {
+  canEditModeration?: boolean;
+  canManageMedia?: boolean;
   cancelPath?: string;
   errors?: Partial<Record<string, string>>;
   logo?: SubmissionLogo | null;
@@ -346,48 +350,50 @@ export function CuratorEditForm({
           {errors.form && <Alert tone="error">{errors.form}</Alert>}
 
           {/* Curator fields */}
-          <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>{t("Publication settings")}</h2>
-            <div className={styles.fields}>
-              <Field
-                label={t("URL slug")}
-                hint={t("Used in the public URL: /organizations/{slug}")}
-                error={errors.slug}
-                after={
-                  slug ? (
-                    <span className={styles.slugPreview}>/organizations/{slug}</span>
-                  ) : undefined
-                }
-              >
-                <TextInput
-                  type="text"
-                  name="slug"
-                  value={slug}
-                  onChange={(e) =>
-                    setSlug(
-                      e.target.value
-                        .toLowerCase()
-                        .replace(/\s+/g, "-")
-                        .replace(/[^a-z0-9-]/g, ""),
-                    )
+          {canEditModeration && (
+            <section className={styles.section}>
+              <h2 className={styles.sectionTitle}>{t("Publication settings")}</h2>
+              <div className={styles.fields}>
+                <Field
+                  label={t("URL slug")}
+                  hint={t("Used in the public URL: /organizations/{slug}")}
+                  error={errors.slug}
+                  after={
+                    slug ? (
+                      <span className={styles.slugPreview}>/organizations/{slug}</span>
+                    ) : undefined
                   }
-                  placeholder="e.g. rizoma-cooperativa"
-                />
-              </Field>
-              <Field
-                label={t("Acronym")}
-                hint={t("Optional short name (e.g. CAIS, LxFactory)")}
-                error={errors.acronym}
-              >
-                <TextInput
-                  type="text"
-                  name="acronym"
-                  defaultValue={submission.acronym ?? ""}
-                  placeholder={t("Optional")}
-                />
-              </Field>
-            </div>
-          </section>
+                >
+                  <TextInput
+                    type="text"
+                    name="slug"
+                    value={slug}
+                    onChange={(e) =>
+                      setSlug(
+                        e.target.value
+                          .toLowerCase()
+                          .replace(/\s+/g, "-")
+                          .replace(/[^a-z0-9-]/g, ""),
+                      )
+                    }
+                    placeholder="e.g. rizoma-cooperativa"
+                  />
+                </Field>
+                <Field
+                  label={t("Acronym")}
+                  hint={t("Optional short name (e.g. CAIS, LxFactory)")}
+                  error={errors.acronym}
+                >
+                  <TextInput
+                    type="text"
+                    name="acronym"
+                    defaultValue={submission.acronym ?? ""}
+                    placeholder={t("Optional")}
+                  />
+                </Field>
+              </div>
+            </section>
+          )}
 
           {/* Basic info */}
           <section className={styles.section}>
@@ -397,7 +403,9 @@ export function CuratorEditForm({
                 <Field label={t("Name")} error={errors.name}>
                   <TextInput type="text" name="name" defaultValue={submission.name} />
                 </Field>
-                <LogoDropzone existingLogo={logo} organizationName={submission.name} />
+                {canManageMedia && (
+                  <LogoDropzone existingLogo={logo} organizationName={submission.name} />
+                )}
               </div>
               <Field label={t("Description")} error={errors.description}>
                 <TextArea name="description" rows={5} defaultValue={submission.description} />
@@ -544,52 +552,56 @@ export function CuratorEditForm({
           </section>
 
           {/* Public position */}
-          <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>{t("Public position")}</h2>
-            <div className={styles.fields}>
-              <Field
-                label={t("Status")}
-                hint={t(
-                  "Set to 'has stated public position' only when there is explicit public evidence or organization-provided text.",
-                )}
-              >
-                <div className={styles.radioGroup}>
-                  {publicPositionStatuses.map((v) => (
-                    <label key={v}>
-                      <input
-                        type="radio"
-                        name="publicPositionStatus"
-                        value={v}
-                        defaultChecked={submission.publicPositionStatus === v}
-                      />
-                      {v.replaceAll("_", " ")}
-                    </label>
-                  ))}
-                </div>
-              </Field>
-              <Field
-                label={t("Stated public position")}
-                hint={t(
-                  "Summarize in neutral editorial language. Do not assign left/right or partisan labels unless the organization uses them itself.",
-                )}
-              >
-                <TextArea
-                  name="publicPositionText"
-                  rows={4}
-                  defaultValue={submission.publicPositionText ?? ""}
-                  placeholder={t(
-                    "e.g. The organization advocates for tenant rights and housing justice in Lisbon.",
+          {canEditModeration && (
+            <section className={styles.section}>
+              <h2 className={styles.sectionTitle}>{t("Public position")}</h2>
+              <div className={styles.fields}>
+                <Field
+                  label={t("Status")}
+                  hint={t(
+                    "Set to 'has stated public position' only when there is explicit public evidence or organization-provided text.",
                   )}
-                />
-              </Field>
-            </div>
-          </section>
+                >
+                  <div className={styles.radioGroup}>
+                    {publicPositionStatuses.map((v) => (
+                      <label key={v}>
+                        <input
+                          type="radio"
+                          name="publicPositionStatus"
+                          value={v}
+                          defaultChecked={submission.publicPositionStatus === v}
+                        />
+                        {v.replaceAll("_", " ")}
+                      </label>
+                    ))}
+                  </div>
+                </Field>
+                <Field
+                  label={t("Stated public position")}
+                  hint={t(
+                    "Summarize in neutral editorial language. Do not assign left/right or partisan labels unless the organization uses them itself.",
+                  )}
+                >
+                  <TextArea
+                    name="publicPositionText"
+                    rows={4}
+                    defaultValue={submission.publicPositionText ?? ""}
+                    placeholder={t(
+                      "e.g. The organization advocates for tenant rights and housing justice in Lisbon.",
+                    )}
+                  />
+                </Field>
+              </div>
+            </section>
+          )}
 
           {/* Photos */}
-          <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>{t("Photos")}</h2>
-            <PhotoDropzone existingPhotos={photos} />
-          </section>
+          {canManageMedia && (
+            <section className={styles.section}>
+              <h2 className={styles.sectionTitle}>{t("Photos")}</h2>
+              <PhotoDropzone existingPhotos={photos} />
+            </section>
+          )}
 
           <div className={styles.actions}>
             <Button type="submit" variant="primary">

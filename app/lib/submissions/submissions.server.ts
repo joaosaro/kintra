@@ -465,6 +465,23 @@ export async function updateCuratorOrganization(
   return mapSubmission(data);
 }
 
+export async function updateOwnedOrganization(
+  supabase: SupabaseClient,
+  id: string,
+  values: SubmissionFormValues,
+) {
+  const payload = toDatabaseValues(values);
+  const { data, error } = await supabase
+    .from("organizations")
+    .update(payload)
+    .eq("id", id)
+    .eq("status", "approved")
+    .select(submissionFields)
+    .maybeSingle();
+  if (error) throw new Error("Unable to save changes.");
+  return data ? mapSubmission(data as DatabaseRow) : null;
+}
+
 export async function getApprovedOrganizationBySlug(supabase: SupabaseClient, slug: string) {
   let data: DatabaseRow | null = null;
   let error: { message: string } | null = null;

@@ -45,6 +45,8 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
   const profileCurrent = routePath === "/profile";
   const adminUsersCurrent = routePath === "/admin/users";
   const submissionsCurrent = routePath === "/submissions" || routePath.startsWith("/submissions/");
+  const organizationsCurrent =
+    routePath === "/organizations" || routePath.startsWith("/organizations/");
   const reviewCurrent = routePath === "/review";
   const localeSwitchPath = (nextLocale: "en" | "pt") => {
     const next = `${localizePath(nextLocale, routePath)}${location.search}`;
@@ -137,6 +139,13 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
                   aria-current={submissionsCurrent ? "page" : undefined}
                 >
                   {t("My submissions")}
+                </Link>
+                <Link
+                  className={styles.accountLink}
+                  to={localizedPath("/organizations")}
+                  aria-current={organizationsCurrent ? "page" : undefined}
+                >
+                  {t("My organizations")}
                 </Link>
                 {user.role === "admin" && (
                   <Link
@@ -286,6 +295,13 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
                     onClick={closeMenu}
                   >
                     {t("My submissions")}
+                  </Link>
+                  <Link
+                    to={localizedPath("/organizations")}
+                    aria-current={organizationsCurrent ? "page" : undefined}
+                    onClick={closeMenu}
+                  >
+                    {t("My organizations")}
                   </Link>
                   {user.role === "admin" && (
                     <Link

@@ -31,6 +31,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
       isCurator: curatorAccess,
       isSaved: savedState,
       isAuthenticated: user !== null,
+      isOwner: user?.id === organization.ownerUserId,
       locale: normalizeLocale(params.language) ?? "pt",
       organization,
     },
@@ -86,6 +87,7 @@ export default function OrganizationRoute({ loaderData }: Route.ComponentProps) 
     <OrganizationProfile
       isAuthenticated={loaderData.isAuthenticated}
       isCurator={loaderData.isCurator}
+      isOwner={loaderData.isOwner}
       isSaved={loaderData.isSaved}
       organization={loaderData.organization}
     />

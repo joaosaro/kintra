@@ -58,11 +58,13 @@ function getHashSection(): ProfileSectionId {
 export function OrganizationProfile({
   isAuthenticated = false,
   isCurator = false,
+  isOwner = false,
   isSaved = false,
   organization,
 }: {
   isAuthenticated?: boolean;
   isCurator?: boolean;
+  isOwner?: boolean;
   isSaved?: boolean;
   organization: OrganizationDetail;
 }) {
@@ -187,12 +189,12 @@ export function OrganizationProfile({
             <Icon name="arrow-left" />
             {t("Back to results")}
           </Link>
-          {isCurator && (
+          {(isCurator || isOwner) && (
             <Link
               className={styles.editLink}
               to={localizedPath(`/organizations/${organization.slug}/edit`)}
             >
-              Edit
+              {isOwner ? t("Manage organization") : t("Edit")}
             </Link>
           )}
         </div>
@@ -231,6 +233,16 @@ export function OrganizationProfile({
             </div>
           </div>
           <p className={styles.description}>{organization.description}</p>
+          {organization.ownerUserId ? (
+            <p>{t("This profile is managed by a verified organization representative.")}</p>
+          ) : (
+            <p>
+              {t("This profile is maintained by Kintra's community.")}{" "}
+              <Link to={localizedPath(`/organizations/${organization.slug}/claim`)}>
+                {t("Do you represent this organization? Claim it.")}
+              </Link>
+            </p>
+          )}
           <div className={styles.categoryList}>
             {organization.categories.map((item) => (
               <span key={item}>{item}</span>
