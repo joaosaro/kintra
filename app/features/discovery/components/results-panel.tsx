@@ -252,7 +252,11 @@ function OrganizationTypeFilterChip({
 
   return (
     <div className={styles.filterChipWrap}>
-      <button type="button" className={styles.filterChip} onClick={() => setOpen((value) => !value)}>
+      <button
+        type="button"
+        className={styles.filterChip}
+        onClick={() => setOpen((value) => !value)}
+      >
         {label} ▾
       </button>
       {open && (
@@ -310,7 +314,11 @@ function OrganizationLegalFormFilterChip({
 
   return (
     <div className={styles.filterChipWrap}>
-      <button type="button" className={styles.filterChip} onClick={() => setOpen((value) => !value)}>
+      <button
+        type="button"
+        className={styles.filterChip}
+        onClick={() => setOpen((value) => !value)}
+      >
         {label} ▾
       </button>
       {open && (

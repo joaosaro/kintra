@@ -42,7 +42,7 @@ export const toggleButton = style({
       alignItems: "center",
       gap: 8,
       position: "fixed",
-      bottom: 28,
+      bottom: "calc(20px + env(safe-area-inset-bottom))",
       left: "50%",
       transform: "translateX(-50%)",
       zIndex: zIndex.fab,

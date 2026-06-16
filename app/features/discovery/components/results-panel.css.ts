@@ -42,9 +42,14 @@ export const filters = style({
   "@media": {
     "screen and (max-width: 620px)": {
       padding: "0 16px 16px",
+      overflowX: "auto",
+      overscrollBehaviorX: "contain",
+      scrollbarWidth: "none",
+      WebkitOverflowScrolling: "touch",
     },
   },
 });
+globalStyle(`${filters}::-webkit-scrollbar`, { display: "none" });
 
 export const filterChipWrap = style({ position: "relative" });
 
@@ -86,6 +91,18 @@ export const popover = style({
   borderRadius: vars.radius.control,
   boxShadow: "0 4px 16px rgba(0,0,0,.10)",
   overflow: "hidden",
+  "@media": {
+    "screen and (max-width: 620px)": {
+      position: "fixed",
+      top: "auto",
+      right: 12,
+      bottom: "calc(84px + env(safe-area-inset-bottom))",
+      left: 12,
+      maxHeight: "min(60svh, 420px)",
+      borderRadius: 18,
+      boxShadow: "0 18px 48px rgba(17,24,39,.22)",
+    },
+  },
 });
 
 export const popoverSearch = style({
@@ -106,6 +123,11 @@ export const popoverList = style({
   padding: "4px 0",
   maxHeight: "clamp(200px, 50vh, 400px)",
   overflowY: "auto",
+  "@media": {
+    "screen and (max-width: 620px)": {
+      maxHeight: "calc(min(60svh, 420px) - 44px)",
+    },
+  },
 });
 
 export const popoverOption = style({
@@ -159,6 +181,14 @@ export const row = style({
   margin: "0 -10px",
   borderBottom: `1px solid ${vars.color.line}`,
   transition: "background 140ms ease",
+  "@media": {
+    "screen and (max-width: 620px)": {
+      gridTemplateColumns: "44px minmax(0,1fr) 28px",
+      gap: 12,
+      padding: "18px 8px",
+      margin: "0 -8px",
+    },
+  },
 });
 
 export const rowSelected = style({
@@ -191,6 +221,7 @@ export const rowLogo = style({
   ...rowVisual,
   border: `1px solid ${vars.color.line}`,
   background: "#fff",
+  "@media": { "screen and (max-width: 620px)": { width: 44, height: 44 } },
 });
 globalStyle(`${rowLogo} img`, {
   width: "100%",
@@ -200,7 +231,10 @@ globalStyle(`${rowLogo} img`, {
   objectFit: "contain",
 });
 
-export const rowFallback = style(rowVisual);
+export const rowFallback = style({
+  ...rowVisual,
+  "@media": { "screen and (max-width: 620px)": { width: 44, height: 44 } },
+});
 globalStyle(`${rowFallback} > span`, {
   background: "transparent",
 });
@@ -258,6 +292,13 @@ export const rowActions = style({
   justifyContent: "space-between",
   gap: 14,
   marginTop: 12,
+  "@media": {
+    "screen and (max-width: 380px)": {
+      alignItems: "flex-start",
+      flexDirection: "column",
+      gap: 8,
+    },
+  },
 });
 
 export const mapAction = style({
