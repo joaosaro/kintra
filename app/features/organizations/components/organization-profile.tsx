@@ -216,7 +216,34 @@ export function OrganizationProfile({
               </div>
             )}
             <div>
-              <h1 className={styles.title}>{organization.name}</h1>
+              <div className={styles.titleRow}>
+                <h1 className={styles.title}>{organization.name}</h1>
+                {organization.ownerUserId ? (
+                  <button
+                    aria-label={t("Verified owner")}
+                    className={styles.ownerBadge}
+                    data-tooltip={t(
+                      "This profile is managed by a verified organization representative.",
+                    )}
+                    type="button"
+                  >
+                    <span aria-hidden="true">✓</span>
+                    {t("Owner")}
+                  </button>
+                ) : (
+                  <Link
+                    aria-label={t("Managed by Kintra. Claim this organization.")}
+                    className={styles.kintraBadge}
+                    data-tooltip={t(
+                      "This profile is maintained by Kintra's community. Organization representatives can claim it.",
+                    )}
+                    to={localizedPath(`/organizations/${organization.slug}/claim`)}
+                  >
+                    <img alt="" aria-hidden="true" src="/favicon.svg" />
+                    <span>{t("Kintra managed")}</span>
+                  </Link>
+                )}
+              </div>
               <p className={styles.meta}>
                 <Icon name="map-pin" />
                 {organization.neighborhood}, {organization.city}
@@ -233,16 +260,6 @@ export function OrganizationProfile({
             </div>
           </div>
           <p className={styles.description}>{organization.description}</p>
-          {organization.ownerUserId ? (
-            <p>{t("This profile is managed by a verified organization representative.")}</p>
-          ) : (
-            <p>
-              {t("This profile is maintained by Kintra's community.")}{" "}
-              <Link to={localizedPath(`/organizations/${organization.slug}/claim`)}>
-                {t("Do you represent this organization? Claim it.")}
-              </Link>
-            </p>
-          )}
           <div className={styles.categoryList}>
             {organization.categories.map((item) => (
               <span key={item}>{item}</span>

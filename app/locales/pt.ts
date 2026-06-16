@@ -128,6 +128,7 @@ const pt = {
   Initiative: "Iniciativa",
   "Kintra - Local communities and initiatives": "Kintra - Comunidades e iniciativas locais",
   "Kintra home": "Página inicial da Kintra",
+  "Kintra managed": "Gerida pela Kintra",
   "Kintra receives your name, email, and profile photo from Google.":
     "A Kintra recebe o teu nome, email e fotografia de perfil da Google.",
   "Kintra highlights the people, practices, and neighborhood relationships that make this place part of Lisbon's community life.":
@@ -414,6 +415,7 @@ const pt = {
   "Founder or board member": "Fundador ou membro da direção",
   "How can Kintra verify your relationship?": "Como pode a Kintra verificar a tua relação?",
   "Manage organization": "Gerir organização",
+  "Managed by Kintra. Claim this organization.": "Gerida pela Kintra. Reivindica esta organização.",
   "Manage organization profiles you own and follow the status of ownership claims.":
     "Gere os perfis das organizações que representas e acompanha os pedidos de propriedade.",
   "My organizations": "As minhas organizações",
@@ -440,9 +442,12 @@ const pt = {
     "Não foi possível submeter o pedido. Poderás já ter um pedido em aberto.",
   "This profile is maintained by Kintra's community.":
     "Este perfil é mantido pela comunidade Kintra.",
+  "This profile is maintained by Kintra's community. Organization representatives can claim it.":
+    "Este perfil é mantido pela comunidade Kintra. Representantes da organização podem reivindicá-lo.",
   "This profile is managed by a verified organization representative.":
     "Este perfil é gerido por um representante verificado da organização.",
   "Verification note": "Nota de verificação",
+  "Verified owner": "Proprietário verificado",
   "Verify that claimants represent an organization before granting management access.":
     "Confirma que os requerentes representam a organização antes de conceder acesso.",
   "You do not manage an organization yet.": "Ainda não geres nenhuma organização.",

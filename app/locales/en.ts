@@ -127,6 +127,7 @@ const en = {
   Initiative: "Initiative",
   "Kintra - Local communities and initiatives": "Kintra - Local communities and initiatives",
   "Kintra home": "Kintra home",
+  "Kintra managed": "Kintra managed",
   "Kintra receives your name, email, and profile photo from Google.":
     "Kintra receives your name, email, and profile photo from Google.",
   "Kintra highlights the people, practices, and neighborhood relationships that make this place part of Lisbon's community life.":
@@ -410,6 +411,7 @@ const en = {
   "Founder or board member": "Founder or board member",
   "How can Kintra verify your relationship?": "How can Kintra verify your relationship?",
   "Manage organization": "Manage organization",
+  "Managed by Kintra. Claim this organization.": "Managed by Kintra. Claim this organization.",
   "Manage organization profiles you own and follow the status of ownership claims.":
     "Manage organization profiles you own and follow the status of ownership claims.",
   "My organizations": "My organizations",
@@ -436,9 +438,12 @@ const en = {
     "This claim could not be submitted. You may already have an open claim.",
   "This profile is maintained by Kintra's community.":
     "This profile is maintained by Kintra's community.",
+  "This profile is maintained by Kintra's community. Organization representatives can claim it.":
+    "This profile is maintained by Kintra's community. Organization representatives can claim it.",
   "This profile is managed by a verified organization representative.":
     "This profile is managed by a verified organization representative.",
   "Verification note": "Verification note",
+  "Verified owner": "Verified owner",
   "Verify that claimants represent an organization before granting management access.":
     "Verify that claimants represent an organization before granting management access.",
   "You do not manage an organization yet.": "You do not manage an organization yet.",
