@@ -37,8 +37,9 @@ export function DiscoveryShell({
   const [view, setView] = useState<"list" | "map">("list");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryKey | "all">("all");
-  const [organizationLegalForm, setOrganizationLegalForm] =
-    useState<OrganizationLegalForm | "all">("all");
+  const [organizationLegalForm, setOrganizationLegalForm] = useState<OrganizationLegalForm | "all">(
+    "all",
+  );
   const [organizationType, setOrganizationType] = useState<OrganizationType | "all">("space");
   const [locationFilter, setLocationFilter] = useState<LocationFilter>({
     type: "city",

@@ -7,7 +7,7 @@ export const section = style({
   height: "100%",
   overflow: "hidden",
   background: "#e8ebe5",
-  "@media": { "screen and (max-width: 900px)": { height: "calc(100svh - 76px)" } },
+  "@media": { "screen and (max-width: 900px)": { height: "calc(100svh - 70px)" } },
 });
 export const map = style({ position: "absolute", inset: 0 });
 globalStyle(`${map}.maplibregl-map`, { width: "100%", height: "100%", background: "#e8ebe5" });
