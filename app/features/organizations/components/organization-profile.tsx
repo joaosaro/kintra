@@ -393,6 +393,8 @@ export function OrganizationProfile({
   const claimLoginPath = `${localizedPath("/login")}?next=${encodeURIComponent(claimPath)}`;
   const heroImages = organization.heroImageUrls;
   const canEditProfile = isCurator || isOwner;
+  const activitiesText = activityText(organization);
+  const helpText = supportText(organization);
 
   useEffect(() => {
     const updateFromHash = () => setActiveSection(getHashSection());
@@ -733,46 +735,18 @@ export function OrganizationProfile({
                 <h2 className={styles.heading}>{t("Featured activities")}</h2>
                 {canEditProfile && <ActivitiesEditor organization={organization} />}
               </div>
-              {organization.activities.length > 0 ? (
-                <div className={styles.activities}>
-                  {organization.activities.map((activity) => (
-                    <article className={styles.activity} key={activity.id}>
-                      <div className={styles.activityImage} />
-                      <div>
-                        {(activity.dateLabel || activity.timeLabel) && (
-                          <time>
-                            {[activity.dateLabel, activity.timeLabel].filter(Boolean).join(" / ")}
-                          </time>
-                        )}
-                        {activity.title && <h3>{activity.title}</h3>}
-                        <p>{activity.description}</p>
-                      </div>
-                    </article>
-                  ))}
-                </div>
+              {activitiesText ? (
+                <p className={styles.textBlock}>{activitiesText}</p>
               ) : (
                 <p className={styles.body}>No activities shared on Kintra yet.</p>
               )}
             </section>
             <section className={styles.section} id="support">
-              {organization.quote && (
-                <blockquote className={styles.quote}>{organization.quote}</blockquote>
-              )}
               <div className={styles.sectionHeader}>
                 <h2 className={styles.heading}>{t("How to help")}</h2>
                 {canEditProfile && <SupportEditor organization={organization} />}
               </div>
-              <div className={styles.support}>
-                {organization.supportOptions.map((option) => (
-                  <a href="#about" key={option.id}>
-                    <span>
-                      {option.title && <strong>{option.title}</strong>}
-                      {option.description}
-                    </span>
-                    <Icon name="arrow-right" />
-                  </a>
-                ))}
-              </div>
+              {helpText && <p className={styles.textBlock}>{helpText}</p>}
             </section>
             <section className={styles.section} id="map">
               <h2 className={styles.heading}>{t("Map")}</h2>

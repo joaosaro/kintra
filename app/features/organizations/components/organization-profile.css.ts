@@ -533,44 +533,6 @@ export const info = style({
   },
 });
 
-export const activities = style({
-  display: "grid",
-  gridTemplateColumns: "repeat(2,minmax(0,1fr))",
-  gap: 14,
-  "@media": {
-    "screen and (max-width: 900px)": {
-      gridTemplateColumns: "1fr",
-    },
-  },
-});
-
-export const activity = style({
-  display: "grid",
-  gridTemplateColumns: "100px minmax(0,1fr)",
-  gap: 14,
-  padding: 14,
-  border: `1px solid ${vars.color.line}`,
-  borderRadius: 8,
-  background: "white",
-});
-
-export const activityImage = style({
-  minHeight: 110,
-  borderRadius: 7,
-  background: "linear-gradient(145deg,#d4a660,#6b4a2c)",
-});
-
-globalStyle(`${activity} h3`, {
-  margin: "6px 0",
-  fontSize: 16,
-});
-
-globalStyle(`${activity} p`, {
-  margin: 0,
-  color: vars.color.muted,
-  lineHeight: 1.45,
-});
-
 export const publicPosition = style({
   marginTop: 28,
 });
@@ -719,37 +681,11 @@ export const inlineError = style({
   fontSize: 13,
 });
 
-export const quote = style({
-  margin: "0 0 24px",
-  padding: "20px 0",
-  borderTop: `1px solid ${vars.color.line}`,
-  borderBottom: `1px solid ${vars.color.line}`,
-  color: vars.color.muted,
-  textAlign: "center",
-  lineHeight: 1.6,
-});
-
-export const support = style({
-  display: "grid",
-  gap: 8,
-});
-
-globalStyle(`${support} a`, {
-  display: "grid",
-  gridTemplateColumns: "minmax(0,1fr) auto",
-  gap: 10,
-  padding: "14px 0",
-  borderBottom: `1px solid ${vars.color.line}`,
-});
-
-globalStyle(`${support} span`, {
-  display: "grid",
-  gap: 3,
-  color: vars.color.muted,
-});
-
-globalStyle(`${support} strong`, {
-  color: vars.color.ink,
+export const textBlock = style({
+  margin: 0,
+  color: "#30363d",
+  lineHeight: 1.7,
+  whiteSpace: "pre-line",
 });
 
 export const mapSection = style({
