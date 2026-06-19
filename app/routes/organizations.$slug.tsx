@@ -4,14 +4,92 @@ import { OrganizationProfile } from "~/features/organizations/components/organiz
 import { isCurator } from "~/lib/auth/require-curator.server";
 import { normalizeLocale, translate } from "~/lib/i18n";
 import { getOrganizationBySlug } from "~/lib/organizations/organizations";
+import { publicPositionStatuses } from "~/lib/organizations/types";
 import {
   isOrganizationSaved,
   saveOrganization,
   unsaveOrganization,
 } from "~/lib/saved/saved.server";
+import {
+  getApprovedOrganizationBySlug,
+  updateCuratorOrganization,
+  updateOwnedOrganization,
+} from "~/lib/submissions/submissions.server";
+import { submissionFormFromFormData } from "~/lib/submissions/validation";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/organizations.$slug";
+import type { PublicPositionStatus } from "~/lib/organizations/types";
+import type { SubmissionRecord } from "~/lib/submissions/types";
+
+function submissionFormDataWithUpdates(submission: SubmissionRecord, formData: FormData) {
+  const merged = new FormData();
+  const appendValue = (name: string, value: string | number | null | undefined) => {
+    merged.set(name, value == null ? "" : String(value));
+  };
+
+  appendValue("name", submission.name);
+  appendValue("description", submission.description);
+  appendValue("entranceCriteria", submission.entranceCriteria);
+  appendValue("city", submission.city);
+  appendValue("neighborhood", submission.neighborhood);
+  appendValue("address", submission.address);
+  appendValue("latitude", submission.latitude);
+  appendValue("longitude", submission.longitude);
+  appendValue("locationVisibility", submission.locationVisibility);
+  appendValue("organizationLegalForm", submission.organizationLegalForm);
+  appendValue("organizationType", submission.organizationType);
+  appendValue("contactEmail", submission.contactEmail);
+  appendValue("websiteUrl", submission.websiteUrl);
+  appendValue("submitterRelationship", submission.submitterRelationship);
+  appendValue("sourceUrl", submission.sourceUrl);
+  appendValue("supportingNote", submission.supportingNote);
+
+  if (submission.category) merged.append("categories", submission.category);
+  for (const category of submission.categories) {
+    merged.append("categories", category);
+  }
+
+  for (const key of [
+    "name",
+    "description",
+    "entranceCriteria",
+    "city",
+    "neighborhood",
+    "address",
+    "latitude",
+    "longitude",
+    "locationVisibility",
+    "organizationLegalForm",
+    "organizationType",
+    "contactEmail",
+    "websiteUrl",
+    "submitterRelationship",
+    "sourceUrl",
+    "supportingNote",
+  ]) {
+    if (formData.has(key)) {
+      merged.set(key, String(formData.get(key) ?? ""));
+    }
+  }
+
+  if (formData.has("categories")) {
+    merged.delete("categories");
+    for (const category of formData.getAll("categories").map(String)) {
+      merged.append("categories", category);
+    }
+  }
+  if (formData.has("categoriesAdditional")) {
+    for (const category of String(formData.get("categoriesAdditional") ?? "")
+      .split(",")
+      .map((category) => category.trim())
+      .filter(Boolean)) {
+      merged.append("categories", category);
+    }
+  }
+
+  return merged;
+}
 
 export async function loader({ params, request }: Route.LoaderArgs) {
   const { headers, supabase } = createSupabaseServerClient(request);
@@ -61,6 +139,51 @@ export async function action({ params, request }: Route.ActionArgs) {
   if (intent === "unsave") {
     await unsaveOrganization(supabase, user.id, organization.id);
     return data({ isSaved: false }, { headers });
+  }
+
+  if (typeof intent === "string" && intent.startsWith("edit:")) {
+    const curatorAccess = await isCurator(supabase);
+    const submission = await getApprovedOrganizationBySlug(supabase, params.slug);
+    if (!submission) throw new Response("Not found", { headers, status: 404 });
+
+    const ownerAccess = submission.ownerUserId === user.id;
+    if (!curatorAccess && !ownerAccess) {
+      return data({ error: "forbidden" }, { headers, status: 403 });
+    }
+    if (intent === "edit:public-position" && !curatorAccess) {
+      return data({ error: "forbidden" }, { headers, status: 403 });
+    }
+
+    const values = submissionFormFromFormData(submissionFormDataWithUpdates(submission, formData));
+    const rawStatus = String(
+      formData.get("publicPositionStatus") ?? submission.publicPositionStatus,
+    );
+    const publicPositionStatus: PublicPositionStatus = publicPositionStatuses.includes(
+      rawStatus as PublicPositionStatus,
+    )
+      ? (rawStatus as PublicPositionStatus)
+      : submission.publicPositionStatus;
+    const publicPositionText = formData.has("publicPositionText")
+      ? String(formData.get("publicPositionText") ?? "").trim() || null
+      : submission.publicPositionText;
+
+    const updated = curatorAccess
+      ? await updateCuratorOrganization(
+          supabase,
+          submission.id,
+          values,
+          submission.slug,
+          submission.acronym,
+          publicPositionStatus,
+          publicPositionText,
+        )
+      : await updateOwnedOrganization(supabase, submission.id, values);
+
+    if (!updated) {
+      return data({ error: "not_found" }, { headers, status: 404 });
+    }
+
+    return data({ ok: true }, { headers });
   }
 
   throw new Response("Bad request", { headers, status: 400 });

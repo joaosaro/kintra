@@ -1,13 +1,21 @@
-import { useEffect, useMemo, useState, type MouseEvent } from "react";
+import { useEffect, useMemo, useState, type MouseEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useFetcher, useLocation } from "react-router";
 
 import { Icon } from "~/components/icons";
 import { CategoryMark } from "~/components/ui/category-mark";
+import { Field, Select, TextArea, TextInput } from "~/components/ui/field";
 import { SiteHeader } from "~/components/ui/site-header";
 import { DiscoveryMap } from "~/features/discovery/components/discovery-map";
 import { useLocalizedPath } from "~/lib/i18n-react";
-import { getCategory } from "~/lib/organizations/fixtures";
+import { cities } from "~/lib/organizations/cities";
+import { categories, getCategory } from "~/lib/organizations/fixtures";
+import {
+  organizationLegalForms,
+  organizationTypes,
+  publicPositionStatuses,
+  type PublicPositionStatus,
+} from "~/lib/organizations/types";
 
 import { Info } from "./organization-info";
 import * as styles from "./organization-profile.css";
@@ -40,6 +48,7 @@ const profileSections = [
 
 type ProfileSectionId = (typeof profileSections)[number]["id"];
 type ShareStatus = "idle" | "copied" | "error";
+type InlineEditIntent = "edit:about" | "edit:location" | "edit:contact" | "edit:public-position";
 
 function isProfileSectionId(value: string): value is ProfileSectionId {
   return profileSections.some((section) => section.id === value);
@@ -53,6 +62,222 @@ function getHashSection(): ProfileSectionId {
   const sectionId = window.location.hash.slice(1);
 
   return isProfileSectionId(sectionId) ? sectionId : "about";
+}
+
+function InlineEditSection({
+  buttonLabel,
+  children,
+  intent,
+  title,
+}: {
+  buttonLabel?: string;
+  children: ReactNode;
+  intent: InlineEditIntent;
+  title: string;
+}) {
+  const { t } = useTranslation();
+  const fetcher = useFetcher<{ error?: string; ok?: boolean }>();
+  const [isEditing, setIsEditing] = useState(false);
+  const isSubmitting = fetcher.state !== "idle";
+
+  useEffect(() => {
+    if (!fetcher.data?.ok) return;
+
+    const timeoutId = window.setTimeout(() => {
+      setIsEditing(false);
+    }, 0);
+    return () => window.clearTimeout(timeoutId);
+  }, [fetcher.data]);
+
+  if (!isEditing) {
+    return (
+      <button className={styles.inlineEditButton} type="button" onClick={() => setIsEditing(true)}>
+        {buttonLabel ?? t("Edit")}
+      </button>
+    );
+  }
+
+  return (
+    <fetcher.Form method="post" className={styles.inlineForm}>
+      <input type="hidden" name="intent" value={intent} />
+      <div className={styles.inlineFormHeader}>
+        <h3>{title}</h3>
+        <button
+          aria-label={t("Close")}
+          className={styles.inlineIconButton}
+          type="button"
+          onClick={() => setIsEditing(false)}
+        >
+          <Icon name="x" />
+        </button>
+      </div>
+      <div className={styles.inlineFields}>{children}</div>
+      {fetcher.data?.error && <p className={styles.inlineError}>{t("Could not save changes.")}</p>}
+      <div className={styles.inlineActions}>
+        <button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? t("Saving...") : t("Save changes")}
+        </button>
+        <button type="button" onClick={() => setIsEditing(false)} disabled={isSubmitting}>
+          {t("Cancel")}
+        </button>
+      </div>
+    </fetcher.Form>
+  );
+}
+
+function AboutEditor({ organization }: { organization: OrganizationDetail }) {
+  const { t } = useTranslation();
+  const additionalCategories = organization.categories
+    .filter((category) => category !== organization.primaryCategory)
+    .join(", ");
+
+  return (
+    <InlineEditSection intent="edit:about" title={t("About")}>
+      <Field label={t("Name")}>
+        <TextInput name="name" defaultValue={organization.name} />
+      </Field>
+      <Field label={t("Description")}>
+        <TextArea name="description" rows={5} defaultValue={organization.description} />
+      </Field>
+      <Field label={t("Entrance criteria")} hint={t("Optional")}>
+        <TextArea
+          name="entranceCriteria"
+          rows={3}
+          defaultValue={organization.entranceCriteria ?? ""}
+        />
+      </Field>
+      <div className={styles.inlineColumns}>
+        <Field label={t("Legal form")}>
+          <Select
+            name="organizationLegalForm"
+            defaultValue={organization.organizationLegalForm ?? ""}
+          >
+            {organizationLegalForms.map((legalForm) => (
+              <option key={legalForm} value={legalForm}>
+                {t(organizationLegalFormLabels[legalForm])}
+              </option>
+            ))}
+          </Select>
+        </Field>
+        <Field label={t("Entity type")}>
+          <Select name="organizationType" defaultValue={organization.organizationType ?? ""}>
+            <option value="">{t("Regular organization")}</option>
+            {organizationTypes.map((organizationType) => (
+              <option key={organizationType} value={organizationType}>
+                {t(organizationTypeLabels[organizationType])}
+              </option>
+            ))}
+          </Select>
+        </Field>
+      </div>
+      <div className={styles.inlineColumns}>
+        <Field label={t("Category")}>
+          <Select name="categories" defaultValue={organization.primaryCategory}>
+            {categories.map((category) => (
+              <option key={category.key} value={category.key}>
+                {t(category.label)}
+              </option>
+            ))}
+          </Select>
+        </Field>
+        <Field label={t("Additional categories")} hint={t("Optional")}>
+          <TextInput name="categoriesAdditional" defaultValue={additionalCategories} />
+        </Field>
+      </div>
+    </InlineEditSection>
+  );
+}
+
+function LocationEditor({ organization }: { organization: OrganizationDetail }) {
+  const { t } = useTranslation();
+
+  return (
+    <InlineEditSection intent="edit:location" title={t("Location")}>
+      <div className={styles.inlineColumns}>
+        <Field label={t("City")}>
+          <Select name="city" defaultValue={organization.city}>
+            {cities.map((city) => (
+              <option key={city.key} value={city.key}>
+                {city.label}
+              </option>
+            ))}
+          </Select>
+        </Field>
+        <Field label={t("Neighborhood")}>
+          <TextInput name="neighborhood" defaultValue={organization.neighborhood} />
+        </Field>
+      </div>
+      <Field label={t("Address")}>
+        <TextInput name="address" defaultValue={organization.address} />
+      </Field>
+      <div className={styles.inlineColumns}>
+        <Field label={t("Latitude")}>
+          <TextInput
+            name="latitude"
+            inputMode="decimal"
+            defaultValue={organization.location?.latitude ?? ""}
+          />
+        </Field>
+        <Field label={t("Longitude")}>
+          <TextInput
+            name="longitude"
+            inputMode="decimal"
+            defaultValue={organization.location?.longitude ?? ""}
+          />
+        </Field>
+      </div>
+    </InlineEditSection>
+  );
+}
+
+function ContactEditor({ organization }: { organization: OrganizationDetail }) {
+  const { t } = useTranslation();
+
+  return (
+    <InlineEditSection buttonLabel={t("Edit contact")} intent="edit:contact" title={t("Contact")}>
+      <Field label={t("Website")}>
+        <TextInput name="websiteUrl" type="url" defaultValue={organization.websiteUrl} />
+      </Field>
+      <Field label={t("Email")} hint={t("Optional")}>
+        <TextInput name="contactEmail" type="email" defaultValue={organization.email} />
+      </Field>
+    </InlineEditSection>
+  );
+}
+
+function PublicPositionEditor({ organization }: { organization: OrganizationDetail }) {
+  const { t } = useTranslation();
+
+  return (
+    <InlineEditSection
+      buttonLabel={t("Edit public position")}
+      intent="edit:public-position"
+      title={t("Public position")}
+    >
+      <Field label={t("Status")}>
+        <div className={styles.inlineRadioGroup}>
+          {publicPositionStatuses.map((status) => (
+            <label key={status}>
+              <input
+                type="radio"
+                name="publicPositionStatus"
+                value={status}
+                defaultChecked={organization.publicPositionStatus === status}
+              />
+              {t(publicPositionStatusLabels[status as PublicPositionStatus])}
+            </label>
+          ))}
+        </div>
+      </Field>
+      <Field label={t("Stated public position")} hint={t("Optional")}>
+        <TextArea
+          name="publicPositionText"
+          rows={4}
+          defaultValue={organization.publicPositionText ?? ""}
+        />
+      </Field>
+    </InlineEditSection>
+  );
 }
 
 export function OrganizationProfile({
@@ -82,6 +307,7 @@ export function OrganizationProfile({
   const claimPath = localizedPath(`/organizations/${organization.slug}/claim`);
   const claimLoginPath = `${localizedPath("/login")}?next=${encodeURIComponent(claimPath)}`;
   const heroImages = organization.heroImageUrls;
+  const canEditProfile = isCurator || isOwner;
 
   useEffect(() => {
     const updateFromHash = () => setActiveSection(getHashSection());
@@ -346,7 +572,10 @@ export function OrganizationProfile({
           </nav>
           <div className={styles.sections}>
             <section className={styles.section} id="about">
-              <h2 className={styles.heading}>{t("About")}</h2>
+              <div className={styles.sectionHeader}>
+                <h2 className={styles.heading}>{t("About")}</h2>
+                {canEditProfile && <AboutEditor organization={organization} />}
+              </div>
               <p className={styles.body}>
                 {organization.description}{" "}
                 {t(
@@ -366,7 +595,10 @@ export function OrganizationProfile({
                   </div>
                 )}
               <div className={styles.infoSection}>
-                <h3 className={styles.subheading}>{t("Practical information")}</h3>
+                <div className={styles.sectionHeader}>
+                  <h3 className={styles.subheading}>{t("Practical information")}</h3>
+                  {canEditProfile && <LocationEditor organization={organization} />}
+                </div>
                 <div className={styles.info}>
                   {organization.organizationLegalForm && (
                     <Info icon="users" title={t("Legal form")}>
@@ -404,6 +636,12 @@ export function OrganizationProfile({
                   </Info>
                 </div>
               </div>
+              {canEditProfile && (
+                <div className={styles.inlineContactEdit}>
+                  <ContactEditor organization={organization} />
+                  {isCurator && <PublicPositionEditor organization={organization} />}
+                </div>
+              )}
             </section>
             <section className={styles.section} id="activities">
               <h2 className={styles.heading}>{t("Featured activities")}</h2>

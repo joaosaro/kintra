@@ -477,13 +477,28 @@ export const section = style({
   scrollMarginTop: 112,
 });
 
+export const sectionHeader = style({
+  display: "flex",
+  alignItems: "flex-start",
+  justifyContent: "space-between",
+  gap: 16,
+  marginBottom: 16,
+  "@media": {
+    "screen and (max-width: 620px)": {
+      alignItems: "stretch",
+      flexDirection: "column",
+      gap: 10,
+    },
+  },
+});
+
 export const heading = style({
-  margin: "0 0 16px",
+  margin: 0,
   fontSize: 22,
 });
 
 export const subheading = style({
-  margin: "0 0 14px",
+  margin: 0,
   fontSize: 16,
   fontWeight: 750,
 });
@@ -567,6 +582,141 @@ globalStyle(`${publicPosition} h3`, {
 
 export const infoSection = style({
   marginTop: 32,
+});
+
+export const inlineContactEdit = style({
+  display: "flex",
+  flexWrap: "wrap",
+  gap: 10,
+  marginTop: 18,
+});
+
+export const inlineEditButton = style({
+  display: "inline-flex",
+  minHeight: 34,
+  alignItems: "center",
+  justifyContent: "center",
+  padding: "0 12px",
+  border: `1px solid ${vars.color.lineStrong}`,
+  borderRadius: 8,
+  background: vars.color.white,
+  color: vars.color.ink,
+  fontFamily: "inherit",
+  fontSize: 13,
+  fontWeight: 750,
+  cursor: "pointer",
+  selectors: {
+    "&:hover": {
+      borderColor: vars.color.positive,
+      color: vars.color.positive,
+    },
+  },
+});
+
+export const inlineForm = style({
+  width: "min(100%, 620px)",
+  display: "grid",
+  gap: 14,
+  padding: 16,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: vars.color.white,
+  boxShadow: "0 16px 34px rgba(45, 38, 24, .08)",
+});
+
+export const inlineFormHeader = style({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: 12,
+});
+
+globalStyle(`${inlineFormHeader} h3`, {
+  margin: 0,
+  fontSize: 15,
+});
+
+export const inlineIconButton = style({
+  width: 34,
+  height: 34,
+  display: "inline-grid",
+  placeItems: "center",
+  flex: "0 0 auto",
+  padding: 0,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: vars.color.white,
+  color: vars.color.muted,
+  cursor: "pointer",
+});
+
+globalStyle(`${inlineIconButton} svg`, {
+  width: 17,
+  height: 17,
+});
+
+export const inlineFields = style({
+  display: "grid",
+  gap: 12,
+});
+
+export const inlineColumns = style({
+  display: "grid",
+  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+  gap: 12,
+  "@media": {
+    "screen and (max-width: 620px)": {
+      gridTemplateColumns: "1fr",
+    },
+  },
+});
+
+export const inlineRadioGroup = style({
+  display: "grid",
+  gap: 8,
+});
+
+globalStyle(`${inlineRadioGroup} label`, {
+  display: "flex",
+  alignItems: "center",
+  gap: 8,
+  color: vars.color.ink,
+  fontSize: 14,
+});
+
+export const inlineActions = style({
+  display: "flex",
+  flexWrap: "wrap",
+  gap: 8,
+});
+
+globalStyle(`${inlineActions} button`, {
+  minHeight: 38,
+  padding: "0 13px",
+  border: `1px solid ${vars.color.lineStrong}`,
+  borderRadius: 8,
+  background: vars.color.white,
+  color: vars.color.ink,
+  fontFamily: "inherit",
+  fontWeight: 750,
+  cursor: "pointer",
+});
+
+globalStyle(`${inlineActions} button[type="submit"]`, {
+  background: vars.color.ink,
+  borderColor: vars.color.ink,
+  color: vars.color.white,
+});
+
+globalStyle(`${inlineActions} button:disabled`, {
+  cursor: "wait",
+  opacity: 0.68,
+});
+
+export const inlineError = style({
+  margin: 0,
+  color: vars.color.danger,
+  fontSize: 13,
 });
 
 export const quote = style({
