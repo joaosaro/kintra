@@ -232,6 +232,7 @@ const en = {
   Status: "Status",
   "Sign in - Kintra": "Sign in - Kintra",
   "Sign in to Kintra": "Sign in to Kintra",
+  "Sign in to claim": "Sign in to claim",
   "Sign in to Kintra with your Google account.": "Sign in to Kintra with your Google account.",
   "Sign in to add yours": "Sign in to add yours",
   "Sign out": "Sign out",
@@ -412,6 +413,8 @@ const en = {
   "How can Kintra verify your relationship?": "How can Kintra verify your relationship?",
   "Manage organization": "Manage organization",
   "Managed by Kintra. Claim this organization.": "Managed by Kintra. Claim this organization.",
+  "Managed by Kintra. Sign in to claim this organization.":
+    "Managed by Kintra. Sign in to claim this organization.",
   "Manage organization profiles you own and follow the status of ownership claims.":
     "Manage organization profiles you own and follow the status of ownership claims.",
   "My organizations": "My organizations",
@@ -441,6 +444,8 @@ const en = {
     "This profile is maintained by Kintra's community.",
   "This profile is maintained by Kintra's community. Organization representatives can claim it.":
     "This profile is maintained by Kintra's community. Organization representatives can claim it.",
+  "This profile is maintained by Kintra's community. Sign in to claim it as an organization representative.":
+    "This profile is maintained by Kintra's community. Sign in to claim it as an organization representative.",
   "This profile is managed by a verified organization representative.":
     "This profile is managed by a verified organization representative.",
   "Verification note": "Verification note",

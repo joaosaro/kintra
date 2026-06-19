@@ -79,6 +79,8 @@ export function OrganizationProfile({
   const saveFetcher = useFetcher<{ isSaved: boolean }>();
   const optimisticSaved = saveFetcher.data?.isSaved ?? isSaved;
   const loginWithNext = `${localizedPath("/login")}?next=${encodeURIComponent(location.pathname)}`;
+  const claimPath = localizedPath(`/organizations/${organization.slug}/claim`);
+  const claimLoginPath = `${localizedPath("/login")}?next=${encodeURIComponent(claimPath)}`;
   const heroImages = organization.heroImageUrls;
 
   useEffect(() => {
@@ -232,15 +234,25 @@ export function OrganizationProfile({
                   </button>
                 ) : (
                   <Link
-                    aria-label={t("Managed by Kintra. Claim this organization.")}
+                    aria-label={
+                      isAuthenticated
+                        ? t("Managed by Kintra. Claim this organization.")
+                        : t("Managed by Kintra. Sign in to claim this organization.")
+                    }
                     className={styles.kintraBadge}
-                    data-tooltip={t(
-                      "This profile is maintained by Kintra's community. Organization representatives can claim it.",
-                    )}
-                    to={localizedPath(`/organizations/${organization.slug}/claim`)}
+                    data-tooltip={
+                      isAuthenticated
+                        ? t(
+                            "This profile is maintained by Kintra's community. Organization representatives can claim it.",
+                          )
+                        : t(
+                            "This profile is maintained by Kintra's community. Sign in to claim it as an organization representative.",
+                          )
+                    }
+                    to={isAuthenticated ? claimPath : claimLoginPath}
                   >
                     <img alt="" aria-hidden="true" src="/favicon.svg" />
-                    <span>{t("Kintra managed")}</span>
+                    <span>{isAuthenticated ? t("Kintra managed") : t("Sign in to claim")}</span>
                   </Link>
                 )}
               </div>

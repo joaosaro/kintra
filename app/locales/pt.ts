@@ -233,6 +233,7 @@ const pt = {
   Status: "Estado",
   "Sign in - Kintra": "Entrar - Kintra",
   "Sign in to Kintra": "Entrar na Kintra",
+  "Sign in to claim": "Iniciar sessão para reivindicar",
   "Sign in to Kintra with your Google account.": "Entra na Kintra com a tua conta Google.",
   "Sign in to add yours": "Entra para adicionar a tua",
   "Sign out": "Sair",
@@ -416,6 +417,8 @@ const pt = {
   "How can Kintra verify your relationship?": "Como pode a Kintra verificar a tua relação?",
   "Manage organization": "Gerir organização",
   "Managed by Kintra. Claim this organization.": "Gerida pela Kintra. Reivindica esta organização.",
+  "Managed by Kintra. Sign in to claim this organization.":
+    "Gerida pela Kintra. Inicia sessão para reivindicar esta organização.",
   "Manage organization profiles you own and follow the status of ownership claims.":
     "Gere os perfis das organizações que representas e acompanha os pedidos de propriedade.",
   "My organizations": "As minhas organizações",
@@ -445,6 +448,8 @@ const pt = {
     "Este perfil é mantido pela comunidade Kintra.",
   "This profile is maintained by Kintra's community. Organization representatives can claim it.":
     "Este perfil é mantido pela comunidade Kintra. Representantes da organização podem reivindicá-lo.",
+  "This profile is maintained by Kintra's community. Sign in to claim it as an organization representative.":
+    "Este perfil é mantido pela comunidade Kintra. Inicia sessão para reivindicá-lo como representante da organização.",
   "This profile is managed by a verified organization representative.":
     "Este perfil é gerido por um representante verificado da organização.",
   "Verification note": "Nota de verificação",
