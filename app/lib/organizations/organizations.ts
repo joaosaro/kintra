@@ -40,6 +40,7 @@ const legacySummaryFields = `
 const detailFields = `
   ${summaryFields},
   id,
+  owner_user_id,
   acronym,
   description,
   entrance_criteria,
@@ -93,7 +94,8 @@ function isMissingOrganizationColumns(error: unknown) {
     typeof error.message === "string" &&
     (error.message.includes("organization_type") ||
       error.message.includes("organization_legal_form") ||
-      error.message.includes("entrance_criteria"))
+      error.message.includes("entrance_criteria") ||
+      error.message.includes("owner_user_id"))
   );
 }
 
@@ -130,6 +132,7 @@ function mapDetail(
     heroImageUrls,
     logoUrl,
     id: String(row.id),
+    ownerUserId: row.owner_user_id ? String(row.owner_user_id) : null,
     acronym: String(row.acronym ?? ""),
     description: String(row.description ?? ""),
     entranceCriteria: row.entrance_criteria ? String(row.entrance_criteria) : null,

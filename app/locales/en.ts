@@ -127,6 +127,7 @@ const en = {
   Initiative: "Initiative",
   "Kintra - Local communities and initiatives": "Kintra - Local communities and initiatives",
   "Kintra home": "Kintra home",
+  "Kintra managed": "Kintra managed",
   "Kintra receives your name, email, and profile photo from Google.":
     "Kintra receives your name, email, and profile photo from Google.",
   "Kintra highlights the people, practices, and neighborhood relationships that make this place part of Lisbon's community life.":
@@ -231,6 +232,7 @@ const en = {
   Status: "Status",
   "Sign in - Kintra": "Sign in - Kintra",
   "Sign in to Kintra": "Sign in to Kintra",
+  "Sign in to claim": "Sign in to claim",
   "Sign in to Kintra with your Google account.": "Sign in to Kintra with your Google account.",
   "Sign in to add yours": "Sign in to add yours",
   "Sign out": "Sign out",
@@ -400,6 +402,59 @@ const en = {
   "{{distance}} from the city center": "{{distance}} from the city center",
   "{{distance}} from you": "{{distance}} from you",
   "{{name}} logo": "{{name}} logo",
+  "Active member or volunteer": "Active member or volunteer",
+  "Approve ownership": "Approve ownership",
+  "Choose a relationship": "Choose a relationship",
+  "Claim {{name}}": "Claim {{name}}",
+  "Communications or account administrator": "Communications or account administrator",
+  "Complete the required claim information.": "Complete the required claim information.",
+  "Do you represent this organization? Claim it.": "Do you represent this organization? Claim it.",
+  "Founder or board member": "Founder or board member",
+  "How can Kintra verify your relationship?": "How can Kintra verify your relationship?",
+  "Manage organization": "Manage organization",
+  "Managed by Kintra. Claim this organization.": "Managed by Kintra. Claim this organization.",
+  "Managed by Kintra. Sign in to claim this organization.":
+    "Managed by Kintra. Sign in to claim this organization.",
+  "Manage organization profiles you own and follow the status of ownership claims.":
+    "Manage organization profiles you own and follow the status of ownership claims.",
+  "My organizations": "My organizations",
+  "No ownership claims need review.": "No ownership claims need review.",
+  "Organization email": "Organization email",
+  "Organization ownership": "Organization ownership",
+  "Organizations you manage": "Organizations you manage",
+  Owner: "Owner",
+  Owned: "Owned",
+  "Ownership claims": "Ownership claims",
+  "Other representative": "Other representative",
+  "Prefer an email address that will remain with the organization.":
+    "Prefer an email address that will remain with the organization.",
+  "Reject claim": "Reject claim",
+  Relationship: "Relationship",
+  "Request more information": "Request more information",
+  "Review note": "Review note",
+  "Role or title": "Role or title",
+  "Staff member": "Staff member",
+  "Stop managing": "Stop managing",
+  "Submit claim": "Submit claim",
+  "Tell Kintra how you represent this organization. A curator will review your request before ownership is granted.":
+    "Tell Kintra how you represent this organization. A curator will review your request before ownership is granted.",
+  "This claim could not be submitted. You may already have an open claim.":
+    "This claim could not be submitted. You may already have an open claim.",
+  "This profile is maintained by Kintra's community.":
+    "This profile is maintained by Kintra's community.",
+  "This profile is maintained by Kintra's community. Organization representatives can claim it.":
+    "This profile is maintained by Kintra's community. Organization representatives can claim it.",
+  "This profile is maintained by Kintra's community. Sign in to claim it as an organization representative.":
+    "This profile is maintained by Kintra's community. Sign in to claim it as an organization representative.",
+  "This profile is managed by a verified organization representative.":
+    "This profile is managed by a verified organization representative.",
+  "Verification note": "Verification note",
+  "Verified owner": "Verified owner",
+  "Verify that claimants represent an organization before granting management access.":
+    "Verify that claimants represent an organization before granting management access.",
+  "You do not manage an organization yet.": "You do not manage an organization yet.",
+  "You have not submitted any ownership claims.": "You have not submitted any ownership claims.",
+  "Your relationship to the organization": "Your relationship to the organization",
 } as const;
 
 export default en;

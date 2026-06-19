@@ -118,6 +118,7 @@ export function ReviewQueue({
   submissions: SubmissionRecord[];
   photosBySubmission: Record<string, SubmissionPhoto[]>;
 }) {
+  const localizedPath = useLocalizedPath();
   return (
     <div className={styles.page}>
       <SiteHeader mode="profile" />
@@ -127,6 +128,7 @@ export function ReviewQueue({
             <p className={styles.eyebrow}>Curator</p>
             <h1>Review queue</h1>
           </div>
+          <Link to={localizedPath("/review/ownership")}>Ownership claims</Link>
         </header>
 
         {submissions.length === 0 ? (

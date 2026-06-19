@@ -74,6 +74,7 @@ export type OrganizationSummary = {
 
 export type OrganizationDetail = OrganizationSummary & {
   id: string;
+  ownerUserId: string | null;
   acronym: string;
   heroImageUrl: string | null;
   heroImageUrls: string[];

@@ -58,11 +58,13 @@ function getHashSection(): ProfileSectionId {
 export function OrganizationProfile({
   isAuthenticated = false,
   isCurator = false,
+  isOwner = false,
   isSaved = false,
   organization,
 }: {
   isAuthenticated?: boolean;
   isCurator?: boolean;
+  isOwner?: boolean;
   isSaved?: boolean;
   organization: OrganizationDetail;
 }) {
@@ -77,6 +79,8 @@ export function OrganizationProfile({
   const saveFetcher = useFetcher<{ isSaved: boolean }>();
   const optimisticSaved = saveFetcher.data?.isSaved ?? isSaved;
   const loginWithNext = `${localizedPath("/login")}?next=${encodeURIComponent(location.pathname)}`;
+  const claimPath = localizedPath(`/organizations/${organization.slug}/claim`);
+  const claimLoginPath = `${localizedPath("/login")}?next=${encodeURIComponent(claimPath)}`;
   const heroImages = organization.heroImageUrls;
 
   useEffect(() => {
@@ -187,12 +191,12 @@ export function OrganizationProfile({
             <Icon name="arrow-left" />
             {t("Back to results")}
           </Link>
-          {isCurator && (
+          {(isCurator || isOwner) && (
             <Link
               className={styles.editLink}
               to={localizedPath(`/organizations/${organization.slug}/edit`)}
             >
-              Edit
+              {isOwner ? t("Manage organization") : t("Edit")}
             </Link>
           )}
         </div>
@@ -214,7 +218,44 @@ export function OrganizationProfile({
               </div>
             )}
             <div>
-              <h1 className={styles.title}>{organization.name}</h1>
+              <div className={styles.titleRow}>
+                <h1 className={styles.title}>{organization.name}</h1>
+                {organization.ownerUserId ? (
+                  <button
+                    aria-label={t("Verified owner")}
+                    className={styles.ownerBadge}
+                    data-tooltip={t(
+                      "This profile is managed by a verified organization representative.",
+                    )}
+                    type="button"
+                  >
+                    <span aria-hidden="true">✓</span>
+                    {t("Owner")}
+                  </button>
+                ) : (
+                  <Link
+                    aria-label={
+                      isAuthenticated
+                        ? t("Managed by Kintra. Claim this organization.")
+                        : t("Managed by Kintra. Sign in to claim this organization.")
+                    }
+                    className={styles.kintraBadge}
+                    data-tooltip={
+                      isAuthenticated
+                        ? t(
+                            "This profile is maintained by Kintra's community. Organization representatives can claim it.",
+                          )
+                        : t(
+                            "This profile is maintained by Kintra's community. Sign in to claim it as an organization representative.",
+                          )
+                    }
+                    to={isAuthenticated ? claimPath : claimLoginPath}
+                  >
+                    <img alt="" aria-hidden="true" src="/favicon.svg" />
+                    <span>{isAuthenticated ? t("Kintra managed") : t("Sign in to claim")}</span>
+                  </Link>
+                )}
+              </div>
               <p className={styles.meta}>
                 <Icon name="map-pin" />
                 {organization.neighborhood}, {organization.city}
