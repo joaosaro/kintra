@@ -14,6 +14,7 @@ import {
   organizationLegalForms,
   organizationTypes,
   publicPositionStatuses,
+  type CategoryKey,
   type PublicPositionStatus,
 } from "~/lib/organizations/types";
 
@@ -48,7 +49,13 @@ const profileSections = [
 
 type ProfileSectionId = (typeof profileSections)[number]["id"];
 type ShareStatus = "idle" | "copied" | "error";
-type InlineEditIntent = "edit:about" | "edit:location" | "edit:contact" | "edit:public-position";
+type InlineEditIntent =
+  | "edit:about"
+  | "edit:activities"
+  | "edit:location"
+  | "edit:contact"
+  | "edit:public-position"
+  | "edit:support";
 
 function isProfileSectionId(value: string): value is ProfileSectionId {
   return profileSections.some((section) => section.id === value);
@@ -276,6 +283,98 @@ function PublicPositionEditor({ organization }: { organization: OrganizationDeta
           defaultValue={organization.publicPositionText ?? ""}
         />
       </Field>
+    </InlineEditSection>
+  );
+}
+
+function ActivitiesEditor({ organization }: { organization: OrganizationDetail }) {
+  const { t } = useTranslation();
+  const rows = [0, 1, 2].map((index) => organization.activities[index] ?? null);
+
+  return (
+    <InlineEditSection
+      buttonLabel={t("Edit activities")}
+      intent="edit:activities"
+      title={t("Featured activities")}
+    >
+      <div className={styles.inlineItemList}>
+        {rows.map((activity, index) => (
+          <fieldset className={styles.inlineItem} key={activity?.id ?? index}>
+            <legend>{t("Activity {{number}}", { number: index + 1 })}</legend>
+            <input type="hidden" name={`activityId${index}`} value={activity?.id ?? ""} />
+            <input
+              type="hidden"
+              name={`activityImageTone${index}`}
+              value={activity?.imageTone ?? ""}
+            />
+            <div className={styles.inlineColumns}>
+              <Field label={t("Date label")}>
+                <TextInput name={`activityDateLabel${index}`} defaultValue={activity?.dateLabel} />
+              </Field>
+              <Field label={t("Time label")}>
+                <TextInput name={`activityTimeLabel${index}`} defaultValue={activity?.timeLabel} />
+              </Field>
+            </div>
+            <Field label={t("Title")}>
+              <TextInput name={`activityTitle${index}`} defaultValue={activity?.title} />
+            </Field>
+            <Field label={t("Description")}>
+              <TextArea
+                name={`activityDescription${index}`}
+                rows={3}
+                defaultValue={activity?.description}
+              />
+            </Field>
+          </fieldset>
+        ))}
+      </div>
+    </InlineEditSection>
+  );
+}
+
+function SupportEditor({ organization }: { organization: OrganizationDetail }) {
+  const { t } = useTranslation();
+  const rows = [0, 1, 2].map((index) => organization.supportOptions[index] ?? null);
+
+  return (
+    <InlineEditSection
+      buttonLabel={t("Edit how to help")}
+      intent="edit:support"
+      title={t("How to help")}
+    >
+      <Field label={t("Quote")} hint={t("Optional")}>
+        <TextArea name="quote" rows={3} defaultValue={organization.quote} />
+      </Field>
+      <div className={styles.inlineItemList}>
+        {rows.map((option, index) => (
+          <fieldset className={styles.inlineItem} key={option?.id ?? index}>
+            <legend>{t("Support option {{number}}", { number: index + 1 })}</legend>
+            <input type="hidden" name={`supportId${index}`} value={option?.id ?? ""} />
+            <Field label={t("Title")}>
+              <TextInput name={`supportTitle${index}`} defaultValue={option?.title} />
+            </Field>
+            <Field label={t("Description")}>
+              <TextArea
+                name={`supportDescription${index}`}
+                rows={3}
+                defaultValue={option?.description}
+              />
+            </Field>
+            <Field label={t("Category")}>
+              <Select
+                name={`supportCategory${index}`}
+                defaultValue={(option?.category ?? organization.primaryCategory) as CategoryKey}
+              >
+                {categories.map((category) => (
+                  <option key={category.key} value={category.key}>
+                    {t(category.label)}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+          </fieldset>
+        ))}
+      </div>
     </InlineEditSection>
   );
 }
@@ -644,7 +743,10 @@ export function OrganizationProfile({
               )}
             </section>
             <section className={styles.section} id="activities">
-              <h2 className={styles.heading}>{t("Featured activities")}</h2>
+              <div className={styles.sectionHeader}>
+                <h2 className={styles.heading}>{t("Featured activities")}</h2>
+                {canEditProfile && <ActivitiesEditor organization={organization} />}
+              </div>
               {organization.activities.length > 0 ? (
                 <div className={styles.activities}>
                   {organization.activities.map((activity) => (
@@ -668,7 +770,10 @@ export function OrganizationProfile({
               {organization.quote && (
                 <blockquote className={styles.quote}>{organization.quote}</blockquote>
               )}
-              <h2 className={styles.heading}>{t("How to help")}</h2>
+              <div className={styles.sectionHeader}>
+                <h2 className={styles.heading}>{t("How to help")}</h2>
+                {canEditProfile && <SupportEditor organization={organization} />}
+              </div>
               <div className={styles.support}>
                 {organization.supportOptions.map((option) => (
                   <a href="#about" key={option.id}>

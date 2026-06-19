@@ -1,10 +1,10 @@
 import type {
   CategoryKey,
   OrganizationDetail,
-  OrganizationLegalForm,
-  OrganizationType,
   OrganizationFilters,
+  OrganizationLegalForm,
   OrganizationSummary,
+  OrganizationType,
   PublicPositionStatus,
 } from "./types";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -330,4 +330,42 @@ export async function getOrganizationBySlug(
   }
 
   return mapDetail(row, { heroImageUrl: heroImageUrls[0] ?? null, heroImageUrls, logoUrl });
+}
+
+export async function updateOrganizationProfileContent(
+  supabase: SupabaseClient,
+  id: string,
+  values: {
+    activities?: OrganizationDetail["activities"];
+    quote?: string | null;
+    supportOptions?: OrganizationDetail["supportOptions"];
+  },
+) {
+  const payload: Record<string, unknown> = {};
+
+  if (values.activities) {
+    payload.activities = values.activities;
+  }
+
+  if ("quote" in values) {
+    payload.quote = values.quote;
+  }
+
+  if (values.supportOptions) {
+    payload.support_options = values.supportOptions;
+  }
+
+  const { data, error } = await supabase
+    .from("organizations")
+    .update(payload)
+    .eq("id", id)
+    .eq("status", "approved")
+    .select("id")
+    .maybeSingle();
+
+  if (error) {
+    throw new Error("Unable to save organization profile content.");
+  }
+
+  return Boolean(data);
 }

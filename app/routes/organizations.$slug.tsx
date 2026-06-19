@@ -3,7 +3,10 @@ import { data } from "react-router";
 import { OrganizationProfile } from "~/features/organizations/components/organization-profile";
 import { isCurator } from "~/lib/auth/require-curator.server";
 import { normalizeLocale, translate } from "~/lib/i18n";
-import { getOrganizationBySlug } from "~/lib/organizations/organizations";
+import {
+  getOrganizationBySlug,
+  updateOrganizationProfileContent,
+} from "~/lib/organizations/organizations";
 import { publicPositionStatuses } from "~/lib/organizations/types";
 import {
   isOrganizationSaved,
@@ -17,10 +20,79 @@ import {
 } from "~/lib/submissions/submissions.server";
 import { submissionFormFromFormData } from "~/lib/submissions/validation";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
+import { slugify } from "~/lib/utils/slugify";
 
 import type { Route } from "./+types/organizations.$slug";
-import type { PublicPositionStatus } from "~/lib/organizations/types";
+import type {
+  CategoryKey,
+  OrganizationDetail,
+  PublicPositionStatus,
+} from "~/lib/organizations/types";
 import type { SubmissionRecord } from "~/lib/submissions/types";
+
+const editableActivityTones = ["brunch", "jars", "clothes"] as const;
+const editableCategoryKeys = [
+  "food",
+  "culture",
+  "environment",
+  "housing",
+  "education",
+  "mobility",
+  "health",
+  "other",
+] as const satisfies readonly CategoryKey[];
+
+function fieldValue(formData: FormData, name: string) {
+  return String(formData.get(name) ?? "").trim();
+}
+
+function parseActivities(formData: FormData): OrganizationDetail["activities"] {
+  return [0, 1, 2]
+    .map((index) => {
+      const title = fieldValue(formData, `activityTitle${index}`);
+      const description = fieldValue(formData, `activityDescription${index}`);
+      const dateLabel = fieldValue(formData, `activityDateLabel${index}`);
+      const timeLabel = fieldValue(formData, `activityTimeLabel${index}`);
+      const rawTone = fieldValue(formData, `activityImageTone${index}`);
+      const imageTone = editableActivityTones.includes(rawTone as never)
+        ? (rawTone as (typeof editableActivityTones)[number])
+        : editableActivityTones[index % editableActivityTones.length];
+
+      if (!title && !description && !dateLabel && !timeLabel) return null;
+
+      return {
+        dateLabel,
+        description,
+        id: fieldValue(formData, `activityId${index}`) || slugify(title) || `activity-${index + 1}`,
+        imageTone,
+        timeLabel,
+        title,
+      };
+    })
+    .filter((activity): activity is OrganizationDetail["activities"][number] => activity !== null);
+}
+
+function parseSupportOptions(formData: FormData): OrganizationDetail["supportOptions"] {
+  return [0, 1, 2]
+    .map((index) => {
+      const title = fieldValue(formData, `supportTitle${index}`);
+      const description = fieldValue(formData, `supportDescription${index}`);
+      const rawCategory = fieldValue(formData, `supportCategory${index}`);
+      const category = editableCategoryKeys.includes(rawCategory as CategoryKey)
+        ? (rawCategory as CategoryKey)
+        : "other";
+
+      if (!title && !description) return null;
+
+      return {
+        category,
+        description,
+        id: fieldValue(formData, `supportId${index}`) || slugify(title) || `support-${index + 1}`,
+        title,
+      };
+    })
+    .filter((option): option is OrganizationDetail["supportOptions"][number] => option !== null);
+}
 
 function submissionFormDataWithUpdates(submission: SubmissionRecord, formData: FormData) {
   const merged = new FormData();
@@ -152,6 +224,25 @@ export async function action({ params, request }: Route.ActionArgs) {
     }
     if (intent === "edit:public-position" && !curatorAccess) {
       return data({ error: "forbidden" }, { headers, status: 403 });
+    }
+
+    if (intent === "edit:activities") {
+      const updated = await updateOrganizationProfileContent(supabase, submission.id, {
+        activities: parseActivities(formData),
+      });
+      return updated
+        ? data({ ok: true }, { headers })
+        : data({ error: "not_found" }, { headers, status: 404 });
+    }
+
+    if (intent === "edit:support") {
+      const updated = await updateOrganizationProfileContent(supabase, submission.id, {
+        quote: fieldValue(formData, "quote") || null,
+        supportOptions: parseSupportOptions(formData),
+      });
+      return updated
+        ? data({ ok: true }, { headers })
+        : data({ error: "not_found" }, { headers, status: 404 });
     }
 
     const values = submissionFormFromFormData(submissionFormDataWithUpdates(submission, formData));

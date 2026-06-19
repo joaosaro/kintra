@@ -660,6 +660,28 @@ export const inlineFields = style({
   gap: 12,
 });
 
+export const inlineItemList = style({
+  display: "grid",
+  gap: 14,
+});
+
+export const inlineItem = style({
+  display: "grid",
+  gap: 12,
+  minWidth: 0,
+  margin: 0,
+  padding: "12px 0 0",
+  border: 0,
+  borderTop: `1px solid ${vars.color.line}`,
+});
+
+globalStyle(`${inlineItem} legend`, {
+  padding: "0 8px 0 0",
+  color: vars.color.muted,
+  fontSize: 12,
+  fontWeight: 750,
+});
+
 export const inlineColumns = style({
   display: "grid",
   gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
