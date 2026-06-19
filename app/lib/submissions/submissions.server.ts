@@ -15,6 +15,7 @@ import type { PublicPositionStatus } from "~/lib/organizations/types";
 const submissionFields = `
   id,
   submitter_id,
+  owner_user_id,
   status,
   slug,
   acronym,
@@ -99,7 +100,7 @@ function isMissingEntranceCriteriaColumn(error: unknown) {
     error !== null &&
     "message" in error &&
     typeof error.message === "string" &&
-    error.message.includes("entrance_criteria")
+    (error.message.includes("entrance_criteria") || error.message.includes("owner_user_id"))
   );
 }
 
@@ -152,6 +153,7 @@ function mapSubmission(row: DatabaseRow): SubmissionRecord {
     organizationLegalForm:
       (row.organization_legal_form as SubmissionRecord["organizationLegalForm"]) ?? null,
     organizationType: (row.organization_type as SubmissionRecord["organizationType"]) ?? null,
+    ownerUserId: row.owner_user_id ? String(row.owner_user_id) : null,
     slug: row.slug ? String(row.slug) : null,
     sourceUrl: row.source_url ? String(row.source_url) : null,
     status: row.status as SubmissionStatus,

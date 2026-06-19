@@ -424,6 +424,7 @@ const pt = {
   "Organization ownership": "Propriedade da organização",
   "Organizations you manage": "Organizações que geres",
   Owner: "Proprietário",
+  Owned: "Com proprietário",
   "Ownership claims": "Pedidos de propriedade",
   "Other representative": "Outro representante",
   "Prefer an email address that will remain with the organization.":

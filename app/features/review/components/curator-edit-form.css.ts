@@ -17,13 +17,52 @@ export const header = style({
 });
 
 export const eyebrow = style({
-  margin: "0 0 10px",
+  margin: 0,
   color: vars.color.positive,
   fontSize: 13,
   fontWeight: 750,
   letterSpacing: ".12em",
   textTransform: "uppercase",
 });
+
+export const headerMeta = style({
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  gap: 10,
+  marginBottom: 10,
+});
+
+const ownershipBadgeBase = style({
+  display: "inline-flex",
+  minHeight: 24,
+  alignItems: "center",
+  padding: "2px 8px",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 999,
+  fontSize: 11,
+  fontWeight: 750,
+  letterSpacing: ".02em",
+  lineHeight: 1,
+  whiteSpace: "nowrap",
+});
+
+export const ownerBadge = style([
+  ownershipBadgeBase,
+  {
+    borderColor: "rgba(62,124,56,.28)",
+    background: "rgba(120,187,162,.16)",
+    color: vars.color.positive,
+  },
+]);
+
+export const kintraBadge = style([
+  ownershipBadgeBase,
+  {
+    background: vars.color.white,
+    color: vars.color.muted,
+  },
+]);
 
 globalStyle(`${header} h1`, {
   margin: 0,

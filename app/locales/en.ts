@@ -420,6 +420,7 @@ const en = {
   "Organization ownership": "Organization ownership",
   "Organizations you manage": "Organizations you manage",
   Owner: "Owner",
+  Owned: "Owned",
   "Ownership claims": "Ownership claims",
   "Other representative": "Other representative",
   "Prefer an email address that will remain with the organization.":

@@ -342,7 +342,21 @@ export function CuratorEditForm({
       <SiteHeader mode="profile" />
       <main className={styles.main}>
         <header className={styles.header}>
-          <p className={styles.eyebrow}>{t("Curator")}</p>
+          <div className={styles.headerMeta}>
+            <p className={styles.eyebrow}>{t("Curator")}</p>
+            <span
+              className={submission.ownerUserId ? styles.ownerBadge : styles.kintraBadge}
+              title={
+                submission.ownerUserId
+                  ? t("This profile is managed by a verified organization representative.")
+                  : t(
+                      "This profile is maintained by Kintra's community. Organization representatives can claim it.",
+                    )
+              }
+            >
+              {submission.ownerUserId ? t("Owned") : t("Kintra managed")}
+            </span>
+          </div>
           <h1>{submission.name || t("Untitled submission")}</h1>
         </header>
 

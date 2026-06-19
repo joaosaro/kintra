@@ -39,6 +39,7 @@ export type SubmissionRecord = SubmissionFormValues & {
   createdAt: string;
   id: string;
   logo: SubmissionLogo | null;
+  ownerUserId: string | null;
   publicPositionStatus: PublicPositionStatus;
   publicPositionText: string | null;
   slug: string | null;
