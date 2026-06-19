@@ -4,7 +4,7 @@
 
 - Stage: Initial architecture
 - Related product spec:
-  [Kintra Product Specification](../product-specs/kintra-product-spec.md)
+  [Kintra Product Specs Index](../product-specs/README.md)
 - Last updated: June 10, 2026
 
 ## Purpose
