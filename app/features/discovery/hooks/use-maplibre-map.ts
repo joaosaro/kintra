@@ -54,6 +54,7 @@ export function useMapLibreMap({
   const mapRef = useRef<MapLibreMap | null>(null);
   const markersRef = useRef(new Map<string, OrganizationMarker>());
   const MarkerRef = useRef<typeof MapLibreMarker | null>(null);
+  const initialOrganizationsRef = useRef(organizations);
   const onSelectRef = useRef(onSelect);
   const selectedSlugRef = useRef(selectedSlug);
   const [error, setError] = useState<string | null>(null);
@@ -80,7 +81,7 @@ export function useMapLibreMap({
         if (disposed || !mapElementRef.current) return;
 
         MarkerRef.current = Marker;
-        const center = mapCenter ?? fallbackCenter(organizations);
+        const center = mapCenter ?? fallbackCenter(initialOrganizationsRef.current);
         const zoom = mapZoom ?? (compact ? 12 : 13);
 
         const map = new Map({
@@ -119,7 +120,7 @@ export function useMapLibreMap({
       mapRef.current = null;
       setIsReady(false);
     };
-  }, [compact, mapCenter, mapZoom, organizations]);
+  }, [compact, mapCenter, mapZoom]);
 
   // Marker sync — adds/removes markers when filtered organizations change.
   useEffect(() => {

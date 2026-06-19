@@ -14,7 +14,6 @@ import {
   organizationLegalForms,
   organizationTypes,
   publicPositionStatuses,
-  type CategoryKey,
   type PublicPositionStatus,
 } from "~/lib/organizations/types";
 
@@ -56,6 +55,7 @@ type InlineEditIntent =
   | "edit:contact"
   | "edit:public-position"
   | "edit:support";
+const profileTextareaMaxLength = 1000;
 
 function isProfileSectionId(value: string): value is ProfileSectionId {
   return profileSections.some((section) => section.id === value);
@@ -287,9 +287,44 @@ function PublicPositionEditor({ organization }: { organization: OrganizationDeta
   );
 }
 
+function activityText(organization: OrganizationDetail) {
+  if (organization.activities.length === 1 && organization.activities[0].id === "activities-text") {
+    return organization.activities[0].description;
+  }
+
+  return organization.activities
+    .map((activity) =>
+      [
+        [activity.dateLabel, activity.timeLabel].filter(Boolean).join(" / "),
+        activity.title,
+        activity.description,
+      ]
+        .filter(Boolean)
+        .join("\n"),
+    )
+    .join("\n\n");
+}
+
+function supportText(organization: OrganizationDetail) {
+  if (
+    organization.supportOptions.length === 1 &&
+    organization.supportOptions[0].id === "support-text"
+  ) {
+    return organization.supportOptions[0].description;
+  }
+
+  return [
+    organization.quote,
+    ...organization.supportOptions.map((option) =>
+      [option.title, option.description].filter(Boolean).join("\n"),
+    ),
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+}
+
 function ActivitiesEditor({ organization }: { organization: OrganizationDetail }) {
   const { t } = useTranslation();
-  const rows = [0, 1, 2].map((index) => organization.activities[index] ?? null);
 
   return (
     <InlineEditSection
@@ -297,44 +332,20 @@ function ActivitiesEditor({ organization }: { organization: OrganizationDetail }
       intent="edit:activities"
       title={t("Featured activities")}
     >
-      <div className={styles.inlineItemList}>
-        {rows.map((activity, index) => (
-          <fieldset className={styles.inlineItem} key={activity?.id ?? index}>
-            <legend>{t("Activity {{number}}", { number: index + 1 })}</legend>
-            <input type="hidden" name={`activityId${index}`} value={activity?.id ?? ""} />
-            <input
-              type="hidden"
-              name={`activityImageTone${index}`}
-              value={activity?.imageTone ?? ""}
-            />
-            <div className={styles.inlineColumns}>
-              <Field label={t("Date label")}>
-                <TextInput name={`activityDateLabel${index}`} defaultValue={activity?.dateLabel} />
-              </Field>
-              <Field label={t("Time label")}>
-                <TextInput name={`activityTimeLabel${index}`} defaultValue={activity?.timeLabel} />
-              </Field>
-            </div>
-            <Field label={t("Title")}>
-              <TextInput name={`activityTitle${index}`} defaultValue={activity?.title} />
-            </Field>
-            <Field label={t("Description")}>
-              <TextArea
-                name={`activityDescription${index}`}
-                rows={3}
-                defaultValue={activity?.description}
-              />
-            </Field>
-          </fieldset>
-        ))}
-      </div>
+      <Field label={t("Activities")}>
+        <TextArea
+          name="activitiesText"
+          rows={8}
+          maxLength={profileTextareaMaxLength}
+          defaultValue={activityText(organization)}
+        />
+      </Field>
     </InlineEditSection>
   );
 }
 
 function SupportEditor({ organization }: { organization: OrganizationDetail }) {
   const { t } = useTranslation();
-  const rows = [0, 1, 2].map((index) => organization.supportOptions[index] ?? null);
 
   return (
     <InlineEditSection
@@ -342,39 +353,14 @@ function SupportEditor({ organization }: { organization: OrganizationDetail }) {
       intent="edit:support"
       title={t("How to help")}
     >
-      <Field label={t("Quote")} hint={t("Optional")}>
-        <TextArea name="quote" rows={3} defaultValue={organization.quote} />
+      <Field label={t("How to help")}>
+        <TextArea
+          name="supportText"
+          rows={8}
+          maxLength={profileTextareaMaxLength}
+          defaultValue={supportText(organization)}
+        />
       </Field>
-      <div className={styles.inlineItemList}>
-        {rows.map((option, index) => (
-          <fieldset className={styles.inlineItem} key={option?.id ?? index}>
-            <legend>{t("Support option {{number}}", { number: index + 1 })}</legend>
-            <input type="hidden" name={`supportId${index}`} value={option?.id ?? ""} />
-            <Field label={t("Title")}>
-              <TextInput name={`supportTitle${index}`} defaultValue={option?.title} />
-            </Field>
-            <Field label={t("Description")}>
-              <TextArea
-                name={`supportDescription${index}`}
-                rows={3}
-                defaultValue={option?.description}
-              />
-            </Field>
-            <Field label={t("Category")}>
-              <Select
-                name={`supportCategory${index}`}
-                defaultValue={(option?.category ?? organization.primaryCategory) as CategoryKey}
-              >
-                {categories.map((category) => (
-                  <option key={category.key} value={category.key}>
-                    {t(category.label)}
-                  </option>
-                ))}
-              </Select>
-            </Field>
-          </fieldset>
-        ))}
-      </div>
     </InlineEditSection>
   );
 }
@@ -753,10 +739,12 @@ export function OrganizationProfile({
                     <article className={styles.activity} key={activity.id}>
                       <div className={styles.activityImage} />
                       <div>
-                        <time>
-                          {activity.dateLabel} / {activity.timeLabel}
-                        </time>
-                        <h3>{activity.title}</h3>
+                        {(activity.dateLabel || activity.timeLabel) && (
+                          <time>
+                            {[activity.dateLabel, activity.timeLabel].filter(Boolean).join(" / ")}
+                          </time>
+                        )}
+                        {activity.title && <h3>{activity.title}</h3>}
                         <p>{activity.description}</p>
                       </div>
                     </article>
@@ -778,7 +766,7 @@ export function OrganizationProfile({
                 {organization.supportOptions.map((option) => (
                   <a href="#about" key={option.id}>
                     <span>
-                      <strong>{option.title}</strong>
+                      {option.title && <strong>{option.title}</strong>}
                       {option.description}
                     </span>
                     <Icon name="arrow-right" />
