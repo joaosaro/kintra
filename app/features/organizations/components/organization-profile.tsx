@@ -42,7 +42,7 @@ const publicPositionStatusLabels = {
 const profileSections = [
   { id: "about", label: "About" },
   { id: "activities", label: "Activities" },
-  { id: "support", label: "How to help" },
+  { id: "support", label: "How to join" },
   { id: "map", label: "Map" },
 ] as const;
 
@@ -349,11 +349,11 @@ function SupportEditor({ organization }: { organization: OrganizationDetail }) {
 
   return (
     <InlineEditSection
-      buttonLabel={t("Edit how to help")}
+      buttonLabel={t("Edit joining info")}
       intent="edit:support"
-      title={t("How to help")}
+      title={t("How to join")}
     >
-      <Field label={t("How to help")}>
+      <Field label={t("How to join")}>
         <TextArea
           name="supportText"
           rows={8}
@@ -743,7 +743,7 @@ export function OrganizationProfile({
             </section>
             <section className={styles.section} id="support">
               <div className={styles.sectionHeader}>
-                <h2 className={styles.heading}>{t("How to help")}</h2>
+                <h2 className={styles.heading}>{t("How to join")}</h2>
                 {canEditProfile && <SupportEditor organization={organization} />}
               </div>
               {helpText && <p className={styles.textBlock}>{helpText}</p>}
