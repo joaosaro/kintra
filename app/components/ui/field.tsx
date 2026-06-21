@@ -12,11 +12,12 @@ import {
 import * as styles from "./field.css";
 
 type FieldProps = {
-  after?: ReactNode;
   children: ReactElement<{ id?: string; "aria-describedby"?: string; "aria-invalid"?: boolean }>;
+  label: ReactNode;
+  after?: ReactNode;
   error?: ReactNode;
   hint?: ReactNode;
-  label: ReactNode;
+  hideLabel?: boolean;
   required?: boolean;
 };
 

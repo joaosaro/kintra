@@ -688,7 +688,29 @@ export const textBlock = style({
   whiteSpace: "pre-line",
 });
 
+export const mapAddress = style({
+  display: "flex",
+  alignItems: "flex-start",
+  gap: 10,
+  marginTop: 16,
+  color: "#30363d",
+});
+
+globalStyle(`${mapAddress} svg`, {
+  width: 18,
+  height: 18,
+  flex: "0 0 auto",
+  marginTop: 3,
+  color: vars.color.positive,
+});
+
+globalStyle(`${mapAddress} p`, {
+  margin: 0,
+  lineHeight: 1.6,
+});
+
 export const mapSection = style({
+  marginTop: 18,
   height: 420,
   overflow: "hidden",
   borderRadius: 14,

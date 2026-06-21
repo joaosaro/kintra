@@ -335,7 +335,7 @@ function ActivitiesEditor({ organization }: { organization: OrganizationDetail }
       intent="edit:activities"
       title={t("Featured activities")}
     >
-      <Field label={t("Activities")}>
+      <Field label={t("Activities")} hideLabel>
         <TextArea
           name="activitiesText"
           rows={8}
@@ -356,7 +356,7 @@ function SupportEditor({ organization }: { organization: OrganizationDetail }) {
       intent="edit:support"
       title={t("How to join")}
     >
-      <Field label={t("How to join")}>
+      <Field label={t("How to join")} hideLabel>
         <TextArea
           name="supportText"
           rows={8}
@@ -677,16 +677,9 @@ export function OrganizationProfile({
                   <span key={tag}>{tag}</span>
                 ))}
               </div>
-              {organization.publicPositionText && (
-                <div className={styles.publicPosition}>
-                  <h3>{t("Political alignment disclosure")}</h3>
-                  <p className={styles.body}>{organization.publicPositionText}</p>
-                </div>
-              )}
               <div className={styles.infoSection}>
                 <div className={styles.sectionHeader}>
                   <h3 className={styles.subheading}>{t("Practical information")}</h3>
-                  {canEditProfile && <LocationEditor organization={organization} />}
                 </div>
                 <div className={styles.info}>
                   {organization.organizationLegalForm && (
@@ -704,14 +697,6 @@ export function OrganizationProfile({
                       {organization.entranceCriteria}
                     </Info>
                   )}
-                  <Info icon="spark" title={t("Political alignment disclosure")}>
-                    {t(publicPositionStatusLabels[organization.publicPositionStatus])}
-                  </Info>
-                  <Info icon="map-pin" title={t("Address")}>
-                    {organization.address}
-                    <br />
-                    {organization.postalCode}
-                  </Info>
                   <Info icon="world" title={t("Website")}>
                     <a href={organization.websiteUrl}>
                       {organization.websiteUrl.replace("https://", "")}
@@ -724,13 +709,24 @@ export function OrganizationProfile({
                     {organization.phone}
                   </Info>
                 </div>
+                {canEditProfile && (
+                  <div className={styles.inlineContactEdit}>
+                    <ContactEditor organization={organization} />
+                  </div>
+                )}
               </div>
-              {canEditProfile && (
-                <div className={styles.inlineContactEdit}>
-                  <ContactEditor organization={organization} />
+              <div className={styles.publicPosition}>
+                <div className={styles.sectionHeader}>
+                  <h3 className={styles.subheading}>{t("Political alignment disclosure")}</h3>
                   {isCurator && <PublicPositionEditor organization={organization} />}
                 </div>
-              )}
+                <p className={styles.body}>
+                  {t(publicPositionStatusLabels[organization.publicPositionStatus])}
+                </p>
+                {organization.publicPositionText && (
+                  <p className={styles.body}>{organization.publicPositionText}</p>
+                )}
+              </div>
             </section>
             <section className={styles.section} id="activities">
               <div className={styles.sectionHeader}>
@@ -751,7 +747,18 @@ export function OrganizationProfile({
               {helpText && <p className={styles.textBlock}>{helpText}</p>}
             </section>
             <section className={styles.section} id="map">
-              <h2 className={styles.heading}>{t("Map")}</h2>
+              <div className={styles.sectionHeader}>
+                <h2 className={styles.heading}>{t("Map")}</h2>
+                {canEditProfile && <LocationEditor organization={organization} />}
+              </div>
+              <div className={styles.mapAddress}>
+                <Icon name="map-pin" />
+                <p>
+                  {organization.address}
+                  <br />
+                  {organization.postalCode}
+                </p>
+              </div>
               <div className={styles.mapSection}>
                 <DiscoveryMap
                   compact
