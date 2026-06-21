@@ -445,7 +445,11 @@ export function CuratorEditForm({
               {cancelPath === "/review" ? t("Back to review") : t("Back to profile")}
             </Link>
           </div>
-          {errors.form ? <Alert tone="error">{errors.form}</Alert> : null}
+          {errors.form ? (
+            <Alert className={styles.errorMessage} tone="error">
+              {errors.form}
+            </Alert>
+          ) : null}
         </Form>
       </main>
     </div>

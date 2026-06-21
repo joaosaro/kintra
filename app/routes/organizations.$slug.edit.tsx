@@ -182,9 +182,15 @@ export async function action({ params, request }: Route.ActionArgs) {
       throw err;
     }
 
+    console.error("Unable to save organization changes.", err);
+    const formError =
+      curatorAccess && err instanceof Error
+        ? err.message
+        : translate(locale, "Could not save changes. Please try again.");
+
     return data(
       {
-        errors: { form: translate(locale, "Could not save changes. Please try again.") },
+        errors: { form: formError },
         values,
       },
       { headers, status: 500 },

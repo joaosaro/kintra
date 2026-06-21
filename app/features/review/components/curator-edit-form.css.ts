@@ -344,3 +344,7 @@ export const cancelLink = style({
   textDecoration: "none",
   selectors: { "&:hover": { color: vars.color.ink } },
 });
+
+export const errorMessage = style({
+  marginBlockStart: 8,
+});

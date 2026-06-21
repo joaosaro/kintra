@@ -539,7 +539,7 @@ export async function updateCuratorOrganization(
   }
 
   if (error) {
-    throw new Error("Unable to save changes.");
+    throw new Error(`Unable to save organization changes: ${error.message}`);
   }
 
   if (!data) {
