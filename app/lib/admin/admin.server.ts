@@ -1,7 +1,7 @@
 import { isAppRole } from "~/lib/auth/user";
 
-import type { AdminDirectoryRoleFilter, AdminDirectoryUser, AdminRoleAuditEntry } from "./types";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { AdminDirectoryRoleFilter, AdminDirectoryUser, AdminRoleAuditEntry } from "./types";
 
 type RpcUserRow = {
   user_id: string;
@@ -61,6 +61,7 @@ export async function listAdminDirectoryUsers(
     if (isMissingAdminRoleManagement(error)) {
       throw new Error("Admin role management is not available.");
     }
+
     throw new Error("Unable to load users.");
   }
 
@@ -85,6 +86,7 @@ export async function listAdminRoleAudit(supabase: SupabaseClient, limit = 12) {
     if (isMissingAdminRoleManagement(error)) {
       throw new Error("Admin role management is not available.");
     }
+
     throw new Error("Unable to load role changes.");
   }
 

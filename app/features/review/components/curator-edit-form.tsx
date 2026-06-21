@@ -1,17 +1,15 @@
 import "maplibre-gl/dist/maplibre-gl.css";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Form, Link } from "react-router";
 
 import { Alert } from "~/components/ui/alert";
 import { Button } from "~/components/ui/button";
-import { Combobox } from "~/components/ui/combobox";
 import { Field, Select, TextArea, TextInput } from "~/components/ui/field";
 import { LogoDropzone, PhotoDropzone } from "~/components/ui/image-dropzone";
 import { SiteHeader } from "~/components/ui/site-header";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { cities } from "~/lib/organizations/cities";
-import { categories } from "~/lib/organizations/fixtures";
 import {
   organizationLegalForms,
   organizationTypes,
@@ -21,9 +19,11 @@ import {
   type PublicPositionStatus,
 } from "~/lib/organizations/types";
 
+import { AddressAutocomplete } from "./address-autocomplete";
+import { CategoryCombobox } from "./category-combobox";
 import * as styles from "./curator-edit-form.css";
+import { NeighborhoodCombobox } from "./neighborhood-combobox";
 
-import type { Map as MapLibreMap, Marker as MapLibreMarker } from "maplibre-gl";
 import type { SubmissionLogo, SubmissionPhoto, SubmissionRecord } from "~/lib/submissions/types";
 import type en from "~/locales/en";
 
@@ -45,282 +45,6 @@ const publicPositionStatusLabels: Record<PublicPositionStatus, TKey> = {
   unofficial_tendency: "Unofficial tendency",
   official_alignment: "Official alignment",
 };
-
-function CategoryCombobox({ initialSelected }: { initialSelected: string[] }) {
-  const [selected, setSelected] = useState<string[]>(() => [...new Set(initialSelected)]);
-
-  return (
-    <>
-      {selected.map((value) => (
-        <input key={value} type="hidden" name="categories" value={value} />
-      ))}
-      <Combobox
-        allowCustomValue
-        inputLabel="Categories"
-        multiple
-        onChange={(value) => setSelected(value as string[])}
-        options={categories.map((category) => ({
-          label: category.label,
-          value: category.key,
-        }))}
-        placeholder="Search or add a category..."
-        value={selected}
-      />
-    </>
-  );
-}
-
-function NeighborhoodCombobox({ city, initialValue }: { city: string; initialValue: string }) {
-  const [selected, setSelected] = useState(initialValue);
-
-  const cityData = cities.find((c) => c.key === city) ?? cities[0];
-  const neighborhoods = (cityData.neighborhoods as string[]) || [];
-
-  return (
-    <>
-      {selected && <input type="hidden" name="neighborhood" value={selected} />}
-      <Combobox
-        allowCustomValue
-        inputLabel="Neighborhood"
-        onChange={(value) => setSelected(value as string)}
-        options={neighborhoods.map((neighborhood) => ({
-          label: neighborhood,
-          value: neighborhood,
-        }))}
-        placeholder="Search neighborhoods..."
-        value={selected}
-      />
-    </>
-  );
-}
-
-const LISBON: [number, number] = [-9.1393, 38.7223];
-const MAP_STYLE = "https://tiles.openfreemap.org/styles/liberty";
-const MARKER_COLOR = "#3e7c38";
-
-function LocationPickerMap({
-  lat,
-  lng,
-  onChange,
-}: {
-  lat: string;
-  lng: string;
-  onChange: (lat: string, lng: string) => void;
-}) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const mapRef = useRef<MapLibreMap | null>(null);
-  const markerRef = useRef<MapLibreMarker | null>(null);
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  const parsedLat = parseFloat(lat);
-  const parsedLng = parseFloat(lng);
-  const hasCoords = !isNaN(parsedLat) && !isNaN(parsedLng);
-
-  useEffect(() => {
-    let cancelled = false;
-    const center: [number, number] = hasCoords ? [parsedLng, parsedLat] : LISBON;
-
-    async function mount() {
-      if (!containerRef.current) return;
-      const { Map, Marker } = await import("maplibre-gl");
-      if (cancelled || !containerRef.current) return;
-
-      const map = new Map({
-        attributionControl: { compact: true },
-        center,
-        container: containerRef.current,
-        style: MAP_STYLE,
-        zoom: hasCoords ? 15 : 13,
-      });
-      mapRef.current = map;
-
-      map.on("load", () => {
-        if (cancelled) return;
-        const marker = new Marker({ color: MARKER_COLOR, draggable: true })
-          .setLngLat(center)
-          .addTo(map);
-        markerRef.current = marker;
-
-        marker.on("dragend", () => {
-          const lngLat = marker.getLngLat();
-          onChange(lngLat.lat.toFixed(6), lngLat.lng.toFixed(6));
-        });
-
-        map.on("click", (e) => {
-          marker.setLngLat(e.lngLat);
-          onChange(e.lngLat.lat.toFixed(6), e.lngLat.lng.toFixed(6));
-        });
-
-        setIsLoaded(true);
-      });
-    }
-
-    void mount();
-    return () => {
-      cancelled = true;
-      markerRef.current?.remove();
-      markerRef.current = null;
-      mapRef.current?.remove();
-      mapRef.current = null;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    if (!isLoaded || !hasCoords || !mapRef.current || !markerRef.current) return;
-    const center: [number, number] = [parsedLng, parsedLat];
-    markerRef.current.setLngLat(center);
-    mapRef.current.flyTo({ center, zoom: 15, duration: 600 });
-  }, [isLoaded, parsedLat, parsedLng, hasCoords]);
-
-  return <div ref={containerRef} className={styles.locationMap} />;
-}
-
-type PhotonFeature = {
-  geometry: { coordinates: [number, number] };
-  properties: {
-    name?: string;
-    street?: string;
-    housenumber?: string;
-    district?: string;
-    city?: string;
-    country?: string;
-  };
-};
-
-function formatSuggestion(f: PhotonFeature): string {
-  const p = f.properties;
-  const parts: string[] = [];
-  if (p.name && p.name !== p.street) parts.push(p.name);
-  if (p.street) parts.push(p.housenumber ? `${p.street} ${p.housenumber}` : p.street);
-  if (p.city || p.district) parts.push((p.city ?? p.district)!);
-  if (p.country) parts.push(p.country);
-  return parts.filter(Boolean).join(", ");
-}
-
-function AddressAutocomplete({
-  initialAddress,
-  initialLat,
-  initialLng,
-  latError,
-}: {
-  initialAddress: string;
-  initialLat: number | null;
-  initialLng: number | null;
-  latError?: string;
-}) {
-  const [address, setAddress] = useState(initialAddress);
-  const [lat, setLat] = useState(initialLat != null ? String(initialLat) : "");
-  const [lng, setLng] = useState(initialLng != null ? String(initialLng) : "");
-  const [suggestions, setSuggestions] = useState<PhotonFeature[]>([]);
-  const [open, setOpen] = useState(false);
-  const [showMap, setShowMap] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const search = (query: string) => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    if (query.trim().length < 3) {
-      setSuggestions([]);
-      setOpen(false);
-      return;
-    }
-    timerRef.current = setTimeout(async () => {
-      try {
-        const res = await fetch(
-          `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=5`,
-        );
-        const data = await res.json();
-        setSuggestions(data.features ?? []);
-        setOpen(true);
-      } catch {
-        setSuggestions([]);
-      }
-    }, 350);
-  };
-
-  const select = (feature: PhotonFeature) => {
-    const [lon, selectedLat] = feature.geometry.coordinates;
-    setAddress(formatSuggestion(feature));
-    setLat(selectedLat.toFixed(6));
-    setLng(lon.toFixed(6));
-    setSuggestions([]);
-    setOpen(false);
-  };
-
-  return (
-    <>
-      <Field label="Address">
-        <div className={styles.comboboxControl}>
-          <TextInput
-            type="text"
-            name="address"
-            value={address}
-            placeholder="Search for a street or place..."
-            autoComplete="new-password"
-            onChange={(e) => {
-              setAddress(e.target.value);
-              search(e.target.value);
-            }}
-            onBlur={() => setTimeout(() => setOpen(false), 150)}
-          />
-          {open && suggestions.length > 0 && (
-            <ul className={styles.comboboxDropdown} role="listbox">
-              {suggestions.map((f, i) => (
-                <li key={i} role="option" aria-selected={false}>
-                  <button
-                    type="button"
-                    className={styles.comboboxOption}
-                    onMouseDown={() => select(f)}
-                  >
-                    {formatSuggestion(f)}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </Field>
-      <div className={styles.coordinates}>
-        <Field label="Latitude" error={latError}>
-          <TextInput
-            type="text"
-            name="latitude"
-            inputMode="decimal"
-            value={lat}
-            onChange={(e) => setLat(e.target.value)}
-            placeholder="e.g. 38.7223"
-          />
-        </Field>
-        <Field label="Longitude">
-          <TextInput
-            type="text"
-            name="longitude"
-            inputMode="decimal"
-            value={lng}
-            onChange={(e) => setLng(e.target.value)}
-            placeholder="e.g. -9.1393"
-          />
-        </Field>
-      </div>
-      <Button type="button" onClick={() => setShowMap((v) => !v)}>
-        {showMap ? "Hide map" : "Pick on map"}
-      </Button>
-      {showMap && (
-        <>
-          <p className={styles.mapHint}>Click or drag the marker to set the location.</p>
-          <LocationPickerMap
-            lat={lat}
-            lng={lng}
-            onChange={(newLat, newLng) => {
-              setLat(newLat);
-              setLng(newLng);
-            }}
-          />
-        </>
-      )}
-    </>
-  );
-}
 
 export function CuratorEditForm({
   canEditModeration = true,
