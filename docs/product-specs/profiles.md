@@ -23,7 +23,7 @@ Profiles can include:
 - Featured activities
 - Support options
 - Related organization recommendations
-- Public position status and text
+- Political alignment disclosure and explanation
 
 ## Implemented Interactions
 
@@ -44,13 +44,16 @@ Current behavior:
 - Saved state appears in profile and discovery UI
 - Saving does not create public signals, collections, or recommendations
 
-## Public Position Display
+## Political Alignment Disclosure Display
 
-Profiles may show a "Stated public position" section when:
+Profiles show a "Political alignment disclosure" info row with one of three
+values:
 
-- `public_position_status` is `has_stated_public_position`
-- `public_position_text` is present
+- `none_disclosed`
+- `unofficial_tendency`
+- `official_alignment`
 
+Profiles may also show explanation text when `public_position_text` is present.
 This field is curator-managed and is not set by ordinary contributors.
 
 ## What Matters Product-Wise

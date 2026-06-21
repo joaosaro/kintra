@@ -18,6 +18,7 @@ import {
   publicPositionStatuses,
   type OrganizationLegalForm,
   type OrganizationType,
+  type PublicPositionStatus,
 } from "~/lib/organizations/types";
 
 import * as styles from "./curator-edit-form.css";
@@ -37,6 +38,12 @@ const legalFormLabels: Record<OrganizationLegalForm, TKey> = {
 const organizationTypeLabels: Record<OrganizationType, TKey> = {
   initiative: "Initiative",
   space: "Space",
+};
+
+const publicPositionStatusLabels: Record<PublicPositionStatus, TKey> = {
+  none_disclosed: "None disclosed",
+  unofficial_tendency: "Unofficial tendency",
+  official_alignment: "Official alignment",
 };
 
 function CategoryCombobox({ initialSelected }: { initialSelected: string[] }) {
@@ -565,17 +572,12 @@ export function CuratorEditForm({
             </div>
           </section>
 
-          {/* Public position */}
+          {/* Political alignment */}
           {canEditModeration && (
             <section className={styles.section}>
-              <h2 className={styles.sectionTitle}>{t("Public position")}</h2>
+              <h2 className={styles.sectionTitle}>{t("Political alignment disclosure")}</h2>
               <div className={styles.fields}>
-                <Field
-                  label={t("Status")}
-                  hint={t(
-                    "Set to 'has stated public position' only when there is explicit public evidence or organization-provided text.",
-                  )}
-                >
+                <Field label={t("Political alignment disclosure")}>
                   <div className={styles.radioGroup}>
                     {publicPositionStatuses.map((v) => (
                       <label key={v}>
@@ -585,23 +587,18 @@ export function CuratorEditForm({
                           value={v}
                           defaultChecked={submission.publicPositionStatus === v}
                         />
-                        {v.replaceAll("_", " ")}
+                        {t(publicPositionStatusLabels[v])}
                       </label>
                     ))}
                   </div>
                 </Field>
-                <Field
-                  label={t("Stated public position")}
-                  hint={t(
-                    "Summarize in neutral editorial language. Do not assign left/right or partisan labels unless the organization uses them itself.",
-                  )}
-                >
+                <Field label={t("Explanation")} hint={t("Optional")}>
                   <TextArea
                     name="publicPositionText"
                     rows={4}
                     defaultValue={submission.publicPositionText ?? ""}
                     placeholder={t(
-                      "e.g. The organization advocates for tenant rights and housing justice in Lisbon.",
+                      "Explain the reasoning for this classification. Include public evidence, dates, and links where available. If the alignment is inferred, make clear it is not an official position.",
                     )}
                   />
                 </Field>

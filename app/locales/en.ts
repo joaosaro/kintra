@@ -92,6 +92,7 @@ const en = {
   "Edit contact": "Edit contact",
   "Edit draft": "Edit draft",
   "Edit joining info": "Edit joining info",
+  "Edit political alignment": "Edit political alignment",
   "Edit public position": "Edit public position",
   "Edit submission": "Edit submission",
   "Edit submission - Kintra": "Edit submission - Kintra",
@@ -103,6 +104,7 @@ const en = {
   "Enter a website beginning with http:// or https://.":
     "Enter a website beginning with http:// or https://.",
   Environment: "Environment",
+  Explanation: "Explanation",
   "e.g. Open to anyone, membership fee required, or prior registration needed.":
     "e.g. Open to anyone, membership fee required, or prior registration needed.",
   "Entity type": "Entity type",
@@ -155,6 +157,7 @@ const en = {
   Location: "Location",
   "Location visibility": "Location visibility",
   Logo: "Logo",
+  "Political alignment disclosure": "Political alignment disclosure",
   "Public position": "Public position",
   "Public position unknown": "Public position unknown",
   "Drop logo or browse": "Drop logo or browse",
@@ -180,6 +183,7 @@ const en = {
   "Neighborhood only": "Neighborhood only",
   "No organizations found here yet.": "No organizations found here yet.",
   "No stated public position": "No stated public position",
+  "None disclosed": "None disclosed",
   "No submissions yet": "No submissions yet",
   "Not added": "Not added",
 
@@ -386,9 +390,12 @@ const en = {
   "How Kintra decides what belongs on the map.": "How Kintra decides what belongs on the map.",
   Manifesto: "Manifesto",
   "Open FAQ": "Open FAQ",
+  "Official alignment": "Official alignment",
   "Questions and criteria": "Questions and criteria",
   "Read the FAQ for how Kintra distinguishes spaces from initiatives and what kinds of groups fit the platform.":
     "Read the FAQ for how Kintra distinguishes spaces from initiatives and what kinds of groups fit the platform.",
+  "Explain the reasoning for this classification. Include public evidence, dates, and links where available. If the alignment is inferred, make clear it is not an official position.":
+    "Explain the reasoning for this classification. Include public evidence, dates, and links where available. If the alignment is inferred, make clear it is not an official position.",
   "Set to 'has stated public position' only when there is explicit public evidence or organization-provided text.":
     "Set to 'has stated public position' only when there is explicit public evidence or organization-provided text.",
   "Summarize in neutral editorial language. Do not assign left/right or partisan labels unless the organization uses them itself.":
@@ -396,6 +403,7 @@ const en = {
   "e.g. The organization advocates for tenant rights and housing justice in Lisbon.":
     "e.g. The organization advocates for tenant rights and housing justice in Lisbon.",
   "Save changes": "Save changes",
+  "Unofficial tendency": "Unofficial tendency",
   "Optional short name (e.g. CAIS, LxFactory)": "Optional short name (e.g. CAIS, LxFactory)",
   "You may also like": "You may also like",
   "Your account": "Your account",

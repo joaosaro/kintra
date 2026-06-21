@@ -38,36 +38,38 @@ Implemented visibility levels:
 
 These control how much location precision can appear publicly.
 
-## Public Position Status
+## Political Alignment Disclosure
 
 Kintra includes an implemented curator-managed field describing whether an
-organization has a stated public civic or political position connected to its
-work.
+organization has disclosed a political alignment, or whether public behavior
+suggests a non-official tendency.
 
 ```ts
 public_position_status:
-  | "unknown"
-  | "no_stated_public_position"
-  | "has_stated_public_position"
+  | "none_disclosed"
+  | "unofficial_tendency"
+  | "official_alignment"
 
 public_position_text: string | null
 ```
 
 Meaning:
 
-- `unknown`: Kintra has not yet assessed the organization's stated public
-  position
-- `no_stated_public_position`: Kintra has not found an explicit public position
-  to list
-- `has_stated_public_position`: Kintra has identified a stated public civic,
-  ideological, advocacy, rights-based, or political position connected to the
-  organization's work
+- `none_disclosed`: the organization has not disclosed a political alignment.
+  General values, mission statements, or CSR language do not count unless tied
+  to a political issue, party, candidate, policy, or campaign
+- `unofficial_tendency`: the organization has no official political alignment,
+  but observable public behavior suggests a possible tendency
+- `official_alignment`: the organization has explicitly stated or acted on a
+  political alignment, such as supporting or opposing a policy, party,
+  candidate, movement, government action, or campaign
 
 Current behavior:
 
 - This field is curator-managed
 - Submission authors do not set it
-- Public profiles may display it when status and text are present
+- Public profiles show the disclosure level and may display explanation text
+  when present
 
 ## Trust and Safety Rules
 

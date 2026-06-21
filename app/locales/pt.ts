@@ -93,6 +93,7 @@ const pt = {
   "Edit contact": "Editar contacto",
   "Edit draft": "Editar rascunho",
   "Edit joining info": "Editar adesão",
+  "Edit political alignment": "Editar alinhamento político",
   "Edit public position": "Editar posição pública",
   "Edit submission": "Editar contribuição",
   "Edit submission - Kintra": "Editar contribuição - Kintra",
@@ -104,6 +105,7 @@ const pt = {
   "Enter a website beginning with http:// or https://.":
     "Introduz um site que comece por http:// ou https://.",
   Environment: "Ambiente",
+  Explanation: "Explicação",
   "e.g. Open to anyone, membership fee required, or prior registration needed.":
     "ex.: Aberto a qualquer pessoa, quota de membro obrigatória, ou inscrição prévia necessária.",
   "Entity type": "Tipo de entidade",
@@ -156,6 +158,7 @@ const pt = {
   Location: "Localização",
   "Location visibility": "Visibilidade da localização",
   Logo: "Logótipo",
+  "Political alignment disclosure": "Divulgação de alinhamento político",
   "Public position": "Posição pública",
   "Public position unknown": "Posição pública desconhecida",
   "Drop logo or browse": "Larga o logótipo ou procura um ficheiro",
@@ -181,6 +184,7 @@ const pt = {
   "Neighborhood only": "Apenas o bairro",
   "No organizations found here yet.": "Ainda não há organizações aqui.",
   "No stated public position": "Sem posição pública declarada",
+  "None disclosed": "Nada divulgado",
   "No submissions yet": "Ainda sem contribuições",
   "Not added": "Não adicionado",
   "Oops!": "Ups!",
@@ -390,9 +394,12 @@ const pt = {
   "How Kintra decides what belongs on the map.": "Como a Kintra decide o que pertence ao mapa.",
   Manifesto: "Manifesto",
   "Open FAQ": "Abrir FAQ",
+  "Official alignment": "Alinhamento oficial",
   "Questions and criteria": "Perguntas e critérios",
   "Read the FAQ for how Kintra distinguishes spaces from initiatives and what kinds of groups fit the platform.":
     "Lê a FAQ para perceber como a Kintra distingue espaços de iniciativas e que tipos de grupos cabem na plataforma.",
+  "Explain the reasoning for this classification. Include public evidence, dates, and links where available. If the alignment is inferred, make clear it is not an official position.":
+    "Explica o raciocínio desta classificação. Inclui evidência pública, datas e links quando existirem. Se o alinhamento for inferido, deixa claro que não é uma posição oficial.",
   "Set to 'has stated public position' only when there is explicit public evidence or organization-provided text.":
     "Define como 'tem posição pública declarada' apenas quando exista evidência pública explícita ou texto fornecido pela organização.",
   "Summarize in neutral editorial language. Do not assign left/right or partisan labels unless the organization uses them itself.":
@@ -400,6 +407,7 @@ const pt = {
   "e.g. The organization advocates for tenant rights and housing justice in Lisbon.":
     "ex.: A organização defende os direitos dos inquilinos e a justiça habitacional em Lisboa.",
   "Save changes": "Guardar alterações",
+  "Unofficial tendency": "Tendência não oficial",
   "Optional short name (e.g. CAIS, LxFactory)": "Nome curto opcional (ex.: CAIS, LxFactory)",
   "You may also like": "Também podes gostar",
   "Your account": "A tua conta",

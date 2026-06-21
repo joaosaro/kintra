@@ -169,19 +169,21 @@ Canonical organization identity and content:
 - `organization_type`
 - Website, Instagram, email, and phone
 - Accessibility notes
-- `public_position_status` — `public_position_status` enum: `unknown`,
-  `no_stated_public_position`, `has_stated_public_position`. Defaults to
-  `unknown`. Curator-only field.
-- `public_position_text` — nullable text. Present only when status is
-  `has_stated_public_position`. Curator-only field.
+- `public_position_status` — `public_position_status` enum:
+  `none_disclosed`, `unofficial_tendency`, `official_alignment`. Defaults to
+  `none_disclosed`. Curator-only field.
+- `public_position_text` — nullable explanation text for the selected political
+  alignment disclosure level. Curator-only field.
 - Created and updated timestamps
 
 An organization is independent of a city because it may have a presence in
 multiple cities.
 
 `public_position_status` and `public_position_text` are curator-managed.
-Submitters cannot set them via the submission form. Internal moderation notes
-about political sensitivity must not be exposed through public API queries.
+Submitters cannot set them via the submission form. General organizational
+values must not be treated as political alignment unless tied to a political
+issue, party, candidate, policy, or campaign. Internal moderation notes about
+political sensitivity must not be exposed through public API queries.
 
 ### Organization City Presences
 

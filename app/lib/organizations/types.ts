@@ -42,9 +42,9 @@ export type Category = {
 };
 
 export const publicPositionStatuses = [
-  "unknown",
-  "no_stated_public_position",
-  "has_stated_public_position",
+  "none_disclosed",
+  "unofficial_tendency",
+  "official_alignment",
 ] as const;
 
 export type PublicPositionStatus = (typeof publicPositionStatuses)[number];

@@ -34,9 +34,9 @@ const organizationTypeLabels = {
 } as const;
 
 const publicPositionStatusLabels = {
-  has_stated_public_position: "Has stated public position",
-  no_stated_public_position: "No stated public position",
-  unknown: "Public position unknown",
+  none_disclosed: "None disclosed",
+  unofficial_tendency: "Unofficial tendency",
+  official_alignment: "Official alignment",
 } as const;
 
 const profileSections = [
@@ -257,11 +257,11 @@ function PublicPositionEditor({ organization }: { organization: OrganizationDeta
 
   return (
     <InlineEditSection
-      buttonLabel={t("Edit public position")}
+      buttonLabel={t("Edit political alignment")}
       intent="edit:public-position"
-      title={t("Public position")}
+      title={t("Political alignment disclosure")}
     >
-      <Field label={t("Status")}>
+      <Field label={t("Political alignment disclosure")}>
         <div className={styles.inlineRadioGroup}>
           {publicPositionStatuses.map((status) => (
             <label key={status}>
@@ -276,11 +276,14 @@ function PublicPositionEditor({ organization }: { organization: OrganizationDeta
           ))}
         </div>
       </Field>
-      <Field label={t("Stated public position")} hint={t("Optional")}>
+      <Field label={t("Explanation")} hint={t("Optional")}>
         <TextArea
           name="publicPositionText"
           rows={4}
           defaultValue={organization.publicPositionText ?? ""}
+          placeholder={t(
+            "Explain the reasoning for this classification. Include public evidence, dates, and links where available. If the alignment is inferred, make clear it is not an official position.",
+          )}
         />
       </Field>
     </InlineEditSection>
@@ -674,13 +677,12 @@ export function OrganizationProfile({
                   <span key={tag}>{tag}</span>
                 ))}
               </div>
-              {organization.publicPositionStatus === "has_stated_public_position" &&
-                organization.publicPositionText && (
-                  <div className={styles.publicPosition}>
-                    <h3>{t("Stated public position")}</h3>
-                    <p className={styles.body}>{organization.publicPositionText}</p>
-                  </div>
-                )}
+              {organization.publicPositionText && (
+                <div className={styles.publicPosition}>
+                  <h3>{t("Political alignment disclosure")}</h3>
+                  <p className={styles.body}>{organization.publicPositionText}</p>
+                </div>
+              )}
               <div className={styles.infoSection}>
                 <div className={styles.sectionHeader}>
                   <h3 className={styles.subheading}>{t("Practical information")}</h3>
@@ -702,7 +704,7 @@ export function OrganizationProfile({
                       {organization.entranceCriteria}
                     </Info>
                   )}
-                  <Info icon="spark" title={t("Public position")}>
+                  <Info icon="spark" title={t("Political alignment disclosure")}>
                     {t(publicPositionStatusLabels[organization.publicPositionStatus])}
                   </Info>
                   <Info icon="map-pin" title={t("Address")}>

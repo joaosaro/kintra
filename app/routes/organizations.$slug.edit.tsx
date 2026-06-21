@@ -82,7 +82,7 @@ export async function action({ params, request }: Route.ActionArgs) {
     rawStatus as PublicPositionStatus,
   )
     ? (rawStatus as PublicPositionStatus)
-    : "unknown";
+    : "none_disclosed";
   const publicPositionText = String(formData.get("publicPositionText") ?? "").trim() || null;
 
   try {
