@@ -107,7 +107,10 @@ export function SubmissionForm({
             </div>
             <fieldset className={styles.entityTypeFieldset}>
               <legend>
-                {t("Entity type")} <span aria-hidden="true">*</span>
+                {t("Entity type")}{" "}
+                <span className={styles.requiredIndicator} aria-hidden="true">
+                  *
+                </span>
               </legend>
               <p className={styles.entityTypeDescription}>
                 {t(
@@ -142,7 +145,11 @@ export function SubmissionForm({
             </div>
             <div className={styles.fields}>
               <div className={styles.identityRow}>
-                <Field label={t("Name")} error={errors.name ? t(errors.name as TKey) : undefined}>
+                <Field
+                  label={t("Name")}
+                  error={errors.name ? t(errors.name as TKey) : undefined}
+                  required
+                >
                   <TextInput name="name" defaultValue={values.name} />
                 </Field>
                 <LogoDropzone existingLogo={logo} organizationName={values.name} />
@@ -150,6 +157,7 @@ export function SubmissionForm({
               <Field
                 label={t("Description")}
                 error={errors.description ? t(errors.description as TKey) : undefined}
+                required
               >
                 <TextArea name="description" rows={6} defaultValue={values.description} />
               </Field>
@@ -183,7 +191,12 @@ export function SubmissionForm({
                 </Select>
               </Field>
               <div className={styles.fieldset}>
-                <span className={styles.fieldLabel}>{t("Category")}</span>
+                <span className={styles.fieldLabel}>
+                  {t("Category")}{" "}
+                  <span className={styles.requiredIndicator} aria-hidden="true">
+                    *
+                  </span>
+                </span>
                 <span className={styles.fieldHint}>
                   {t("You can select or add multiple categories.")}
                 </span>
@@ -221,7 +234,12 @@ export function SubmissionForm({
                 </Select>
               </Field>
               <div className={styles.fieldset}>
-                <span className={styles.fieldLabel}>{t("Neighborhood")}</span>
+                <span className={styles.fieldLabel}>
+                  {t("Neighborhood")}{" "}
+                  <span className={styles.requiredIndicator} aria-hidden="true">
+                    *
+                  </span>
+                </span>
                 <NeighborhoodCombobox city={selectedCity} initialValue={values.neighborhood} />
                 <ErrorText>{errors.neighborhood}</ErrorText>
               </div>
@@ -232,7 +250,12 @@ export function SubmissionForm({
                 latError={errors.latitude}
               />
               <fieldset className={styles.fieldset}>
-                <legend>{t("Location privacy")}</legend>
+                <legend>
+                  {t("Location privacy")}{" "}
+                  <span className={styles.requiredIndicator} aria-hidden="true">
+                    *
+                  </span>
+                </legend>
                 <label>
                   <input
                     type="radio"
@@ -283,6 +306,7 @@ export function SubmissionForm({
               </Field>
               <Field
                 label={t("Website")}
+                hint={t("Optional")}
                 error={errors.websiteUrl ? t(errors.websiteUrl as TKey) : undefined}
               >
                 <TextInput
@@ -297,6 +321,7 @@ export function SubmissionForm({
                 error={
                   errors.submitterRelationship ? t(errors.submitterRelationship as TKey) : undefined
                 }
+                required
               >
                 <TextInput
                   name="submitterRelationship"
@@ -304,7 +329,12 @@ export function SubmissionForm({
                 />
               </Field>
               <fieldset className={styles.sourceFieldset}>
-                <legend>{t("Add a source URL or a supporting note.")}</legend>
+                <legend>
+                  {t("Add a source URL or a supporting note.")}{" "}
+                  <span className={styles.requiredIndicator} aria-hidden="true">
+                    *
+                  </span>
+                </legend>
                 <Field
                   label={t("Source URL")}
                   error={errors.sourceUrl ? t(errors.sourceUrl as TKey) : undefined}

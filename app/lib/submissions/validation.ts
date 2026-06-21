@@ -204,7 +204,6 @@ export function validateSubmission(
     ["category", "Choose a category."],
     ["neighborhood", "Add a neighborhood."],
     ["locationVisibility", "Choose a location privacy level."],
-    ["websiteUrl", "Add a website."],
     ["submitterRelationship", "Describe your relationship."],
   ];
 
