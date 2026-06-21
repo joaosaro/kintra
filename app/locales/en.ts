@@ -18,6 +18,8 @@ const en = {
   "Add a community group or initiative": "Add a community group or initiative",
   "Add a contact email.": "Add a contact email.",
   "Add a description.": "Add a description.",
+  "Add a description in Portuguese or English.": "Add a description in Portuguese or English.",
+  "Add a name in Portuguese or English.": "Add a name in Portuguese or English.",
   "Add a name.": "Add a name.",
   "Add a neighborhood.": "Add a neighborhood.",
   "Add a source URL or a supporting note.": "Add a source URL or a supporting note.",
@@ -82,6 +84,9 @@ const en = {
   "Delete submission": "Delete submission",
   "Describe your relationship.": "Describe your relationship.",
   Description: "Description",
+  "Description (English)": "Description (English)",
+  "Description (Portuguese)": "Description (Portuguese)",
+  "Content shown in {{language}}": "Content shown in {{language}}",
   "These criteria are still under beta consideration and may be revised as Kintra evolves.":
     "These criteria are still under beta consideration and may be revised as Kintra evolves.",
   "Discover organizations": "Discover organizations",
@@ -105,6 +110,8 @@ const en = {
     "Enter a website beginning with http:// or https://.",
   Environment: "Environment",
   Explanation: "Explanation",
+  "Explanation (English)": "Explanation (English)",
+  "Explanation (Portuguese)": "Explanation (Portuguese)",
   "e.g. Open to anyone, membership fee required, or prior registration needed.":
     "e.g. Open to anyone, membership fee required, or prior registration needed.",
   "Entity type": "Entity type",
@@ -113,6 +120,8 @@ const en = {
   "Exact locations require an address and coordinates.":
     "Exact locations require an address and coordinates.",
   "Entrance criteria": "Entrance criteria",
+  "Entrance criteria (English)": "Entrance criteria (English)",
+  "Entrance criteria (Portuguese)": "Entrance criteria (Portuguese)",
   "Explore Lisbon's social fabric.": "Explore Lisbon's social fabric.",
   "Explore associations, cooperatives, collectives, and community spaces in Lisbon.":
     "Explore associations, cooperatives, collectives, and community spaces in Lisbon.",
@@ -180,6 +189,8 @@ const en = {
   "My submissions": "My submissions",
   "My submissions - Kintra": "My submissions - Kintra",
   Name: "Name",
+  "Name (English)": "Name (English)",
+  "Name (Portuguese)": "Name (Portuguese)",
   Neighborhood: "Neighborhood",
   "Neighborhood only": "Neighborhood only",
   "No organizations found here yet.": "No organizations found here yet.",

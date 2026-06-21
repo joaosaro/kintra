@@ -1,4 +1,7 @@
+import { resolveLocalizedValue } from "~/lib/organizations/localized-content";
+
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { SupportedLocale } from "~/lib/i18n";
 import type { OrganizationSummary, CategoryKey } from "~/lib/organizations/types";
 
 type SavedRow = {
@@ -6,6 +9,8 @@ type SavedRow = {
   organizations: {
     slug: string;
     name: string;
+    name_en: string | null;
+    name_pt: string | null;
     organization_legal_form: string | null;
     organization_type: string | null;
     primary_category: string;
@@ -13,17 +18,29 @@ type SavedRow = {
     neighborhood: string;
     city: string;
     short_description: string;
+    short_description_en: string | null;
+    short_description_pt: string | null;
     latitude: number | null;
     longitude: number | null;
   };
 };
 
-function mapSavedRow(row: SavedRow): OrganizationSummary & { savedAt: string } {
+function mapSavedRow(
+  row: SavedRow,
+  locale: SupportedLocale,
+): OrganizationSummary & { savedAt: string } {
   const org = row.organizations;
+  const name = resolveLocalizedValue(locale, { en: org.name_en, pt: org.name_pt }, org.name);
+  const shortDescription = resolveLocalizedValue(
+    locale,
+    { en: org.short_description_en, pt: org.short_description_pt },
+    org.short_description,
+  );
 
   return {
     slug: org.slug,
-    name: org.name,
+    name: name.value,
+    nameFallbackLocale: name.fallbackLocale,
     logoUrl: null,
     organizationLegalForm:
       org.organization_legal_form as OrganizationSummary["organizationLegalForm"],
@@ -32,7 +49,8 @@ function mapSavedRow(row: SavedRow): OrganizationSummary & { savedAt: string } {
     categories: org.categories ?? [],
     neighborhood: org.neighborhood ?? "",
     city: org.city ?? "",
-    shortDescription: org.short_description ?? "",
+    shortDescription: shortDescription.value,
+    shortDescriptionFallbackLocale: shortDescription.fallbackLocale,
     location:
       org.latitude != null && org.longitude != null
         ? { latitude: org.latitude, longitude: org.longitude }
@@ -106,6 +124,7 @@ export async function listSavedOrganizationSlugs(
 export async function listSavedOrganizations(
   supabase: SupabaseClient,
   userId: string,
+  locale: SupportedLocale = "pt",
 ): Promise<Array<OrganizationSummary & { savedAt: string }>> {
   const { data, error } = await supabase
     .from("saved_organizations")
@@ -113,8 +132,9 @@ export async function listSavedOrganizations(
       `
       saved_at,
       organizations!inner(
-        slug, name, organization_legal_form, organization_type, primary_category, categories,
-        neighborhood, city, short_description,
+        slug, name, name_pt, name_en, organization_legal_form, organization_type,
+        primary_category, categories, neighborhood, city,
+        short_description, short_description_pt, short_description_en,
         latitude, longitude, status
       )
     `,
@@ -127,5 +147,5 @@ export async function listSavedOrganizations(
     throw new Error("Unable to load saved organizations.");
   }
 
-  return (data ?? []).map((row) => mapSavedRow(row as unknown as SavedRow));
+  return (data ?? []).map((row) => mapSavedRow(row as unknown as SavedRow, locale));
 }

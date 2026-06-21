@@ -20,6 +20,8 @@ const pt = {
   "Add a community group or initiative": "Adicionar um grupo ou iniciativa comunitária",
   "Add a contact email.": "Adiciona um email de contacto.",
   "Add a description.": "Adiciona uma descrição.",
+  "Add a description in Portuguese or English.": "Adiciona uma descrição em português ou inglês.",
+  "Add a name in Portuguese or English.": "Adiciona um nome em português ou inglês.",
   "Add a name.": "Adiciona um nome.",
   "Add a neighborhood.": "Adiciona um bairro.",
   "Add a source URL or a supporting note.": "Adiciona um URL de fonte ou uma nota de suporte.",
@@ -85,6 +87,9 @@ const pt = {
   "Delete submission": "Eliminar contribuição",
   "Describe your relationship.": "Descreve a tua relação.",
   Description: "Descrição",
+  "Description (English)": "Descrição (inglês)",
+  "Description (Portuguese)": "Descrição (português)",
+  "Content shown in {{language}}": "Conteúdo apresentado em {{language}}",
   "These criteria are still under beta consideration and may be revised as Kintra evolves.":
     "Estes critérios estão ainda em fase beta e poderão ser revistos à medida que a Kintra evolui.",
   "Discover organizations": "Descobrir organizações",
@@ -108,6 +113,8 @@ const pt = {
     "Introduz um site que comece por http:// ou https://.",
   Environment: "Ambiente",
   Explanation: "Explicação",
+  "Explanation (English)": "Explicação (inglês)",
+  "Explanation (Portuguese)": "Explicação (português)",
   "e.g. Open to anyone, membership fee required, or prior registration needed.":
     "ex.: Aberto a qualquer pessoa, quota de membro obrigatória, ou inscrição prévia necessária.",
   "Entity type": "Tipo de entidade",
@@ -116,6 +123,8 @@ const pt = {
   "Exact locations require an address and coordinates.":
     "Localizações exatas requerem morada e coordenadas.",
   "Entrance criteria": "Critérios de entrada",
+  "Entrance criteria (English)": "Critérios de entrada (inglês)",
+  "Entrance criteria (Portuguese)": "Critérios de entrada (português)",
   "Explore Lisbon's social fabric.": "Explora o tecido social de Lisboa.",
   "Explore associations, cooperatives, collectives, and community spaces in Lisbon.":
     "Explora associações, cooperativas, coletivos e espaços comunitários em Lisboa.",
@@ -183,6 +192,8 @@ const pt = {
   "My submissions": "As minhas contribuições",
   "My submissions - Kintra": "As minhas contribuições - Kintra",
   Name: "Nome",
+  "Name (English)": "Nome (inglês)",
+  "Name (Portuguese)": "Nome (português)",
   Neighborhood: "Bairro",
   "Neighborhood only": "Apenas o bairro",
   "No organizations found here yet.": "Ainda não há organizações aqui.",

@@ -1,3 +1,5 @@
+import { resolveLocalizedValue } from "./localized-content";
+
 import type {
   CategoryKey,
   OrganizationDetail,
@@ -8,10 +10,13 @@ import type {
   PublicPositionStatus,
 } from "./types";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { SupportedLocale } from "~/lib/i18n";
 
 const summaryFields = `
   slug,
   name,
+  name_pt,
+  name_en,
   organization_legal_form,
   organization_type,
   primary_category,
@@ -19,6 +24,8 @@ const summaryFields = `
   neighborhood,
   city,
   short_description,
+  short_description_pt,
+  short_description_en,
   latitude,
   longitude,
   logo_object_path
@@ -43,7 +50,11 @@ const detailFields = `
   owner_user_id,
   acronym,
   description,
+  description_pt,
+  description_en,
   entrance_criteria,
+  entrance_criteria_pt,
+  entrance_criteria_en,
   organization_legal_form,
   activity_label,
   hours_label,
@@ -57,6 +68,8 @@ const detailFields = `
   quote,
   public_position_status,
   public_position_text,
+  public_position_text_pt,
+  public_position_text_en,
   logo_object_path,
   activities,
   support_options,
@@ -96,15 +109,24 @@ function isMissingOrganizationColumns(error: unknown) {
     typeof error.message === "string" &&
     (error.message.includes("organization_type") ||
       error.message.includes("organization_legal_form") ||
+      error.message.includes("name_pt") ||
       error.message.includes("entrance_criteria") ||
       error.message.includes("owner_user_id"))
   );
 }
 
-function mapSummary(row: DatabaseRow): OrganizationSummary {
+function mapSummary(row: DatabaseRow, locale: SupportedLocale): OrganizationSummary {
+  const name = resolveLocalizedValue(locale, { en: row.name_en, pt: row.name_pt }, row.name);
+  const shortDescription = resolveLocalizedValue(
+    locale,
+    { en: row.short_description_en, pt: row.short_description_pt },
+    row.short_description,
+  );
+
   return {
     slug: String(row.slug),
-    name: String(row.name),
+    name: name.value,
+    nameFallbackLocale: name.fallbackLocale,
     logoUrl: null,
     organizationLegalForm: (row.organization_legal_form as OrganizationLegalForm | null) ?? null,
     organizationType: (row.organization_type as OrganizationType | null) ?? null,
@@ -112,7 +134,8 @@ function mapSummary(row: DatabaseRow): OrganizationSummary {
     categories: (row.categories as string[]) ?? [],
     neighborhood: String(row.neighborhood ?? ""),
     city: String(row.city ?? ""),
-    shortDescription: String(row.short_description ?? ""),
+    shortDescription: shortDescription.value,
+    shortDescriptionFallbackLocale: shortDescription.fallbackLocale,
     location:
       row.latitude != null && row.longitude != null
         ? { latitude: Number(row.latitude), longitude: Number(row.longitude) }
@@ -122,22 +145,47 @@ function mapSummary(row: DatabaseRow): OrganizationSummary {
 
 function mapDetail(
   row: DatabaseRow,
+  locale: SupportedLocale,
   {
     heroImageUrl = null,
     heroImageUrls = heroImageUrl ? [heroImageUrl] : [],
     logoUrl = null,
   }: { heroImageUrl?: string | null; heroImageUrls?: string[]; logoUrl?: string | null } = {},
 ): OrganizationDetail {
+  const description = resolveLocalizedValue(
+    locale,
+    { en: row.description_en, pt: row.description_pt },
+    row.description,
+  );
+  const entranceCriteria = resolveLocalizedValue(
+    locale,
+    { en: row.entrance_criteria_en, pt: row.entrance_criteria_pt },
+    row.entrance_criteria,
+  );
+  const publicPositionText = resolveLocalizedValue(
+    locale,
+    { en: row.public_position_text_en, pt: row.public_position_text_pt },
+    row.public_position_text,
+  );
+
   return {
-    ...mapSummary(row),
+    ...mapSummary(row, locale),
     heroImageUrl,
     heroImageUrls,
     logoUrl,
     id: String(row.id),
     ownerUserId: row.owner_user_id ? String(row.owner_user_id) : null,
     acronym: String(row.acronym ?? ""),
-    description: String(row.description ?? ""),
-    entranceCriteria: row.entrance_criteria ? String(row.entrance_criteria) : null,
+    nameEn: String(row.name_en ?? ""),
+    namePt: String(row.name_pt ?? ""),
+    description: description.value,
+    descriptionEn: String(row.description_en ?? ""),
+    descriptionPt: String(row.description_pt ?? ""),
+    descriptionFallbackLocale: description.fallbackLocale,
+    entranceCriteria: entranceCriteria.value || null,
+    entranceCriteriaEn: row.entrance_criteria_en ? String(row.entrance_criteria_en) : null,
+    entranceCriteriaPt: row.entrance_criteria_pt ? String(row.entrance_criteria_pt) : null,
+    entranceCriteriaFallbackLocale: entranceCriteria.fallbackLocale,
     organizationLegalForm:
       (row.organization_legal_form as OrganizationDetail["organizationLegalForm"]) ?? null,
     activityLabel: row.activity_label ? String(row.activity_label) : undefined,
@@ -151,7 +199,10 @@ function mapDetail(
     quote: String(row.quote ?? ""),
     publicPositionStatus:
       (row.public_position_status as PublicPositionStatus | null) ?? "none_disclosed",
-    publicPositionText: row.public_position_text ? String(row.public_position_text) : null,
+    publicPositionText: publicPositionText.value || null,
+    publicPositionTextEn: row.public_position_text_en ? String(row.public_position_text_en) : null,
+    publicPositionTextPt: row.public_position_text_pt ? String(row.public_position_text_pt) : null,
+    publicPositionTextFallbackLocale: publicPositionText.fallbackLocale,
     activities: (row.activities as OrganizationDetail["activities"]) ?? [],
     supportOptions: (row.support_options as OrganizationDetail["supportOptions"]) ?? [],
     recommendations: (row.recommendations as OrganizationDetail["recommendations"]) ?? [],
@@ -161,6 +212,7 @@ function mapDetail(
 export async function listOrganizations(
   supabase: SupabaseClient,
   filters: OrganizationFilters = {},
+  locale: SupportedLocale = "pt",
 ): Promise<OrganizationSummary[]> {
   let query = supabase.from("organizations").select(summaryFields).eq("status", "approved");
 
@@ -182,8 +234,12 @@ export async function listOrganizations(
     query = query.or(
       [
         `name.ilike.%${search}%`,
+        `name_pt.ilike.%${search}%`,
+        `name_en.ilike.%${search}%`,
         `neighborhood.ilike.%${search}%`,
         `short_description.ilike.%${search}%`,
+        `short_description_pt.ilike.%${search}%`,
+        `short_description_en.ilike.%${search}%`,
       ].join(","),
     );
   }
@@ -228,7 +284,7 @@ export async function listOrganizations(
     throw new Error(`Unable to load organizations: ${error.message}`);
   }
   const rows = data ?? [];
-  const organizations = rows.map(mapSummary);
+  const organizations = rows.map((row) => mapSummary(row, locale));
   const logoRows = rows
     .map((row, index) => ({
       index,
@@ -294,6 +350,7 @@ async function getOrganizationHeroImageUrls(supabase: SupabaseClient, organizati
 export async function getOrganizationBySlug(
   supabase: SupabaseClient,
   slug: string,
+  locale: SupportedLocale = "pt",
 ): Promise<OrganizationDetail | null> {
   let data: DatabaseRow | null = null;
   let error: { message: string } | null = null;
@@ -347,7 +404,11 @@ export async function getOrganizationBySlug(
     throw new Error("Unable to load organization.");
   }
 
-  return mapDetail(row, { heroImageUrl: heroImageUrls[0] ?? null, heroImageUrls, logoUrl });
+  return mapDetail(row, locale, {
+    heroImageUrl: heroImageUrls[0] ?? null,
+    heroImageUrls,
+    logoUrl,
+  });
 }
 
 export async function updateOrganizationProfileContent(

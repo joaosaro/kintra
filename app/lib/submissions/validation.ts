@@ -36,12 +36,16 @@ type RawSubmissionForm = Record<
     | "organizationLegalForm"
     | "organizationType"
     | "entranceCriteria"
+    | "entranceCriteriaEn"
+    | "entranceCriteriaPt"
     | "sourceUrl"
     | "supportingNote"
   >,
   string
 > & {
   entranceCriteria: string;
+  entranceCriteriaEn: string;
+  entranceCriteriaPt: string;
   categories: string[];
   latitude: string;
   locationVisibility: string;
@@ -105,6 +109,12 @@ export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormV
   )
     ? (raw.locationVisibility as LocationVisibility)
     : null;
+  const namePt = raw.namePt.trim();
+  const nameEn = raw.nameEn.trim();
+  const descriptionPt = raw.descriptionPt.trim();
+  const descriptionEn = raw.descriptionEn.trim();
+  const entranceCriteriaPt = nullableText(raw.entranceCriteriaPt);
+  const entranceCriteriaEn = nullableText(raw.entranceCriteriaEn);
 
   return {
     address: raw.address.trim(),
@@ -112,12 +122,18 @@ export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormV
     categories: additionalCategories,
     city: raw.city.trim(),
     contactEmail: raw.contactEmail.trim(),
-    description: raw.description.trim(),
-    entranceCriteria: nullableText(raw.entranceCriteria),
+    description: descriptionPt || descriptionEn,
+    descriptionEn,
+    descriptionPt,
+    entranceCriteria: entranceCriteriaPt || entranceCriteriaEn,
+    entranceCriteriaEn,
+    entranceCriteriaPt,
     latitude: nullableNumber(raw.latitude),
     locationVisibility,
     longitude: nullableNumber(raw.longitude),
-    name: raw.name.trim(),
+    name: namePt || nameEn,
+    nameEn,
+    namePt,
     neighborhood: raw.neighborhood.trim(),
     organizationLegalForm: nullableOrganizationLegalForm(raw.organizationLegalForm.trim()),
     organizationType: nullableOrganizationType(raw.organizationType.trim()),
@@ -136,12 +152,18 @@ export function submissionFormFromFormData(formData: FormData) {
     categories: formData.getAll("categories").map(String),
     city: value("city"),
     contactEmail: value("contactEmail"),
-    description: value("description"),
+    description: value("descriptionPt") || value("descriptionEn") || value("description"),
+    descriptionEn: value("descriptionEn"),
+    descriptionPt: value("descriptionPt") || value("description"),
     entranceCriteria: value("entranceCriteria"),
+    entranceCriteriaEn: value("entranceCriteriaEn"),
+    entranceCriteriaPt: value("entranceCriteriaPt") || value("entranceCriteria"),
     latitude: value("latitude"),
     locationVisibility: value("locationVisibility"),
     longitude: value("longitude"),
-    name: value("name"),
+    name: value("namePt") || value("nameEn") || value("name"),
+    nameEn: value("nameEn"),
+    namePt: value("namePt") || value("name"),
     neighborhood: value("neighborhood"),
     organizationLegalForm: value("organizationLegalForm"),
     organizationType: value("organizationType"),
@@ -199,8 +221,8 @@ export function validateSubmission(
   }
 
   const required: Array<[keyof SubmissionFormValues, string]> = [
-    ["name", "Add a name."],
-    ["description", "Add a description."],
+    ["name", "Add a name in Portuguese or English."],
+    ["description", "Add a description in Portuguese or English."],
     ["category", "Choose a category."],
     ["neighborhood", "Add a neighborhood."],
     ["locationVisibility", "Choose a location privacy level."],

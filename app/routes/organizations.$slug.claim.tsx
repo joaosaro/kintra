@@ -12,7 +12,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
   const path = localizePath(locale, `/organizations/${params.slug}/claim`);
   const { headers, supabase } = await requireUser(request, path);
-  const organization = await getOrganizationBySlug(supabase, params.slug);
+  const organization = await getOrganizationBySlug(supabase, params.slug, locale);
 
   if (!organization) {
     throw new Response("Not found", { headers, status: 404 });
@@ -29,7 +29,7 @@ export async function action({ params, request }: Route.ActionArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
   const path = localizePath(locale, `/organizations/${params.slug}/claim`);
   const { headers, supabase, user } = await requireUser(request, path);
-  const organization = await getOrganizationBySlug(supabase, params.slug);
+  const organization = await getOrganizationBySlug(supabase, params.slug, locale);
 
   if (!organization) {
     throw new Response("Not found", { headers, status: 404 });

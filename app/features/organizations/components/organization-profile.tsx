@@ -4,6 +4,7 @@ import { Link, useFetcher, useLocation } from "react-router";
 
 import { Icon } from "~/components/icons";
 import { CategoryMark } from "~/components/ui/category-mark";
+import { LanguageBadge } from "~/components/ui/language-badge";
 import { SiteHeader } from "~/components/ui/site-header";
 import { DiscoveryMap } from "~/features/discovery/components/discovery-map";
 import { useLocalizedPath } from "~/lib/i18n-react";
@@ -223,7 +224,9 @@ export function OrganizationProfile({
             )}
             <div>
               <div className={styles.titleRow}>
-                <h1 className={styles.title}>{organization.name}</h1>
+                <h1 className={styles.title}>
+                  {organization.name} <LanguageBadge locale={organization.nameFallbackLocale} />
+                </h1>
                 {organization.ownerUserId ? (
                   <button
                     aria-label={t("Verified owner")}
@@ -275,7 +278,10 @@ export function OrganizationProfile({
               </p>
             </div>
           </div>
-          <p className={styles.description}>{organization.description}</p>
+          <p className={styles.description}>
+            {organization.description}{" "}
+            <LanguageBadge locale={organization.descriptionFallbackLocale} />
+          </p>
           <div className={styles.categoryList}>
             {organization.categories.map((item) => (
               <span key={item}>{item}</span>
@@ -356,6 +362,7 @@ export function OrganizationProfile({
               </div>
               <p className={styles.body}>
                 {organization.description}{" "}
+                <LanguageBadge locale={organization.descriptionFallbackLocale} />{" "}
                 {t(
                   "Kintra highlights the people, practices, and neighborhood relationships that make this place part of Lisbon's community life.",
                 )}
@@ -382,7 +389,8 @@ export function OrganizationProfile({
                   ) : null}
                   {organization.entranceCriteria ? (
                     <Info icon="users" title={t("Entrance criteria")}>
-                      {organization.entranceCriteria}
+                      {organization.entranceCriteria}{" "}
+                      <LanguageBadge locale={organization.entranceCriteriaFallbackLocale} />
                     </Info>
                   ) : null}
                   <Info icon="world" title={t("Website")}>
@@ -412,7 +420,10 @@ export function OrganizationProfile({
                   {t(publicPositionStatusLabels[organization.publicPositionStatus])}
                 </p>
                 {organization.publicPositionText ? (
-                  <p className={styles.body}>{organization.publicPositionText}</p>
+                  <p className={styles.body}>
+                    {organization.publicPositionText}{" "}
+                    <LanguageBadge locale={organization.publicPositionTextFallbackLocale} />
+                  </p>
                 ) : null}
               </div>
             </section>

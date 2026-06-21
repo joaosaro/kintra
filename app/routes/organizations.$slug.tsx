@@ -72,8 +72,14 @@ function submissionFormDataWithUpdates(submission: SubmissionRecord, formData: F
   };
 
   appendValue("name", submission.name);
+  appendValue("namePt", submission.namePt);
+  appendValue("nameEn", submission.nameEn);
   appendValue("description", submission.description);
+  appendValue("descriptionPt", submission.descriptionPt);
+  appendValue("descriptionEn", submission.descriptionEn);
   appendValue("entranceCriteria", submission.entranceCriteria);
+  appendValue("entranceCriteriaPt", submission.entranceCriteriaPt);
+  appendValue("entranceCriteriaEn", submission.entranceCriteriaEn);
   appendValue("city", submission.city);
   appendValue("neighborhood", submission.neighborhood);
   appendValue("address", submission.address);
@@ -98,8 +104,14 @@ function submissionFormDataWithUpdates(submission: SubmissionRecord, formData: F
 
   for (const key of [
     "name",
+    "namePt",
+    "nameEn",
     "description",
+    "descriptionPt",
+    "descriptionEn",
     "entranceCriteria",
+    "entranceCriteriaPt",
+    "entranceCriteriaEn",
     "city",
     "neighborhood",
     "address",
@@ -139,9 +151,10 @@ function submissionFormDataWithUpdates(submission: SubmissionRecord, formData: F
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {
+  const locale = normalizeLocale(params.language) ?? "pt";
   const { headers, supabase } = createSupabaseServerClient(request);
   const [organization, curatorAccess] = await Promise.all([
-    getOrganizationBySlug(supabase, params.slug),
+    getOrganizationBySlug(supabase, params.slug, locale),
     isCurator(supabase),
   ]);
 
@@ -160,7 +173,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
       isSaved: savedState,
       isAuthenticated: user !== null,
       isOwner: user?.id === organization.ownerUserId,
-      locale: normalizeLocale(params.language) ?? "pt",
+      locale,
       organization,
     },
     { headers },
@@ -168,6 +181,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 }
 
 export async function action({ params, request }: Route.ActionArgs) {
+  const locale = normalizeLocale(params.language) ?? "pt";
   const { headers, supabase } = createSupabaseServerClient(request);
   const {
     data: { user },
@@ -179,7 +193,7 @@ export async function action({ params, request }: Route.ActionArgs) {
 
   const formData = await request.formData();
   const intent = formData.get("intent");
-  const organization = await getOrganizationBySlug(supabase, params.slug);
+  const organization = await getOrganizationBySlug(supabase, params.slug, locale);
 
   if (!organization) {
     throw new Response("Not found", { headers, status: 404 });
@@ -245,9 +259,12 @@ export async function action({ params, request }: Route.ActionArgs) {
     )
       ? (rawStatus as PublicPositionStatus)
       : submission.publicPositionStatus;
-    const publicPositionText = formData.has("publicPositionText")
-      ? String(formData.get("publicPositionText") ?? "").trim() || null
-      : submission.publicPositionText;
+    const publicPositionTextPt = formData.has("publicPositionTextPt")
+      ? String(formData.get("publicPositionTextPt") ?? "").trim() || null
+      : submission.publicPositionTextPt;
+    const publicPositionTextEn = formData.has("publicPositionTextEn")
+      ? String(formData.get("publicPositionTextEn") ?? "").trim() || null
+      : submission.publicPositionTextEn;
 
     const updated = curatorAccess
       ? await updateCuratorOrganization(
@@ -257,7 +274,8 @@ export async function action({ params, request }: Route.ActionArgs) {
           submission.slug,
           submission.acronym,
           publicPositionStatus,
-          publicPositionText,
+          publicPositionTextPt,
+          publicPositionTextEn,
         )
       : await updateOwnedOrganization(supabase, submission.id, values);
 

@@ -18,17 +18,42 @@ export function AboutEditor({ organization }: { organization: OrganizationDetail
 
   return (
     <InlineEditSection intent="edit:about" title={t("About")}>
-      <Field label={t("Name")}>
-        <TextInput name="name" defaultValue={organization.name} />
+      <Field label={t("Name (Portuguese)")}>
+        <TextInput name="namePt" defaultValue={organization.namePt} lang="pt" />
       </Field>
-      <Field label={t("Description")}>
-        <TextArea name="description" rows={5} defaultValue={organization.description} />
+      <Field label={t("Name (English)")}>
+        <TextInput name="nameEn" defaultValue={organization.nameEn} lang="en" />
       </Field>
-      <Field label={t("Entrance criteria")} hint={t("Optional")}>
+      <Field label={t("Description (Portuguese)")}>
         <TextArea
-          name="entranceCriteria"
+          name="descriptionPt"
+          rows={5}
+          defaultValue={organization.descriptionPt}
+          lang="pt"
+        />
+      </Field>
+      <Field label={t("Description (English)")}>
+        <TextArea
+          name="descriptionEn"
+          rows={5}
+          defaultValue={organization.descriptionEn}
+          lang="en"
+        />
+      </Field>
+      <Field label={t("Entrance criteria (Portuguese)")} hint={t("Optional")}>
+        <TextArea
+          name="entranceCriteriaPt"
           rows={3}
-          defaultValue={organization.entranceCriteria ?? ""}
+          defaultValue={organization.entranceCriteriaPt ?? ""}
+          lang="pt"
+        />
+      </Field>
+      <Field label={t("Entrance criteria (English)")} hint={t("Optional")}>
+        <TextArea
+          name="entranceCriteriaEn"
+          rows={3}
+          defaultValue={organization.entranceCriteriaEn ?? ""}
+          lang="en"
         />
       </Field>
       <div className={styles.inlineColumns}>

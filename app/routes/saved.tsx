@@ -30,7 +30,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     return redirect(`${localizePath(locale, "/login")}?${search}`, { headers });
   }
 
-  const organizations = await listSavedOrganizations(supabase, user.id);
+  const organizations = await listSavedOrganizations(supabase, user.id, locale);
 
   return data({ locale, organizations }, { headers });
 }

@@ -38,11 +38,17 @@ const emptyValues: SubmissionFormValues = {
   city: "Lisbon",
   contactEmail: "",
   description: "",
+  descriptionEn: "",
+  descriptionPt: "",
   entranceCriteria: null,
+  entranceCriteriaEn: null,
+  entranceCriteriaPt: null,
   latitude: null,
   locationVisibility: null,
   longitude: null,
   name: "",
+  nameEn: "",
+  namePt: "",
   neighborhood: "",
   organizationLegalForm: null,
   organizationType: null,
@@ -145,32 +151,58 @@ export function SubmissionForm({
             </div>
             <div className={styles.fields}>
               <div className={styles.identityRow}>
-                <Field
-                  label={t("Name")}
-                  error={errors.name ? t(errors.name as TKey) : undefined}
-                  required
-                >
-                  <TextInput name="name" defaultValue={values.name} />
-                </Field>
+                <div className={styles.localizedFields}>
+                  <Field
+                    label={t("Name (Portuguese)")}
+                    error={errors.name ? t(errors.name as TKey) : undefined}
+                  >
+                    <TextInput name="namePt" defaultValue={values.namePt} lang="pt" />
+                  </Field>
+                  <Field label={t("Name (English)")}>
+                    <TextInput name="nameEn" defaultValue={values.nameEn} lang="en" />
+                  </Field>
+                </div>
                 <LogoDropzone existingLogo={logo} organizationName={values.name} />
               </div>
-              <Field
-                label={t("Description")}
-                error={errors.description ? t(errors.description as TKey) : undefined}
-                required
-              >
-                <TextArea name="description" rows={6} defaultValue={values.description} />
-              </Field>
-              <Field label={t("Entrance criteria")} hint={t("Optional")}>
-                <TextArea
-                  name="entranceCriteria"
-                  rows={4}
-                  defaultValue={values.entranceCriteria ?? ""}
-                  placeholder={t(
-                    "e.g. Open to anyone, membership fee required, or prior registration needed.",
-                  )}
-                />
-              </Field>
+              <div className={styles.localizedFields}>
+                <Field
+                  label={t("Description (Portuguese)")}
+                  error={errors.description ? t(errors.description as TKey) : undefined}
+                >
+                  <TextArea
+                    name="descriptionPt"
+                    rows={6}
+                    defaultValue={values.descriptionPt}
+                    lang="pt"
+                  />
+                </Field>
+                <Field label={t("Description (English)")}>
+                  <TextArea
+                    name="descriptionEn"
+                    rows={6}
+                    defaultValue={values.descriptionEn}
+                    lang="en"
+                  />
+                </Field>
+              </div>
+              <div className={styles.localizedFields}>
+                <Field label={t("Entrance criteria (Portuguese)")} hint={t("Optional")}>
+                  <TextArea
+                    name="entranceCriteriaPt"
+                    rows={4}
+                    defaultValue={values.entranceCriteriaPt ?? ""}
+                    lang="pt"
+                  />
+                </Field>
+                <Field label={t("Entrance criteria (English)")} hint={t("Optional")}>
+                  <TextArea
+                    name="entranceCriteriaEn"
+                    rows={4}
+                    defaultValue={values.entranceCriteriaEn ?? ""}
+                    lang="en"
+                  />
+                </Field>
+              </div>
               <Field
                 label={t("Legal form")}
                 error={

@@ -1,3 +1,4 @@
+import type { SupportedLocale } from "~/lib/i18n";
 import type en from "~/locales/en";
 
 type TranslationKey = keyof typeof en;
@@ -64,6 +65,7 @@ export type OrganizationType = (typeof organizationTypes)[number];
 export type OrganizationSummary = {
   slug: string;
   name: string;
+  nameFallbackLocale: SupportedLocale | null;
   logoUrl: string | null;
   organizationLegalForm: OrganizationLegalForm | null;
   organizationType: OrganizationType | null;
@@ -72,6 +74,7 @@ export type OrganizationSummary = {
   neighborhood: string;
   city: string;
   shortDescription: string;
+  shortDescriptionFallbackLocale: SupportedLocale | null;
   distanceLabel?: string;
   location: { latitude: number; longitude: number } | null;
 };
@@ -80,10 +83,18 @@ export type OrganizationDetail = OrganizationSummary & {
   id: string;
   ownerUserId: string | null;
   acronym: string;
+  nameEn: string;
+  namePt: string;
   heroImageUrl: string | null;
   heroImageUrls: string[];
   description: string;
+  descriptionEn: string;
+  descriptionPt: string;
+  descriptionFallbackLocale: SupportedLocale | null;
   entranceCriteria: string | null;
+  entranceCriteriaEn: string | null;
+  entranceCriteriaPt: string | null;
+  entranceCriteriaFallbackLocale: SupportedLocale | null;
   organizationLegalForm: OrganizationLegalForm | null;
   activityLabel?: string;
   hoursLabel?: string;
@@ -96,6 +107,9 @@ export type OrganizationDetail = OrganizationSummary & {
   quote: string;
   publicPositionStatus: PublicPositionStatus;
   publicPositionText: string | null;
+  publicPositionTextEn: string | null;
+  publicPositionTextPt: string | null;
+  publicPositionTextFallbackLocale: SupportedLocale | null;
   activities: Array<{
     id: string;
     dateLabel: string;
