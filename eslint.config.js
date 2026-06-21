@@ -17,6 +17,15 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
 
   {
+    files: ["**/*.{js,jsx,ts,tsx}"],
+    rules: {
+      curly: ["error", "all"],
+      "brace-style": ["error", "1tbs", { allowSingleLine: false }],
+      "nonblock-statement-body-position": ["error", "below"],
+    },
+  },
+
+  {
     files: ["**/*.{ts,tsx}"],
 
     plugins: {

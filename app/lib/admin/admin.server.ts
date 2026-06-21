@@ -1,7 +1,7 @@
 import { isAppRole } from "~/lib/auth/user";
 
-import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AdminDirectoryRoleFilter, AdminDirectoryUser, AdminRoleAuditEntry } from "./types";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 type RpcUserRow = {
   user_id: string;
