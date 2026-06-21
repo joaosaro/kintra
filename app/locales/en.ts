@@ -118,6 +118,7 @@ const en = {
     "Explore associations, cooperatives, collectives, and community spaces in Lisbon.",
   "Featured activities": "Featured activities",
   FAQ: "FAQ",
+  FAQs: "FAQs",
   "FAQ - Kintra": "FAQ - Kintra",
   "Filter by category": "Filter by category",
   "Frequently asked questions about how Kintra classifies organizations.":
@@ -389,6 +390,7 @@ const en = {
   "Frequently Asked Questions": "Frequently Asked Questions",
   "How Kintra decides what belongs on the map.": "How Kintra decides what belongs on the map.",
   Manifesto: "Manifesto",
+  "About sections": "About sections",
   "Open FAQ": "Open FAQ",
   "Official alignment": "Official alignment",
   "Questions and criteria": "Questions and criteria",

@@ -121,6 +121,7 @@ const pt = {
     "Explora associações, cooperativas, coletivos e espaços comunitários em Lisboa.",
   "Featured activities": "Atividades em destaque",
   FAQ: "FAQ",
+  FAQs: "FAQs",
   "FAQ - Kintra": "FAQ - Kintra",
   "Filter by category": "Filtrar por categoria",
   "Frequently asked questions about how Kintra classifies organizations.":
@@ -395,6 +396,7 @@ const pt = {
   "Frequently Asked Questions": "Perguntas Frequentes",
   "How Kintra decides what belongs on the map.": "Como a Kintra decide o que pertence ao mapa.",
   Manifesto: "Manifesto",
+  "About sections": "Secções sobre",
   "Open FAQ": "Abrir FAQ",
   "Official alignment": "Alinhamento oficial",
   "Questions and criteria": "Perguntas e critérios",

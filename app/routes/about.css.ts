@@ -4,21 +4,24 @@ import { vars } from "~/styles/theme.css";
 
 export const page = style({
   minHeight: "100vh",
-  background: vars.color.paper,
+  background:
+    "radial-gradient(circle at top left, rgba(62, 124, 56, 0.12), transparent 30%), linear-gradient(180deg, #f7f3ea 0%, #fcfbf7 100%)",
 });
 
 export const main = style({
-  width: "min(100% - 36px, 720px)",
+  width: "min(100% - 36px, 840px)",
   margin: "0 auto",
   padding: "clamp(64px, 9vw, 120px) 0 100px",
 });
 
 export const intro = style({
-  marginBottom: "clamp(40px, 6vw, 72px)",
+  marginBottom: "clamp(32px, 6vw, 56px)",
+  display: "grid",
+  gap: 16,
 });
 
 export const eyebrow = style({
-  margin: "0 0 18px",
+  margin: 0,
   color: vars.color.positive,
   fontSize: 13,
   fontWeight: 750,
@@ -28,11 +31,70 @@ export const eyebrow = style({
 
 export const title = style({
   margin: 0,
-  fontSize: "clamp(44px, 7vw, 76px)",
+  fontSize: "clamp(42px, 7vw, 72px)",
   fontWeight: 500,
   letterSpacing: "-.045em",
   lineHeight: 0.96,
   color: vars.color.ink,
+});
+
+export const description = style({
+  margin: 0,
+  maxWidth: 620,
+  color: vars.color.muted,
+  fontSize: "clamp(17px, 2vw, 20px)",
+  lineHeight: 1.65,
+});
+
+export const faqSection = style({
+  display: "grid",
+  gap: 24,
+});
+
+export const betaNote = style({
+  margin: 0,
+  maxWidth: 720,
+  padding: "14px 16px",
+  borderRadius: 16,
+  background: "rgba(62, 124, 56, 0.08)",
+  border: `1px solid ${vars.color.line}`,
+  color: vars.color.ink,
+  fontSize: 14,
+  lineHeight: 1.6,
+});
+
+export const faqList = style({
+  display: "grid",
+  gap: 18,
+});
+
+export const faqItem = style({
+  background: "rgba(255,255,255,0.72)",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  padding: "24px clamp(20px, 3vw, 30px)",
+  backdropFilter: "blur(6px)",
+  display: "grid",
+  gap: 14,
+});
+
+export const question = style({
+  margin: 0,
+  color: vars.color.ink,
+  fontSize: "clamp(24px, 3.2vw, 32px)",
+  fontWeight: 550,
+  lineHeight: 1.1,
+});
+
+export const answer = style({
+  margin: 0,
+  color: vars.color.ink,
+  fontSize: "clamp(16px, 1.8vw, 18px)",
+  lineHeight: 1.75,
+});
+
+export const manifestoSection = style({
+  maxWidth: 720,
 });
 
 export const body = style({
@@ -60,36 +122,6 @@ export const footer = style({
   marginTop: "clamp(48px, 7vw, 80px)",
   paddingTop: 24,
   borderTop: `1px solid ${vars.color.line}`,
-});
-
-export const callout = style({
-  marginTop: "clamp(40px, 6vw, 64px)",
-  padding: "24px",
-  borderRadius: 24,
-  background: vars.color.soft,
-  border: `1px solid ${vars.color.line}`,
-  display: "grid",
-  gap: 12,
-});
-
-export const calloutTitle = style({
-  margin: 0,
-  fontSize: 18,
-  fontWeight: 650,
-  color: vars.color.ink,
-});
-
-export const calloutText = style({
-  margin: 0,
-  fontSize: 15,
-  lineHeight: 1.7,
-  color: vars.color.muted,
-});
-
-export const calloutLink = style({
-  color: vars.color.positive,
-  fontWeight: 700,
-  textDecoration: "none",
 });
 
 export const notice = style({
