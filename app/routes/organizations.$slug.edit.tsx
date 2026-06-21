@@ -40,12 +40,14 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     throw new Response("Not found", { headers, status: 404 });
   }
 
-  const { data: ownership } = await supabase
-    .from("organizations")
-    .select("owner_user_id")
-    .eq("id", submission.id)
-    .maybeSingle();
-  const ownerAccess = ownership?.owner_user_id === user.id;
+  const ownerAccess = curatorAccess
+    ? false
+    : await supabase
+        .from("organizations")
+        .select("owner_user_id")
+        .eq("id", submission.id)
+        .maybeSingle()
+        .then(({ data: ownership }) => ownership?.owner_user_id === user.id);
 
   if (!curatorAccess && !ownerAccess) {
     throw new Response("Forbidden", { headers, status: 403 });
@@ -101,12 +103,14 @@ export async function action({ params, request }: Route.ActionArgs) {
       throw new Response("Organization not found.", { headers, status: 404 });
     }
 
-    const { data: ownership } = await supabase
-      .from("organizations")
-      .select("owner_user_id")
-      .eq("id", submission.id)
-      .maybeSingle();
-    const ownerAccess = ownership?.owner_user_id === user.id;
+    const ownerAccess = curatorAccess
+      ? false
+      : await supabase
+          .from("organizations")
+          .select("owner_user_id")
+          .eq("id", submission.id)
+          .maybeSingle()
+          .then(({ data: ownership }) => ownership?.owner_user_id === user.id);
 
     if (!curatorAccess && !ownerAccess) {
       throw new Response("Forbidden", { headers, status: 403 });
