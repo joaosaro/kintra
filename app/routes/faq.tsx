@@ -12,6 +12,7 @@ type TKey = keyof typeof en;
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
+
   return [
     { title: translate(locale, "FAQ - Kintra") },
     {

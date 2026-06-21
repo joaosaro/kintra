@@ -30,8 +30,18 @@ export function itemKey(item: PhotoItem) {
 
 export function rejectionMessage(rejections: FileRejection[], fallback: TKey): TKey {
   const code = rejections[0]?.errors[0]?.code;
-  if (code === "file-too-large") return "This image is too large.";
-  if (code === "file-invalid-type") return "Choose a JPEG, PNG, or WebP image.";
-  if (code === "too-many-files") return "Choose no more than 2 photos.";
+
+  if (code === "file-too-large") {
+    return "This image is too large.";
+  }
+
+  if (code === "file-invalid-type") {
+    return "Choose a JPEG, PNG, or WebP image.";
+  }
+
+  if (code === "too-many-files") {
+    return "Choose no more than 2 photos.";
+  }
+
   return fallback;
 }

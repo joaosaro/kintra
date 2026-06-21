@@ -11,6 +11,7 @@ import type { OrganizationClaim } from "~/lib/ownership/types";
 export function OwnershipReviewPage({ claims }: { claims: OrganizationClaim[] }) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
+
   return (
     <div className={styles.page}>
       <SiteHeader mode="profile" />
@@ -40,11 +41,11 @@ export function OwnershipReviewPage({ claims }: { claims: OrganizationClaim[] })
                 <p>
                   <strong>{t("Relationship")}:</strong> {claim.relationship.replaceAll("_", " ")}
                 </p>
-                {claim.roleTitle && (
+                {claim.roleTitle ? (
                   <p>
                     <strong>{t("Role or title")}:</strong> {claim.roleTitle}
                   </p>
-                )}
+                ) : null}
                 <p>
                   <strong>{t("Verification note")}:</strong> {claim.verificationNote}
                 </p>

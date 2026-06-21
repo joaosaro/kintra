@@ -114,6 +114,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   } else if (error && error instanceof Error) {
     details = error.message;
     console.error(error);
+
     if (import.meta.env.DEV) {
       stack = error.stack;
     }
@@ -123,11 +124,11 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     <main>
       <h1>{message}</h1>
       <p>{details}</p>
-      {stack && (
+      {stack ? (
         <pre>
           <code>{stack}</code>
         </pre>
-      )}
+      ) : null}
     </main>
   );
 }

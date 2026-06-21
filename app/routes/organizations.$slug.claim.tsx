@@ -13,10 +13,15 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const path = localizePath(locale, `/organizations/${params.slug}/claim`);
   const { headers, supabase } = await requireUser(request, path);
   const organization = await getOrganizationBySlug(supabase, params.slug);
-  if (!organization) throw new Response("Not found", { headers, status: 404 });
+
+  if (!organization) {
+    throw new Response("Not found", { headers, status: 404 });
+  }
+
   if (organization.ownerUserId) {
     return redirect(localizePath(locale, `/organizations/${params.slug}`), { headers });
   }
+
   return data({ organization }, { headers });
 }
 
@@ -25,12 +30,17 @@ export async function action({ params, request }: Route.ActionArgs) {
   const path = localizePath(locale, `/organizations/${params.slug}/claim`);
   const { headers, supabase, user } = await requireUser(request, path);
   const organization = await getOrganizationBySlug(supabase, params.slug);
-  if (!organization) throw new Response("Not found", { headers, status: 404 });
+
+  if (!organization) {
+    throw new Response("Not found", { headers, status: 404 });
+  }
+
   const formData = await request.formData();
   const relationship = String(formData.get("relationship") ?? "").trim();
   const organizationEmail = String(formData.get("organizationEmail") ?? "").trim();
   const roleTitle = String(formData.get("roleTitle") ?? "").trim() || null;
   const verificationNote = String(formData.get("verificationNote") ?? "").trim();
+
   if (!relationship || !organizationEmail.includes("@") || !verificationNote) {
     return data(
       {
@@ -40,6 +50,7 @@ export async function action({ params, request }: Route.ActionArgs) {
       { headers, status: 400 },
     );
   }
+
   try {
     await createOrganizationClaim(supabase, user.id, organization.id, {
       organizationEmail,
@@ -59,6 +70,7 @@ export async function action({ params, request }: Route.ActionArgs) {
       { headers, status: 400 },
     );
   }
+
   return redirect(`${localizePath(locale, "/organizations")}?claimed=1`, { headers });
 }
 

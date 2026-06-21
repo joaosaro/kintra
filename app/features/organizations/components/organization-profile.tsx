@@ -80,6 +80,7 @@ export function OrganizationProfile({
     const updateFromHash = () => setActiveSection(getHashSection());
     window.addEventListener("hashchange", updateFromHash);
     window.addEventListener("popstate", updateFromHash);
+
     return () => {
       window.removeEventListener("hashchange", updateFromHash);
       window.removeEventListener("popstate", updateFromHash);
@@ -87,9 +88,12 @@ export function OrganizationProfile({
   }, []);
 
   useEffect(() => {
-    if (shareStatus === "idle") return;
+    if (shareStatus === "idle") {
+      return;
+    }
 
     const timeoutId = window.setTimeout(() => setShareStatus("idle"), 2500);
+
     return () => window.clearTimeout(timeoutId);
   }, [shareStatus]);
 
@@ -98,7 +102,9 @@ export function OrganizationProfile({
       .map(({ id }) => document.getElementById(id))
       .filter((section): section is HTMLElement => section !== null);
 
-    if (sections.length === 0) return;
+    if (sections.length === 0) {
+      return;
+    }
 
     let frameId = 0;
     const updateActiveSection = () => {
@@ -116,7 +122,9 @@ export function OrganizationProfile({
     };
 
     const scheduleUpdate = () => {
-      if (frameId !== 0) return;
+      if (frameId !== 0) {
+        return;
+      }
       frameId = window.requestAnimationFrame(updateActiveSection);
     };
 
@@ -127,7 +135,9 @@ export function OrganizationProfile({
     return () => {
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
-      if (frameId !== 0) window.cancelAnimationFrame(frameId);
+      if (frameId !== 0) {
+        window.cancelAnimationFrame(frameId);
+      }
     };
   }, []);
 
@@ -159,6 +169,7 @@ export function OrganizationProfile({
     if (navigator.share) {
       try {
         await navigator.share(shareData);
+
         return;
       } catch (error) {
         if (error instanceof DOMException && error.name === "AbortError") {
@@ -184,14 +195,14 @@ export function OrganizationProfile({
             <Icon name="arrow-left" />
             {t("Back to results")}
           </Link>
-          {(isCurator || isOwner) && (
+          {isCurator || isOwner ? (
             <Link
               className={styles.editLink}
               to={localizedPath(`/organizations/${organization.slug}/edit`)}
             >
               {isOwner ? t("Manage organization") : t("Edit")}
             </Link>
-          )}
+          ) : null}
         </div>
         <section className={styles.hero}>
           <div className={styles.identity}>
@@ -252,7 +263,7 @@ export function OrganizationProfile({
               <p className={styles.meta}>
                 <Icon name="map-pin" />
                 {organization.neighborhood}, {organization.city}
-                {organization.distanceLabel && (
+                {organization.distanceLabel ? (
                   <>
                     {" "}
                     /{" "}
@@ -260,7 +271,7 @@ export function OrganizationProfile({
                       distance: organization.distanceLabel,
                     })}
                   </>
-                )}
+                ) : null}
               </p>
             </div>
           </div>
@@ -341,7 +352,7 @@ export function OrganizationProfile({
             <section className={styles.section} id="about">
               <div className={styles.sectionHeader}>
                 <h2 className={styles.heading}>{t("About")}</h2>
-                {canEditProfile && <AboutEditor organization={organization} />}
+                {canEditProfile ? <AboutEditor organization={organization} /> : null}
               </div>
               <p className={styles.body}>
                 {organization.description}{" "}
@@ -359,21 +370,21 @@ export function OrganizationProfile({
                   <h3 className={styles.subheading}>{t("Practical information")}</h3>
                 </div>
                 <div className={styles.info}>
-                  {organization.organizationLegalForm && (
+                  {organization.organizationLegalForm ? (
                     <Info icon="users" title={t("Legal form")}>
                       {t(organizationLegalFormLabels[organization.organizationLegalForm])}
                     </Info>
-                  )}
-                  {organization.organizationType && (
+                  ) : null}
+                  {organization.organizationType ? (
                     <Info icon="target" title={t("Entity type")}>
                       {t(organizationTypeLabels[organization.organizationType])}
                     </Info>
-                  )}
-                  {organization.entranceCriteria && (
+                  ) : null}
+                  {organization.entranceCriteria ? (
                     <Info icon="users" title={t("Entrance criteria")}>
                       {organization.entranceCriteria}
                     </Info>
-                  )}
+                  ) : null}
                   <Info icon="world" title={t("Website")}>
                     <a href={organization.websiteUrl}>
                       {organization.websiteUrl.replace("https://", "")}
@@ -386,29 +397,29 @@ export function OrganizationProfile({
                     {organization.phone}
                   </Info>
                 </div>
-                {canEditProfile && (
+                {canEditProfile ? (
                   <div className={styles.inlineContactEdit}>
                     <ContactEditor organization={organization} />
                   </div>
-                )}
+                ) : null}
               </div>
               <div className={styles.publicPosition}>
                 <div className={styles.sectionHeader}>
                   <h3 className={styles.subheading}>{t("Political alignment disclosure")}</h3>
-                  {isCurator && <PublicPositionEditor organization={organization} />}
+                  {isCurator ? <PublicPositionEditor organization={organization} /> : null}
                 </div>
                 <p className={styles.body}>
                   {t(publicPositionStatusLabels[organization.publicPositionStatus])}
                 </p>
-                {organization.publicPositionText && (
+                {organization.publicPositionText ? (
                   <p className={styles.body}>{organization.publicPositionText}</p>
-                )}
+                ) : null}
               </div>
             </section>
             <section className={styles.section} id="activities">
               <div className={styles.sectionHeader}>
                 <h2 className={styles.heading}>{t("Featured activities")}</h2>
-                {canEditProfile && <ActivitiesEditor organization={organization} />}
+                {canEditProfile ? <ActivitiesEditor organization={organization} /> : null}
               </div>
               {activitiesText ? (
                 <p className={styles.textBlock}>{activitiesText}</p>
@@ -419,14 +430,14 @@ export function OrganizationProfile({
             <section className={styles.section} id="support">
               <div className={styles.sectionHeader}>
                 <h2 className={styles.heading}>{t("How to join")}</h2>
-                {canEditProfile && <SupportEditor organization={organization} />}
+                {canEditProfile ? <SupportEditor organization={organization} /> : null}
               </div>
-              {helpText && <p className={styles.textBlock}>{helpText}</p>}
+              {helpText ? <p className={styles.textBlock}>{helpText}</p> : null}
             </section>
             <section className={styles.section} id="map">
               <div className={styles.sectionHeader}>
                 <h2 className={styles.heading}>{t("Map")}</h2>
-                {canEditProfile && <LocationEditor organization={organization} />}
+                {canEditProfile ? <LocationEditor organization={organization} /> : null}
               </div>
               <div className={styles.mapAddress}>
                 <Icon name="map-pin" />

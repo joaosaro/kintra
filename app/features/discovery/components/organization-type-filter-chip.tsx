@@ -30,7 +30,7 @@ export function OrganizationTypeFilterChip({
       >
         {label} ▾
       </button>
-      {open && (
+      {open ? (
         <>
           <button
             aria-label={t("Close")}
@@ -60,7 +60,7 @@ export function OrganizationTypeFilterChip({
             </div>
           </div>
         </>
-      )}
+      ) : null}
     </div>
   );
 }

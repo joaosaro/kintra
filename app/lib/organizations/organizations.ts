@@ -177,6 +177,7 @@ export async function listOrganizations(
   }
 
   const search = filters.query?.trim();
+
   if (search) {
     query = query.or(
       [
@@ -207,6 +208,7 @@ export async function listOrganizations(
     }
 
     const search = filters.query?.trim();
+
     if (search) {
       legacyQuery = legacyQuery.or(
         [
@@ -222,7 +224,9 @@ export async function listOrganizations(
     error = legacyResult.error;
   }
 
-  if (error) throw new Error(`Unable to load organizations: ${error.message}`);
+  if (error) {
+    throw new Error(`Unable to load organizations: ${error.message}`);
+  }
   const rows = data ?? [];
   const organizations = rows.map(mapSummary);
   const logoRows = rows
@@ -232,7 +236,9 @@ export async function listOrganizations(
     }))
     .filter((entry): entry is { index: number; objectPath: string } => entry.objectPath !== null);
 
-  if (logoRows.length === 0) return organizations;
+  if (logoRows.length === 0) {
+    return organizations;
+  }
 
   const { data: signed, error: signedError } = await supabase.storage
     .from("submission-photos")
@@ -241,7 +247,9 @@ export async function listOrganizations(
       60 * 15,
     );
 
-  if (signedError || !signed) return organizations;
+  if (signedError || !signed) {
+    return organizations;
+  }
 
   for (const [signedIndex, entry] of logoRows.entries()) {
     organizations[entry.index].logoUrl = signed[signedIndex]?.signedUrl ?? null;
@@ -258,13 +266,17 @@ async function getOrganizationHeroImageUrls(supabase: SupabaseClient, organizati
     .order("sort_order")
     .limit(2);
 
-  if (error || !data || data.length === 0) return [];
+  if (error || !data || data.length === 0) {
+    return [];
+  }
 
   const objectPaths = data
     .map((row) => (row.object_path ? String(row.object_path) : null))
     .filter((objectPath): objectPath is string => Boolean(objectPath));
 
-  if (objectPaths.length === 0) return [];
+  if (objectPaths.length === 0) {
+    return [];
+  }
 
   const { data: signed, error: signedError } = await supabase.storage
     .from("submission-photos")
@@ -308,8 +320,13 @@ export async function getOrganizationBySlug(
     error = legacyResult.error;
   }
 
-  if (error) throw new Error("Unable to load organization.");
-  if (!data) return null;
+  if (error) {
+    throw new Error("Unable to load organization.");
+  }
+
+  if (!data) {
+    return null;
+  }
 
   const row = data;
   const objectPath = row.logo_object_path ? String(row.logo_object_path) : null;

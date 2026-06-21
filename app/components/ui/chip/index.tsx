@@ -16,7 +16,7 @@ export function Chip({
   return (
     <span {...props} className={[styles.chip, className ?? ""].filter(Boolean).join(" ")}>
       {children}
-      {onRemove && (
+      {onRemove ? (
         <button
           aria-label={removeLabel ?? "Remove"}
           className={styles.remove}
@@ -25,7 +25,7 @@ export function Chip({
         >
           ×
         </button>
-      )}
+      ) : null}
     </span>
   );
 }

@@ -49,6 +49,7 @@ export async function action({ params, request }: Route.ActionArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
   const path = localizePath(locale, `/submissions/${params.id}/edit`);
   const { headers, supabase, user } = await requireUser(request, path);
+
   try {
     return await handleSubmissionAction({
       formData: await request.formData(),
@@ -59,7 +60,10 @@ export async function action({ params, request }: Route.ActionArgs) {
       user,
     });
   } catch (error) {
-    if (error instanceof Response) throw error;
+    if (error instanceof Response) {
+      throw error;
+    }
+
     return data(
       {
         errors: {

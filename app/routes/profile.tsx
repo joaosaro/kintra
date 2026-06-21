@@ -9,6 +9,7 @@ import type { Route } from "./+types/profile";
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
+
   return [
     { title: translate(locale, "Profile - Kintra") },
     {
@@ -29,6 +30,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   if (userError || !user) {
     const profilePath = localizePath(locale, "/profile");
     const search = new URLSearchParams({ next: profilePath });
+
     return redirect(`${localizePath(locale, "/login")}?${search}`, { headers });
   }
 

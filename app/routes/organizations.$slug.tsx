@@ -35,6 +35,7 @@ function fieldValue(formData: FormData, name: string) {
 
 function parseActivities(formData: FormData): OrganizationDetail["activities"] {
   const text = fieldValue(formData, "activitiesText");
+
   return text
     ? [
         {
@@ -51,6 +52,7 @@ function parseActivities(formData: FormData): OrganizationDetail["activities"] {
 
 function parseSupportOptions(formData: FormData): OrganizationDetail["supportOptions"] {
   const text = fieldValue(formData, "supportText");
+
   return text
     ? [
         {
@@ -86,7 +88,10 @@ function submissionFormDataWithUpdates(submission: SubmissionRecord, formData: F
   appendValue("sourceUrl", submission.sourceUrl);
   appendValue("supportingNote", submission.supportingNote);
 
-  if (submission.category) merged.append("categories", submission.category);
+  if (submission.category) {
+    merged.append("categories", submission.category);
+  }
+
   for (const category of submission.categories) {
     merged.append("categories", category);
   }
@@ -120,6 +125,7 @@ function submissionFormDataWithUpdates(submission: SubmissionRecord, formData: F
       merged.append("categories", category);
     }
   }
+
   if (formData.has("categoriesAdditional")) {
     for (const category of String(formData.get("categoriesAdditional") ?? "")
       .split(",")
@@ -138,7 +144,10 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     getOrganizationBySlug(supabase, params.slug),
     isCurator(supabase),
   ]);
-  if (!organization) throw new Response("Organization not found", { headers, status: 404 });
+
+  if (!organization) {
+    throw new Response("Organization not found", { headers, status: 404 });
+  }
 
   const {
     data: { user },
@@ -171,26 +180,37 @@ export async function action({ params, request }: Route.ActionArgs) {
   const formData = await request.formData();
   const intent = formData.get("intent");
   const organization = await getOrganizationBySlug(supabase, params.slug);
-  if (!organization) throw new Response("Not found", { headers, status: 404 });
+
+  if (!organization) {
+    throw new Response("Not found", { headers, status: 404 });
+  }
 
   if (intent === "save") {
     await saveOrganization(supabase, user.id, organization.id);
+
     return data({ isSaved: true }, { headers });
   }
+
   if (intent === "unsave") {
     await unsaveOrganization(supabase, user.id, organization.id);
+
     return data({ isSaved: false }, { headers });
   }
 
   if (typeof intent === "string" && intent.startsWith("edit:")) {
     const curatorAccess = await isCurator(supabase);
     const submission = await getApprovedOrganizationBySlug(supabase, params.slug);
-    if (!submission) throw new Response("Not found", { headers, status: 404 });
+
+    if (!submission) {
+      throw new Response("Not found", { headers, status: 404 });
+    }
 
     const ownerAccess = submission.ownerUserId === user.id;
+
     if (!curatorAccess && !ownerAccess) {
       return data({ error: "forbidden" }, { headers, status: 403 });
     }
+
     if (intent === "edit:public-position" && !curatorAccess) {
       return data({ error: "forbidden" }, { headers, status: 403 });
     }
@@ -199,6 +219,7 @@ export async function action({ params, request }: Route.ActionArgs) {
       const updated = await updateOrganizationProfileContent(supabase, submission.id, {
         activities: parseActivities(formData),
       });
+
       return updated
         ? data({ ok: true }, { headers })
         : data({ error: "not_found" }, { headers, status: 404 });
@@ -209,6 +230,7 @@ export async function action({ params, request }: Route.ActionArgs) {
         quote: null,
         supportOptions: parseSupportOptions(formData),
       });
+
       return updated
         ? data({ ok: true }, { headers })
         : data({ error: "not_found" }, { headers, status: 404 });
@@ -251,6 +273,7 @@ export async function action({ params, request }: Route.ActionArgs) {
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
+
   return [
     {
       title: loaderData

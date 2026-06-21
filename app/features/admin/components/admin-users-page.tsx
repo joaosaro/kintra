@@ -28,14 +28,25 @@ type AdminUsersPageProps = {
 };
 
 function roleTranslationKey(role: AdminDirectoryRoleFilter): keyof typeof en {
-  if (role === "all") return "All roles";
-  if (role === "admin") return "Admin";
-  if (role === "curator") return "Curator";
+  if (role === "all") {
+    return "All roles";
+  }
+
+  if (role === "admin") {
+    return "Admin";
+  }
+
+  if (role === "curator") {
+    return "Curator";
+  }
+
   return "Member";
 }
 
 function formatDate(locale: SupportedLocale, value: string | null, includeTime = false) {
-  if (!value) return "-";
+  if (!value) {
+    return "-";
+  }
 
   return new Intl.DateTimeFormat(locale, {
     dateStyle: "medium",
@@ -68,11 +79,11 @@ export function AdminUsersPage({
           </p>
         </header>
 
-        {feedback && (
+        {feedback ? (
           <div className={styles.alerts}>
             <Alert tone={feedback.tone}>{feedback.message}</Alert>
           </div>
-        )}
+        ) : null}
 
         <div className={styles.layout}>
           <section className={styles.card}>
@@ -88,11 +99,11 @@ export function AdminUsersPage({
 
             <div className={styles.directoryMeta}>
               <span>{t("Showing {{count}} users", { count: directoryUsers.length })}</span>
-              {hasActiveFilters && (
+              {hasActiveFilters ? (
                 <span>
                   {t("Filter")}: {t(roleTranslationKey(filters.role))}
                 </span>
-              )}
+              ) : null}
             </div>
 
             <Form className={styles.filterForm} method="get">
@@ -125,11 +136,11 @@ export function AdminUsersPage({
                 <Button type="submit" variant="primary">
                   {t("Apply filters")}
                 </Button>
-                {hasActiveFilters && (
+                {hasActiveFilters ? (
                   <Link className={styles.clearFilters} to={localizedPath("/admin/users")}>
                     {t("Clear filters")}
                   </Link>
-                )}
+                ) : null}
               </div>
             </Form>
 

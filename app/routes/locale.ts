@@ -7,7 +7,10 @@ import type { Route } from "./+types/locale";
 
 export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.locale);
-  if (!locale) throw new Response("Not found", { status: 404 });
+
+  if (!locale) {
+    throw new Response("Not found", { status: 404 });
+  }
 
   const requestUrl = new URL(request.url);
   const next = requestUrl.searchParams.get("next") ?? "/";

@@ -1,4 +1,7 @@
 import type { Category, CategoryKey, TagKey } from "./types";
+import type en from "~/locales/en";
+
+type TranslationKey = keyof typeof en;
 
 export const categories: Category[] = [
   { key: "food", label: "Food", tone: "#c4dfb5", text: "#3e7c38" },
@@ -16,7 +19,7 @@ export const getCategory = (key: CategoryKey) =>
 
 export const predefinedTags: Array<{
   key: TagKey;
-  label: keyof typeof import("~/locales/en").default;
+  label: TranslationKey;
 }> = [
   { key: "volunteering", label: "Volunteering" },
   { key: "family-friendly", label: "Family-friendly" },

@@ -21,6 +21,7 @@ import type { PublicPositionStatus } from "~/lib/organizations/types";
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const name = loaderData?.submission?.name;
+
   return [{ title: name ? `Edit: ${name} - Kintra` : "Edit submission - Kintra" }];
 }
 
@@ -31,12 +32,16 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     localizePath(locale, `/review/${params.id}/edit`),
   );
   const submission = await getCuratorSubmission(supabase, params.id);
-  if (!submission) throw new Response("Not found", { headers, status: 404 });
+
+  if (!submission) {
+    throw new Response("Not found", { headers, status: 404 });
+  }
   const [logo, photos] = await Promise.all([
     getSubmissionLogo(supabase, submission.logo, true),
     getSubmissionPhotos(supabase, submission.id, true),
   ]);
   const errorMessage = new URL(request.url).searchParams.get("error");
+
   return data({ errorMessage, locale, logo, photos, submission }, { headers });
 }
 
@@ -46,6 +51,7 @@ export async function action({ params, request }: Route.ActionArgs) {
   const { headers, supabase, user } = await requireCurator(request, redirectPath);
   const formData = await request.formData();
   const orderedPhotos = getOrderedPhotoUpload(formData);
+
   if (orderedPhotos.error || !orderedPhotos.data) {
     return data(
       { errors: { form: orderedPhotos.error }, values: undefined },
@@ -58,6 +64,7 @@ export async function action({ params, request }: Route.ActionArgs) {
     organizationLegalForm: String(formData.get("organizationLegalForm") ?? ""),
     organizationType: String(formData.get("organizationType") ?? ""),
   });
+
   if (Object.keys(validationErrors).length > 0) {
     return data({ errors: validationErrors, values }, { headers, status: 400 });
   }
@@ -93,6 +100,7 @@ export async function action({ params, request }: Route.ActionArgs) {
     }
 
     const logoFile = getLogoFile(formData);
+
     if (logoFile) {
       const logoErrors = await uploadOrganizationLogo(
         supabase,
@@ -101,8 +109,10 @@ export async function action({ params, request }: Route.ActionArgs) {
         logoFile,
         submission.logo,
       );
+
       if (logoErrors.length > 0) {
         const search = new URLSearchParams({ error: logoErrors[0] });
+
         return redirect(`${redirectPath}?${search}`, { headers });
       }
     } else if (formData.get("removeLogo") === "1") {
@@ -120,12 +130,16 @@ export async function action({ params, request }: Route.ActionArgs) {
 
     if (photoErrors.length > 0) {
       const search = new URLSearchParams({ error: photoErrors[0] });
+
       return redirect(`${redirectPath}?${search}`, { headers });
     }
 
     return redirect(localizePath(locale, "/review"), { headers });
   } catch (err) {
-    if (err instanceof Response) throw err;
+    if (err instanceof Response) {
+      throw err;
+    }
+
     return data(
       {
         errors: { form: translate(locale, "Could not save changes. Please try again.") },

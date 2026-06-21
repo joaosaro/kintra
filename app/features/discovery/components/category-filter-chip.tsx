@@ -29,7 +29,9 @@ export function CategoryFilterChip({
   };
 
   useEffect(() => {
-    if (open) searchInputRef.current?.focus();
+    if (open) {
+      searchInputRef.current?.focus();
+    }
   }, [open]);
 
   return (
@@ -52,7 +54,7 @@ export function CategoryFilterChip({
           {t("Category")} ▾
         </button>
       )}
-      {open && (
+      {open ? (
         <>
           <button
             aria-label={t("Close")}
@@ -86,7 +88,7 @@ export function CategoryFilterChip({
             </div>
           </div>
         </>
-      )}
+      ) : null}
     </div>
   );
 }

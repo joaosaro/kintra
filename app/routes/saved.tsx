@@ -9,6 +9,7 @@ import type { Route } from "./+types/saved";
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
+
   return [
     { title: translate(locale, "Saved - Kintra") },
     { name: "description", content: translate(locale, "Your saved organizations on Kintra.") },
@@ -25,10 +26,12 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   if (!user) {
     const savedPath = localizePath(locale, "/saved");
     const search = new URLSearchParams({ next: savedPath });
+
     return redirect(`${localizePath(locale, "/login")}?${search}`, { headers });
   }
 
   const organizations = await listSavedOrganizations(supabase, user.id);
+
   return data({ locale, organizations }, { headers });
 }
 

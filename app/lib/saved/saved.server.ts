@@ -20,6 +20,7 @@ type SavedRow = {
 
 function mapSavedRow(row: SavedRow): OrganizationSummary & { savedAt: string } {
   const org = row.organizations;
+
   return {
     slug: org.slug,
     name: org.name,
@@ -51,6 +52,7 @@ export async function isOrganizationSaved(
     .eq("user_id", userId)
     .eq("organization_id", organizationId)
     .maybeSingle();
+
   return data !== null;
 }
 
@@ -62,7 +64,10 @@ export async function saveOrganization(
   const { error } = await supabase
     .from("saved_organizations")
     .upsert({ user_id: userId, organization_id: organizationId });
-  if (error) throw new Error("Unable to save organization.");
+
+  if (error) {
+    throw new Error("Unable to save organization.");
+  }
 }
 
 export async function unsaveOrganization(
@@ -75,7 +80,10 @@ export async function unsaveOrganization(
     .delete()
     .eq("user_id", userId)
     .eq("organization_id", organizationId);
-  if (error) throw new Error("Unable to unsave organization.");
+
+  if (error) {
+    throw new Error("Unable to unsave organization.");
+  }
 }
 
 export async function listSavedOrganizationSlugs(
@@ -87,7 +95,11 @@ export async function listSavedOrganizationSlugs(
     .select(`organizations!inner(slug)`)
     .eq("user_id", userId)
     .eq("organizations.status", "approved");
-  if (error) throw new Error("Unable to load saved organizations.");
+
+  if (error) {
+    throw new Error("Unable to load saved organizations.");
+  }
+
   return (data ?? []).map((row) => (row.organizations as unknown as { slug: string }).slug);
 }
 
@@ -111,6 +123,9 @@ export async function listSavedOrganizations(
     .eq("organizations.status", "approved")
     .order("saved_at", { ascending: false });
 
-  if (error) throw new Error("Unable to load saved organizations.");
+  if (error) {
+    throw new Error("Unable to load saved organizations.");
+  }
+
   return (data ?? []).map((row) => mapSavedRow(row as unknown as SavedRow));
 }

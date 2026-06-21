@@ -32,7 +32,7 @@ export function OrganizationLegalFormFilterChip({
       >
         {label} ▾
       </button>
-      {open && (
+      {open ? (
         <>
           <button
             aria-label={t("Close")}
@@ -64,7 +64,7 @@ export function OrganizationLegalFormFilterChip({
             </div>
           </div>
         </>
-      )}
+      ) : null}
     </div>
   );
 }

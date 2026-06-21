@@ -16,6 +16,7 @@ export async function action({ request }: Route.ActionArgs) {
   const { headers, supabase } = createSupabaseServerClient(request);
   const locale = await resolveSupabaseRequestLocale(request, supabase);
   await supabase.auth.signOut();
+
   return redirect(localizePath(locale, "/"), { headers });
 }
 

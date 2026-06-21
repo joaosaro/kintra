@@ -17,7 +17,7 @@ export function NeighborhoodCombobox({
 
   return (
     <>
-      {selected && <input type="hidden" name="neighborhood" value={selected} />}
+      {selected ? <input type="hidden" name="neighborhood" value={selected} /> : null}
       <Combobox
         allowCustomValue
         inputLabel="Neighborhood"

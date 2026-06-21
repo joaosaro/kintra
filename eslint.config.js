@@ -10,11 +10,12 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    ignores: ["dist", "build", ".react-router", "node_modules"],
+    ignores: ["dist/**", "build/**", "storybook-static/**", ".react-router/**", "node_modules/**"],
   },
 
   js.configs.recommended,
   ...tseslint.configs.recommended,
+  prettier,
 
   {
     files: ["**/*.{js,jsx,ts,tsx}"],
@@ -22,6 +23,27 @@ export default tseslint.config(
       curly: ["error", "all"],
       "brace-style": ["error", "1tbs", { allowSingleLine: false }],
       "nonblock-statement-body-position": ["error", "below"],
+      "padding-line-between-statements": [
+        "warn",
+        { blankLine: "always", prev: "import", next: "*" },
+        { blankLine: "any", prev: "import", next: "import" },
+        { blankLine: "always", prev: "*", next: "return" },
+        {
+          blankLine: "always",
+          prev: ["const", "let", "var"],
+          next: ["block-like", "if", "for", "while", "switch", "try"],
+        },
+        {
+          blankLine: "always",
+          prev: ["if", "for", "while", "switch", "try"],
+          next: ["if", "for", "while", "switch", "try"],
+        },
+        {
+          blankLine: "any",
+          prev: ["const", "let", "var"],
+          next: ["const", "let", "var"],
+        },
+      ],
     },
   },
 
@@ -62,6 +84,11 @@ export default tseslint.config(
 
       "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
 
+      "@typescript-eslint/consistent-type-imports": ["warn", { prefer: "type-imports" }],
+      "react/jsx-no-leaked-render": "warn",
+      "react/no-array-index-key": "warn",
+      "react/no-unstable-nested-components": ["warn", { allowAsProps: true }],
+
       "unused-imports/no-unused-imports": "error",
       "unused-imports/no-unused-vars": [
         "warn",
@@ -91,6 +118,7 @@ export default tseslint.config(
           },
         },
       ],
+      "import/newline-after-import": ["warn", { count: 1 }],
 
       "react/prop-types": "off",
     },
@@ -103,11 +131,21 @@ export default tseslint.config(
         "warn",
         {
           allowConstantExport: true,
-          allowExportNames: ["action", "headers", "links", "loader", "meta"],
+          allowExportNames: [
+            "action",
+            "clientAction",
+            "clientLoader",
+            "ErrorBoundary",
+            "headers",
+            "HydrateFallback",
+            "Layout",
+            "links",
+            "loader",
+            "meta",
+            "shouldRevalidate",
+          ],
         },
       ],
     },
   },
-
-  prettier,
 );

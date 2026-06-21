@@ -38,11 +38,15 @@ export async function isCurator(supabase: SupabaseClient): Promise<boolean> {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return false;
+
+  if (!user) {
+    return false;
+  }
   const { data } = await supabase
     .from("user_roles")
     .select("role")
     .eq("user_id", user.id)
     .maybeSingle();
+
   return data?.role === "curator" || data?.role === "admin";
 }

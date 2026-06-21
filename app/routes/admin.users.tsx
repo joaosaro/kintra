@@ -23,13 +23,25 @@ function buildAdminUsersPath(
 ) {
   const search = new URLSearchParams();
 
-  if (options.query) search.set("q", options.query);
-  if (options.role && options.role !== "all") search.set("role", options.role);
-  if (options.notice) search.set("notice", options.notice);
-  if (options.error) search.set("error", options.error);
+  if (options.query) {
+    search.set("q", options.query);
+  }
+
+  if (options.role && options.role !== "all") {
+    search.set("role", options.role);
+  }
+
+  if (options.notice) {
+    search.set("notice", options.notice);
+  }
+
+  if (options.error) {
+    search.set("error", options.error);
+  }
 
   const serialized = search.toString();
   const path = localizePath(locale, "/admin/users");
+
   return serialized ? `${path}?${serialized}` : path;
 }
 
@@ -133,6 +145,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     );
   } catch (error) {
     const isSetupError = error instanceof Error && error.message.includes("not available");
+
     return data(
       {
         auditEntries: [],

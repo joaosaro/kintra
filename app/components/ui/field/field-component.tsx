@@ -33,15 +33,15 @@ export function Field({ after, children, error, hint, label, required = false }:
     <div className={styles.field}>
       <label className={styles.label} htmlFor={controlId}>
         {label}
-        {required && <span className={styles.required}> *</span>}
+        {required ? <span className={styles.required}> *</span> : null}
       </label>
       {control}
       {after}
-      {(error || hint) && (
+      {error || hint ? (
         <span className={error ? styles.error : styles.hint} id={descriptionId}>
           {error ?? hint}
         </span>
-      )}
+      ) : null}
     </div>
   );
 }

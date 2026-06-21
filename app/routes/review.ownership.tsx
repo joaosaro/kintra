@@ -16,6 +16,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     request,
     localizePath(locale, "/review/ownership"),
   );
+
   return data({ claims: await listPendingOrganizationClaims(supabase) }, { headers });
 }
 
@@ -27,6 +28,7 @@ export async function action({ params, request }: Route.ActionArgs) {
   );
   const formData = await request.formData();
   const decision = String(formData.get("decision") ?? "");
+
   if (decision === "approved" || decision === "rejected" || decision === "needs_information") {
     await reviewOrganizationClaim(
       supabase,
@@ -35,6 +37,7 @@ export async function action({ params, request }: Route.ActionArgs) {
       String(formData.get("reviewNote") ?? "").trim() || null,
     );
   }
+
   return redirect(localizePath(locale, "/review/ownership"), { headers });
 }
 

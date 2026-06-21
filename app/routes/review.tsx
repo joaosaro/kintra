@@ -24,6 +24,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     submissions.map((s) => getSubmissionPhotos(supabase, s.id, true)),
   );
   const photosBySubmission = Object.fromEntries(submissions.map((s, i) => [s.id, photoArrays[i]]));
+
   return data({ submissions, photosBySubmission }, { headers });
 }
 
@@ -35,8 +36,11 @@ export async function action({ params, request }: Route.ActionArgs) {
   const intent = formData.get("intent");
 
   try {
-    if (intent === "approve") await approveSubmission(supabase, id);
-    else if (intent === "reject") await rejectSubmission(supabase, id);
+    if (intent === "approve") {
+      await approveSubmission(supabase, id);
+    } else if (intent === "reject") {
+      await rejectSubmission(supabase, id);
+    }
   } catch {
     // submission may have already been reviewed — just reload
   }

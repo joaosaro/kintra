@@ -16,6 +16,7 @@ export function ReviewQueue({
   photosBySubmission: Record<string, SubmissionPhoto[]>;
 }) {
   const localizedPath = useLocalizedPath();
+
   return (
     <div className={styles.page}>
       <SiteHeader mode="profile" />

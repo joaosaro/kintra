@@ -29,11 +29,13 @@ type Story = StoryObj<typeof meta>;
 
 function SingleStory(args: React.ComponentProps<typeof Combobox>) {
   const [value, setValue] = useState<string>("");
+
   return <Combobox {...args} onChange={(next) => setValue(next as string)} value={value} />;
 }
 
 function MultipleStory(args: React.ComponentProps<typeof Combobox>) {
   const [value, setValue] = useState<string[]>(["community"]);
+
   return (
     <Combobox {...args} multiple onChange={(next) => setValue(next as string[])} value={value} />
   );
@@ -41,6 +43,7 @@ function MultipleStory(args: React.ComponentProps<typeof Combobox>) {
 
 function CustomValuesStory(args: React.ComponentProps<typeof Combobox>) {
   const [value, setValue] = useState<string[]>([]);
+
   return (
     <Combobox {...args} multiple onChange={(next) => setValue(next as string[])} value={value} />
   );

@@ -48,7 +48,7 @@ export function SubmissionDetail({
         <Link className={styles.back} to={localizedPath("/submissions")}>
           {t("Back to my submissions")}
         </Link>
-        {message && <p className={styles.notice}>{message}</p>}
+        {message ? <p className={styles.notice}>{message}</p> : null}
         <header className={styles.detailHeader}>
           <div>
             <p className={styles.eyebrow}>
@@ -149,7 +149,7 @@ export function SubmissionDetail({
             <div>
               {photos.map((photo) => (
                 <figure key={photo.id}>
-                  {photo.signedUrl && <img src={photo.signedUrl} alt="" />}
+                  {photo.signedUrl ? <img src={photo.signedUrl} alt="" /> : null}
                   <figcaption>{photo.originalName}</figcaption>
                 </figure>
               ))}

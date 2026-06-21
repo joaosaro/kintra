@@ -58,6 +58,7 @@ export function ResultsPanel({
 }) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
+
   return (
     <aside className={styles.panel} aria-label={t("Organization results")}>
       <form className={styles.search} role="search" aria-label={t("Discover organizations")}>
@@ -111,12 +112,13 @@ export function ResultsPanel({
           organizations.map((organization) => {
             const color = getCategory(organization.primaryCategory);
             const isSelected = Boolean(organization.location) && selectedSlug === organization.slug;
+
             return (
               <article
                 className={`${styles.row} ${isSelected ? styles.rowSelected : ""}`}
                 key={organization.slug}
               >
-                {organization.location && (
+                {organization.location ? (
                   <button
                     className={styles.select}
                     type="button"
@@ -126,7 +128,7 @@ export function ResultsPanel({
                     aria-pressed={selectedSlug === organization.slug}
                     onClick={() => onSelect(organization.slug)}
                   />
-                )}
+                ) : null}
                 {organization.logoUrl ? (
                   <span className={styles.rowLogo}>
                     <img src={organization.logoUrl} alt={`${organization.name} logo`} />
@@ -151,12 +153,12 @@ export function ResultsPanel({
                   </p>
                   <p>{organization.shortDescription}</p>
                   <div className={styles.rowActions}>
-                    {organization.location && (
+                    {organization.location ? (
                       <span className={styles.mapAction}>
                         <Icon name="map-pin" />
                         {t("Show on map")}
                       </span>
-                    )}
+                    ) : null}
                     <Link
                       className={styles.profileLink}
                       to={localizedPath(`/organizations/${organization.slug}`)}

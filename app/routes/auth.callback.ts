@@ -15,6 +15,7 @@ async function getLoginErrorRedirect(
   const search = new URLSearchParams({ error, next });
   const locale =
     localeFromPathname(next) ?? (await resolveSupabaseRequestLocale(request, supabase));
+
   return `${localizePath(locale, "/login")}?${search.toString()}`;
 }
 

@@ -23,6 +23,7 @@ import type { PublicPositionStatus } from "~/lib/organizations/types";
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const name = loaderData?.submission?.name;
+
   return [{ title: name ? `Edit: ${name} - Kintra` : "Edit organization - Kintra" }];
 }
 
@@ -34,13 +35,18 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   );
   const curatorAccess = await isCurator(supabase);
   const submission = await getApprovedOrganizationBySlug(supabase, params.slug);
-  if (!submission) throw new Response("Not found", { headers, status: 404 });
+
+  if (!submission) {
+    throw new Response("Not found", { headers, status: 404 });
+  }
+
   const { data: ownership } = await supabase
     .from("organizations")
     .select("owner_user_id")
     .eq("id", submission.id)
     .maybeSingle();
   const ownerAccess = ownership?.owner_user_id === user.id;
+
   if (!curatorAccess && !ownerAccess) {
     throw new Response("Forbidden", { headers, status: 403 });
   }
@@ -51,6 +57,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
       ])
     : [null, []];
   const errorMessage = new URL(request.url).searchParams.get("error");
+
   return data(
     { curatorAccess, errorMessage, locale, logo, ownerAccess, photos, submission },
     { headers },
@@ -64,6 +71,7 @@ export async function action({ params, request }: Route.ActionArgs) {
   const curatorAccess = await isCurator(supabase);
   const formData = await request.formData();
   const orderedPhotos = getOrderedPhotoUpload(formData);
+
   if (orderedPhotos.error || !orderedPhotos.data) {
     return data(
       { errors: { form: orderedPhotos.error }, values: undefined },
@@ -87,6 +95,7 @@ export async function action({ params, request }: Route.ActionArgs) {
 
   try {
     const submission = await getApprovedOrganizationBySlug(supabase, params.slug);
+
     if (!submission) {
       throw new Response("Organization not found.", { headers, status: 404 });
     }
@@ -97,6 +106,7 @@ export async function action({ params, request }: Route.ActionArgs) {
       .eq("id", submission.id)
       .maybeSingle();
     const ownerAccess = ownership?.owner_user_id === user.id;
+
     if (!curatorAccess && !ownerAccess) {
       throw new Response("Forbidden", { headers, status: 403 });
     }
@@ -121,6 +131,7 @@ export async function action({ params, request }: Route.ActionArgs) {
     }
 
     const logoFile = curatorAccess ? getLogoFile(formData) : null;
+
     if (logoFile) {
       const logoErrors = await uploadOrganizationLogo(
         supabase,
@@ -129,8 +140,10 @@ export async function action({ params, request }: Route.ActionArgs) {
         logoFile,
         updated.logo,
       );
+
       if (logoErrors.length > 0) {
         const search = new URLSearchParams({ error: logoErrors[0] });
+
         return redirect(`${editPath}?${search}`, { headers });
       }
     } else if (formData.get("removeLogo") === "1") {
@@ -151,13 +164,18 @@ export async function action({ params, request }: Route.ActionArgs) {
 
     if (photoErrors.length > 0) {
       const search = new URLSearchParams({ error: photoErrors[0] });
+
       return redirect(`${editPath}?${search}`, { headers });
     }
 
     const profileSlug = updated.slug ?? params.slug;
+
     return redirect(localizePath(locale, `/organizations/${profileSlug}`), { headers });
   } catch (err) {
-    if (err instanceof Response) throw err;
+    if (err instanceof Response) {
+      throw err;
+    }
+
     return data(
       {
         errors: { form: translate(locale, "Could not save changes. Please try again.") },
@@ -170,6 +188,7 @@ export async function action({ params, request }: Route.ActionArgs) {
 
 export default function OrganizationEditRoute({ actionData, loaderData }: Route.ComponentProps) {
   const cancelPath = `/organizations/${loaderData.submission.slug ?? ""}`;
+
   return (
     <CuratorEditForm
       canEditModeration={loaderData.curatorAccess}

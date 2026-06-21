@@ -14,6 +14,7 @@ type TKey = keyof typeof en;
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
+
   return [
     { title: translate(locale, "About - Kintra") },
     {
@@ -47,8 +48,8 @@ export default function About() {
           <h1 className={styles.title}>{t("About Kintrae")}</h1>
         </header>
         <div className={styles.body}>
-          {paragraphs.map((para, i) => (
-            <p key={i} className={styles.para}>
+          {paragraphs.map((para) => (
+            <p key={para} className={styles.para}>
               {t(para)}
             </p>
           ))}

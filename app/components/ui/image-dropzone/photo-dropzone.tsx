@@ -65,6 +65,7 @@ export function PhotoDropzone({ existingPhotos }: { existingPhotos: SubmissionPh
       const additions = accepted.map<PhotoItem>((file) => {
         const previewUrl = URL.createObjectURL(file);
         objectUrls.current.add(previewUrl);
+
         return {
           file,
           kind: "new",
@@ -87,7 +88,9 @@ export function PhotoDropzone({ existingPhotos }: { existingPhotos: SubmissionPh
   );
 
   useEffect(() => {
-    if (!inputRef.current || typeof DataTransfer === "undefined") return;
+    if (!inputRef.current || typeof DataTransfer === "undefined") {
+      return;
+    }
     const transfer = new DataTransfer();
     newItems.forEach((item) => transfer.items.add(item.file));
     try {
@@ -116,12 +119,15 @@ export function PhotoDropzone({ existingPhotos }: { existingPhotos: SubmissionPh
   const tokens = newItems.map((item) => item.token);
 
   const handleDragEnd = ({ active, over }: DragEndEvent) => {
-    if (!over || active.id === over.id) return;
+    if (!over || active.id === over.id) {
+      return;
+    }
     setItems((current) => {
       const oldIndex = current.findIndex((item) => itemKey(item) === active.id);
       const newIndex = current.findIndex((item) => itemKey(item) === over.id);
       const reordered = arrayMove(current, oldIndex, newIndex);
       setAnnouncement(t("Photo order updated."));
+
       return reordered;
     });
   };
@@ -129,11 +135,16 @@ export function PhotoDropzone({ existingPhotos }: { existingPhotos: SubmissionPh
   const removeItem = (key: string) => {
     setItems((current) => {
       const item = current.find((candidate) => itemKey(candidate) === key);
+
       if (item?.kind === "new") {
         URL.revokeObjectURL(item.previewUrl);
         objectUrls.current.delete(item.previewUrl);
       }
-      if (item) setAnnouncement(t("Removed {{name}}", { name: item.name }));
+
+      if (item) {
+        setAnnouncement(t("Removed {{name}}", { name: item.name }));
+      }
+
       return current.filter((candidate) => itemKey(candidate) !== key);
     });
     setError("");
@@ -188,11 +199,11 @@ export function PhotoDropzone({ existingPhotos }: { existingPhotos: SubmissionPh
       <p className={styles.hint}>
         {t("JPEG, PNG or WebP up to 500 KB each. Drag photos to reorder them.")}
       </p>
-      {error && (
+      {error ? (
         <p className={styles.error} role="alert">
           {t(error as TKey)}
         </p>
-      )}
+      ) : null}
       <p className={styles.visuallyHidden} aria-live="polite">
         {announcement}
       </p>

@@ -1,3 +1,7 @@
+import type en from "~/locales/en";
+
+type TranslationKey = keyof typeof en;
+
 export type CategoryKey =
   | "food"
   | "culture"
@@ -36,7 +40,7 @@ export type TagKey =
 
 export type Category = {
   key: CategoryKey;
-  label: keyof typeof import("~/locales/en").default;
+  label: TranslationKey;
   tone: string;
   text: string;
 };

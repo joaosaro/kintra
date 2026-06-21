@@ -5,6 +5,7 @@ type Row = Record<string, unknown>;
 
 function mapClaim(row: Row): OrganizationClaim {
   const organization = row.organizations as Row | null;
+
   return {
     claimantEmail: row.claimant_email ? String(row.claimant_email) : undefined,
     createdAt: String(row.created_at),
@@ -40,7 +41,10 @@ export async function createOrganizationClaim(
     role_title: values.roleTitle,
     verification_note: values.verificationNote,
   });
-  if (error) throw error;
+
+  if (error) {
+    throw error;
+  }
 }
 
 export async function listManagedOrganizations(supabase: SupabaseClient, userId: string) {
@@ -50,7 +54,11 @@ export async function listManagedOrganizations(supabase: SupabaseClient, userId:
     .eq("owner_user_id", userId)
     .eq("status", "approved")
     .order("name");
-  if (error) throw new Error("Unable to load managed organizations.");
+
+  if (error) {
+    throw new Error("Unable to load managed organizations.");
+  }
+
   return ((data ?? []) as Row[]).map(
     (row): ManagedOrganization => ({
       id: String(row.id),
@@ -67,7 +75,11 @@ export async function listOwnOrganizationClaims(supabase: SupabaseClient, userId
     .select("*, organizations(name, slug)")
     .eq("claimant_user_id", userId)
     .order("created_at", { ascending: false });
-  if (error) throw new Error("Unable to load organization claims.");
+
+  if (error) {
+    throw new Error("Unable to load organization claims.");
+  }
+
   return ((data ?? []) as Row[]).map(mapClaim);
 }
 
@@ -77,7 +89,11 @@ export async function listPendingOrganizationClaims(supabase: SupabaseClient) {
     .select("*, organizations(name, slug)")
     .in("status", ["pending", "needs_information"])
     .order("created_at");
-  if (error) throw new Error("Unable to load ownership claims.");
+
+  if (error) {
+    throw new Error("Unable to load ownership claims.");
+  }
+
   return ((data ?? []) as Row[]).map(mapClaim);
 }
 
@@ -92,7 +108,10 @@ export async function reviewOrganizationClaim(
     decision,
     reviewer_note: reviewNote,
   });
-  if (error) throw error;
+
+  if (error) {
+    throw error;
+  }
 }
 
 export async function relinquishOrganizationOwnership(
@@ -102,5 +121,8 @@ export async function relinquishOrganizationOwnership(
   const { error } = await supabase.rpc("relinquish_organization_ownership", {
     org_id: organizationId,
   });
-  if (error) throw error;
+
+  if (error) {
+    throw error;
+  }
 }

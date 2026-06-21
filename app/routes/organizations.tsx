@@ -21,6 +21,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     listManagedOrganizations(supabase, user.id),
     listOwnOrganizationClaims(supabase, user.id),
   ]);
+
   return data({ claims, organizations }, { headers });
 }
 
@@ -28,9 +29,11 @@ export async function action({ params, request }: Route.ActionArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
   const { headers, supabase } = await requireUser(request, localizePath(locale, "/organizations"));
   const formData = await request.formData();
+
   if (formData.get("intent") === "relinquish") {
     await relinquishOrganizationOwnership(supabase, String(formData.get("organizationId") ?? ""));
   }
+
   return redirect(localizePath(locale, "/organizations"), { headers });
 }
 

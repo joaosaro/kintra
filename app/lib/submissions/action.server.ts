@@ -41,6 +41,7 @@ export async function handleSubmissionAction({
   if (orderedPhotos.error) {
     errors.form = orderedPhotos.error;
   }
+
   if (Object.keys(errors).length > 0 || !orderedPhotos.data) {
     return data({ errors, values }, { headers, status: 400 });
   }
@@ -57,6 +58,7 @@ export async function handleSubmissionAction({
   }
 
   const logoFile = getLogoFile(formData);
+
   if (logoFile) {
     const logoErrors = await uploadOrganizationLogo(
       supabase,
@@ -65,8 +67,10 @@ export async function handleSubmissionAction({
       logoFile,
       submission.logo,
     );
+
     if (logoErrors.length > 0) {
       const search = new URLSearchParams({ error: logoErrors[0] });
+
       return redirect(`${localizePath(locale, `/submissions/${submission.id}/edit`)}?${search}`, {
         headers,
       });
@@ -86,6 +90,7 @@ export async function handleSubmissionAction({
 
   if (photoErrors.length > 0) {
     const search = new URLSearchParams({ error: photoErrors[0] });
+
     return redirect(`${localizePath(locale, `/submissions/${submission.id}/edit`)}?${search}`, {
       headers,
     });

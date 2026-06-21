@@ -42,20 +42,20 @@ export function SubmissionCard({
             <span>{category?.label ?? submission.category ?? "No category"}</span>
             <span>·</span>
             <span>{submission.city}</span>
-            {submission.neighborhood && (
+            {submission.neighborhood ? (
               <>
                 <span>·</span>
                 <span>{submission.neighborhood}</span>
               </>
-            )}
+            ) : null}
             <span>·</span>
             <span>Submitted {submittedAt}</span>
-            {submission.slug && (
+            {submission.slug ? (
               <>
                 <span>·</span>
                 <span className={styles.slug}>/{submission.slug}</span>
               </>
-            )}
+            ) : null}
           </div>
         </div>
         <div className={styles.actions}>

@@ -22,7 +22,9 @@ export function LocationFilterChip({
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (open) searchInputRef.current?.focus();
+    if (open) {
+      searchInputRef.current?.focus();
+    }
   }, [open]);
 
   const close = () => {
@@ -42,6 +44,7 @@ export function LocationFilterChip({
         ),
       ].sort();
     }
+
     return acc;
   }, {});
 
@@ -81,7 +84,7 @@ export function LocationFilterChip({
         {label}
         {isNeighborhood ? " ×" : " ▾"}
       </button>
-      {open && (
+      {open ? (
         <>
           <button
             aria-label={t("Close")}
@@ -133,7 +136,7 @@ export function LocationFilterChip({
             </div>
           </div>
         </>
-      )}
+      ) : null}
     </div>
   );
 }

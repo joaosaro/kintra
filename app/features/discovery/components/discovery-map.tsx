@@ -42,17 +42,17 @@ export function DiscoveryMap({
           {t("Loading map...")}
         </p>
       )}
-      {error && (
+      {error ? (
         <p className={styles.error} role="alert">
           {t("Map details could not be loaded.")}
         </p>
-      )}
-      {!compact && selectedOrganization && (
+      ) : null}
+      {!compact && selectedOrganization ? (
         <OrganizationPreview
           organization={selectedOrganization}
           onClose={onCloseSelection ?? (() => undefined)}
         />
-      )}
+      ) : null}
     </section>
   );
 }

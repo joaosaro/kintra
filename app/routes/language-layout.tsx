@@ -6,7 +6,11 @@ import type { Route } from "./+types/language-layout";
 
 export function loader({ params }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language);
-  if (!locale) throw new Response("Not found", { status: 404 });
+
+  if (!locale) {
+    throw new Response("Not found", { status: 404 });
+  }
+
   return { locale };
 }
 

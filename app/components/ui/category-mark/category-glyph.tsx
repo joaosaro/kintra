@@ -63,5 +63,6 @@ export function CategoryGlyph({ category }: { category: CategoryKey }) {
       </>
     ),
   };
+
   return <svg {...common}>{shapes[category]}</svg>;
 }

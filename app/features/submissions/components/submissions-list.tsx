@@ -16,6 +16,7 @@ export function SubmissionsList({ submissions }: { submissions: SubmissionRecord
   const { t } = useTranslation();
   const locale = useLocale();
   const localizedPath = useLocalizedPath();
+
   return (
     <div className={styles.page}>
       <SiteHeader mode="profile" />

@@ -19,6 +19,7 @@ const errorMessages = {
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
+
   return [
     { title: translate(locale, "Sign in - Kintra") },
     {
@@ -37,9 +38,12 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (user) return redirect(next, { headers });
+  if (user) {
+    return redirect(next, { headers });
+  }
 
   const errorCode = requestUrl.searchParams.get("error") ?? "";
+
   return data(
     {
       errorMessage:
@@ -72,11 +76,11 @@ export default function Login({ loaderData }: Route.ComponentProps) {
           <p className={styles.description}>
             {t("Use your Google account to save organizations and take part in local communities.")}
           </p>
-          {loaderData.errorMessage && (
+          {loaderData.errorMessage ? (
             <p className={styles.error} role="alert">
               {loaderData.errorMessage}
             </p>
-          )}
+          ) : null}
           <a className={styles.google} href={`/auth/google?${search.toString()}`}>
             <span className={styles.googleMark} aria-hidden="true">
               G

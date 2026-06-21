@@ -16,6 +16,7 @@ export function ClaimOrganizationPage({
 }) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
+
   return (
     <div className={styles.page}>
       <SiteHeader mode="profile" />
@@ -29,7 +30,7 @@ export function ClaimOrganizationPage({
             )}
           </p>
         </header>
-        {error && <Alert tone="error">{error}</Alert>}
+        {error ? <Alert tone="error">{error}</Alert> : null}
         <Form className={styles.form} method="post">
           <label className={styles.field}>
             <strong>{t("Your relationship to the organization")}</strong>

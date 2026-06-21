@@ -91,7 +91,9 @@ export async function listAdminRoleAudit(supabase: SupabaseClient, limit = 12) {
   }
 
   return ((data ?? []) as RpcAuditRow[]).flatMap((row): AdminRoleAuditEntry[] => {
-    if (!isAppRole(row.previous_role) || !isAppRole(row.new_role)) return [];
+    if (!isAppRole(row.previous_role) || !isAppRole(row.new_role)) {
+      return [];
+    }
 
     return [
       {

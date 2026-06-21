@@ -21,11 +21,28 @@ type PhotonFeature = {
 function formatSuggestion(f: PhotonFeature): string {
   const p = f.properties;
   const parts: string[] = [];
-  if (p.name && p.name !== p.street) parts.push(p.name);
-  if (p.street) parts.push(p.housenumber ? `${p.street} ${p.housenumber}` : p.street);
-  if (p.city || p.district) parts.push((p.city ?? p.district)!);
-  if (p.country) parts.push(p.country);
+
+  if (p.name && p.name !== p.street) {
+    parts.push(p.name);
+  }
+
+  if (p.street) {
+    parts.push(p.housenumber ? `${p.street} ${p.housenumber}` : p.street);
+  }
+
+  if (p.city || p.district) {
+    parts.push((p.city ?? p.district)!);
+  }
+
+  if (p.country) {
+    parts.push(p.country);
+  }
+
   return parts.filter(Boolean).join(", ");
+}
+
+function getSuggestionKey(feature: PhotonFeature): string {
+  return `${feature.geometry.coordinates.join(",")}-${formatSuggestion(feature)}`;
 }
 
 export function AddressAutocomplete({
@@ -48,10 +65,14 @@ export function AddressAutocomplete({
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const search = (query: string) => {
-    if (timerRef.current) clearTimeout(timerRef.current);
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+    }
+
     if (query.trim().length < 3) {
       setSuggestions([]);
       setOpen(false);
+
       return;
     }
     timerRef.current = setTimeout(async () => {
@@ -93,10 +114,10 @@ export function AddressAutocomplete({
             }}
             onBlur={() => setTimeout(() => setOpen(false), 150)}
           />
-          {open && suggestions.length > 0 && (
+          {open && suggestions.length > 0 ? (
             <ul className={styles.comboboxDropdown} role="listbox">
-              {suggestions.map((f, i) => (
-                <li key={i} role="option" aria-selected={false}>
+              {suggestions.map((f) => (
+                <li key={getSuggestionKey(f)} role="option" aria-selected={false}>
                   <button
                     type="button"
                     className={styles.comboboxOption}
@@ -107,7 +128,7 @@ export function AddressAutocomplete({
                 </li>
               ))}
             </ul>
-          )}
+          ) : null}
         </div>
       </Field>
       <div className={styles.coordinates}>
@@ -135,7 +156,7 @@ export function AddressAutocomplete({
       <Button type="button" onClick={() => setShowMap((v) => !v)}>
         {showMap ? "Hide map" : "Pick on map"}
       </Button>
-      {showMap && (
+      {showMap ? (
         <>
           <p className={styles.mapHint}>Click or drag the marker to set the location.</p>
           <LocationPickerMap
@@ -147,7 +168,7 @@ export function AddressAutocomplete({
             }}
           />
         </>
-      )}
+      ) : null}
     </>
   );
 }

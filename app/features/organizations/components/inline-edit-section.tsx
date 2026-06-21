@@ -25,11 +25,14 @@ export function InlineEditSection({
   const isSubmitting = fetcher.state !== "idle";
 
   useEffect(() => {
-    if (!fetcher.data?.ok) return;
+    if (!fetcher.data?.ok) {
+      return;
+    }
 
     const timeoutId = window.setTimeout(() => {
       setIsEditing(false);
     }, 0);
+
     return () => window.clearTimeout(timeoutId);
   }, [fetcher.data]);
 
@@ -56,7 +59,9 @@ export function InlineEditSection({
         </button>
       </div>
       <div className={styles.inlineFields}>{children}</div>
-      {fetcher.data?.error && <p className={styles.inlineError}>{t("Could not save changes.")}</p>}
+      {fetcher.data?.error ? (
+        <p className={styles.inlineError}>{t("Could not save changes.")}</p>
+      ) : null}
       <div className={styles.inlineActions}>
         <button type="submit" disabled={isSubmitting}>
           {isSubmitting ? t("Saving...") : t("Save changes")}

@@ -20,6 +20,7 @@ export function OrganizationPreview({
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   const category = getCategory(organization.primaryCategory);
+
   return (
     <article className={styles.preview}>
       <button
@@ -54,11 +55,11 @@ export function OrganizationPreview({
           {organization.neighborhood}, {organization.city}
         </p>
         <p>{organization.shortDescription}</p>
-        {organization.distanceLabel && (
+        {organization.distanceLabel ? (
           <p className={styles.status}>
             {t("{{distance}} from the city center", { distance: organization.distanceLabel })}
           </p>
-        )}
+        ) : null}
         <div className={styles.actions}>
           <Link
             className={styles.primary}

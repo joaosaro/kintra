@@ -8,6 +8,7 @@ import type { Route } from "./+types/home";
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
+
   return [
     { title: translate(locale, "Kintra - Local communities and initiatives") },
     {
@@ -29,6 +30,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     organizations,
   ] = await Promise.all([supabase.auth.getUser(), listOrganizations(supabase)]);
   const savedSlugs = user ? await listSavedOrganizationSlugs(supabase, user.id) : [];
+
   return {
     locale: normalizeLocale(params.language) ?? "pt",
     organizations,

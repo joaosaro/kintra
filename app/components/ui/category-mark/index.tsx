@@ -8,6 +8,7 @@ import type { CategoryKey } from "~/lib/organizations/types";
 
 export function CategoryMark({ category, label }: { category: CategoryKey; label?: string }) {
   const color = getCategory(category);
+
   return (
     <span
       className={mark}

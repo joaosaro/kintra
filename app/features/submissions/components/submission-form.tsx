@@ -79,6 +79,7 @@ export function SubmissionForm({
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   const [selectedCity, setSelectedCity] = useState(values.city ?? "Lisbon");
+
   return (
     <div className={styles.page}>
       <SiteHeader mode="profile" />
@@ -94,7 +95,7 @@ export function SubmissionForm({
         </header>
 
         <Form method="post" encType="multipart/form-data" className={styles.form}>
-          {errors.form && <Alert tone="error">{t(errors.form as TKey)}</Alert>}
+          {errors.form ? <Alert tone="error">{t(errors.form as TKey)}</Alert> : null}
 
           <section className={styles.section}>
             <div className={styles.sectionHeading}>

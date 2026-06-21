@@ -1,3 +1,5 @@
+import type en from "./en";
+
 const pt = {
   About: "Sobre",
   "About - Kintra": "Sobre - Kintra",
@@ -482,6 +484,6 @@ const pt = {
   "You do not manage an organization yet.": "Ainda não geres nenhuma organização.",
   "You have not submitted any ownership claims.": "Ainda não submeteste pedidos de propriedade.",
   "Your relationship to the organization": "A tua relação com a organização",
-} satisfies Record<keyof typeof import("./en").default, string>;
+} satisfies Record<keyof typeof en, string>;
 
 export default pt;

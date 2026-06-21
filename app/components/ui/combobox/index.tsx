@@ -146,10 +146,11 @@ export function Combobox({
           role="combobox"
           value={input}
         />
-        {open && !disabled && (
+        {open && !disabled ? (
           <ul className={styles.list} id={listId} role="listbox">
             {visibleOptions.map((option, index) => {
               const isCustom = canCreate && index === visibleOptions.length - 1;
+
               return (
                 <li
                   aria-selected={false}
@@ -166,16 +167,16 @@ export function Combobox({
                     type="button"
                   >
                     {option.label}
-                    {option.description && (
+                    {option.description ? (
                       <span className={styles.optionDescription}>{option.description}</span>
-                    )}
+                    ) : null}
                   </button>
                 </li>
               );
             })}
             {visibleOptions.length === 0 && <li className={styles.empty}>{emptyLabel}</li>}
           </ul>
-        )}
+        ) : null}
       </div>
     </div>
   );

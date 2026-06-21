@@ -1,6 +1,7 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 
 import { zIndex } from "~/styles/z-index";
+
 export const section = style({
   position: "relative",
   minWidth: 0,

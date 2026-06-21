@@ -109,6 +109,7 @@ function withoutEntranceCriteria<T extends { entrance_criteria?: unknown }>(
 ): Omit<T, "entrance_criteria"> {
   const legacyPayload = { ...payload };
   delete legacyPayload.entrance_criteria;
+
   return legacyPayload;
 }
 
@@ -174,7 +175,9 @@ export async function getSubmissionLogo(
   logo: SubmissionLogo | null,
   withSignedUrl = false,
 ) {
-  if (!logo || !withSignedUrl) return logo;
+  if (!logo || !withSignedUrl) {
+    return logo;
+  }
 
   const { data, error } = await supabase.storage
     .from("submission-photos")
@@ -245,7 +248,10 @@ export async function listSubmissions(supabase: SupabaseClient, userId: string) 
     error = fallback.error;
   }
 
-  if (error) throw new Error("Unable to load submissions.");
+  if (error) {
+    throw new Error("Unable to load submissions.");
+  }
+
   return (data ?? []).map((row) => mapSubmission(row));
 }
 
@@ -275,7 +281,10 @@ export async function getSubmission(supabase: SupabaseClient, userId: string, id
     error = fallback.error;
   }
 
-  if (error) throw new Error("Unable to load submission.");
+  if (error) {
+    throw new Error("Unable to load submission.");
+  }
+
   return data ? mapSubmission(data) : null;
 }
 
@@ -290,9 +299,14 @@ export async function getSubmissionPhotos(
     .eq("organization_id", organizationId)
     .order("sort_order");
 
-  if (error) throw new Error("Unable to load submission photos.");
+  if (error) {
+    throw new Error("Unable to load submission photos.");
+  }
   const photos = (data ?? []).map((row) => mapPhoto(row));
-  if (!withSignedUrls || photos.length === 0) return photos;
+
+  if (!withSignedUrls || photos.length === 0) {
+    return photos;
+  }
 
   const { data: signed, error: signedError } = await supabase.storage
     .from("submission-photos")
@@ -301,7 +315,10 @@ export async function getSubmissionPhotos(
       60 * 15,
     );
 
-  if (signedError) throw new Error("Unable to load submission photos.");
+  if (signedError) {
+    throw new Error("Unable to load submission photos.");
+  }
+
   return photos.map((photo, index) => ({
     ...photo,
     signedUrl: signed[index]?.signedUrl ?? undefined,
@@ -343,7 +360,10 @@ export async function createSubmission(
     error = fallback.error;
   }
 
-  if (error || !data) throw new Error("Unable to create submission.");
+  if (error || !data) {
+    throw new Error("Unable to create submission.");
+  }
+
   return mapSubmission(data);
 }
 
@@ -384,8 +404,14 @@ export async function updateSubmission(
     error = fallback.error;
   }
 
-  if (error) throw new Error("Unable to update submission.");
-  if (!data) return null;
+  if (error) {
+    throw new Error("Unable to update submission.");
+  }
+
+  if (!data) {
+    return null;
+  }
+
   return mapSubmission(data);
 }
 
@@ -415,7 +441,10 @@ export async function getCuratorSubmission(supabase: SupabaseClient, id: string)
     error = fallback.error;
   }
 
-  if (error) throw new Error("Unable to load submission.");
+  if (error) {
+    throw new Error("Unable to load submission.");
+  }
+
   return data ? mapSubmission(data) : null;
 }
 
@@ -463,8 +492,14 @@ export async function updateCuratorOrganization(
     error = fallback.error;
   }
 
-  if (error) throw new Error("Unable to save changes.");
-  if (!data) return null;
+  if (error) {
+    throw new Error("Unable to save changes.");
+  }
+
+  if (!data) {
+    return null;
+  }
+
   return mapSubmission(data);
 }
 
@@ -481,7 +516,11 @@ export async function updateOwnedOrganization(
     .eq("status", "approved")
     .select(submissionFields)
     .maybeSingle();
-  if (error) throw new Error("Unable to save changes.");
+
+  if (error) {
+    throw new Error("Unable to save changes.");
+  }
+
   return data ? mapSubmission(data as DatabaseRow) : null;
 }
 
@@ -511,7 +550,10 @@ export async function getApprovedOrganizationBySlug(supabase: SupabaseClient, sl
     error = fallback.error;
   }
 
-  if (error) throw new Error("Unable to load organization.");
+  if (error) {
+    throw new Error("Unable to load organization.");
+  }
+
   return data ? mapSubmission(data) : null;
 }
 
@@ -539,7 +581,10 @@ export async function listPendingSubmissions(supabase: SupabaseClient) {
     error = fallback.error;
   }
 
-  if (error) throw new Error("Unable to load pending submissions.");
+  if (error) {
+    throw new Error("Unable to load pending submissions.");
+  }
+
   return (data ?? []).map(mapSubmission);
 }
 
@@ -548,7 +593,11 @@ export async function approveSubmission(supabase: SupabaseClient, id: string) {
     org_id: id,
   });
   const row = Array.isArray(data) ? data[0] : data;
-  if (error || !row) throw new Error("Unable to approve submission.");
+
+  if (error || !row) {
+    throw new Error("Unable to approve submission.");
+  }
+
   return mapSubmission(row);
 }
 
@@ -557,7 +606,11 @@ export async function rejectSubmission(supabase: SupabaseClient, id: string) {
     org_id: id,
   });
   const row = Array.isArray(data) ? data[0] : data;
-  if (error || !row) throw new Error("Unable to reject submission.");
+
+  if (error || !row) {
+    throw new Error("Unable to reject submission.");
+  }
+
   return mapSubmission(row);
 }
 
@@ -569,10 +622,14 @@ export async function uploadSubmissionPhotos(
   existingPhotos: SubmissionPhoto[],
 ) {
   const errors = validatePhotoFiles(files);
+
   if (existingPhotos.length + files.length > 2) {
     errors.unshift("A submission can have at most 2 photos.");
   }
-  if (errors.length > 0) return errors;
+
+  if (errors.length > 0) {
+    return errors;
+  }
 
   const usedSortOrders = new Set(existingPhotos.map((photo) => photo.sortOrder));
   const availableSortOrders = [0, 1].filter((sortOrder) => !usedSortOrders.has(sortOrder));
@@ -590,7 +647,9 @@ export async function uploadSubmissionPhotos(
         upsert: false,
       });
 
-    if (uploadError) return [`Could not upload ${file.name}.`];
+    if (uploadError) {
+      return [`Could not upload ${file.name}.`];
+    }
 
     const { error: metadataError } = await supabase.from("organization_photos").insert({
       byte_size: file.size,
@@ -605,6 +664,7 @@ export async function uploadSubmissionPhotos(
 
     if (metadataError) {
       await supabase.storage.from("submission-photos").remove([objectPath]);
+
       return [`Could not save ${file.name}.`];
     }
   }
@@ -651,35 +711,51 @@ export async function reconcileSubmissionPhotos(
     upload.filesByToken.size === 0 &&
     orderedExistingIds.length === existingPhotos.length &&
     orderedExistingIds.every((id, index) => id === existingPhotos[index]?.id);
-  if (isNoop) return [];
+
+  if (isNoop) {
+    return [];
+  }
 
   const orderedFiles = upload.order
     .filter((entry) => entry.kind === "new")
     .map((entry) => upload.filesByToken.get(entry.token))
     .filter((file): file is File => Boolean(file));
   const errors = validatePhotoFiles(orderedFiles);
+
   if (upload.order.length > 2 || orderedFiles.length !== upload.filesByToken.size) {
     errors.unshift("A submission can have at most 2 photos.");
   }
+
   if (upload.order.some((entry) => entry.kind === "existing" && !existingById.has(entry.id))) {
     return ["The photo selection is no longer valid."];
   }
-  if (errors.length > 0) return errors;
+
+  if (errors.length > 0) {
+    return errors;
+  }
 
   const storage = supabase.storage.from("submission-photos");
   const newPhotos = new Map<string, SubmissionPhoto>();
+
   for (const entry of upload.order) {
-    if (entry.kind !== "new") continue;
+    if (entry.kind !== "new") {
+      continue;
+    }
     const file = upload.filesByToken.get(entry.token);
-    if (!file) return ["The selected photo files do not match."];
+
+    if (!file) {
+      return ["The selected photo files do not match."];
+    }
     const id = crypto.randomUUID();
     const objectPath = `${userId}/${organizationId}/${id}.${photoExtension(file.type)}`;
     const { error } = await storage.upload(objectPath, await file.arrayBuffer(), {
       contentType: file.type,
       upsert: false,
     });
+
     if (error) {
       await storage.remove([...newPhotos.values()].map((photo) => photo.objectPath));
+
       return [`Could not upload ${file.name}.`];
     }
     newPhotos.set(entry.token, {
@@ -695,12 +771,18 @@ export async function reconcileSubmissionPhotos(
   const finalPhotos = upload.order.map((entry, sortOrder) => {
     const photo =
       entry.kind === "existing" ? existingById.get(entry.id) : newPhotos.get(entry.token);
-    if (!photo) throw new Error("Photo reconciliation invariant failed.");
+
+    if (!photo) {
+      throw new Error("Photo reconciliation invariant failed.");
+    }
+
     return { photo, sortOrder };
   });
   const uploadedPaths = [...newPhotos.values()].map((photo) => photo.objectPath);
   const cleanupUploads = async () => {
-    if (uploadedPaths.length > 0) await storage.remove(uploadedPaths);
+    if (uploadedPaths.length > 0) {
+      await storage.remove(uploadedPaths);
+    }
   };
 
   if (existingPhotos.length > 0) {
@@ -708,8 +790,10 @@ export async function reconcileSubmissionPhotos(
       .from("organization_photos")
       .delete()
       .eq("organization_id", organizationId);
+
     if (error) {
       await cleanupUploads();
+
       return ["Could not save photo order."];
     }
   }
@@ -722,6 +806,7 @@ export async function reconcileSubmissionPhotos(
           photoMetadata(photo, userId, organizationId, sortOrder),
         ),
       );
+
     if (error) {
       if (existingPhotos.length > 0) {
         await supabase
@@ -733,6 +818,7 @@ export async function reconcileSubmissionPhotos(
           );
       }
       await cleanupUploads();
+
       return ["Could not save photo order."];
     }
   }
@@ -743,8 +829,10 @@ export async function reconcileSubmissionPhotos(
   const removedPaths = existingPhotos
     .filter((photo) => !retainedIds.has(photo.id))
     .map((photo) => photo.objectPath);
+
   if (removedPaths.length > 0) {
     const { error } = await storage.remove(removedPaths);
+
     if (error) {
       console.error("Unable to remove organization photos.", error);
     }
@@ -761,7 +849,10 @@ export async function uploadOrganizationLogo(
   currentLogo: SubmissionLogo | null,
 ) {
   const errors = validateLogoFile(file);
-  if (errors.length > 0) return errors;
+
+  if (errors.length > 0) {
+    return errors;
+  }
 
   const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
   const objectPath = `${userId}/${organizationId}/logo/${crypto.randomUUID()}.${extension}`;
@@ -772,7 +863,9 @@ export async function uploadOrganizationLogo(
     upsert: false,
   });
 
-  if (uploadError) return [`Could not upload ${file.name}.`];
+  if (uploadError) {
+    return [`Could not upload ${file.name}.`];
+  }
 
   const { error: metadataError } = await supabase.rpc("set_organization_logo", {
     _logo_byte_size: file.size,
@@ -784,11 +877,13 @@ export async function uploadOrganizationLogo(
 
   if (metadataError) {
     await storage.remove([objectPath]);
+
     return [`Could not save ${file.name}.`];
   }
 
   if (currentLogo) {
     const { error: cleanupError } = await storage.remove([currentLogo.objectPath]);
+
     if (cleanupError) {
       console.error("Unable to remove replaced organization logo.", cleanupError);
     }
@@ -802,7 +897,9 @@ export async function removeOrganizationLogo(
   organizationId: string,
   currentLogo: SubmissionLogo | null,
 ) {
-  if (!currentLogo) return;
+  if (!currentLogo) {
+    return;
+  }
 
   const { error: metadataError } = await supabase.rpc("clear_organization_logo", {
     org_id: organizationId,
@@ -826,7 +923,9 @@ export async function removeSubmissionPhotos(
   organizationId: string,
   photoIds: string[],
 ) {
-  if (photoIds.length === 0) return;
+  if (photoIds.length === 0) {
+    return;
+  }
 
   const { data, error } = await supabase
     .from("organization_photos")
@@ -863,7 +962,10 @@ export async function deleteSubmission(supabase: SupabaseClient, userId: string,
   const submission = await getSubmission(supabase, userId, id);
   const photos = await getSubmissionPhotos(supabase, id);
   const paths = photos.map((photo) => photo.objectPath);
-  if (submission?.logo) paths.push(submission.logo.objectPath);
+
+  if (submission?.logo) {
+    paths.push(submission.logo.objectPath);
+  }
 
   if (paths.length > 0) {
     const { error: storageError } = await supabase.storage.from("submission-photos").remove(paths);

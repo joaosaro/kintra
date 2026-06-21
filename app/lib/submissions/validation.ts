@@ -54,13 +54,18 @@ type RawSubmissionForm = Record<
 
 function nullableText(value: string) {
   const normalized = value.trim();
+
   return normalized ? normalized : null;
 }
 
 function nullableNumber(value: string) {
   const normalized = value.trim();
-  if (!normalized) return null;
+
+  if (!normalized) {
+    return null;
+  }
   const number = Number(normalized);
+
   return Number.isFinite(number) ? number : Number.NaN;
 }
 
@@ -77,6 +82,7 @@ function nullableOrganizationType(value: string) {
 function isHttpUrl(value: string) {
   try {
     const url = new URL(value);
+
     return url.protocol === "http:" || url.protocol === "https:";
   } catch {
     return false;
@@ -124,6 +130,7 @@ export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormV
 
 export function submissionFormFromFormData(formData: FormData) {
   const value = (name: string) => String(formData.get(name) ?? "");
+
   return normalizeSubmissionForm({
     address: value("address"),
     categories: formData.getAll("categories").map(String),
@@ -160,6 +167,7 @@ export function validateSubmission(
     rawOrganizationType && !values.organizationType
       ? "Choose a valid entity type."
       : validateOrganizationType(values.organizationType);
+
   if (organizationTypeError) {
     errors.organizationType = organizationTypeError;
   }
@@ -167,18 +175,22 @@ export function validateSubmission(
   if (values.contactEmail && !isEmail(values.contactEmail)) {
     errors.contactEmail = "Enter a valid email address.";
   }
+
   if (values.websiteUrl && !isHttpUrl(values.websiteUrl)) {
     errors.websiteUrl = "Enter a website beginning with http:// or https://.";
   }
+
   if (values.sourceUrl && !isHttpUrl(values.sourceUrl)) {
     errors.sourceUrl = "Enter a source beginning with http:// or https://.";
   }
+
   if (
     values.latitude !== null &&
     (!Number.isFinite(values.latitude) || values.latitude < -90 || values.latitude > 90)
   ) {
     errors.latitude = "Latitude must be between -90 and 90.";
   }
+
   if (
     values.longitude !== null &&
     (!Number.isFinite(values.longitude) || values.longitude < -180 || values.longitude > 180)
@@ -197,7 +209,9 @@ export function validateSubmission(
   ];
 
   for (const [field, message] of required) {
-    if (!values[field]) errors[field] = message;
+    if (!values[field]) {
+      errors[field] = message;
+    }
   }
 
   if (!values.sourceUrl && !values.supportingNote) {
@@ -210,6 +224,7 @@ export function validateSubmission(
   ) {
     errors.location = "Exact locations require an address and coordinates.";
   }
+
   if (
     values.locationVisibility === "approximate" &&
     (values.latitude === null || values.longitude === null)
@@ -224,28 +239,35 @@ type PhotoLike = { name: string; size: number; type: string };
 
 export function validatePhotoFiles(files: PhotoLike[]) {
   const errors: string[] = [];
+
   if (files.length > MAX_SUBMISSION_PHOTOS) {
     errors.push("Choose no more than 2 photos.");
   }
+
   for (const file of files.slice(0, MAX_SUBMISSION_PHOTOS)) {
     if (!SUBMISSION_PHOTO_TYPES.includes(file.type as never)) {
       errors.push(`${file.name} must be a JPEG, PNG, or WebP image.`);
     }
+
     if (file.size > MAX_SUBMISSION_PHOTO_BYTES) {
       errors.push(`${file.name} must be 500 KB or smaller.`);
     }
   }
+
   return errors;
 }
 
 export function validateLogoFile(file: PhotoLike) {
   const errors: string[] = [];
+
   if (!ORGANIZATION_LOGO_TYPES.includes(file.type as never)) {
     errors.push(`${file.name} must be a JPEG, PNG, or WebP image.`);
   }
+
   if (file.size > MAX_ORGANIZATION_LOGO_BYTES) {
     errors.push(`${file.name} must be 100 KB or smaller.`);
   }
+
   return errors;
 }
 

@@ -41,16 +41,21 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
   const reviewCurrent = routePath === "/review";
   const localeSwitchPath = (nextLocale: "en" | "pt") => {
     const next = `${localizePath(nextLocale, routePath)}${location.search}`;
+
     return `/locale/${nextLocale}?next=${encodeURIComponent(next)}`;
   };
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen) {
+      return;
+    }
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
     };
     document.addEventListener("keydown", closeOnEscape);
 
@@ -203,7 +208,7 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
           {t("Menu")}
         </button>
       </header>
-      {menuOpen && (
+      {menuOpen ? (
         <div className={styles.mobileLayer}>
           <button
             className={styles.backdrop}
@@ -345,7 +350,7 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
             </div>
           </section>
         </div>
-      )}
+      ) : null}
     </>
   );
 }

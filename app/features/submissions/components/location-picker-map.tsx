@@ -31,9 +31,14 @@ export function LocationPickerMap({
     const center: [number, number] = hasCoords ? [parsedLng, parsedLat] : LISBON;
 
     async function mount() {
-      if (!containerRef.current) return;
+      if (!containerRef.current) {
+        return;
+      }
       const { Map, Marker } = await import("maplibre-gl");
-      if (cancelled || !containerRef.current) return;
+
+      if (cancelled || !containerRef.current) {
+        return;
+      }
 
       const map = new Map({
         attributionControl: { compact: true },
@@ -45,7 +50,9 @@ export function LocationPickerMap({
       mapRef.current = map;
 
       map.on("load", () => {
-        if (cancelled) return;
+        if (cancelled) {
+          return;
+        }
         const marker = new Marker({ color: MARKER_COLOR, draggable: true })
           .setLngLat(center)
           .addTo(map);
@@ -66,6 +73,7 @@ export function LocationPickerMap({
     }
 
     void mount();
+
     return () => {
       cancelled = true;
       markerRef.current?.remove();
@@ -77,7 +85,9 @@ export function LocationPickerMap({
   }, []);
 
   useEffect(() => {
-    if (!isLoaded || !hasCoords || !mapRef.current || !markerRef.current) return;
+    if (!isLoaded || !hasCoords || !mapRef.current || !markerRef.current) {
+      return;
+    }
     const center: [number, number] = [parsedLng, parsedLat];
     markerRef.current.setLngLat(center);
     mapRef.current.flyTo({ center, zoom: 15, duration: 600 });

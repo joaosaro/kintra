@@ -8,6 +8,7 @@ type TKey = keyof typeof en;
 
 export function ErrorText({ children }: { children?: string }) {
   const { t } = useTranslation();
+
   return children ? (
     <span className={styles.error} role="alert">
       {t(children as TKey)}

@@ -20,9 +20,13 @@ export type OrderedPhotoUploadResult =
   | { data: null; error: string };
 
 function parseJsonArray(value: FormDataEntryValue | null) {
-  if (typeof value !== "string") return null;
+  if (typeof value !== "string") {
+    return null;
+  }
+
   try {
     const parsed: unknown = JSON.parse(value);
+
     return Array.isArray(parsed) ? parsed : null;
   } catch {
     return null;
@@ -32,12 +36,15 @@ function parseJsonArray(value: FormDataEntryValue | null) {
 export function getOrderedPhotoUpload(formData: FormData): OrderedPhotoUploadResult {
   const rawOrder = parseJsonArray(formData.get("photoOrder"));
   const rawTokens = parseJsonArray(formData.get("photoTokens"));
+
   if (!rawOrder || !rawTokens) {
     return { data: null, error: "The photo selection could not be read." };
   }
+
   if (rawOrder.length > 3) {
     return { data: null, error: "A submission can have at most 2 photos." };
   }
+
   if (!rawTokens.every((token): token is string => typeof token === "string")) {
     return { data: null, error: "The photo selection could not be read." };
   }
@@ -45,10 +52,12 @@ export function getOrderedPhotoUpload(formData: FormData): OrderedPhotoUploadRes
   const order: PhotoOrderEntry[] = [];
   const existingIds = new Set<string>();
   const newTokens = new Set<string>();
+
   for (const entry of rawOrder) {
     if (typeof entry !== "object" || entry === null || !("kind" in entry)) {
       return { data: null, error: "The photo selection could not be read." };
     }
+
     if (entry.kind === "existing" && "id" in entry && typeof entry.id === "string" && entry.id) {
       if (existingIds.has(entry.id)) {
         return { data: null, error: "The photo selection contains duplicates." };
@@ -57,6 +66,7 @@ export function getOrderedPhotoUpload(formData: FormData): OrderedPhotoUploadRes
       order.push({ kind: "existing", id: entry.id });
       continue;
     }
+
     if (
       entry.kind === "new" &&
       "token" in entry &&
@@ -70,6 +80,7 @@ export function getOrderedPhotoUpload(formData: FormData): OrderedPhotoUploadRes
       order.push({ kind: "new", token: entry.token });
       continue;
     }
+
     return { data: null, error: "The photo selection could not be read." };
   }
 
@@ -82,6 +93,7 @@ export function getOrderedPhotoUpload(formData: FormData): OrderedPhotoUploadRes
   }
 
   const files = getPhotoFiles(formData);
+
   if (files.length !== rawTokens.length) {
     return { data: null, error: "The selected photo files do not match." };
   }
@@ -104,5 +116,6 @@ export function getPhotoFiles(formData: FormData) {
 
 export function getLogoFile(formData: FormData) {
   const file = formData.get("logo");
+
   return file && isUploadedFile(file) && file.size > 0 ? file : null;
 }

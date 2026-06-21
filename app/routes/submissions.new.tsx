@@ -9,6 +9,7 @@ import type { Route } from "./+types/submissions.new";
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
+
   return [
     {
       title: translate(locale, "Submit a community group or initiative - Kintra"),

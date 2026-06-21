@@ -29,8 +29,11 @@ const resources = {
 } as const;
 
 export function normalizeLocale(value: string | null | undefined): SupportedLocale | null {
-  if (!value) return null;
+  if (!value) {
+    return null;
+  }
   const [base] = value.trim().toLowerCase().split(/[-_]/);
+
   return supportedLocales.includes(base as SupportedLocale) ? (base as SupportedLocale) : null;
 }
 
@@ -41,25 +44,35 @@ export function localeFromPathname(pathname: string) {
 export function localizePath(locale: SupportedLocale, path: string) {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   const currentLocale = localeFromPathname(normalizedPath);
+
   if (currentLocale) {
     return normalizedPath.replace(/^\/[^/]+/, `/${locale}`);
   }
+
   return normalizedPath === "/" ? `/${locale}` : `/${locale}${normalizedPath}`;
 }
 
 export function unlocalizePath(path: string) {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+
   return localeFromPathname(normalizedPath)
     ? normalizedPath.replace(/^\/[^/]+/, "") || "/"
     : normalizedPath;
 }
 
 function localeFromAcceptLanguage(value: string | null) {
-  if (!value) return null;
+  if (!value) {
+    return null;
+  }
+
   for (const entry of value.split(",")) {
     const locale = normalizeLocale(entry.split(";")[0]);
-    if (locale) return locale;
+
+    if (locale) {
+      return locale;
+    }
   }
+
   return null;
 }
 
@@ -96,6 +109,7 @@ export function createI18n(locale: SupportedLocale) {
     returnEmptyString: false,
     supportedLngs: [...supportedLocales],
   });
+
   return instance;
 }
 

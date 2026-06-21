@@ -29,6 +29,7 @@ function fallbackCenter(organizations: OrganizationSummary[]): [number, number] 
       location: NonNullable<OrganizationSummary["location"]>;
     } => organization.location !== null,
   );
+
   return firstWithLocation
     ? [firstWithLocation.location.longitude, firstWithLocation.location.latitude]
     : [-9.1393, 38.7223];
@@ -74,11 +75,16 @@ export function useMapLibreMap({
     const markers = markersRef.current;
 
     async function mount() {
-      if (!mapElementRef.current || mapRef.current) return;
+      if (!mapElementRef.current || mapRef.current) {
+        return;
+      }
 
       try {
         const { Map, Marker } = await import("maplibre-gl");
-        if (disposed || !mapElementRef.current) return;
+
+        if (disposed || !mapElementRef.current) {
+          return;
+        }
 
         MarkerRef.current = Marker;
         const center = mapCenter ?? fallbackCenter(initialOrganizationsRef.current);
@@ -98,7 +104,9 @@ export function useMapLibreMap({
 
         map.once("load", () => {
           loaded = true;
-          if (!disposed) setIsReady(true);
+          if (!disposed) {
+            setIsReady(true);
+          }
         });
         map.once("error", () => {
           if (!disposed && !loaded) {
@@ -106,7 +114,9 @@ export function useMapLibreMap({
           }
         });
       } catch {
-        if (!disposed) setError("Map details could not be loaded.");
+        if (!disposed) {
+          setError("Map details could not be loaded.");
+        }
       }
     }
 
@@ -124,7 +134,9 @@ export function useMapLibreMap({
 
   // Marker sync — adds/removes markers when filtered organizations change.
   useEffect(() => {
-    if (!isReady || !mapRef.current || !MarkerRef.current) return;
+    if (!isReady || !mapRef.current || !MarkerRef.current) {
+      return;
+    }
 
     const Marker = MarkerRef.current;
     const map = mapRef.current;
@@ -151,7 +163,9 @@ export function useMapLibreMap({
         (o): o is typeof o & { location: NonNullable<typeof o.location> } => o.location !== null,
       )
       .forEach((organization) => {
-        if (markersRef.current.has(organization.slug)) return;
+        if (markersRef.current.has(organization.slug)) {
+          return;
+        }
 
         const category = getCategory(organization.primaryCategory);
         const element = document.createElement("button");
@@ -185,7 +199,9 @@ export function useMapLibreMap({
   }, [selectedSlug]);
 
   useEffect(() => {
-    if (!mapCenter || !mapRef.current) return;
+    if (!mapCenter || !mapRef.current) {
+      return;
+    }
     mapRef.current.flyTo({ center: mapCenter, zoom: mapZoom ?? 13, duration: 800 });
   }, [mapCenter, mapZoom]);
 

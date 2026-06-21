@@ -24,14 +24,18 @@ export function LogoDropzone({
   const [error, setError] = useState("");
 
   const clearLocalFile = () => {
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    if (previewUrl) {
+      URL.revokeObjectURL(previewUrl);
+    }
     setFile(null);
     setPreviewUrl(null);
   };
 
   useEffect(
     () => () => {
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+      }
     },
     [previewUrl],
   );
@@ -98,7 +102,7 @@ export function LogoDropzone({
           </span>
         )}
       </div>
-      {(file || (!removeExisting && existingLogo)) && (
+      {file || (!removeExisting && existingLogo) ? (
         <button
           type="button"
           className={styles.overlayAction}
@@ -106,7 +110,9 @@ export function LogoDropzone({
           onClick={(event) => {
             event.stopPropagation();
             clearLocalFile();
-            if (inputRef.current) inputRef.current.value = "";
+            if (inputRef.current) {
+              inputRef.current.value = "";
+            }
             setRemoveExisting(Boolean(existingLogo));
             setError("");
           }}
@@ -114,13 +120,13 @@ export function LogoDropzone({
           <Icon name="x" />
           {t("Remove logo")}
         </button>
-      )}
-      {removeExisting && <input type="hidden" name="removeLogo" value="1" />}
-      {error && (
+      ) : null}
+      {removeExisting ? <input type="hidden" name="removeLogo" value="1" /> : null}
+      {error ? (
         <p className={styles.error} role="alert">
           {t(error as TKey)}
         </p>
-      )}
+      ) : null}
     </div>
   );
 }

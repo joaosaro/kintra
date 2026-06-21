@@ -49,6 +49,7 @@ export function DiscoveryShell({
 
   const filtered = useMemo(() => {
     const normalized = query.trim().toLowerCase();
+
     return organizations.filter((organization) => {
       const locationMatches =
         organization.city === locationFilter.city &&
@@ -68,6 +69,7 @@ export function DiscoveryShell({
       ]
         .join(" ")
         .toLowerCase();
+
       return (
         locationMatches &&
         categoryMatches &&
@@ -104,7 +106,9 @@ export function DiscoveryShell({
 
   function handleSelect(slug: string) {
     setSelectedSlug(slug);
-    if (isMobileViewport) setView("map");
+    if (isMobileViewport) {
+      setView("map");
+    }
   }
 
   return (
@@ -140,7 +144,7 @@ export function DiscoveryShell({
             view === "list" ? `${styles.paneWrapper} ${styles.mobileHidden}` : styles.paneWrapper
           }
         >
-          {shouldMountMap && (
+          {shouldMountMap ? (
             <DiscoveryMap
               organizations={filtered}
               selectedOrganization={selected}
@@ -149,7 +153,7 @@ export function DiscoveryShell({
               mapCenter={cityConfig.center}
               mapZoom={cityConfig.zoom}
             />
-          )}
+          ) : null}
         </div>
       </div>
       <button

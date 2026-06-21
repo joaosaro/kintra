@@ -92,10 +92,10 @@ export function CuratorEditForm({
         </header>
 
         <Form method="post" encType="multipart/form-data" className={styles.form}>
-          {errors.form && <Alert tone="error">{errors.form}</Alert>}
+          {errors.form ? <Alert tone="error">{errors.form}</Alert> : null}
 
           {/* Curator fields */}
-          {canEditModeration && (
+          {canEditModeration ? (
             <section className={styles.section}>
               <h2 className={styles.sectionTitle}>{t("Publication settings")}</h2>
               <div className={styles.fields}>
@@ -138,7 +138,7 @@ export function CuratorEditForm({
                 </Field>
               </div>
             </section>
-          )}
+          ) : null}
 
           {/* Basic info */}
           <section className={styles.section}>
@@ -148,9 +148,9 @@ export function CuratorEditForm({
                 <Field label={t("Name")} error={errors.name}>
                   <TextInput type="text" name="name" defaultValue={submission.name} />
                 </Field>
-                {canManageMedia && (
+                {canManageMedia ? (
                   <LogoDropzone existingLogo={logo} organizationName={submission.name} />
-                )}
+                ) : null}
               </div>
               <Field label={t("Description")} error={errors.description}>
                 <TextArea name="description" rows={5} defaultValue={submission.description} />
@@ -297,7 +297,7 @@ export function CuratorEditForm({
           </section>
 
           {/* Political alignment */}
-          {canEditModeration && (
+          {canEditModeration ? (
             <section className={styles.section}>
               <h2 className={styles.sectionTitle}>{t("Political alignment disclosure")}</h2>
               <div className={styles.fields}>
@@ -328,15 +328,15 @@ export function CuratorEditForm({
                 </Field>
               </div>
             </section>
-          )}
+          ) : null}
 
           {/* Photos */}
-          {canManageMedia && (
+          {canManageMedia ? (
             <section className={styles.section}>
               <h2 className={styles.sectionTitle}>{t("Photos")}</h2>
               <PhotoDropzone existingPhotos={photos} />
             </section>
-          )}
+          ) : null}
 
           <div className={styles.actions}>
             <Button type="submit" variant="primary">

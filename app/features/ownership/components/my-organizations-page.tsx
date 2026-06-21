@@ -17,6 +17,7 @@ export function MyOrganizationsPage({
 }) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
+
   return (
     <div className={styles.page}>
       <SiteHeader mode="profile" />
@@ -84,7 +85,7 @@ export function MyOrganizationsPage({
                     <h3 className={styles.cardTitle}>{claim.organizationName}</h3>
                     <span className={styles.status}>{claim.status.replace("_", " ")}</span>
                   </div>
-                  {claim.reviewNote && <p className={styles.muted}>{claim.reviewNote}</p>}
+                  {claim.reviewNote ? <p className={styles.muted}>{claim.reviewNote}</p> : null}
                   <Link
                     className={styles.secondary}
                     to={localizedPath(`/organizations/${claim.organizationSlug}`)}
