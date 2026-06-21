@@ -123,8 +123,6 @@ export function CuratorEditForm({
         </header>
 
         <Form method="post" encType="multipart/form-data" className={styles.form}>
-          {errors.form ? <Alert tone="error">{errors.form}</Alert> : null}
-
           {/* Curator fields */}
           {canEditModeration ? (
             <section className={styles.section}>
@@ -447,6 +445,7 @@ export function CuratorEditForm({
               {cancelPath === "/review" ? t("Back to review") : t("Back to profile")}
             </Link>
           </div>
+          {errors.form ? <Alert tone="error">{errors.form}</Alert> : null}
         </Form>
       </main>
     </div>
