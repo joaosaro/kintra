@@ -92,6 +92,7 @@ export async function action({ params, request }: Route.ActionArgs) {
       publicPositionStatus,
       publicPositionTextPt,
       publicPositionTextEn,
+      { syncShortDescription: true },
     );
 
     if (!submission) {
@@ -145,7 +146,7 @@ export async function action({ params, request }: Route.ActionArgs) {
     return data(
       {
         errors: { form: translate(locale, "Could not save changes. Please try again.") },
-        values: undefined,
+        values,
       },
       { headers, status: 500 },
     );
@@ -153,6 +154,11 @@ export async function action({ params, request }: Route.ActionArgs) {
 }
 
 export default function CuratorEditSubmission({ actionData, loaderData }: Route.ComponentProps) {
+  const submission = {
+    ...loaderData.submission,
+    ...(actionData?.values ?? {}),
+  };
+
   return (
     <CuratorEditForm
       errors={{
@@ -161,7 +167,7 @@ export default function CuratorEditSubmission({ actionData, loaderData }: Route.
       }}
       logo={loaderData.logo}
       photos={loaderData.photos}
-      submission={loaderData.submission}
+      submission={submission}
     />
   );
 }

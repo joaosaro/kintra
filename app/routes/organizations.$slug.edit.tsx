@@ -181,7 +181,7 @@ export async function action({ params, request }: Route.ActionArgs) {
     return data(
       {
         errors: { form: translate(locale, "Could not save changes. Please try again.") },
-        values: undefined,
+        values,
       },
       { headers, status: 500 },
     );
@@ -190,6 +190,10 @@ export async function action({ params, request }: Route.ActionArgs) {
 
 export default function OrganizationEditRoute({ actionData, loaderData }: Route.ComponentProps) {
   const cancelPath = `/organizations/${loaderData.submission.slug ?? ""}`;
+  const submission = {
+    ...loaderData.submission,
+    ...(actionData?.values ?? {}),
+  };
 
   return (
     <CuratorEditForm
@@ -202,7 +206,7 @@ export default function OrganizationEditRoute({ actionData, loaderData }: Route.
       }}
       logo={loaderData.logo}
       photos={loaderData.photos}
-      submission={loaderData.submission}
+      submission={submission}
     />
   );
 }

@@ -47,6 +47,14 @@ const publicPositionStatusLabels: Record<PublicPositionStatus, TKey> = {
   official_alignment: "Official alignment",
 };
 
+function preferredLanguage(locale: "en" | "pt", hasPortuguese: boolean, hasEnglish: boolean) {
+  if (locale === "pt") {
+    return hasPortuguese || !hasEnglish ? "pt" : "en";
+  }
+
+  return hasEnglish || !hasPortuguese ? "en" : "pt";
+}
+
 export function CuratorEditForm({
   canEditModeration = true,
   canManageMedia = true,
@@ -80,16 +88,16 @@ export function CuratorEditForm({
   const publicPositionTextEn =
     submission.publicPositionTextEn ||
     (!submission.publicPositionTextPt ? submission.publicPositionText : null);
-  const portugueseHasContent = Boolean(descriptionPt || entranceCriteriaPt || publicPositionTextPt);
-  const englishHasContent = Boolean(descriptionEn || entranceCriteriaEn || publicPositionTextEn);
-  const defaultLanguage =
-    locale === "pt"
-      ? portugueseHasContent || !englishHasContent
-        ? "pt"
-        : "en"
-      : englishHasContent || !portugueseHasContent
-        ? "en"
-        : "pt";
+  const defaultContentLanguage = preferredLanguage(
+    locale,
+    Boolean(descriptionPt || entranceCriteriaPt),
+    Boolean(descriptionEn || entranceCriteriaEn),
+  );
+  const defaultPublicPositionLanguage = preferredLanguage(
+    locale,
+    Boolean(publicPositionTextPt),
+    Boolean(publicPositionTextEn),
+  );
 
   return (
     <div className={styles.page}>
@@ -176,7 +184,7 @@ export function CuratorEditForm({
                 ) : null}
               </div>
               <Tabs
-                defaultValue={defaultLanguage}
+                defaultValue={defaultContentLanguage}
                 keepMounted
                 label={t("Language")}
                 tabs={[
@@ -382,7 +390,7 @@ export function CuratorEditForm({
                   </div>
                 </Field>
                 <Tabs
-                  defaultValue={defaultLanguage}
+                  defaultValue={defaultPublicPositionLanguage}
                   keepMounted
                   label={t("Language")}
                   tabs={[

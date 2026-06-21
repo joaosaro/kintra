@@ -142,18 +142,36 @@ export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormV
 
 export function submissionFormFromFormData(formData: FormData) {
   const value = (name: string) => String(formData.get(name) ?? "");
+  const legacyDescription = value("description");
+  const legacyEntranceCriteria = value("entranceCriteria");
+  const hasDescriptionPt = formData.has("descriptionPt");
+  const hasDescriptionEn = formData.has("descriptionEn");
+  const hasEntranceCriteriaPt = formData.has("entranceCriteriaPt");
+  const hasEntranceCriteriaEn = formData.has("entranceCriteriaEn");
+  const descriptionPt = hasDescriptionPt ? value("descriptionPt") : "";
+  const descriptionEn = hasDescriptionEn
+    ? value("descriptionEn")
+    : !hasDescriptionPt
+      ? legacyDescription
+      : "";
+  const entranceCriteriaPt = hasEntranceCriteriaPt ? value("entranceCriteriaPt") : "";
+  const entranceCriteriaEn = hasEntranceCriteriaEn
+    ? value("entranceCriteriaEn")
+    : !hasEntranceCriteriaPt
+      ? legacyEntranceCriteria
+      : "";
 
   return normalizeSubmissionForm({
     address: value("address"),
     categories: formData.getAll("categories").map(String),
     city: value("city"),
     contactEmail: value("contactEmail"),
-    description: value("descriptionPt") || value("descriptionEn") || value("description"),
-    descriptionEn: value("descriptionEn"),
-    descriptionPt: value("descriptionPt") || value("description"),
-    entranceCriteria: value("entranceCriteria"),
-    entranceCriteriaEn: value("entranceCriteriaEn"),
-    entranceCriteriaPt: value("entranceCriteriaPt") || value("entranceCriteria"),
+    description: descriptionPt || descriptionEn || legacyDescription,
+    descriptionEn,
+    descriptionPt,
+    entranceCriteria: entranceCriteriaPt || entranceCriteriaEn || legacyEntranceCriteria,
+    entranceCriteriaEn,
+    entranceCriteriaPt,
     latitude: value("latitude"),
     locationVisibility: value("locationVisibility"),
     longitude: value("longitude"),

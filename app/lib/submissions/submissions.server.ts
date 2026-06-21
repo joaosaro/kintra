@@ -224,11 +224,14 @@ function mapPhoto(row: DatabaseRow): SubmissionPhoto {
   };
 }
 
-function toDatabaseValues(values: SubmissionFormValues) {
+function toDatabaseValues(
+  values: SubmissionFormValues,
+  { syncShortDescription = true }: { syncShortDescription?: boolean } = {},
+) {
   const description = values.descriptionPt || values.descriptionEn;
   const entranceCriteria = values.entranceCriteriaPt || values.entranceCriteriaEn;
 
-  return {
+  const payload = {
     address: values.address,
     primary_category: values.category,
     categories: values.categories,
@@ -248,12 +251,18 @@ function toDatabaseValues(values: SubmissionFormValues) {
     organization_legal_form: values.organizationLegalForm,
     organization_type: values.organizationType,
     source_url: values.sourceUrl,
-    short_description_en: values.descriptionEn || null,
-    short_description_pt: values.descriptionPt || null,
     submitter_relationship: values.submitterRelationship,
     supporting_note: values.supportingNote,
     website_url: values.websiteUrl,
   };
+
+  return syncShortDescription
+    ? {
+        ...payload,
+        short_description_en: values.descriptionEn || null,
+        short_description_pt: values.descriptionPt || null,
+      }
+    : payload;
 }
 
 export async function listSubmissions(supabase: SupabaseClient, userId: string) {
@@ -489,10 +498,11 @@ export async function updateCuratorOrganization(
   publicPositionStatus: PublicPositionStatus,
   publicPositionTextPt: string | null,
   publicPositionTextEn: string | null,
+  { syncShortDescription = false }: { syncShortDescription?: boolean } = {},
 ) {
   const publicPositionText = publicPositionTextPt || publicPositionTextEn;
   const payload = {
-    ...toDatabaseValues(values),
+    ...toDatabaseValues(values, { syncShortDescription }),
     slug: slug || null,
     acronym: acronym || null,
     public_position_status: publicPositionStatus,
@@ -544,7 +554,7 @@ export async function updateOwnedOrganization(
   id: string,
   values: SubmissionFormValues,
 ) {
-  const payload = toDatabaseValues(values);
+  const payload = toDatabaseValues(values, { syncShortDescription: false });
   const { data, error } = await supabase
     .from("organizations")
     .update(payload)
