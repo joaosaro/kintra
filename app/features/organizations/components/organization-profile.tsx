@@ -277,8 +277,8 @@ export function OrganizationProfile({
             </div>
           </div>
           <p className={styles.description}>
-            {organization.description}{" "}
-            <LanguageBadge locale={organization.descriptionFallbackLocale} />
+            {organization.shortDescription}{" "}
+            <LanguageBadge locale={organization.shortDescriptionFallbackLocale} />
           </p>
           <div className={styles.categoryList}>
             {organization.categories.map((item) => (
@@ -358,10 +358,7 @@ export function OrganizationProfile({
                 <h2 className={styles.heading}>{t("About")}</h2>
                 {canEditProfile ? <AboutEditor organization={organization} /> : null}
               </div>
-              <p className={styles.body}>
-                {organization.description}{" "}
-                <LanguageBadge locale={organization.descriptionFallbackLocale} />
-              </p>
+              <p className={styles.body}>{organization.description} </p>
               <div className={styles.tags}>
                 {organization.tags.map((tag) => (
                   <span key={tag}>{tag}</span>
@@ -384,8 +381,7 @@ export function OrganizationProfile({
                   ) : null}
                   {organization.entranceCriteria ? (
                     <Info icon="users" title={t("Entrance criteria")}>
-                      {organization.entranceCriteria}{" "}
-                      <LanguageBadge locale={organization.entranceCriteriaFallbackLocale} />
+                      {organization.entranceCriteria}
                     </Info>
                   ) : null}
                   <Info icon="world" title={t("Website")}>
@@ -415,10 +411,7 @@ export function OrganizationProfile({
                   {t(publicPositionStatusLabels[organization.publicPositionStatus])}
                 </p>
                 {organization.publicPositionText ? (
-                  <p className={styles.body}>
-                    {organization.publicPositionText}{" "}
-                    <LanguageBadge locale={organization.publicPositionTextFallbackLocale} />
-                  </p>
+                  <p className={styles.body}>{organization.publicPositionText}</p>
                 ) : null}
               </div>
             </section>

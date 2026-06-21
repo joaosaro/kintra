@@ -20,11 +20,10 @@ export type SubmissionFormValues = {
   city: string;
   contactEmail: string;
   description: string;
-  descriptionEn: string;
-  descriptionPt: string;
+  shortDescription: string;
+  shortDescriptionEn: string;
+  shortDescriptionPt: string;
   entranceCriteria: string | null;
-  entranceCriteriaEn: string | null;
-  entranceCriteriaPt: string | null;
   latitude: number | null;
   locationVisibility: LocationVisibility | null;
   longitude: number | null;
@@ -46,8 +45,6 @@ export type SubmissionRecord = SubmissionFormValues & {
   ownerUserId: string | null;
   publicPositionStatus: PublicPositionStatus;
   publicPositionText: string | null;
-  publicPositionTextEn: string | null;
-  publicPositionTextPt: string | null;
   slug: string | null;
   status: SubmissionStatus;
   submittedAt: string | null;

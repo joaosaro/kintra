@@ -33,20 +33,11 @@ export function PublicPositionEditor({ organization }: { organization: Organizat
           ))}
         </div>
       </Field>
-      <Field label={t("Explanation (Portuguese)")} hint={t("Optional")}>
+      <Field label={t("Explanation")} hint={t("Optional")}>
         <TextArea
-          name="publicPositionTextPt"
+          name="publicPositionText"
           rows={4}
-          defaultValue={organization.publicPositionTextPt ?? ""}
-          lang="pt"
-        />
-      </Field>
-      <Field label={t("Explanation (English)")} hint={t("Optional")}>
-        <TextArea
-          name="publicPositionTextEn"
-          rows={4}
-          defaultValue={organization.publicPositionTextEn ?? ""}
-          lang="en"
+          defaultValue={organization.publicPositionText ?? ""}
           placeholder={t(
             "Explain the reasoning for this classification. Include public evidence, dates, and links where available. If the alignment is inferred, make clear it is not an official position.",
           )}

@@ -38,11 +38,10 @@ const emptyValues: SubmissionFormValues = {
   city: "Lisbon",
   contactEmail: "",
   description: "",
-  descriptionEn: "",
-  descriptionPt: "",
+  shortDescription: "",
+  shortDescriptionEn: "",
+  shortDescriptionPt: "",
   entranceCriteria: null,
-  entranceCriteriaEn: null,
-  entranceCriteriaPt: null,
   latitude: null,
   locationVisibility: null,
   longitude: null,
@@ -160,43 +159,38 @@ export function SubmissionForm({
               </div>
               <div className={styles.localizedFields}>
                 <Field
-                  label={t("Description (Portuguese)")}
-                  error={errors.description ? t(errors.description as TKey) : undefined}
+                  label={`${t("Short description")} (Português)`}
+                  error={errors.shortDescription ? t(errors.shortDescription as TKey) : undefined}
                 >
                   <TextArea
-                    name="descriptionPt"
-                    rows={6}
-                    defaultValue={values.descriptionPt}
+                    name="shortDescriptionPt"
+                    rows={3}
+                    defaultValue={values.shortDescriptionPt}
                     lang="pt"
                   />
                 </Field>
-                <Field label={t("Description (English)")}>
+                <Field label={`${t("Short description")} (English)`}>
                   <TextArea
-                    name="descriptionEn"
-                    rows={6}
-                    defaultValue={values.descriptionEn}
+                    name="shortDescriptionEn"
+                    rows={3}
+                    defaultValue={values.shortDescriptionEn}
                     lang="en"
                   />
                 </Field>
               </div>
-              <div className={styles.localizedFields}>
-                <Field label={t("Entrance criteria (Portuguese)")} hint={t("Optional")}>
-                  <TextArea
-                    name="entranceCriteriaPt"
-                    rows={4}
-                    defaultValue={values.entranceCriteriaPt ?? ""}
-                    lang="pt"
-                  />
-                </Field>
-                <Field label={t("Entrance criteria (English)")} hint={t("Optional")}>
-                  <TextArea
-                    name="entranceCriteriaEn"
-                    rows={4}
-                    defaultValue={values.entranceCriteriaEn ?? ""}
-                    lang="en"
-                  />
-                </Field>
-              </div>
+              <Field
+                label={t("Description")}
+                error={errors.description ? t(errors.description as TKey) : undefined}
+              >
+                <TextArea name="description" rows={6} defaultValue={values.description} />
+              </Field>
+              <Field label={t("Entrance criteria")} hint={t("Optional")}>
+                <TextArea
+                  name="entranceCriteria"
+                  rows={4}
+                  defaultValue={values.entranceCriteria ?? ""}
+                />
+              </Field>
               <Field
                 label={t("Legal form")}
                 error={

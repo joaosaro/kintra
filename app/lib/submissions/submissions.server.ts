@@ -20,12 +20,11 @@ const submissionFields = `
   slug,
   acronym,
   name,
+  short_description,
+  short_description_pt,
+  short_description_en,
   description,
-  description_pt,
-  description_en,
   entrance_criteria,
-  entrance_criteria_pt,
-  entrance_criteria_en,
   primary_category,
   categories,
   city,
@@ -43,8 +42,6 @@ const submissionFields = `
   supporting_note,
   public_position_status,
   public_position_text,
-  public_position_text_pt,
-  public_position_text_en,
   logo_object_path,
   logo_original_name,
   logo_mime_type,
@@ -61,6 +58,7 @@ const legacySubmissionFields = `
   slug,
   acronym,
   name,
+  short_description,
   description,
   primary_category,
   categories,
@@ -113,17 +111,7 @@ function isMissingEntranceCriteriaColumn(error: unknown) {
 function withoutTranslatedColumns<T extends Record<string, unknown>>(payload: T) {
   const legacyPayload = { ...payload };
 
-  for (const key of [
-    "entrance_criteria",
-    "description_pt",
-    "description_en",
-    "short_description_pt",
-    "short_description_en",
-    "entrance_criteria_pt",
-    "entrance_criteria_en",
-    "public_position_text_pt",
-    "public_position_text_en",
-  ]) {
+  for (const key of ["entrance_criteria", "short_description_pt", "short_description_en"]) {
     delete legacyPayload[key];
   }
 
@@ -159,12 +147,13 @@ function mapSubmission(row: DatabaseRow): SubmissionRecord {
     city: String(row.city ?? "Lisbon"),
     contactEmail: String(row.contact_email ?? ""),
     createdAt: String(row.created_at),
-    description: String(row.description_pt || row.description_en || row.description || ""),
-    descriptionEn: String(row.description_en ?? ""),
-    descriptionPt: String(row.description_pt ?? ""),
+    description: String(row.description ?? ""),
+    shortDescription: String(
+      row.short_description_pt || row.short_description_en || row.short_description || "",
+    ),
+    shortDescriptionEn: String(row.short_description_en ?? ""),
+    shortDescriptionPt: String(row.short_description_pt ?? ""),
     entranceCriteria: row.entrance_criteria ? String(row.entrance_criteria) : null,
-    entranceCriteriaEn: row.entrance_criteria_en ? String(row.entrance_criteria_en) : null,
-    entranceCriteriaPt: row.entrance_criteria_pt ? String(row.entrance_criteria_pt) : null,
     id: String(row.id),
     latitude: row.latitude === null ? null : Number(row.latitude),
     locationVisibility: (row.location_visibility as SubmissionRecord["locationVisibility"]) ?? null,
@@ -186,8 +175,6 @@ function mapSubmission(row: DatabaseRow): SubmissionRecord {
     publicPositionStatus:
       (row.public_position_status as PublicPositionStatus | null) ?? "none_disclosed",
     publicPositionText: row.public_position_text ? String(row.public_position_text) : null,
-    publicPositionTextEn: row.public_position_text_en ? String(row.public_position_text_en) : null,
-    publicPositionTextPt: row.public_position_text_pt ? String(row.public_position_text_pt) : null,
     updatedAt: String(row.updated_at),
     websiteUrl: String(row.website_url ?? ""),
   };
@@ -224,25 +211,19 @@ function mapPhoto(row: DatabaseRow): SubmissionPhoto {
   };
 }
 
-function toDatabaseValues(
-  values: SubmissionFormValues,
-  { syncShortDescription = true }: { syncShortDescription?: boolean } = {},
-) {
-  const description = values.descriptionPt || values.descriptionEn;
-  const entranceCriteria = values.entranceCriteriaPt || values.entranceCriteriaEn;
-
+function toDatabaseValues(values: SubmissionFormValues) {
+  const shortDescription = values.shortDescriptionPt || values.shortDescriptionEn;
   const payload = {
     address: values.address,
     primary_category: values.category,
     categories: values.categories,
     city: values.city,
     contact_email: values.contactEmail,
-    description,
-    description_en: values.descriptionEn || null,
-    description_pt: values.descriptionPt || null,
-    entrance_criteria: entranceCriteria,
-    entrance_criteria_en: values.entranceCriteriaEn,
-    entrance_criteria_pt: values.entranceCriteriaPt,
+    description: values.description,
+    short_description: shortDescription,
+    short_description_en: values.shortDescriptionEn || null,
+    short_description_pt: values.shortDescriptionPt || null,
+    entrance_criteria: values.entranceCriteria,
     latitude: values.latitude,
     location_visibility: values.locationVisibility,
     longitude: values.longitude,
@@ -256,13 +237,7 @@ function toDatabaseValues(
     website_url: values.websiteUrl,
   };
 
-  return syncShortDescription
-    ? {
-        ...payload,
-        short_description_en: values.descriptionEn || null,
-        short_description_pt: values.descriptionPt || null,
-      }
-    : payload;
+  return payload;
 }
 
 export async function listSubmissions(supabase: SupabaseClient, userId: string) {
@@ -496,19 +471,14 @@ export async function updateCuratorOrganization(
   slug: string | null,
   acronym: string | null,
   publicPositionStatus: PublicPositionStatus,
-  publicPositionTextPt: string | null,
-  publicPositionTextEn: string | null,
-  { syncShortDescription = false }: { syncShortDescription?: boolean } = {},
+  publicPositionText: string | null,
 ) {
-  const publicPositionText = publicPositionTextPt || publicPositionTextEn;
   const payload = {
-    ...toDatabaseValues(values, { syncShortDescription }),
+    ...toDatabaseValues(values),
     slug: slug || null,
     acronym: acronym || null,
     public_position_status: publicPositionStatus,
     public_position_text: publicPositionText,
-    public_position_text_pt: publicPositionTextPt,
-    public_position_text_en: publicPositionTextEn,
   };
   let data: DatabaseRow | null = null;
   let error: { message: string } | null = null;
@@ -554,7 +524,7 @@ export async function updateOwnedOrganization(
   id: string,
   values: SubmissionFormValues,
 ) {
-  const payload = toDatabaseValues(values, { syncShortDescription: false });
+  const payload = toDatabaseValues(values);
   const { data, error } = await supabase
     .from("organizations")
     .update(payload)

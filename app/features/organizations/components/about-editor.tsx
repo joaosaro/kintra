@@ -18,37 +18,25 @@ export function AboutEditor({ organization }: { organization: OrganizationDetail
   const additionalCategories = organization.categories
     .filter((category) => category !== organization.primaryCategory)
     .join(", ");
-  const hasLocalizedDescription = Boolean(organization.descriptionPt || organization.descriptionEn);
-  const descriptionSourceLocale = organization.descriptionFallbackLocale ?? locale;
-  const descriptionPt =
-    organization.descriptionPt ||
-    (!hasLocalizedDescription && descriptionSourceLocale === "pt" ? organization.description : "");
-  const descriptionEn =
-    organization.descriptionEn ||
-    (!hasLocalizedDescription && descriptionSourceLocale === "en" ? organization.description : "");
-  const hasLocalizedEntranceCriteria = Boolean(
-    organization.entranceCriteriaPt || organization.entranceCriteriaEn,
+  const hasLocalizedShortDescription = Boolean(
+    organization.shortDescriptionPt || organization.shortDescriptionEn,
   );
-  const entranceCriteriaSourceLocale = organization.entranceCriteriaFallbackLocale ?? locale;
-  const entranceCriteriaPt =
-    organization.entranceCriteriaPt ||
-    (!hasLocalizedEntranceCriteria && entranceCriteriaSourceLocale === "pt"
-      ? organization.entranceCriteria
+  const shortDescriptionSourceLocale = organization.shortDescriptionFallbackLocale ?? locale;
+  const shortDescriptionPt =
+    organization.shortDescriptionPt ||
+    (!hasLocalizedShortDescription && shortDescriptionSourceLocale === "pt"
+      ? organization.shortDescription
       : "");
-  const entranceCriteriaEn =
-    organization.entranceCriteriaEn ||
-    (!hasLocalizedEntranceCriteria && entranceCriteriaSourceLocale === "en"
-      ? organization.entranceCriteria
+  const shortDescriptionEn =
+    organization.shortDescriptionEn ||
+    (!hasLocalizedShortDescription && shortDescriptionSourceLocale === "en"
+      ? organization.shortDescription
       : "");
   const localeHasContent =
-    locale === "pt"
-      ? Boolean(descriptionPt || entranceCriteriaPt)
-      : Boolean(descriptionEn || entranceCriteriaEn);
+    locale === "pt" ? Boolean(shortDescriptionPt) : Boolean(shortDescriptionEn);
   const otherLanguage: "en" | "pt" = locale === "pt" ? "en" : "pt";
   const otherLanguageHasContent =
-    otherLanguage === "pt"
-      ? Boolean(descriptionPt || entranceCriteriaPt)
-      : Boolean(descriptionEn || entranceCriteriaEn);
+    otherLanguage === "pt" ? Boolean(shortDescriptionPt) : Boolean(shortDescriptionEn);
   const defaultLanguage = localeHasContent
     ? locale
     : otherLanguageHasContent
@@ -69,42 +57,42 @@ export function AboutEditor({ organization }: { organization: OrganizationDetail
             id: "pt",
             label: "Português",
             content: (
-              <div className={styles.inlineFields}>
-                <Field label={t("Description")}>
-                  <TextArea name="descriptionPt" rows={5} defaultValue={descriptionPt} lang="pt" />
-                </Field>
-                <Field label={t("Entrance criteria")} hint={t("Optional")}>
-                  <TextArea
-                    name="entranceCriteriaPt"
-                    rows={3}
-                    defaultValue={entranceCriteriaPt ?? ""}
-                    lang="pt"
-                  />
-                </Field>
-              </div>
+              <Field label={t("Short description")}>
+                <TextArea
+                  name="shortDescriptionPt"
+                  rows={3}
+                  defaultValue={shortDescriptionPt}
+                  lang="pt"
+                />
+              </Field>
             ),
           },
           {
             id: "en",
             label: "English",
             content: (
-              <div className={styles.inlineFields}>
-                <Field label={t("Description")}>
-                  <TextArea name="descriptionEn" rows={5} defaultValue={descriptionEn} lang="en" />
-                </Field>
-                <Field label={t("Entrance criteria")} hint={t("Optional")}>
-                  <TextArea
-                    name="entranceCriteriaEn"
-                    rows={3}
-                    defaultValue={entranceCriteriaEn ?? ""}
-                    lang="en"
-                  />
-                </Field>
-              </div>
+              <Field label={t("Short description")}>
+                <TextArea
+                  name="shortDescriptionEn"
+                  rows={3}
+                  defaultValue={shortDescriptionEn}
+                  lang="en"
+                />
+              </Field>
             ),
           },
         ]}
       />
+      <Field label={t("Description")}>
+        <TextArea name="description" rows={5} defaultValue={organization.description} />
+      </Field>
+      <Field label={t("Entrance criteria")} hint={t("Optional")}>
+        <TextArea
+          name="entranceCriteria"
+          rows={3}
+          defaultValue={organization.entranceCriteria ?? ""}
+        />
+      </Field>
       <div className={styles.inlineColumns}>
         <Field label={t("Legal form")}>
           <Select

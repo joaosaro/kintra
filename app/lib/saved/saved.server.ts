@@ -46,6 +46,8 @@ function mapSavedRow(
     neighborhood: org.neighborhood ?? "",
     city: org.city ?? "",
     shortDescription: shortDescription.value,
+    shortDescriptionEn: org.short_description_en ?? "",
+    shortDescriptionPt: org.short_description_pt ?? "",
     shortDescriptionFallbackLocale: shortDescription.fallbackLocale,
     location:
       org.latitude != null && org.longitude != null

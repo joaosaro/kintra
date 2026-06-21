@@ -77,26 +77,14 @@ export function CuratorEditForm({
   const localizedPath = useLocalizedPath();
   const [slug, setSlug] = useState(submission.slug ?? "");
   const [selectedCity, setSelectedCity] = useState(submission.city ?? "Lisbon");
-  const descriptionPt = submission.descriptionPt;
-  const descriptionEn =
-    submission.descriptionEn || (!submission.descriptionPt ? submission.description : "");
-  const entranceCriteriaPt = submission.entranceCriteriaPt;
-  const entranceCriteriaEn =
-    submission.entranceCriteriaEn ||
-    (!submission.entranceCriteriaPt ? submission.entranceCriteria : null);
-  const publicPositionTextPt = submission.publicPositionTextPt;
-  const publicPositionTextEn =
-    submission.publicPositionTextEn ||
-    (!submission.publicPositionTextPt ? submission.publicPositionText : null);
+  const shortDescriptionPt = submission.shortDescriptionPt;
+  const shortDescriptionEn =
+    submission.shortDescriptionEn ||
+    (!submission.shortDescriptionPt ? submission.shortDescription : "");
   const defaultContentLanguage = preferredLanguage(
     locale,
-    Boolean(descriptionPt || entranceCriteriaPt),
-    Boolean(descriptionEn || entranceCriteriaEn),
-  );
-  const defaultPublicPositionLanguage = preferredLanguage(
-    locale,
-    Boolean(publicPositionTextPt),
-    Boolean(publicPositionTextEn),
+    Boolean(shortDescriptionPt),
+    Boolean(shortDescriptionEn),
   );
 
   return (
@@ -190,52 +178,42 @@ export function CuratorEditForm({
                     id: "pt",
                     label: "Português",
                     content: (
-                      <div className={styles.fields}>
-                        <Field label={t("Description")} error={errors.description}>
-                          <TextArea
-                            name="descriptionPt"
-                            rows={5}
-                            defaultValue={descriptionPt}
-                            lang="pt"
-                          />
-                        </Field>
-                        <Field label={t("Entrance criteria")} hint={t("Optional")}>
-                          <TextArea
-                            name="entranceCriteriaPt"
-                            rows={4}
-                            defaultValue={entranceCriteriaPt ?? ""}
-                            lang="pt"
-                          />
-                        </Field>
-                      </div>
+                      <Field label={t("Short description")} error={errors.shortDescription}>
+                        <TextArea
+                          name="shortDescriptionPt"
+                          rows={3}
+                          defaultValue={shortDescriptionPt}
+                          lang="pt"
+                        />
+                      </Field>
                     ),
                   },
                   {
                     id: "en",
                     label: "English",
                     content: (
-                      <div className={styles.fields}>
-                        <Field label={t("Description")}>
-                          <TextArea
-                            name="descriptionEn"
-                            rows={5}
-                            defaultValue={descriptionEn}
-                            lang="en"
-                          />
-                        </Field>
-                        <Field label={t("Entrance criteria")} hint={t("Optional")}>
-                          <TextArea
-                            name="entranceCriteriaEn"
-                            rows={4}
-                            defaultValue={entranceCriteriaEn ?? ""}
-                            lang="en"
-                          />
-                        </Field>
-                      </div>
+                      <Field label={t("Short description")}>
+                        <TextArea
+                          name="shortDescriptionEn"
+                          rows={3}
+                          defaultValue={shortDescriptionEn}
+                          lang="en"
+                        />
+                      </Field>
                     ),
                   },
                 ]}
               />
+              <Field label={t("Description")} error={errors.description}>
+                <TextArea name="description" rows={5} defaultValue={submission.description} />
+              </Field>
+              <Field label={t("Entrance criteria")} hint={t("Optional")}>
+                <TextArea
+                  name="entranceCriteria"
+                  rows={4}
+                  defaultValue={submission.entranceCriteria ?? ""}
+                />
+              </Field>
               <div className={styles.columns}>
                 <Field label={t("Legal form")} error={errors.organizationLegalForm} required>
                   <Select
@@ -387,44 +365,16 @@ export function CuratorEditForm({
                     ))}
                   </div>
                 </Field>
-                <Tabs
-                  defaultValue={defaultPublicPositionLanguage}
-                  keepMounted
-                  label={t("Language")}
-                  tabs={[
-                    {
-                      id: "pt",
-                      label: "Português",
-                      content: (
-                        <Field label={t("Explanation")} hint={t("Optional")}>
-                          <TextArea
-                            name="publicPositionTextPt"
-                            rows={4}
-                            defaultValue={publicPositionTextPt ?? ""}
-                            lang="pt"
-                          />
-                        </Field>
-                      ),
-                    },
-                    {
-                      id: "en",
-                      label: "English",
-                      content: (
-                        <Field label={t("Explanation")} hint={t("Optional")}>
-                          <TextArea
-                            name="publicPositionTextEn"
-                            rows={4}
-                            defaultValue={publicPositionTextEn ?? ""}
-                            lang="en"
-                            placeholder={t(
-                              "Explain the reasoning for this classification. Include public evidence, dates, and links where available. If the alignment is inferred, make clear it is not an official position.",
-                            )}
-                          />
-                        </Field>
-                      ),
-                    },
-                  ]}
-                />
+                <Field label={t("Explanation")} hint={t("Optional")}>
+                  <TextArea
+                    name="publicPositionText"
+                    rows={4}
+                    defaultValue={submission.publicPositionText ?? ""}
+                    placeholder={t(
+                      "Explain the reasoning for this classification. Include public evidence, dates, and links where available. If the alignment is inferred, make clear it is not an official position.",
+                    )}
+                  />
+                </Field>
               </div>
             </section>
           ) : null}

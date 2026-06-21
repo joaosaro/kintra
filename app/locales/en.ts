@@ -18,6 +18,8 @@ const en = {
   "Add a community group or initiative": "Add a community group or initiative",
   "Add a contact email.": "Add a contact email.",
   "Add a description.": "Add a description.",
+  "Add a short description in Portuguese or English.":
+    "Add a short description in Portuguese or English.",
   "Add a description in Portuguese or English.": "Add a description in Portuguese or English.",
   "Add an organization name.": "Add an organization name.",
   "Add a name.": "Add a name.",
@@ -84,6 +86,7 @@ const en = {
   "Delete submission": "Delete submission",
   "Describe your relationship.": "Describe your relationship.",
   Description: "Description",
+  "Short description": "Short description",
   "Description (English)": "Description (English)",
   "Description (Portuguese)": "Description (Portuguese)",
   "Content shown in {{language}}": "Content shown in {{language}}",

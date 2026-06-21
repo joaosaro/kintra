@@ -20,6 +20,8 @@ const pt = {
   "Add a community group or initiative": "Adicionar um grupo ou iniciativa comunitária",
   "Add a contact email.": "Adiciona um email de contacto.",
   "Add a description.": "Adiciona uma descrição.",
+  "Add a short description in Portuguese or English.":
+    "Adiciona uma descrição curta em português ou inglês.",
   "Add a description in Portuguese or English.": "Adiciona uma descrição em português ou inglês.",
   "Add an organization name.": "Adiciona o nome da organização.",
   "Add a name.": "Adiciona um nome.",
@@ -87,6 +89,7 @@ const pt = {
   "Delete submission": "Eliminar contribuição",
   "Describe your relationship.": "Descreve a tua relação.",
   Description: "Descrição",
+  "Short description": "Descrição curta",
   "Description (English)": "Descrição (inglês)",
   "Description (Portuguese)": "Descrição (português)",
   "Content shown in {{language}}": "Conteúdo apresentado em {{language}}",

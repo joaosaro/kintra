@@ -48,11 +48,7 @@ const detailFields = `
   owner_user_id,
   acronym,
   description,
-  description_pt,
-  description_en,
   entrance_criteria,
-  entrance_criteria_pt,
-  entrance_criteria_en,
   organization_legal_form,
   activity_label,
   hours_label,
@@ -66,8 +62,6 @@ const detailFields = `
   quote,
   public_position_status,
   public_position_text,
-  public_position_text_pt,
-  public_position_text_en,
   logo_object_path,
   activities,
   support_options,
@@ -130,6 +124,8 @@ function mapSummary(row: DatabaseRow, locale: SupportedLocale): OrganizationSumm
     neighborhood: String(row.neighborhood ?? ""),
     city: String(row.city ?? ""),
     shortDescription: shortDescription.value,
+    shortDescriptionEn: String(row.short_description_en ?? ""),
+    shortDescriptionPt: String(row.short_description_pt ?? ""),
     shortDescriptionFallbackLocale: shortDescription.fallbackLocale,
     location:
       row.latitude != null && row.longitude != null
@@ -147,22 +143,6 @@ function mapDetail(
     logoUrl = null,
   }: { heroImageUrl?: string | null; heroImageUrls?: string[]; logoUrl?: string | null } = {},
 ): OrganizationDetail {
-  const description = resolveLocalizedValue(
-    locale,
-    { en: row.description_en, pt: row.description_pt },
-    row.description,
-  );
-  const entranceCriteria = resolveLocalizedValue(
-    locale,
-    { en: row.entrance_criteria_en, pt: row.entrance_criteria_pt },
-    row.entrance_criteria,
-  );
-  const publicPositionText = resolveLocalizedValue(
-    locale,
-    { en: row.public_position_text_en, pt: row.public_position_text_pt },
-    row.public_position_text,
-  );
-
   return {
     ...mapSummary(row, locale),
     heroImageUrl,
@@ -171,14 +151,8 @@ function mapDetail(
     id: String(row.id),
     ownerUserId: row.owner_user_id ? String(row.owner_user_id) : null,
     acronym: String(row.acronym ?? ""),
-    description: description.value,
-    descriptionEn: String(row.description_en ?? ""),
-    descriptionPt: String(row.description_pt ?? ""),
-    descriptionFallbackLocale: description.fallbackLocale,
-    entranceCriteria: entranceCriteria.value || null,
-    entranceCriteriaEn: row.entrance_criteria_en ? String(row.entrance_criteria_en) : null,
-    entranceCriteriaPt: row.entrance_criteria_pt ? String(row.entrance_criteria_pt) : null,
-    entranceCriteriaFallbackLocale: entranceCriteria.fallbackLocale,
+    description: String(row.description ?? ""),
+    entranceCriteria: row.entrance_criteria ? String(row.entrance_criteria) : null,
     organizationLegalForm:
       (row.organization_legal_form as OrganizationDetail["organizationLegalForm"]) ?? null,
     activityLabel: row.activity_label ? String(row.activity_label) : undefined,
@@ -192,10 +166,7 @@ function mapDetail(
     quote: String(row.quote ?? ""),
     publicPositionStatus:
       (row.public_position_status as PublicPositionStatus | null) ?? "none_disclosed",
-    publicPositionText: publicPositionText.value || null,
-    publicPositionTextEn: row.public_position_text_en ? String(row.public_position_text_en) : null,
-    publicPositionTextPt: row.public_position_text_pt ? String(row.public_position_text_pt) : null,
-    publicPositionTextFallbackLocale: publicPositionText.fallbackLocale,
+    publicPositionText: row.public_position_text ? String(row.public_position_text) : null,
     activities: (row.activities as OrganizationDetail["activities"]) ?? [],
     supportOptions: (row.support_options as OrganizationDetail["supportOptions"]) ?? [],
     recommendations: (row.recommendations as OrganizationDetail["recommendations"]) ?? [],

@@ -36,16 +36,12 @@ type RawSubmissionForm = Record<
     | "organizationLegalForm"
     | "organizationType"
     | "entranceCriteria"
-    | "entranceCriteriaEn"
-    | "entranceCriteriaPt"
     | "sourceUrl"
     | "supportingNote"
   >,
   string
 > & {
   entranceCriteria: string;
-  entranceCriteriaEn: string;
-  entranceCriteriaPt: string;
   categories: string[];
   latitude: string;
   locationVisibility: string;
@@ -109,10 +105,8 @@ export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormV
   )
     ? (raw.locationVisibility as LocationVisibility)
     : null;
-  const descriptionPt = raw.descriptionPt.trim();
-  const descriptionEn = raw.descriptionEn.trim();
-  const entranceCriteriaPt = nullableText(raw.entranceCriteriaPt);
-  const entranceCriteriaEn = nullableText(raw.entranceCriteriaEn);
+  const shortDescriptionPt = raw.shortDescriptionPt.trim();
+  const shortDescriptionEn = raw.shortDescriptionEn.trim();
 
   return {
     address: raw.address.trim(),
@@ -120,12 +114,11 @@ export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormV
     categories: additionalCategories,
     city: raw.city.trim(),
     contactEmail: raw.contactEmail.trim(),
-    description: descriptionPt || descriptionEn,
-    descriptionEn,
-    descriptionPt,
-    entranceCriteria: entranceCriteriaPt || entranceCriteriaEn,
-    entranceCriteriaEn,
-    entranceCriteriaPt,
+    description: raw.description.trim(),
+    shortDescription: shortDescriptionPt || shortDescriptionEn,
+    shortDescriptionEn,
+    shortDescriptionPt,
+    entranceCriteria: nullableText(raw.entranceCriteria),
     latitude: nullableNumber(raw.latitude),
     locationVisibility,
     longitude: nullableNumber(raw.longitude),
@@ -142,23 +135,14 @@ export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormV
 
 export function submissionFormFromFormData(formData: FormData) {
   const value = (name: string) => String(formData.get(name) ?? "");
-  const legacyDescription = value("description");
-  const legacyEntranceCriteria = value("entranceCriteria");
-  const hasDescriptionPt = formData.has("descriptionPt");
-  const hasDescriptionEn = formData.has("descriptionEn");
-  const hasEntranceCriteriaPt = formData.has("entranceCriteriaPt");
-  const hasEntranceCriteriaEn = formData.has("entranceCriteriaEn");
-  const descriptionPt = hasDescriptionPt ? value("descriptionPt") : "";
-  const descriptionEn = hasDescriptionEn
-    ? value("descriptionEn")
-    : !hasDescriptionPt
-      ? legacyDescription
-      : "";
-  const entranceCriteriaPt = hasEntranceCriteriaPt ? value("entranceCriteriaPt") : "";
-  const entranceCriteriaEn = hasEntranceCriteriaEn
-    ? value("entranceCriteriaEn")
-    : !hasEntranceCriteriaPt
-      ? legacyEntranceCriteria
+  const legacyShortDescription = value("shortDescription");
+  const hasShortDescriptionPt = formData.has("shortDescriptionPt");
+  const hasShortDescriptionEn = formData.has("shortDescriptionEn");
+  const shortDescriptionPt = hasShortDescriptionPt ? value("shortDescriptionPt") : "";
+  const shortDescriptionEn = hasShortDescriptionEn
+    ? value("shortDescriptionEn")
+    : !hasShortDescriptionPt
+      ? legacyShortDescription
       : "";
 
   return normalizeSubmissionForm({
@@ -166,12 +150,11 @@ export function submissionFormFromFormData(formData: FormData) {
     categories: formData.getAll("categories").map(String),
     city: value("city"),
     contactEmail: value("contactEmail"),
-    description: descriptionPt || descriptionEn || legacyDescription,
-    descriptionEn,
-    descriptionPt,
-    entranceCriteria: entranceCriteriaPt || entranceCriteriaEn || legacyEntranceCriteria,
-    entranceCriteriaEn,
-    entranceCriteriaPt,
+    description: value("description"),
+    shortDescription: shortDescriptionPt || shortDescriptionEn || legacyShortDescription,
+    shortDescriptionEn,
+    shortDescriptionPt,
+    entranceCriteria: value("entranceCriteria"),
     latitude: value("latitude"),
     locationVisibility: value("locationVisibility"),
     longitude: value("longitude"),
@@ -234,7 +217,8 @@ export function validateSubmission(
 
   const required: Array<[keyof SubmissionFormValues, string]> = [
     ["name", "Add an organization name."],
-    ["description", "Add a description in Portuguese or English."],
+    ["shortDescription", "Add a short description in Portuguese or English."],
+    ["description", "Add a description."],
     ["category", "Choose a category."],
     ["neighborhood", "Add a neighborhood."],
     ["locationVisibility", "Choose a location privacy level."],

@@ -79,8 +79,7 @@ export async function action({ params, request }: Route.ActionArgs) {
   )
     ? (rawStatus as PublicPositionStatus)
     : "none_disclosed";
-  const publicPositionTextPt = String(formData.get("publicPositionTextPt") ?? "").trim() || null;
-  const publicPositionTextEn = String(formData.get("publicPositionTextEn") ?? "").trim() || null;
+  const publicPositionText = String(formData.get("publicPositionText") ?? "").trim() || null;
 
   try {
     const submission = await updateCuratorOrganization(
@@ -90,9 +89,7 @@ export async function action({ params, request }: Route.ActionArgs) {
       slug,
       acronym,
       publicPositionStatus,
-      publicPositionTextPt,
-      publicPositionTextEn,
-      { syncShortDescription: true },
+      publicPositionText,
     );
 
     if (!submission) {

@@ -73,11 +73,10 @@ function submissionFormDataWithUpdates(submission: SubmissionRecord, formData: F
 
   appendValue("name", submission.name);
   appendValue("description", submission.description);
-  appendValue("descriptionPt", submission.descriptionPt);
-  appendValue("descriptionEn", submission.descriptionEn);
+  appendValue("shortDescription", submission.shortDescription);
+  appendValue("shortDescriptionPt", submission.shortDescriptionPt);
+  appendValue("shortDescriptionEn", submission.shortDescriptionEn);
   appendValue("entranceCriteria", submission.entranceCriteria);
-  appendValue("entranceCriteriaPt", submission.entranceCriteriaPt);
-  appendValue("entranceCriteriaEn", submission.entranceCriteriaEn);
   appendValue("city", submission.city);
   appendValue("neighborhood", submission.neighborhood);
   appendValue("address", submission.address);
@@ -103,11 +102,10 @@ function submissionFormDataWithUpdates(submission: SubmissionRecord, formData: F
   for (const key of [
     "name",
     "description",
-    "descriptionPt",
-    "descriptionEn",
+    "shortDescription",
+    "shortDescriptionPt",
+    "shortDescriptionEn",
     "entranceCriteria",
-    "entranceCriteriaPt",
-    "entranceCriteriaEn",
     "city",
     "neighborhood",
     "address",
@@ -255,12 +253,9 @@ export async function action({ params, request }: Route.ActionArgs) {
     )
       ? (rawStatus as PublicPositionStatus)
       : submission.publicPositionStatus;
-    const publicPositionTextPt = formData.has("publicPositionTextPt")
-      ? String(formData.get("publicPositionTextPt") ?? "").trim() || null
-      : submission.publicPositionTextPt;
-    const publicPositionTextEn = formData.has("publicPositionTextEn")
-      ? String(formData.get("publicPositionTextEn") ?? "").trim() || null
-      : submission.publicPositionTextEn;
+    const publicPositionText = formData.has("publicPositionText")
+      ? String(formData.get("publicPositionText") ?? "").trim() || null
+      : submission.publicPositionText;
 
     const updated = curatorAccess
       ? await updateCuratorOrganization(
@@ -270,8 +265,7 @@ export async function action({ params, request }: Route.ActionArgs) {
           submission.slug,
           submission.acronym,
           publicPositionStatus,
-          publicPositionTextPt,
-          publicPositionTextEn,
+          publicPositionText,
         )
       : await updateOwnedOrganization(supabase, submission.id, values);
 
