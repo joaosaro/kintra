@@ -51,6 +51,9 @@ export const trigger = style({
 
 export const panel = style({
   selectors: {
+    '&[data-state="inactive"]': {
+      display: "none",
+    },
     "&:focus-visible": {
       outline: `2px solid ${vars.color.positive}`,
       outlineOffset: 4,

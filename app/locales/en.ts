@@ -19,7 +19,7 @@ const en = {
   "Add a contact email.": "Add a contact email.",
   "Add a description.": "Add a description.",
   "Add a description in Portuguese or English.": "Add a description in Portuguese or English.",
-  "Add a name in Portuguese or English.": "Add a name in Portuguese or English.",
+  "Add an organization name.": "Add an organization name.",
   "Add a name.": "Add a name.",
   "Add a neighborhood.": "Add a neighborhood.",
   "Add a source URL or a supporting note.": "Add a source URL or a supporting note.",
@@ -152,8 +152,6 @@ const en = {
   "Kintra managed": "Kintra managed",
   "Kintra receives your name, email, and profile photo from Google.":
     "Kintra receives your name, email, and profile photo from Google.",
-  "Kintra highlights the people, practices, and neighborhood relationships that make this place part of Lisbon's community life.":
-    "Kintra highlights the people, practices, and neighborhood relationships that make this place part of Lisbon's community life.",
   Language: "Language",
   Latitude: "Latitude",
   "Legal form": "Legal form",
@@ -189,8 +187,7 @@ const en = {
   "My submissions": "My submissions",
   "My submissions - Kintra": "My submissions - Kintra",
   Name: "Name",
-  "Name (English)": "Name (English)",
-  "Name (Portuguese)": "Name (Portuguese)",
+  "Organization name": "Organization name",
   Neighborhood: "Neighborhood",
   "Neighborhood only": "Neighborhood only",
   "No organizations found here yet.": "No organizations found here yet.",

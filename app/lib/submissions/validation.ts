@@ -109,8 +109,6 @@ export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormV
   )
     ? (raw.locationVisibility as LocationVisibility)
     : null;
-  const namePt = raw.namePt.trim();
-  const nameEn = raw.nameEn.trim();
   const descriptionPt = raw.descriptionPt.trim();
   const descriptionEn = raw.descriptionEn.trim();
   const entranceCriteriaPt = nullableText(raw.entranceCriteriaPt);
@@ -131,9 +129,7 @@ export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormV
     latitude: nullableNumber(raw.latitude),
     locationVisibility,
     longitude: nullableNumber(raw.longitude),
-    name: namePt || nameEn,
-    nameEn,
-    namePt,
+    name: raw.name.trim(),
     neighborhood: raw.neighborhood.trim(),
     organizationLegalForm: nullableOrganizationLegalForm(raw.organizationLegalForm.trim()),
     organizationType: nullableOrganizationType(raw.organizationType.trim()),
@@ -161,9 +157,7 @@ export function submissionFormFromFormData(formData: FormData) {
     latitude: value("latitude"),
     locationVisibility: value("locationVisibility"),
     longitude: value("longitude"),
-    name: value("namePt") || value("nameEn") || value("name"),
-    nameEn: value("nameEn"),
-    namePt: value("namePt") || value("name"),
+    name: value("name"),
     neighborhood: value("neighborhood"),
     organizationLegalForm: value("organizationLegalForm"),
     organizationType: value("organizationType"),
@@ -221,7 +215,7 @@ export function validateSubmission(
   }
 
   const required: Array<[keyof SubmissionFormValues, string]> = [
-    ["name", "Add a name in Portuguese or English."],
+    ["name", "Add an organization name."],
     ["description", "Add a description in Portuguese or English."],
     ["category", "Choose a category."],
     ["neighborhood", "Add a neighborhood."],

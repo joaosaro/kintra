@@ -21,7 +21,7 @@ const pt = {
   "Add a contact email.": "Adiciona um email de contacto.",
   "Add a description.": "Adiciona uma descrição.",
   "Add a description in Portuguese or English.": "Adiciona uma descrição em português ou inglês.",
-  "Add a name in Portuguese or English.": "Adiciona um nome em português ou inglês.",
+  "Add an organization name.": "Adiciona o nome da organização.",
   "Add a name.": "Adiciona um nome.",
   "Add a neighborhood.": "Adiciona um bairro.",
   "Add a source URL or a supporting note.": "Adiciona um URL de fonte ou uma nota de suporte.",
@@ -155,8 +155,6 @@ const pt = {
   "Kintra managed": "Gerida pela Kintra",
   "Kintra receives your name, email, and profile photo from Google.":
     "A Kintra recebe o teu nome, email e fotografia de perfil da Google.",
-  "Kintra highlights the people, practices, and neighborhood relationships that make this place part of Lisbon's community life.":
-    "A Kintra destaca as pessoas, práticas e relações de vizinhança que tornam este espaço parte da vida comunitária de Lisboa.",
   Language: "Idioma",
   Latitude: "Latitude",
   "Legal form": "Forma legal",
@@ -192,8 +190,7 @@ const pt = {
   "My submissions": "As minhas contribuições",
   "My submissions - Kintra": "As minhas contribuições - Kintra",
   Name: "Nome",
-  "Name (English)": "Nome (inglês)",
-  "Name (Portuguese)": "Nome (português)",
+  "Organization name": "Nome da organização",
   Neighborhood: "Bairro",
   "Neighborhood only": "Apenas o bairro",
   "No organizations found here yet.": "Ainda não há organizações aqui.",

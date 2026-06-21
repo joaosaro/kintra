@@ -15,8 +15,6 @@ import type { SupportedLocale } from "~/lib/i18n";
 const summaryFields = `
   slug,
   name,
-  name_pt,
-  name_en,
   organization_legal_form,
   organization_type,
   primary_category,
@@ -109,14 +107,12 @@ function isMissingOrganizationColumns(error: unknown) {
     typeof error.message === "string" &&
     (error.message.includes("organization_type") ||
       error.message.includes("organization_legal_form") ||
-      error.message.includes("name_pt") ||
       error.message.includes("entrance_criteria") ||
       error.message.includes("owner_user_id"))
   );
 }
 
 function mapSummary(row: DatabaseRow, locale: SupportedLocale): OrganizationSummary {
-  const name = resolveLocalizedValue(locale, { en: row.name_en, pt: row.name_pt }, row.name);
   const shortDescription = resolveLocalizedValue(
     locale,
     { en: row.short_description_en, pt: row.short_description_pt },
@@ -125,8 +121,7 @@ function mapSummary(row: DatabaseRow, locale: SupportedLocale): OrganizationSumm
 
   return {
     slug: String(row.slug),
-    name: name.value,
-    nameFallbackLocale: name.fallbackLocale,
+    name: String(row.name ?? ""),
     logoUrl: null,
     organizationLegalForm: (row.organization_legal_form as OrganizationLegalForm | null) ?? null,
     organizationType: (row.organization_type as OrganizationType | null) ?? null,
@@ -176,8 +171,6 @@ function mapDetail(
     id: String(row.id),
     ownerUserId: row.owner_user_id ? String(row.owner_user_id) : null,
     acronym: String(row.acronym ?? ""),
-    nameEn: String(row.name_en ?? ""),
-    namePt: String(row.name_pt ?? ""),
     description: description.value,
     descriptionEn: String(row.description_en ?? ""),
     descriptionPt: String(row.description_pt ?? ""),
@@ -234,8 +227,6 @@ export async function listOrganizations(
     query = query.or(
       [
         `name.ilike.%${search}%`,
-        `name_pt.ilike.%${search}%`,
-        `name_en.ilike.%${search}%`,
         `neighborhood.ilike.%${search}%`,
         `short_description.ilike.%${search}%`,
         `short_description_pt.ilike.%${search}%`,

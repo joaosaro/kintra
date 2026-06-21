@@ -224,9 +224,7 @@ export function OrganizationProfile({
             )}
             <div>
               <div className={styles.titleRow}>
-                <h1 className={styles.title}>
-                  {organization.name} <LanguageBadge locale={organization.nameFallbackLocale} />
-                </h1>
+                <h1 className={styles.title}>{organization.name}</h1>
                 {organization.ownerUserId ? (
                   <button
                     aria-label={t("Verified owner")}
@@ -362,10 +360,7 @@ export function OrganizationProfile({
               </div>
               <p className={styles.body}>
                 {organization.description}{" "}
-                <LanguageBadge locale={organization.descriptionFallbackLocale} />{" "}
-                {t(
-                  "Kintra highlights the people, practices, and neighborhood relationships that make this place part of Lisbon's community life.",
-                )}
+                <LanguageBadge locale={organization.descriptionFallbackLocale} />
               </p>
               <div className={styles.tags}>
                 {organization.tags.map((tag) => (

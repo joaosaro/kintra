@@ -50,9 +50,7 @@ export function OrganizationPreview({
         <p className={styles.category} style={{ color: category.text }}>
           {organization.categories.join(" / ")}
         </p>
-        <h2>
-          {organization.name} <LanguageBadge locale={organization.nameFallbackLocale} />
-        </h2>
+        <h2>{organization.name}</h2>
         <p className={styles.meta}>
           <Icon name="map-pin" />
           {organization.neighborhood}, {organization.city}

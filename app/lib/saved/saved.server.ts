@@ -9,8 +9,6 @@ type SavedRow = {
   organizations: {
     slug: string;
     name: string;
-    name_en: string | null;
-    name_pt: string | null;
     organization_legal_form: string | null;
     organization_type: string | null;
     primary_category: string;
@@ -30,7 +28,6 @@ function mapSavedRow(
   locale: SupportedLocale,
 ): OrganizationSummary & { savedAt: string } {
   const org = row.organizations;
-  const name = resolveLocalizedValue(locale, { en: org.name_en, pt: org.name_pt }, org.name);
   const shortDescription = resolveLocalizedValue(
     locale,
     { en: org.short_description_en, pt: org.short_description_pt },
@@ -39,8 +36,7 @@ function mapSavedRow(
 
   return {
     slug: org.slug,
-    name: name.value,
-    nameFallbackLocale: name.fallbackLocale,
+    name: org.name,
     logoUrl: null,
     organizationLegalForm:
       org.organization_legal_form as OrganizationSummary["organizationLegalForm"],
@@ -132,7 +128,7 @@ export async function listSavedOrganizations(
       `
       saved_at,
       organizations!inner(
-        slug, name, name_pt, name_en, organization_legal_form, organization_type,
+        slug, name, organization_legal_form, organization_type,
         primary_category, categories, neighborhood, city,
         short_description, short_description_pt, short_description_en,
         latitude, longitude, status

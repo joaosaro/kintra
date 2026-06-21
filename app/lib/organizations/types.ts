@@ -65,7 +65,6 @@ export type OrganizationType = (typeof organizationTypes)[number];
 export type OrganizationSummary = {
   slug: string;
   name: string;
-  nameFallbackLocale: SupportedLocale | null;
   logoUrl: string | null;
   organizationLegalForm: OrganizationLegalForm | null;
   organizationType: OrganizationType | null;
@@ -83,8 +82,6 @@ export type OrganizationDetail = OrganizationSummary & {
   id: string;
   ownerUserId: string | null;
   acronym: string;
-  nameEn: string;
-  namePt: string;
   heroImageUrl: string | null;
   heroImageUrls: string[];
   description: string;

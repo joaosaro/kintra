@@ -20,8 +20,6 @@ const submissionFields = `
   slug,
   acronym,
   name,
-  name_pt,
-  name_en,
   description,
   description_pt,
   description_en,
@@ -108,9 +106,7 @@ function isMissingEntranceCriteriaColumn(error: unknown) {
     error !== null &&
     "message" in error &&
     typeof error.message === "string" &&
-    (error.message.includes("entrance_criteria") ||
-      error.message.includes("name_pt") ||
-      error.message.includes("owner_user_id"))
+    (error.message.includes("entrance_criteria") || error.message.includes("owner_user_id"))
   );
 }
 
@@ -119,8 +115,6 @@ function withoutTranslatedColumns<T extends Record<string, unknown>>(payload: T)
 
   for (const key of [
     "entrance_criteria",
-    "name_pt",
-    "name_en",
     "description_pt",
     "description_en",
     "short_description_pt",
@@ -176,9 +170,7 @@ function mapSubmission(row: DatabaseRow): SubmissionRecord {
     locationVisibility: (row.location_visibility as SubmissionRecord["locationVisibility"]) ?? null,
     longitude: row.longitude === null ? null : Number(row.longitude),
     logo: mapLogo(row),
-    name: String(row.name_pt || row.name_en || row.name || ""),
-    nameEn: String(row.name_en ?? ""),
-    namePt: String(row.name_pt ?? ""),
+    name: String(row.name ?? ""),
     neighborhood: String(row.neighborhood ?? ""),
     organizationLegalForm:
       (row.organization_legal_form as SubmissionRecord["organizationLegalForm"]) ?? null,
@@ -233,7 +225,6 @@ function mapPhoto(row: DatabaseRow): SubmissionPhoto {
 }
 
 function toDatabaseValues(values: SubmissionFormValues) {
-  const name = values.namePt || values.nameEn;
   const description = values.descriptionPt || values.descriptionEn;
   const entranceCriteria = values.entranceCriteriaPt || values.entranceCriteriaEn;
 
@@ -252,9 +243,7 @@ function toDatabaseValues(values: SubmissionFormValues) {
     latitude: values.latitude,
     location_visibility: values.locationVisibility,
     longitude: values.longitude,
-    name,
-    name_en: values.nameEn || null,
-    name_pt: values.namePt || null,
+    name: values.name,
     neighborhood: values.neighborhood,
     organization_legal_form: values.organizationLegalForm,
     organization_type: values.organizationType,

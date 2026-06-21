@@ -15,13 +15,14 @@ export type TabsProps = {
   defaultValue?: string;
   label: string;
   className?: string;
+  keepMounted?: boolean;
 };
 
 function classNames(...names: Array<string | undefined>) {
   return names.filter(Boolean).join(" ");
 }
 
-export function Tabs({ tabs, defaultValue, label, className }: TabsProps) {
+export function Tabs({ tabs, defaultValue, label, className, keepMounted = false }: TabsProps) {
   const initialTab = tabs.some((tab) => tab.id === defaultValue) ? defaultValue : tabs[0]?.id;
 
   return (
@@ -35,7 +36,12 @@ export function Tabs({ tabs, defaultValue, label, className }: TabsProps) {
       </RadixTabs.List>
       {tabs.map((tab) => {
         return (
-          <RadixTabs.Content className={styles.panel} key={tab.id} value={tab.id}>
+          <RadixTabs.Content
+            className={styles.panel}
+            forceMount={keepMounted || undefined}
+            key={tab.id}
+            value={tab.id}
+          >
             {tab.content}
           </RadixTabs.Content>
         );

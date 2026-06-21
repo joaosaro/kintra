@@ -1,6 +1,8 @@
 import { useTranslation } from "react-i18next";
 
 import { Field, Select, TextArea, TextInput } from "~/components/ui/field";
+import { Tabs } from "~/components/ui/tabs";
+import { useLocale } from "~/lib/i18n-react";
 import { categories } from "~/lib/organizations/fixtures";
 import { organizationLegalForms, organizationTypes } from "~/lib/organizations/types";
 
@@ -12,50 +14,97 @@ import type { OrganizationDetail } from "~/lib/organizations/types";
 
 export function AboutEditor({ organization }: { organization: OrganizationDetail }) {
   const { t } = useTranslation();
+  const locale = useLocale();
   const additionalCategories = organization.categories
     .filter((category) => category !== organization.primaryCategory)
     .join(", ");
+  const hasLocalizedDescription = Boolean(organization.descriptionPt || organization.descriptionEn);
+  const descriptionSourceLocale = organization.descriptionFallbackLocale ?? locale;
+  const descriptionPt =
+    organization.descriptionPt ||
+    (!hasLocalizedDescription && descriptionSourceLocale === "pt" ? organization.description : "");
+  const descriptionEn =
+    organization.descriptionEn ||
+    (!hasLocalizedDescription && descriptionSourceLocale === "en" ? organization.description : "");
+  const hasLocalizedEntranceCriteria = Boolean(
+    organization.entranceCriteriaPt || organization.entranceCriteriaEn,
+  );
+  const entranceCriteriaSourceLocale = organization.entranceCriteriaFallbackLocale ?? locale;
+  const entranceCriteriaPt =
+    organization.entranceCriteriaPt ||
+    (!hasLocalizedEntranceCriteria && entranceCriteriaSourceLocale === "pt"
+      ? organization.entranceCriteria
+      : "");
+  const entranceCriteriaEn =
+    organization.entranceCriteriaEn ||
+    (!hasLocalizedEntranceCriteria && entranceCriteriaSourceLocale === "en"
+      ? organization.entranceCriteria
+      : "");
+  const localeHasContent =
+    locale === "pt"
+      ? Boolean(descriptionPt || entranceCriteriaPt)
+      : Boolean(descriptionEn || entranceCriteriaEn);
+  const otherLanguage: "en" | "pt" = locale === "pt" ? "en" : "pt";
+  const otherLanguageHasContent =
+    otherLanguage === "pt"
+      ? Boolean(descriptionPt || entranceCriteriaPt)
+      : Boolean(descriptionEn || entranceCriteriaEn);
+  const defaultLanguage = localeHasContent
+    ? locale
+    : otherLanguageHasContent
+      ? otherLanguage
+      : locale;
 
   return (
     <InlineEditSection intent="edit:about" title={t("About")}>
-      <Field label={t("Name (Portuguese)")}>
-        <TextInput name="namePt" defaultValue={organization.namePt} lang="pt" />
+      <Field label={t("Organization name")}>
+        <TextInput name="name" defaultValue={organization.name} />
       </Field>
-      <Field label={t("Name (English)")}>
-        <TextInput name="nameEn" defaultValue={organization.nameEn} lang="en" />
-      </Field>
-      <Field label={t("Description (Portuguese)")}>
-        <TextArea
-          name="descriptionPt"
-          rows={5}
-          defaultValue={organization.descriptionPt}
-          lang="pt"
-        />
-      </Field>
-      <Field label={t("Description (English)")}>
-        <TextArea
-          name="descriptionEn"
-          rows={5}
-          defaultValue={organization.descriptionEn}
-          lang="en"
-        />
-      </Field>
-      <Field label={t("Entrance criteria (Portuguese)")} hint={t("Optional")}>
-        <TextArea
-          name="entranceCriteriaPt"
-          rows={3}
-          defaultValue={organization.entranceCriteriaPt ?? ""}
-          lang="pt"
-        />
-      </Field>
-      <Field label={t("Entrance criteria (English)")} hint={t("Optional")}>
-        <TextArea
-          name="entranceCriteriaEn"
-          rows={3}
-          defaultValue={organization.entranceCriteriaEn ?? ""}
-          lang="en"
-        />
-      </Field>
+      <Tabs
+        label={t("Language")}
+        defaultValue={defaultLanguage}
+        keepMounted
+        tabs={[
+          {
+            id: "pt",
+            label: "Português",
+            content: (
+              <div className={styles.inlineFields}>
+                <Field label={t("Description")}>
+                  <TextArea name="descriptionPt" rows={5} defaultValue={descriptionPt} lang="pt" />
+                </Field>
+                <Field label={t("Entrance criteria")} hint={t("Optional")}>
+                  <TextArea
+                    name="entranceCriteriaPt"
+                    rows={3}
+                    defaultValue={entranceCriteriaPt ?? ""}
+                    lang="pt"
+                  />
+                </Field>
+              </div>
+            ),
+          },
+          {
+            id: "en",
+            label: "English",
+            content: (
+              <div className={styles.inlineFields}>
+                <Field label={t("Description")}>
+                  <TextArea name="descriptionEn" rows={5} defaultValue={descriptionEn} lang="en" />
+                </Field>
+                <Field label={t("Entrance criteria")} hint={t("Optional")}>
+                  <TextArea
+                    name="entranceCriteriaEn"
+                    rows={3}
+                    defaultValue={entranceCriteriaEn ?? ""}
+                    lang="en"
+                  />
+                </Field>
+              </div>
+            ),
+          },
+        ]}
+      />
       <div className={styles.inlineColumns}>
         <Field label={t("Legal form")}>
           <Select

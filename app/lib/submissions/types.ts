@@ -29,8 +29,6 @@ export type SubmissionFormValues = {
   locationVisibility: LocationVisibility | null;
   longitude: number | null;
   name: string;
-  nameEn: string;
-  namePt: string;
   neighborhood: string;
   organizationLegalForm: OrganizationLegalForm | null;
   organizationType: OrganizationType | null;

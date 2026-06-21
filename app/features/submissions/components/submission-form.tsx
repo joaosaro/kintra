@@ -47,8 +47,6 @@ const emptyValues: SubmissionFormValues = {
   locationVisibility: null,
   longitude: null,
   name: "",
-  nameEn: "",
-  namePt: "",
   neighborhood: "",
   organizationLegalForm: null,
   organizationType: null,
@@ -151,17 +149,13 @@ export function SubmissionForm({
             </div>
             <div className={styles.fields}>
               <div className={styles.identityRow}>
-                <div className={styles.localizedFields}>
-                  <Field
-                    label={t("Name (Portuguese)")}
-                    error={errors.name ? t(errors.name as TKey) : undefined}
-                  >
-                    <TextInput name="namePt" defaultValue={values.namePt} lang="pt" />
-                  </Field>
-                  <Field label={t("Name (English)")}>
-                    <TextInput name="nameEn" defaultValue={values.nameEn} lang="en" />
-                  </Field>
-                </div>
+                <Field
+                  label={t("Organization name")}
+                  error={errors.name ? t(errors.name as TKey) : undefined}
+                  required
+                >
+                  <TextInput name="name" defaultValue={values.name} required />
+                </Field>
                 <LogoDropzone existingLogo={logo} organizationName={values.name} />
               </div>
               <div className={styles.localizedFields}>

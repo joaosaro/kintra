@@ -146,9 +146,7 @@ export function ResultsPanel({
                 )}
                 <div className={styles.copy}>
                   <div className={styles.heading}>
-                    <h2>
-                      {organization.name} <LanguageBadge locale={organization.nameFallbackLocale} />
-                    </h2>
+                    <h2>{organization.name}</h2>
                     <span>{organization.neighborhood}</span>
                   </div>
                   <p className={styles.category} style={{ color: color.text }}>

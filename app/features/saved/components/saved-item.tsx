@@ -20,9 +20,7 @@ export function SavedItem({ org }: { org: SavedOrganization }) {
     <div className={styles.item}>
       <Link to={localizedPath(`/organizations/${org.slug}`)} className={styles.itemLink}>
         <p className={styles.itemCategory}>{org.categories[0] ?? org.primaryCategory}</p>
-        <h2 className={styles.itemName}>
-          {org.name} <LanguageBadge locale={org.nameFallbackLocale} />
-        </h2>
+        <h2 className={styles.itemName}>{org.name}</h2>
         <p className={styles.itemMeta}>
           {org.neighborhood}, {org.city}
           {org.shortDescription ? ` — ${org.shortDescription} ` : null}
