@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { Combobox } from "./combobox";
+import { Combobox } from ".";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
@@ -22,7 +22,9 @@ const meta = {
     value: "",
   },
 } satisfies Meta<typeof Combobox>;
+
 export default meta;
+
 type Story = StoryObj<typeof meta>;
 
 function SingleStory(args: React.ComponentProps<typeof Combobox>) {
@@ -47,11 +49,14 @@ function CustomValuesStory(args: React.ComponentProps<typeof Combobox>) {
 export const Single: Story = {
   render: (args) => <SingleStory {...args} />,
 };
+
 export const Multiple: Story = {
   render: (args) => <MultipleStory {...args} />,
 };
+
 export const CustomValues: Story = {
   args: { allowCustomValue: true },
   render: (args) => <CustomValuesStory {...args} />,
 };
+
 export const Disabled: Story = { args: { disabled: true, value: "community" } };

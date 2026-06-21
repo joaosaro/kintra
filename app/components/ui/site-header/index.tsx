@@ -7,7 +7,7 @@ import { localeLabels, localizePath, unlocalizePath } from "~/lib/i18n";
 import { useLocale, useLocalizedPath } from "~/lib/i18n-react";
 
 import * as styles from "./site-header.css";
-import { UserAvatar } from "./user-avatar";
+import { UserAvatar } from "../user-avatar";
 
 import type { AuthUser } from "~/lib/auth/user";
 

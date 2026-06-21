@@ -1,4 +1,4 @@
-import * as styles from "./site-header.css";
+import * as styles from "../site-header/site-header.css";
 
 import type { AuthUser } from "~/lib/auth/user";
 

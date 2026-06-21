@@ -30,6 +30,7 @@ export function Icon({ name, className }: { name: IconName; className?: string }
     strokeLinejoin: "round" as const,
     "aria-hidden": true,
   };
+
   const paths: Record<IconName, React.ReactNode> = {
     "arrow-left": (
       <>
@@ -142,5 +143,6 @@ export function Icon({ name, className }: { name: IconName; className?: string }
       </>
     ),
   };
+
   return <svg {...common}>{paths[name]}</svg>;
 }

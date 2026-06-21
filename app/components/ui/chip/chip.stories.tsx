@@ -1,4 +1,4 @@
-import { Chip } from "./chip";
+import { Chip } from ".";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
@@ -7,9 +7,13 @@ const meta = {
   component: Chip,
   args: { children: "Community" },
 } satisfies Meta<typeof Chip>;
+
 export default meta;
+
 type Story = StoryObj<typeof meta>;
+
 export const Default: Story = {};
+
 export const Removable: Story = {
   args: { onRemove: () => undefined, removeLabel: "Remove Community" },
 };

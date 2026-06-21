@@ -1,6 +1,6 @@
 import { useId, useMemo, useState, type FocusEvent, type KeyboardEvent } from "react";
 
-import { Chip } from "./chip";
+import { Chip } from "../chip";
 import * as styles from "./combobox.css";
 
 export type ComboboxOption = {

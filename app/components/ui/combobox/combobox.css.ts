@@ -3,7 +3,7 @@ import { style } from "@vanilla-extract/css";
 import { vars } from "~/styles/theme.css";
 import { zIndex } from "~/styles/z-index";
 
-import { control } from "./field.css";
+import { control } from "../field/field.css";
 
 export const root = style({ display: "grid", gap: 10 });
 export const chips = style({ display: "flex", flexWrap: "wrap", gap: 8 });

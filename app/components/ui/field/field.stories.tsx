@@ -1,4 +1,4 @@
-import { Field, Select, TextArea, TextInput } from "./field";
+import { Field, Select, TextArea, TextInput } from ".";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
@@ -17,6 +17,7 @@ export const Text: Story = {
     children: <TextInput placeholder="Enter a name" />,
   },
 };
+
 export const Invalid: Story = {
   args: {
     label: "Email",
@@ -24,12 +25,15 @@ export const Invalid: Story = {
     children: <TextInput type="email" defaultValue="invalid" />,
   },
 };
+
 export const Disabled: Story = {
   args: { label: "Locked value", children: <TextInput disabled defaultValue="Read only" /> },
 };
+
 export const LongText: Story = {
   args: { label: "Description", children: <TextArea placeholder="Describe it" /> },
 };
+
 export const Choice: Story = {
   args: {
     label: "City",
