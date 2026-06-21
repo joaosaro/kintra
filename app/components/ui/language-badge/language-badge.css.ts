@@ -12,7 +12,7 @@ export const badge = style({
   borderRadius: 999,
   background: vars.color.white,
   color: vars.color.muted,
-  fontSize: 9,
+  fontSize: "9px !important",
   fontWeight: 800,
   letterSpacing: ".04em",
   lineHeight: 1,
