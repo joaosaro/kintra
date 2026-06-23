@@ -100,6 +100,8 @@ export const sectionTitle = style({
 });
 
 export const fields = style({ display: "grid", gap: 16 });
+
+export const shortDescriptionTabs = style({ gap: 7 });
 export const columns = style({
   display: "grid",
   gridTemplateColumns: "repeat(2, minmax(0, 1fr))",

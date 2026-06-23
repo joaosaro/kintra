@@ -87,6 +87,8 @@ const en = {
   "Describe your relationship.": "Describe your relationship.",
   Description: "Description",
   "Short description": "Short description",
+  "The language selection applies only to this field.":
+    "The language selection applies only to this field.",
   "Description (English)": "Description (English)",
   "Description (Portuguese)": "Description (Portuguese)",
   "Content shown in {{language}}": "Content shown in {{language}}",

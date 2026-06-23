@@ -49,15 +49,20 @@ export function AboutEditor({ organization }: { organization: OrganizationDetail
         <TextInput name="name" defaultValue={organization.name} />
       </Field>
       <Tabs
-        label={t("Language")}
+        label={`${t("Short description")}: ${t("Language")}`}
+        className={styles.shortDescriptionTabs}
         defaultValue={defaultLanguage}
         keepMounted
+        size="small"
         tabs={[
           {
             id: "pt",
             label: "Português",
             content: (
-              <Field label={t("Short description")}>
+              <Field
+                label={t("Short description")}
+                hint={t("The language selection applies only to this field.")}
+              >
                 <TextArea
                   name="shortDescriptionPt"
                   rows={3}
@@ -71,7 +76,10 @@ export function AboutEditor({ organization }: { organization: OrganizationDetail
             id: "en",
             label: "English",
             content: (
-              <Field label={t("Short description")}>
+              <Field
+                label={t("Short description")}
+                hint={t("The language selection applies only to this field.")}
+              >
                 <TextArea
                   name="shortDescriptionEn"
                   rows={3}

@@ -1,6 +1,6 @@
 import { data, redirect } from "react-router";
 
-import { CuratorEditForm } from "~/features/review/components/curator-edit-form";
+import { OrganizationEditForm } from "~/features/review/components/organization-edit-form";
 import { isCurator } from "~/lib/auth/require-curator.server";
 import { requireUser } from "~/lib/auth/require-user.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
@@ -204,7 +204,7 @@ export default function OrganizationEditRoute({ actionData, loaderData }: Route.
   };
 
   return (
-    <CuratorEditForm
+    <OrganizationEditForm
       canEditModeration={loaderData.curatorAccess}
       canManageMedia={loaderData.curatorAccess}
       cancelPath={cancelPath}

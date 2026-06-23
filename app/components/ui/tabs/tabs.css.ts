@@ -19,6 +19,8 @@ export const list = style({
   overflowX: "auto",
 });
 
+export const listSmall = style({ padding: 2 });
+
 export const trigger = style({
   minHeight: 38,
   padding: "0 16px",
@@ -47,6 +49,13 @@ export const trigger = style({
       boxShadow: "0 1px 3px rgba(17, 24, 39, 0.08)",
     },
   },
+});
+
+export const triggerSmall = style({
+  minHeight: 30,
+  padding: "0 10px",
+  borderRadius: 5,
+  fontSize: 13,
 });
 
 export const panel = style({

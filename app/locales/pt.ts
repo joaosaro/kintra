@@ -90,6 +90,8 @@ const pt = {
   "Describe your relationship.": "Descreve a tua relação.",
   Description: "Descrição",
   "Short description": "Descrição curta",
+  "The language selection applies only to this field.":
+    "A seleção de idioma aplica-se apenas a este campo.",
   "Description (English)": "Descrição (inglês)",
   "Description (Portuguese)": "Descrição (português)",
   "Content shown in {{language}}": "Conteúdo apresentado em {{language}}",

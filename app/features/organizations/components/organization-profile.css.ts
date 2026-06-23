@@ -633,6 +633,8 @@ export const inlineColumns = style({
   },
 });
 
+export const shortDescriptionTabs = style({ gap: 7 });
+
 export const inlineActions = style({
   display: "flex",
   flexWrap: "wrap",

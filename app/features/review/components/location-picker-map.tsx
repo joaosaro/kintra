@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-import * as styles from "./curator-edit-form.css";
+import * as styles from "./organization-edit-form.css";
 
 import type { Map as MapLibreMap, Marker as MapLibreMarker } from "maplibre-gl";
 

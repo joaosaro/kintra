@@ -22,8 +22,8 @@ import {
 
 import { AddressAutocomplete } from "./address-autocomplete";
 import { CategoryCombobox } from "./category-combobox";
-import * as styles from "./curator-edit-form.css";
 import { NeighborhoodCombobox } from "./neighborhood-combobox";
+import * as styles from "./organization-edit-form.css";
 
 import type { SubmissionLogo, SubmissionPhoto, SubmissionRecord } from "~/lib/submissions/types";
 import type en from "~/locales/en";
@@ -55,7 +55,7 @@ function preferredLanguage(locale: "en" | "pt", hasPortuguese: boolean, hasEngli
   return hasEnglish || !hasPortuguese ? "en" : "pt";
 }
 
-export function CuratorEditForm({
+export function OrganizationEditForm({
   canEditModeration = true,
   canManageMedia = true,
   cancelPath = "/review",
@@ -172,13 +172,19 @@ export function CuratorEditForm({
               <Tabs
                 defaultValue={defaultContentLanguage}
                 keepMounted
-                label={t("Language")}
+                label={`${t("Short description")}: ${t("Language")}`}
+                className={styles.shortDescriptionTabs}
+                size="small"
                 tabs={[
                   {
                     id: "pt",
                     label: "Português",
                     content: (
-                      <Field label={t("Short description")} error={errors.shortDescription}>
+                      <Field
+                        label={t("Short description")}
+                        hint={t("The language selection applies only to this field.")}
+                        error={errors.shortDescription}
+                      >
                         <TextArea
                           name="shortDescriptionPt"
                           rows={3}
@@ -192,7 +198,10 @@ export function CuratorEditForm({
                     id: "en",
                     label: "English",
                     content: (
-                      <Field label={t("Short description")}>
+                      <Field
+                        label={t("Short description")}
+                        hint={t("The language selection applies only to this field.")}
+                      >
                         <TextArea
                           name="shortDescriptionEn"
                           rows={3}

@@ -3,8 +3,8 @@ import { useRef, useState } from "react";
 import { Button } from "~/components/ui/button";
 import { Field, TextInput } from "~/components/ui/field";
 
-import * as styles from "./curator-edit-form.css";
 import { LocationPickerMap } from "./location-picker-map";
+import * as styles from "./organization-edit-form.css";
 
 type PhotonFeature = {
   geometry: { coordinates: [number, number] };

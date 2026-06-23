@@ -16,20 +16,36 @@ export type TabsProps = {
   label: string;
   className?: string;
   keepMounted?: boolean;
+  size?: "default" | "small";
 };
 
 function classNames(...names: Array<string | undefined>) {
   return names.filter(Boolean).join(" ");
 }
 
-export function Tabs({ tabs, defaultValue, label, className, keepMounted = false }: TabsProps) {
+export function Tabs({
+  tabs,
+  defaultValue,
+  label,
+  className,
+  keepMounted = false,
+  size = "default",
+}: TabsProps) {
   const initialTab = tabs.some((tab) => tab.id === defaultValue) ? defaultValue : tabs[0]?.id;
+  const isSmall = size === "small";
 
   return (
     <RadixTabs.Root className={classNames(styles.root, className)} defaultValue={initialTab}>
-      <RadixTabs.List aria-label={label} className={styles.list}>
+      <RadixTabs.List
+        aria-label={label}
+        className={classNames(styles.list, isSmall ? styles.listSmall : undefined)}
+      >
         {tabs.map((tab) => (
-          <RadixTabs.Trigger className={styles.trigger} key={tab.id} value={tab.id}>
+          <RadixTabs.Trigger
+            className={classNames(styles.trigger, isSmall ? styles.triggerSmall : undefined)}
+            key={tab.id}
+            value={tab.id}
+          >
             {tab.label}
           </RadixTabs.Trigger>
         ))}

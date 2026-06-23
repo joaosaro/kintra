@@ -1,6 +1,6 @@
 import { data, redirect } from "react-router";
 
-import { CuratorEditForm } from "~/features/review/components/curator-edit-form";
+import { OrganizationEditForm } from "~/features/review/components/organization-edit-form";
 import { requireCurator } from "~/lib/auth/require-curator.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
 import { publicPositionStatuses } from "~/lib/organizations/types";
@@ -157,7 +157,7 @@ export default function CuratorEditSubmission({ actionData, loaderData }: Route.
   };
 
   return (
-    <CuratorEditForm
+    <OrganizationEditForm
       errors={{
         ...(actionData?.errors ?? {}),
         form: actionData?.errors?.form ?? loaderData.errorMessage ?? undefined,
