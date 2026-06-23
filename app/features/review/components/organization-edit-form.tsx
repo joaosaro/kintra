@@ -1,7 +1,7 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Form, Link } from "react-router";
+import { Form, Link, useNavigation } from "react-router";
 
 import { Alert } from "~/components/ui/alert";
 import { Button } from "~/components/ui/button";
@@ -62,6 +62,7 @@ export function OrganizationEditForm({
   errors = {},
   logo = null,
   photos = [],
+  showSubmissionContext = true,
   submission,
 }: {
   canEditModeration?: boolean;
@@ -70,13 +71,16 @@ export function OrganizationEditForm({
   errors?: Partial<Record<string, string>>;
   logo?: SubmissionLogo | null;
   photos?: SubmissionPhoto[];
+  showSubmissionContext?: boolean;
   submission: SubmissionRecord;
 }) {
   const { t } = useTranslation();
   const locale = useLocale();
   const localizedPath = useLocalizedPath();
+  const navigation = useNavigation();
   const [slug, setSlug] = useState(submission.slug ?? "");
   const [selectedCity, setSelectedCity] = useState(submission.city ?? "Lisbon");
+  const isSaving = navigation.state !== "idle" && navigation.formData !== undefined;
   const shortDescriptionPt = submission.shortDescriptionPt;
   const shortDescriptionEn =
     submission.shortDescriptionEn ||
@@ -110,7 +114,12 @@ export function OrganizationEditForm({
           <h1>{submission.name || t("Untitled submission")}</h1>
         </header>
 
-        <Form method="post" encType="multipart/form-data" className={styles.form}>
+        <Form
+          aria-busy={isSaving}
+          method="post"
+          encType="multipart/form-data"
+          className={styles.form}
+        >
           {/* Curator fields */}
           {canEditModeration ? (
             <section className={styles.section}>
@@ -329,28 +338,32 @@ export function OrganizationEditForm({
                   placeholder="https://"
                 />
               </Field>
-              <Field label={t("Submitter relationship")} error={errors.submitterRelationship}>
-                <TextInput
-                  type="text"
-                  name="submitterRelationship"
-                  defaultValue={submission.submitterRelationship}
-                />
-              </Field>
-              <Field label={t("Source URL")} error={errors.sourceUrl}>
-                <TextInput
-                  type="url"
-                  name="sourceUrl"
-                  defaultValue={submission.sourceUrl ?? ""}
-                  placeholder="https://"
-                />
-              </Field>
-              <Field label={t("Supporting note")} error={errors.evidence}>
-                <TextArea
-                  name="supportingNote"
-                  rows={4}
-                  defaultValue={submission.supportingNote ?? ""}
-                />
-              </Field>
+              {showSubmissionContext ? (
+                <>
+                  <Field label={t("Submitter relationship")} error={errors.submitterRelationship}>
+                    <TextInput
+                      type="text"
+                      name="submitterRelationship"
+                      defaultValue={submission.submitterRelationship}
+                    />
+                  </Field>
+                  <Field label={t("Source URL")} error={errors.sourceUrl}>
+                    <TextInput
+                      type="url"
+                      name="sourceUrl"
+                      defaultValue={submission.sourceUrl ?? ""}
+                      placeholder="https://"
+                    />
+                  </Field>
+                  <Field label={t("Supporting note")} error={errors.evidence}>
+                    <TextArea
+                      name="supportingNote"
+                      rows={4}
+                      defaultValue={submission.supportingNote ?? ""}
+                    />
+                  </Field>
+                </>
+              ) : null}
             </div>
           </section>
 
@@ -395,10 +408,16 @@ export function OrganizationEditForm({
           ) : null}
 
           <div className={styles.actions}>
-            <Button type="submit" variant="primary">
-              {t("Save changes")}
+            <Button aria-busy={isSaving} loading={isSaving} type="submit" variant="primary">
+              {isSaving ? t("Saving...") : t("Save changes")}
             </Button>
-            <Link to={localizedPath(cancelPath)} className={styles.cancelLink}>
+            <Link
+              aria-disabled={isSaving}
+              className={styles.cancelLink}
+              onClick={isSaving ? (event) => event.preventDefault() : undefined}
+              tabIndex={isSaving ? -1 : undefined}
+              to={localizedPath(cancelPath)}
+            >
               {cancelPath === "/review" ? t("Back to review") : t("Back to profile")}
             </Link>
           </div>

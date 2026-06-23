@@ -68,7 +68,10 @@ export function OrganizationProfile({
   const [shareStatus, setShareStatus] = useState<ShareStatus>("idle");
 
   const saveFetcher = useFetcher<{ isSaved: boolean }>();
-  const optimisticSaved = saveFetcher.data?.isSaved ?? isSaved;
+  const pendingSaveIntent = saveFetcher.formData?.get("intent");
+  const optimisticSaved = pendingSaveIntent
+    ? pendingSaveIntent === "save"
+    : (saveFetcher.data?.isSaved ?? isSaved);
   const loginWithNext = `${localizedPath("/login")}?next=${encodeURIComponent(location.pathname)}`;
   const claimPath = localizedPath(`/organizations/${organization.slug}/claim`);
   const claimLoginPath = `${localizedPath("/login")}?next=${encodeURIComponent(claimPath)}`;

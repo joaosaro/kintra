@@ -622,6 +622,15 @@ export const inlineFields = style({
   gap: 12,
 });
 
+export const inlineFieldset = style({
+  minWidth: 0,
+  display: "grid",
+  gap: 14,
+  margin: 0,
+  padding: 0,
+  border: 0,
+});
+
 export const inlineColumns = style({
   display: "grid",
   gridTemplateColumns: "repeat(2, minmax(0, 1fr))",

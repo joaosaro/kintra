@@ -124,6 +124,7 @@ export async function action({ params, request }: Route.ActionArgs) {
           acronym,
           publicPositionStatus,
           publicPositionText,
+          { includeSubmissionContext: false },
         )
       : await updateOwnedOrganization(supabase, submission.id, values);
 
@@ -214,6 +215,7 @@ export default function OrganizationEditRoute({ actionData, loaderData }: Route.
       }}
       logo={loaderData.logo}
       photos={loaderData.photos}
+      showSubmissionContext={false}
       submission={submission}
     />
   );
