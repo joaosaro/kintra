@@ -56,10 +56,14 @@ export function useMapLibreMap({
   const markersRef = useRef(new Map<string, OrganizationMarker>());
   const MarkerRef = useRef<typeof MapLibreMarker | null>(null);
   const initialOrganizationsRef = useRef(organizations);
+  const initialMapCenterRef = useRef(mapCenter);
+  const initialMapZoomRef = useRef(mapZoom);
   const onSelectRef = useRef(onSelect);
   const selectedSlugRef = useRef(selectedSlug);
   const [error, setError] = useState<string | null>(null);
   const [isReady, setIsReady] = useState(false);
+  const mapLongitude = mapCenter?.[0];
+  const mapLatitude = mapCenter?.[1];
 
   useEffect(() => {
     onSelectRef.current = onSelect;
@@ -87,8 +91,9 @@ export function useMapLibreMap({
         }
 
         MarkerRef.current = Marker;
-        const center = mapCenter ?? fallbackCenter(initialOrganizationsRef.current);
-        const zoom = mapZoom ?? (compact ? 12 : 13);
+        const center =
+          initialMapCenterRef.current ?? fallbackCenter(initialOrganizationsRef.current);
+        const zoom = initialMapZoomRef.current ?? (compact ? 12 : 13);
 
         const map = new Map({
           attributionControl: { compact: true },
@@ -130,7 +135,7 @@ export function useMapLibreMap({
       mapRef.current = null;
       setIsReady(false);
     };
-  }, [compact, mapCenter, mapZoom]);
+  }, [compact]);
 
   // Marker sync — adds/removes markers when filtered organizations change.
   useEffect(() => {
@@ -199,11 +204,15 @@ export function useMapLibreMap({
   }, [selectedSlug]);
 
   useEffect(() => {
-    if (!mapCenter || !mapRef.current) {
+    if (mapLongitude === undefined || mapLatitude === undefined || !mapRef.current) {
       return;
     }
-    mapRef.current.flyTo({ center: mapCenter, zoom: mapZoom ?? 13, duration: 800 });
-  }, [mapCenter, mapZoom]);
+    mapRef.current.flyTo({
+      center: [mapLongitude, mapLatitude],
+      zoom: mapZoom ?? 13,
+      duration: 800,
+    });
+  }, [mapLatitude, mapLongitude, mapZoom]);
 
   return { error, isReady, mapElementRef };
 }
