@@ -46,15 +46,16 @@ Current behavior:
 
 ## Political Alignment Disclosure Display
 
-Profiles show a "Political alignment disclosure" info row with one of three
-values:
+Profiles may show a "Political alignment disclosure" info row with one of three
+values when a curator has provided a classification:
 
-- `none_disclosed`
+- `neutral`
 - `unofficial_tendency`
 - `official_alignment`
 
 Profiles may also show explanation text when `public_position_text` is present.
-This field is curator-managed and is not set by ordinary contributors.
+This field is optional, curator-managed, and is not set by ordinary
+contributors.
 
 ## What Matters Product-Wise
 

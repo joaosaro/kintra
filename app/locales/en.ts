@@ -195,9 +195,10 @@ const en = {
   "Neighborhood only": "Neighborhood only",
   "No organizations found here yet.": "No organizations found here yet.",
   "No stated public position": "No stated public position",
-  "None disclosed": "None disclosed",
+  "Neutral across major political alignments": "Neutral across major political alignments",
   "No submissions yet": "No submissions yet",
   "Not added": "Not added",
+  "Not specified": "Not specified",
 
   "Oops!": "Oops!",
   Profile: "Profile",

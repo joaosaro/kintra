@@ -633,19 +633,6 @@ export const inlineColumns = style({
   },
 });
 
-export const inlineRadioGroup = style({
-  display: "grid",
-  gap: 8,
-});
-
-globalStyle(`${inlineRadioGroup} label`, {
-  display: "flex",
-  alignItems: "center",
-  gap: 8,
-  color: vars.color.ink,
-  fontSize: 14,
-});
-
 export const inlineActions = style({
   display: "flex",
   flexWrap: "wrap",

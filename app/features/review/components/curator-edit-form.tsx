@@ -42,7 +42,7 @@ const organizationTypeLabels: Record<OrganizationType, TKey> = {
 };
 
 const publicPositionStatusLabels: Record<PublicPositionStatus, TKey> = {
-  none_disclosed: "None disclosed",
+  neutral: "Neutral across major political alignments",
   unofficial_tendency: "Unofficial tendency",
   official_alignment: "Official alignment",
 };
@@ -350,20 +350,18 @@ export function CuratorEditForm({
             <section className={styles.section}>
               <h2 className={styles.sectionTitle}>{t("Political alignment disclosure")}</h2>
               <div className={styles.fields}>
-                <Field label={t("Political alignment disclosure")}>
-                  <div className={styles.radioGroup}>
+                <Field label={t("Political alignment disclosure")} hint={t("Optional")}>
+                  <Select
+                    name="publicPositionStatus"
+                    defaultValue={submission.publicPositionStatus ?? ""}
+                  >
+                    <option value="">{t("Not specified")}</option>
                     {publicPositionStatuses.map((v) => (
-                      <label key={v}>
-                        <input
-                          type="radio"
-                          name="publicPositionStatus"
-                          value={v}
-                          defaultChecked={submission.publicPositionStatus === v}
-                        />
+                      <option key={v} value={v}>
                         {t(publicPositionStatusLabels[v])}
-                      </label>
+                      </option>
                     ))}
-                  </div>
+                  </Select>
                 </Field>
                 <Field label={t("Explanation")} hint={t("Optional")}>
                   <TextArea

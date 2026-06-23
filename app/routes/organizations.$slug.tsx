@@ -248,11 +248,13 @@ export async function action({ params, request }: Route.ActionArgs) {
     const rawStatus = String(
       formData.get("publicPositionStatus") ?? submission.publicPositionStatus,
     );
-    const publicPositionStatus: PublicPositionStatus = publicPositionStatuses.includes(
+    const publicPositionStatus: PublicPositionStatus | null = publicPositionStatuses.includes(
       rawStatus as PublicPositionStatus,
     )
       ? (rawStatus as PublicPositionStatus)
-      : submission.publicPositionStatus;
+      : rawStatus === ""
+        ? null
+        : submission.publicPositionStatus;
     const publicPositionText = formData.has("publicPositionText")
       ? String(formData.get("publicPositionText") ?? "").trim() || null
       : submission.publicPositionText;

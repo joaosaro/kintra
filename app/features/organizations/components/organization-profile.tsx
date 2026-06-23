@@ -402,18 +402,22 @@ export function OrganizationProfile({
                   </div>
                 ) : null}
               </div>
-              <div className={styles.publicPosition}>
-                <div className={styles.sectionHeader}>
-                  <h3 className={styles.subheading}>{t("Political alignment disclosure")}</h3>
-                  {isCurator ? <PublicPositionEditor organization={organization} /> : null}
+              {organization.publicPositionStatus || isCurator ? (
+                <div className={styles.publicPosition}>
+                  <div className={styles.sectionHeader}>
+                    <h3 className={styles.subheading}>{t("Political alignment disclosure")}</h3>
+                    {isCurator ? <PublicPositionEditor organization={organization} /> : null}
+                  </div>
+                  {organization.publicPositionStatus ? (
+                    <p className={styles.body}>
+                      {t(publicPositionStatusLabels[organization.publicPositionStatus])}
+                    </p>
+                  ) : null}
+                  {organization.publicPositionText ? (
+                    <p className={styles.body}>{organization.publicPositionText}</p>
+                  ) : null}
                 </div>
-                <p className={styles.body}>
-                  {t(publicPositionStatusLabels[organization.publicPositionStatus])}
-                </p>
-                {organization.publicPositionText ? (
-                  <p className={styles.body}>{organization.publicPositionText}</p>
-                ) : null}
-              </div>
+              ) : null}
             </section>
             <section className={styles.section} id="activities">
               <div className={styles.sectionHeader}>

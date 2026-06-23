@@ -164,8 +164,7 @@ function mapDetail(
     phone: String(row.phone ?? ""),
     tags: (row.tags as string[]) ?? [],
     quote: String(row.quote ?? ""),
-    publicPositionStatus:
-      (row.public_position_status as PublicPositionStatus | null) ?? "none_disclosed",
+    publicPositionStatus: (row.public_position_status as PublicPositionStatus | null) ?? null,
     publicPositionText: row.public_position_text ? String(row.public_position_text) : null,
     activities: (row.activities as OrganizationDetail["activities"]) ?? [],
     supportOptions: (row.support_options as OrganizationDetail["supportOptions"]) ?? [],

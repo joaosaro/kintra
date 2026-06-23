@@ -170,8 +170,8 @@ Canonical organization identity and content:
 - Website, Instagram, email, and phone
 - Accessibility notes
 - `public_position_status` — `public_position_status` enum:
-  `none_disclosed`, `unofficial_tendency`, `official_alignment`. Defaults to
-  `none_disclosed`. Curator-only field.
+  `neutral`, `unofficial_tendency`, `official_alignment`. Nullable with no
+  default. Curator-only field.
 - `public_position_text` — nullable explanation text for the selected political
   alignment disclosure level. Curator-only field.
 - Created and updated timestamps

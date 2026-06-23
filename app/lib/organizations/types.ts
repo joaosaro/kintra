@@ -47,7 +47,7 @@ export type Category = {
 };
 
 export const publicPositionStatuses = [
-  "none_disclosed",
+  "neutral",
   "unofficial_tendency",
   "official_alignment",
 ] as const;
@@ -98,7 +98,7 @@ export type OrganizationDetail = OrganizationSummary & {
   phone: string;
   tags: string[];
   quote: string;
-  publicPositionStatus: PublicPositionStatus;
+  publicPositionStatus: PublicPositionStatus | null;
   publicPositionText: string | null;
   activities: Array<{
     id: string;

@@ -43,7 +43,7 @@ export type SubmissionRecord = SubmissionFormValues & {
   id: string;
   logo: SubmissionLogo | null;
   ownerUserId: string | null;
-  publicPositionStatus: PublicPositionStatus;
+  publicPositionStatus: PublicPositionStatus | null;
   publicPositionText: string | null;
   slug: string | null;
   status: SubmissionStatus;

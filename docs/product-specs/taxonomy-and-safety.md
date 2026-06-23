@@ -46,18 +46,18 @@ suggests a non-official tendency.
 
 ```ts
 public_position_status:
-  | "none_disclosed"
+  | "neutral"
   | "unofficial_tendency"
   | "official_alignment"
+  | null
 
 public_position_text: string | null
 ```
 
 Meaning:
 
-- `none_disclosed`: the organization has not disclosed a political alignment.
-  General values, mission statements, or CSR language do not count unless tied
-  to a political issue, party, candidate, policy, or campaign
+- `neutral`: the organization is neutral across major political alignments; this
+  does not imply that it has no positions on political issues
 - `unofficial_tendency`: the organization has no official political alignment,
   but observable public behavior suggests a possible tendency
 - `official_alignment`: the organization has explicitly stated or acted on a
@@ -67,9 +67,11 @@ Meaning:
 Current behavior:
 
 - This field is curator-managed
+- The classification is optional; `null` means that no classification has been
+  provided
 - Submission authors do not set it
-- Public profiles show the disclosure level and may display explanation text
-  when present
+- Public profiles show the disclosure level only when one has been provided and
+  may display explanation text when present
 
 ## Trust and Safety Rules
 

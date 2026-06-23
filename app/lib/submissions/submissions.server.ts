@@ -172,8 +172,7 @@ function mapSubmission(row: DatabaseRow): SubmissionRecord {
     submitterId: String(row.submitter_id),
     submitterRelationship: String(row.submitter_relationship ?? ""),
     supportingNote: row.supporting_note ? String(row.supporting_note) : null,
-    publicPositionStatus:
-      (row.public_position_status as PublicPositionStatus | null) ?? "none_disclosed",
+    publicPositionStatus: (row.public_position_status as PublicPositionStatus | null) ?? null,
     publicPositionText: row.public_position_text ? String(row.public_position_text) : null,
     updatedAt: String(row.updated_at),
     websiteUrl: String(row.website_url ?? ""),
@@ -470,7 +469,7 @@ export async function updateCuratorOrganization(
   values: SubmissionFormValues,
   slug: string | null,
   acronym: string | null,
-  publicPositionStatus: PublicPositionStatus,
+  publicPositionStatus: PublicPositionStatus | null,
   publicPositionText: string | null,
 ) {
   const payload = {

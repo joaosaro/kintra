@@ -88,11 +88,11 @@ export async function action({ params, request }: Route.ActionArgs) {
       .toLowerCase() || null;
   const acronym = String(formData.get("acronym") ?? "").trim() || null;
   const rawStatus = String(formData.get("publicPositionStatus") ?? "");
-  const publicPositionStatus: PublicPositionStatus = publicPositionStatuses.includes(
+  const publicPositionStatus: PublicPositionStatus | null = publicPositionStatuses.includes(
     rawStatus as PublicPositionStatus,
   )
     ? (rawStatus as PublicPositionStatus)
-    : "none_disclosed";
+    : null;
   const publicPositionText = String(formData.get("publicPositionText") ?? "").trim() || null;
 
   try {

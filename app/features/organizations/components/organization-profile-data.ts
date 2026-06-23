@@ -12,7 +12,7 @@ export const organizationTypeLabels = {
 } as const;
 
 export const publicPositionStatusLabels = {
-  none_disclosed: "None disclosed",
+  neutral: "Neutral across major political alignments",
   unofficial_tendency: "Unofficial tendency",
   official_alignment: "Official alignment",
 } as const;
