@@ -31,6 +31,12 @@ export const control = style({
       color: vars.color.muted,
       cursor: "not-allowed",
     },
+    "&[readonly]": {
+      background: vars.color.soft,
+      borderColor: vars.color.line,
+      cursor: "default",
+      fontWeight: 650,
+    },
     '&[aria-invalid="true"]': {
       borderColor: vars.color.danger,
     },

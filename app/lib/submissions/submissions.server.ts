@@ -210,7 +210,7 @@ function mapPhoto(row: DatabaseRow): SubmissionPhoto {
   };
 }
 
-function toOrganizationDatabaseValues(values: SubmissionFormValues) {
+function toProfileDatabaseValues(values: SubmissionFormValues) {
   const shortDescription = values.shortDescriptionPt || values.shortDescriptionEn;
   const payload = {
     address: values.address,
@@ -229,11 +229,17 @@ function toOrganizationDatabaseValues(values: SubmissionFormValues) {
     name: values.name,
     neighborhood: values.neighborhood,
     organization_legal_form: values.organizationLegalForm,
-    organization_type: values.organizationType,
     website_url: values.websiteUrl,
   };
 
   return payload;
+}
+
+function toOrganizationDatabaseValues(values: SubmissionFormValues) {
+  return {
+    ...toProfileDatabaseValues(values),
+    organization_type: values.organizationType,
+  };
 }
 
 function toDatabaseValues(values: SubmissionFormValues) {
@@ -477,10 +483,10 @@ export async function updateCuratorOrganization(
   acronym: string | null,
   publicPositionStatus: PublicPositionStatus | null,
   publicPositionText: string | null,
-  { includeSubmissionContext = true }: { includeSubmissionContext?: boolean } = {},
+  { includeSubmissionFields = true }: { includeSubmissionFields?: boolean } = {},
 ) {
   const payload = {
-    ...(includeSubmissionContext ? toDatabaseValues(values) : toOrganizationDatabaseValues(values)),
+    ...(includeSubmissionFields ? toDatabaseValues(values) : toProfileDatabaseValues(values)),
     slug: slug || null,
     acronym: acronym || null,
     public_position_status: publicPositionStatus,
@@ -530,7 +536,7 @@ export async function updateOwnedOrganization(
   id: string,
   values: SubmissionFormValues,
 ) {
-  const payload = toOrganizationDatabaseValues(values);
+  const payload = toProfileDatabaseValues(values);
   const { data, error } = await supabase
     .from("organizations")
     .update(payload)

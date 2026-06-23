@@ -56,6 +56,7 @@ function preferredLanguage(locale: "en" | "pt", hasPortuguese: boolean, hasEngli
 }
 
 export function OrganizationEditForm({
+  canEditEntityType = true,
   canEditModeration = true,
   canManageMedia = true,
   cancelPath = "/review",
@@ -65,6 +66,7 @@ export function OrganizationEditForm({
   showSubmissionContext = true,
   submission,
 }: {
+  canEditEntityType?: boolean;
   canEditModeration?: boolean;
   canManageMedia?: boolean;
   cancelPath?: string;
@@ -248,17 +250,31 @@ export function OrganizationEditForm({
                 </Field>
                 <Field
                   label={t("Entity type")}
-                  hint={t("Optional")}
+                  hint={canEditEntityType ? t("Optional") : undefined}
                   error={errors.organizationType}
                 >
-                  <Select name="organizationType" defaultValue={submission.organizationType ?? ""}>
-                    <option value="">{t("Regular organization")}</option>
-                    {organizationTypes.map((organizationType) => (
-                      <option key={organizationType} value={organizationType}>
-                        {t(organizationTypeLabels[organizationType])}
-                      </option>
-                    ))}
-                  </Select>
+                  {canEditEntityType ? (
+                    <Select
+                      name="organizationType"
+                      defaultValue={submission.organizationType ?? ""}
+                    >
+                      <option value="">{t("Regular organization")}</option>
+                      {organizationTypes.map((organizationType) => (
+                        <option key={organizationType} value={organizationType}>
+                          {t(organizationTypeLabels[organizationType])}
+                        </option>
+                      ))}
+                    </Select>
+                  ) : (
+                    <TextInput
+                      readOnly
+                      value={
+                        submission.organizationType
+                          ? t(organizationTypeLabels[submission.organizationType])
+                          : t("Regular organization")
+                      }
+                    />
+                  )}
                 </Field>
               </div>
               <Field label={t("Categories")} error={errors.category}>

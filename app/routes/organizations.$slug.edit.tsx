@@ -124,7 +124,7 @@ export async function action({ params, request }: Route.ActionArgs) {
           acronym,
           publicPositionStatus,
           publicPositionText,
-          { includeSubmissionContext: false },
+          { includeSubmissionFields: false },
         )
       : await updateOwnedOrganization(supabase, submission.id, values);
 
@@ -206,6 +206,7 @@ export default function OrganizationEditRoute({ actionData, loaderData }: Route.
 
   return (
     <OrganizationEditForm
+      canEditEntityType={false}
       canEditModeration={loaderData.curatorAccess}
       canManageMedia={loaderData.curatorAccess}
       cancelPath={cancelPath}

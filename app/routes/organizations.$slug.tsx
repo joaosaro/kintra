@@ -268,6 +268,7 @@ export async function action({ params, request }: Route.ActionArgs) {
           submission.acronym,
           publicPositionStatus,
           publicPositionText,
+          { includeSubmissionFields: false },
         )
       : await updateOwnedOrganization(supabase, submission.id, values);
 

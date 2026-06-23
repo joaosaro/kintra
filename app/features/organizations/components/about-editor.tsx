@@ -4,7 +4,7 @@ import { Field, Select, TextArea, TextInput } from "~/components/ui/field";
 import { Tabs } from "~/components/ui/tabs";
 import { useLocale } from "~/lib/i18n-react";
 import { categories } from "~/lib/organizations/fixtures";
-import { organizationLegalForms, organizationTypes } from "~/lib/organizations/types";
+import { organizationLegalForms } from "~/lib/organizations/types";
 
 import { InlineEditSection } from "./inline-edit-section";
 import { organizationLegalFormLabels, organizationTypeLabels } from "./organization-profile-data";
@@ -115,14 +115,14 @@ export function AboutEditor({ organization }: { organization: OrganizationDetail
           </Select>
         </Field>
         <Field label={t("Entity type")}>
-          <Select name="organizationType" defaultValue={organization.organizationType ?? ""}>
-            <option value="">{t("Regular organization")}</option>
-            {organizationTypes.map((organizationType) => (
-              <option key={organizationType} value={organizationType}>
-                {t(organizationTypeLabels[organizationType])}
-              </option>
-            ))}
-          </Select>
+          <TextInput
+            readOnly
+            value={
+              organization.organizationType
+                ? t(organizationTypeLabels[organization.organizationType])
+                : t("Regular organization")
+            }
+          />
         </Field>
       </div>
       <div className={styles.inlineColumns}>

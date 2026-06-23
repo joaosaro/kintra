@@ -377,11 +377,11 @@ export function OrganizationProfile({
                       {t(organizationLegalFormLabels[organization.organizationLegalForm])}
                     </Info>
                   ) : null}
-                  {organization.organizationType ? (
-                    <Info icon="target" title={t("Entity type")}>
-                      {t(organizationTypeLabels[organization.organizationType])}
-                    </Info>
-                  ) : null}
+                  <Info icon="target" title={t("Entity type")}>
+                    {organization.organizationType
+                      ? t(organizationTypeLabels[organization.organizationType])
+                      : t("Regular organization")}
+                  </Info>
                   {organization.entranceCriteria ? (
                     <Info icon="users" title={t("Entrance criteria")}>
                       {organization.entranceCriteria}
