@@ -29,7 +29,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
       data: { user },
     },
     organizations,
-  ] = await Promise.all([supabase.auth.getUser(), listOrganizations(supabase, {}, locale)]);
+  ] = await Promise.all([supabase.auth.getUser(), listOrganizations(supabase)]);
   const savedSlugs = user ? await listSavedOrganizationSlugs(supabase, user.id) : [];
 
   return {

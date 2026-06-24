@@ -1,7 +1,4 @@
-import { resolveLocalizedValue } from "~/lib/organizations/localized-content";
-
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { SupportedLocale } from "~/lib/i18n";
 import type { OrganizationSummary, CategoryKey } from "~/lib/organizations/types";
 
 type SavedRow = {
@@ -16,23 +13,13 @@ type SavedRow = {
     neighborhood: string;
     city: string;
     short_description: string;
-    short_description_en: string | null;
-    short_description_pt: string | null;
     latitude: number | null;
     longitude: number | null;
   };
 };
 
-function mapSavedRow(
-  row: SavedRow,
-  locale: SupportedLocale,
-): OrganizationSummary & { savedAt: string } {
+function mapSavedRow(row: SavedRow): OrganizationSummary & { savedAt: string } {
   const org = row.organizations;
-  const shortDescription = resolveLocalizedValue(
-    locale,
-    { en: org.short_description_en, pt: org.short_description_pt },
-    org.short_description,
-  );
 
   return {
     slug: org.slug,
@@ -45,10 +32,7 @@ function mapSavedRow(
     categories: org.categories ?? [],
     neighborhood: org.neighborhood ?? "",
     city: org.city ?? "",
-    shortDescription: shortDescription.value,
-    shortDescriptionEn: org.short_description_en ?? "",
-    shortDescriptionPt: org.short_description_pt ?? "",
-    shortDescriptionFallbackLocale: shortDescription.fallbackLocale,
+    shortDescription: org.short_description,
     location:
       org.latitude != null && org.longitude != null
         ? { latitude: org.latitude, longitude: org.longitude }
@@ -122,7 +106,6 @@ export async function listSavedOrganizationSlugs(
 export async function listSavedOrganizations(
   supabase: SupabaseClient,
   userId: string,
-  locale: SupportedLocale = "pt",
 ): Promise<Array<OrganizationSummary & { savedAt: string }>> {
   const { data, error } = await supabase
     .from("saved_organizations")
@@ -132,7 +115,7 @@ export async function listSavedOrganizations(
       organizations!inner(
         slug, name, organization_legal_form, organization_type,
         primary_category, categories, neighborhood, city,
-        short_description, short_description_pt, short_description_en,
+        short_description,
         latitude, longitude, status
       )
     `,
@@ -145,5 +128,5 @@ export async function listSavedOrganizations(
     throw new Error("Unable to load saved organizations.");
   }
 
-  return (data ?? []).map((row) => mapSavedRow(row as unknown as SavedRow, locale));
+  return (data ?? []).map((row) => mapSavedRow(row as unknown as SavedRow));
 }

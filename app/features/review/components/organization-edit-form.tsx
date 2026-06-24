@@ -8,8 +8,7 @@ import { Button } from "~/components/ui/button";
 import { Field, Select, TextArea, TextInput } from "~/components/ui/field";
 import { LogoDropzone, PhotoDropzone } from "~/components/ui/image-dropzone";
 import { SiteHeader } from "~/components/ui/site-header";
-import { Tabs } from "~/components/ui/tabs";
-import { useLocale, useLocalizedPath } from "~/lib/i18n-react";
+import { useLocalizedPath } from "~/lib/i18n-react";
 import { cities } from "~/lib/organizations/cities";
 import {
   organizationLegalForms,
@@ -47,14 +46,6 @@ const publicPositionStatusLabels: Record<PublicPositionStatus, TKey> = {
   official_alignment: "Official alignment",
 };
 
-function preferredLanguage(locale: "en" | "pt", hasPortuguese: boolean, hasEnglish: boolean) {
-  if (locale === "pt") {
-    return hasPortuguese || !hasEnglish ? "pt" : "en";
-  }
-
-  return hasEnglish || !hasPortuguese ? "en" : "pt";
-}
-
 export function OrganizationEditForm({
   canEditEntityType = true,
   canEditModeration = true,
@@ -77,21 +68,11 @@ export function OrganizationEditForm({
   submission: SubmissionRecord;
 }) {
   const { t } = useTranslation();
-  const locale = useLocale();
   const localizedPath = useLocalizedPath();
   const navigation = useNavigation();
   const [slug, setSlug] = useState(submission.slug ?? "");
   const [selectedCity, setSelectedCity] = useState(submission.city ?? "Lisbon");
   const isSaving = navigation.state !== "idle" && navigation.formData !== undefined;
-  const shortDescriptionPt = submission.shortDescriptionPt;
-  const shortDescriptionEn =
-    submission.shortDescriptionEn ||
-    (!submission.shortDescriptionPt ? submission.shortDescription : "");
-  const defaultContentLanguage = preferredLanguage(
-    locale,
-    Boolean(shortDescriptionPt),
-    Boolean(shortDescriptionEn),
-  );
 
   return (
     <div className={styles.page}>
@@ -180,50 +161,13 @@ export function OrganizationEditForm({
                   <LogoDropzone existingLogo={logo} organizationName={submission.name} />
                 ) : null}
               </div>
-              <Tabs
-                defaultValue={defaultContentLanguage}
-                keepMounted
-                label={`${t("Short description")}: ${t("Language")}`}
-                className={styles.shortDescriptionTabs}
-                size="small"
-                tabs={[
-                  {
-                    id: "pt",
-                    label: "Português",
-                    content: (
-                      <Field
-                        label={t("Short description")}
-                        hint={t("The language selection applies only to this field.")}
-                        error={errors.shortDescription}
-                      >
-                        <TextArea
-                          name="shortDescriptionPt"
-                          rows={3}
-                          defaultValue={shortDescriptionPt}
-                          lang="pt"
-                        />
-                      </Field>
-                    ),
-                  },
-                  {
-                    id: "en",
-                    label: "English",
-                    content: (
-                      <Field
-                        label={t("Short description")}
-                        hint={t("The language selection applies only to this field.")}
-                      >
-                        <TextArea
-                          name="shortDescriptionEn"
-                          rows={3}
-                          defaultValue={shortDescriptionEn}
-                          lang="en"
-                        />
-                      </Field>
-                    ),
-                  },
-                ]}
-              />
+              <Field label={t("Short description")} error={errors.shortDescription}>
+                <TextArea
+                  name="shortDescription"
+                  rows={3}
+                  defaultValue={submission.shortDescription}
+                />
+              </Field>
               <Field label={t("Description")} error={errors.description}>
                 <TextArea name="description" rows={5} defaultValue={submission.description} />
               </Field>

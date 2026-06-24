@@ -21,8 +21,6 @@ export type SubmissionFormValues = {
   contactEmail: string;
   description: string;
   shortDescription: string;
-  shortDescriptionEn: string;
-  shortDescriptionPt: string;
   entranceCriteria: string | null;
   latitude: number | null;
   locationVisibility: LocationVisibility | null;

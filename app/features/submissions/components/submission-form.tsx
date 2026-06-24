@@ -39,8 +39,6 @@ const emptyValues: SubmissionFormValues = {
   contactEmail: "",
   description: "",
   shortDescription: "",
-  shortDescriptionEn: "",
-  shortDescriptionPt: "",
   entranceCriteria: null,
   latitude: null,
   locationVisibility: null,
@@ -157,27 +155,12 @@ export function SubmissionForm({
                 </Field>
                 <LogoDropzone existingLogo={logo} organizationName={values.name} />
               </div>
-              <div className={styles.localizedFields}>
-                <Field
-                  label={`${t("Short description")} (Português)`}
-                  error={errors.shortDescription ? t(errors.shortDescription as TKey) : undefined}
-                >
-                  <TextArea
-                    name="shortDescriptionPt"
-                    rows={3}
-                    defaultValue={values.shortDescriptionPt}
-                    lang="pt"
-                  />
-                </Field>
-                <Field label={`${t("Short description")} (English)`}>
-                  <TextArea
-                    name="shortDescriptionEn"
-                    rows={3}
-                    defaultValue={values.shortDescriptionEn}
-                    lang="en"
-                  />
-                </Field>
-              </div>
+              <Field
+                label={t("Short description")}
+                error={errors.shortDescription ? t(errors.shortDescription as TKey) : undefined}
+              >
+                <TextArea name="shortDescription" rows={3} defaultValue={values.shortDescription} />
+              </Field>
               <Field
                 label={t("Description")}
                 error={errors.description ? t(errors.description as TKey) : undefined}

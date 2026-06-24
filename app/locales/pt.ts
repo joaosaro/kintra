@@ -20,8 +20,7 @@ const pt = {
   "Add a community group or initiative": "Adicionar um grupo ou iniciativa comunitária",
   "Add a contact email.": "Adiciona um email de contacto.",
   "Add a description.": "Adiciona uma descrição.",
-  "Add a short description in Portuguese or English.":
-    "Adiciona uma descrição curta em português ou inglês.",
+  "Add a short description.": "Adiciona uma descrição curta.",
   "Add a description in Portuguese or English.": "Adiciona uma descrição em português ou inglês.",
   "Add an organization name.": "Adiciona o nome da organização.",
   "Add a name.": "Adiciona um nome.",
@@ -90,11 +89,8 @@ const pt = {
   "Describe your relationship.": "Descreve a tua relação.",
   Description: "Descrição",
   "Short description": "Descrição curta",
-  "The language selection applies only to this field.":
-    "A seleção de idioma aplica-se apenas a este campo.",
   "Description (English)": "Descrição (inglês)",
   "Description (Portuguese)": "Descrição (português)",
-  "Content shown in {{language}}": "Conteúdo apresentado em {{language}}",
   "These criteria are still under beta consideration and may be revised as Kintra evolves.":
     "Estes critérios estão ainda em fase beta e poderão ser revistos à medida que a Kintra evolui.",
   "Discover organizations": "Descobrir organizações",

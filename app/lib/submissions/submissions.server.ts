@@ -21,8 +21,6 @@ const submissionFields = `
   acronym,
   name,
   short_description,
-  short_description_pt,
-  short_description_en,
   description,
   entrance_criteria,
   primary_category,
@@ -108,10 +106,10 @@ function isMissingEntranceCriteriaColumn(error: unknown) {
   );
 }
 
-function withoutTranslatedColumns<T extends Record<string, unknown>>(payload: T) {
+function withoutNewerColumns<T extends Record<string, unknown>>(payload: T) {
   const legacyPayload = { ...payload };
 
-  for (const key of ["entrance_criteria", "short_description_pt", "short_description_en"]) {
+  for (const key of ["entrance_criteria"]) {
     delete legacyPayload[key];
   }
 
@@ -148,11 +146,7 @@ function mapSubmission(row: DatabaseRow): SubmissionRecord {
     contactEmail: String(row.contact_email ?? ""),
     createdAt: String(row.created_at),
     description: String(row.description ?? ""),
-    shortDescription: String(
-      row.short_description_pt || row.short_description_en || row.short_description || "",
-    ),
-    shortDescriptionEn: String(row.short_description_en ?? ""),
-    shortDescriptionPt: String(row.short_description_pt ?? ""),
+    shortDescription: String(row.short_description ?? ""),
     entranceCriteria: row.entrance_criteria ? String(row.entrance_criteria) : null,
     id: String(row.id),
     latitude: row.latitude === null ? null : Number(row.latitude),
@@ -211,7 +205,6 @@ function mapPhoto(row: DatabaseRow): SubmissionPhoto {
 }
 
 function toProfileDatabaseValues(values: SubmissionFormValues) {
-  const shortDescription = values.shortDescriptionPt || values.shortDescriptionEn;
   const payload = {
     address: values.address,
     primary_category: values.category,
@@ -219,9 +212,7 @@ function toProfileDatabaseValues(values: SubmissionFormValues) {
     city: values.city,
     contact_email: values.contactEmail,
     description: values.description,
-    short_description: shortDescription,
-    short_description_en: values.shortDescriptionEn || null,
-    short_description_pt: values.shortDescriptionPt || null,
+    short_description: values.shortDescription,
     entrance_criteria: values.entranceCriteria,
     latitude: values.latitude,
     location_visibility: values.locationVisibility,
@@ -377,7 +368,7 @@ export async function createSubmission(
   }
 
   if (error && isMissingEntranceCriteriaColumn(error)) {
-    const legacyPayload = withoutTranslatedColumns(payload);
+    const legacyPayload = withoutNewerColumns(payload);
     const fallback = await supabase
       .from("organizations")
       .insert(legacyPayload)
@@ -418,7 +409,7 @@ export async function updateSubmission(
   }
 
   if (error && isMissingEntranceCriteriaColumn(error)) {
-    const legacyPayload = withoutTranslatedColumns(payload);
+    const legacyPayload = withoutNewerColumns(payload);
     const fallback = await supabase
       .from("organizations")
       .update(legacyPayload)
@@ -508,7 +499,7 @@ export async function updateCuratorOrganization(
   }
 
   if (error && isMissingEntranceCriteriaColumn(error)) {
-    const legacyPayload = withoutTranslatedColumns(payload);
+    const legacyPayload = withoutNewerColumns(payload);
     const fallback = await supabase
       .from("organizations")
       .update(legacyPayload)

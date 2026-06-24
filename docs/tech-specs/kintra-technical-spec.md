@@ -165,7 +165,6 @@ Canonical organization identity and content:
 - `name`
 - `alternate_name`
 - Short and full descriptions
-- Alternate-language descriptions
 - `organization_type`
 - Website, Instagram, email, and phone
 - Accessibility notes

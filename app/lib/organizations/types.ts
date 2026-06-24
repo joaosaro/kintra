@@ -1,4 +1,3 @@
-import type { SupportedLocale } from "~/lib/i18n";
 import type en from "~/locales/en";
 
 type TranslationKey = keyof typeof en;
@@ -73,9 +72,6 @@ export type OrganizationSummary = {
   neighborhood: string;
   city: string;
   shortDescription: string;
-  shortDescriptionEn: string;
-  shortDescriptionPt: string;
-  shortDescriptionFallbackLocale: SupportedLocale | null;
   distanceLabel?: string;
   location: { latitude: number; longitude: number } | null;
 };

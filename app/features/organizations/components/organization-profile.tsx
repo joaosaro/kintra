@@ -4,7 +4,6 @@ import { Link, useFetcher, useLocation } from "react-router";
 
 import { Icon } from "~/components/icons";
 import { CategoryMark } from "~/components/ui/category-mark";
-import { LanguageBadge } from "~/components/ui/language-badge";
 import { SiteHeader } from "~/components/ui/site-header";
 import { DiscoveryMap } from "~/features/discovery/components/discovery-map";
 import { useLocalizedPath } from "~/lib/i18n-react";
@@ -279,10 +278,7 @@ export function OrganizationProfile({
               </p>
             </div>
           </div>
-          <p className={styles.description}>
-            {organization.shortDescription}{" "}
-            <LanguageBadge locale={organization.shortDescriptionFallbackLocale} />
-          </p>
+          <p className={styles.description}>{organization.shortDescription}</p>
           <div className={styles.categoryList}>
             {organization.categories.map((item) => (
               <span key={item}>{item}</span>

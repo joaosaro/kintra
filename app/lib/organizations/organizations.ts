@@ -1,5 +1,3 @@
-import { resolveLocalizedValue } from "./localized-content";
-
 import type {
   CategoryKey,
   OrganizationDetail,
@@ -10,7 +8,6 @@ import type {
   PublicPositionStatus,
 } from "./types";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { SupportedLocale } from "~/lib/i18n";
 
 const summaryFields = `
   slug,
@@ -22,8 +19,6 @@ const summaryFields = `
   neighborhood,
   city,
   short_description,
-  short_description_pt,
-  short_description_en,
   latitude,
   longitude,
   logo_object_path
@@ -106,13 +101,7 @@ function isMissingOrganizationColumns(error: unknown) {
   );
 }
 
-function mapSummary(row: DatabaseRow, locale: SupportedLocale): OrganizationSummary {
-  const shortDescription = resolveLocalizedValue(
-    locale,
-    { en: row.short_description_en, pt: row.short_description_pt },
-    row.short_description,
-  );
-
+function mapSummary(row: DatabaseRow): OrganizationSummary {
   return {
     slug: String(row.slug),
     name: String(row.name ?? ""),
@@ -123,10 +112,7 @@ function mapSummary(row: DatabaseRow, locale: SupportedLocale): OrganizationSumm
     categories: (row.categories as string[]) ?? [],
     neighborhood: String(row.neighborhood ?? ""),
     city: String(row.city ?? ""),
-    shortDescription: shortDescription.value,
-    shortDescriptionEn: String(row.short_description_en ?? ""),
-    shortDescriptionPt: String(row.short_description_pt ?? ""),
-    shortDescriptionFallbackLocale: shortDescription.fallbackLocale,
+    shortDescription: String(row.short_description ?? ""),
     location:
       row.latitude != null && row.longitude != null
         ? { latitude: Number(row.latitude), longitude: Number(row.longitude) }
@@ -136,7 +122,6 @@ function mapSummary(row: DatabaseRow, locale: SupportedLocale): OrganizationSumm
 
 function mapDetail(
   row: DatabaseRow,
-  locale: SupportedLocale,
   {
     heroImageUrl = null,
     heroImageUrls = heroImageUrl ? [heroImageUrl] : [],
@@ -144,7 +129,7 @@ function mapDetail(
   }: { heroImageUrl?: string | null; heroImageUrls?: string[]; logoUrl?: string | null } = {},
 ): OrganizationDetail {
   return {
-    ...mapSummary(row, locale),
+    ...mapSummary(row),
     heroImageUrl,
     heroImageUrls,
     logoUrl,
@@ -175,7 +160,6 @@ function mapDetail(
 export async function listOrganizations(
   supabase: SupabaseClient,
   filters: OrganizationFilters = {},
-  locale: SupportedLocale = "pt",
 ): Promise<OrganizationSummary[]> {
   let query = supabase.from("organizations").select(summaryFields).eq("status", "approved");
 
@@ -199,8 +183,6 @@ export async function listOrganizations(
         `name.ilike.%${search}%`,
         `neighborhood.ilike.%${search}%`,
         `short_description.ilike.%${search}%`,
-        `short_description_pt.ilike.%${search}%`,
-        `short_description_en.ilike.%${search}%`,
       ].join(","),
     );
   }
@@ -245,7 +227,7 @@ export async function listOrganizations(
     throw new Error(`Unable to load organizations: ${error.message}`);
   }
   const rows = data ?? [];
-  const organizations = rows.map((row) => mapSummary(row, locale));
+  const organizations = rows.map(mapSummary);
   const logoRows = rows
     .map((row, index) => ({
       index,
@@ -311,7 +293,6 @@ async function getOrganizationHeroImageUrls(supabase: SupabaseClient, organizati
 export async function getOrganizationBySlug(
   supabase: SupabaseClient,
   slug: string,
-  locale: SupportedLocale = "pt",
 ): Promise<OrganizationDetail | null> {
   let data: DatabaseRow | null = null;
   let error: { message: string } | null = null;
@@ -365,7 +346,7 @@ export async function getOrganizationBySlug(
     throw new Error("Unable to load organization.");
   }
 
-  return mapDetail(row, locale, {
+  return mapDetail(row, {
     heroImageUrl: heroImageUrls[0] ?? null,
     heroImageUrls,
     logoUrl,

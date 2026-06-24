@@ -105,8 +105,6 @@ export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormV
   )
     ? (raw.locationVisibility as LocationVisibility)
     : null;
-  const shortDescriptionPt = raw.shortDescriptionPt.trim();
-  const shortDescriptionEn = raw.shortDescriptionEn.trim();
 
   return {
     address: raw.address.trim(),
@@ -115,9 +113,7 @@ export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormV
     city: raw.city.trim(),
     contactEmail: raw.contactEmail.trim(),
     description: raw.description.trim(),
-    shortDescription: shortDescriptionPt || shortDescriptionEn,
-    shortDescriptionEn,
-    shortDescriptionPt,
+    shortDescription: raw.shortDescription.trim(),
     entranceCriteria: nullableText(raw.entranceCriteria),
     latitude: nullableNumber(raw.latitude),
     locationVisibility,
@@ -135,15 +131,6 @@ export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormV
 
 export function submissionFormFromFormData(formData: FormData) {
   const value = (name: string) => String(formData.get(name) ?? "");
-  const legacyShortDescription = value("shortDescription");
-  const hasShortDescriptionPt = formData.has("shortDescriptionPt");
-  const hasShortDescriptionEn = formData.has("shortDescriptionEn");
-  const shortDescriptionPt = hasShortDescriptionPt ? value("shortDescriptionPt") : "";
-  const shortDescriptionEn = hasShortDescriptionEn
-    ? value("shortDescriptionEn")
-    : !hasShortDescriptionPt
-      ? legacyShortDescription
-      : "";
 
   return normalizeSubmissionForm({
     address: value("address"),
@@ -151,9 +138,7 @@ export function submissionFormFromFormData(formData: FormData) {
     city: value("city"),
     contactEmail: value("contactEmail"),
     description: value("description"),
-    shortDescription: shortDescriptionPt || shortDescriptionEn || legacyShortDescription,
-    shortDescriptionEn,
-    shortDescriptionPt,
+    shortDescription: value("shortDescription"),
     entranceCriteria: value("entranceCriteria"),
     latitude: value("latitude"),
     locationVisibility: value("locationVisibility"),
@@ -217,7 +202,7 @@ export function validateSubmission(
 
   const required: Array<[keyof SubmissionFormValues, string]> = [
     ["name", "Add an organization name."],
-    ["shortDescription", "Add a short description in Portuguese or English."],
+    ["shortDescription", "Add a short description."],
     ["description", "Add a description."],
     ["category", "Choose a category."],
     ["neighborhood", "Add a neighborhood."],

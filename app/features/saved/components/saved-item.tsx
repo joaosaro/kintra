@@ -2,7 +2,6 @@ import { useTranslation } from "react-i18next";
 import { Link, useFetcher } from "react-router";
 
 import { Icon } from "~/components/icons";
-import { LanguageBadge } from "~/components/ui/language-badge";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
 import * as styles from "./saved-page.css";
@@ -23,8 +22,7 @@ export function SavedItem({ org }: { org: SavedOrganization }) {
         <h2 className={styles.itemName}>{org.name}</h2>
         <p className={styles.itemMeta}>
           {org.neighborhood}, {org.city}
-          {org.shortDescription ? ` — ${org.shortDescription} ` : null}
-          <LanguageBadge locale={org.shortDescriptionFallbackLocale} />
+          {org.shortDescription ? ` — ${org.shortDescription}` : null}
         </p>
       </Link>
       <fetcher.Form

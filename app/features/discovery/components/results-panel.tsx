@@ -3,7 +3,6 @@ import { Link } from "react-router";
 
 import { Icon } from "~/components/icons";
 import { CategoryMark } from "~/components/ui/category-mark";
-import { LanguageBadge } from "~/components/ui/language-badge";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { getCategory } from "~/lib/organizations/fixtures";
 
@@ -151,10 +150,6 @@ export function ResultsPanel({
                   </div>
                   <p className={styles.category} style={{ color: color.text }}>
                     {organization.categories.join(" / ")}
-                  </p>
-                  <p>
-                    {organization.shortDescription}{" "}
-                    <LanguageBadge locale={organization.shortDescriptionFallbackLocale} />
                   </p>
                   <div className={styles.rowActions}>
                     {organization.location ? (

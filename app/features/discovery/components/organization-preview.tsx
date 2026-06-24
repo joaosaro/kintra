@@ -3,7 +3,6 @@ import { Link } from "react-router";
 
 import { Icon } from "~/components/icons";
 import { CategoryMark } from "~/components/ui/category-mark";
-import { LanguageBadge } from "~/components/ui/language-badge";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { getCategory } from "~/lib/organizations/fixtures";
 
@@ -55,10 +54,7 @@ export function OrganizationPreview({
           <Icon name="map-pin" />
           {organization.neighborhood}, {organization.city}
         </p>
-        <p>
-          {organization.shortDescription}{" "}
-          <LanguageBadge locale={organization.shortDescriptionFallbackLocale} />
-        </p>
+        <p>{organization.shortDescription}</p>
         {organization.distanceLabel ? (
           <p className={styles.status}>
             {t("{{distance}} from the city center", { distance: organization.distanceLabel })}
