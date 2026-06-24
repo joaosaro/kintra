@@ -14,8 +14,8 @@ export function NeighborhoodCombobox({
   const { t } = useTranslation();
   const [selected, setSelected] = useState(initialValue);
 
-  const cityData = cities.find((c) => c.key === city) ?? cities[0];
-  const neighborhoods = (cityData.neighborhoods as string[]) || [];
+  const cityData = cities.find((c) => c.key === city);
+  const neighborhoods = (cityData?.neighborhoods as string[] | undefined) ?? [];
 
   return (
     <>

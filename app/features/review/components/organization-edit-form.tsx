@@ -179,7 +179,11 @@ export function OrganizationEditForm({
                 />
               </Field>
               <div className={styles.columns}>
-                <Field label={t("Legal form")} error={errors.organizationLegalForm} required>
+                <Field
+                  label={t("Legal form")}
+                  hint={t("Optional")}
+                  error={errors.organizationLegalForm}
+                >
                   <Select
                     name="organizationLegalForm"
                     defaultValue={submission.organizationLegalForm ?? ""}
@@ -242,6 +246,7 @@ export function OrganizationEditForm({
                   value={selectedCity}
                   onChange={(e) => setSelectedCity(e.target.value)}
                 >
+                  <option value="">{t("Not specified")}</option>
                   {cities.map((c) => (
                     <option key={c.key} value={c.key}>
                       {c.label}
@@ -263,6 +268,15 @@ export function OrganizationEditForm({
                 error={errors.locationVisibility ?? errors.location}
               >
                 <div className={styles.radioGroup}>
+                  <label>
+                    <input
+                      type="radio"
+                      name="locationVisibility"
+                      value=""
+                      defaultChecked={!submission.locationVisibility}
+                    />
+                    {t("Not specified")}
+                  </label>
                   {(["exact", "approximate", "neighborhood_only"] as const).map((v) => (
                     <label key={v}>
                       <input

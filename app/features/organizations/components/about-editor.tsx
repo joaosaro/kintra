@@ -40,6 +40,7 @@ export function AboutEditor({ organization }: { organization: OrganizationDetail
             name="organizationLegalForm"
             defaultValue={organization.organizationLegalForm ?? ""}
           >
+            <option value="">{t("Not specified")}</option>
             {organizationLegalForms.map((legalForm) => (
               <option key={legalForm} value={legalForm}>
                 {t(organizationLegalFormLabels[legalForm])}

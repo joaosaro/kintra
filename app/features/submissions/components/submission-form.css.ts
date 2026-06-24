@@ -168,7 +168,6 @@ globalStyle(`${sourceFieldset} legend`, {
 });
 
 export const fieldLabel = style({ fontWeight: 650 });
-export const requiredIndicator = style({ color: vars.color.positive });
 export const fieldHint = style({
   color: vars.color.muted,
   fontSize: 14,

@@ -60,6 +60,7 @@ const pt = {
   "Choose a category.": "Escolhe uma categoria.",
   "Choose an entity type.": "Escolhe um tipo de entidade.",
   "Choose a legal form.": "Escolhe uma forma legal.",
+  "Choose a valid legal form.": "Escolhe uma forma legal válida.",
   "Choose a valid entity type.": "Escolhe um tipo de entidade válido.",
   "Choose a location privacy level.": "Escolhe um nível de privacidade de localização.",
   "Choose the option that best describes it.": "Escolhe a opção que melhor o descreve.",
@@ -275,6 +276,7 @@ const pt = {
   "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.":
     "Espaço: centrado num local permanente, como uma associação cultural ou livraria cooperativa. Iniciativa: não definida por um único local, como uma rede de apoio mútuo ou comunidade regular de jogos de tabuleiro.",
   "Supporting note": "Nota de suporte",
+  "Sources and supporting notes": "Fontes e notas de suporte",
   "Submitter relationship": "Relação do autor da contribuição",
   "This image is too large.": "Esta imagem é demasiado grande.",
   "Added {{count}} photos": "{{count}} fotos adicionadas",

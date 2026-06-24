@@ -57,6 +57,7 @@ const en = {
   "Choose a category.": "Choose a category.",
   "Choose an entity type.": "Choose an entity type.",
   "Choose a legal form.": "Choose a legal form.",
+  "Choose a valid legal form.": "Choose a valid legal form.",
   "Choose a valid entity type.": "Choose a valid entity type.",
   "Choose a location privacy level.": "Choose a location privacy level.",
   "Choose the option that best describes it.": "Choose the option that best describes it.",
@@ -272,6 +273,7 @@ const en = {
   "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.":
     "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.",
   "Supporting note": "Supporting note",
+  "Sources and supporting notes": "Sources and supporting notes",
   "Submitter relationship": "Submitter relationship",
   "This image is too large.": "This image is too large.",
   "Added {{count}} photos": "Added {{count}} photos",

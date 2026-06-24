@@ -33,9 +33,9 @@ import type en from "~/locales/en";
 
 const emptyValues: SubmissionFormValues = {
   address: "",
-  category: null,
+  category: "other",
   categories: [],
-  city: "Lisbon",
+  city: "",
   contactEmail: "",
   description: "",
   shortDescription: "",
@@ -79,7 +79,7 @@ export function SubmissionForm({
 }) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
-  const [selectedCity, setSelectedCity] = useState(values.city ?? "Lisbon");
+  const [selectedCity, setSelectedCity] = useState(values.city);
 
   return (
     <div className={styles.page}>
@@ -107,18 +107,22 @@ export function SubmissionForm({
               </div>
             </div>
             <fieldset className={styles.entityTypeFieldset}>
-              <legend>
-                {t("Entity type")}{" "}
-                <span className={styles.requiredIndicator} aria-hidden="true">
-                  *
-                </span>
-              </legend>
+              <legend>{t("Entity type")}</legend>
               <p className={styles.entityTypeDescription}>
                 {t(
                   "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.",
                 )}
               </p>
               <div className={styles.entityTypeOptions}>
+                <label>
+                  <input
+                    type="radio"
+                    name="organizationType"
+                    value=""
+                    defaultChecked={!values.organizationType}
+                  />
+                  {t("Not specified")}
+                </label>
                 {organizationTypes.map((organizationType) => (
                   <label key={organizationType}>
                     <input
@@ -126,7 +130,6 @@ export function SubmissionForm({
                       name="organizationType"
                       value={organizationType}
                       defaultChecked={values.organizationType === organizationType}
-                      required
                     />
                     {t(organizationTypeLabels[organizationType])}
                   </label>
@@ -176,10 +179,10 @@ export function SubmissionForm({
               </Field>
               <Field
                 label={t("Legal form")}
+                hint={t("Optional")}
                 error={
                   errors.organizationLegalForm ? t(errors.organizationLegalForm as TKey) : undefined
                 }
-                required
               >
                 <Select
                   name="organizationLegalForm"
@@ -194,12 +197,7 @@ export function SubmissionForm({
                 </Select>
               </Field>
               <div className={styles.fieldset}>
-                <span className={styles.fieldLabel}>
-                  {t("Category")}{" "}
-                  <span className={styles.requiredIndicator} aria-hidden="true">
-                    *
-                  </span>
-                </span>
+                <span className={styles.fieldLabel}>{t("Category")}</span>
                 <span className={styles.fieldHint}>
                   {t("You can select or add multiple categories.")}
                 </span>
@@ -229,6 +227,7 @@ export function SubmissionForm({
                   value={selectedCity}
                   onChange={(e) => setSelectedCity(e.target.value)}
                 >
+                  <option value="">{t("Not specified")}</option>
                   {cities.map((city) => (
                     <option key={city.key} value={city.key}>
                       {city.label}
@@ -237,12 +236,7 @@ export function SubmissionForm({
                 </Select>
               </Field>
               <div className={styles.fieldset}>
-                <span className={styles.fieldLabel}>
-                  {t("Neighborhood")}{" "}
-                  <span className={styles.requiredIndicator} aria-hidden="true">
-                    *
-                  </span>
-                </span>
+                <span className={styles.fieldLabel}>{t("Neighborhood")}</span>
                 <NeighborhoodCombobox city={selectedCity} initialValue={values.neighborhood} />
                 <ErrorText>{errors.neighborhood}</ErrorText>
               </div>
@@ -253,12 +247,16 @@ export function SubmissionForm({
                 latError={errors.latitude}
               />
               <fieldset className={styles.fieldset}>
-                <legend>
-                  {t("Location privacy")}{" "}
-                  <span className={styles.requiredIndicator} aria-hidden="true">
-                    *
-                  </span>
-                </legend>
+                <legend>{t("Location privacy")}</legend>
+                <label>
+                  <input
+                    type="radio"
+                    name="locationVisibility"
+                    value=""
+                    defaultChecked={!values.locationVisibility}
+                  />
+                  {t("Not specified")}
+                </label>
                 <label>
                   <input
                     type="radio"
@@ -321,10 +319,10 @@ export function SubmissionForm({
               </Field>
               <Field
                 label={t("Your relationship to this group or initiative")}
+                hint={t("Optional")}
                 error={
                   errors.submitterRelationship ? t(errors.submitterRelationship as TKey) : undefined
                 }
-                required
               >
                 <TextInput
                   name="submitterRelationship"
@@ -332,12 +330,7 @@ export function SubmissionForm({
                 />
               </Field>
               <fieldset className={styles.sourceFieldset}>
-                <legend>
-                  {t("Add a source URL or a supporting note.")}{" "}
-                  <span className={styles.requiredIndicator} aria-hidden="true">
-                    *
-                  </span>
-                </legend>
+                <legend>{t("Sources and supporting notes")}</legend>
                 <Field
                   label={t("Source URL")}
                   error={errors.sourceUrl ? t(errors.sourceUrl as TKey) : undefined}

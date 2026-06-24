@@ -7,7 +7,6 @@ import {
   type OrganizationType,
 } from "~/lib/organizations/types";
 
-import { validateOrganizationType } from "./organization-type-validation";
 import {
   locationVisibilities,
   type LocationVisibility,
@@ -98,7 +97,7 @@ export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormV
   const uniqueCategories = [...new Set(raw.categories)];
   const predefined = uniqueCategories.filter((k) => validKeys.has(k)) as CategoryKey[];
   const custom = uniqueCategories.filter((k) => !validKeys.has(k) && k.trim().length > 0);
-  const category = predefined[0] ?? null;
+  const category = predefined[0] ?? "other";
   const additionalCategories = [...predefined.slice(1), ...custom];
   const locationVisibility = locationVisibilities.includes(
     raw.locationVisibility as LocationVisibility,
@@ -159,19 +158,15 @@ export function validateSubmission(
   raw?: { organizationLegalForm?: string; organizationType?: string },
 ): SubmissionErrors {
   const errors: SubmissionErrors = {};
+  const rawOrganizationLegalForm = raw?.organizationLegalForm?.trim() ?? "";
   const rawOrganizationType = raw?.organizationType?.trim() ?? "";
 
-  if (!values.organizationLegalForm) {
-    errors.organizationLegalForm = "Choose a legal form.";
+  if (rawOrganizationLegalForm && !values.organizationLegalForm) {
+    errors.organizationLegalForm = "Choose a valid legal form.";
   }
 
-  const organizationTypeError =
-    rawOrganizationType && !values.organizationType
-      ? "Choose a valid entity type."
-      : validateOrganizationType(values.organizationType);
-
-  if (organizationTypeError) {
-    errors.organizationType = organizationTypeError;
+  if (rawOrganizationType && !values.organizationType) {
+    errors.organizationType = "Choose a valid entity type.";
   }
 
   if (values.contactEmail && !isEmail(values.contactEmail)) {
@@ -202,22 +197,12 @@ export function validateSubmission(
 
   const required: Array<[keyof SubmissionFormValues, string]> = [
     ["name", "Add an organization name."],
-    ["shortDescription", "Add a short description."],
-    ["description", "Add a description."],
-    ["category", "Choose a category."],
-    ["neighborhood", "Add a neighborhood."],
-    ["locationVisibility", "Choose a location privacy level."],
-    ["submitterRelationship", "Describe your relationship."],
   ];
 
   for (const [field, message] of required) {
     if (!values[field]) {
       errors[field] = message;
     }
-  }
-
-  if (!values.sourceUrl && !values.supportingNote) {
-    errors.evidence = "Add a source URL or a supporting note.";
   }
 
   if (
