@@ -1,3 +1,5 @@
+import { slugify } from "~/lib/utils/slugify";
+
 import { validateLogoFile, validatePhotoFiles } from "./validation";
 
 import type { OrderedPhotoUploadData } from "./files";
@@ -96,6 +98,11 @@ const photoFields = `
 
 type DatabaseRow = Record<string, unknown>;
 
+type SubmissionDatabaseError = {
+  code?: string;
+  message: string;
+};
+
 function isMissingEntranceCriteriaColumn(error: unknown) {
   return (
     typeof error === "object" &&
@@ -104,6 +111,19 @@ function isMissingEntranceCriteriaColumn(error: unknown) {
     typeof error.message === "string" &&
     (error.message.includes("entrance_criteria") || error.message.includes("owner_user_id"))
   );
+}
+
+function isDuplicateSlug(error: SubmissionDatabaseError | null) {
+  return (
+    error?.code === "23505" &&
+    (error.message.includes("organizations_slug_key") || error.message.includes("slug"))
+  );
+}
+
+function placeholderSlug(name: string, attempt: number) {
+  const base = slugify(name) || "organization";
+
+  return attempt === 0 ? base : `${base}-${crypto.randomUUID()}`;
 }
 
 function withoutNewerColumns<T extends Record<string, unknown>>(payload: T) {
@@ -348,41 +368,47 @@ export async function createSubmission(
   userId: string,
   values: SubmissionFormValues,
 ) {
-  const payload = {
+  const basePayload = {
     ...toDatabaseValues(values),
     status: "pending_review",
     submitted_at: new Date().toISOString(),
     submitter_id: userId,
   };
-  let data: DatabaseRow | null = null;
-  let error: { message: string } | null = null;
+  const maxSlugAttempts = 3;
 
-  {
+  for (let attempt = 0; attempt < maxSlugAttempts; attempt += 1) {
+    const payload = {
+      ...basePayload,
+      slug: placeholderSlug(values.name, attempt),
+    };
     const result = await supabase
       .from("organizations")
       .insert(payload)
       .select(submissionFields)
       .single();
-    data = (result.data ?? null) as DatabaseRow | null;
-    error = result.error;
+    let data = (result.data ?? null) as DatabaseRow | null;
+    let error = result.error as SubmissionDatabaseError | null;
+
+    if (error && isMissingEntranceCriteriaColumn(error)) {
+      const fallback = await supabase
+        .from("organizations")
+        .insert(withoutNewerColumns(payload))
+        .select(legacySubmissionFields)
+        .single();
+      data = (fallback.data ?? null) as DatabaseRow | null;
+      error = fallback.error as SubmissionDatabaseError | null;
+    }
+
+    if (!error && data) {
+      return mapSubmission(data);
+    }
+
+    if (!isDuplicateSlug(error)) {
+      break;
+    }
   }
 
-  if (error && isMissingEntranceCriteriaColumn(error)) {
-    const legacyPayload = withoutNewerColumns(payload);
-    const fallback = await supabase
-      .from("organizations")
-      .insert(legacyPayload)
-      .select(legacySubmissionFields)
-      .single();
-    data = (fallback.data ?? null) as DatabaseRow | null;
-    error = fallback.error;
-  }
-
-  if (error || !data) {
-    throw new Error("Unable to create submission.");
-  }
-
-  return mapSubmission(data);
+  throw new Error("Unable to create submission.");
 }
 
 export async function updateSubmission(
