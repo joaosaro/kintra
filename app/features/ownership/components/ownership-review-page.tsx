@@ -49,7 +49,7 @@ export function OwnershipReviewPage({ claims }: { claims: OrganizationClaim[] })
                 <p>
                   <strong>{t("Verification note")}:</strong> {claim.verificationNote}
                 </p>
-                <Form className={styles.form} method="post">
+                <Form className={styles.form} method="post" reloadDocument>
                   <input name="claimId" type="hidden" value={claim.id} />
                   <label className={styles.field}>
                     <strong>{t("Review note")}</strong>
