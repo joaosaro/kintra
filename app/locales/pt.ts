@@ -485,6 +485,10 @@ const pt = {
     "Explica como representas esta organização. Um curador irá rever o pedido antes de atribuir a propriedade.",
   "This claim could not be submitted. You may already have an open claim.":
     "Não foi possível submeter o pedido. Poderás já ter um pedido em aberto.",
+  "This claim could not be submitted. Please try again.":
+    "Não foi possível submeter o pedido. Tenta novamente.",
+  "This organization cannot be claimed right now.":
+    "Esta organização não pode ser reivindicada neste momento.",
   "This profile is maintained by Kintra's community.":
     "Este perfil é mantido pela comunidade Kintra.",
   "This profile is maintained by Kintra's community. Organization representatives can claim it.":
@@ -493,6 +497,8 @@ const pt = {
     "Este perfil é mantido pela comunidade Kintra. Inicia sessão para reivindicá-lo como representante da organização.",
   "This profile is managed by a verified organization representative.":
     "Este perfil é gerido por um representante verificado da organização.",
+  "Ownership claims are temporarily unavailable.":
+    "Os pedidos de propriedade estão temporariamente indisponíveis.",
   "Verification note": "Nota de verificação",
   "Verified owner": "Proprietário verificado",
   "Verify that claimants represent an organization before granting management access.":

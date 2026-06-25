@@ -4,9 +4,14 @@ import { ClaimOrganizationPage } from "~/features/ownership/components/claim-org
 import { requireUser } from "~/lib/auth/require-user.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
 import { getOrganizationBySlug } from "~/lib/organizations/organizations";
-import { createOrganizationClaim } from "~/lib/ownership/ownership.server";
+import {
+  createOrganizationClaim,
+  OrganizationClaimSubmissionError,
+} from "~/lib/ownership/ownership.server";
 
 import type { Route } from "./+types/organizations.$slug.claim";
+
+type TranslationKey = Parameters<typeof translate>[1];
 
 export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
@@ -58,13 +63,24 @@ export async function action({ params, request }: Route.ActionArgs) {
       roleTitle,
       verificationNote,
     });
-  } catch {
+  } catch (error) {
+    let message: TranslationKey = "This claim could not be submitted. Please try again.";
+
+    if (error instanceof OrganizationClaimSubmissionError) {
+      if (error.reason === "duplicate") {
+        message = "This claim could not be submitted. You may already have an open claim.";
+      } else if (error.reason === "not_claimable") {
+        message = "This organization cannot be claimed right now.";
+      } else if (error.reason === "unavailable") {
+        message = "Ownership claims are temporarily unavailable.";
+      }
+    } else {
+      console.error("Unexpected organization claim submission error.", error);
+    }
+
     return data(
       {
-        error: translate(
-          locale,
-          "This claim could not be submitted. You may already have an open claim.",
-        ),
+        error: translate(locale, message),
         organization,
       },
       { headers, status: 400 },

@@ -9,6 +9,23 @@ type SupabaseQueryError = {
   message?: string;
 };
 
+export type OrganizationClaimSubmissionFailure =
+  | "duplicate"
+  | "not_claimable"
+  | "unavailable"
+  | "unknown";
+
+export class OrganizationClaimSubmissionError extends Error {
+  reason: OrganizationClaimSubmissionFailure;
+
+  constructor(reason: OrganizationClaimSubmissionFailure, cause?: unknown) {
+    super("Unable to submit organization claim.");
+    this.name = "OrganizationClaimSubmissionError";
+    this.reason = reason;
+    this.cause = cause;
+  }
+}
+
 function isMissingOwnershipSchemaError(error: SupabaseQueryError | null) {
   if (!error) {
     return false;
@@ -26,6 +43,30 @@ function isMissingOwnershipSchemaError(error: SupabaseQueryError | null) {
     message.includes("organization_claims") ||
     message.includes("owner_user_id")
   );
+}
+
+function getClaimSubmissionFailure(error: SupabaseQueryError): OrganizationClaimSubmissionFailure {
+  const message = `${error.code ?? ""} ${error.message ?? ""} ${error.details ?? ""} ${
+    error.hint ?? ""
+  }`.toLowerCase();
+
+  if (error.code === "23505" || message.includes("duplicate key")) {
+    return "duplicate";
+  }
+
+  if (isMissingOwnershipSchemaError(error)) {
+    return "unavailable";
+  }
+
+  if (
+    error.code === "42501" ||
+    message.includes("row-level security") ||
+    message.includes("permission denied")
+  ) {
+    return "not_claimable";
+  }
+
+  return "unknown";
 }
 
 function mapClaim(row: Row): OrganizationClaim {
@@ -68,7 +109,7 @@ export async function createOrganizationClaim(
   });
 
   if (error) {
-    throw error;
+    throw new OrganizationClaimSubmissionError(getClaimSubmissionFailure(error), error);
   }
 }
 

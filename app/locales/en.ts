@@ -479,6 +479,10 @@ const en = {
     "Tell Kintra how you represent this organization. A curator will review your request before ownership is granted.",
   "This claim could not be submitted. You may already have an open claim.":
     "This claim could not be submitted. You may already have an open claim.",
+  "This claim could not be submitted. Please try again.":
+    "This claim could not be submitted. Please try again.",
+  "This organization cannot be claimed right now.":
+    "This organization cannot be claimed right now.",
   "This profile is maintained by Kintra's community.":
     "This profile is maintained by Kintra's community.",
   "This profile is maintained by Kintra's community. Organization representatives can claim it.":
@@ -487,6 +491,8 @@ const en = {
     "This profile is maintained by Kintra's community. Sign in to claim it as an organization representative.",
   "This profile is managed by a verified organization representative.":
     "This profile is managed by a verified organization representative.",
+  "Ownership claims are temporarily unavailable.":
+    "Ownership claims are temporarily unavailable.",
   "Verification note": "Verification note",
   "Verified owner": "Verified owner",
   "Verify that claimants represent an organization before granting management access.":
