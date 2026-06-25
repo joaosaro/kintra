@@ -128,6 +128,12 @@ export async function listPendingOrganizationClaims(supabase: SupabaseClient) {
     .order("created_at");
 
   if (error) {
+    if (isMissingOwnershipSchemaError(error)) {
+      console.warn("Ownership schema is unavailable; pending organization claims will be hidden.", error);
+
+      return [];
+    }
+
     throw new Error("Unable to load ownership claims.");
   }
 
