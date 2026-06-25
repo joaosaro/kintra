@@ -13,10 +13,31 @@ type SavedRow = {
     neighborhood: string;
     city: string;
     short_description: string;
+    location_visibility: string | null;
     latitude: number | null;
     longitude: number | null;
   };
 };
+
+function publicLocationFromSavedOrganization(org: SavedRow["organizations"]) {
+  if (
+    org.location_visibility !== "exact" &&
+    org.location_visibility !== "approximate" &&
+    org.location_visibility !== "neighborhood_only"
+  ) {
+    return null;
+  }
+
+  if (
+    org.location_visibility === "neighborhood_only" ||
+    org.latitude == null ||
+    org.longitude == null
+  ) {
+    return null;
+  }
+
+  return { latitude: org.latitude, longitude: org.longitude };
+}
 
 function mapSavedRow(row: SavedRow): OrganizationSummary & { savedAt: string } {
   const org = row.organizations;
@@ -36,10 +57,7 @@ function mapSavedRow(row: SavedRow): OrganizationSummary & { savedAt: string } {
     neighborhood: org.neighborhood ?? "",
     city: org.city ?? "",
     shortDescription: org.short_description,
-    location:
-      org.latitude != null && org.longitude != null
-        ? { latitude: org.latitude, longitude: org.longitude }
-        : null,
+    location: publicLocationFromSavedOrganization(org),
     savedAt: row.saved_at,
   };
 }
@@ -119,7 +137,7 @@ export async function listSavedOrganizations(
         slug, name, organization_legal_form, organization_type,
         primary_category, categories, neighborhood, city,
         short_description,
-        latitude, longitude, status
+        location_visibility, latitude, longitude, status
       )
     `,
     )

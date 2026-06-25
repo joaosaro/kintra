@@ -491,8 +491,7 @@ const en = {
     "This profile is maintained by Kintra's community. Sign in to claim it as an organization representative.",
   "This profile is managed by a verified organization representative.":
     "This profile is managed by a verified organization representative.",
-  "Ownership claims are temporarily unavailable.":
-    "Ownership claims are temporarily unavailable.",
+  "Ownership claims are temporarily unavailable.": "Ownership claims are temporarily unavailable.",
   "Verification note": "Verification note",
   "Verified owner": "Verified owner",
   "Verify that claimants represent an organization before granting management access.":

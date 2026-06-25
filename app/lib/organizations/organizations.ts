@@ -19,6 +19,7 @@ const summaryFields = `
   neighborhood,
   city,
   short_description,
+  location_visibility,
   latitude,
   longitude,
   logo_object_path
@@ -87,6 +88,7 @@ const legacyDetailFields = `
 `;
 
 type DatabaseRow = Record<string, unknown>;
+type LocationVisibility = "exact" | "approximate" | "neighborhood_only";
 
 function isMissingOrganizationColumns(error: unknown) {
   return (
@@ -97,6 +99,7 @@ function isMissingOrganizationColumns(error: unknown) {
     (error.message.includes("organization_type") ||
       error.message.includes("organization_legal_form") ||
       error.message.includes("entrance_criteria") ||
+      error.message.includes("location_visibility") ||
       error.message.includes("owner_user_id"))
   );
 }
@@ -105,6 +108,32 @@ function organizationTypeFromRow(row: DatabaseRow): OrganizationType {
   return row.organization_type === "space" || row.organization_type === "initiative"
     ? row.organization_type
     : "initiative";
+}
+
+function locationVisibilityFromRow(row: DatabaseRow): LocationVisibility | null {
+  return row.location_visibility === "exact" ||
+    row.location_visibility === "approximate" ||
+    row.location_visibility === "neighborhood_only"
+    ? row.location_visibility
+    : null;
+}
+
+function publicLocationFromRow(row: DatabaseRow): OrganizationSummary["location"] {
+  const visibility = locationVisibilityFromRow(row);
+
+  if (
+    visibility !== "exact" &&
+    visibility !== "approximate" &&
+    visibility !== "neighborhood_only"
+  ) {
+    return null;
+  }
+
+  if (visibility === "neighborhood_only" || row.latitude == null || row.longitude == null) {
+    return null;
+  }
+
+  return { latitude: Number(row.latitude), longitude: Number(row.longitude) };
 }
 
 function mapSummary(row: DatabaseRow): OrganizationSummary {
@@ -119,10 +148,7 @@ function mapSummary(row: DatabaseRow): OrganizationSummary {
     neighborhood: String(row.neighborhood ?? ""),
     city: String(row.city ?? ""),
     shortDescription: String(row.short_description ?? ""),
-    location:
-      row.latitude != null && row.longitude != null
-        ? { latitude: Number(row.latitude), longitude: Number(row.longitude) }
-        : null,
+    location: publicLocationFromRow(row),
   };
 }
 
@@ -148,8 +174,8 @@ function mapDetail(
       (row.organization_legal_form as OrganizationDetail["organizationLegalForm"]) ?? null,
     activityLabel: row.activity_label ? String(row.activity_label) : undefined,
     hoursLabel: row.hours_label ? String(row.hours_label) : undefined,
-    address: String(row.address ?? ""),
-    postalCode: String(row.postal_code ?? ""),
+    address: locationVisibilityFromRow(row) === "exact" ? String(row.address ?? "") : "",
+    postalCode: locationVisibilityFromRow(row) === "exact" ? String(row.postal_code ?? "") : "",
     websiteUrl: String(row.website_url ?? ""),
     email: String(row.contact_email || row.email || ""),
     phone: String(row.phone ?? ""),
