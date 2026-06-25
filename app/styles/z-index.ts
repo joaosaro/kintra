@@ -1,9 +1,9 @@
 export const zIndex = {
-  popoverBackdrop: 9,
-  popover: 10,
-  formDropdown: 20,
   mapOverlay: 400,
   mapPopup: 500,
+  popoverBackdrop: 690,
+  popover: 700,
+  formDropdown: 700,
   fab: 600,
   header: 1000,
   drawer: 1200,
