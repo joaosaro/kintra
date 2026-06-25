@@ -114,15 +114,6 @@ export function SubmissionForm({
                 )}
               </p>
               <div className={styles.entityTypeOptions}>
-                <label>
-                  <input
-                    type="radio"
-                    name="organizationType"
-                    value=""
-                    defaultChecked={!values.organizationType}
-                  />
-                  {t("Not specified")}
-                </label>
                 {organizationTypes.map((organizationType) => (
                   <label key={organizationType}>
                     <input
@@ -130,6 +121,7 @@ export function SubmissionForm({
                       name="organizationType"
                       value={organizationType}
                       defaultChecked={values.organizationType === organizationType}
+                      required
                     />
                     {t(organizationTypeLabels[organizationType])}
                   </label>

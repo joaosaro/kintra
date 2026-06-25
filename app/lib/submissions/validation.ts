@@ -165,7 +165,9 @@ export function validateSubmission(
     errors.organizationLegalForm = "Choose a valid legal form.";
   }
 
-  if (rawOrganizationType && !values.organizationType) {
+  if (!rawOrganizationType) {
+    errors.organizationType = "Choose an entity type.";
+  } else if (!values.organizationType) {
     errors.organizationType = "Choose a valid entity type.";
   }
 

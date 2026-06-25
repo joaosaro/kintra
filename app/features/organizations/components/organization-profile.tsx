@@ -374,9 +374,7 @@ export function OrganizationProfile({
                     </Info>
                   ) : null}
                   <Info icon="target" title={t("Entity type")}>
-                    {organization.organizationType
-                      ? t(organizationTypeLabels[organization.organizationType])
-                      : t("Regular organization")}
+                    {t(organizationTypeLabels[organization.organizationType])}
                   </Info>
                   {organization.entranceCriteria ? (
                     <Info icon="users" title={t("Entrance criteria")}>

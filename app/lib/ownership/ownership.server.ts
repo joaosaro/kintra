@@ -2,6 +2,31 @@ import type { ManagedOrganization, OrganizationClaim } from "./types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 type Row = Record<string, unknown>;
+type SupabaseQueryError = {
+  code?: string;
+  details?: string;
+  hint?: string;
+  message?: string;
+};
+
+function isMissingOwnershipSchemaError(error: SupabaseQueryError | null) {
+  if (!error) {
+    return false;
+  }
+
+  const message = `${error.code ?? ""} ${error.message ?? ""} ${error.details ?? ""} ${
+    error.hint ?? ""
+  }`.toLowerCase();
+
+  return (
+    error.code === "42P01" ||
+    error.code === "42703" ||
+    error.code === "PGRST204" ||
+    error.code === "PGRST205" ||
+    message.includes("organization_claims") ||
+    message.includes("owner_user_id")
+  );
+}
 
 function mapClaim(row: Row): OrganizationClaim {
   const organization = row.organizations as Row | null;
@@ -56,6 +81,12 @@ export async function listManagedOrganizations(supabase: SupabaseClient, userId:
     .order("name");
 
   if (error) {
+    if (isMissingOwnershipSchemaError(error)) {
+      console.warn("Ownership schema is unavailable; managed organizations will be hidden.", error);
+
+      return [];
+    }
+
     throw new Error("Unable to load managed organizations.");
   }
 
@@ -77,6 +108,12 @@ export async function listOwnOrganizationClaims(supabase: SupabaseClient, userId
     .order("created_at", { ascending: false });
 
   if (error) {
+    if (isMissingOwnershipSchemaError(error)) {
+      console.warn("Ownership schema is unavailable; organization claims will be hidden.", error);
+
+      return [];
+    }
+
     throw new Error("Unable to load organization claims.");
   }
 

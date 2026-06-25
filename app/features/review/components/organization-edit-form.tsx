@@ -28,6 +28,9 @@ import type { SubmissionLogo, SubmissionPhoto, SubmissionRecord } from "~/lib/su
 import type en from "~/locales/en";
 
 type TKey = keyof typeof en;
+type EditableSubmission = Omit<SubmissionRecord, "organizationType"> & {
+  organizationType: OrganizationType | null;
+};
 
 const legalFormLabels: Record<OrganizationLegalForm, TKey> = {
   association: "Association",
@@ -65,7 +68,7 @@ export function OrganizationEditForm({
   logo?: SubmissionLogo | null;
   photos?: SubmissionPhoto[];
   showSubmissionContext?: boolean;
-  submission: SubmissionRecord;
+  submission: EditableSubmission;
 }) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
@@ -198,15 +201,15 @@ export function OrganizationEditForm({
                 </Field>
                 <Field
                   label={t("Entity type")}
-                  hint={canEditEntityType ? t("Optional") : undefined}
                   error={errors.organizationType}
+                  required
                 >
                   {canEditEntityType ? (
                     <Select
                       name="organizationType"
                       defaultValue={submission.organizationType ?? ""}
+                      required
                     >
-                      <option value="">{t("Regular organization")}</option>
                       {organizationTypes.map((organizationType) => (
                         <option key={organizationType} value={organizationType}>
                           {t(organizationTypeLabels[organizationType])}
@@ -219,7 +222,7 @@ export function OrganizationEditForm({
                       value={
                         submission.organizationType
                           ? t(organizationTypeLabels[submission.organizationType])
-                          : t("Regular organization")
+                          : ""
                       }
                     />
                   )}

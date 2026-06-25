@@ -66,7 +66,7 @@ export type OrganizationSummary = {
   name: string;
   logoUrl: string | null;
   organizationLegalForm: OrganizationLegalForm | null;
-  organizationType: OrganizationType | null;
+  organizationType: OrganizationType;
   primaryCategory: CategoryKey;
   categories: string[];
   neighborhood: string;

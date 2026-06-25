@@ -51,11 +51,7 @@ export function AboutEditor({ organization }: { organization: OrganizationDetail
         <Field label={t("Entity type")}>
           <TextInput
             readOnly
-            value={
-              organization.organizationType
-                ? t(organizationTypeLabels[organization.organizationType])
-                : t("Regular organization")
-            }
+            value={t(organizationTypeLabels[organization.organizationType])}
           />
         </Field>
       </div>

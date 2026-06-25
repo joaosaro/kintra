@@ -101,13 +101,19 @@ function isMissingOrganizationColumns(error: unknown) {
   );
 }
 
+function organizationTypeFromRow(row: DatabaseRow): OrganizationType {
+  return row.organization_type === "space" || row.organization_type === "initiative"
+    ? row.organization_type
+    : "initiative";
+}
+
 function mapSummary(row: DatabaseRow): OrganizationSummary {
   return {
     slug: String(row.slug),
     name: String(row.name ?? ""),
     logoUrl: null,
     organizationLegalForm: (row.organization_legal_form as OrganizationLegalForm | null) ?? null,
-    organizationType: (row.organization_type as OrganizationType | null) ?? null,
+    organizationType: organizationTypeFromRow(row),
     primaryCategory: row.primary_category as CategoryKey,
     categories: (row.categories as string[]) ?? [],
     neighborhood: String(row.neighborhood ?? ""),

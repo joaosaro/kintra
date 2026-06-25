@@ -154,6 +154,12 @@ function mapLogo(row: DatabaseRow): SubmissionLogo | null {
   };
 }
 
+function organizationTypeFromRow(row: DatabaseRow): SubmissionRecord["organizationType"] {
+  return row.organization_type === "space" || row.organization_type === "initiative"
+    ? row.organization_type
+    : "initiative";
+}
+
 function mapSubmission(row: DatabaseRow): SubmissionRecord {
   return {
     acronym: row.acronym ? String(row.acronym) : null,
@@ -177,7 +183,7 @@ function mapSubmission(row: DatabaseRow): SubmissionRecord {
     neighborhood: String(row.neighborhood ?? ""),
     organizationLegalForm:
       (row.organization_legal_form as SubmissionRecord["organizationLegalForm"]) ?? null,
-    organizationType: (row.organization_type as SubmissionRecord["organizationType"]) ?? null,
+    organizationType: organizationTypeFromRow(row),
     ownerUserId: row.owner_user_id ? String(row.owner_user_id) : null,
     slug: row.slug ? String(row.slug) : null,
     sourceUrl: row.source_url ? String(row.source_url) : null,

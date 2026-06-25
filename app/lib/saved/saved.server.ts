@@ -7,7 +7,7 @@ type SavedRow = {
     slug: string;
     name: string;
     organization_legal_form: string | null;
-    organization_type: string | null;
+    organization_type: string;
     primary_category: string;
     categories: string[];
     neighborhood: string;
@@ -27,7 +27,10 @@ function mapSavedRow(row: SavedRow): OrganizationSummary & { savedAt: string } {
     logoUrl: null,
     organizationLegalForm:
       org.organization_legal_form as OrganizationSummary["organizationLegalForm"],
-    organizationType: org.organization_type as OrganizationSummary["organizationType"],
+    organizationType:
+      org.organization_type === "space" || org.organization_type === "initiative"
+        ? org.organization_type
+        : "initiative",
     primaryCategory: org.primary_category as CategoryKey,
     categories: org.categories ?? [],
     neighborhood: org.neighborhood ?? "",

@@ -35,11 +35,12 @@ export type SubmissionFormValues = {
   websiteUrl: string;
 };
 
-export type SubmissionRecord = SubmissionFormValues & {
+export type SubmissionRecord = Omit<SubmissionFormValues, "organizationType"> & {
   acronym: string | null;
   createdAt: string;
   id: string;
   logo: SubmissionLogo | null;
+  organizationType: OrganizationType;
   ownerUserId: string | null;
   publicPositionStatus: PublicPositionStatus | null;
   publicPositionText: string | null;
