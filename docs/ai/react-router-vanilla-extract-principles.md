@@ -23,6 +23,19 @@ Good route responsibilities:
 Avoid putting hundreds of lines of validation, permissions, data access, and UI
 inside a single route file.
 
+In practice, a route should stay near the HTTP boundary:
+
+- auth checks
+- request parsing
+- response headers
+- redirect targets
+- status codes
+- route-local metadata
+
+If a route starts owning workflow branching, repeated query composition,
+field-visibility rules, or mutation intent dispatch, split that work into a
+`*.server.ts` helper.
+
 ### Features Own Product UI
 
 Kintra uses `app/features/<feature>` as its domain UI layer. Put screen-level
@@ -34,6 +47,15 @@ one route needs them or when the route would otherwise grow too large.
 Use `app/lib/<domain>` for reusable domain types, server functions, validation,
 permissions, and pure helpers. Keep server-backed functions in `*.server.ts`
 files.
+
+For server-side scaling, prefer these helper categories:
+
+- read helpers:
+  public projections, privileged projections, signed URLs, locale-aware shaping
+- workflow helpers:
+  multi-step actions, intent handlers, ownership checks, moderation flows
+- boundary helpers:
+  privacy transforms, redirect sanitization, slug creation, field-level guards
 
 ### Components Own Reusable UI
 
@@ -65,6 +87,40 @@ app/routes/example-feature/
 
 Register routes explicitly in `app/routes.ts`; it is the source of truth for
 URLs.
+
+## Loader and Action Scaling Rules
+
+Use these thresholds before a route grows too large:
+
+- If a loader needs more than one distinct query path, move query composition
+  into `app/lib/<domain>`.
+- If an action supports multiple intents, move intent dispatch into a dedicated
+  `*.server.ts` helper.
+- If a route returns different field visibility for public vs privileged users,
+  split the read helpers instead of branching throughout the component tree.
+- If privacy, moderation, or editorial rules affect returned fields, enforce
+  them in the server helper before the route returns `data()`.
+- If the same Supabase select string or post-processing appears in more than one
+  place, extract it.
+
+Preferred route shape:
+
+```ts
+export async function action({ request, params }: Route.ActionArgs) {
+  const { headers, supabase } = createSupabaseServerClient(request);
+  const user = await requireSomeAccess(...);
+  const formData = await request.formData();
+
+  const result = await handleSomeDomainAction({
+    formData,
+    params,
+    supabase,
+    userId: user.id,
+  });
+
+  return data(result, { headers });
+}
+```
 
 ## Vanilla Extract Rules
 
@@ -107,6 +163,14 @@ Forbidden or suspicious imports:
 - Client-rendered components importing server-only modules.
 - Generic utilities importing app-specific feature or route code.
 
+Additional server-side guidance:
+
+- Route modules may import domain `*.server.ts` helpers; shared UI must not.
+- Avoid server helpers importing route modules for params, constants, or helper
+  functions. Move shared logic down into `lib` instead.
+- Prefer feature-to-lib imports over feature-to-feature imports when the shared
+  concern is server-side behavior rather than presentation.
+
 ## Server and Client Naming
 
 Use suffixes consistently:
@@ -126,3 +190,11 @@ instead of by technical layer alone:
 - domain operations move to `app/lib/<domain>`;
 - feature UI moves to `app/features/<feature>/components`;
 - shared primitives move to `app/components/ui` only when genuinely reusable.
+
+Concrete triggers to split a route:
+
+- more than one mutation intent
+- repeated `FormData` shaping or normalization
+- public and privileged read behavior in the same function
+- repeated response handling for the same domain operation
+- workflow-specific parsing or projection that is not route-local

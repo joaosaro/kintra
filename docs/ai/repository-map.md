@@ -50,6 +50,36 @@ Important route families:
 Every server loader/action that creates a Supabase server client must return or
 redirect with the headers returned by that client so auth cookies are preserved.
 
+## Server-Side Ownership
+
+Use these layers consistently:
+
+- Route loader/action:
+  request parsing, params, auth gating, redirect decisions, status codes,
+  `data()` shape, and response headers.
+- Domain server helper:
+  multi-step workflows, privacy projection, mutation orchestration, and
+  Supabase query composition that more than one route can share.
+- UI component:
+  render concerns and client interaction, never source-of-truth access control.
+
+When a route owns more than one mutation intent or mixes auth logic,
+validation, projection, and persistence in one file, split the server path into
+a `*.server.ts` helper.
+
+## Query Shapes
+
+Prefer explicit server-side projections over leaking table rows upward:
+
+- Public read helpers should return only fields that public UI is allowed to
+  see.
+- Privileged read helpers may return a broader shape, but keep them separate
+  from public helpers when visibility rules differ.
+- Keep one place responsible for transforms such as locale fallback, location
+  privacy, signed URL generation, and status-based field exposure.
+- If a query shape is reused by multiple routes, extract it instead of cloning
+  select strings and post-processing logic.
+
 ## i18n Boundaries
 
 - `app/lib/i18n.ts` owns locale resolution, server translation helpers, and
@@ -75,7 +105,7 @@ should be rare and local.
 
 1. Read the relevant product spec.
 2. Read the relevant existing route and feature files.
-3. Check the matching Supabase migration or server helper.
+3. Check the matching Supabase migration and server helper.
 4. Make the smallest coherent change.
 5. Document assumptions in the final response or in docs if they become durable
    project knowledge.

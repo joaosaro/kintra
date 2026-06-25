@@ -8,7 +8,6 @@ import {
 } from "~/lib/submissions/submissions.server";
 import { submissionFormFromFormData } from "~/lib/submissions/validation";
 
-
 import { getOrganizationBySlug, updateOrganizationProfileContent } from "./organizations";
 
 import type { OrganizationDetail, PublicPositionStatus } from "./types";
