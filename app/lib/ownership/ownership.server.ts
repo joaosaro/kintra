@@ -170,7 +170,10 @@ export async function listPendingOrganizationClaims(supabase: SupabaseClient) {
 
   if (error) {
     if (isMissingOwnershipSchemaError(error)) {
-      console.warn("Ownership schema is unavailable; pending organization claims will be hidden.", error);
+      console.warn(
+        "Ownership schema is unavailable; pending organization claims will be hidden.",
+        error,
+      );
 
       return [];
     }

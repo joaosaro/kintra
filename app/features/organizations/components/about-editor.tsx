@@ -49,10 +49,7 @@ export function AboutEditor({ organization }: { organization: OrganizationDetail
           </Select>
         </Field>
         <Field label={t("Entity type")}>
-          <TextInput
-            readOnly
-            value={t(organizationTypeLabels[organization.organizationType])}
-          />
+          <TextInput readOnly value={t(organizationTypeLabels[organization.organizationType])} />
         </Field>
       </div>
       <div className={styles.inlineColumns}>

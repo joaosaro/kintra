@@ -1,3 +1,5 @@
+import { data } from "react-router";
+
 import { DiscoveryShell } from "~/features/discovery/components/discovery-shell";
 import { normalizeLocale, translate } from "~/lib/i18n";
 import { listOrganizations } from "~/lib/organizations/organizations";
@@ -23,7 +25,7 @@ export function meta({ loaderData }: Route.MetaArgs) {
 
 export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
-  const { supabase } = createSupabaseServerClient(request);
+  const { headers, supabase } = createSupabaseServerClient(request);
   const [
     {
       data: { user },
@@ -32,12 +34,15 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   ] = await Promise.all([supabase.auth.getUser(), listOrganizations(supabase)]);
   const savedSlugs = user ? await listSavedOrganizationSlugs(supabase, user.id) : [];
 
-  return {
-    locale,
-    organizations,
-    isAuthenticated: !!user,
-    savedSlugs,
-  };
+  return data(
+    {
+      locale,
+      organizations,
+      isAuthenticated: !!user,
+      savedSlugs,
+    },
+    { headers },
+  );
 }
 
 export default function Organizations({ loaderData }: Route.ComponentProps) {

@@ -1,5 +1,6 @@
 import { redirect } from "react-router";
 
+import { getSafeReturnPath } from "~/lib/auth/redirects";
 import { localeCookie, localizePath, normalizeLocale, unlocalizePath } from "~/lib/i18n";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
@@ -13,8 +14,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   }
 
   const requestUrl = new URL(request.url);
-  const next = requestUrl.searchParams.get("next") ?? "/";
-  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/";
+  const safeNext = getSafeReturnPath(requestUrl.searchParams.get("next"));
   const destination = localizePath(locale, unlocalizePath(safeNext));
   const { headers, supabase } = createSupabaseServerClient(request);
   const {

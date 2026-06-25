@@ -1,3 +1,5 @@
+import { projectPublicLocation } from "~/lib/organizations/location-privacy";
+
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { OrganizationSummary, CategoryKey } from "~/lib/organizations/types";
 
@@ -13,6 +15,7 @@ type SavedRow = {
     neighborhood: string;
     city: string;
     short_description: string;
+    location_visibility: string | null;
     latitude: number | null;
     longitude: number | null;
   };
@@ -20,6 +23,17 @@ type SavedRow = {
 
 function mapSavedRow(row: SavedRow): OrganizationSummary & { savedAt: string } {
   const org = row.organizations;
+  const projection = projectPublicLocation({
+    latitude: org.latitude,
+    longitude: org.longitude,
+    seed: org.slug,
+    visibility:
+      org.location_visibility === "exact" ||
+      org.location_visibility === "approximate" ||
+      org.location_visibility === "neighborhood_only"
+        ? org.location_visibility
+        : null,
+  });
 
   return {
     slug: org.slug,
@@ -36,10 +50,7 @@ function mapSavedRow(row: SavedRow): OrganizationSummary & { savedAt: string } {
     neighborhood: org.neighborhood ?? "",
     city: org.city ?? "",
     shortDescription: org.short_description,
-    location:
-      org.latitude != null && org.longitude != null
-        ? { latitude: org.latitude, longitude: org.longitude }
-        : null,
+    location: projection.location,
     savedAt: row.saved_at,
   };
 }
@@ -119,7 +130,7 @@ export async function listSavedOrganizations(
         slug, name, organization_legal_form, organization_type,
         primary_category, categories, neighborhood, city,
         short_description,
-        latitude, longitude, status
+        location_visibility, latitude, longitude, status
       )
     `,
     )

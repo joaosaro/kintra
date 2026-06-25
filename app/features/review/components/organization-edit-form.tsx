@@ -199,11 +199,7 @@ export function OrganizationEditForm({
                     ))}
                   </Select>
                 </Field>
-                <Field
-                  label={t("Entity type")}
-                  error={errors.organizationType}
-                  required
-                >
+                <Field label={t("Entity type")} error={errors.organizationType} required>
                   {canEditEntityType ? (
                     <Select
                       name="organizationType"

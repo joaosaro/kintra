@@ -1,3 +1,5 @@
+import { projectPublicLocation } from "./location-privacy";
+
 import type {
   CategoryKey,
   OrganizationDetail,
@@ -19,6 +21,7 @@ const summaryFields = `
   neighborhood,
   city,
   short_description,
+  location_visibility,
   latitude,
   longitude,
   logo_object_path
@@ -87,7 +90,7 @@ const legacyDetailFields = `
 `;
 
 type DatabaseRow = Record<string, unknown>;
-
+type LocationVisibility = "exact" | "approximate" | "neighborhood_only";
 function isMissingOrganizationColumns(error: unknown) {
   return (
     typeof error === "object" &&
@@ -97,6 +100,7 @@ function isMissingOrganizationColumns(error: unknown) {
     (error.message.includes("organization_type") ||
       error.message.includes("organization_legal_form") ||
       error.message.includes("entrance_criteria") ||
+      error.message.includes("location_visibility") ||
       error.message.includes("owner_user_id"))
   );
 }
@@ -107,7 +111,22 @@ function organizationTypeFromRow(row: DatabaseRow): OrganizationType {
     : "initiative";
 }
 
+function locationVisibilityFromRow(row: DatabaseRow): LocationVisibility | null {
+  return row.location_visibility === "exact" ||
+    row.location_visibility === "approximate" ||
+    row.location_visibility === "neighborhood_only"
+    ? row.location_visibility
+    : null;
+}
+
 function mapSummary(row: DatabaseRow): OrganizationSummary {
+  const projection = projectPublicLocation({
+    latitude: row.latitude == null ? null : Number(row.latitude),
+    longitude: row.longitude == null ? null : Number(row.longitude),
+    seed: String(row.slug ?? row.id ?? ""),
+    visibility: locationVisibilityFromRow(row),
+  });
+
   return {
     slug: String(row.slug),
     name: String(row.name ?? ""),
@@ -119,10 +138,7 @@ function mapSummary(row: DatabaseRow): OrganizationSummary {
     neighborhood: String(row.neighborhood ?? ""),
     city: String(row.city ?? ""),
     shortDescription: String(row.short_description ?? ""),
-    location:
-      row.latitude != null && row.longitude != null
-        ? { latitude: Number(row.latitude), longitude: Number(row.longitude) }
-        : null,
+    location: projection.location,
   };
 }
 
@@ -134,6 +150,15 @@ function mapDetail(
     logoUrl = null,
   }: { heroImageUrl?: string | null; heroImageUrls?: string[]; logoUrl?: string | null } = {},
 ): OrganizationDetail {
+  const projection = projectPublicLocation({
+    address: String(row.address ?? ""),
+    latitude: row.latitude == null ? null : Number(row.latitude),
+    longitude: row.longitude == null ? null : Number(row.longitude),
+    postalCode: String(row.postal_code ?? ""),
+    seed: String(row.slug ?? row.id ?? ""),
+    visibility: locationVisibilityFromRow(row),
+  });
+
   return {
     ...mapSummary(row),
     heroImageUrl,
@@ -148,8 +173,8 @@ function mapDetail(
       (row.organization_legal_form as OrganizationDetail["organizationLegalForm"]) ?? null,
     activityLabel: row.activity_label ? String(row.activity_label) : undefined,
     hoursLabel: row.hours_label ? String(row.hours_label) : undefined,
-    address: String(row.address ?? ""),
-    postalCode: String(row.postal_code ?? ""),
+    address: projection.address,
+    postalCode: projection.postalCode,
     websiteUrl: String(row.website_url ?? ""),
     email: String(row.contact_email || row.email || ""),
     phone: String(row.phone ?? ""),
