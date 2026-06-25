@@ -1,3 +1,5 @@
+import { projectPublicLocation } from "~/lib/organizations/location-privacy";
+
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { OrganizationSummary, CategoryKey } from "~/lib/organizations/types";
 
@@ -19,28 +21,19 @@ type SavedRow = {
   };
 };
 
-function publicLocationFromSavedOrganization(org: SavedRow["organizations"]) {
-  if (
-    org.location_visibility !== "exact" &&
-    org.location_visibility !== "approximate" &&
-    org.location_visibility !== "neighborhood_only"
-  ) {
-    return null;
-  }
-
-  if (
-    org.location_visibility === "neighborhood_only" ||
-    org.latitude == null ||
-    org.longitude == null
-  ) {
-    return null;
-  }
-
-  return { latitude: org.latitude, longitude: org.longitude };
-}
-
 function mapSavedRow(row: SavedRow): OrganizationSummary & { savedAt: string } {
   const org = row.organizations;
+  const projection = projectPublicLocation({
+    latitude: org.latitude,
+    longitude: org.longitude,
+    seed: org.slug,
+    visibility:
+      org.location_visibility === "exact" ||
+      org.location_visibility === "approximate" ||
+      org.location_visibility === "neighborhood_only"
+        ? org.location_visibility
+        : null,
+  });
 
   return {
     slug: org.slug,
@@ -57,7 +50,7 @@ function mapSavedRow(row: SavedRow): OrganizationSummary & { savedAt: string } {
     neighborhood: org.neighborhood ?? "",
     city: org.city ?? "",
     shortDescription: org.short_description,
-    location: publicLocationFromSavedOrganization(org),
+    location: projection.location,
     savedAt: row.saved_at,
   };
 }
