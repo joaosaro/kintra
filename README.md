@@ -1,87 +1,82 @@
-# Welcome to React Router!
+# Kintra
 
-A modern, production-ready template for building full-stack React applications using React Router.
-
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
-
-## Features
-
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+Kintra is a React Router 7 Framework Mode application for discovering civic
+organizations and community spaces in Lisbon. It uses React 19, TypeScript,
+SSR, vanilla-extract, and Supabase.
 
 ## Getting Started
 
-### Installation
-
-Install the dependencies:
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-### Development
+Copy environment variables from `.env.example` and fill in the Supabase values:
 
-Start the development server with HMR:
+```env
+VITE_SUPABASE_URL=
+VITE_SUPABASE_PUBLISHABLE_KEY=
+```
+
+Start the development server:
 
 ```bash
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+The app runs at `http://localhost:5173`.
 
-## Building for Production
+## Commands
 
-Create a production build:
+```bash
+npm run dev          # Start development server
+npm run build        # Production build
+npm run start        # Serve production build
+npm run typecheck    # Generate route types and run TypeScript
+npm run lint         # ESLint
+npm run format:check # Prettier check
+npm run storybook    # Component development
+```
+
+## Project Structure
+
+- `app/routes.ts`: React Router route configuration.
+- `app/routes/`: loaders, actions, redirects, and route entry components.
+- `app/features/`: product feature components and screens.
+- `app/lib/`: domain logic, auth, i18n, Supabase clients, and shared helpers.
+- `app/components/ui/`: reusable UI primitives.
+- `app/styles/`: vanilla-extract globals and design tokens.
+- `app/locales/`: typed translation resources.
+- `supabase/migrations/`: database schema, RLS, functions, and policies.
+- `docs/product-specs/`: product behavior and scope.
+- `docs/tech-specs/`: technical architecture and constraints.
+- `docs/ai/`: AI-agent collaboration guidance.
+
+## AI Agent Guidance
+
+This repository includes tool-agnostic AI working instructions:
+
+- `AGENTS.md`
+- `docs/ai/repository-map.md`
+- `docs/ai/react-router-vanilla-extract-principles.md`
+- `docs/ai/delivery-checklist.md`
+
+Agents should read `AGENTS.md` first and then follow the linked product and
+technical specs relevant to the task.
+
+## Deployment
+
+Build the application:
 
 ```bash
 npm run build
 ```
 
-## Deployment
-
-### Docker Deployment
-
-To build and run using Docker:
+Serve the built app:
 
 ```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
+npm run start
 ```
 
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+Docker deployment is supported through the included `Dockerfile`.
