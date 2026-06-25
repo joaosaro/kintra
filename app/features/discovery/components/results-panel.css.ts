@@ -266,15 +266,7 @@ globalStyle(`${copy} a`, { pointerEvents: "auto" });
 globalStyle(`${copy} p`, { margin: "4px 0 0", lineHeight: 1.4 });
 
 export const heading = style({
-  display: "flex",
-  justifyContent: "space-between",
-  gap: 12,
-  "@media": {
-    "screen and (max-width: 620px)": {
-      flexDirection: "column",
-      gap: 2,
-    },
-  },
+  minWidth: 0,
 });
 globalStyle(`${heading} h2`, {
   margin: 0,
@@ -282,9 +274,36 @@ globalStyle(`${heading} h2`, {
   lineHeight: 1.3,
   fontWeight: 750,
 });
-globalStyle(`${heading} span`, { color: vars.color.muted, fontSize: 14 });
 
 export const category = style({ fontWeight: 700 });
+
+export const categoryLine = style({
+  display: "flex",
+  minWidth: 0,
+  alignItems: "baseline",
+  gap: 8,
+});
+
+export const neighborhood = style({
+  minWidth: 0,
+  overflow: "hidden",
+  color: vars.color.muted,
+  fontSize: 14,
+  textOverflow: "ellipsis",
+  whiteSpace: "nowrap",
+  selectors: {
+    "&::after": {
+      content: "''",
+      display: "inline-block",
+      width: 3,
+      height: 3,
+      margin: "0 0 3px 8px",
+      borderRadius: "50%",
+      background: vars.color.muted,
+      opacity: 0.65,
+    },
+  },
+});
 
 export const rowActions = style({
   display: "flex",

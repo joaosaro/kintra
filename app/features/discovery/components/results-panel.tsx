@@ -146,10 +146,14 @@ export function ResultsPanel({
                 <div className={styles.copy}>
                   <div className={styles.heading}>
                     <h2>{organization.name}</h2>
-                    <span>{organization.neighborhood}</span>
                   </div>
-                  <p className={styles.category} style={{ color: color.text }}>
-                    {organization.categories.join(" / ")}
+                  <p className={styles.categoryLine}>
+                    {organization.neighborhood ? (
+                      <span className={styles.neighborhood}>{organization.neighborhood}</span>
+                    ) : null}
+                    <span className={styles.category} style={{ color: color.text }}>
+                      {organization.categories.join(" / ")}
+                    </span>
                   </p>
                   <div className={styles.rowActions}>
                     {organization.location ? (
