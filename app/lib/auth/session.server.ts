@@ -1,0 +1,87 @@
+import { resolveRequestLocale } from "~/lib/i18n";
+import { createSupabaseServerClient } from "~/lib/supabase.server";
+
+import { isAppRole, toAuthUser } from "./user";
+
+import type { AppRole, AuthUser } from "./user";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { SupportedLocale } from "~/lib/i18n";
+
+async function getUserRole(supabase: SupabaseClient, userId: string): Promise<AppRole> {
+  const { data: roleRecord } = await supabase
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", userId)
+    .maybeSingle();
+
+  return isAppRole(roleRecord?.role) ? roleRecord.role : "member";
+}
+
+async function getProfileLocale(supabase: SupabaseClient, userId: string) {
+  const { data: profileRecord } = await supabase
+    .from("profiles")
+    .select("locale")
+    .eq("id", userId)
+    .maybeSingle();
+
+  return profileRecord?.locale;
+}
+
+export async function loadRootAuthState(request: Request): Promise<{
+  headers: Headers;
+  locale: SupportedLocale;
+  pendingReviewCount: number | null;
+  user: AuthUser | null;
+}> {
+  const { headers, supabase } = createSupabaseServerClient(request);
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
+
+  if (error || !user) {
+    return { headers, locale: await resolveRequestLocale(request), pendingReviewCount: null, user: null };
+  }
+
+  const [role, profileLocale] = await Promise.all([
+    getUserRole(supabase, user.id),
+    getProfileLocale(supabase, user.id),
+  ]);
+  const locale = await resolveRequestLocale(request, {
+    preferProfileLocale: true,
+    profileLocale,
+  });
+
+  let pendingReviewCount: number | null = null;
+
+  if (role === "curator" || role === "admin") {
+    const { count } = await supabase
+      .from("organizations")
+      .select("id", { count: "exact", head: true })
+      .eq("status", "pending_review");
+    pendingReviewCount = count ?? 0;
+  }
+
+  return {
+    headers,
+    locale,
+    pendingReviewCount,
+    user: toAuthUser(user, role, locale),
+  };
+}
+
+export async function getAuthenticatedProfile(supabase: SupabaseClient, userId: string) {
+  const [profileResult, role] = await Promise.all([
+    supabase.from("profiles").select("display_name").eq("id", userId).maybeSingle(),
+    getUserRole(supabase, userId),
+  ]);
+
+  if (profileResult.error || !profileResult.data) {
+    throw new Error("Unable to load profile");
+  }
+
+  return {
+    name: profileResult.data.display_name,
+    role,
+  };
+}

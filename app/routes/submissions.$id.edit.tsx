@@ -4,11 +4,8 @@ import { SubmissionForm } from "~/features/submissions/components/submission-for
 import { requireUser } from "~/lib/auth/require-user.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
 import { handleSubmissionAction } from "~/lib/submissions/action.server";
-import {
-  getSubmission,
-  getSubmissionLogo,
-  getSubmissionPhotos,
-} from "~/lib/submissions/submissions.server";
+import { getSubmissionLogo, getSubmissionPhotos } from "~/lib/submissions/media.server";
+import { getSubmission } from "~/lib/submissions/submissions.server";
 
 import type { Route } from "./+types/submissions.$id.edit";
 

@@ -5,7 +5,7 @@ import {
   getApprovedOrganizationBySlug,
   updateCuratorOrganization,
   updateOwnedOrganization,
-} from "~/lib/submissions/submissions.server";
+} from "~/lib/submissions/review.server";
 import { submissionFormFromFormData } from "~/lib/submissions/validation";
 
 import { getOrganizationBySlug, updateOrganizationProfileContent } from "./organizations";

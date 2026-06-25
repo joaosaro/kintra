@@ -4,13 +4,12 @@ import { localizePath, type SupportedLocale } from "~/lib/i18n";
 
 import { getLogoFile, getOrderedPhotoUpload } from "./files";
 import {
-  createSubmission,
   getSubmissionPhotos,
   reconcileSubmissionPhotos,
   removeOrganizationLogo,
-  updateSubmission,
   uploadOrganizationLogo,
-} from "./submissions.server";
+} from "./media.server";
+import { createSubmission, updateSubmission } from "./submissions.server";
 import { submissionFormFromFormData, validateSubmission } from "./validation";
 
 import type { SupabaseClient, User } from "@supabase/supabase-js";
