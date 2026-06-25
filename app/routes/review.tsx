@@ -4,11 +4,9 @@ import { ReviewQueue } from "~/features/review/components/review-queue";
 import { requireCurator } from "~/lib/auth/require-curator.server";
 import { localizePath, normalizeLocale } from "~/lib/i18n";
 import {
-  approveSubmission,
-  getSubmissionPhotos,
-  listPendingSubmissions,
-  rejectSubmission,
-} from "~/lib/submissions/submissions.server";
+  handleReviewQueueIntent,
+  listPendingSubmissionsWithPhotos,
+} from "~/lib/submissions/review.server";
 
 import type { Route } from "./+types/review";
 
@@ -19,11 +17,7 @@ export function meta() {
 export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
   const { headers, supabase } = await requireCurator(request, localizePath(locale, "/review"));
-  const submissions = await listPendingSubmissions(supabase);
-  const photoArrays = await Promise.all(
-    submissions.map((s) => getSubmissionPhotos(supabase, s.id, true)),
-  );
-  const photosBySubmission = Object.fromEntries(submissions.map((s, i) => [s.id, photoArrays[i]]));
+  const { photosBySubmission, submissions } = await listPendingSubmissionsWithPhotos(supabase);
 
   return data({ submissions, photosBySubmission }, { headers });
 }
@@ -31,19 +25,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 export async function action({ params, request }: Route.ActionArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
   const { headers, supabase } = await requireCurator(request, localizePath(locale, "/review"));
-  const formData = await request.formData();
-  const id = String(formData.get("id") ?? "");
-  const intent = formData.get("intent");
-
-  try {
-    if (intent === "approve") {
-      await approveSubmission(supabase, id);
-    } else if (intent === "reject") {
-      await rejectSubmission(supabase, id);
-    }
-  } catch {
-    // submission may have already been reviewed — just reload
-  }
+  await handleReviewQueueIntent(supabase, await request.formData());
 
   return redirect(localizePath(locale, "/review"), { headers });
 }

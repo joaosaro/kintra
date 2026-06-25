@@ -13,9 +13,28 @@ function getSupabaseEnvironment() {
   return { publishableKey, url };
 }
 
+export function applyAuthSensitiveHeaders(headers: Headers) {
+  if (!headers.has("Cache-Control")) {
+    headers.set("Cache-Control", "private, no-store, max-age=0");
+  }
+
+  const vary = headers.get("Vary");
+
+  if (!vary) {
+    headers.set("Vary", "Cookie");
+
+    return;
+  }
+
+  if (!vary.split(",").some((value) => value.trim().toLowerCase() === "cookie")) {
+    headers.set("Vary", `${vary}, Cookie`);
+  }
+}
+
 export function createSupabaseServerClient(request: Request) {
   const { publishableKey, url } = getSupabaseEnvironment();
   const headers = new Headers();
+  applyAuthSensitiveHeaders(headers);
 
   const supabase = createServerClient(url, publishableKey, {
     cookies: {

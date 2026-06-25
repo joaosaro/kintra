@@ -11,9 +11,8 @@ import {
   useRouteLoaderData,
 } from "react-router";
 
-import { isAppRole, toAuthUser } from "~/lib/auth/user";
-import { createI18n, normalizeLocale, resolveRequestLocale, translate } from "~/lib/i18n";
-import { createSupabaseServerClient } from "~/lib/supabase.server";
+import { loadRootAuthState } from "~/lib/auth/session.server";
+import { createI18n, normalizeLocale, translate } from "~/lib/i18n";
 
 import type { Route } from "./+types/root";
 import "./styles/global.css";
@@ -55,37 +54,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export async function loader({ request }: Route.LoaderArgs) {
-  const { headers, supabase } = createSupabaseServerClient(request);
-  const {
-    data: { user },
-    error,
-  } = await supabase.auth.getUser();
+  const { headers, locale, pendingReviewCount, user } = await loadRootAuthState(request);
 
-  if (error || !user) {
-    return data({ locale: await resolveRequestLocale(request), user: null }, { headers });
-  }
-
-  const [{ data: roleRecord }, { data: profileRecord }] = await Promise.all([
-    supabase.from("user_roles").select("role").eq("user_id", user.id).maybeSingle(),
-    supabase.from("profiles").select("locale").eq("id", user.id).maybeSingle(),
-  ]);
-  const role = isAppRole(roleRecord?.role) ? roleRecord.role : "member";
-  const locale = await resolveRequestLocale(request, {
-    preferProfileLocale: true,
-    profileLocale: profileRecord?.locale,
-  });
-
-  let pendingReviewCount: number | null = null;
-
-  if (role === "curator" || role === "admin") {
-    const { count } = await supabase
-      .from("organizations")
-      .select("id", { count: "exact", head: true })
-      .eq("status", "pending_review");
-    pendingReviewCount = count ?? 0;
-  }
-
-  return data({ locale, pendingReviewCount, user: toAuthUser(user, role, locale) }, { headers });
+  return data({ locale, pendingReviewCount, user }, { headers });
 }
 
 export default function App({ loaderData }: Route.ComponentProps) {
