@@ -1,44 +1,51 @@
-import { data, redirect } from "react-router";
-
-import { MyOrganizationsPage } from "~/features/ownership/components/my-organizations-page";
-import { requireUser } from "~/lib/auth/require-user.server";
-import { localizePath, normalizeLocale } from "~/lib/i18n";
-import {
-  listManagedOrganizations,
-  listOwnOrganizationClaims,
-  relinquishOrganizationOwnership,
-} from "~/lib/ownership/ownership.server";
+import { DiscoveryShell } from "~/features/discovery/components/discovery-shell";
+import { normalizeLocale, translate } from "~/lib/i18n";
+import { listOrganizations } from "~/lib/organizations/organizations";
+import { listSavedOrganizationSlugs } from "~/lib/saved/saved.server";
+import { createSupabaseServerClient } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/organizations";
 
-export async function loader({ params, request }: Route.LoaderArgs) {
-  const locale = normalizeLocale(params.language) ?? "pt";
-  const { headers, supabase, user } = await requireUser(
-    request,
-    localizePath(locale, "/organizations"),
-  );
-  const [organizations, claims] = await Promise.all([
-    listManagedOrganizations(supabase, user.id),
-    listOwnOrganizationClaims(supabase, user.id),
-  ]);
+export function meta({ loaderData }: Route.MetaArgs) {
+  const locale = normalizeLocale(loaderData?.locale) ?? "pt";
 
-  return data({ claims, organizations }, { headers });
+  return [
+    { title: translate(locale, "Organizations - Kintra") },
+    {
+      name: "description",
+      content: translate(
+        locale,
+        "Explore associations, cooperatives, collectives, and community spaces in Lisbon.",
+      ),
+    },
+  ];
 }
 
-export async function action({ params, request }: Route.ActionArgs) {
+export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
-  const { headers, supabase } = await requireUser(request, localizePath(locale, "/organizations"));
-  const formData = await request.formData();
+  const { supabase } = createSupabaseServerClient(request);
+  const [
+    {
+      data: { user },
+    },
+    organizations,
+  ] = await Promise.all([supabase.auth.getUser(), listOrganizations(supabase)]);
+  const savedSlugs = user ? await listSavedOrganizationSlugs(supabase, user.id) : [];
 
-  if (formData.get("intent") === "relinquish") {
-    await relinquishOrganizationOwnership(supabase, String(formData.get("organizationId") ?? ""));
-  }
-
-  return redirect(localizePath(locale, "/organizations"), { headers });
+  return {
+    locale,
+    organizations,
+    isAuthenticated: !!user,
+    savedSlugs,
+  };
 }
 
 export default function Organizations({ loaderData }: Route.ComponentProps) {
   return (
-    <MyOrganizationsPage claims={loaderData.claims} organizations={loaderData.organizations} />
+    <DiscoveryShell
+      organizations={loaderData.organizations}
+      isAuthenticated={loaderData.isAuthenticated}
+      savedSlugs={loaderData.savedSlugs}
+    />
   );
 }

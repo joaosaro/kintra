@@ -455,9 +455,11 @@ const en = {
   "Manage organization profiles you own and follow the status of ownership claims.":
     "Manage organization profiles you own and follow the status of ownership claims.",
   "My organizations": "My organizations",
+  "My organizations - Kintra": "My organizations - Kintra",
   "No ownership claims need review.": "No ownership claims need review.",
   "Organization email": "Organization email",
   "Organization ownership": "Organization ownership",
+  "Organizations - Kintra": "Organizations - Kintra",
   "Organizations you manage": "Organizations you manage",
   Owner: "Owner",
   Owned: "Owned",

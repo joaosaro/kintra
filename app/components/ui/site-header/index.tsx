@@ -34,10 +34,9 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
   const aboutCurrent = routePath === "/about";
   const contributeCurrent = routePath === "/submissions/new";
   const profileCurrent = routePath === "/profile";
+  const accountOrganizationsCurrent = routePath === "/profile/organizations";
   const adminUsersCurrent = routePath === "/admin/users";
   const submissionsCurrent = routePath === "/submissions" || routePath.startsWith("/submissions/");
-  const organizationsCurrent =
-    routePath === "/organizations" || routePath.startsWith("/organizations/");
   const reviewCurrent = routePath === "/review";
   const localeSwitchPath = (nextLocale: "en" | "pt") => {
     const next = `${localizePath(nextLocale, routePath)}${location.search}`;
@@ -138,8 +137,8 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
                 </Link>
                 <Link
                   className={styles.accountLink}
-                  to={localizedPath("/organizations")}
-                  aria-current={organizationsCurrent ? "page" : undefined}
+                  to={localizedPath("/profile/organizations")}
+                  aria-current={accountOrganizationsCurrent ? "page" : undefined}
                 >
                   {t("My organizations")}
                 </Link>
@@ -293,8 +292,8 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
                     {t("My submissions")}
                   </Link>
                   <Link
-                    to={localizedPath("/organizations")}
-                    aria-current={organizationsCurrent ? "page" : undefined}
+                    to={localizedPath("/profile/organizations")}
+                    aria-current={accountOrganizationsCurrent ? "page" : undefined}
                     onClick={closeMenu}
                   >
                     {t("My organizations")}

@@ -461,9 +461,11 @@ const pt = {
   "Manage organization profiles you own and follow the status of ownership claims.":
     "Gere os perfis das organizações que representas e acompanha os pedidos de propriedade.",
   "My organizations": "As minhas organizações",
+  "My organizations - Kintra": "As minhas organizações - Kintra",
   "No ownership claims need review.": "Não há pedidos de propriedade por rever.",
   "Organization email": "Email da organização",
   "Organization ownership": "Propriedade da organização",
+  "Organizations - Kintra": "Organizações - Kintra",
   "Organizations you manage": "Organizações que geres",
   Owner: "Proprietário",
   Owned: "Com proprietário",

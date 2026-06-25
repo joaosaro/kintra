@@ -71,7 +71,7 @@ export async function action({ params, request }: Route.ActionArgs) {
     );
   }
 
-  return redirect(`${localizePath(locale, "/organizations")}?claimed=1`, { headers });
+  return redirect(`${localizePath(locale, "/profile/organizations")}?claimed=1`, { headers });
 }
 
 export default function ClaimOrganization({ actionData, loaderData }: Route.ComponentProps) {
