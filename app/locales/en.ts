@@ -242,6 +242,7 @@ const en = {
   "Search for a street or place...": "Search for a street or place...",
   "Search or add a category...": "Search or add a category...",
   "Search organizations": "Search organizations",
+  "Search by name, neighborhood, or topic": "Search by name, neighborhood, or topic",
   "Search places, initiatives...": "Search places, initiatives...",
   "Select {{name}}": "Select {{name}}",
   "Show {{name}} on map": "Show {{name}} on map",
@@ -272,6 +273,12 @@ const en = {
   "Submit for review": "Submit for review",
   "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.":
     "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.",
+  "Find local groups and spaces in Lisbon": "Find local groups and spaces in Lisbon",
+  "Reviewed public records for associations, initiatives, and local spaces.":
+    "Reviewed public records for associations, initiatives, and local spaces.",
+  "How it works": "How it works",
+  "Reviewed public records in Lisbon": "Reviewed public records in Lisbon",
+  "Use map, search, or filters": "Use map, search, or filters",
   "Supporting note": "Supporting note",
   "Sources and supporting notes": "Sources and supporting notes",
   "Submitter relationship": "Submitter relationship",

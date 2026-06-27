@@ -61,11 +61,22 @@ export function ResultsPanel({
 
   return (
     <aside className={styles.panel} aria-label={t("Organization results")}>
+      <section className={styles.intro} aria-labelledby="discovery-intro-title">
+        <div>
+          <h1 id="discovery-intro-title">{t("Find local groups and spaces in Lisbon")}</h1>
+          <p>
+            {t("Reviewed public records for associations, initiatives, and local spaces.")}
+          </p>
+        </div>
+        <Link className={styles.introLink} to={localizedPath("/about")}>
+          {t("How it works")}
+        </Link>
+      </section>
       <form className={styles.search} role="search" aria-label={t("Discover organizations")}>
         <input
           type="search"
           aria-label={t("Search organizations")}
-          placeholder={t("Search places, initiatives...")}
+          placeholder={t("Search by name, neighborhood, or topic")}
           value={query}
           onChange={(event) => onQueryChange(event.target.value)}
         />
@@ -86,12 +97,14 @@ export function ResultsPanel({
           onOrganizationTypeChange={onOrganizationTypeChange}
         />
       </div>
+      <p className={styles.trustLine}>{t("Reviewed public records in Lisbon")}</p>
       <div className={styles.meta}>
         <strong>
           {t(organizations.length === 1 ? "{{count}} result" : "{{count}} results", {
             count: organizations.length,
           })}
         </strong>
+        <span>{t("Use map, search, or filters")}</span>
       </div>
       <div className={styles.list}>
         {organizations.length === 0 ? (

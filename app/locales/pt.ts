@@ -245,6 +245,7 @@ const pt = {
   "Search for a street or place...": "Pesquisar por uma rua ou local...",
   "Search or add a category...": "Pesquisar ou adicionar uma categoria...",
   "Search organizations": "Pesquisar organizações",
+  "Search by name, neighborhood, or topic": "Pesquisar por nome, bairro ou tema",
   "Search places, initiatives...": "Pesquisar espaços, iniciativas...",
   "Select {{name}}": "Selecionar {{name}}",
   "Show {{name}} on map": "Mostrar {{name}} no mapa",
@@ -275,6 +276,12 @@ const pt = {
   "Submit for review": "Submeter para revisão",
   "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.":
     "Espaço: centrado num local permanente, como uma associação cultural ou livraria cooperativa. Iniciativa: não definida por um único local, como uma rede de apoio mútuo ou comunidade regular de jogos de tabuleiro.",
+  "Find local groups and spaces in Lisbon": "Encontra grupos e espaços locais em Lisboa",
+  "Reviewed public records for associations, initiatives, and local spaces.":
+    "Registos públicos revistos de associações, iniciativas e espaços locais.",
+  "How it works": "Como funciona",
+  "Reviewed public records in Lisbon": "Registos públicos revistos em Lisboa",
+  "Use map, search, or filters": "Usa o mapa, a pesquisa ou os filtros",
   "Supporting note": "Nota de suporte",
   "Sources and supporting notes": "Fontes e notas de suporte",
   "Submitter relationship": "Relação do autor da contribuição",
