@@ -364,7 +364,7 @@ globalStyle(`${heading} h2`, {
   fontWeight: 750,
 });
 
-export const category = style({ fontWeight: 700 });
+export const category = style({ fontSize: 14, fontWeight: 500 });
 
 export const categoryLine = style({
   display: "flex",
@@ -378,6 +378,7 @@ export const neighborhood = style({
   overflow: "hidden",
   color: vars.color.muted,
   fontSize: 14,
+  fontWeight: 700,
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
   selectors: {
