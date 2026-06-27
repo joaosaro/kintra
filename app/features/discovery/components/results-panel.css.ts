@@ -378,7 +378,6 @@ export const neighborhood = style({
   overflow: "hidden",
   color: vars.color.muted,
   fontSize: 14,
-  fontWeight: 700,
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
   selectors: {
