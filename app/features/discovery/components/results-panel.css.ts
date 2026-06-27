@@ -14,13 +14,57 @@ export const panel = style({
   },
 });
 
-export const search = style({
-  padding: 28,
-  paddingBottom: 20,
+export const intro = style({
+  display: "flex",
+  alignItems: "flex-start",
+  justifyContent: "space-between",
+  gap: 14,
+  padding: "24px 28px 18px",
   "@media": {
     "screen and (max-width: 620px)": {
-      padding: 16,
-      paddingBottom: 12,
+      gap: 10,
+      padding: "18px 16px 14px",
+    },
+  },
+});
+globalStyle(`${intro} h1`, {
+  margin: 0,
+  color: vars.color.ink,
+  fontSize: 24,
+  lineHeight: 1.18,
+  fontWeight: 750,
+});
+globalStyle(`${intro} p`, {
+  margin: "8px 0 0",
+  color: vars.color.muted,
+  fontSize: 14,
+  lineHeight: 1.45,
+});
+
+export const introLink = style({
+  flex: "0 0 auto",
+  marginTop: 4,
+  color: vars.color.positive,
+  fontSize: 13,
+  fontWeight: 750,
+  textDecoration: "none",
+  textUnderlineOffset: 3,
+  selectors: {
+    "&:hover": { textDecoration: "underline" },
+  },
+  "@media": {
+    "screen and (max-width: 420px)": {
+      marginTop: 3,
+      fontSize: 12,
+    },
+  },
+});
+
+export const search = style({
+  padding: "0 28px 20px",
+  "@media": {
+    "screen and (max-width: 620px)": {
+      padding: "0 16px 12px",
     },
   },
 });
@@ -50,6 +94,38 @@ export const filters = style({
   },
 });
 globalStyle(`${filters}::-webkit-scrollbar`, { display: "none" });
+
+export const trustLine = style({
+  display: "flex",
+  alignItems: "center",
+  gap: 6,
+  margin: 0,
+  padding: "14px 28px 0",
+  color: vars.color.positive,
+  fontSize: 12,
+  fontWeight: 750,
+  lineHeight: 1.3,
+  selectors: {
+    "&::before": {
+      content: "'✓'",
+      display: "grid",
+      width: 18,
+      height: 18,
+      flex: "0 0 auto",
+      placeItems: "center",
+      borderRadius: vars.radius.round,
+      background: vars.color.positiveSoft,
+      color: vars.color.positive,
+      fontSize: 11,
+      fontWeight: 750,
+    },
+  },
+  "@media": {
+    "screen and (max-width: 620px)": {
+      padding: "12px 16px 0",
+    },
+  },
+});
 
 export const filterChipWrap = style({ position: "relative" });
 
@@ -161,8 +237,21 @@ export const popoverOptionNeighborhood = style({
 
 export const meta = style({
   display: "flex",
+  alignItems: "baseline",
   justifyContent: "space-between",
+  gap: 12,
   padding: "22px 28px 12px",
+  "@media": {
+    "screen and (max-width: 620px)": {
+      padding: "20px 16px 12px",
+    },
+  },
+});
+globalStyle(`${meta} span`, {
+  color: vars.color.muted,
+  fontSize: 12,
+  lineHeight: 1.3,
+  textAlign: "right",
 });
 
 export const list = style({
