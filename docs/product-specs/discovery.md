@@ -5,46 +5,51 @@
 Discovery is the public front door of Kintra. It helps users explore community
 organizations through a synchronized map and results list.
 
-## Current Experience
+The product promise is not just lookup. Discovery should help a person narrow
+Lisbon's community landscape until they find organizations relevant to a place,
+interest, or participation need.
 
-The home page is a map-and-list experience under localized routes such as
-`/pt` and `/en`.
+## Public Visitor Journey
 
-Implemented capabilities:
+Discovery begins when a public visitor opens the localized home experience. The
+page presents Lisbon organizations through a synchronized map and result list.
+The visitor may browse spatially first, search by text, or narrow the visible
+organizations by category, legal form, entity type, city, or neighborhood.
 
-- Responsive map-first browsing
-- Desktop split view
-- Mobile list/map toggle
-- Search across organization name, neighborhood, and short description
-- Filters for category, legal form, and entity type
-- City and neighborhood selection UI
-- Marker selection with synchronized list state
-- Organization preview cards from the map
-- Navigation from preview/list into full organization profiles
-- Redirects from legacy unlocalized routes into localized routes
+Selecting a map marker changes the focused organization in the list. Selecting
+a result or preview moves the visitor into the full organization profile. On
+mobile, the same journey is split between list and map views so exploration
+still works on small screens.
 
-## Current Constraints
+## Signed-In Member Journey
 
-- Discovery is Lisbon-first
-- Discovery is based on approved organizations only
-- City switching UI exists, but the MVP should still be understood as
-  single-city until more cities have real content and operating support
+A signed-in member uses the same discovery surface with personal saved state
+visible in the UI. Saving is still a private action; it does not reorder public
+results, create public popularity signals, or affect recommendations.
 
-## User Flow
+## Visual Reference
 
-```mermaid
-flowchart LR
-    A[User opens localized home route] --> B[Discovery shell]
-    B --> C[Search or filter]
-    B --> D[Pan map or select marker]
-    C --> E[Synchronized results list]
-    D --> E
-    E --> F[Preview or organization profile]
-```
+![Desktop discovery with synchronized map and results list](./assets/discovery-desktop-map-results.png)
 
-## What Matters Product-Wise
+The desktop discovery experience should present map exploration and organization
+results as one coordinated surface. Visitors can search, filter, inspect result
+cards, locate entries on the map, and continue into full profiles without
+leaving the discovery context.
 
-- The map is the primary navigation surface, not a decorative add-on
-- Search and filters narrow spatial exploration rather than replacing it
-- Mobile and desktop should both support real browsing, not just static lookup
-- Public discovery should never include unpublished organizations
+## Media Behavior
+
+Discovery may use organization logos, photos, category marks, or fallback
+treatments to help visitors recognize entries quickly. Missing media should not
+make an organization look broken, incomplete, or less legitimate than other
+approved records.
+
+## Product Boundaries
+
+- Discovery shows approved public organizations only.
+- The map is the primary navigation surface, not decorative content.
+- Search and filters narrow spatial exploration rather than replacing it.
+- Mobile and desktop should both support real browsing.
+- Locale is part of the product experience and should remain consistent during
+  discovery.
+- City switching may exist in the interface, but the MVP remains Lisbon-first
+  until other cities have real content and operating support.

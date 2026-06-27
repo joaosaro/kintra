@@ -1,8 +1,13 @@
 # Taxonomy and Safety
 
-## Categories
+## Public Classification Journey
 
-Implemented primary category keys:
+Visitors, members, and contributors encounter taxonomy as human-facing labels
+for understanding what kind of organization they are looking at or submitting.
+Curators use the same taxonomy to keep public records consistent across
+discovery, profiles, and moderation.
+
+Primary category keys:
 
 - Food
 - Culture
@@ -15,7 +20,8 @@ Implemented primary category keys:
 
 ## Organization Legal Form
 
-Implemented legal forms:
+Legal forms describe how the organization is constituted. They appear in
+discovery/profile context and in contribution or curation workflows:
 
 - Association
 - Cooperative
@@ -23,14 +29,17 @@ Implemented legal forms:
 
 ## Organization Type
 
-Implemented entity types:
+Entity type separates physical or semi-physical spaces from initiatives,
+projects, and networks:
 
 - Space
 - Initiative
 
-## Location Visibility
+## Location Visibility Journey
 
-Implemented visibility levels:
+Contributors and curators choose how precise public location information should
+be. Public visitors should only receive the level of precision allowed by this
+setting:
 
 - `exact`
 - `approximate`
@@ -40,19 +49,9 @@ These control how much location precision can appear publicly.
 
 ## Political Alignment Disclosure
 
-Kintra includes an implemented curator-managed field describing whether an
-organization has disclosed a political alignment, or whether public behavior
-suggests a non-official tendency.
-
-```ts
-public_position_status:
-  | "neutral"
-  | "unofficial_tendency"
-  | "official_alignment"
-  | null
-
-public_position_text: string | null
-```
+Kintra includes curator-managed public position disclosure. This describes
+whether an organization has disclosed a political alignment, or whether public
+behavior suggests a non-official tendency.
 
 Meaning:
 
@@ -64,18 +63,15 @@ Meaning:
   political alignment, such as supporting or opposing a policy, party,
   candidate, movement, government action, or campaign
 
-Current behavior:
+Product rules:
 
-- This field is curator-managed
-- The classification is optional; `null` means that no classification has been
-  provided
-- Submission authors do not set it
-- Public profiles show the disclosure level only when one has been provided and
-  may display explanation text when present
+- The disclosure is curator-managed.
+- The classification is optional.
+- Submission authors do not set it.
+- Public profiles show the disclosure only when one has been provided and may
+  include neutral explanatory text.
 
 ## Trust and Safety Rules
-
-Current product rules:
 
 - Do not expose more location precision than the selected visibility level
 - Do not allow community submissions to publish directly
