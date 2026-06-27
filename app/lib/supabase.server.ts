@@ -1,6 +1,9 @@
 import { createServerClient, parseCookieHeader, serializeCookieHeader } from "@supabase/ssr";
+import WebSocket from "ws";
 
 import { resolveRequestLocale } from "~/lib/i18n";
+
+import type { WebSocketLikeConstructor } from "@supabase/supabase-js";
 
 function getSupabaseEnvironment() {
   const url = import.meta.env.VITE_SUPABASE_URL;
@@ -37,6 +40,9 @@ export function createSupabaseServerClient(request: Request) {
   applyAuthSensitiveHeaders(headers);
 
   const supabase = createServerClient(url, publishableKey, {
+    realtime: {
+      transport: WebSocket as WebSocketLikeConstructor,
+    },
     cookies: {
       getAll() {
         return parseCookieHeader(request.headers.get("Cookie") ?? "").map(({ name, value }) => ({

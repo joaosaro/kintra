@@ -10,7 +10,8 @@
 ## Policy
 
 Do not add automated tests unless the subject is a function that is completely
-agnostic to UI.
+agnostic to UI, or the test is a narrow Playwright smoke test covered by the
+exception below.
 
 An eligible function must:
 
@@ -32,7 +33,18 @@ Do not add tests for:
 - Browser workflows or end-to-end journeys
 - Snapshots, markup, styles, or presentation details
 
-The repository intentionally has no dedicated test runner, direct test
-dependencies, test scripts, shared test setup, or test configuration. Do not
-add testing tooling preemptively. If an eligible function needs a test,
-introduce only the minimum tooling required for that function.
+### Lightweight E2E Exception
+
+The repository may keep a minimal Playwright suite for public smoke coverage.
+These tests must stay lightweight:
+
+- No local Supabase lifecycle management.
+- No Docker dependency.
+- No committed authenticated session state.
+- No broad journey coverage or exhaustive UI assertions.
+- No mocked application server or second app runtime.
+- Tests may skip when Supabase environment variables are unavailable.
+
+Use this suite for localized routing and public page smoke checks. Add
+authenticated, database-seeded, or moderation workflows only after the project
+explicitly adopts a heavier local Supabase-backed E2E strategy.

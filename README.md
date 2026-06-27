@@ -36,8 +36,40 @@ npm run start        # Serve production build
 npm run typecheck    # Generate route types and run TypeScript
 npm run lint         # ESLint
 npm run format:check # Prettier check
+npm run e2e          # Lightweight Playwright smoke tests
 npm run storybook    # Component development
 ```
+
+## Lightweight E2E
+
+Kintra uses a small Playwright smoke suite for public localized pages. This
+setup does not start or seed a local Supabase stack and does not require Docker.
+It uses whichever Supabase project is configured through `.env` or environment
+variables.
+
+Install Playwright's browser binary once:
+
+```bash
+npx playwright install chromium
+```
+
+Run the suite:
+
+```bash
+npm run e2e
+```
+
+By default, Playwright starts `npm run dev` at `http://127.0.0.1:5173` when
+Supabase environment variables are present. To run against an already-running
+app, set `PLAYWRIGHT_BASE_URL`:
+
+```bash
+PLAYWRIGHT_BASE_URL=http://127.0.0.1:5173 npm run e2e
+```
+
+The smoke tests skip when `VITE_SUPABASE_URL` or
+`VITE_SUPABASE_PUBLISHABLE_KEY` is missing because the root loader checks
+Supabase auth state on every page.
 
 ## Project Structure
 

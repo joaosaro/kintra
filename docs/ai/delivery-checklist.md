@@ -37,6 +37,8 @@ Choose the smallest verification set that covers the risk:
 - Lint-sensitive code changes: `npm run lint`
 - Formatting-sensitive docs or broad edits: `npm run format:check`
 - Routing, SSR, build, or production behavior: `npm run build`
+- Lightweight public smoke coverage: `npm run e2e` when Supabase environment
+  variables and Playwright browser binaries are available.
 - UI changes: inspect in the browser or Storybook when practical.
 - Database changes: review migrations for rollback risk, RLS coverage, and
   privilege boundaries.
