@@ -6,6 +6,8 @@
 /.react-router/
 /build/
 /storybook-static/
+/playwright-report/
+/test-results/
 
 # Docs
 /docs/superpowers/**
