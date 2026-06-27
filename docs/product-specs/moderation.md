@@ -5,25 +5,49 @@
 Moderation keeps public discovery curated. Curators review incoming
 submissions, edit records, and control what becomes publicly visible.
 
-## Implemented Curator Capabilities
+Curators carry Kintra's editorial responsibility. Their work protects record
+quality, location safety, media quality, and the boundary between community
+contribution and public publication.
 
-- Review queue for pending submissions
-- Submission detail cards in the queue
-- Approval and rejection actions
-- Curator edit screen for pending submissions
-- Curator edit screen for approved public organizations
-- Logo and photo management
-- Management of slug, acronym, public position status, and public position text
-- Pending review count in navigation for curator/admin users
+## Submission Review Journey
 
-## Current Moderation Model
+A curator enters review from role-aware navigation and sees pending submission
+counts. The review queue shows submitted organization records with enough detail
+to decide whether the record can become public, needs curator edits first, or
+should be rejected.
 
-- Moderation is role-gated
-- Review is not open to general users
-- Public publication remains curator-controlled
+From the queue, the curator can open a pending submission, edit public-facing
+content and media, adjust slug and acronym, manage public position disclosure,
+and approve or reject the record. Approval makes the organization eligible for
+public discovery and profiles; rejection keeps it out of public discovery.
+Approval means Kintra accepts editorial responsibility for that public record.
 
-## Product Implications
+## Public Organization Editing Journey
 
-- Community input is encouraged, but editorial control is centralized
-- Curators are responsible for data quality and public framing
-- Sensitive fields are intentionally kept out of general user workflows
+A curator can edit already approved public organizations. This path is for
+ongoing editorial maintenance and safety corrections, not for ordinary member
+self-publication.
+
+## Ownership Claim Review Journey
+
+Curators also review organization representative claims. A claim contains the
+claimant's relationship, organization email, optional role title, and
+verification note. The curator can approve, reject, or request more information
+for the claim. Approval gives the claimant management access to that
+organization.
+
+## Media Behavior
+
+Curators review submitted media as part of public record quality. They may keep,
+remove, replace, or reorder media before publication. Media that is unclear,
+unsafe, irrelevant, or inconsistent with Kintra's editorial standards should not
+become public.
+
+## Product Boundaries
+
+- Moderation is role-gated.
+- Review is not open to general users.
+- Public publication remains curator-controlled.
+- Sensitive fields are intentionally kept out of general user workflows.
+- Curator edits should improve public clarity and safety, not turn Kintra into a
+  self-service publishing platform.

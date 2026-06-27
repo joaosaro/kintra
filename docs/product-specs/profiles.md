@@ -5,61 +5,79 @@
 Organization profiles turn discovery into understanding. They explain what an
 organization is, where it is, and how a person might engage with it.
 
-## Implemented Profile Content
+A profile should feel like a curated public record, not a raw database row. It
+should help visitors judge relevance, trust, location context, and practical
+next steps.
 
-Profiles can include:
+## Public Visitor Journey
 
-- Name and acronym
-- Description
-- Category and taxonomy labels
-- Legal form and entity type
-- Neighborhood and city
-- Address and postal code
-- Website, email, and phone
-- Entrance criteria
-- Activity and hours labels
-- Quote
-- Logo and up to two hero images
-- Featured activities
-- Support options
-- Related organization recommendations
-- Political alignment disclosure and explanation
+A visitor usually reaches a profile from discovery. The profile should quickly
+answer what the organization is, where it operates, and how someone might
+engage. It combines editorial description, taxonomy labels, neighborhood and
+city, contact options, activity information, support options, selected media,
+and related organizations.
 
-## Implemented Interactions
+A visitor can return to discovery, use in-page section navigation, and share the
+profile through the sharing method available on their device. If they try to
+save the profile, they are asked to sign in and then returned safely to the
+requested route.
 
-- Return to discovery results
-- Save or unsave organization when authenticated
-- Sign-in redirect when unauthenticated users try to save
-- Share via Web Share API or clipboard fallback
-- Curator-only edit entry point
-- In-page section navigation for About, Activities, How to help, and Map
+## Signed-In Member Journey
 
-## Saved Behavior
+A signed-in member can save or unsave the organization from the profile and see
+that saved state reflected across profile and discovery UI. Saving is personal
+bookmarking only; it does not create public signals, collections, rankings, or
+recommendations.
 
-Saving is personal bookmarking.
+## Organization Representative Journey
 
-Current behavior:
+If a profile is managed by Kintra, a signed-in organization representative can
+start a claim from the profile. The claim asks for relationship, organization
+email, role title when available, and verification notes. Once a curator accepts
+the claim, the representative can manage the organization from their profile
+area and the profile shows representative-managed status.
 
-- Only authenticated users can save
-- Saved state appears in profile and discovery UI
-- Saving does not create public signals, collections, or recommendations
+## Curator Journey
+
+Curators see edit entry points for public organizations. They can update
+profile content, media, location details, slug, public position disclosure, and
+other curator-managed fields. Curator tools must stay out of the public visitor
+and ordinary contributor surfaces.
+
+## Visual Reference
+
+![Public organization profile with logo, fallback media, save/share actions, and practical information](./assets/profile-public-fallback-media.png)
+
+The public profile should give visitors enough context to understand the
+organization without needing to inspect an internal record. The top area
+combines identity, location, claim status, save/share actions, category context,
+media or fallback media, practical information, and navigation to profile
+sections.
+
+## Media Behavior
+
+Profile media supports recognition, trust, and public presentation. Profiles
+may show an organization logo and selected photos when available. Missing media
+should fall back to a coherent visual treatment so the profile still feels
+complete and credible.
+
+Media becomes part of the public profile through approved submissions or curator
+edits. Public visitors can see approved media, but media management remains part
+of the editorial workflow unless representative media controls are explicitly
+added to the product.
 
 ## Political Alignment Disclosure Display
 
-Profiles may show a "Political alignment disclosure" info row with one of three
-values when a curator has provided a classification:
+Profiles may show a political alignment disclosure when a curator has provided
+a classification and explanation. This information is optional,
+curator-managed, and not set by ordinary contributors.
 
-- `neutral`
-- `unofficial_tendency`
-- `official_alignment`
+## Product Boundaries
 
-Profiles may also show explanation text when `public_position_text` is present.
-This field is optional, curator-managed, and is not set by ordinary
-contributors.
-
-## What Matters Product-Wise
-
-- A profile should answer "what is this?" and "how do I engage?" quickly
-- Profiles should feel editorial and human, not like database records
-- Save/share actions support lightweight participation without turning Kintra
-  into a social platform
+- Profiles should answer "what is this?" and "how do I engage?" quickly.
+- Save and share actions support lightweight participation without turning
+  Kintra into a social platform.
+- Representative-managed status should be visible when a profile has an
+  approved organization owner.
+- Curator-only controls and safety fields should not appear to public visitors
+  or ordinary contributors.

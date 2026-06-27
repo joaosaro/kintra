@@ -1,46 +1,32 @@
 # Platform
 
-## Authentication
+## Public Visitor Platform Journey
 
-Kintra currently uses Google sign-in through Supabase Auth.
+Public visitors interact with the bilingual product surface first. Portuguese
+and English are not supporting details; they shape discovery, profiles,
+editorial pages, account flows, and navigation continuity.
 
-Implemented capabilities:
+The About and FAQ pages provide editorial framing for what belongs in Kintra,
+how spaces and initiatives are understood, and which kinds of entities are out
+of scope.
 
-- Google OAuth sign-in
-- Safe redirect back to the requested route after sign-in
-- Logout
-- Auth-aware navigation
-- User profile page with name, email, and assigned role
-- Role-aware navigation for member, curator, and admin users
+## Authentication Journey
 
-Current constraint:
+When a visitor tries to save, contribute, claim, or use a role-restricted area,
+Kintra sends them through Google sign-in with Supabase Auth. After sign-in, the
+app returns them only to a safe destination inside the product. Logout removes
+the authenticated session from the app experience.
 
-- Google is the only implemented sign-in method
+A signed-in user can see their profile page with name, email, and assigned role.
+Navigation adapts for member, curator, and admin roles.
 
-## Localization and Routing
+Current constraint: Google is the only implemented sign-in method.
 
-Localization is part of the shipped product surface.
-
-Implemented capabilities:
-
-- Portuguese and English UI support
-- Locale-aware routes under `/:language`
-- Locale switching that preserves destination path
-- Localized metadata
-- Redirects from legacy unlocalized routes into localized routes
-
-## Editorial Pages
-
-Kintra includes static editorial pages that explain purpose and inclusion logic.
-
-Implemented pages:
-
-- About / manifesto page
-- FAQ explaining spaces, initiatives, and exclusion criteria
-
-## What Matters Product-Wise
+## Product Boundaries
 
 - Localization is not a future feature; it already shapes route structure and
   navigation
 - Authentication is necessary for saving and contributing
 - Editorial framing is part of the product, not just supporting content
+- Role-aware navigation should reveal appropriate operational entry points
+  without exposing restricted actions to the wrong clients
