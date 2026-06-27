@@ -87,6 +87,13 @@ function feedbackMessage(
     };
   }
 
+  if (import.meta.env.DEV && error?.startsWith("update-failed:")) {
+    return {
+      message: error.slice("update-failed:".length),
+      tone: "error",
+    };
+  }
+
   if (error === "update-failed") {
     return {
       message: translate(locale, "Could not update the role. Please try again."),
@@ -194,6 +201,7 @@ export async function action({ params, request }: Route.ActionArgs) {
   try {
     await setAdminUserRole(supabase, targetUserId, nextRole);
   } catch (error) {
+    console.error("Admin role update failed", error);
     const message =
       error instanceof Error
         ? error.message
@@ -206,7 +214,9 @@ export async function action({ params, request }: Route.ActionArgs) {
         ? "stale-role"
         : message.includes("not available")
           ? "admin-setup"
-          : "update-failed";
+          : import.meta.env.DEV && message
+            ? `update-failed:${message}`
+            : "update-failed";
 
     return redirect(buildAdminUsersPath(locale, { error: errorCode, query, role }), { headers });
   }

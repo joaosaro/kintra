@@ -117,27 +117,51 @@ export async function setAdminUserRole(
   targetUserId: string,
   nextRole: "member" | "curator",
 ) {
-  const { data, error } = await supabase.rpc("admin_set_user_role", {
-    next_role: nextRole,
-    target_user_id: targetUserId,
-  });
+  const { data: existingRole, error: existingRoleError } = await supabase
+    .from("user_roles")
+    .select("user_id, role")
+    .eq("user_id", targetUserId)
+    .maybeSingle();
+
+  if (existingRoleError) {
+    throw existingRoleError;
+  }
+
+  if (!existingRole) {
+    throw new Error("User role not found");
+  }
+
+  if (!isAppRole(existingRole.role)) {
+    throw new Error("Unable to update role.");
+  }
+
+  if (existingRole.role === "admin") {
+    throw new Error("Admin accounts cannot be edited");
+  }
+
+  if (existingRole.role === nextRole) {
+    throw new Error("Role is already set");
+  }
+
+  const { data, error } = await supabase
+    .from("user_roles")
+    .update({ role: nextRole })
+    .eq("user_id", targetUserId)
+    .eq("role", existingRole.role)
+    .select("user_id, role, updated_at")
+    .single();
 
   if (error) {
-    if (isMissingAdminRoleManagement(error)) {
-      throw new Error("Admin role management is not available.");
-    }
     throw error;
   }
 
-  const [row] = (data ?? []) as Array<{ changed_at: string; role: string; user_id: string }>;
-
-  if (!row || !isAppRole(row.role)) {
+  if (!data || !isAppRole(data.role)) {
     throw new Error("Unable to update role.");
   }
 
   return {
-    changedAt: row.changed_at,
-    role: row.role,
-    userId: row.user_id,
+    changedAt: data.updated_at,
+    role: data.role,
+    userId: data.user_id,
   };
 }

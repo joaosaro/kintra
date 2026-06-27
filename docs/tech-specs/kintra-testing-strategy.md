@@ -48,3 +48,28 @@ These tests must stay lightweight:
 Use this suite for localized routing and public page smoke checks. Add
 authenticated, database-seeded, or moderation workflows only after the project
 explicitly adopts a heavier local Supabase-backed E2E strategy.
+
+### Service-Role-Gated Authenticated E2E
+
+The project now also supports a narrow authenticated Playwright suite for
+critical-path validation. These tests require all of the following variables:
+
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_PUBLISHABLE_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY`
+
+When configured, this suite may create disposable Supabase Auth users, assign roles through
+`user_roles`, seed approved organizations and pending submissions, and clean up
+the records it creates. It must not rely on committed authenticated browser
+state or automate Google OAuth.
+
+Keep this suite focused on critical paths:
+
+- Member save, saved-list, and unsave behavior.
+- Contributor pending submission create, edit, and delete behavior.
+- Curator approval/rejection and public location privacy behavior.
+- Ownership claim review and administrator role-management behavior.
+
+Do not broaden this suite into exhaustive UI coverage. Prefer one stable test
+per product-critical path, with service-role setup isolated under `tests/e2e`
+helpers and no service-role key usage in application code.
