@@ -46,6 +46,297 @@ export const description = style({
   lineHeight: 1.65,
 });
 
+export const visualIntro = style({
+  display: "grid",
+  gridTemplateColumns: "minmax(0, 1.08fr) minmax(280px, 0.92fr)",
+  gap: "clamp(24px, 5vw, 48px)",
+  alignItems: "center",
+  marginBottom: "clamp(24px, 5vw, 40px)",
+  padding: "clamp(20px, 4vw, 36px)",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: "rgba(255, 255, 255, 0.74)",
+  boxShadow: "0 18px 45px rgba(17, 24, 39, 0.08)",
+  "@media": {
+    "(max-width: 760px)": {
+      gridTemplateColumns: "1fr",
+    },
+  },
+});
+
+export const visualCopy = style({
+  display: "grid",
+  gap: 16,
+});
+
+export const kicker = style({
+  margin: 0,
+  color: vars.color.info,
+  fontSize: 13,
+  fontWeight: vars.font.strong,
+  letterSpacing: ".12em",
+  textTransform: "uppercase",
+});
+
+export const visualTitle = style({
+  margin: 0,
+  color: vars.color.ink,
+  fontSize: 40,
+  fontWeight: 560,
+  letterSpacing: 0,
+  lineHeight: 1.05,
+  "@media": {
+    "(max-width: 560px)": {
+      fontSize: 30,
+    },
+  },
+});
+
+export const visualText = style({
+  margin: 0,
+  maxWidth: 560,
+  color: vars.color.muted,
+  fontSize: 18,
+  lineHeight: 1.7,
+  "@media": {
+    "(max-width: 560px)": {
+      fontSize: 16,
+    },
+  },
+});
+
+export const primaryLink = style({
+  width: "fit-content",
+  minHeight: vars.control.md,
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 8,
+  padding: "0 16px",
+  borderRadius: vars.radius.control,
+  background: vars.color.ink,
+  color: vars.color.white,
+  fontSize: 14,
+  fontWeight: 750,
+  textDecoration: "none",
+  transition: "background 140ms ease, transform 140ms ease",
+  selectors: {
+    "&:hover": {
+      background: "#243042",
+      transform: "translateY(-1px)",
+    },
+    "&:focus-visible": {
+      outline: `2px solid ${vars.color.positive}`,
+      outlineOffset: 3,
+    },
+  },
+});
+
+export const linkIcon = style({
+  width: 17,
+  height: 17,
+  flex: "0 0 auto",
+});
+
+export const mapPreview = style({
+  position: "relative",
+  minHeight: 300,
+  aspectRatio: "1 / 0.92",
+  overflow: "hidden",
+  border: `1px solid ${vars.color.lineStrong}`,
+  borderRadius: 8,
+  background:
+    "linear-gradient(135deg, rgba(45, 111, 130, 0.15), transparent 34%), linear-gradient(160deg, #fffdfa 0%, #f0f7ef 58%, #edf8fb 100%)",
+  "@media": {
+    "(max-width: 760px)": {
+      minHeight: 260,
+      aspectRatio: "1.18 / 1",
+    },
+  },
+});
+
+export const previewToolbar = style({
+  position: "absolute",
+  top: 16,
+  left: 16,
+  right: 16,
+  zIndex: 2,
+  display: "grid",
+  gridTemplateColumns: "1fr 44px 44px",
+  gap: 8,
+});
+
+export const previewToolbarItem = style({
+  height: 34,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: vars.radius.control,
+  background: "rgba(255, 255, 255, 0.88)",
+  boxShadow: "0 8px 18px rgba(17, 24, 39, 0.08)",
+});
+
+export const previewMap = style({
+  position: "absolute",
+  inset: 0,
+  backgroundImage:
+    "linear-gradient(rgba(17, 24, 39, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(17, 24, 39, 0.06) 1px, transparent 1px)",
+  backgroundSize: "46px 46px",
+});
+
+export const routeLine = style({
+  position: "absolute",
+  left: "18%",
+  top: "31%",
+  width: "68%",
+  height: "42%",
+  borderTop: "3px solid rgba(45, 111, 130, 0.38)",
+  borderRight: "3px solid rgba(45, 111, 130, 0.38)",
+  borderRadius: "0 80px 0 0",
+  transform: "rotate(-7deg)",
+});
+
+export const pin = style({
+  position: "absolute",
+  width: 24,
+  height: 24,
+  borderRadius: "50% 50% 50% 4px",
+  border: "3px solid rgba(255, 255, 255, 0.92)",
+  background: vars.color.positive,
+  boxShadow: "0 10px 22px rgba(17, 24, 39, 0.18)",
+  transform: "rotate(-45deg)",
+  selectors: {
+    "&::after": {
+      content: "",
+      position: "absolute",
+      inset: 5,
+      borderRadius: "50%",
+      background: vars.color.white,
+    },
+  },
+});
+
+export const pinOne = style({
+  left: "28%",
+  top: "36%",
+});
+
+export const pinTwo = style({
+  right: "22%",
+  top: "48%",
+  background: vars.color.info,
+});
+
+export const pinThree = style({
+  left: "48%",
+  bottom: "22%",
+  background: vars.color.warning,
+});
+
+export const previewCard = style({
+  position: "absolute",
+  left: 18,
+  right: 18,
+  bottom: 18,
+  zIndex: 2,
+  display: "grid",
+  gridTemplateColumns: "48px 1fr",
+  gap: 12,
+  alignItems: "center",
+  padding: 14,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: "rgba(255, 255, 255, 0.9)",
+  boxShadow: vars.shadow.floating,
+});
+
+export const previewMark = style({
+  width: 48,
+  height: 48,
+  borderRadius: 8,
+  background:
+    "linear-gradient(135deg, rgba(62, 124, 56, 0.95), rgba(45, 111, 130, 0.9))",
+});
+
+export const previewLines = style({
+  display: "grid",
+  gap: 9,
+});
+
+export const previewLineStrong = style({
+  width: "76%",
+  height: 10,
+  borderRadius: vars.radius.round,
+  background: "rgba(17, 24, 39, 0.28)",
+});
+
+export const previewLineMuted = style({
+  width: "52%",
+  height: 10,
+  borderRadius: vars.radius.round,
+  background: "rgba(17, 24, 39, 0.14)",
+});
+
+export const steps = style({
+  display: "grid",
+  gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+  gap: 14,
+  marginBottom: "clamp(40px, 7vw, 72px)",
+  "@media": {
+    "(max-width: 760px)": {
+      gridTemplateColumns: "1fr",
+    },
+  },
+});
+
+export const step = style({
+  display: "grid",
+  gridTemplateColumns: "auto 1fr",
+  gridTemplateRows: "auto auto 1fr",
+  columnGap: 12,
+  rowGap: 10,
+  minHeight: 188,
+  padding: 18,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: "rgba(255, 255, 255, 0.68)",
+});
+
+export const stepNumber = style({
+  gridColumn: "1 / 2",
+  color: vars.color.muted,
+  fontSize: 12,
+  fontWeight: vars.font.strong,
+  letterSpacing: ".1em",
+});
+
+export const stepIcon = style({
+  gridColumn: "2 / 3",
+  justifySelf: "end",
+  width: 22,
+  height: 22,
+  color: vars.color.positive,
+});
+
+export const stepTitle = style({
+  gridColumn: "1 / -1",
+  margin: 0,
+  color: vars.color.ink,
+  fontSize: 21,
+  fontWeight: 650,
+  lineHeight: 1.2,
+  "@media": {
+    "(max-width: 560px)": {
+      fontSize: 18,
+    },
+  },
+});
+
+export const stepBody = style({
+  gridColumn: "1 / -1",
+  margin: 0,
+  color: vars.color.muted,
+  fontSize: 15,
+  lineHeight: 1.6,
+});
+
 export const faqSection = style({
   display: "grid",
   gap: 24,

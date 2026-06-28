@@ -2,6 +2,21 @@ const en = {
   About: "About",
   "About - Kintra": "About - Kintra",
   "About Kintra's purpose and values.": "About Kintra's purpose and values.",
+  "A public map for Lisbon community life": "A public map for Lisbon community life",
+  "Find groups, understand them, and help keep the map useful.":
+    "Find groups, understand them, and help keep the map useful.",
+  "Kintra gathers reviewed public records for associations, collectives, cooperatives, initiatives, and community spaces so people can discover where to participate.":
+    "Kintra gathers reviewed public records for associations, collectives, cooperatives, initiatives, and community spaces so people can discover where to participate.",
+  "Open the Lisbon map": "Open the Lisbon map",
+  "About intro step 1 title": "Explore by place",
+  "About intro step 1 body":
+    "Start with the map to see what is near a neighborhood, route, or part of Lisbon you care about.",
+  "About intro step 2 title": "Narrow the directory",
+  "About intro step 2 body":
+    "Use search and filters to find spaces, associations, cooperatives, collectives, and initiatives by topic or type.",
+  "About intro step 3 title": "Act on what you find",
+  "About intro step 3 body":
+    "Open profiles to understand how to participate, save useful records, or submit missing and corrected information for review.",
   "About Kintrae": "About Kintrae",
   "About manifesto paragraph 1":
     "We believe a city is not known only by its streets, buildings, or services — but by the people who come together to care, create, resist, learn, and celebrate in common.",
