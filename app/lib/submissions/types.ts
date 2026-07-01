@@ -47,7 +47,7 @@ export type SubmissionRecord = Omit<SubmissionFormValues, "organizationType"> & 
   slug: string | null;
   status: SubmissionStatus;
   submittedAt: string | null;
-  submitterId: string;
+  submitterId: string | null;
   updatedAt: string;
 };
 

@@ -44,6 +44,8 @@ const pt = {
   "Add a website.": "Adiciona um site.",
   'Add "{{value}}"': 'Adicionar "{{value}}"',
   "Add your organization": "Adicionar a tua organização",
+  "Add it in a few minutes. No account required.":
+    "Adiciona-o em poucos minutos. Não é preciso conta.",
   Address: "Morada",
   Admin: "Admin",
   All: "Todos",
@@ -165,11 +167,13 @@ const pt = {
   Housing: "Habitação",
   "How to help": "Como ajudar",
   "How to join": "Como aderir",
+  "Help grow the map": "Ajuda a fazer crescer o mapa",
   Informal: "Informal",
   Initiative: "Iniciativa",
   "Kintra - Local communities and initiatives": "Kintra - Comunidades e iniciativas locais",
   "Kintra home": "Página inicial da Kintra",
   "Kintra managed": "Gerida pela Kintra",
+  "Know a missing group?": "Conheces um grupo em falta?",
   "Kintra receives your name, email, and profile photo from Google.":
     "A Kintra recebe o teu nome, email e fotografia de perfil da Google.",
   Language: "Idioma",
@@ -281,6 +285,8 @@ const pt = {
   "Sign in to claim": "Iniciar sessão para reivindicar",
   "Sign in to Kintra with your Google account.": "Entra na Kintra com a tua conta Google.",
   "Sign in to add yours": "Entra para adicionar a tua",
+  "Sign in after submitting if you want to manage photos or edits.":
+    "Entra depois de submeter se quiseres gerir fotos ou edições.",
   "Sign out": "Sair",
   "Sort: Relevance": "Ordenar: Relevância",
   Source: "Fonte",
@@ -289,6 +295,7 @@ const pt = {
   "Submit a community group or initiative - Kintra":
     "Submeter um grupo ou iniciativa comunitária - Kintra",
   "Submit for review": "Submeter para revisão",
+  "Thanks. Your contribution is now under review.": "Obrigado. A tua contribuição está em revisão.",
   "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.":
     "Espaço: centrado num local permanente, como uma associação cultural ou livraria cooperativa. Iniciativa: não definida por um único local, como uma rede de apoio mútuo ou comunidade regular de jogos de tabuleiro.",
   "Find local groups and spaces in Lisbon": "Encontra grupos e espaços locais em Lisboa",

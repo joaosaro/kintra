@@ -2,8 +2,8 @@
 
 ## Purpose
 
-Contributions let signed-in users propose new organizations or corrections
-without giving them direct publishing power.
+Contributions let visitors propose new organizations or corrections without
+giving them direct publishing power.
 
 The product value is shared community knowledge with editorial accountability.
 Contributors help Kintra notice missing or incomplete records; curators decide
@@ -11,11 +11,12 @@ what becomes public.
 
 ## Contributor Journey
 
-A contributor starts from a signed-in session. They open their submissions area,
-create a new submission, provide structured organization information, attach
-limited media if useful, and submit the record for review. After submission,
-they can inspect the submitted detail page and receive feedback that the record
-was submitted or updated.
+A contributor can start without signing in. They open the contribution form,
+provide structured organization information, and submit the record for review.
+After an anonymous submission, they receive confirmation that the record is
+under review. Signed-in contributors can also attach limited media if useful,
+inspect the submitted detail page, and receive feedback that the record was
+submitted or updated.
 
 Pending submissions remain under the contributor's control until review. The
 contributor can list personal submissions, edit pending submissions, or delete a
@@ -42,9 +43,9 @@ note, optional logo, and up to two optional photos with manual ordering.
 
 ## Media Behavior
 
-Contributors may provide limited media to help curators recognize and present
-the organization. Media is optional, intentionally constrained, and part of the
-reviewed submission rather than direct public publishing.
+Signed-in contributors may provide limited media to help curators recognize and
+present the organization. Media is optional, intentionally constrained, and part
+of the reviewed submission rather than direct public publishing.
 
 Contributors can include an optional logo and up to two photos. They should be
 able to remove or reorder submitted photos while the submission remains pending.
@@ -53,7 +54,8 @@ unapproved media should not appear publicly.
 
 ## Product Boundaries
 
-- Contributions require sign-in
+- Basic text contributions do not require sign-in
+- Media uploads and submitter-owned editing/deletion require sign-in
 - Submitters cannot publish directly to public discovery
 - Pending submissions remain editable and deletable by their submitter
 - Curator-only fields such as public position status are excluded from the

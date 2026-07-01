@@ -1,9 +1,9 @@
 import { data } from "react-router";
 
 import { SubmissionForm } from "~/features/submissions/components/submission-form";
-import { requireUser } from "~/lib/auth/require-user.server";
-import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
+import { normalizeLocale, translate } from "~/lib/i18n";
 import { handleSubmissionAction } from "~/lib/submissions/action.server";
+import { createSupabaseServerClient } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/submissions.new";
 
@@ -19,17 +19,21 @@ export function meta({ loaderData }: Route.MetaArgs) {
 
 export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
-  const { headers } = await requireUser(request, localizePath(locale, "/submissions/new"));
+  const { headers, supabase } = createSupabaseServerClient(request);
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  const submitted = new URL(request.url).searchParams.has("submitted");
 
-  return data({ locale }, { headers });
+  return data({ isAuthenticated: Boolean(user), locale, submitted }, { headers });
 }
 
 export async function action({ params, request }: Route.ActionArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
-  const { headers, supabase, user } = await requireUser(
-    request,
-    localizePath(locale, "/submissions/new"),
-  );
+  const { headers, supabase } = createSupabaseServerClient(request);
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   try {
     return await handleSubmissionAction({
@@ -56,6 +60,13 @@ export async function action({ params, request }: Route.ActionArgs) {
   }
 }
 
-export default function NewSubmission({ actionData }: Route.ComponentProps) {
-  return <SubmissionForm errors={actionData?.errors} values={actionData?.values} />;
+export default function NewSubmission({ actionData, loaderData }: Route.ComponentProps) {
+  return (
+    <SubmissionForm
+      errors={actionData?.errors}
+      isAuthenticated={loaderData.isAuthenticated}
+      submitted={loaderData.submitted}
+      values={actionData?.values}
+    />
+  );
 }

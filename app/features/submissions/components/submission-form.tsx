@@ -68,13 +68,17 @@ const organizationTypeLabels: Record<OrganizationType, TKey> = {
 
 export function SubmissionForm({
   errors = {},
+  isAuthenticated = true,
   logo = null,
   photos = [],
+  submitted = false,
   values = emptyValues,
 }: {
   errors?: SubmissionErrors;
+  isAuthenticated?: boolean;
   logo?: SubmissionLogo | null;
   photos?: SubmissionPhoto[];
+  submitted?: boolean;
   values?: SubmissionFormValues;
 }) {
   const { t } = useTranslation();
@@ -96,6 +100,9 @@ export function SubmissionForm({
         </header>
 
         <Form method="post" encType="multipart/form-data" className={styles.form}>
+          {submitted ? (
+            <Alert tone="success">{t("Thanks. Your contribution is now under review.")}</Alert>
+          ) : null}
           {errors.form ? <Alert tone="error">{t(errors.form as TKey)}</Alert> : null}
 
           <section className={styles.section}>
@@ -148,7 +155,9 @@ export function SubmissionForm({
                 >
                   <TextInput name="name" defaultValue={values.name} required />
                 </Field>
-                <LogoDropzone existingLogo={logo} organizationName={values.name} />
+                {isAuthenticated ? (
+                  <LogoDropzone existingLogo={logo} organizationName={values.name} />
+                ) : null}
               </div>
               <Field
                 label={t("Short description")}
@@ -348,22 +357,34 @@ export function SubmissionForm({
             </div>
           </section>
 
-          <section className={styles.section}>
-            <div className={styles.sectionHeading}>
-              <span>04</span>
-              <div>
-                <h2>{t("Photos")}</h2>
-                <p>{t("Optional. Add up to two JPEG, PNG, or WebP images.")}</p>
+          {isAuthenticated ? (
+            <section className={styles.section}>
+              <div className={styles.sectionHeading}>
+                <span>04</span>
+                <div>
+                  <h2>{t("Photos")}</h2>
+                  <p>{t("Optional. Add up to two JPEG, PNG, or WebP images.")}</p>
+                </div>
               </div>
-            </div>
-            <PhotoDropzone existingPhotos={photos} />
-          </section>
+              <PhotoDropzone existingPhotos={photos} />
+            </section>
+          ) : (
+            <section className={styles.section}>
+              <div className={styles.sectionHeading}>
+                <span>04</span>
+                <div>
+                  <h2>{t("Photos")}</h2>
+                  <p>{t("Sign in after submitting if you want to manage photos or edits.")}</p>
+                </div>
+              </div>
+            </section>
+          )}
 
           <div className={styles.actions}>
             <Button type="submit" variant="primary">
               {t("Submit for review")}
             </Button>
-            <Link to={localizedPath("/submissions")}>{t("Cancel")}</Link>
+            <Link to={localizedPath(isAuthenticated ? "/submissions" : "/")}>{t("Cancel")}</Link>
           </div>
         </Form>
       </main>

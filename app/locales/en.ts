@@ -42,6 +42,7 @@ const en = {
   "Add a website.": "Add a website.",
   'Add "{{value}}"': 'Add "{{value}}"',
   "Add your organization": "Add your organization",
+  "Add it in a few minutes. No account required.": "Add it in a few minutes. No account required.",
   Address: "Address",
   Admin: "Admin",
   All: "All",
@@ -162,11 +163,13 @@ const en = {
   Housing: "Housing",
   "How to help": "How to help",
   "How to join": "How to join",
+  "Help grow the map": "Help grow the map",
   Informal: "Informal",
   Initiative: "Initiative",
   "Kintra - Local communities and initiatives": "Kintra - Local communities and initiatives",
   "Kintra home": "Kintra home",
   "Kintra managed": "Kintra managed",
+  "Know a missing group?": "Know a missing group?",
   "Kintra receives your name, email, and profile photo from Google.":
     "Kintra receives your name, email, and profile photo from Google.",
   Language: "Language",
@@ -278,6 +281,8 @@ const en = {
   "Sign in to claim": "Sign in to claim",
   "Sign in to Kintra with your Google account.": "Sign in to Kintra with your Google account.",
   "Sign in to add yours": "Sign in to add yours",
+  "Sign in after submitting if you want to manage photos or edits.":
+    "Sign in after submitting if you want to manage photos or edits.",
   "Sign out": "Sign out",
   "Sort: Relevance": "Sort: Relevance",
   Source: "Source",
@@ -286,6 +291,8 @@ const en = {
   "Submit a community group or initiative - Kintra":
     "Submit a community group or initiative - Kintra",
   "Submit for review": "Submit for review",
+  "Thanks. Your contribution is now under review.":
+    "Thanks. Your contribution is now under review.",
   "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.":
     "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.",
   "Find local groups and spaces in Lisbon": "Find local groups and spaces in Lisbon",

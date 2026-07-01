@@ -177,13 +177,22 @@ function mapSubmission(row: DatabaseRow): SubmissionRecord {
     sourceUrl: row.source_url ? String(row.source_url) : null,
     status: row.status as SubmissionStatus,
     submittedAt: row.submitted_at ? String(row.submitted_at) : null,
-    submitterId: String(row.submitter_id),
+    submitterId: row.submitter_id ? String(row.submitter_id) : null,
     submitterRelationship: String(row.submitter_relationship ?? ""),
     supportingNote: row.supporting_note ? String(row.supporting_note) : null,
     publicPositionStatus: (row.public_position_status as PublicPositionStatus | null) ?? null,
     publicPositionText: row.public_position_text ? String(row.public_position_text) : null,
     updatedAt: String(row.updated_at),
     websiteUrl: String(row.website_url ?? ""),
+  };
+}
+
+function submissionPayload(values: SubmissionFormValues, id?: string) {
+  return {
+    ...toDatabaseValues(values),
+    ...(id ? { id } : {}),
+    status: "pending_review",
+    submitted_at: new Date().toISOString(),
   };
 }
 
@@ -295,9 +304,7 @@ export async function createSubmission(
   values: SubmissionFormValues,
 ) {
   const basePayload = {
-    ...toDatabaseValues(values),
-    status: "pending_review",
-    submitted_at: new Date().toISOString(),
+    ...submissionPayload(values),
     submitter_id: userId,
   };
   const maxSlugAttempts = 3;
@@ -335,6 +342,35 @@ export async function createSubmission(
   }
 
   throw new Error("Unable to create submission.");
+}
+
+export async function createAnonymousSubmission(
+  supabase: SupabaseClient,
+  values: SubmissionFormValues,
+) {
+  const basePayload = {
+    ...submissionPayload(values, crypto.randomUUID()),
+    submitter_id: null,
+  };
+  const maxSlugAttempts = 3;
+
+  for (let attempt = 0; attempt < maxSlugAttempts; attempt += 1) {
+    const payload = {
+      ...basePayload,
+      slug: placeholderSlug(values.name, attempt),
+    };
+    const { error } = await supabase.from("organizations").insert(payload);
+
+    if (!error) {
+      return;
+    }
+
+    if (!isDuplicateSlug(error as SubmissionDatabaseError)) {
+      break;
+    }
+  }
+
+  throw new Error("Unable to create anonymous submission.");
 }
 
 export async function updateSubmission(
