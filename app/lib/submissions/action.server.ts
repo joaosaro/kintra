@@ -39,13 +39,8 @@ export async function handleSubmissionAction({
     organizationLegalForm: value("organizationLegalForm"),
     organizationType: value("organizationType"),
   });
-  const orderedPhotos = getOrderedPhotoUpload(formData);
 
-  if (orderedPhotos.error) {
-    errors.form = orderedPhotos.error;
-  }
-
-  if (Object.keys(errors).length > 0 || !orderedPhotos.data) {
+  if (Object.keys(errors).length > 0) {
     return data({ errors, values }, { headers, status: 400 });
   }
 
@@ -62,6 +57,18 @@ export async function handleSubmissionAction({
     return redirect(`${localizePath(locale, "/submissions/new")}?submitted=1`, {
       headers,
     });
+  }
+
+  const orderedPhotos = getOrderedPhotoUpload(formData);
+
+  if (orderedPhotos.error || !orderedPhotos.data) {
+    return data(
+      {
+        errors: { form: orderedPhotos.error ?? "The photo selection could not be read." },
+        values,
+      },
+      { headers, status: 400 },
+    );
   }
 
   const submission = id
