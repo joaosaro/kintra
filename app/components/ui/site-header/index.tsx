@@ -27,9 +27,7 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
   const returnPath = `${location.pathname}${location.search}`;
   const loginSearch = new URLSearchParams({ next: returnPath });
   const loginPath = `${localizedPath("/login")}?${loginSearch.toString()}`;
-  const submissionPath = user
-    ? localizedPath("/submissions/new")
-    : `${localizedPath("/login")}?next=${encodeURIComponent(localizedPath("/submissions/new"))}`;
+  const submissionPath = localizedPath("/submissions/new");
   const mapCurrent = routePath === "/";
   const aboutCurrent = routePath === "/about";
   const contributeCurrent = routePath === "/submissions/new";

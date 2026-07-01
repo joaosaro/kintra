@@ -64,12 +64,25 @@ export function ResultsPanel({
       <section className={styles.intro} aria-labelledby="discovery-intro-title">
         <div>
           <h1 id="discovery-intro-title">{t("Find local groups and spaces in Lisbon")}</h1>
-          <p>
-            {t("Reviewed public records for associations, initiatives, and local spaces.")}
-          </p>
+          <p>{t("Reviewed public records for associations, initiatives, and local spaces.")}</p>
         </div>
         <Link className={styles.introLink} to={localizedPath("/about")}>
           {t("How it works")}
+        </Link>
+      </section>
+      <section className={styles.contributeCallout} aria-label={t("Help grow the map")}>
+        <div className={styles.calloutMap} aria-hidden="true">
+          <span className={styles.calloutPinOne} />
+          <span className={styles.calloutPinTwo} />
+          <span className={styles.calloutPinThree} />
+          <span className={styles.calloutRoute} />
+        </div>
+        <div>
+          <strong>{t("Know a missing group?")}</strong>
+          <p>{t("Add it in a few minutes. No account required.")}</p>
+        </div>
+        <Link className={styles.calloutAction} to={localizedPath("/submissions/new")}>
+          {t("Contribute")}
         </Link>
       </section>
       <form className={styles.search} role="search" aria-label={t("Discover organizations")}>
@@ -111,15 +124,9 @@ export function ResultsPanel({
           <div className={styles.empty}>
             <Icon name="search" />
             <p>{t("No organizations found here yet.")}</p>
-            {isAuthenticated ? (
-              <Link to={localizedPath("/submissions/new")} className={styles.emptyAction}>
-                {t("Add your organization")}
-              </Link>
-            ) : (
-              <Link to={localizedPath("/login")} className={styles.emptyAction}>
-                {t("Sign in to add yours")}
-              </Link>
-            )}
+            <Link to={localizedPath("/submissions/new")} className={styles.emptyAction}>
+              {t("Add your organization")}
+            </Link>
           </div>
         ) : (
           organizations.map((organization) => {

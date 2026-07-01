@@ -9,7 +9,11 @@ import {
   removeOrganizationLogo,
   uploadOrganizationLogo,
 } from "./media.server";
-import { createSubmission, updateSubmission } from "./submissions.server";
+import {
+  createAnonymousSubmission,
+  createSubmission,
+  updateSubmission,
+} from "./submissions.server";
 import { submissionFormFromFormData, validateSubmission } from "./validation";
 
 import type { SupabaseClient, User } from "@supabase/supabase-js";
@@ -26,7 +30,7 @@ export async function handleSubmissionAction({
   headers: Headers;
   id?: string;
   supabase: SupabaseClient;
-  user: User;
+  user: User | null;
   locale: SupportedLocale;
 }) {
   const value = (name: string) => String(formData.get(name) ?? "");
@@ -43,6 +47,21 @@ export async function handleSubmissionAction({
 
   if (Object.keys(errors).length > 0 || !orderedPhotos.data) {
     return data({ errors, values }, { headers, status: 400 });
+  }
+
+  if (!user && id) {
+    throw new Response("Sign in required.", {
+      headers,
+      status: 401,
+    });
+  }
+
+  if (!user) {
+    await createAnonymousSubmission(supabase, values);
+
+    return redirect(`${localizePath(locale, "/submissions/new")}?submitted=1`, {
+      headers,
+    });
   }
 
   const submission = id
