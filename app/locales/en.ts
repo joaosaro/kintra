@@ -174,6 +174,7 @@ const en = {
     "Kintra receives your name, email, and profile photo from Google.",
   Language: "Language",
   Latitude: "Latitude",
+  Leisure: "Leisure",
   "Legal form": "Legal form",
   List: "List",
   "Latitude must be between -90 and 90.": "Latitude must be between -90 and 90.",
