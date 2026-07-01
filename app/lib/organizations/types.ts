@@ -9,6 +9,7 @@ export type CategoryKey =
   | "housing"
   | "education"
   | "mobility"
+  | "leisure"
   | "health"
   | "other";
 

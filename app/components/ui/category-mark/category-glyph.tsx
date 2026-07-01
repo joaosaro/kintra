@@ -55,6 +55,14 @@ export function CategoryGlyph({ category }: { category: CategoryKey }) {
         <path d="M8 19h5l4-8h-5M13 19l-3-8" />
       </>
     ),
+    leisure: (
+      <>
+        <path d="M6 17c3-3 5-3 8 0s5 3 8 0" />
+        <path d="M8 10h12" />
+        <path d="M10 7v6M18 7v6" />
+        <circle cx="14" cy="19.5" r="2.5" />
+      </>
+    ),
     health: <path d="M14 23s-9-5.7-9-12.2A5 5 0 0 1 14 7a5 5 0 0 1 9 3.8C23 17.3 14 23 14 23Z" />,
     other: (
       <>

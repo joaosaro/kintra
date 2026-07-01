@@ -178,6 +178,7 @@ const pt = {
     "A Kintra recebe o teu nome, email e fotografia de perfil da Google.",
   Language: "Idioma",
   Latitude: "Latitude",
+  Leisure: "Lazer",
   "Legal form": "Forma legal",
   List: "Lista",
   "Latitude must be between -90 and 90.": "A latitude deve estar entre -90 e 90.",

@@ -10,12 +10,13 @@ export const categories: Category[] = [
   { key: "housing", label: "Housing", tone: "#f4cd67", text: "#805900" },
   { key: "education", label: "Education", tone: "#c9abe9", text: "#664299" },
   { key: "mobility", label: "Mobility", tone: "#bfd9b7", text: "#3d7042" },
+  { key: "leisure", label: "Leisure", tone: "#f4b6d2", text: "#9b315f" },
   { key: "health", label: "Health", tone: "#ea82a5", text: "#9d294f" },
   { key: "other", label: "Other", tone: "#c9bdcd", text: "#625867" },
 ];
 
 export const getCategory = (key: CategoryKey) =>
-  categories.find((category) => category.key === key) ?? categories[7];
+  categories.find((category) => category.key === key) ?? categories[categories.length - 1];
 
 export const predefinedTags: Array<{
   key: TagKey;
