@@ -1,7 +1,6 @@
-import { Link } from "react-router";
+import { useTranslation } from "react-i18next";
 
 import { SiteHeader } from "~/components/ui/site-header";
-import { useLocalizedPath } from "~/lib/i18n-react";
 
 import * as styles from "./review-queue.css";
 import { SubmissionCard } from "./submission-card";
@@ -15,7 +14,7 @@ export function ReviewQueue({
   submissions: SubmissionRecord[];
   photosBySubmission: Record<string, SubmissionPhoto[]>;
 }) {
-  const localizedPath = useLocalizedPath();
+  const { t } = useTranslation();
 
   return (
     <div className={styles.page}>
@@ -23,10 +22,9 @@ export function ReviewQueue({
       <main className={styles.main}>
         <header className={styles.header}>
           <div>
-            <p className={styles.eyebrow}>Curator</p>
-            <h1>Review queue</h1>
+            <p className={styles.eyebrow}>{t("Curator")}</p>
+            <h1>{t("Review queue")}</h1>
           </div>
-          <Link to={localizedPath("/review/ownership")}>Ownership claims</Link>
         </header>
 
         {submissions.length === 0 ? (
