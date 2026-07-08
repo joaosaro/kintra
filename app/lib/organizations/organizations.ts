@@ -20,7 +20,7 @@ const summaryFields = `
   categories,
   neighborhood,
   city,
-  short_description,
+  description,
   location_visibility,
   latitude,
   longitude,
@@ -34,7 +34,7 @@ const legacySummaryFields = `
   categories,
   neighborhood,
   city,
-  short_description,
+  description,
   latitude,
   longitude,
   logo_object_path
@@ -45,7 +45,6 @@ const detailFields = `
   id,
   owner_user_id,
   acronym,
-  description,
   entrance_criteria,
   organization_legal_form,
   activity_label,
@@ -70,7 +69,6 @@ const legacyDetailFields = `
   ${legacySummaryFields},
   id,
   acronym,
-  description,
   activity_label,
   hours_label,
   address,
@@ -137,7 +135,7 @@ function mapSummary(row: DatabaseRow): OrganizationSummary {
     categories: (row.categories as string[]) ?? [],
     neighborhood: String(row.neighborhood ?? ""),
     city: String(row.city ?? ""),
-    shortDescription: String(row.short_description ?? ""),
+    description: String(row.description ?? ""),
     location: projection.location,
   };
 }
@@ -167,7 +165,6 @@ function mapDetail(
     id: String(row.id),
     ownerUserId: row.owner_user_id ? String(row.owner_user_id) : null,
     acronym: String(row.acronym ?? ""),
-    description: String(row.description ?? ""),
     entranceCriteria: row.entrance_criteria ? String(row.entrance_criteria) : null,
     organizationLegalForm:
       (row.organization_legal_form as OrganizationDetail["organizationLegalForm"]) ?? null,
@@ -213,7 +210,7 @@ export async function listOrganizations(
       [
         `name.ilike.%${search}%`,
         `neighborhood.ilike.%${search}%`,
-        `short_description.ilike.%${search}%`,
+        `description.ilike.%${search}%`,
       ].join(","),
     );
   }
@@ -244,7 +241,7 @@ export async function listOrganizations(
         [
           `name.ilike.%${search}%`,
           `neighborhood.ilike.%${search}%`,
-          `short_description.ilike.%${search}%`,
+          `description.ilike.%${search}%`,
         ].join(","),
       );
     }

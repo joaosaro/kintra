@@ -38,7 +38,6 @@ const emptyValues: SubmissionFormValues = {
   city: "",
   contactEmail: "",
   description: "",
-  shortDescription: "",
   entranceCriteria: null,
   latitude: null,
   locationVisibility: null,
@@ -159,12 +158,6 @@ export function SubmissionForm({
                   <LogoDropzone existingLogo={logo} organizationName={values.name} />
                 ) : null}
               </div>
-              <Field
-                label={t("Short description")}
-                error={errors.shortDescription ? t(errors.shortDescription as TKey) : undefined}
-              >
-                <TextArea name="shortDescription" rows={3} defaultValue={values.shortDescription} />
-              </Field>
               <Field
                 label={t("Description")}
                 error={errors.description ? t(errors.description as TKey) : undefined}

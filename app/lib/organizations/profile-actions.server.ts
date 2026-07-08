@@ -69,7 +69,6 @@ function submissionFormDataWithUpdates(submission: SubmissionRecord, formData: F
 
   appendValue("name", submission.name);
   appendValue("description", submission.description);
-  appendValue("shortDescription", submission.shortDescription);
   appendValue("entranceCriteria", submission.entranceCriteria);
   appendValue("city", submission.city);
   appendValue("neighborhood", submission.neighborhood);
@@ -96,7 +95,6 @@ function submissionFormDataWithUpdates(submission: SubmissionRecord, formData: F
   for (const key of [
     "name",
     "description",
-    "shortDescription",
     "entranceCriteria",
     "city",
     "neighborhood",
