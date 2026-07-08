@@ -14,7 +14,7 @@ type SavedRow = {
     categories: string[];
     neighborhood: string;
     city: string;
-    short_description: string;
+    description: string;
     location_visibility: string | null;
     latitude: number | null;
     longitude: number | null;
@@ -49,7 +49,7 @@ function mapSavedRow(row: SavedRow): OrganizationSummary & { savedAt: string } {
     categories: org.categories ?? [],
     neighborhood: org.neighborhood ?? "",
     city: org.city ?? "",
-    shortDescription: org.short_description,
+    description: org.description,
     location: projection.location,
     savedAt: row.saved_at,
   };
@@ -129,7 +129,7 @@ export async function listSavedOrganizations(
       organizations!inner(
         slug, name, organization_legal_form, organization_type,
         primary_category, categories, neighborhood, city,
-        short_description,
+        description,
         location_visibility, latitude, longitude, status
       )
     `,

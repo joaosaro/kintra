@@ -278,7 +278,7 @@ export function OrganizationProfile({
               </p>
             </div>
           </div>
-          <p className={styles.description}>{organization.shortDescription}</p>
+          <p className={styles.description}>{organization.description}</p>
           <div className={styles.categoryList}>
             {organization.categories.map((item) => (
               <span key={item}>{item}</span>

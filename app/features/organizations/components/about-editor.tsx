@@ -21,9 +21,6 @@ export function AboutEditor({ organization }: { organization: OrganizationDetail
       <Field label={t("Organization name")}>
         <TextInput name="name" defaultValue={organization.name} />
       </Field>
-      <Field label={t("Short description")}>
-        <TextArea name="shortDescription" rows={3} defaultValue={organization.shortDescription} />
-      </Field>
       <Field label={t("Description")}>
         <TextArea name="description" rows={5} defaultValue={organization.description} />
       </Field>

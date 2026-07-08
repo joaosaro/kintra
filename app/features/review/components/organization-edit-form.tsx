@@ -164,13 +164,6 @@ export function OrganizationEditForm({
                   <LogoDropzone existingLogo={logo} organizationName={submission.name} />
                 ) : null}
               </div>
-              <Field label={t("Short description")} error={errors.shortDescription}>
-                <TextArea
-                  name="shortDescription"
-                  rows={3}
-                  defaultValue={submission.shortDescription}
-                />
-              </Field>
               <Field label={t("Description")} error={errors.description}>
                 <TextArea name="description" rows={5} defaultValue={submission.description} />
               </Field>

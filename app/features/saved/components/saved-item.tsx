@@ -22,7 +22,7 @@ export function SavedItem({ org }: { org: SavedOrganization }) {
         <h2 className={styles.itemName}>{org.name}</h2>
         <p className={styles.itemMeta}>
           {org.neighborhood}, {org.city}
-          {org.shortDescription ? ` — ${org.shortDescription}` : null}
+          {org.description ? ` — ${org.description}` : null}
         </p>
       </Link>
       <fetcher.Form

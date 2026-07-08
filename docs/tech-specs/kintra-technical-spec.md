@@ -164,7 +164,7 @@ Canonical organization identity and content:
 - `slug`
 - `name`
 - `alternate_name`
-- Short and full descriptions
+- Description
 - `organization_type`
 - Website, Instagram, email, and phone
 - Accessibility notes

@@ -64,7 +64,7 @@ export function DiscoveryShell({
       const text = [
         organization.name,
         organization.neighborhood,
-        organization.shortDescription,
+        organization.description,
         ...organization.categories,
       ]
         .join(" ")

@@ -72,7 +72,7 @@ export type OrganizationSummary = {
   categories: string[];
   neighborhood: string;
   city: string;
-  shortDescription: string;
+  description: string;
   distanceLabel?: string;
   location: { latitude: number; longitude: number } | null;
 };
@@ -83,7 +83,6 @@ export type OrganizationDetail = OrganizationSummary & {
   acronym: string;
   heroImageUrl: string | null;
   heroImageUrls: string[];
-  description: string;
   entranceCriteria: string | null;
   organizationLegalForm: OrganizationLegalForm | null;
   activityLabel?: string;
