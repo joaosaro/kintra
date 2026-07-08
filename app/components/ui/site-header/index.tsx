@@ -35,7 +35,9 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
   const accountOrganizationsCurrent = routePath === "/profile/organizations";
   const adminUsersCurrent = routePath === "/admin/users";
   const submissionsCurrent = routePath === "/submissions" || routePath.startsWith("/submissions/");
-  const reviewCurrent = routePath === "/review";
+  const reviewCurrent =
+    routePath === "/review" || (routePath.startsWith("/review/") && routePath !== "/review/ownership");
+  const ownershipReviewCurrent = routePath === "/review/ownership";
   const localeSwitchPath = (nextLocale: "en" | "pt") => {
     const next = `${localizePath(nextLocale, routePath)}${location.search}`;
 
@@ -160,10 +162,19 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
                       justifyContent: "space-between",
                     }}
                   >
-                    Review queue
+                    {t("Review queue")}
                     {pendingReviewCount > 0 && (
                       <span className={styles.reviewPill}>{pendingReviewCount}</span>
                     )}
+                  </Link>
+                )}
+                {pendingReviewCount !== null && (
+                  <Link
+                    className={styles.accountLink}
+                    to={localizedPath("/review/ownership")}
+                    aria-current={ownershipReviewCurrent ? "page" : undefined}
+                  >
+                    {t("Ownership claims")}
                   </Link>
                 )}
                 <Form action="/logout" method="post">
@@ -316,10 +327,19 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
                         justifyContent: "space-between",
                       }}
                     >
-                      Review queue
+                      {t("Review queue")}
                       {pendingReviewCount > 0 && (
                         <span className={styles.reviewPill}>{pendingReviewCount}</span>
                       )}
+                    </Link>
+                  )}
+                  {pendingReviewCount !== null && (
+                    <Link
+                      to={localizedPath("/review/ownership")}
+                      aria-current={ownershipReviewCurrent ? "page" : undefined}
+                      onClick={closeMenu}
+                    >
+                      {t("Ownership claims")}
                     </Link>
                   )}
                   <Form action="/logout" method="post">

@@ -499,6 +499,7 @@ const en = {
   Relationship: "Relationship",
   "Request more information": "Request more information",
   "Review note": "Review note",
+  "Review queue": "Review queue",
   "Role or title": "Role or title",
   "Staff member": "Staff member",
   "Stop managing": "Stop managing",

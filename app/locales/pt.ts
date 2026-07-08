@@ -505,6 +505,7 @@ const pt = {
   Relationship: "Relação",
   "Request more information": "Pedir mais informação",
   "Review note": "Nota de revisão",
+  "Review queue": "Fila de revisão",
   "Role or title": "Função ou cargo",
   "Staff member": "Membro da equipa",
   "Stop managing": "Deixar de gerir",
