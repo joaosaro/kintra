@@ -14,7 +14,7 @@ import type { Route } from "./+types/profile.organizations";
 export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
 
-  return [{ title: translate(locale, "My organizations - Kintra") }];
+  return [{ title: translate(locale, "My organizations - Kintrae") }];
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {

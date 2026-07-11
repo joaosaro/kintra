@@ -14,12 +14,12 @@ export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
 
   return [
-    { title: translate(locale, "FAQ - Kintra") },
+    { title: translate(locale, "FAQ - Kintrae") },
     {
       name: "description",
       content: translate(
         locale,
-        "Frequently asked questions about how Kintra classifies organizations.",
+        "Frequently asked questions about how Kintrae classifies organizations.",
       ),
     },
   ];
@@ -33,7 +33,7 @@ export default function Faq() {
   const { t } = useTranslation();
   const faqs: Array<{ question: TKey; answer: TKey }> = [
     {
-      question: "FAQ: What counts as a space or initiative on Kintra?",
+      question: "FAQ: What counts as a space or initiative on Kintrae?",
       answer: "FAQ: A space or initiative must be open outward.",
     },
     {
@@ -46,16 +46,16 @@ export default function Faq() {
         "FAQ: An initiative is primarily an organization, practice, program, network, or project that is open beyond its organizing core.",
     },
     {
-      question: "FAQ: What is excluded from Kintra?",
-      answer: "FAQ: Examples of groups that are excluded from Kintra.",
+      question: "FAQ: What is excluded from Kintrae?",
+      answer: "FAQ: Examples of groups that are excluded from Kintrae.",
     },
     {
-      question: "FAQ: What are some examples of spaces that fit Kintra?",
-      answer: "FAQ: Examples of spaces that fit Kintra.",
+      question: "FAQ: What are some examples of spaces that fit Kintrae?",
+      answer: "FAQ: Examples of spaces that fit Kintrae.",
     },
     {
-      question: "FAQ: What are some examples of initiatives that fit Kintra?",
-      answer: "FAQ: Examples of initiatives that fit Kintra.",
+      question: "FAQ: What are some examples of initiatives that fit Kintrae?",
+      answer: "FAQ: Examples of initiatives that fit Kintrae.",
     },
   ];
 
@@ -66,10 +66,10 @@ export default function Faq() {
         <header className={styles.intro}>
           <p className={styles.eyebrow}>FAQ</p>
           <h1 className={styles.title}>{t("Frequently Asked Questions")}</h1>
-          <p className={styles.description}>{t("How Kintra decides what belongs on the map.")}</p>
+          <p className={styles.description}>{t("How Kintrae decides what belongs on the map.")}</p>
           <p className={styles.betaNote}>
             {t(
-              "These criteria are still under beta consideration and may be revised as Kintra evolves.",
+              "These criteria are still under beta consideration and may be revised as Kintrae evolves.",
             )}
           </p>
         </header>

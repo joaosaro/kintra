@@ -11,8 +11,8 @@ export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
 
   return [
-    { title: translate(locale, "Saved - Kintra") },
-    { name: "description", content: translate(locale, "Your saved organizations on Kintra.") },
+    { title: translate(locale, "Saved - Kintrae") },
+    { name: "description", content: translate(locale, "Your saved organizations on Kintrae.") },
   ];
 }
 

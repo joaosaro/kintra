@@ -15,7 +15,7 @@ export const localeLabels: Record<SupportedLocale, string> = {
   pt: "Português",
 };
 
-export const localeCookie = createCookie("kintra_locale", {
+export const localeCookie = createCookie("kintrae_locale", {
   httpOnly: true,
   maxAge: 60 * 60 * 24 * 365,
   path: "/",

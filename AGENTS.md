@@ -6,15 +6,15 @@ Claude Code, Copilot, Cursor, or another agent.
 
 ## Project Snapshot
 
-Kintra is a React Router 7 Framework Mode application with SSR, React 19,
+Kintrae is a React Router 7 Framework Mode application with SSR, React 19,
 TypeScript, vanilla-extract, and Supabase. It is a bilingual community-directory
 map for discovering civic organizations in Lisbon.
 
 Primary references:
 
 - Product context: `docs/product-specs/README.md`
-- Technical context: `docs/tech-specs/kintra-technical-spec.md`
-- Testing policy: `docs/tech-specs/kintra-testing-strategy.md`
+- Technical context: `docs/tech-specs/kintrae-technical-spec.md`
+- Testing policy: `docs/tech-specs/kintrae-testing-strategy.md`
 - Agent architecture map: `docs/ai/repository-map.md`
 - React Router and vanilla-extract principles: `docs/ai/react-router-vanilla-extract-principles.md`
 - Delivery checklist: `docs/ai/delivery-checklist.md`

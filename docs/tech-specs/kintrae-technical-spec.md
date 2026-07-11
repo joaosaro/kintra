@@ -1,15 +1,15 @@
-# Kintra Technical Specification
+# Kintrae Technical Specification
 
 ## Status
 
 - Stage: Initial architecture
 - Related product spec:
-  [Kintra Product Specs Index](../product-specs/README.md)
+  [Kintrae Product Specs Index](../product-specs/README.md)
 - Last updated: June 10, 2026
 
 ## Purpose
 
-This document describes Kintra's technical boundaries, current foundation,
+This document describes Kintrae's technical boundaries, current foundation,
 proposed data model, security requirements, and implementation decisions. User
 needs, product scope, and experience requirements belong in the product spec.
 
@@ -372,7 +372,7 @@ flowchart LR
 
 ## Map Rendering
 
-Kintra uses MapLibre GL JS as its interactive map renderer and OpenFreeMap as
+Kintrae uses MapLibre GL JS as its interactive map renderer and OpenFreeMap as
 its hosted vector basemap provider:
 
 - MapLibre GL JS for browser rendering and interaction
@@ -391,7 +391,7 @@ OpenFreeMap requires attribution for OpenMapTiles and OpenStreetMap data. The
 MapLibre attribution control must remain visible and unobstructed.
 
 The public OpenFreeMap instance has no SLA. If provider availability becomes a
-production concern, Kintra can self-host OpenFreeMap or migrate the MapLibre
+production concern, Kintrae can self-host OpenFreeMap or migrate the MapLibre
 style URL to another compatible vector tile provider without replacing the
 application-owned marker layer.
 
@@ -453,7 +453,7 @@ vanilla-extract is the production styling system.
 
 ## POC Reference
 
-The separate `kintra-poc` repository currently demonstrates:
+The separate `kintrae-poc` repository currently demonstrates:
 
 - Lisbon map discovery composition
 - Mock organization markers, clusters, previews, and result rows
@@ -482,7 +482,7 @@ repository's migration workflow.
 
 ## Testing Strategy
 
-Kintra does not maintain automated tests for UI, components, hooks, routes,
+Kintrae does not maintain automated tests for UI, components, hooks, routes,
 server handlers, database access, browser behavior, or user journeys.
 
 A test may be added only for a function that is completely agnostic to UI,
@@ -492,7 +492,7 @@ setup. Testing tooling should be introduced only when an eligible function
 actually requires a test.
 
 See the
-[Kintra Testing Strategy](./kintra-testing-strategy.md)
+[Kintrae Testing Strategy](./kintrae-testing-strategy.md)
 for the test selection rule.
 
 ## Technical Decisions Pending

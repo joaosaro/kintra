@@ -26,7 +26,7 @@ export function ClaimOrganizationPage({
           <h1 className={styles.title}>{t("Claim {{name}}", { name: organization.name })}</h1>
           <p className={styles.intro}>
             {t(
-              "Tell Kintra how you represent this organization. A curator will review your request before ownership is granted.",
+              "Tell Kintrae how you represent this organization. A curator will review your request before ownership is granted.",
             )}
           </p>
         </header>
@@ -57,7 +57,7 @@ export function ClaimOrganizationPage({
             </span>
           </label>
           <label className={styles.field}>
-            <strong>{t("How can Kintra verify your relationship?")}</strong>
+            <strong>{t("How can Kintrae verify your relationship?")}</strong>
             <textarea className={styles.textarea} name="verificationNote" required />
           </label>
           <div className={styles.actions}>

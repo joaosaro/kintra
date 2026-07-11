@@ -56,7 +56,7 @@ export const ownerBadge = style([
   },
 ]);
 
-export const kintraBadge = style([
+export const kintraeBadge = style([
   ownershipBadgeBase,
   {
     background: vars.color.white,

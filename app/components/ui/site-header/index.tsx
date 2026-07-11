@@ -70,8 +70,8 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
     <>
       <header className={styles.header}>
         <div className={styles.brand}>
-          <Link className={styles.logo} to={localizedPath("/")} aria-label={t("Kintra home")}>
-            <img src="/logo.svg" alt="Kintra" className={styles.logoImage} />
+          <Link className={styles.logo} to={localizedPath("/")} aria-label={t("Kintrae home")}>
+            <img src="/logo.svg" alt="Kintrae" className={styles.logoImage} />
           </Link>
           <p className={styles.tagline}>
             {mode === "discovery"
@@ -232,7 +232,7 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
             aria-label={t("Mobile navigation")}
           >
             <div className={styles.drawerHeader}>
-              <img src="/logo.svg" alt="Kintra" className={styles.drawerLogoImage} />
+              <img src="/logo.svg" alt="Kintrae" className={styles.drawerLogoImage} />
               <button
                 className={styles.closeButton}
                 type="button"

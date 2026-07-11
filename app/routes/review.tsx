@@ -11,7 +11,7 @@ import {
 import type { Route } from "./+types/review";
 
 export function meta() {
-  return [{ title: "Review queue - Kintra" }];
+  return [{ title: "Review queue - Kintrae" }];
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {

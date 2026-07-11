@@ -1,4 +1,4 @@
-# Kintra Overview
+# Kintrae Overview
 
 ## Status
 
@@ -10,14 +10,14 @@
 
 ## Product Summary
 
-Kintra is a map-first platform for discovering local associations,
+Kintrae is a map-first platform for discovering local associations,
 cooperatives, collectives, initiatives, and community spaces.
 
 The current product helps people explore community life in Lisbon, inspect
 organization profiles, save organizations, and contribute new or corrected
 entries through a moderated workflow.
 
-The product is intentionally not a neutral database dump. Kintra presents
+The product is intentionally not a neutral database dump. Kintrae presents
 community organizations through curated public records, clear participation
 signals, bilingual access, and safety rules for sensitive location and
 editorial information.
@@ -30,12 +30,12 @@ outdated websites. Standard maps and directories do not explain what these
 organizations do, how open they are to participation, or how trustworthy their
 public information is.
 
-Kintra addresses this through spatial discovery, curated profiles, moderated
+Kintrae addresses this through spatial discovery, curated profiles, moderated
 contributions, and location-privacy controls.
 
 ## Product Outcomes
 
-Kintra should help people:
+Kintrae should help people:
 
 - Discover relevant Lisbon community organizations by place, category, and
   context.
@@ -48,7 +48,7 @@ Kintra should help people:
 
 ## Current Non-Goals
 
-Kintra is not currently intended to be:
+Kintrae is not currently intended to be:
 
 - A generic business directory
 - A social network or feed
@@ -61,14 +61,14 @@ Kintra is not currently intended to be:
 
 ## Client Model
 
-Kintra has separate client experiences with different permissions and product
+Kintrae has separate client experiences with different permissions and product
 outcomes.
 
 ### Public Visitor
 
 A public visitor can browse localized public routes, use the map and result
 list, search or filter approved organizations, open organization profiles, share
-profiles, and read editorial context. They can discover and understand Kintra
+profiles, and read editorial context. They can discover and understand Kintrae
 content without signing in, but saving, contributing, claiming, and management
 actions move them into authentication.
 
@@ -232,7 +232,7 @@ representative management begins only after ownership review.
 - Public records must respect location visibility and curator-only safety
   fields.
 - Saved organizations are private utility, not public popularity signals.
-- Kintra remains Lisbon-first until additional cities have real content and
+- Kintrae remains Lisbon-first until additional cities have real content and
   operating support.
 
 ## Current Constraints and Gaps

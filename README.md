@@ -1,6 +1,6 @@
-# Kintra
+# Kintrae
 
-Kintra is a React Router 7 Framework Mode application for discovering civic
+Kintrae is a React Router 7 Framework Mode application for discovering civic
 organizations and community spaces in Lisbon. It uses React 19, TypeScript,
 SSR, vanilla-extract, and Supabase.
 
@@ -42,7 +42,7 @@ npm run storybook    # Component development
 
 ## Lightweight E2E
 
-Kintra uses a small Playwright smoke suite for public localized pages. This
+Kintrae uses a small Playwright smoke suite for public localized pages. This
 setup does not start or seed a local Supabase stack and does not require Docker.
 It uses whichever Supabase project is configured through `.env` or environment
 variables.

@@ -35,7 +35,7 @@ export function SubmissionsList({ submissions }: { submissions: SubmissionRecord
           <div className={styles.empty}>
             <h2>{t("No submissions yet")}</h2>
             <p>
-              {t("Share a community group or initiative that should be considered for Kintra.")}
+              {t("Share a community group or initiative that should be considered for Kintrae.")}
             </p>
           </div>
         ) : (

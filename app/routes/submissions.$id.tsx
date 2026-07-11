@@ -12,8 +12,8 @@ export function meta({ data: loaderData }: Route.MetaArgs) {
   return [
     {
       title: loaderData?.submission.name
-        ? `${loaderData.submission.name} submission - Kintra`
-        : "Submission - Kintra",
+        ? `${loaderData.submission.name} submission - Kintrae`
+        : "Submission - Kintrae",
     },
   ];
 }

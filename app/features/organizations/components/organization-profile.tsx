@@ -243,23 +243,23 @@ export function OrganizationProfile({
                   <Link
                     aria-label={
                       isAuthenticated
-                        ? t("Managed by Kintra. Claim this organization.")
-                        : t("Managed by Kintra. Sign in to claim this organization.")
+                        ? t("Managed by Kintrae. Claim this organization.")
+                        : t("Managed by Kintrae. Sign in to claim this organization.")
                     }
-                    className={styles.kintraBadge}
+                    className={styles.kintraeBadge}
                     data-tooltip={
                       isAuthenticated
                         ? t(
-                            "This profile is maintained by Kintra's community. Organization representatives can claim it.",
+                            "This profile is maintained by Kintrae's community. Organization representatives can claim it.",
                           )
                         : t(
-                            "This profile is maintained by Kintra's community. Sign in to claim it as an organization representative.",
+                            "This profile is maintained by Kintrae's community. Sign in to claim it as an organization representative.",
                           )
                     }
                     to={isAuthenticated ? claimPath : claimLoginPath}
                   >
                     <img alt="" aria-hidden="true" src="/favicon.svg" />
-                    <span>{isAuthenticated ? t("Kintra managed") : t("Sign in to claim")}</span>
+                    <span>{isAuthenticated ? t("Kintrae managed") : t("Sign in to claim")}</span>
                   </Link>
                 )}
               </div>
@@ -424,7 +424,7 @@ export function OrganizationProfile({
               {activitiesText ? (
                 <p className={styles.textBlock}>{activitiesText}</p>
               ) : (
-                <p className={styles.body}>No activities shared on Kintra yet.</p>
+                <p className={styles.body}>No activities shared on Kintrae yet.</p>
               )}
             </section>
             <section className={styles.section} id="support">

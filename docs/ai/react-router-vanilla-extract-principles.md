@@ -1,7 +1,7 @@
 # React Router and Vanilla Extract Principles
 
 These principles adapt the attached React Router + vanilla-extract guidance to
-Kintra's current structure.
+Kintrae's current structure.
 
 ## Core Principles
 
@@ -38,7 +38,7 @@ field-visibility rules, or mutation intent dispatch, split that work into a
 
 ### Features Own Product UI
 
-Kintra uses `app/features/<feature>` as its domain UI layer. Put screen-level
+Kintrae uses `app/features/<feature>` as its domain UI layer. Put screen-level
 components, feature-specific components, and feature styles there when more than
 one route needs them or when the route would otherwise grow too large.
 
@@ -59,7 +59,7 @@ For server-side scaling, prefer these helper categories:
 
 ### Components Own Reusable UI
 
-Use `app/components/ui` for generic UI primitives that are not tied to a Kintra
+Use `app/components/ui` for generic UI primitives that are not tied to a Kintrae
 domain concept. Shared UI may depend on styles, hooks, and small utilities, but
 it should not import routes or server modules.
 

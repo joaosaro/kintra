@@ -5,7 +5,7 @@
 Moderation keeps public discovery curated. Curators review incoming
 submissions, edit records, and control what becomes publicly visible.
 
-Curators carry Kintra's editorial responsibility. Their work protects record
+Curators carry Kintrae's editorial responsibility. Their work protects record
 quality, location safety, media quality, and the boundary between community
 contribution and public publication.
 
@@ -20,7 +20,7 @@ From the queue, the curator can open a pending submission, edit public-facing
 content and media, adjust slug and acronym, manage public position disclosure,
 and approve or reject the record. Approval makes the organization eligible for
 public discovery and profiles; rejection keeps it out of public discovery.
-Approval means Kintra accepts editorial responsibility for that public record.
+Approval means Kintrae accepts editorial responsibility for that public record.
 
 ## Public Organization Editing Journey
 
@@ -40,7 +40,7 @@ organization.
 
 Curators review submitted media as part of public record quality. They may keep,
 remove, replace, or reorder media before publication. Media that is unclear,
-unsafe, irrelevant, or inconsistent with Kintra's editorial standards should not
+unsafe, irrelevant, or inconsistent with Kintrae's editorial standards should not
 become public.
 
 ## Product Boundaries
@@ -49,5 +49,5 @@ become public.
 - Review is not open to general users.
 - Public publication remains curator-controlled.
 - Sensitive fields are intentionally kept out of general user workflows.
-- Curator edits should improve public clarity and safety, not turn Kintra into a
+- Curator edits should improve public clarity and safety, not turn Kintrae into a
   self-service publishing platform.
