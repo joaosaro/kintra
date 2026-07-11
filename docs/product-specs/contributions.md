@@ -6,7 +6,7 @@ Contributions let visitors propose new organizations or corrections without
 giving them direct publishing power.
 
 The product value is shared community knowledge with editorial accountability.
-Contributors help Kintra notice missing or incomplete records; curators decide
+Contributors help Kintrae notice missing or incomplete records; curators decide
 what becomes public.
 
 ## Contributor Journey
@@ -30,7 +30,7 @@ publishing tool.
 
 The contribution form should make the moderation boundary clear before the user
 submits information. Contributors provide structured details and optional media
-to help Kintra understand the organization, but those inputs do not affect
+to help Kintrae understand the organization, but those inputs do not affect
 public listings until reviewed.
 
 ## Submitted Information

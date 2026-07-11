@@ -13,7 +13,7 @@ import type { Route } from "./+types/organizations.$slug.edit";
 export function meta({ loaderData }: Route.MetaArgs) {
   const name = loaderData?.submission?.name;
 
-  return [{ title: name ? `Edit: ${name} - Kintra` : "Edit organization - Kintra" }];
+  return [{ title: name ? `Edit: ${name} - Kintrae` : "Edit organization - Kintrae" }];
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {

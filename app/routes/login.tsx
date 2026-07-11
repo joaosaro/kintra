@@ -21,10 +21,10 @@ export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
 
   return [
-    { title: translate(locale, "Sign in - Kintra") },
+    { title: translate(locale, "Sign in - Kintrae") },
     {
       name: "description",
-      content: translate(locale, "Sign in to Kintra with your Google account."),
+      content: translate(locale, "Sign in to Kintrae with your Google account."),
     },
   ];
 }
@@ -65,13 +65,13 @@ export default function Login({ loaderData }: Route.ComponentProps) {
   return (
     <main className={styles.page}>
       <section className={styles.card} aria-labelledby="login-title">
-        <Link className={styles.logo} to={localizedPath("/")} aria-label={t("Kintra home")}>
-          <img src="/logo.svg" alt="Kintra" className={styles.logoImage} />
+        <Link className={styles.logo} to={localizedPath("/")} aria-label={t("Kintrae home")}>
+          <img src="/logo.svg" alt="Kintrae" className={styles.logoImage} />
         </Link>
         <div className={styles.content}>
           <p className={styles.eyebrow}>{t("Your local network")}</p>
           <h1 className={styles.title} id="login-title">
-            {t("Sign in to Kintra")}
+            {t("Sign in to Kintrae")}
           </h1>
           <p className={styles.description}>
             {t("Use your Google account to save organizations and take part in local communities.")}
@@ -88,7 +88,7 @@ export default function Login({ loaderData }: Route.ComponentProps) {
             {t("Continue with Google")}
           </a>
           <p className={styles.privacy}>
-            {t("Kintra receives your name, email, and profile photo from Google.")}
+            {t("Kintrae receives your name, email, and profile photo from Google.")}
           </p>
           <Link className={styles.back} to={localizedPath("/")}>
             {t("Back to map")}

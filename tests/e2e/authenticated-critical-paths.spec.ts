@@ -40,7 +40,7 @@ test.describe("authenticated critical paths", () => {
   async function createUser(role: "member" | "curator" | "admin", id: string) {
     const user = await createE2eUser(admin, {
       email: e2eEmail(id, role),
-      name: `Kintra ${role} ${id}`,
+      name: `Kintrae ${role} ${id}`,
       role,
     });
     userIds.push(user.id);
@@ -243,7 +243,7 @@ test.describe("authenticated critical paths", () => {
     await memberPage.getByLabel("Role or title").fill("Coordinator");
     await memberPage.getByLabel("Organization email").fill("claim@example.com");
     await memberPage
-      .getByLabel("How can Kintra verify your relationship?")
+      .getByLabel("How can Kintrae verify your relationship?")
       .fill("E2E ownership claim verification note.");
     await memberPage.getByRole("button", { name: "Submit claim" }).click();
     await expect(memberPage).toHaveURL("/en/profile/organizations?claimed=1");

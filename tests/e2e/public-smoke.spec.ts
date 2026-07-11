@@ -8,7 +8,7 @@ async function expectLoginGate(page: Page, path: string) {
   await page.goto(path);
 
   await expect(page).toHaveURL(new RegExp(`/en/login\\?next=${encodeURIComponent(path)}`));
-  await expect(page.getByRole("heading", { name: "Sign in to Kintra" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sign in to Kintrae" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Continue with Google" })).toBeVisible();
 }
 
@@ -35,17 +35,17 @@ test.describe("public localized pages", () => {
   publicSmokeTest("renders the English about page", async ({ page }) => {
     await page.goto("/en/about");
 
-    await expect(page).toHaveTitle(/About - Kintra/);
+    await expect(page).toHaveTitle(/About - Kintrae/);
     await expect(page.getByRole("heading", { name: "About Kintrae" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Kintra home" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Kintrae home" })).toBeVisible();
   });
 
   publicSmokeTest("renders the Portuguese FAQ page", async ({ page }) => {
     await page.goto("/pt/faq");
 
-    await expect(page).toHaveTitle(/FAQ - Kintra/);
+    await expect(page).toHaveTitle(/FAQ - Kintrae/);
     await expect(page.getByRole("heading", { name: "Perguntas Frequentes" })).toBeVisible();
-    await expect(page.getByText("Como a Kintra decide o que pertence ao mapa.")).toBeVisible();
+    await expect(page.getByText("Como a Kintrae decide o que pertence ao mapa.")).toBeVisible();
   });
 
   publicSmokeTest(
@@ -53,8 +53,8 @@ test.describe("public localized pages", () => {
     async ({ page }) => {
       await page.goto("/en");
 
-      await expect(page).toHaveTitle(/Kintra - Local communities and initiatives/);
-      await expect(page.getByRole("link", { name: "Kintra home" })).toBeVisible();
+      await expect(page).toHaveTitle(/Kintrae - Local communities and initiatives/);
+      await expect(page.getByRole("link", { name: "Kintrae home" })).toBeVisible();
       await expect(page.getByRole("search", { name: "Discover organizations" })).toBeVisible();
       await expect(page.getByRole("complementary", { name: "Organization results" })).toBeVisible();
       await expect(page.getByText(/\d+ results?/)).toBeVisible();
@@ -103,9 +103,9 @@ test.describe("public auth boundaries", () => {
   });
 
   publicSmokeTest("sanitizes unsafe login return paths", async ({ page }) => {
-    await page.goto("/en/login?next=https://example.com/not-kintra");
+    await page.goto("/en/login?next=https://example.com/not-kintrae");
 
-    await expect(page.getByRole("heading", { name: "Sign in to Kintra" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Sign in to Kintrae" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Continue with Google" })).toHaveAttribute(
       "href",
       "/auth/google?next=%2F",

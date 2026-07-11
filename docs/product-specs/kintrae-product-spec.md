@@ -1,4 +1,4 @@
-# Kintra Product Specification
+# Kintrae Product Specification
 
 This document is now a legacy entry point.
 

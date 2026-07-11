@@ -49,7 +49,7 @@ These control how much location precision can appear publicly.
 
 ## Political Alignment Disclosure
 
-Kintra includes curator-managed public position disclosure. This describes
+Kintrae includes curator-managed public position disclosure. This describes
 whether an organization has disclosed a political alignment, or whether public
 behavior suggests a non-official tendency.
 
@@ -95,4 +95,4 @@ Product rules:
 - Do not expose internal sensitivity judgments on public profiles
 - Keep public position text in neutral editorial language
 - Exclude political parties, electoral campaign structures, and candidate
-  platforms from Kintra's scope
+  platforms from Kintrae's scope

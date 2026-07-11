@@ -10,7 +10,7 @@ import type { Route } from "./+types/submissions";
 export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
 
-  return [{ title: translate(locale, "My submissions - Kintra") }];
+  return [{ title: translate(locale, "My submissions - Kintrae") }];
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {

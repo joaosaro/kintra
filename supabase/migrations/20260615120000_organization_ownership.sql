@@ -129,7 +129,7 @@ begin
   if
     old.owner_user_id = (select auth.uid())
     and not (select private.has_role('curator'::public.app_role))
-    and current_setting('kintra.ownership_operation', true) is distinct from 'true'
+    and current_setting('kintrae.ownership_operation', true) is distinct from 'true'
     and (
       new.owner_user_id is distinct from old.owner_user_id
       or new.status is distinct from old.status
@@ -239,7 +239,7 @@ as $$
 declare
   previous_owner uuid;
 begin
-  perform set_config('kintra.ownership_operation', 'true', true);
+  perform set_config('kintrae.ownership_operation', 'true', true);
 
   update public.organizations
   set owner_user_id = null, ownership_updated_at = now()

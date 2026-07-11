@@ -245,7 +245,7 @@ security definer
 set search_path = ''
 as $$
 begin
-  perform set_config('kintra.ownership_operation', 'true', true);
+  perform set_config('kintrae.ownership_operation', 'true', true);
 
   update public.organizations
   set owner_user_id = null, ownership_updated_at = now()

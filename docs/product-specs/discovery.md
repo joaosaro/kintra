@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Discovery is the public front door of Kintra. It helps users explore community
+Discovery is the public front door of Kintrae. It helps users explore community
 organizations through a synchronized map and results list.
 
 The product promise is not just lookup. Discovery should help a person narrow

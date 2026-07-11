@@ -1,11 +1,11 @@
-# Kintra Product Specs
+# Kintrae Product Specs
 
 Start here if you are new to the project.
 
 ## What This Folder Is
 
 This folder describes the product as it is currently implemented in the
-repository. It is organized around how different clients interact with Kintra:
+repository. It is organized around how different clients interact with Kintrae:
 public visitors, signed-in members, contributors, organization representatives,
 curators, and administrators.
 
@@ -48,5 +48,5 @@ curators, and administrators.
 
 ## Related Docs
 
-- [Technical Specification](../tech-specs/kintra-technical-spec.md)
-- [Testing Strategy](../tech-specs/kintra-testing-strategy.md)
+- [Technical Specification](../tech-specs/kintrae-technical-spec.md)
+- [Testing Strategy](../tech-specs/kintrae-testing-strategy.md)

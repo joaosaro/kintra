@@ -18,10 +18,10 @@ export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
 
   return [
-    { title: translate(locale, "About - Kintra") },
+    { title: translate(locale, "About - Kintrae") },
     {
       name: "description",
-      content: translate(locale, "About Kintra's purpose and values."),
+      content: translate(locale, "About Kintrae's purpose and values."),
     },
   ];
 }
@@ -42,7 +42,7 @@ export default function About() {
   ];
   const faqs: Array<{ question: TKey; answer: TKey }> = [
     {
-      question: "FAQ: What counts as a space or initiative on Kintra?",
+      question: "FAQ: What counts as a space or initiative on Kintrae?",
       answer: "FAQ: A space or initiative must be open outward.",
     },
     {
@@ -55,16 +55,16 @@ export default function About() {
         "FAQ: An initiative is primarily an organization, practice, program, network, or project that is open beyond its organizing core.",
     },
     {
-      question: "FAQ: What is excluded from Kintra?",
-      answer: "FAQ: Examples of groups that are excluded from Kintra.",
+      question: "FAQ: What is excluded from Kintrae?",
+      answer: "FAQ: Examples of groups that are excluded from Kintrae.",
     },
     {
-      question: "FAQ: What are some examples of spaces that fit Kintra?",
-      answer: "FAQ: Examples of spaces that fit Kintra.",
+      question: "FAQ: What are some examples of spaces that fit Kintrae?",
+      answer: "FAQ: Examples of spaces that fit Kintrae.",
     },
     {
-      question: "FAQ: What are some examples of initiatives that fit Kintra?",
-      answer: "FAQ: Examples of initiatives that fit Kintra.",
+      question: "FAQ: What are some examples of initiatives that fit Kintrae?",
+      answer: "FAQ: Examples of initiatives that fit Kintrae.",
     },
   ];
   const introSteps: Array<{ icon: "map-pin" | "search" | "bookmark"; title: TKey; body: TKey }> = [
@@ -92,7 +92,7 @@ export default function About() {
         <header className={styles.intro}>
           <p className={styles.eyebrow}>{t("About")}</p>
           <h1 className={styles.title}>{t("About Kintrae")}</h1>
-          <p className={styles.description}>{t("How Kintra decides what belongs on the map.")}</p>
+          <p className={styles.description}>{t("How Kintrae decides what belongs on the map.")}</p>
         </header>
         <section className={styles.visualIntro} aria-labelledby="about-visual-intro-title">
           <div className={styles.visualCopy}>
@@ -102,7 +102,7 @@ export default function About() {
             </h2>
             <p className={styles.visualText}>
               {t(
-                "Kintra gathers reviewed public records for associations, collectives, cooperatives, initiatives, and community spaces so people can discover where to participate.",
+                "Kintrae gathers reviewed public records for associations, collectives, cooperatives, initiatives, and community spaces so people can discover where to participate.",
               )}
             </p>
             <Link className={styles.primaryLink} to={localizedPath("/")}>
@@ -152,7 +152,7 @@ export default function About() {
                 <section className={styles.faqSection}>
                   <p className={styles.betaNote}>
                     {t(
-                      "These criteria are still under beta consideration and may be revised as Kintra evolves.",
+                      "These criteria are still under beta consideration and may be revised as Kintrae evolves.",
                     )}
                   </p>
                   <div className={styles.faqList}>

@@ -13,7 +13,7 @@ import type { Route } from "./+types/review.$id.edit";
 export function meta({ loaderData }: Route.MetaArgs) {
   const name = loaderData?.submission?.name;
 
-  return [{ title: name ? `Edit: ${name} - Kintra` : "Edit submission - Kintra" }];
+  return [{ title: name ? `Edit: ${name} - Kintrae` : "Edit submission - Kintrae" }];
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {

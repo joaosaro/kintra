@@ -1,10 +1,10 @@
-# Kintra Testing Strategy
+# Kintrae Testing Strategy
 
 ## Status
 
 - Stage: Active
 - Related technical spec:
-  [Kintra Technical Specification](./kintra-technical-spec.md)
+  [Kintrae Technical Specification](./kintrae-technical-spec.md)
 - Last updated: June 13, 2026
 
 ## Policy

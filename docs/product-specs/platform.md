@@ -6,14 +6,14 @@ Public visitors interact with the bilingual product surface first. Portuguese
 and English are not supporting details; they shape discovery, profiles,
 editorial pages, account flows, and navigation continuity.
 
-The About and FAQ pages provide editorial framing for what belongs in Kintra,
+The About and FAQ pages provide editorial framing for what belongs in Kintrae,
 how spaces and initiatives are understood, and which kinds of entities are out
 of scope.
 
 ## Authentication Journey
 
 When a visitor tries to save, contribute, claim, or use a role-restricted area,
-Kintra sends them through Google sign-in with Supabase Auth. After sign-in, the
+Kintrae sends them through Google sign-in with Supabase Auth. After sign-in, the
 app returns them only to a safe destination inside the product. Logout removes
 the authenticated session from the app experience.
 

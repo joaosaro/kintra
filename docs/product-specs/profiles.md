@@ -31,7 +31,7 @@ recommendations.
 
 ## Organization Representative Journey
 
-If a profile is managed by Kintra, a signed-in organization representative can
+If a profile is managed by Kintrae, a signed-in organization representative can
 start a claim from the profile. The claim asks for relationship, organization
 email, role title when available, and verification notes. Once a curator accepts
 the claim, the representative can manage the organization from their profile
@@ -76,7 +76,7 @@ curator-managed, and not set by ordinary contributors.
 
 - Profiles should answer "what is this?" and "how do I engage?" quickly.
 - Save and share actions support lightweight participation without turning
-  Kintra into a social platform.
+  Kintrae into a social platform.
 - Representative-managed status should be visible when a profile has an
   approved organization owner.
 - Curator-only controls and safety fields should not appear to public visitors

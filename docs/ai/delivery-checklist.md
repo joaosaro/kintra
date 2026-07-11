@@ -46,7 +46,7 @@ Choose the smallest verification set that covers the risk:
   whether shared server workflows now live in `app/lib/**/*.server.ts` or an
   equivalent feature-local server helper.
 
-Follow `docs/tech-specs/kintra-testing-strategy.md` before adding any test.
+Follow `docs/tech-specs/kintrae-testing-strategy.md` before adding any test.
 
 ## Final Response
 

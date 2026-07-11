@@ -2,13 +2,13 @@ import type en from "./en";
 
 const pt = {
   About: "Sobre",
-  "About - Kintra": "Sobre - Kintra",
-  "About Kintra's purpose and values.": "Sobre a missão e valores do Kintrae.",
+  "About - Kintrae": "Sobre - Kintrae",
+  "About Kintrae's purpose and values.": "Sobre a missão e valores do Kintrae.",
   "A public map for Lisbon community life": "Um mapa público da vida comunitária em Lisboa",
   "Find groups, understand them, and help keep the map useful.":
     "Encontra grupos, percebe o que fazem e ajuda a manter o mapa útil.",
-  "Kintra gathers reviewed public records for associations, collectives, cooperatives, initiatives, and community spaces so people can discover where to participate.":
-    "A Kintra reúne registos públicos revistos de associações, coletivos, cooperativas, iniciativas e espaços comunitários para ajudar as pessoas a descobrir onde participar.",
+  "Kintrae gathers reviewed public records for associations, collectives, cooperatives, initiatives, and community spaces so people can discover where to participate.":
+    "A Kintrae reúne registos públicos revistos de associações, coletivos, cooperativas, iniciativas e espaços comunitários para ajudar as pessoas a descobrir onde participar.",
   "Open the Lisbon map": "Abrir o mapa de Lisboa",
   "About intro step 1 title": "Explora por lugar",
   "About intro step 1 body":
@@ -107,8 +107,8 @@ const pt = {
   Description: "Descrição",
   "Description (English)": "Descrição (inglês)",
   "Description (Portuguese)": "Descrição (português)",
-  "These criteria are still under beta consideration and may be revised as Kintra evolves.":
-    "Estes critérios estão ainda em fase beta e poderão ser revistos à medida que a Kintra evolui.",
+  "These criteria are still under beta consideration and may be revised as Kintrae evolves.":
+    "Estes critérios estão ainda em fase beta e poderão ser revistos à medida que a Kintrae evolui.",
   "Discover organizations": "Descobrir organizações",
   Draft: "Rascunho",
   "Dismiss mobile navigation": "Fechar navegação móvel",
@@ -120,7 +120,7 @@ const pt = {
   "Edit political alignment": "Editar alinhamento político",
   "Edit public position": "Editar posição pública",
   "Edit submission": "Editar contribuição",
-  "Edit submission - Kintra": "Editar contribuição - Kintra",
+  "Edit submission - Kintrae": "Editar contribuição - Kintrae",
   Education: "Educação",
   Email: "Email",
   "Enter a source beginning with http:// or https://.":
@@ -148,10 +148,10 @@ const pt = {
   "Featured activities": "Atividades em destaque",
   FAQ: "FAQ",
   FAQs: "FAQs",
-  "FAQ - Kintra": "FAQ - Kintra",
+  "FAQ - Kintrae": "FAQ - Kintrae",
   "Filter by category": "Filtrar por categoria",
-  "Frequently asked questions about how Kintra classifies organizations.":
-    "Perguntas frequentes sobre como a Kintra classifica organizações.",
+  "Frequently asked questions about how Kintrae classifies organizations.":
+    "Perguntas frequentes sobre como a Kintrae classifica organizações.",
   Association: "Associação",
   Food: "Alimentação",
   "Google did not return the information needed to sign you in. Please try again.":
@@ -168,12 +168,12 @@ const pt = {
   "Help grow the map": "Ajuda a fazer crescer o mapa",
   Informal: "Informal",
   Initiative: "Iniciativa",
-  "Kintra - Local communities and initiatives": "Kintra - Comunidades e iniciativas locais",
-  "Kintra home": "Página inicial da Kintra",
-  "Kintra managed": "Gerida pela Kintra",
+  "Kintrae - Local communities and initiatives": "Kintrae - Comunidades e iniciativas locais",
+  "Kintrae home": "Página inicial da Kintrae",
+  "Kintrae managed": "Gerida pela Kintrae",
   "Know a missing group?": "Conheces um grupo em falta?",
-  "Kintra receives your name, email, and profile photo from Google.":
-    "A Kintra recebe o teu nome, email e fotografia de perfil da Google.",
+  "Kintrae receives your name, email, and profile photo from Google.":
+    "A Kintrae recebe o teu nome, email e fotografia de perfil da Google.",
   Language: "Idioma",
   Latitude: "Latitude",
   Leisure: "Lazer",
@@ -183,7 +183,7 @@ const pt = {
   Lisbon: "Lisboa",
   "Loading map...": "A carregar o mapa...",
   "Local communities and initiatives.": "Comunidades e iniciativas locais.",
-  "Local organization on Kintra.": "Organização local na Kintra.",
+  "Local organization on Kintrae.": "Organização local na Kintrae.",
   "Location privacy": "Privacidade de localização",
   Location: "Localização",
   "Location visibility": "Visibilidade da localização",
@@ -208,7 +208,7 @@ const pt = {
   "Mobile navigation": "Navegação móvel",
   Mobility: "Mobilidade",
   "My submissions": "As minhas contribuições",
-  "My submissions - Kintra": "As minhas contribuições - Kintra",
+  "My submissions - Kintrae": "As minhas contribuições - Kintrae",
   Name: "Nome",
   "Organization name": "Nome da organização",
   Neighborhood: "Bairro",
@@ -221,12 +221,12 @@ const pt = {
   "Not specified": "Não especificado",
   "Oops!": "Ups!",
   Profile: "Perfil",
-  "Profile - Kintra": "Perfil - Kintra",
+  "Profile - Kintrae": "Perfil - Kintrae",
   "Optional. Add one JPEG, PNG, or WebP image up to 100 KB.":
     "Opcional. Adiciona uma imagem JPEG, PNG ou WebP até 100 KB.",
   "Optional. Add up to two JPEG, PNG, or WebP images.":
     "Opcional. Adiciona até duas imagens JPEG, PNG ou WebP.",
-  "Organization - Kintra": "Organização - Kintra",
+  "Organization - Kintrae": "Organização - Kintrae",
   Organization: "Organização",
   "Organization results": "Resultados de organizações",
   Optional: "Opcional",
@@ -249,9 +249,9 @@ const pt = {
   Save: "Guardar",
   "Save draft": "Guardar rascunho",
   Saved: "Guardados",
-  "Saved - Kintra": "Guardados - Kintra",
+  "Saved - Kintrae": "Guardados - Kintrae",
   "Your saved organizations": "As suas organizações guardadas",
-  "Your saved organizations on Kintra.": "As suas organizações guardadas no Kintra.",
+  "Your saved organizations on Kintrae.": "As suas organizações guardadas no Kintrae.",
   "No saved organizations yet.": "Ainda não guardou nenhuma organização.",
   "Remove from saved": "Remover dos guardados",
   "Search categories...": "Pesquisar categorias...",
@@ -272,17 +272,17 @@ const pt = {
   "Saving...": "A guardar...",
   "Link copied": "Ligação copiada",
   "Could not copy link": "Não foi possível copiar a ligação",
-  "Share a community group or initiative that should be considered for Kintra.":
-    "Partilha um grupo ou iniciativa comunitária que deva ser considerado para a Kintra.",
-  "Share what you know. Every submission is reviewed before it can affect Kintra's public listings.":
-    "Partilha o que sabes. Todas as contribuições são revistas antes de poderem aparecer na Kintra.",
+  "Share a community group or initiative that should be considered for Kintrae.":
+    "Partilha um grupo ou iniciativa comunitária que deva ser considerado para a Kintrae.",
+  "Share what you know. Every submission is reviewed before it can affect Kintrae's public listings.":
+    "Partilha o que sabes. Todas as contribuições são revistas antes de poderem aparecer na Kintrae.",
   "Sign in": "Entrar",
   "Stated public position": "Posição pública declarada",
   Status: "Estado",
-  "Sign in - Kintra": "Entrar - Kintra",
-  "Sign in to Kintra": "Entrar na Kintra",
+  "Sign in - Kintrae": "Entrar - Kintrae",
+  "Sign in to Kintrae": "Entrar na Kintrae",
   "Sign in to claim": "Iniciar sessão para reivindicar",
-  "Sign in to Kintra with your Google account.": "Entra na Kintra com a tua conta Google.",
+  "Sign in to Kintrae with your Google account.": "Entra na Kintrae com a tua conta Google.",
   "Sign in to add yours": "Entra para adicionar a tua",
   "Sign in after submitting if you want to manage photos or edits.":
     "Entra depois de submeter se quiseres gerir fotos ou edições.",
@@ -291,8 +291,8 @@ const pt = {
   Source: "Fonte",
   "Source URL": "URL de fonte",
   "Submit a community group or initiative": "Submeter um grupo ou iniciativa comunitária",
-  "Submit a community group or initiative - Kintra":
-    "Submeter um grupo ou iniciativa comunitária - Kintra",
+  "Submit a community group or initiative - Kintrae":
+    "Submeter um grupo ou iniciativa comunitária - Kintrae",
   "Submit for review": "Submeter para revisão",
   "Thanks. Your contribution is now under review.": "Obrigado. A tua contribuição está em revisão.",
   "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.":
@@ -360,7 +360,7 @@ const pt = {
     "Esse papel já estava definido. Os dados mais recentes foram recarregados.",
   to: "para",
   "User administration": "Admin de utilizadores",
-  "User administration - Kintra": "Administração de utilizadores - Kintra",
+  "User administration - Kintrae": "Administração de utilizadores - Kintrae",
   User: "Utilizador",
   "Under review": "Em revisão",
   "Untitled draft": "Rascunho sem título",
@@ -399,7 +399,7 @@ const pt = {
   View: "Ver",
   "View full profile": "Ver perfil completo",
   "View profile": "Ver perfil",
-  "View your Kintra account information.": "Consulta as informações da tua conta Kintra.",
+  "View your Kintrae account information.": "Consulta as informações da tua conta Kintrae.",
   "We could not complete your Google sign-in. Please try again.":
     "Não foi possível concluir o início de sessão com Google. Tenta novamente.",
   "We could not save your draft. Please try again.":
@@ -415,33 +415,33 @@ const pt = {
   "FAQ: A space is primarily a place people can go to.":
     "Um espaço é sobretudo um lugar a que as pessoas podem ir: uma sede, centro, oficina, loja cooperativa, espaço cultural, cozinha comunitária, ou outro ponto físico de encontro. Mesmo que tenha programação ou membros, o elemento central é existir um local reconhecível e acessível ao público exterior em algum grau.",
   "FAQ: A space or initiative must be open outward.":
-    "Na Kintra, um espaço ou iniciativa deve estar aberto ao exterior. Isso significa que não basta existir um grupo fechado, privado, ou apenas interno aos seus membros fundadores. Tem de haver alguma forma clara de participação, acesso, inscrição, visita, colaboração, apoio, ou envolvimento para pessoas de fora.",
+    "Na Kintrae, um espaço ou iniciativa deve estar aberto ao exterior. Isso significa que não basta existir um grupo fechado, privado, ou apenas interno aos seus membros fundadores. Tem de haver alguma forma clara de participação, acesso, inscrição, visita, colaboração, apoio, ou envolvimento para pessoas de fora.",
   "FAQ: An initiative is primarily an organization, practice, program, network, or project that is open beyond its organizing core.":
-    "Uma iniciativa é sobretudo uma organização, prática, programa, rede, ou projeto aberto à participação para além do núcleo organizador. Pode não ter um espaço próprio e ainda assim caber na Kintra, desde que pessoas de fora possam descobrir a iniciativa e perceber como participar, apoiar, juntar-se, ou aparecer.",
-  "FAQ: Examples of groups that are excluded from Kintra.":
+    "Uma iniciativa é sobretudo uma organização, prática, programa, rede, ou projeto aberto à participação para além do núcleo organizador. Pode não ter um espaço próprio e ainda assim caber na Kintrae, desde que pessoas de fora possam descobrir a iniciativa e perceber como participar, apoiar, juntar-se, ou aparecer.",
+  "FAQ: Examples of groups that are excluded from Kintrae.":
     "Exemplos de exclusões: partidos políticos, estruturas de campanha eleitoral, plataformas de candidatos, igrejas, e grupos que existem apenas para uma pertença interna fechada sem um caminho real de participação para pessoas de fora. Em contraste, iniciativas podem continuar a ser elegíveis quando têm causas cívicas ou políticas sem serem partidárias, como passeios de bicicleta em grupo, defesa da mobilidade, movimentos de escuteiros, redes de apoio mútuo de bairro, ou campanhas de interesse público.",
-  "FAQ: Examples of initiatives that fit Kintra.":
+  "FAQ: Examples of initiatives that fit Kintrae.":
     "Exemplos: um grupo de jogos de tabuleiro aberto a novas pessoas, uma rede de apoio mútuo, um grupo de caminhadas aberto, uma campanha comunitária, um programa de distribuição alimentar, um grupo de apoio com novas inscrições, ou um coletivo que organiza encontros públicos em locais diferentes.",
-  "FAQ: Examples of spaces that fit Kintra.":
+  "FAQ: Examples of spaces that fit Kintrae.":
     "Exemplos: um centro social com bar e agenda pública, uma livraria cooperativa, uma cozinha comunitária, um atelier aberto com oficinas, uma sede associativa com atendimento regular, ou um espaço cultural com programação acessível ao público.",
-  "FAQ: What is excluded from Kintra?": "O que fica excluído da Kintra?",
-  "FAQ: What are some examples of initiatives that fit Kintra?":
-    "Que exemplos de iniciativas podem entrar na Kintra?",
-  "FAQ: What are some examples of spaces that fit Kintra?":
-    "Que exemplos de espaços podem entrar na Kintra?",
-  "FAQ: What counts as a space or initiative on Kintra?":
-    "O que conta como espaço ou iniciativa na Kintra?",
+  "FAQ: What is excluded from Kintrae?": "O que fica excluído da Kintrae?",
+  "FAQ: What are some examples of initiatives that fit Kintrae?":
+    "Que exemplos de iniciativas podem entrar na Kintrae?",
+  "FAQ: What are some examples of spaces that fit Kintrae?":
+    "Que exemplos de espaços podem entrar na Kintrae?",
+  "FAQ: What counts as a space or initiative on Kintrae?":
+    "O que conta como espaço ou iniciativa na Kintrae?",
   "FAQ: What is a space?": "O que é um espaço?",
   "FAQ: What is an initiative?": "O que é uma iniciativa?",
   "Frequently Asked Questions": "Perguntas Frequentes",
-  "How Kintra decides what belongs on the map.": "Como a Kintra decide o que pertence ao mapa.",
+  "How Kintrae decides what belongs on the map.": "Como a Kintrae decide o que pertence ao mapa.",
   Manifesto: "Manifesto",
   "About sections": "Secções sobre",
   "Open FAQ": "Abrir FAQ",
   "Official alignment": "Alinhamento oficial",
   "Questions and criteria": "Perguntas e critérios",
-  "Read the FAQ for how Kintra distinguishes spaces from initiatives and what kinds of groups fit the platform.":
-    "Lê a FAQ para perceber como a Kintra distingue espaços de iniciativas e que tipos de grupos cabem na plataforma.",
+  "Read the FAQ for how Kintrae distinguishes spaces from initiatives and what kinds of groups fit the platform.":
+    "Lê a FAQ para perceber como a Kintrae distingue espaços de iniciativas e que tipos de grupos cabem na plataforma.",
   "Explain the reasoning for this classification. Include public evidence, dates, and links where available. If the alignment is inferred, make clear it is not an official position.":
     "Explica o raciocínio desta classificação. Inclui evidência pública, datas e links quando existirem. Se o alinhamento for inferido, deixa claro que não é uma posição oficial.",
   "Set to 'has stated public position' only when there is explicit public evidence or organization-provided text.":
@@ -481,19 +481,19 @@ const pt = {
   "Complete the required claim information.": "Preenche a informação obrigatória.",
   "Do you represent this organization? Claim it.": "Representas esta organização? Reivindica-a.",
   "Founder or board member": "Fundador ou membro da direção",
-  "How can Kintra verify your relationship?": "Como pode a Kintra verificar a tua relação?",
+  "How can Kintrae verify your relationship?": "Como pode a Kintrae verificar a tua relação?",
   "Manage organization": "Gerir organização",
-  "Managed by Kintra. Claim this organization.": "Gerida pela Kintra. Reivindica esta organização.",
-  "Managed by Kintra. Sign in to claim this organization.":
-    "Gerida pela Kintra. Inicia sessão para reivindicar esta organização.",
+  "Managed by Kintrae. Claim this organization.": "Gerida pela Kintrae. Reivindica esta organização.",
+  "Managed by Kintrae. Sign in to claim this organization.":
+    "Gerida pela Kintrae. Inicia sessão para reivindicar esta organização.",
   "Manage organization profiles you own and follow the status of ownership claims.":
     "Gere os perfis das organizações que representas e acompanha os pedidos de propriedade.",
   "My organizations": "As minhas organizações",
-  "My organizations - Kintra": "As minhas organizações - Kintra",
+  "My organizations - Kintrae": "As minhas organizações - Kintrae",
   "No ownership claims need review.": "Não há pedidos de propriedade por rever.",
   "Organization email": "Email da organização",
   "Organization ownership": "Propriedade da organização",
-  "Organizations - Kintra": "Organizações - Kintra",
+  "Organizations - Kintrae": "Organizações - Kintrae",
   "Organizations you manage": "Organizações que geres",
   Owner: "Proprietário",
   Owned: "Com proprietário",
@@ -510,7 +510,7 @@ const pt = {
   "Staff member": "Membro da equipa",
   "Stop managing": "Deixar de gerir",
   "Submit claim": "Submeter pedido",
-  "Tell Kintra how you represent this organization. A curator will review your request before ownership is granted.":
+  "Tell Kintrae how you represent this organization. A curator will review your request before ownership is granted.":
     "Explica como representas esta organização. Um curador irá rever o pedido antes de atribuir a propriedade.",
   "This claim could not be submitted. You may already have an open claim.":
     "Não foi possível submeter o pedido. Poderás já ter um pedido em aberto.",
@@ -518,12 +518,12 @@ const pt = {
     "Não foi possível submeter o pedido. Tenta novamente.",
   "This organization cannot be claimed right now.":
     "Esta organização não pode ser reivindicada neste momento.",
-  "This profile is maintained by Kintra's community.":
-    "Este perfil é mantido pela comunidade Kintra.",
-  "This profile is maintained by Kintra's community. Organization representatives can claim it.":
-    "Este perfil é mantido pela comunidade Kintra. Representantes da organização podem reivindicá-lo.",
-  "This profile is maintained by Kintra's community. Sign in to claim it as an organization representative.":
-    "Este perfil é mantido pela comunidade Kintra. Inicia sessão para reivindicá-lo como representante da organização.",
+  "This profile is maintained by Kintrae's community.":
+    "Este perfil é mantido pela comunidade Kintrae.",
+  "This profile is maintained by Kintrae's community. Organization representatives can claim it.":
+    "Este perfil é mantido pela comunidade Kintrae. Representantes da organização podem reivindicá-lo.",
+  "This profile is maintained by Kintrae's community. Sign in to claim it as an organization representative.":
+    "Este perfil é mantido pela comunidade Kintrae. Inicia sessão para reivindicá-lo como representante da organização.",
   "This profile is managed by a verified organization representative.":
     "Este perfil é gerido por um representante verificado da organização.",
   "Ownership claims are temporarily unavailable.":

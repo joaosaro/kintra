@@ -83,13 +83,13 @@ export function meta({ loaderData }: Route.MetaArgs) {
   return [
     {
       title: loaderData
-        ? `${loaderData.organization.name} - Kintra`
-        : translate(locale, "Organization - Kintra"),
+        ? `${loaderData.organization.name} - Kintrae`
+        : translate(locale, "Organization - Kintrae"),
     },
     {
       name: "description",
       content:
-        loaderData?.organization.description ?? translate(locale, "Local organization on Kintra."),
+        loaderData?.organization.description ?? translate(locale, "Local organization on Kintrae."),
     },
   ];
 }

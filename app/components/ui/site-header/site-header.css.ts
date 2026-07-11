@@ -115,6 +115,7 @@ export const language = style({
   border: `1px solid ${vars.color.line}`,
   borderRadius: vars.radius.round,
 });
+
 globalStyle(`${language} a`, {
   padding: "5px 8px",
   borderRadius: vars.radius.round,
@@ -123,13 +124,21 @@ globalStyle(`${language} a`, {
   fontWeight: 750,
   textTransform: "uppercase",
 });
+
 globalStyle(`${language} a[aria-current="true"]`, {
   background: vars.color.ink,
   color: "#fff",
 });
 
-export const icon = style({ width: 18, height: 18 });
-export const account = style({ position: "relative" });
+export const icon = style({
+  width: 18,
+  height: 18,
+});
+
+export const account = style({
+  position: "relative",
+});
+
 export const accountSummary = style({
   display: "flex",
   alignItems: "center",
@@ -138,6 +147,7 @@ export const accountSummary = style({
   listStyle: "none",
   selectors: { "&::-webkit-details-marker": { display: "none" } },
 });
+
 export const avatarImage = style({
   width: 40,
   height: 40,
@@ -145,6 +155,7 @@ export const avatarImage = style({
   borderRadius: "50%",
   objectFit: "cover",
 });
+
 export const avatarFallback = style({
   width: 40,
   height: 40,
@@ -156,6 +167,7 @@ export const avatarFallback = style({
   background: "#fff",
   fontWeight: 750,
 });
+
 export const accountName = style({
   maxWidth: 130,
   overflow: "hidden",
@@ -165,6 +177,7 @@ export const accountName = style({
   whiteSpace: "nowrap",
   "@media": { "screen and (max-width: 1120px)": { display: "none" } },
 });
+
 export const accountMenu = style({
   position: "absolute",
   top: "calc(100% + 12px)",
@@ -177,12 +190,14 @@ export const accountMenu = style({
   background: vars.color.paper,
   boxShadow: vars.shadow.floating,
 });
+
 export const accountIdentity = style({
   display: "grid",
   gap: 3,
   padding: "6px 8px 12px",
   borderBottom: `1px solid ${vars.color.line}`,
 });
+
 export const accountEmail = style({
   overflow: "hidden",
   color: vars.color.muted,
@@ -190,6 +205,7 @@ export const accountEmail = style({
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
 });
+
 export const accountLink = style({
   display: "block",
   marginTop: 6,
@@ -204,6 +220,7 @@ export const accountLink = style({
     },
   },
 });
+
 export const reviewPill = style({
   display: "inline-flex",
   alignItems: "center",
@@ -244,11 +261,13 @@ export const menuButton = style({
   fontWeight: 700,
   "@media": { "screen and (max-width: 900px)": { display: "inline-flex" } },
 });
+
 export const menuIcon = style({
   width: 17,
   display: "grid",
   gap: 4,
 });
+
 globalStyle(`${menuIcon} i`, {
   height: 1,
   display: "block",
@@ -262,6 +281,7 @@ export const mobileLayer = style({
   display: "none",
   "@media": { "screen and (max-width: 900px)": { display: "block" } },
 });
+
 export const backdrop = style({
   position: "absolute",
   inset: 0,
@@ -269,6 +289,7 @@ export const backdrop = style({
   border: 0,
   background: "rgba(17,24,39,.38)",
 });
+
 export const drawer = style({
   position: "absolute",
   top: 0,
@@ -282,6 +303,7 @@ export const drawer = style({
   boxShadow: "-20px 0 50px rgba(17,24,39,.18)",
   overflowY: "auto",
 });
+
 export const drawerHeader = style({
   display: "flex",
   alignItems: "center",
@@ -289,6 +311,7 @@ export const drawerHeader = style({
   paddingBottom: 22,
   borderBottom: `1px solid ${vars.color.line}`,
 });
+
 export const drawerLogo = style({
   fontSize: 24,
   fontWeight: 500,
@@ -300,6 +323,7 @@ export const drawerLogoImage = style({
   width: "auto",
   display: "block",
 });
+
 export const closeButton = style({
   minHeight: 40,
   padding: "0 12px",
@@ -308,11 +332,13 @@ export const closeButton = style({
   background: "transparent",
   fontWeight: 700,
 });
+
 export const mobileNav = style({
   display: "grid",
   padding: "20px 0",
   borderBottom: `1px solid ${vars.color.line}`,
 });
+
 globalStyle(`${mobileNav} a`, {
   minHeight: 54,
   display: "flex",
@@ -323,21 +349,25 @@ globalStyle(`${mobileNav} a`, {
   fontSize: 20,
   fontWeight: 650,
 });
+
 globalStyle(`${mobileNav} a[aria-current="page"]`, {
   background: vars.color.soft,
   color: vars.color.positive,
 });
+
 export const mobileContribute = style({
   marginTop: 8,
   justifyContent: "center",
   border: `1px solid ${vars.color.ink}`,
 });
+
 export const mobileAccount = style({
   display: "grid",
   gap: 4,
   marginTop: "auto",
   paddingTop: 22,
 });
+
 globalStyle(`${mobileAccount} > a, ${mobileAccount} button`, {
   width: "100%",
   minHeight: 48,
@@ -352,10 +382,12 @@ globalStyle(`${mobileAccount} > a, ${mobileAccount} button`, {
   fontWeight: 650,
   textAlign: "left",
 });
+
 globalStyle(`${mobileAccount} > a[aria-current="page"]`, {
   background: vars.color.soft,
   color: vars.color.positive,
 });
+
 export const mobileIdentity = style({
   display: "flex",
   alignItems: "center",
@@ -364,25 +396,30 @@ export const mobileIdentity = style({
   padding: "0 8px 18px",
   borderBottom: `1px solid ${vars.color.line}`,
 });
+
 globalStyle(`${mobileIdentity} > div`, {
   minWidth: 0,
   display: "grid",
   gap: 3,
 });
+
 globalStyle(`${mobileIdentity} strong, ${mobileIdentity} span`, {
   overflow: "hidden",
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
 });
+
 globalStyle(`${mobileIdentity} span`, {
   color: vars.color.muted,
   fontSize: 13,
 });
+
 export const mobileSignIn = style({
   justifyContent: "center",
   background: `${vars.color.ink} !important`,
   color: "#fff !important",
 });
+
 export const mobileLanguage = style({
   display: "flex",
   alignItems: "center",
@@ -391,13 +428,18 @@ export const mobileLanguage = style({
   paddingTop: 16,
   borderTop: `1px solid ${vars.color.line}`,
 });
+
 globalStyle(`${mobileLanguage} > span`, {
   marginRight: "auto",
   color: vars.color.muted,
   fontSize: 13,
   fontWeight: 650,
 });
+
 globalStyle(`${mobileLanguage} > a`, {
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
   width: "auto",
   minHeight: 36,
   padding: "0 10px",
@@ -405,6 +447,7 @@ globalStyle(`${mobileLanguage} > a`, {
   borderRadius: vars.radius.round,
   fontSize: 12,
 });
+
 globalStyle(`${mobileLanguage} > a[aria-current="true"]`, {
   background: vars.color.ink,
   color: "#fff",

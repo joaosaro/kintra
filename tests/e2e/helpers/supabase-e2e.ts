@@ -5,7 +5,7 @@ import WebSocket from "ws";
 import type { BrowserContext } from "@playwright/test";
 import type { WebSocketLikeConstructor } from "@supabase/supabase-js";
 
-export const E2E_PASSWORD = "Kintra-e2e-password-2026!";
+export const E2E_PASSWORD = "Kintrae-e2e-password-2026!";
 
 type AppRole = "member" | "curator" | "admin";
 
@@ -58,7 +58,7 @@ export function uniqueE2eId(label: string) {
 }
 
 export function e2eEmail(id: string, role: AppRole) {
-  return `kintra-${id}-${role}@example.com`;
+  return `kintrae-${id}-${role}@example.com`;
 }
 
 export async function createE2eUser(
@@ -197,7 +197,7 @@ export async function seedApprovedOrganization(
       categories: ["E2E", "Community"],
       city: "Lisbon",
       contact_email: "hello@example.com",
-      description: `${name} is an end-to-end fixture used for Kintra critical path coverage.`,
+      description: `${name} is an end-to-end fixture used for Kintrae critical path coverage.`,
       email: "hello@example.com",
       latitude: visibility === "neighborhood_only" ? null : 38.7223,
       location_visibility: visibility,

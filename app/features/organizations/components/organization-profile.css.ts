@@ -200,7 +200,7 @@ export const ownerBadge = style([
   },
 ]);
 
-export const kintraBadge = style([
+export const kintraeBadge = style([
   ownershipBadgeBase,
   {
     background: vars.color.white,
@@ -215,7 +215,7 @@ export const kintraBadge = style([
   },
 ]);
 
-globalStyle(`${kintraBadge} img`, {
+globalStyle(`${kintraeBadge} img`, {
   width: 15,
   height: 15,
 });
