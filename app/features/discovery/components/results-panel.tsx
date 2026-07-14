@@ -82,7 +82,7 @@ export function ResultsPanel({
           <p>{t("Add it in a few minutes. No account required.")}</p>
         </div>
         <Link className={styles.calloutAction} to={localizedPath("/submissions/new")}>
-          {t("Contribute")}
+          {t("Add a group")}
         </Link>
       </section>
       <form className={styles.search} role="search" aria-label={t("Discover organizations")}>
