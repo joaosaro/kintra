@@ -108,7 +108,7 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
             to={submissionPath}
             aria-current={contributeCurrent ? "page" : undefined}
           >
-            {t("Contribute")}
+            {t("Add a group")}
           </Link>
           {user ? (
             <details className={styles.account}>
@@ -272,7 +272,7 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
                 aria-current={contributeCurrent ? "page" : undefined}
                 onClick={closeMenu}
               >
-                {t("Contribute")}
+                {t("Add a group")}
               </Link>
             </nav>
 

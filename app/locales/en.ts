@@ -94,6 +94,7 @@ const en = {
   Coordinates: "Coordinates",
   Curator: "Curator",
   "Community venue interior": "Community venue interior",
+  "Add a group": "Add a group",
   Contribute: "Contribute",
   "Continue with Google": "Continue with Google",
   Delete: "Delete",

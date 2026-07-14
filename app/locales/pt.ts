@@ -98,6 +98,7 @@ const pt = {
   Coordinates: "Coordenadas",
   Curator: "Curador",
   "Community venue interior": "Interior de um espaço comunitário",
+  "Add a group": "Adicionar grupo",
   Contribute: "Contribuir",
   "Continue with Google": "Continuar com Google",
   Delete: "Eliminar",
