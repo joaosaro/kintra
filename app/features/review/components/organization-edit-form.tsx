@@ -206,14 +206,21 @@ export function OrganizationEditForm({
                       ))}
                     </Select>
                   ) : (
-                    <TextInput
-                      readOnly
-                      value={
-                        submission.organizationType
-                          ? t(organizationTypeLabels[submission.organizationType])
-                          : ""
-                      }
-                    />
+                    <>
+                      <input
+                        type="hidden"
+                        name="organizationType"
+                        value={submission.organizationType ?? ""}
+                      />
+                      <TextInput
+                        readOnly
+                        value={
+                          submission.organizationType
+                            ? t(organizationTypeLabels[submission.organizationType])
+                            : ""
+                        }
+                      />
+                    </>
                   )}
                 </Field>
               </div>
