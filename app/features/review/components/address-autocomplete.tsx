@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import { Button } from "~/components/ui/button";
 import { Field, TextInput } from "~/components/ui/field";
@@ -56,6 +57,7 @@ export function AddressAutocomplete({
   initialLng: number | null;
   latError?: string;
 }) {
+  const { t } = useTranslation();
   const [address, setAddress] = useState(initialAddress);
   const [lat, setLat] = useState(initialLat != null ? String(initialLat) : "");
   const [lng, setLng] = useState(initialLng != null ? String(initialLng) : "");
@@ -100,13 +102,13 @@ export function AddressAutocomplete({
 
   return (
     <>
-      <Field label="Address">
+      <Field label={t("Address")}>
         <div className={styles.comboboxControl}>
           <TextInput
             type="text"
             name="address"
             value={address}
-            placeholder="Search for a street or place..."
+            placeholder={t("Search for a street or place...")}
             autoComplete="new-password"
             onChange={(e) => {
               setAddress(e.target.value);
@@ -121,7 +123,10 @@ export function AddressAutocomplete({
                   <button
                     type="button"
                     className={styles.comboboxOption}
-                    onMouseDown={() => select(f)}
+                    onMouseDown={(event) => {
+                      event.preventDefault();
+                      select(f);
+                    }}
                   >
                     {formatSuggestion(f)}
                   </button>
@@ -132,7 +137,7 @@ export function AddressAutocomplete({
         </div>
       </Field>
       <div className={styles.coordinates}>
-        <Field label="Latitude" error={latError}>
+        <Field label={t("Latitude")} error={latError}>
           <TextInput
             type="text"
             name="latitude"
@@ -142,7 +147,7 @@ export function AddressAutocomplete({
             placeholder="e.g. 38.7223"
           />
         </Field>
-        <Field label="Longitude">
+        <Field label={t("Longitude")}>
           <TextInput
             type="text"
             name="longitude"
@@ -154,11 +159,11 @@ export function AddressAutocomplete({
         </Field>
       </div>
       <Button type="button" onClick={() => setShowMap((v) => !v)}>
-        {showMap ? "Hide map" : "Pick on map"}
+        {showMap ? t("Hide map") : t("Pick on map")}
       </Button>
       {showMap ? (
         <>
-          <p className={styles.mapHint}>Click or drag the marker to set the location.</p>
+          <p className={styles.mapHint}>{t("Click or drag the marker to set the location.")}</p>
           <LocationPickerMap
             lat={lat}
             lng={lng}

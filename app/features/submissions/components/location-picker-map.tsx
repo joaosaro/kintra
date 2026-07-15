@@ -47,29 +47,30 @@ export function LocationPickerMap({
         style: MAP_STYLE,
         zoom: hasCoords ? 15 : 13,
       });
+      const marker = new Marker({ color: MARKER_COLOR, draggable: true })
+        .setLngLat(center)
+        .addTo(map);
       mapRef.current = map;
+      markerRef.current = marker;
+
+      marker.on("dragend", () => {
+        const lngLat = marker.getLngLat();
+        onChange(lngLat.lat.toFixed(6), lngLat.lng.toFixed(6));
+      });
+
+      map.on("click", (e) => {
+        marker.setLngLat(e.lngLat);
+        onChange(e.lngLat.lat.toFixed(6), e.lngLat.lng.toFixed(6));
+      });
 
       map.on("load", () => {
         if (cancelled) {
           return;
         }
-        const marker = new Marker({ color: MARKER_COLOR, draggable: true })
-          .setLngLat(center)
-          .addTo(map);
-        markerRef.current = marker;
-
-        marker.on("dragend", () => {
-          const lngLat = marker.getLngLat();
-          onChange(lngLat.lat.toFixed(6), lngLat.lng.toFixed(6));
-        });
-
-        map.on("click", (e) => {
-          marker.setLngLat(e.lngLat);
-          onChange(e.lngLat.lat.toFixed(6), e.lngLat.lng.toFixed(6));
-        });
-
         setIsLoaded(true);
       });
+
+      window.requestAnimationFrame(() => map.resize());
     }
 
     void mount();

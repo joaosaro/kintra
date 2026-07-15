@@ -28,6 +28,7 @@ import { PublicPositionEditor } from "./public-position-editor";
 import { SupportEditor } from "./support-editor";
 
 import type { OrganizationDetail } from "~/lib/organizations/types";
+import type { SubmissionRecord } from "~/lib/submissions/types";
 
 type ShareStatus = "idle" | "copied" | "error";
 
@@ -50,12 +51,14 @@ export function OrganizationProfile({
   isCurator = false,
   isOwner = false,
   isSaved = false,
+  locationEdit = null,
   organization,
 }: {
   isAuthenticated?: boolean;
   isCurator?: boolean;
   isOwner?: boolean;
   isSaved?: boolean;
+  locationEdit?: SubmissionRecord | null;
   organization: OrganizationDetail;
 }) {
   const { t } = useTranslation();
@@ -437,7 +440,9 @@ export function OrganizationProfile({
             <section className={styles.section} id="map">
               <div className={styles.sectionHeader}>
                 <h2 className={styles.heading}>{t("Map")}</h2>
-                {canEditProfile ? <LocationEditor organization={organization} /> : null}
+                {canEditProfile ? (
+                  <LocationEditor locationEdit={locationEdit} organization={organization} />
+                ) : null}
               </div>
               <div className={styles.mapAddress}>
                 <Icon name="map-pin" />
