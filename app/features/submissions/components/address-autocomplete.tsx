@@ -122,7 +122,10 @@ export function AddressAutocomplete({
                   <button
                     type="button"
                     className={styles.comboboxOption}
-                    onMouseDown={() => select(f)}
+                    onMouseDown={(event) => {
+                      event.preventDefault();
+                      select(f);
+                    }}
                   >
                     {formatSuggestion(f)}
                   </button>

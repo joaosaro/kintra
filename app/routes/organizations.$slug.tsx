@@ -6,6 +6,7 @@ import { normalizeLocale, translate } from "~/lib/i18n";
 import { getOrganizationBySlug } from "~/lib/organizations/organizations";
 import { handleOrganizationProfileAction } from "~/lib/organizations/profile-actions.server";
 import { isOrganizationSaved } from "~/lib/saved/saved.server";
+import { getApprovedOrganizationBySlug } from "~/lib/submissions/review.server";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/organizations.$slug";
@@ -26,13 +27,19 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     data: { user },
   } = await supabase.auth.getUser();
   const savedState = user ? await isOrganizationSaved(supabase, user.id, organization.id) : false;
+  const isOwner = user?.id === organization.ownerUserId;
+  const locationEdit =
+    user && (curatorAccess || isOwner)
+      ? await getApprovedOrganizationBySlug(supabase, params.slug)
+      : null;
 
   return data(
     {
       isCurator: curatorAccess,
       isSaved: savedState,
       isAuthenticated: user !== null,
-      isOwner: user?.id === organization.ownerUserId,
+      isOwner,
+      locationEdit,
       locale,
       organization,
     },
@@ -101,6 +108,7 @@ export default function OrganizationRoute({ loaderData }: Route.ComponentProps) 
       isCurator={loaderData.isCurator}
       isOwner={loaderData.isOwner}
       isSaved={loaderData.isSaved}
+      locationEdit={loaderData.locationEdit}
       organization={loaderData.organization}
     />
   );

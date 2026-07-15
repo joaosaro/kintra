@@ -642,6 +642,31 @@ export const inlineColumns = style({
   },
 });
 
+export const inlineInput = style({
+  width: "100%",
+  minHeight: 42,
+  boxSizing: "border-box",
+  padding: "8px 11px",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: vars.color.white,
+  color: vars.color.ink,
+  font: "inherit",
+});
+
+export const inlineRadioGroup = style({
+  display: "grid",
+  gap: 8,
+});
+
+globalStyle(`${inlineRadioGroup} label`, {
+  display: "flex",
+  alignItems: "center",
+  gap: 8,
+  fontSize: 14,
+  cursor: "pointer",
+});
+
 export const inlineActions = style({
   display: "flex",
   flexWrap: "wrap",
