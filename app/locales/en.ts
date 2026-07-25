@@ -60,6 +60,7 @@ const en = {
   "Back to results": "Back to results",
   "Basic information people will use to understand it.":
     "Basic information people will use to understand it.",
+  "Board games": "Board games",
   Cancel: "Cancel",
   Categories: "Categories",
   "Additional categories": "Additional categories",

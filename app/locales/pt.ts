@@ -63,6 +63,7 @@ const pt = {
   "Back to results": "Voltar aos resultados",
   "Basic information people will use to understand it.":
     "Informação básica que as pessoas usarão para compreender o grupo.",
+  "Board games": "Jogos de tabuleiro",
   Cancel: "Cancelar",
   Categories: "Categorias",
   "Additional categories": "Categorias adicionais",

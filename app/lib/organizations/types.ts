@@ -8,9 +8,11 @@ export type CategoryKey =
   | "environment"
   | "housing"
   | "education"
+  | "boardgames"
   | "mobility"
   | "leisure"
   | "health"
+  | "sports"
   | "other";
 
 export type TagKey =
