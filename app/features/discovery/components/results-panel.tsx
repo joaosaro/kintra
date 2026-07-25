@@ -58,13 +58,24 @@ export function ResultsPanel({
 }) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
+  const isInitiativeMode = organizationType === "initiative";
 
   return (
     <aside className={styles.panel} aria-label={t("Organization results")}>
       <section className={styles.intro} aria-labelledby="discovery-intro-title">
         <div>
-          <h1 id="discovery-intro-title">{t("Find local groups and spaces in Lisbon")}</h1>
-          <p>{t("Reviewed public records for associations, initiatives, and local spaces.")}</p>
+          <h1 id="discovery-intro-title">
+            {isInitiativeMode
+              ? t("Find initiatives by topic, area, and ways to participate")
+              : t("Find local groups and spaces in Lisbon")}
+          </h1>
+          <p>
+            {isInitiativeMode
+              ? t(
+                  "Initiatives may work across places, meet in changing venues, or serve a wider area.",
+                )
+              : t("Reviewed public records for associations, initiatives, and local spaces.")}
+          </p>
         </div>
         <Link className={styles.introLink} to={localizedPath("/about")}>
           {t("How it works")}
@@ -85,11 +96,29 @@ export function ResultsPanel({
           {t("Add a group")}
         </Link>
       </section>
+      <div className={styles.modeSwitch} aria-label={t("Discovery mode")}>
+        {(["space", "initiative", "all"] as const).map((mode) => (
+          <button
+            className={`${styles.modeButton} ${
+              organizationType === mode ? styles.modeButtonActive : ""
+            }`}
+            key={mode}
+            onClick={() => onOrganizationTypeChange(mode)}
+            type="button"
+          >
+            {mode === "space" ? t("Spaces") : mode === "initiative" ? t("Initiatives") : t("All")}
+          </button>
+        ))}
+      </div>
       <form className={styles.search} role="search" aria-label={t("Discover organizations")}>
         <input
           type="search"
           aria-label={t("Search organizations")}
-          placeholder={t("Search by name, neighborhood, or topic")}
+          placeholder={
+            isInitiativeMode
+              ? t("Search by topic, group, activity, or area")
+              : t("Search by name, neighborhood, or topic")
+          }
           value={query}
           onChange={(event) => onQueryChange(event.target.value)}
         />
@@ -110,20 +139,30 @@ export function ResultsPanel({
           onOrganizationTypeChange={onOrganizationTypeChange}
         />
       </div>
-      <p className={styles.trustLine}>{t("Reviewed public records in Lisbon")}</p>
+      <p className={styles.trustLine}>
+        {isInitiativeMode
+          ? t("Reviewed initiatives with public participation paths")
+          : t("Reviewed public records in Lisbon")}
+      </p>
       <div className={styles.meta}>
         <strong>
           {t(organizations.length === 1 ? "{{count}} result" : "{{count}} results", {
             count: organizations.length,
           })}
         </strong>
-        <span>{t("Use map, search, or filters")}</span>
+        <span>
+          {isInitiativeMode ? t("Use topics, area, or filters") : t("Use map, search, or filters")}
+        </span>
       </div>
       <div className={styles.list}>
         {organizations.length === 0 ? (
           <div className={styles.empty}>
             <Icon name="search" />
-            <p>{t("No organizations found here yet.")}</p>
+            <p>
+              {isInitiativeMode
+                ? t("No initiatives found for this topic or area yet.")
+                : t("No organizations found here yet.")}
+            </p>
             <Link to={localizedPath("/submissions/new")} className={styles.emptyAction}>
               {t("Add your organization")}
             </Link>
@@ -131,20 +170,32 @@ export function ResultsPanel({
         ) : (
           organizations.map((organization) => {
             const color = getCategory(organization.primaryCategory);
-            const isSelected = Boolean(organization.location) && selectedSlug === organization.slug;
+            const isInitiative = organization.organizationType === "initiative";
+            const isSelected =
+              (isInitiativeMode || Boolean(organization.location)) &&
+              selectedSlug === organization.slug;
+            const areaLabel = organization.neighborhood
+              ? isInitiative
+                ? t("{{area}} and wider Lisbon", { area: organization.neighborhood })
+                : organization.neighborhood
+              : organization.city;
 
             return (
               <article
                 className={`${styles.row} ${isSelected ? styles.rowSelected : ""}`}
                 key={organization.slug}
               >
-                {organization.location ? (
+                {organization.location || isInitiativeMode ? (
                   <button
                     className={styles.select}
                     type="button"
-                    aria-label={t("Show {{name}} on map", {
-                      name: organization.name,
-                    })}
+                    aria-label={
+                      isInitiative
+                        ? t("Preview {{name}}", { name: organization.name })
+                        : t("Show {{name}} on map", {
+                            name: organization.name,
+                          })
+                    }
                     aria-pressed={selectedSlug === organization.slug}
                     onClick={() => onSelect(organization.slug)}
                   />
@@ -168,15 +219,18 @@ export function ResultsPanel({
                     <h2>{organization.name}</h2>
                   </div>
                   <p className={styles.categoryLine}>
-                    {organization.neighborhood ? (
-                      <span className={styles.neighborhood}>{organization.neighborhood}</span>
-                    ) : null}
+                    {areaLabel ? <span className={styles.neighborhood}>{areaLabel}</span> : null}
                     <span className={styles.category} style={{ color: color.text }}>
                       {organization.categories.join(" / ")}
                     </span>
                   </p>
                   <div className={styles.rowActions}>
-                    {organization.location ? (
+                    {isInitiative ? (
+                      <span className={styles.mapAction}>
+                        <Icon name="users" />
+                        {t("How to participate")}
+                      </span>
+                    ) : organization.location ? (
                       <span className={styles.mapAction}>
                         <Icon name="map-pin" />
                         {t("Show on map")}

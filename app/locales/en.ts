@@ -296,11 +296,49 @@ const en = {
   "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.":
     "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.",
   "Find local groups and spaces in Lisbon": "Find local groups and spaces in Lisbon",
+  "Find initiatives by topic, area, and ways to participate":
+    "Find initiatives by topic, area, and ways to participate",
   "Reviewed public records for associations, initiatives, and local spaces.":
     "Reviewed public records for associations, initiatives, and local spaces.",
+  "Initiatives may work across places, meet in changing venues, or serve a wider area.":
+    "Initiatives may work across places, meet in changing venues, or serve a wider area.",
   "How it works": "How it works",
+  "Discovery mode": "Discovery mode",
+  Spaces: "Spaces",
+  Initiatives: "Initiatives",
+  "Search by topic, group, activity, or area": "Search by topic, group, activity, or area",
   "Reviewed public records in Lisbon": "Reviewed public records in Lisbon",
+  "Reviewed initiatives with public participation paths":
+    "Reviewed initiatives with public participation paths",
   "Use map, search, or filters": "Use map, search, or filters",
+  "Use topics, area, or filters": "Use topics, area, or filters",
+  "No initiatives found for this topic or area yet.":
+    "No initiatives found for this topic or area yet.",
+  "{{area}} and wider Lisbon": "{{area}} and wider Lisbon",
+  "Preview {{name}}": "Preview {{name}}",
+  "How to participate": "How to participate",
+  "Initiative discovery": "Initiative discovery",
+  "Initiatives are discovered by purpose, area, and ways to participate.":
+    "Initiatives are discovered by purpose, area, and ways to participate.",
+  "Find the right way in": "Find the right way in",
+  Topics: "Topics",
+  "Area of activity": "Area of activity",
+  "No topics found": "No topics found",
+  "Lisbon-wide": "Lisbon-wide",
+  "Selected initiative": "Selected initiative",
+  Area: "Area",
+  "Good first step": "Good first step",
+  "Read how to join, contact the organizers, or follow their next activity.":
+    "Read how to join, contact the organizers, or follow their next activity.",
+  "No initiatives found here yet.": "No initiatives found here yet.",
+  "Try a different topic or area, or add a missing initiative.":
+    "Try a different topic or area, or add a missing initiative.",
+  "This initiative is not primarily discovered as a place to visit. Use its area, topic, and participation details to decide whether it is relevant.":
+    "This initiative is not primarily discovered as a place to visit. Use its area, topic, and participation details to decide whether it is relevant.",
+  "Participation path": "Participation path",
+  "Check the joining information and contact the organizers.":
+    "Check the joining information and contact the organizers.",
+  "Reference point": "Reference point",
   "Supporting note": "Supporting note",
   "Sources and supporting notes": "Sources and supporting notes",
   "Submitter relationship": "Submitter relationship",

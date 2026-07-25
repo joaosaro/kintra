@@ -22,6 +22,115 @@ function getFirstMappableSlug(organizations: OrganizationSummary[]) {
   return organizations.find((organization) => organization.location)?.slug ?? null;
 }
 
+function getInitialSelectedSlug(organizations: OrganizationSummary[]) {
+  return (
+    organizations.find((organization) => organization.organizationType === "initiative")?.slug ??
+    null
+  );
+}
+
+function InitiativeDiscoveryPane({
+  organizations,
+  selectedOrganization,
+  onSelect,
+}: {
+  organizations: OrganizationSummary[];
+  selectedOrganization: OrganizationSummary | null;
+  onSelect: (slug: string) => void;
+}) {
+  const { t } = useTranslation();
+  const getAreaLabel = (organization: OrganizationSummary) => {
+    if (organization.organizationType === "initiative") {
+      return organization.neighborhood
+        ? t("{{area}} and wider Lisbon", { area: organization.neighborhood })
+        : t("Lisbon-wide");
+    }
+
+    return [organization.neighborhood, organization.city].filter(Boolean).join(", ");
+  };
+  const featured = selectedOrganization ?? organizations[0] ?? null;
+  const visibleTopics = [
+    ...new Set(organizations.flatMap((organization) => organization.categories)),
+  ]
+    .filter(Boolean)
+    .slice(0, 8);
+  const visibleAreas = [...new Set(organizations.map(getAreaLabel))].filter(Boolean).slice(0, 5);
+
+  return (
+    <section className={styles.initiativePane} aria-label={t("Initiative discovery")}>
+      <div className={styles.initiativeHeader}>
+        <p>{t("Initiatives are discovered by purpose, area, and ways to participate.")}</p>
+        <h2>{t("Find the right way in")}</h2>
+      </div>
+      <div className={styles.initiativeGrid}>
+        <div className={styles.initiativeBlock}>
+          <span className={styles.initiativeBlockIcon}>
+            <Icon name="target" />
+          </span>
+          <h3>{t("Topics")}</h3>
+          <div className={styles.initiativeChips}>
+            {visibleTopics.length > 0 ? (
+              visibleTopics.map((topic) => <span key={topic}>{topic}</span>)
+            ) : (
+              <span>{t("No topics found")}</span>
+            )}
+          </div>
+        </div>
+        <div className={styles.initiativeBlock}>
+          <span className={styles.initiativeBlockIcon}>
+            <Icon name="world" />
+          </span>
+          <h3>{t("Area of activity")}</h3>
+          <div className={styles.initiativeChips}>
+            {visibleAreas.length > 0 ? (
+              visibleAreas.map((area) => <span key={area}>{area}</span>)
+            ) : (
+              <span>{t("Lisbon-wide")}</span>
+            )}
+          </div>
+        </div>
+      </div>
+      {featured ? (
+        <article className={styles.featuredInitiative}>
+          <p className={styles.featuredEyebrow}>{t("Selected initiative")}</p>
+          <h3>{featured.name}</h3>
+          <p>{featured.description}</p>
+          <dl>
+            <div>
+              <dt>{t("Area")}</dt>
+              <dd>{getAreaLabel(featured)}</dd>
+            </div>
+            <div>
+              <dt>{t("Good first step")}</dt>
+              <dd>
+                {t("Read how to join, contact the organizers, or follow their next activity.")}
+              </dd>
+            </div>
+          </dl>
+        </article>
+      ) : (
+        <div className={styles.featuredInitiative}>
+          <h3>{t("No initiatives found here yet.")}</h3>
+          <p>{t("Try a different topic or area, or add a missing initiative.")}</p>
+        </div>
+      )}
+      <div className={styles.initiativeRail}>
+        {organizations.slice(0, 5).map((organization) => (
+          <button
+            aria-pressed={featured?.slug === organization.slug}
+            key={organization.slug}
+            onClick={() => onSelect(organization.slug)}
+            type="button"
+          >
+            <strong>{organization.name}</strong>
+            <span>{getAreaLabel(organization)}</span>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function DiscoveryShell({
   organizations,
   isAuthenticated,
@@ -80,13 +189,16 @@ export function DiscoveryShell({
     });
   }, [category, locationFilter, organizationLegalForm, organizationType, organizations, query]);
 
+  const isInitiativeMode = organizationType === "initiative";
   const visibleSelectedSlug =
     selectedSlug !== null && !filtered.some((item) => item.slug === selectedSlug)
-      ? getFirstMappableSlug(filtered)
+      ? isInitiativeMode
+        ? (filtered[0]?.slug ?? null)
+        : getFirstMappableSlug(filtered)
       : selectedSlug;
   const selected = organizations.find((item) => item.slug === visibleSelectedSlug) ?? null;
   const cityConfig = getCity(locationFilter.city as Parameters<typeof getCity>[0]);
-  const shouldMountMap = hydrated && (!isMobileViewport || view === "map");
+  const shouldMountMap = hydrated && !isInitiativeMode && (!isMobileViewport || view === "map");
 
   function handleLocationChange(next: LocationFilter) {
     const cityChanged = next.city !== locationFilter.city;
@@ -106,8 +218,25 @@ export function DiscoveryShell({
 
   function handleSelect(slug: string) {
     setSelectedSlug(slug);
-    if (isMobileViewport) {
+    if (isMobileViewport && !isInitiativeMode) {
       setView("map");
+    }
+  }
+
+  function handleOrganizationTypeChange(next: OrganizationType | "all") {
+    const nextCandidates =
+      next === "all"
+        ? organizations
+        : organizations.filter((organization) => organization.organizationType === next);
+
+    setOrganizationType(next);
+    setSelectedSlug(
+      next === "initiative"
+        ? getInitialSelectedSlug(nextCandidates)
+        : getFirstMappableSlug(nextCandidates),
+    );
+    if (next === "initiative") {
+      setView("list");
     }
   }
 
@@ -131,7 +260,7 @@ export function DiscoveryShell({
             onQueryChange={setQuery}
             onCategoryChange={setCategory}
             onOrganizationLegalFormChange={setOrganizationLegalForm}
-            onOrganizationTypeChange={setOrganizationType}
+            onOrganizationTypeChange={handleOrganizationTypeChange}
             onLocationChange={handleLocationChange}
             onSelect={handleSelect}
             selectedSlug={visibleSelectedSlug}
@@ -144,7 +273,13 @@ export function DiscoveryShell({
             view === "list" ? `${styles.paneWrapper} ${styles.mobileHidden}` : styles.paneWrapper
           }
         >
-          {shouldMountMap ? (
+          {isInitiativeMode ? (
+            <InitiativeDiscoveryPane
+              organizations={filtered}
+              selectedOrganization={selected}
+              onSelect={handleSelect}
+            />
+          ) : shouldMountMap ? (
             <DiscoveryMap
               organizations={filtered}
               selectedOrganization={selected}
@@ -158,7 +293,7 @@ export function DiscoveryShell({
       </div>
       <button
         type="button"
-        className={styles.toggleButton}
+        className={`${styles.toggleButton} ${isInitiativeMode ? styles.toggleButtonHidden : ""}`}
         onClick={() => setView((v) => (v === "list" ? "map" : "list"))}
       >
         <Icon name={view === "list" ? "map-pin" : "grid"} />

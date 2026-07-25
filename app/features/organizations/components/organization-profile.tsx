@@ -81,6 +81,12 @@ export function OrganizationProfile({
   const canEditProfile = isCurator || isOwner;
   const activitiesText = activityText(organization);
   const helpText = supportText(organization);
+  const isInitiative = organization.organizationType === "initiative";
+  const areaLabel = isInitiative
+    ? organization.neighborhood
+      ? t("{{area}} and wider Lisbon", { area: organization.neighborhood })
+      : t("Lisbon-wide")
+    : [organization.neighborhood, organization.city].filter(Boolean).join(", ");
 
   useEffect(() => {
     const updateFromHash = () => setActiveSection(getHashSection());
@@ -267,8 +273,8 @@ export function OrganizationProfile({
                 )}
               </div>
               <p className={styles.meta}>
-                <Icon name="map-pin" />
-                {organization.neighborhood}, {organization.city}
+                <Icon name={isInitiative ? "world" : "map-pin"} />
+                {areaLabel}
                 {organization.distanceLabel ? (
                   <>
                     {" "}
@@ -350,7 +356,7 @@ export function OrganizationProfile({
                 key={section.id}
                 onClick={(event) => handleSectionClick(event, section.id)}
               >
-                <span>{t(section.label)}</span>
+                <span>{section.id === "map" && isInitiative ? t("Area") : t(section.label)}</span>
               </a>
             ))}
           </nav>
@@ -379,6 +385,11 @@ export function OrganizationProfile({
                   <Info icon="target" title={t("Entity type")}>
                     {t(organizationTypeLabels[organization.organizationType])}
                   </Info>
+                  {isInitiative ? (
+                    <Info icon="world" title={t("Area of activity")}>
+                      {areaLabel}
+                    </Info>
+                  ) : null}
                   {organization.entranceCriteria ? (
                     <Info icon="users" title={t("Entrance criteria")}>
                       {organization.entranceCriteria}
@@ -439,33 +450,74 @@ export function OrganizationProfile({
             </section>
             <section className={styles.section} id="map">
               <div className={styles.sectionHeader}>
-                <h2 className={styles.heading}>{t("Map")}</h2>
+                <h2 className={styles.heading}>{isInitiative ? t("Area") : t("Map")}</h2>
                 {canEditProfile ? (
                   <LocationEditor locationEdit={locationEdit} organization={organization} />
                 ) : null}
               </div>
-              <div className={styles.mapAddress}>
-                <Icon name="map-pin" />
-                <p>
-                  {organization.address}
-                  <br />
-                  {organization.postalCode}
-                </p>
-              </div>
-              <div className={styles.mapSection}>
-                <DiscoveryMap
-                  compact
-                  organizations={mapOrganizations}
-                  selectedOrganization={organization}
-                  onSelect={() => undefined}
-                  mapCenter={
-                    organization.location
-                      ? [organization.location.longitude, organization.location.latitude]
-                      : undefined
-                  }
-                  mapZoom={15}
-                />
-              </div>
+              {isInitiative ? (
+                <div className={styles.areaPanel}>
+                  <div>
+                    <span className={styles.areaIcon}>
+                      <Icon name="world" />
+                    </span>
+                    <h3>{t("Area of activity")}</h3>
+                    <p>
+                      {t(
+                        "This initiative is not primarily discovered as a place to visit. Use its area, topic, and participation details to decide whether it is relevant.",
+                      )}
+                    </p>
+                  </div>
+                  <dl>
+                    <div>
+                      <dt>{t("Area")}</dt>
+                      <dd>{areaLabel}</dd>
+                    </div>
+                    <div>
+                      <dt>{t("Participation path")}</dt>
+                      <dd>
+                        {organization.entranceCriteria ??
+                          t("Check the joining information and contact the organizers.")}
+                      </dd>
+                    </div>
+                    {organization.location ? (
+                      <div>
+                        <dt>{t("Reference point")}</dt>
+                        <dd>
+                          {[organization.address, organization.postalCode]
+                            .filter(Boolean)
+                            .join(", ")}
+                        </dd>
+                      </div>
+                    ) : null}
+                  </dl>
+                </div>
+              ) : (
+                <>
+                  <div className={styles.mapAddress}>
+                    <Icon name="map-pin" />
+                    <p>
+                      {organization.address}
+                      <br />
+                      {organization.postalCode}
+                    </p>
+                  </div>
+                  <div className={styles.mapSection}>
+                    <DiscoveryMap
+                      compact
+                      organizations={mapOrganizations}
+                      selectedOrganization={organization}
+                      onSelect={() => undefined}
+                      mapCenter={
+                        organization.location
+                          ? [organization.location.longitude, organization.location.latitude]
+                          : undefined
+                      }
+                      mapZoom={15}
+                    />
+                  </div>
+                </>
+              )}
             </section>
           </div>
         </div>
