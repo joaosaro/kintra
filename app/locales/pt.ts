@@ -299,11 +299,49 @@ const pt = {
   "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.":
     "Espaço: centrado num local permanente, como uma associação cultural ou livraria cooperativa. Iniciativa: não definida por um único local, como uma rede de apoio mútuo ou comunidade regular de jogos de tabuleiro.",
   "Find local groups and spaces in Lisbon": "Encontra grupos e espaços locais em Lisboa",
+  "Find initiatives by topic, area, and ways to participate":
+    "Encontra iniciativas por tema, área e formas de participar",
   "Reviewed public records for associations, initiatives, and local spaces.":
     "Registos públicos revistos de associações, iniciativas e espaços locais.",
+  "Initiatives may work across places, meet in changing venues, or serve a wider area.":
+    "As iniciativas podem atuar em vários locais, encontrar-se em espaços variáveis ou servir uma área mais ampla.",
   "How it works": "Como funciona",
+  "Discovery mode": "Modo de descoberta",
+  Spaces: "Espaços",
+  Initiatives: "Iniciativas",
+  "Search by topic, group, activity, or area": "Pesquisar por tema, grupo, atividade ou área",
   "Reviewed public records in Lisbon": "Registos públicos revistos em Lisboa",
+  "Reviewed initiatives with public participation paths":
+    "Iniciativas revistas com caminhos públicos de participação",
   "Use map, search, or filters": "Usa o mapa, a pesquisa ou os filtros",
+  "Use topics, area, or filters": "Usa temas, área ou filtros",
+  "No initiatives found for this topic or area yet.":
+    "Ainda não há iniciativas para este tema ou área.",
+  "{{area}} and wider Lisbon": "{{area}} e Lisboa alargada",
+  "Preview {{name}}": "Pré-visualizar {{name}}",
+  "How to participate": "Como participar",
+  "Initiative discovery": "Descoberta de iniciativas",
+  "Initiatives are discovered by purpose, area, and ways to participate.":
+    "As iniciativas descobrem-se por propósito, área e formas de participação.",
+  "Find the right way in": "Encontra a forma certa de entrar",
+  Topics: "Temas",
+  "Area of activity": "Área de atuação",
+  "No topics found": "Sem temas encontrados",
+  "Lisbon-wide": "Toda Lisboa",
+  "Selected initiative": "Iniciativa selecionada",
+  Area: "Área",
+  "Good first step": "Bom primeiro passo",
+  "Read how to join, contact the organizers, or follow their next activity.":
+    "Lê como aderir, contacta a organização ou acompanha a próxima atividade.",
+  "No initiatives found here yet.": "Ainda não há iniciativas aqui.",
+  "Try a different topic or area, or add a missing initiative.":
+    "Experimenta outro tema ou área, ou adiciona uma iniciativa em falta.",
+  "This initiative is not primarily discovered as a place to visit. Use its area, topic, and participation details to decide whether it is relevant.":
+    "Esta iniciativa não é descoberta sobretudo como um lugar a visitar. Usa a área, o tema e os detalhes de participação para perceber se é relevante.",
+  "Participation path": "Caminho de participação",
+  "Check the joining information and contact the organizers.":
+    "Consulta a informação de adesão e contacta a organização.",
+  "Reference point": "Ponto de referência",
   "Supporting note": "Nota de suporte",
   "Sources and supporting notes": "Fontes e notas de suporte",
   "Submitter relationship": "Relação do autor da contribuição",
@@ -484,7 +522,8 @@ const pt = {
   "Founder or board member": "Fundador ou membro da direção",
   "How can Kintrae verify your relationship?": "Como pode a Kintrae verificar a tua relação?",
   "Manage organization": "Gerir organização",
-  "Managed by Kintrae. Claim this organization.": "Gerida pela Kintrae. Reivindica esta organização.",
+  "Managed by Kintrae. Claim this organization.":
+    "Gerida pela Kintrae. Reivindica esta organização.",
   "Managed by Kintrae. Sign in to claim this organization.":
     "Gerida pela Kintrae. Inicia sessão para reivindicar esta organização.",
   "Manage organization profiles you own and follow the status of ownership claims.":

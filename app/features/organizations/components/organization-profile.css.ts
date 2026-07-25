@@ -742,3 +742,75 @@ export const mapSection = style({
     },
   },
 });
+
+export const areaPanel = style({
+  display: "grid",
+  gridTemplateColumns: "minmax(0, .9fr) minmax(260px, 1fr)",
+  gap: 22,
+  marginTop: 18,
+  padding: 22,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: "linear-gradient(135deg, rgba(169,207,221,.16), rgba(255,253,250,.96)), #fffdfa",
+  "@media": {
+    "screen and (max-width: 760px)": {
+      gridTemplateColumns: "1fr",
+      padding: 18,
+    },
+  },
+});
+
+export const areaIcon = style({
+  display: "inline-grid",
+  width: 38,
+  height: 38,
+  placeItems: "center",
+  marginBottom: 14,
+  borderRadius: vars.radius.round,
+  background: vars.color.positiveSoft,
+  color: vars.color.positive,
+});
+
+globalStyle(`${areaIcon} svg`, {
+  width: 19,
+  height: 19,
+});
+
+globalStyle(`${areaPanel} h3`, {
+  margin: "0 0 10px",
+  color: vars.color.ink,
+  fontSize: 18,
+});
+
+globalStyle(`${areaPanel} p`, {
+  margin: 0,
+  color: "#30363d",
+  lineHeight: 1.65,
+});
+
+globalStyle(`${areaPanel} dl`, {
+  display: "grid",
+  gap: 12,
+  margin: 0,
+});
+
+globalStyle(`${areaPanel} dl > div`, {
+  padding: 14,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: "rgba(255,255,255,.76)",
+});
+
+globalStyle(`${areaPanel} dt`, {
+  color: vars.color.muted,
+  fontSize: 12,
+  fontWeight: 800,
+  letterSpacing: ".03em",
+  textTransform: "uppercase",
+});
+
+globalStyle(`${areaPanel} dd`, {
+  margin: "5px 0 0",
+  color: vars.color.ink,
+  lineHeight: 1.5,
+});

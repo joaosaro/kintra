@@ -195,6 +195,43 @@ export const search = style({
     },
   },
 });
+
+export const modeSwitch = style({
+  display: "grid",
+  gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+  gap: 4,
+  margin: "0 28px 14px",
+  padding: 4,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: vars.color.soft,
+  "@media": {
+    "screen and (max-width: 620px)": {
+      margin: "0 16px 12px",
+    },
+  },
+});
+
+export const modeButton = style({
+  minWidth: 0,
+  minHeight: 36,
+  padding: "0 8px",
+  border: 0,
+  borderRadius: 6,
+  background: "transparent",
+  color: vars.color.muted,
+  fontFamily: "inherit",
+  fontSize: 13,
+  fontWeight: 750,
+  cursor: "pointer",
+  whiteSpace: "nowrap",
+});
+
+export const modeButtonActive = style({
+  background: vars.color.white,
+  color: vars.color.ink,
+  boxShadow: "0 1px 8px rgba(45, 38, 24, .08)",
+});
 globalStyle(`${search} input`, {
   width: "100%",
   minHeight: 46,
