@@ -48,6 +48,14 @@ export function CategoryGlyph({ category }: { category: CategoryKey }) {
         <path d="M4 23v-2a5 5 0 0 1 10 0v2M14 23v-2a5 5 0 0 1 10 0v2" />
       </>
     ),
+    boardgames: (
+      <>
+        <rect x="5" y="5" width="18" height="18" rx="3" />
+        <path d="M11 5v18M17 5v18M5 11h18M5 17h18" />
+        <circle cx="8" cy="8" r="1" fill="currentColor" stroke="none" />
+        <circle cx="20" cy="20" r="1" fill="currentColor" stroke="none" />
+      </>
+    ),
     mobility: (
       <>
         <circle cx="8" cy="19" r="4" />
@@ -64,6 +72,13 @@ export function CategoryGlyph({ category }: { category: CategoryKey }) {
       </>
     ),
     health: <path d="M14 23s-9-5.7-9-12.2A5 5 0 0 1 14 7a5 5 0 0 1 9 3.8C23 17.3 14 23 14 23Z" />,
+    sports: (
+      <>
+        <circle cx="14" cy="14" r="9" />
+        <path d="M8 8c3 2.2 9 2.2 12 0M8 20c3-2.2 9-2.2 12 0" />
+        <path d="M14 5c-2.2 3-2.2 15 0 18M14 5c2.2 3 2.2 15 0 18" />
+      </>
+    ),
     other: (
       <>
         <circle cx="14" cy="14" r="8" />
