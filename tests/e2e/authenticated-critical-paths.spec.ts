@@ -78,6 +78,7 @@ test.describe("authenticated critical paths", () => {
       .poll(
         async () => {
           await page.goto("/en/saved");
+
           return predicate();
         },
         { timeout },
@@ -110,6 +111,7 @@ test.describe("authenticated critical paths", () => {
 
     await openSavedPageUntil(page, async () => {
       await expect(page.getByRole("heading", { name: "Saved", exact: true })).toBeVisible();
+
       return (
         (await page.getByRole("link", { name: new RegExp(`${id} Saved Organization`) }).count()) > 0
       );
@@ -281,6 +283,12 @@ test.describe("authenticated critical paths", () => {
     await targetMemberRow.getByRole("button", { name: "Promote to curator" }).click();
     await expect(adminPage.getByText("Role updated successfully.")).toBeVisible();
     await expect(targetMemberRow.getByText("Curator")).toBeVisible();
+    adminPage.once("dialog", async (dialog) => {
+      await dialog.accept();
+    });
+    await targetMemberRow.getByRole("button", { name: "Delete user" }).click();
+    await expect(adminPage.getByText("User deleted successfully.")).toBeVisible();
+    await expect(adminPage.getByRole("row").filter({ hasText: targetMember.email })).toHaveCount(0);
 
     await memberContext.close();
     await curatorContext.close();

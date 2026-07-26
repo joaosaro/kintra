@@ -1,4 +1,5 @@
 import { createServerClient, parseCookieHeader, serializeCookieHeader } from "@supabase/ssr";
+import { createClient } from "@supabase/supabase-js";
 import WebSocket from "ws";
 
 import { resolveRequestLocale } from "~/lib/i18n";
@@ -63,6 +64,25 @@ export function createSupabaseServerClient(request: Request) {
   });
 
   return { headers, supabase };
+}
+
+export function createSupabaseAdminClient() {
+  const { url } = getSupabaseEnvironment();
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (!serviceRoleKey) {
+    throw new Error("Missing SUPABASE_SERVICE_ROLE_KEY.");
+  }
+
+  return createClient(url, serviceRoleKey, {
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false,
+    },
+    realtime: {
+      transport: WebSocket as WebSocketLikeConstructor,
+    },
+  });
 }
 
 export async function resolveSupabaseRequestLocale(

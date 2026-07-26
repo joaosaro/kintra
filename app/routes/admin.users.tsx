@@ -2,6 +2,7 @@ import { data, redirect } from "react-router";
 
 import { AdminUsersPage } from "~/features/admin/components/admin-users-page";
 import {
+  deleteAdminDirectoryUser,
   listAdminDirectoryUsers,
   listAdminRoleAudit,
   parseAdminDirectoryRoleFilter,
@@ -59,6 +60,13 @@ function feedbackMessage(
     };
   }
 
+  if (notice === "user-deleted") {
+    return {
+      message: translate(locale, "User deleted successfully."),
+      tone: "success",
+    };
+  }
+
   if (error === "invalid-role") {
     return {
       message: translate(locale, "Only member and curator roles can be assigned here."),
@@ -80,6 +88,13 @@ function feedbackMessage(
     };
   }
 
+  if (error === "self-delete") {
+    return {
+      message: translate(locale, "You cannot delete your own account here."),
+      tone: "error",
+    };
+  }
+
   if (error === "stale-role") {
     return {
       message: translate(locale, "That role was already set. Reloaded the latest data."),
@@ -97,6 +112,23 @@ function feedbackMessage(
   if (error === "update-failed") {
     return {
       message: translate(locale, "Could not update the role. Please try again."),
+      tone: "error",
+    };
+  }
+
+  if (error === "delete-unavailable") {
+    return {
+      message: translate(
+        locale,
+        "User deletion is unavailable until the service role key is configured.",
+      ),
+      tone: "error",
+    };
+  }
+
+  if (error === "delete-failed") {
+    return {
+      message: translate(locale, "Could not delete the user. Please try again."),
       tone: "error",
     };
   }
@@ -129,7 +161,7 @@ export function meta({ loaderData }: Route.MetaArgs) {
 export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
   const path = localizePath(locale, "/admin/users");
-  const { headers, supabase } = await requireAdmin(request, path);
+  const { headers, supabase, user } = await requireAdmin(request, path);
   const searchParams = new URL(request.url).searchParams;
   const query = searchParams.get("q")?.trim() ?? "";
   const role = parseAdminDirectoryRoleFilter(searchParams.get("role"));
@@ -146,6 +178,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
         directoryUsers,
         feedback: feedbackMessage(locale, searchParams),
         filters: { query, role },
+        currentUserId: user.id,
         locale,
       },
       { headers },
@@ -169,6 +202,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
               }
             : null),
         filters: { query, role },
+        currentUserId: user.id,
         locale,
       },
       { headers, status: isSetupError ? 200 : 500 },
@@ -179,8 +213,9 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 export async function action({ params, request }: Route.ActionArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
   const path = localizePath(locale, "/admin/users");
-  const { headers, supabase } = await requireAdmin(request, path);
+  const { headers, supabase, user } = await requireAdmin(request, path);
   const formData = await request.formData();
+  const intent = String(formData.get("intent") ?? "change-role");
   const query = String(formData.get("q") ?? "").trim();
   const role = parseAdminDirectoryRoleFilter(String(formData.get("role") ?? "all"));
   const targetUserId = String(formData.get("targetUserId") ?? "").trim();
@@ -188,6 +223,37 @@ export async function action({ params, request }: Route.ActionArgs) {
 
   if (!targetUserId) {
     return redirect(buildAdminUsersPath(locale, { error: "missing-user", query, role }), {
+      headers,
+    });
+  }
+
+  if (intent === "delete-user") {
+    if (targetUserId === user.id) {
+      return redirect(buildAdminUsersPath(locale, { error: "self-delete", query, role }), {
+        headers,
+      });
+    }
+
+    try {
+      await deleteAdminDirectoryUser(targetUserId);
+    } catch (error) {
+      console.error("Admin user delete failed", error);
+      const message =
+        error instanceof Error
+          ? error.message
+          : typeof error === "object" && error && "message" in error
+            ? String(error.message)
+            : "";
+      const errorCode = message.includes("SUPABASE_SERVICE_ROLE_KEY")
+        ? "delete-unavailable"
+        : import.meta.env.DEV && message
+          ? `update-failed:${message}`
+          : "delete-failed";
+
+      return redirect(buildAdminUsersPath(locale, { error: errorCode, query, role }), { headers });
+    }
+
+    return redirect(buildAdminUsersPath(locale, { notice: "user-deleted", query, role }), {
       headers,
     });
   }
@@ -231,6 +297,7 @@ export default function AdminUsers({ loaderData }: Route.ComponentProps) {
     <AdminUsersPage
       auditEntries={loaderData.auditEntries}
       directoryUsers={loaderData.directoryUsers}
+      currentUserId={loaderData.currentUserId}
       feedback={loaderData.feedback}
       filters={loaderData.filters}
       locale={loaderData.locale}

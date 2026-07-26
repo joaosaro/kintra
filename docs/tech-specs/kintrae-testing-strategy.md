@@ -58,10 +58,12 @@ critical-path validation. These tests require all of the following variables:
 - `VITE_SUPABASE_PUBLISHABLE_KEY`
 - `SUPABASE_SERVICE_ROLE_KEY`
 
-When configured, this suite may create disposable Supabase Auth users, assign roles through
-`user_roles`, seed approved organizations and pending submissions, and clean up
-the records it creates. It must not rely on committed authenticated browser
-state or automate Google OAuth.
+When configured, this suite may create disposable Supabase Auth users, assign
+roles through `user_roles`, seed approved organizations and pending submissions,
+and clean up the records it creates. It must not rely on committed authenticated
+browser state or automate Google OAuth. Disposable test data should include a
+unique test id and be deleted in teardown with the service-role helper; cleanup
+failures should fail the test run instead of being silently ignored.
 
 Keep this suite focused on critical paths:
 
@@ -72,4 +74,5 @@ Keep this suite focused on critical paths:
 
 Do not broaden this suite into exhaustive UI coverage. Prefer one stable test
 per product-critical path, with service-role setup isolated under `tests/e2e`
-helpers and no service-role key usage in application code.
+helpers. Product code may use the service-role key only for explicit
+server-only administrative operations; never expose it to browser code.

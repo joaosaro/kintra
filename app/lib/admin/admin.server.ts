@@ -1,4 +1,5 @@
 import { isAppRole } from "~/lib/auth/user";
+import { createSupabaseAdminClient } from "~/lib/supabase.server";
 
 import type { AdminDirectoryRoleFilter, AdminDirectoryUser, AdminRoleAuditEntry } from "./types";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -164,4 +165,37 @@ export async function setAdminUserRole(
     role: data.role,
     userId: data.user_id,
   };
+}
+
+export async function deleteAdminDirectoryUser(targetUserId: string) {
+  const admin = createSupabaseAdminClient();
+
+  const { data: targetRole, error: targetRoleError } = await admin
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", targetUserId)
+    .maybeSingle();
+
+  if (targetRoleError) {
+    throw targetRoleError;
+  }
+
+  if (!targetRole || !isAppRole(targetRole.role)) {
+    throw new Error("User role not found");
+  }
+
+  const { error: auditDeleteError } = await admin
+    .from("role_change_audit")
+    .delete()
+    .or(`target_user_id.eq.${targetUserId},changed_by_user_id.eq.${targetUserId}`);
+
+  if (auditDeleteError) {
+    throw auditDeleteError;
+  }
+
+  const { error } = await admin.auth.admin.deleteUser(targetUserId);
+
+  if (error) {
+    throw error;
+  }
 }

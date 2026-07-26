@@ -363,6 +363,9 @@ const en = {
   "Choose a valid user before changing a role.": "Choose a valid user before changing a role.",
   "Clear filters": "Clear filters",
   "Could not update the role. Please try again.": "Could not update the role. Please try again.",
+  "Could not delete the user. Please try again.": "Could not delete the user. Please try again.",
+  "Delete user": "Delete user",
+  "Delete this user? This cannot be undone.": "Delete this user? This cannot be undone.",
   Demote: "Demote",
   Directory: "Directory",
   "Every successful role update is recorded with the actor and timestamp.":
@@ -395,7 +398,11 @@ const en = {
   to: "to",
   "User administration": "User administration",
   "User administration - Kintrae": "User administration - Kintrae",
+  "User deleted successfully.": "User deleted successfully.",
+  "User deletion is unavailable until the service role key is configured.":
+    "User deletion is unavailable until the service role key is configured.",
   User: "User",
+  "You cannot delete your own account here.": "You cannot delete your own account here.",
   "Under review": "Under review",
   "Untitled draft": "Untitled draft",
   "Untitled submission": "Untitled submission",
