@@ -30,11 +30,14 @@ Supabase environment configuration uses:
 ```env
 VITE_SUPABASE_URL=
 VITE_SUPABASE_PUBLISHABLE_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
 ```
 
 The publishable key is safe for browser use when database access is protected
 by appropriate Row Level Security policies. Secret and service-role keys must
-never be included in browser bundles.
+never be included in browser bundles. The service-role key is reserved for
+trusted server-only administrative operations, such as deleting Supabase Auth
+users, and authenticated E2E cleanup.
 
 ## Application Routes
 

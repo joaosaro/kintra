@@ -368,6 +368,11 @@ const pt = {
   "Clear filters": "Limpar filtros",
   "Could not update the role. Please try again.":
     "Não foi possível atualizar o papel. Tenta novamente.",
+  "Could not delete the user. Please try again.":
+    "Não foi possível eliminar o utilizador. Tenta novamente.",
+  "Delete user": "Eliminar utilizador",
+  "Delete this user? This cannot be undone.":
+    "Eliminar este utilizador? Esta ação não pode ser revertida.",
   Demote: "Despromover",
   Directory: "Diretório",
   "Every successful role update is recorded with the actor and timestamp.":
@@ -401,7 +406,11 @@ const pt = {
   to: "para",
   "User administration": "Admin de utilizadores",
   "User administration - Kintrae": "Administração de utilizadores - Kintrae",
+  "User deleted successfully.": "Utilizador eliminado com sucesso.",
+  "User deletion is unavailable until the service role key is configured.":
+    "A eliminação de utilizadores não está disponível até que a chave service role esteja configurada.",
   User: "Utilizador",
+  "You cannot delete your own account here.": "Não podes eliminar a tua própria conta aqui.",
   "Under review": "Em revisão",
   "Untitled draft": "Rascunho sem título",
   "Untitled submission": "Contribuição sem título",

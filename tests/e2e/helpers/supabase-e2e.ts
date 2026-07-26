@@ -112,7 +112,20 @@ export async function deleteE2eUser(admin: SupabaseClient, userId: string | unde
     return;
   }
 
-  await admin.auth.admin.deleteUser(userId);
+  const { error: auditDeleteError } = await admin
+    .from("role_change_audit")
+    .delete()
+    .or(`target_user_id.eq.${userId},changed_by_user_id.eq.${userId}`);
+
+  if (auditDeleteError) {
+    throw new Error(`Unable to clean E2E role audit rows: ${auditDeleteError.message}`);
+  }
+
+  const { error } = await admin.auth.admin.deleteUser(userId);
+
+  if (error && !error.message.toLowerCase().includes("not found")) {
+    throw new Error(`Unable to delete E2E user ${userId}: ${error.message}`);
+  }
 }
 
 export async function signInE2eUser(context: BrowserContext, email: string) {

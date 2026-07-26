@@ -21,6 +21,7 @@ type FeedbackTone = "error" | "success";
 
 type AdminUsersPageProps = {
   auditEntries: AdminRoleAuditEntry[];
+  currentUserId: string;
   directoryUsers: AdminDirectoryUser[];
   feedback: { tone: FeedbackTone; message: string } | null;
   filters: { query: string; role: AdminDirectoryRoleFilter };
@@ -56,6 +57,7 @@ function formatDate(locale: SupportedLocale, value: string | null, includeTime =
 
 export function AdminUsersPage({
   auditEntries,
+  currentUserId,
   directoryUsers,
   feedback,
   filters,
@@ -176,6 +178,7 @@ export function AdminUsersPage({
                     {directoryUsers.map((user) => {
                       const nextRole = user.role === "member" ? "curator" : "member";
                       const isAdmin = user.role === "admin";
+                      const isCurrentUser = user.userId === currentUserId;
 
                       return (
                         <tr key={user.userId}>
@@ -201,24 +204,51 @@ export function AdminUsersPage({
                             </span>
                           </td>
                           <td className={styles.tableCell}>
-                            {isAdmin ? (
-                              <p className={styles.disabledNote}>
-                                {t("Admin accounts cannot be edited")}
-                              </p>
-                            ) : (
-                              <Form className={styles.rowForm} method="post">
-                                <input name="intent" type="hidden" value="change-role" />
-                                <input name="targetUserId" type="hidden" value={user.userId} />
-                                <input name="nextRole" type="hidden" value={nextRole} />
-                                <input name="q" type="hidden" value={filters.query} />
-                                <input name="role" type="hidden" value={filters.role} />
-                                <Button type="submit" variant="secondary">
-                                  {nextRole === "curator"
-                                    ? t("Promote to curator")
-                                    : t("Demote to member")}
-                                </Button>
-                              </Form>
-                            )}
+                            <div className={styles.rowActions}>
+                              {isAdmin ? (
+                                <p className={styles.disabledNote}>
+                                  {t("Admin accounts cannot be edited")}
+                                </p>
+                              ) : (
+                                <Form className={styles.rowForm} method="post">
+                                  <input name="intent" type="hidden" value="change-role" />
+                                  <input name="targetUserId" type="hidden" value={user.userId} />
+                                  <input name="nextRole" type="hidden" value={nextRole} />
+                                  <input name="q" type="hidden" value={filters.query} />
+                                  <input name="role" type="hidden" value={filters.role} />
+                                  <Button type="submit" variant="secondary">
+                                    {nextRole === "curator"
+                                      ? t("Promote to curator")
+                                      : t("Demote to member")}
+                                  </Button>
+                                </Form>
+                              )}
+                              {isCurrentUser ? (
+                                <p className={styles.disabledNote}>
+                                  {t("You cannot delete your own account here.")}
+                                </p>
+                              ) : (
+                                <Form
+                                  className={styles.rowForm}
+                                  method="post"
+                                  onSubmit={(event) => {
+                                    if (
+                                      !window.confirm(t("Delete this user? This cannot be undone."))
+                                    ) {
+                                      event.preventDefault();
+                                    }
+                                  }}
+                                >
+                                  <input name="intent" type="hidden" value="delete-user" />
+                                  <input name="targetUserId" type="hidden" value={user.userId} />
+                                  <input name="q" type="hidden" value={filters.query} />
+                                  <input name="role" type="hidden" value={filters.role} />
+                                  <Button type="submit" variant="danger">
+                                    {t("Delete user")}
+                                  </Button>
+                                </Form>
+                              )}
+                            </div>
                           </td>
                         </tr>
                       );

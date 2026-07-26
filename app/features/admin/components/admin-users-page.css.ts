@@ -264,6 +264,12 @@ export const rowForm = style({
   gap: 10,
 });
 
+export const rowActions = style({
+  display: "grid",
+  gap: 10,
+  justifyItems: "start",
+});
+
 export const disabledNote = style({
   color: vars.color.muted,
   fontSize: 13,
