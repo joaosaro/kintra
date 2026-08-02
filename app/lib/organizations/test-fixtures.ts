@@ -8,6 +8,9 @@ export const organizationTestFixtures: OrganizationDetail[] = [
   {
     id: "00000000-0000-0000-0000-000000000001",
     ownerUserId: null,
+    isUmbrella: false,
+    umbrella: null,
+    childSpaces: [],
     slug: "rizoma-cooperative",
     name: "Rizoma Cooperative",
     heroImageUrl: null,
@@ -110,6 +113,9 @@ export const organizationTestFixtures: OrganizationDetail[] = [
   {
     id: "00000000-0000-0000-0000-000000000002",
     ownerUserId: null,
+    isUmbrella: false,
+    umbrella: null,
+    childSpaces: [],
     slug: "machine-cultural-association",
     name: "Machine Cultural Association",
     heroImageUrl: null,
@@ -143,6 +149,9 @@ export const organizationTestFixtures: OrganizationDetail[] = [
   {
     id: "00000000-0000-0000-0000-000000000003",
     ownerUserId: null,
+    isUmbrella: false,
+    umbrella: null,
+    childSpaces: [],
     slug: "bike-workshop",
     name: "Bike Workshop",
     heroImageUrl: null,

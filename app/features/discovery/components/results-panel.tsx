@@ -18,8 +18,70 @@ import type {
   LocationFilter,
   OrganizationLegalForm,
   OrganizationSummary,
+  OrganizationUmbrellaSummary,
   OrganizationType,
 } from "~/lib/organizations/types";
+
+type OrganizationResultItem =
+  | { type: "organization"; organization: OrganizationSummary }
+  | {
+      type: "umbrella";
+      umbrella: OrganizationUmbrellaSummary;
+      organizations: OrganizationSummary[];
+    };
+
+function getResultItems(organizations: OrganizationSummary[]): OrganizationResultItem[] {
+  const grouped = new Map<string, OrganizationSummary[]>();
+  const groupedSlugs = new Set<string>();
+  const resultItems: OrganizationResultItem[] = [];
+
+  for (const organization of organizations) {
+    if (!organization.umbrella) {
+      continue;
+    }
+
+    const siblings = grouped.get(organization.umbrella.id) ?? [];
+    siblings.push(organization);
+    grouped.set(organization.umbrella.id, siblings);
+  }
+
+  for (const siblings of grouped.values()) {
+    if (siblings.length < 3) {
+      continue;
+    }
+
+    siblings.sort((a, b) => {
+      const sortDelta = (a.umbrella?.sortOrder ?? 0) - (b.umbrella?.sortOrder ?? 0);
+
+      return sortDelta || a.name.localeCompare(b.name);
+    });
+
+    for (const organization of siblings) {
+      groupedSlugs.add(organization.slug);
+    }
+
+    resultItems.push({
+      type: "umbrella",
+      umbrella: siblings[0].umbrella!,
+      organizations: siblings,
+    });
+  }
+
+  for (const organization of organizations) {
+    if (groupedSlugs.has(organization.slug)) {
+      continue;
+    }
+
+    resultItems.push({ type: "organization", organization });
+  }
+
+  return resultItems.sort((a, b) => {
+    const aName = a.type === "umbrella" ? a.umbrella.name : a.organization.name;
+    const bName = b.type === "umbrella" ? b.umbrella.name : b.organization.name;
+
+    return aName.localeCompare(bName);
+  });
+}
 
 export function ResultsPanel({
   organizations,
@@ -59,6 +121,7 @@ export function ResultsPanel({
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   const isInitiativeMode = organizationType === "initiative";
+  const resultItems = getResultItems(organizations);
 
   return (
     <aside className={styles.panel} aria-label={t("Organization results")}>
@@ -168,7 +231,84 @@ export function ResultsPanel({
             </Link>
           </div>
         ) : (
-          organizations.map((organization) => {
+          resultItems.map((item) => {
+            if (item.type === "umbrella") {
+              const color = getCategory(item.umbrella.primaryCategory);
+              const cities = [
+                ...new Set(item.organizations.map((organization) => organization.city)),
+              ]
+                .filter(Boolean)
+                .slice(0, 3);
+
+              return (
+                <article className={styles.umbrellaRow} key={`umbrella-${item.umbrella.id}`}>
+                  {item.umbrella.logoUrl ? (
+                    <span className={styles.rowLogo}>
+                      <img src={item.umbrella.logoUrl} alt={`${item.umbrella.name} logo`} />
+                    </span>
+                  ) : (
+                    <span
+                      className={styles.rowFallback}
+                      data-testid="organization-category-fallback"
+                      aria-hidden="true"
+                      style={{ background: color.tone }}
+                    >
+                      <CategoryMark category={item.umbrella.primaryCategory} />
+                    </span>
+                  )}
+                  <div className={styles.copy}>
+                    <div className={styles.heading}>
+                      <h2>{item.umbrella.name}</h2>
+                    </div>
+                    <p className={styles.categoryLine}>
+                      <span className={styles.neighborhood}>
+                        {t(
+                          item.organizations.length === 1
+                            ? "{{count}} local space"
+                            : "{{count}} local spaces",
+                          { count: item.organizations.length },
+                        )}
+                      </span>
+                      <span className={styles.category} style={{ color: color.text }}>
+                        {cities.join(" / ")}
+                      </span>
+                    </p>
+                    <p className={styles.umbrellaDescription}>{item.umbrella.description}</p>
+                    <div className={styles.umbrellaChildren}>
+                      {item.organizations.map((organization) => (
+                        <button
+                          key={organization.slug}
+                          type="button"
+                          onClick={() => onSelect(organization.slug)}
+                        >
+                          <span>{organization.name}</span>
+                          <small>
+                            {[organization.neighborhood, organization.city]
+                              .filter(Boolean)
+                              .join(", ")}
+                          </small>
+                        </button>
+                      ))}
+                    </div>
+                    <div className={styles.rowActions}>
+                      <span className={styles.mapAction}>
+                        <Icon name="map-pin" />
+                        {t("Show local spaces")}
+                      </span>
+                      <Link
+                        className={styles.profileLink}
+                        to={localizedPath(`/organizations/${item.umbrella.slug}`)}
+                      >
+                        {t("View umbrella")}
+                        <Icon name="arrow-right" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            }
+
+            const organization = item.organization;
             const color = getCategory(organization.primaryCategory);
             const isInitiative = organization.organizationType === "initiative";
             const isSelected =
@@ -217,6 +357,11 @@ export function ResultsPanel({
                 <div className={styles.copy}>
                   <div className={styles.heading}>
                     <h2>{organization.name}</h2>
+                    {organization.umbrella ? (
+                      <p className={styles.umbrellaContext}>
+                        {t("Part of {{name}}", { name: organization.umbrella.name })}
+                      </p>
+                    ) : null}
                   </div>
                   <p className={styles.categoryLine}>
                     {areaLabel ? <span className={styles.neighborhood}>{areaLabel}</span> : null}

@@ -15,10 +15,11 @@ curators, and administrators.
 2. [Platform](./platform.md)
 3. [Discovery](./discovery.md)
 4. [Profiles](./profiles.md)
-5. [Contributions](./contributions.md)
-6. [Moderation](./moderation.md)
-7. [Admin](./admin.md)
-8. [Taxonomy and Safety](./taxonomy-and-safety.md)
+5. [Multi-Space Organizations](./multi-space-organizations.md)
+6. [Contributions](./contributions.md)
+7. [Moderation](./moderation.md)
+8. [Admin](./admin.md)
+9. [Taxonomy and Safety](./taxonomy-and-safety.md)
 
 ## Quick Snapshot
 
@@ -39,6 +40,8 @@ curators, and administrators.
   organizations
 - [Profiles](./profiles.md): how visitors, members, representatives, and
   curators use organization pages
+- [Multi-Space Organizations](./multi-space-organizations.md): how umbrella
+  organizations with multiple local spaces appear in discovery and profiles
 - [Contributions](./contributions.md): how signed-in contributors propose new
   or corrected organization records
 - [Moderation](./moderation.md): how curators turn community input into public

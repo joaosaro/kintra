@@ -277,12 +277,20 @@ function organizationMatchesQuery(organization: OrganizationSummary, normalizedQ
     return true;
   }
 
+  const umbrella = organization.umbrella;
   const text = [
     organization.name,
+    organization.acronym,
     organization.neighborhood,
     organization.description,
+    organization.city,
     ...organization.categories,
+    umbrella?.name,
+    umbrella?.acronym,
+    umbrella?.description,
+    ...(umbrella?.aliases ?? []),
   ]
+    .filter(Boolean)
     .join(" ")
     .toLowerCase();
 

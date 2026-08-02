@@ -200,6 +200,7 @@ const en = {
   "Loading map...": "Loading map...",
   "Local communities and initiatives.": "Local communities and initiatives.",
   "Local organization on Kintrae.": "Local organization on Kintrae.",
+  "Local spaces": "Local spaces",
   "Location privacy": "Location privacy",
   Location: "Location",
   "Location visibility": "Location visibility",
@@ -230,6 +231,7 @@ const en = {
   Neighborhood: "Neighborhood",
   "Neighborhood only": "Neighborhood only",
   "No organizations found here yet.": "No organizations found here yet.",
+  "No local spaces linked yet.": "No local spaces linked yet.",
   "No stated public position": "No stated public position",
   "Neutral across major political alignments": "Neutral across major political alignments",
   "No submissions yet": "No submissions yet",
@@ -356,6 +358,7 @@ const en = {
   "This initiative is not primarily discovered as a place to visit. Use its area, topic, and participation details to decide whether it is relevant.":
     "This initiative is not primarily discovered as a place to visit. Use its area, topic, and participation details to decide whether it is relevant.",
   "Participation path": "Participation path",
+  "Part of {{name}}": "Part of {{name}}",
   "Check the joining information and contact the organizers.":
     "Check the joining information and contact the organizers.",
   "Reference point": "Reference point",
@@ -459,6 +462,8 @@ const en = {
   View: "View",
   "View full profile": "View full profile",
   "View profile": "View profile",
+  "View umbrella": "View umbrella",
+  "Show local spaces": "Show local spaces",
   "View your Kintrae account information.": "View your Kintrae account information.",
   "We could not complete your Google sign-in. Please try again.":
     "We could not complete your Google sign-in. Please try again.",
@@ -499,6 +504,8 @@ const en = {
   "About sections": "About sections",
   "Open FAQ": "Open FAQ",
   "Official alignment": "Official alignment",
+  "Open a local profile for address, contact, joining details, and ownership.":
+    "Open a local profile for address, contact, joining details, and ownership.",
   "Questions and criteria": "Questions and criteria",
   "Read the FAQ for how Kintrae distinguishes spaces from initiatives and what kinds of groups fit the platform.":
     "Read the FAQ for how Kintrae distinguishes spaces from initiatives and what kinds of groups fit the platform.",
@@ -530,6 +537,8 @@ const en = {
     "This manifesto is a working draft, co-written with AI assistance as part of the MVP.",
   "{{count}} result": "{{count}} result",
   "{{count}} results": "{{count}} results",
+  "{{count}} local space": "{{count}} local space",
+  "{{count}} local spaces": "{{count}} local spaces",
   "{{distance}} from the city center": "{{distance}} from the city center",
   "{{distance}} from you": "{{distance}} from you",
   "{{name}} logo": "{{name}} logo",
@@ -586,11 +595,15 @@ const en = {
     "This profile is maintained by Kintrae's community. Sign in to claim it as an organization representative.",
   "This profile is managed by a verified organization representative.":
     "This profile is managed by a verified organization representative.",
+  "This umbrella profile is curated by Kintrae. Local spaces keep their own ownership.":
+    "This umbrella profile is curated by Kintrae. Local spaces keep their own ownership.",
+  "Umbrella profile managed by Kintrae": "Umbrella profile managed by Kintrae",
   "Ownership claims are temporarily unavailable.": "Ownership claims are temporarily unavailable.",
   "Verification note": "Verification note",
   "Verified owner": "Verified owner",
   "Verify that claimants represent an organization before granting management access.":
     "Verify that claimants represent an organization before granting management access.",
+  "Known local spaces under this umbrella.": "Known local spaces under this umbrella.",
   "You do not manage an organization yet.": "You do not manage an organization yet.",
   "You have not submitted any ownership claims.": "You have not submitted any ownership claims.",
   "Your relationship to the organization": "Your relationship to the organization",

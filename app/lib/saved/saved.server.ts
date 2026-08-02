@@ -6,8 +6,10 @@ import type { OrganizationSummary, CategoryKey } from "~/lib/organizations/types
 type SavedRow = {
   saved_at: string;
   organizations: {
+    id: string;
     slug: string;
     name: string;
+    acronym: string | null;
     organization_legal_form: string | null;
     organization_type: string;
     primary_category: string;
@@ -36,8 +38,10 @@ function mapSavedRow(row: SavedRow): OrganizationSummary & { savedAt: string } {
   });
 
   return {
+    id: org.id,
     slug: org.slug,
     name: org.name,
+    acronym: org.acronym ?? "",
     logoUrl: null,
     organizationLegalForm:
       org.organization_legal_form as OrganizationSummary["organizationLegalForm"],
@@ -51,6 +55,8 @@ function mapSavedRow(row: SavedRow): OrganizationSummary & { savedAt: string } {
     city: org.city ?? "",
     description: org.description,
     location: projection.location,
+    isUmbrella: false,
+    umbrella: null,
     savedAt: row.saved_at,
   };
 }
@@ -127,7 +133,7 @@ export async function listSavedOrganizations(
       `
       saved_at,
       organizations!inner(
-        slug, name, organization_legal_form, organization_type,
+        id, slug, name, acronym, organization_legal_form, organization_type,
         primary_category, categories, neighborhood, city,
         description,
         location_visibility, latitude, longitude, status

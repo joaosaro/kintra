@@ -64,7 +64,13 @@ export function OrganizationProfile({
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   const location = useLocation();
-  const mapOrganizations = useMemo(() => [organization], [organization]);
+  const isUmbrella = organization.isUmbrella;
+  const mapOrganizations = useMemo(
+    () =>
+      isUmbrella && organization.childSpaces.length > 0 ? organization.childSpaces : [organization],
+    [isUmbrella, organization],
+  );
+  const firstMappableOrganization = mapOrganizations.find((item) => item.location) ?? null;
   const category = getCategory(organization.primaryCategory);
   const [activeSection, setActiveSection] = useState<ProfileSectionId>(getHashSection);
   const [shareStatus, setShareStatus] = useState<ShareStatus>("idle");
@@ -248,6 +254,18 @@ export function OrganizationProfile({
                     <span aria-hidden="true">✓</span>
                     {t("Owner")}
                   </button>
+                ) : isUmbrella ? (
+                  <button
+                    aria-label={t("Umbrella profile managed by Kintrae")}
+                    className={styles.kintraeBadge}
+                    data-tooltip={t(
+                      "This umbrella profile is curated by Kintrae. Local spaces keep their own ownership.",
+                    )}
+                    type="button"
+                  >
+                    <img alt="" aria-hidden="true" src="/favicon.svg" />
+                    <span>{t("Kintrae managed")}</span>
+                  </button>
                 ) : (
                   <Link
                     aria-label={
@@ -285,6 +303,14 @@ export function OrganizationProfile({
                   </>
                 ) : null}
               </p>
+              {organization.umbrella ? (
+                <p className={styles.umbrellaLine}>
+                  <Icon name="users" />
+                  <Link to={localizedPath(`/organizations/${organization.umbrella.slug}`)}>
+                    {t("Part of {{name}}", { name: organization.umbrella.name })}
+                  </Link>
+                </p>
+              ) : null}
             </div>
           </div>
           <p className={styles.description}>{organization.description}</p>
@@ -293,6 +319,47 @@ export function OrganizationProfile({
               <span key={item}>{item}</span>
             ))}
           </div>
+          {isUmbrella && organization.childSpaces.length > 0 ? (
+            <section className={styles.childSpacesPanel} aria-label={t("Local spaces")}>
+              <div>
+                <h2>{t("Local spaces")}</h2>
+                <p>
+                  {t("Open a local profile for address, contact, joining details, and ownership.")}
+                </p>
+              </div>
+              <div className={styles.childSpacesList}>
+                {organization.childSpaces.map((space) => {
+                  const spaceCategory = getCategory(space.primaryCategory);
+
+                  return (
+                    <Link
+                      key={space.slug}
+                      to={localizedPath(`/organizations/${space.slug}`)}
+                      className={styles.childSpaceLink}
+                    >
+                      {space.logoUrl ? (
+                        <span className={styles.childSpaceLogo}>
+                          <img src={space.logoUrl} alt={`${space.name} logo`} />
+                        </span>
+                      ) : (
+                        <span
+                          className={styles.childSpaceFallback}
+                          style={{ background: spaceCategory.tone }}
+                          aria-hidden="true"
+                        >
+                          <CategoryMark category={space.primaryCategory} />
+                        </span>
+                      )}
+                      <span>
+                        <strong>{space.name}</strong>
+                        <small>{[space.neighborhood, space.city].filter(Boolean).join(", ")}</small>
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+          ) : null}
           <div className={styles.actions}>
             {isAuthenticated ? (
               <saveFetcher.Form method="post">
@@ -356,7 +423,13 @@ export function OrganizationProfile({
                 key={section.id}
                 onClick={(event) => handleSectionClick(event, section.id)}
               >
-                <span>{section.id === "map" && isInitiative ? t("Area") : t(section.label)}</span>
+                <span>
+                  {section.id === "map" && isUmbrella
+                    ? t("Local spaces")
+                    : section.id === "map" && isInitiative
+                      ? t("Area")
+                      : t(section.label)}
+                </span>
               </a>
             ))}
           </nav>
@@ -450,12 +523,42 @@ export function OrganizationProfile({
             </section>
             <section className={styles.section} id="map">
               <div className={styles.sectionHeader}>
-                <h2 className={styles.heading}>{isInitiative ? t("Area") : t("Map")}</h2>
+                <h2 className={styles.heading}>
+                  {isUmbrella ? t("Local spaces") : isInitiative ? t("Area") : t("Map")}
+                </h2>
                 {canEditProfile ? (
                   <LocationEditor locationEdit={locationEdit} organization={organization} />
                 ) : null}
               </div>
-              {isInitiative ? (
+              {isUmbrella ? (
+                organization.childSpaces.length > 0 ? (
+                  <>
+                    <div className={styles.mapAddress}>
+                      <Icon name="map-pin" />
+                      <p>{t("Known local spaces under this umbrella.")}</p>
+                    </div>
+                    <div className={styles.mapSection}>
+                      <DiscoveryMap
+                        compact
+                        organizations={mapOrganizations}
+                        selectedOrganization={firstMappableOrganization}
+                        onSelect={() => undefined}
+                        mapCenter={
+                          firstMappableOrganization?.location
+                            ? [
+                                firstMappableOrganization.location.longitude,
+                                firstMappableOrganization.location.latitude,
+                              ]
+                            : undefined
+                        }
+                        mapZoom={12}
+                      />
+                    </div>
+                  </>
+                ) : (
+                  <p className={styles.body}>{t("No local spaces linked yet.")}</p>
+                )
+              ) : isInitiative ? (
                 <div className={styles.areaPanel}>
                   <div>
                     <span className={styles.areaIcon}>
