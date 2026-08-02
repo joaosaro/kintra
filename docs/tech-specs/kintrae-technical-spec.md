@@ -169,8 +169,9 @@ Kintrae stores public directory entries in separate first-class tables:
   other entities discovered primarily by purpose, affiliation, area, or
   participation path.
 
-Shared discovery and profile reads use the read-only `directory_entries` union.
-Writes route to the concrete table selected by entry type.
+Shared discovery and profile reads use the read-only `directory_entries` union,
+which adds `entry_type` for filtering. Writes route to the concrete table
+selected by entry type.
 
 Shared columns:
 
@@ -179,8 +180,6 @@ Shared columns:
 - `name`
 - `alternate_name`
 - Description
-- `organization_type` — fixed by table: `space` in `spaces`, `initiative` in
-  `initiatives`
 - Website, Instagram, email, and phone
 - Accessibility notes
 - `public_position_status` — `public_position_status` enum:
@@ -197,6 +196,16 @@ Shared columns:
 
 Future feature-specific fields should prefer the dedicated concrete table
 instead of adding more nullable shared columns to both entry kinds.
+
+Saved records, ownership claims, and uploaded media metadata are also split by
+entry kind:
+
+- `spaces_saved`
+- `initiatives_saved`
+- `spaces_claims`
+- `initiatives_claims`
+- `spaces_photos`
+- `initiatives_photos`
 
 `public_position_status`, `public_position_text`,
 `religious_affiliation_status`, and `religious_affiliation_text` are

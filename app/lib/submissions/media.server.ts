@@ -6,7 +6,6 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 const photoFields = `
   id,
-  organization_id,
   object_path,
   original_name,
   mime_type,
@@ -15,6 +14,40 @@ const photoFields = `
 `;
 
 type DatabaseRow = Record<string, unknown>;
+type EntryType = "space" | "initiative";
+type PhotoTarget = {
+  column: "space_id" | "initiative_id";
+  table: "spaces_photos" | "initiatives_photos";
+};
+
+function getPhotoTargetForType(entryType: EntryType): PhotoTarget {
+  return entryType === "space"
+    ? { column: "space_id", table: "spaces_photos" }
+    : { column: "initiative_id", table: "initiatives_photos" };
+}
+
+async function getPhotoTarget(
+  supabase: SupabaseClient,
+  organizationId: string,
+): Promise<PhotoTarget> {
+  const { data, error } = await supabase
+    .from("directory_entries")
+    .select("entry_type")
+    .eq("id", organizationId)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error("Unable to load submission.");
+  }
+
+  const entryType = data?.entry_type;
+
+  if (entryType !== "space" && entryType !== "initiative") {
+    throw new Error("Submission not found.");
+  }
+
+  return getPhotoTargetForType(entryType);
+}
 
 function mapPhoto(row: DatabaseRow): SubmissionPhoto {
   return {
@@ -52,10 +85,11 @@ export async function getSubmissionPhotos(
   organizationId: string,
   withSignedUrls = false,
 ) {
+  const target = await getPhotoTarget(supabase, organizationId);
   const { data, error } = await supabase
-    .from("organization_photos")
+    .from(target.table)
     .select(photoFields)
-    .eq("organization_id", organizationId)
+    .eq(target.column, organizationId)
     .order("sort_order");
 
   if (error) {
@@ -93,17 +127,35 @@ export async function listSubmissionPhotosByOrganization(
     return {};
   }
 
-  const { data, error } = await supabase
-    .from("organization_photos")
-    .select(`organization_id, ${photoFields}`)
-    .in("organization_id", organizationIds)
-    .order("sort_order");
+  const [spacesResult, initiativesResult] = await Promise.all([
+    supabase
+      .from("spaces_photos")
+      .select(`space_id, ${photoFields}`)
+      .in("space_id", organizationIds)
+      .order("sort_order"),
+    supabase
+      .from("initiatives_photos")
+      .select(`initiative_id, ${photoFields}`)
+      .in("initiative_id", organizationIds)
+      .order("sort_order"),
+  ]);
 
-  if (error) {
+  if (spacesResult.error || initiativesResult.error) {
     throw new Error("Unable to load submission photos.");
   }
 
-  const rows = (data ?? []) as Array<DatabaseRow & { organization_id: string }>;
+  const rows = [
+    ...((spacesResult.data ?? []) as Array<DatabaseRow & { space_id: string }>).map((row) => ({
+      ...row,
+      organization_id: row.space_id,
+    })),
+    ...((initiativesResult.data ?? []) as Array<DatabaseRow & { initiative_id: string }>).map(
+      (row) => ({
+        ...row,
+        organization_id: row.initiative_id,
+      }),
+    ),
+  ] as Array<DatabaseRow & { organization_id: string }>;
   let signedUrls: Array<string | undefined> = [];
 
   if (withSignedUrls && rows.length > 0) {
@@ -148,6 +200,7 @@ export async function uploadSubmissionPhotos(
   files: File[],
   existingPhotos: SubmissionPhoto[],
 ) {
+  const target = await getPhotoTarget(supabase, organizationId);
   const errors = validatePhotoFiles(files);
 
   if (existingPhotos.length + files.length > 2) {
@@ -178,15 +231,15 @@ export async function uploadSubmissionPhotos(
       return [`Could not upload ${file.name}.`];
     }
 
-    const { error: metadataError } = await supabase.from("organization_photos").insert({
+    const { error: metadataError } = await supabase.from(target.table).insert({
       byte_size: file.size,
       id: photoId,
       mime_type: file.type,
       object_path: objectPath,
-      organization_id: organizationId,
       original_name: file.name,
       sort_order: availableSortOrders[index],
       submitter_id: userId,
+      [target.column]: organizationId,
     });
 
     if (metadataError) {
@@ -208,16 +261,17 @@ function photoMetadata(
   userId: string,
   organizationId: string,
   sortOrder: number,
+  target: PhotoTarget,
 ) {
   return {
     byte_size: photo.byteSize,
     id: photo.id,
     mime_type: photo.mimeType,
     object_path: photo.objectPath,
-    organization_id: organizationId,
     original_name: photo.originalName,
     sort_order: sortOrder,
     submitter_id: userId,
+    [target.column]: organizationId,
   };
 }
 
@@ -228,6 +282,7 @@ export async function reconcileSubmissionPhotos(
   upload: OrderedPhotoUploadData,
   existingPhotos: SubmissionPhoto[],
 ) {
+  const target = await getPhotoTarget(supabase, organizationId);
   const existingById = new Map(existingPhotos.map((photo) => [photo.id, photo]));
   const orderedExistingIds = upload.order
     .filter(
@@ -314,9 +369,9 @@ export async function reconcileSubmissionPhotos(
 
   if (existingPhotos.length > 0) {
     const { error } = await supabase
-      .from("organization_photos")
+      .from(target.table)
       .delete()
-      .eq("organization_id", organizationId);
+      .eq(target.column, organizationId);
 
     if (error) {
       await cleanupUploads();
@@ -327,20 +382,20 @@ export async function reconcileSubmissionPhotos(
 
   if (finalPhotos.length > 0) {
     const { error } = await supabase
-      .from("organization_photos")
+      .from(target.table)
       .insert(
         finalPhotos.map(({ photo, sortOrder }) =>
-          photoMetadata(photo, userId, organizationId, sortOrder),
+          photoMetadata(photo, userId, organizationId, sortOrder, target),
         ),
       );
 
     if (error) {
       if (existingPhotos.length > 0) {
         await supabase
-          .from("organization_photos")
+          .from(target.table)
           .insert(
             existingPhotos.map((photo) =>
-              photoMetadata(photo, userId, organizationId, photo.sortOrder),
+              photoMetadata(photo, userId, organizationId, photo.sortOrder, target),
             ),
           );
       }
@@ -450,14 +505,16 @@ export async function removeSubmissionPhotos(
   organizationId: string,
   photoIds: string[],
 ) {
+  const target = await getPhotoTarget(supabase, organizationId);
+
   if (photoIds.length === 0) {
     return;
   }
 
   const { data, error } = await supabase
-    .from("organization_photos")
+    .from(target.table)
     .select("id, object_path")
-    .eq("organization_id", organizationId)
+    .eq(target.column, organizationId)
     .in("id", photoIds);
 
   if (error) {
@@ -475,9 +532,9 @@ export async function removeSubmissionPhotos(
   }
 
   const { error: deleteError } = await supabase
-    .from("organization_photos")
+    .from(target.table)
     .delete()
-    .eq("organization_id", organizationId)
+    .eq(target.column, organizationId)
     .in("id", photoIds);
 
   if (deleteError) {

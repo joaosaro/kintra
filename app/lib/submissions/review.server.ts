@@ -63,7 +63,7 @@ export async function listPendingSubmissions(supabase: SupabaseClient) {
         latitude,
         longitude,
         organization_legal_form,
-        organization_type,
+        entry_type,
         contact_email,
         website_url,
         submitter_relationship,
@@ -115,8 +115,8 @@ export async function listPendingSubmissions(supabase: SupabaseClient) {
     name: String(row.name ?? ""),
     neighborhood: String(row.neighborhood ?? ""),
     organizationLegalForm: row.organization_legal_form ?? null,
-    organizationType: row.organization_type === "space" || row.organization_type === "initiative"
-      ? row.organization_type
+    organizationType: row.entry_type === "space" || row.entry_type === "initiative"
+      ? row.entry_type
       : "initiative",
     ownerUserId: row.owner_user_id ? String(row.owner_user_id) : null,
     publicPositionStatus: row.public_position_status ?? null,

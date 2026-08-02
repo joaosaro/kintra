@@ -1,72 +1,287 @@
--- Split the former organization-backed model into independent spaces and
--- initiatives tables. Existing route/UI language still uses "organization" in
--- several places, but data ownership moves out of public.organizations here.
-
-drop trigger if exists organizations_sync_kind_membership on public.organizations;
-drop function if exists private.sync_organization_kind_membership();
+-- Replace the transitional organization-backed model with separate spaces and
+-- initiatives. The old public.organizations table is used only as a one-time
+-- migration source, then removed from the final schema.
 
 drop view if exists public.directory_entries;
+
+drop trigger if exists organizations_sync_kind_membership on public.organizations;
+drop trigger if exists organizations_protect_owner_managed_fields on public.organizations;
+drop trigger if exists organizations_protect_umbrella_managed_fields on public.organizations;
+drop function if exists private.sync_organization_kind_membership();
+
 drop table if exists public.spaces cascade;
 drop table if exists public.initiatives cascade;
 
-create table public.spaces (like public.organizations including defaults including constraints);
-create table public.initiatives (like public.organizations including defaults including constraints);
+create table public.spaces (
+  id uuid primary key default gen_random_uuid(),
+  slug text unique,
+  name text not null,
+  acronym text,
+  owner_user_id uuid references auth.users(id) on delete set null,
+  status text not null default 'pending_review'
+    check (status in ('pending_review', 'approved', 'rejected', 'archived')),
+  primary_category text check (
+    primary_category is null or primary_category in (
+      'food', 'culture', 'environment', 'housing', 'education',
+      'boardgames', 'mobility', 'leisure', 'health', 'sports', 'other'
+    )
+  ),
+  categories text[] not null default '{}'::text[],
+  neighborhood text not null default '',
+  city text not null default 'Lisbon',
+  short_description text not null default '',
+  description text not null default '',
+  entrance_criteria text,
+  organization_legal_form text
+    check (organization_legal_form is null or organization_legal_form in ('association', 'cooperative', 'informal')),
+  address text not null default '',
+  postal_code text not null default '',
+  website_url text,
+  email text,
+  contact_email text not null default '',
+  phone text,
+  location_visibility text
+    check (location_visibility is null or location_visibility in ('exact', 'approximate', 'neighborhood_only')),
+  latitude double precision,
+  longitude double precision,
+  tags text[] not null default '{}'::text[],
+  quote text,
+  activity_label text,
+  hours_label text,
+  activities jsonb not null default '[]'::jsonb,
+  support_options jsonb not null default '[]'::jsonb,
+  recommendations jsonb not null default '[]'::jsonb,
+  submitter_id uuid references auth.users(id) on delete set null,
+  submitter_relationship text not null default '',
+  source_url text,
+  supporting_note text,
+  submitted_at timestamptz,
+  public_position_status public.public_position_status,
+  public_position_text text,
+  religious_affiliation_status public.religious_affiliation_status,
+  religious_affiliation_text text,
+  logo_object_path text,
+  logo_original_name text,
+  logo_mime_type text,
+  logo_byte_size bigint check (logo_byte_size is null or logo_byte_size > 0),
+  is_umbrella boolean not null default false,
+  umbrella_space_id uuid references public.spaces(id) on delete set null,
+  umbrella_initiative_id uuid references public.initiatives(id) on delete set null,
+  umbrella_relationship_label text,
+  umbrella_sort_order integer not null default 0,
+  umbrella_aliases text[] not null default '{}'::text[],
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint spaces_latitude_check check (latitude is null or latitude between -90 and 90),
+  constraint spaces_longitude_check check (longitude is null or longitude between -180 and 180),
+  constraint spaces_one_umbrella_parent check (
+    (umbrella_space_id is null)::integer + (umbrella_initiative_id is null)::integer >= 1
+  ),
+  constraint spaces_not_own_umbrella check (
+    umbrella_space_id is null or umbrella_space_id <> id
+  )
+);
 
-alter table public.spaces
-  add constraint spaces_pkey primary key (id),
-  add constraint spaces_slug_key unique (slug),
-  alter column organization_type set default 'space';
+create table public.initiatives (
+  id uuid primary key default gen_random_uuid(),
+  slug text unique,
+  name text not null,
+  acronym text,
+  owner_user_id uuid references auth.users(id) on delete set null,
+  status text not null default 'pending_review'
+    check (status in ('pending_review', 'approved', 'rejected', 'archived')),
+  primary_category text check (
+    primary_category is null or primary_category in (
+      'food', 'culture', 'environment', 'housing', 'education',
+      'boardgames', 'mobility', 'leisure', 'health', 'sports', 'other'
+    )
+  ),
+  categories text[] not null default '{}'::text[],
+  neighborhood text not null default '',
+  city text not null default 'Lisbon',
+  short_description text not null default '',
+  description text not null default '',
+  entrance_criteria text,
+  organization_legal_form text
+    check (organization_legal_form is null or organization_legal_form in ('association', 'cooperative', 'informal')),
+  address text not null default '',
+  postal_code text not null default '',
+  website_url text,
+  email text,
+  contact_email text not null default '',
+  phone text,
+  location_visibility text
+    check (location_visibility is null or location_visibility in ('exact', 'approximate', 'neighborhood_only')),
+  latitude double precision,
+  longitude double precision,
+  tags text[] not null default '{}'::text[],
+  quote text,
+  activity_label text,
+  hours_label text,
+  activities jsonb not null default '[]'::jsonb,
+  support_options jsonb not null default '[]'::jsonb,
+  recommendations jsonb not null default '[]'::jsonb,
+  submitter_id uuid references auth.users(id) on delete set null,
+  submitter_relationship text not null default '',
+  source_url text,
+  supporting_note text,
+  submitted_at timestamptz,
+  public_position_status public.public_position_status,
+  public_position_text text,
+  religious_affiliation_status public.religious_affiliation_status,
+  religious_affiliation_text text,
+  logo_object_path text,
+  logo_original_name text,
+  logo_mime_type text,
+  logo_byte_size bigint check (logo_byte_size is null or logo_byte_size > 0),
+  is_umbrella boolean not null default false,
+  umbrella_space_id uuid references public.spaces(id) on delete set null,
+  umbrella_initiative_id uuid references public.initiatives(id) on delete set null,
+  umbrella_relationship_label text,
+  umbrella_sort_order integer not null default 0,
+  umbrella_aliases text[] not null default '{}'::text[],
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint initiatives_latitude_check check (latitude is null or latitude between -90 and 90),
+  constraint initiatives_longitude_check check (longitude is null or longitude between -180 and 180),
+  constraint initiatives_one_umbrella_parent check (
+    (umbrella_space_id is null)::integer + (umbrella_initiative_id is null)::integer >= 1
+  )
+);
 
-alter table public.initiatives
-  add constraint initiatives_pkey primary key (id),
-  add constraint initiatives_slug_key unique (slug),
-  alter column organization_type set default 'initiative';
-
-alter table public.spaces
-  drop constraint if exists organizations_organization_type_check,
-  add constraint spaces_organization_type_check check (organization_type = 'space');
-
-alter table public.initiatives
-  drop constraint if exists organizations_organization_type_check,
-  add constraint initiatives_organization_type_check check (organization_type = 'initiative');
-
-insert into public.spaces
-select *
+insert into public.spaces (
+  id, slug, name, acronym, owner_user_id, status, primary_category, categories,
+  neighborhood, city, short_description, description, entrance_criteria,
+  organization_legal_form, address, postal_code, website_url, email,
+  contact_email, phone, location_visibility, latitude, longitude, tags, quote,
+  activity_label, hours_label, activities, support_options, recommendations,
+  submitter_id, submitter_relationship, source_url, supporting_note,
+  submitted_at, public_position_status, public_position_text,
+  religious_affiliation_status, religious_affiliation_text, logo_object_path,
+  logo_original_name, logo_mime_type, logo_byte_size, is_umbrella,
+  umbrella_relationship_label, umbrella_sort_order, umbrella_aliases,
+  created_at, updated_at
+)
+select
+  id, slug, name, acronym, owner_user_id, status, primary_category, categories,
+  neighborhood, city, short_description, description, entrance_criteria,
+  organization_legal_form, address, postal_code, website_url, email,
+  contact_email, phone, location_visibility, latitude, longitude, tags, quote,
+  activity_label, hours_label, activities, support_options, recommendations,
+  submitter_id, submitter_relationship, source_url, supporting_note,
+  submitted_at, public_position_status, public_position_text,
+  religious_affiliation_status, religious_affiliation_text, logo_object_path,
+  logo_original_name, logo_mime_type, logo_byte_size, is_umbrella,
+  umbrella_relationship_label, umbrella_sort_order, umbrella_aliases,
+  created_at, updated_at
 from public.organizations
 where organization_type = 'space';
 
-insert into public.initiatives
-select *
+insert into public.initiatives (
+  id, slug, name, acronym, owner_user_id, status, primary_category, categories,
+  neighborhood, city, short_description, description, entrance_criteria,
+  organization_legal_form, address, postal_code, website_url, email,
+  contact_email, phone, location_visibility, latitude, longitude, tags, quote,
+  activity_label, hours_label, activities, support_options, recommendations,
+  submitter_id, submitter_relationship, source_url, supporting_note,
+  submitted_at, public_position_status, public_position_text,
+  religious_affiliation_status, religious_affiliation_text, logo_object_path,
+  logo_original_name, logo_mime_type, logo_byte_size, is_umbrella,
+  umbrella_relationship_label, umbrella_sort_order, umbrella_aliases,
+  created_at, updated_at
+)
+select
+  id, slug, name, acronym, owner_user_id, status, primary_category, categories,
+  neighborhood, city, short_description, description, entrance_criteria,
+  organization_legal_form, address, postal_code, website_url, email,
+  contact_email, phone, location_visibility, latitude, longitude, tags, quote,
+  activity_label, hours_label, activities, support_options, recommendations,
+  submitter_id, submitter_relationship, source_url, supporting_note,
+  submitted_at, public_position_status, public_position_text,
+  religious_affiliation_status, religious_affiliation_text, logo_object_path,
+  logo_original_name, logo_mime_type, logo_byte_size, is_umbrella,
+  umbrella_relationship_label, umbrella_sort_order, umbrella_aliases,
+  created_at, updated_at
 from public.organizations
 where organization_type = 'initiative';
 
-create index spaces_primary_category_idx
-on public.spaces (primary_category);
+update public.spaces
+set umbrella_space_id = parent.id
+from public.spaces parent
+join public.organizations old_child on old_child.id = spaces.id
+where old_child.umbrella_organization_id = parent.id;
 
-create index spaces_owner_user_id_idx
-on public.spaces (owner_user_id);
+update public.spaces
+set umbrella_initiative_id = parent.id
+from public.initiatives parent
+join public.organizations old_child on old_child.id = spaces.id
+where old_child.umbrella_organization_id = parent.id;
 
-create index spaces_umbrella_organization_id_idx
-on public.spaces (umbrella_organization_id)
-where umbrella_organization_id is not null;
+update public.initiatives
+set umbrella_space_id = parent.id
+from public.spaces parent
+join public.organizations old_child on old_child.id = initiatives.id
+where old_child.umbrella_organization_id = parent.id;
 
-create index spaces_is_umbrella_idx
-on public.spaces (is_umbrella)
-where is_umbrella = true;
+update public.initiatives
+set umbrella_initiative_id = parent.id
+from public.initiatives parent
+join public.organizations old_child on old_child.id = initiatives.id
+where old_child.umbrella_organization_id = parent.id;
 
-create index initiatives_primary_category_idx
-on public.initiatives (primary_category);
+create index spaces_primary_category_idx on public.spaces (primary_category);
+create index spaces_owner_user_id_idx on public.spaces (owner_user_id);
+create index spaces_umbrella_space_id_idx on public.spaces (umbrella_space_id) where umbrella_space_id is not null;
+create index spaces_umbrella_initiative_id_idx on public.spaces (umbrella_initiative_id) where umbrella_initiative_id is not null;
+create index spaces_is_umbrella_idx on public.spaces (is_umbrella) where is_umbrella = true;
 
-create index initiatives_owner_user_id_idx
-on public.initiatives (owner_user_id);
+create index initiatives_primary_category_idx on public.initiatives (primary_category);
+create index initiatives_owner_user_id_idx on public.initiatives (owner_user_id);
+create index initiatives_umbrella_space_id_idx on public.initiatives (umbrella_space_id) where umbrella_space_id is not null;
+create index initiatives_umbrella_initiative_id_idx on public.initiatives (umbrella_initiative_id) where umbrella_initiative_id is not null;
+create index initiatives_is_umbrella_idx on public.initiatives (is_umbrella) where is_umbrella = true;
 
-create index initiatives_umbrella_organization_id_idx
-on public.initiatives (umbrella_organization_id)
-where umbrella_organization_id is not null;
+create or replace function private.protect_umbrella_managed_fields()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if (select private.has_role('curator'::public.app_role)) then
+    return new;
+  end if;
 
-create index initiatives_is_umbrella_idx
-on public.initiatives (is_umbrella)
-where is_umbrella = true;
+  if tg_op = 'INSERT' then
+    if
+      new.is_umbrella is distinct from false
+      or new.umbrella_space_id is not null
+      or new.umbrella_initiative_id is not null
+      or new.umbrella_relationship_label is not null
+      or new.umbrella_sort_order is distinct from 0
+      or new.umbrella_aliases is distinct from '{}'::text[]
+    then
+      raise exception 'Only curators can set umbrella fields';
+    end if;
+
+    return new;
+  end if;
+
+  if
+    new.is_umbrella is distinct from old.is_umbrella
+    or new.umbrella_space_id is distinct from old.umbrella_space_id
+    or new.umbrella_initiative_id is distinct from old.umbrella_initiative_id
+    or new.umbrella_relationship_label is distinct from old.umbrella_relationship_label
+    or new.umbrella_sort_order is distinct from old.umbrella_sort_order
+    or new.umbrella_aliases is distinct from old.umbrella_aliases
+  then
+    raise exception 'Only curators can update umbrella fields';
+  end if;
+
+  return new;
+end;
+$$;
+
+revoke all on function private.protect_umbrella_managed_fields() from public;
 
 create trigger spaces_set_updated_at
 before update on public.spaces
@@ -120,7 +335,6 @@ to authenticated
 with check (
   (select auth.uid()) = submitter_id
   and status = 'pending_review'
-  and organization_type = 'space'
 );
 
 create policy "initiatives_insert_own_pending_review"
@@ -130,7 +344,6 @@ to authenticated
 with check (
   (select auth.uid()) = submitter_id
   and status = 'pending_review'
-  and organization_type = 'initiative'
 );
 
 create policy "spaces_update_own_pending_review"
@@ -144,7 +357,6 @@ using (
 with check (
   (select auth.uid()) = submitter_id
   and status = 'pending_review'
-  and organization_type = 'space'
 );
 
 create policy "initiatives_update_own_pending_review"
@@ -158,7 +370,6 @@ using (
 with check (
   (select auth.uid()) = submitter_id
   and status = 'pending_review'
-  and organization_type = 'initiative'
 );
 
 create policy "spaces_delete_own_pending_review"
@@ -195,40 +406,292 @@ with check (select private.has_role('curator'::public.app_role));
 
 revoke all on table public.spaces from anon, authenticated;
 revoke all on table public.initiatives from anon, authenticated;
-
 grant select on table public.spaces to anon, authenticated;
 grant select on table public.initiatives to anon, authenticated;
-
-grant insert, delete on table public.spaces to authenticated;
-grant insert, delete on table public.initiatives to authenticated;
-
-grant update on table public.spaces to authenticated;
-grant update on table public.initiatives to authenticated;
+grant insert, update, delete on table public.spaces to authenticated;
+grant insert, update, delete on table public.initiatives to authenticated;
 
 create view public.directory_entries
 with (security_invoker = true)
 as
-select * from public.spaces
+select
+  'space'::text as entry_type,
+  id, slug, name, acronym, owner_user_id, status, primary_category, categories,
+  neighborhood, city, short_description, description, entrance_criteria,
+  organization_legal_form, address, postal_code, website_url, email,
+  contact_email, phone, location_visibility, latitude, longitude, tags, quote,
+  activity_label, hours_label, activities, support_options, recommendations,
+  submitter_id, submitter_relationship, source_url, supporting_note,
+  submitted_at, public_position_status, public_position_text,
+  religious_affiliation_status, religious_affiliation_text, logo_object_path,
+  logo_original_name, logo_mime_type, logo_byte_size, is_umbrella,
+  umbrella_space_id, umbrella_initiative_id, umbrella_relationship_label,
+  umbrella_sort_order, umbrella_aliases, created_at, updated_at
+from public.spaces
 union all
-select * from public.initiatives;
+select
+  'initiative'::text as entry_type,
+  id, slug, name, acronym, owner_user_id, status, primary_category, categories,
+  neighborhood, city, short_description, description, entrance_criteria,
+  organization_legal_form, address, postal_code, website_url, email,
+  contact_email, phone, location_visibility, latitude, longitude, tags, quote,
+  activity_label, hours_label, activities, support_options, recommendations,
+  submitter_id, submitter_relationship, source_url, supporting_note,
+  submitted_at, public_position_status, public_position_text,
+  religious_affiliation_status, religious_affiliation_text, logo_object_path,
+  logo_original_name, logo_mime_type, logo_byte_size, is_umbrella,
+  umbrella_space_id, umbrella_initiative_id, umbrella_relationship_label,
+  umbrella_sort_order, umbrella_aliases, created_at, updated_at
+from public.initiatives;
 
 grant select on table public.directory_entries to anon, authenticated;
 
-alter table public.organization_photos
-  drop constraint if exists organization_photos_organization_id_fkey;
+create table public.spaces_photos (
+  id uuid primary key default gen_random_uuid(),
+  space_id uuid not null references public.spaces(id) on delete cascade,
+  submitter_id uuid not null references auth.users(id) on delete cascade,
+  object_path text not null unique,
+  original_name text not null,
+  mime_type text not null,
+  byte_size bigint not null check (byte_size > 0 and byte_size <= 10485760),
+  sort_order smallint not null check (sort_order between 0 and 2),
+  created_at timestamptz not null default now(),
+  unique (space_id, sort_order)
+);
 
-alter table public.saved_organizations
-  drop constraint if exists saved_organizations_organization_id_fkey;
+create table public.initiatives_photos (
+  id uuid primary key default gen_random_uuid(),
+  initiative_id uuid not null references public.initiatives(id) on delete cascade,
+  submitter_id uuid not null references auth.users(id) on delete cascade,
+  object_path text not null unique,
+  original_name text not null,
+  mime_type text not null,
+  byte_size bigint not null check (byte_size > 0 and byte_size <= 10485760),
+  sort_order smallint not null check (sort_order between 0 and 2),
+  created_at timestamptz not null default now(),
+  unique (initiative_id, sort_order)
+);
 
-alter table public.organization_claims
-  drop constraint if exists organization_claims_organization_id_fkey;
+create index spaces_photos_space_idx on public.spaces_photos (space_id, sort_order);
+create index spaces_photos_submitter_idx on public.spaces_photos (submitter_id);
+create index initiatives_photos_initiative_idx on public.initiatives_photos (initiative_id, sort_order);
+create index initiatives_photos_submitter_idx on public.initiatives_photos (submitter_id);
 
-alter table public.organization_ownership_events
-  drop constraint if exists organization_ownership_events_organization_id_fkey;
+insert into public.spaces_photos (
+  id, space_id, submitter_id, object_path, original_name, mime_type,
+  byte_size, sort_order, created_at
+)
+select
+  photos.id, photos.organization_id, photos.submitter_id, photos.object_path,
+  photos.original_name, photos.mime_type, photos.byte_size, photos.sort_order,
+  photos.created_at
+from public.organization_photos photos
+join public.spaces on spaces.id = photos.organization_id
+on conflict (id) do nothing;
 
-drop policy if exists "organization_claims_insert_own" on public.organization_claims;
-create policy "organization_claims_insert_own"
-on public.organization_claims
+insert into public.initiatives_photos (
+  id, initiative_id, submitter_id, object_path, original_name, mime_type,
+  byte_size, sort_order, created_at
+)
+select
+  photos.id, photos.organization_id, photos.submitter_id, photos.object_path,
+  photos.original_name, photos.mime_type, photos.byte_size, photos.sort_order,
+  photos.created_at
+from public.organization_photos photos
+join public.initiatives on initiatives.id = photos.organization_id
+on conflict (id) do nothing;
+
+alter table public.spaces_photos enable row level security;
+alter table public.initiatives_photos enable row level security;
+
+revoke all on table public.spaces_photos from anon, authenticated;
+revoke all on table public.initiatives_photos from anon, authenticated;
+grant select, insert, delete on table public.spaces_photos to authenticated;
+grant select, insert, delete on table public.initiatives_photos to authenticated;
+
+create table public.spaces_saved (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  space_id uuid not null references public.spaces(id) on delete cascade,
+  saved_at timestamptz not null default now(),
+  primary key (user_id, space_id)
+);
+
+create table public.initiatives_saved (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  initiative_id uuid not null references public.initiatives(id) on delete cascade,
+  saved_at timestamptz not null default now(),
+  primary key (user_id, initiative_id)
+);
+
+insert into public.spaces_saved (user_id, space_id, saved_at)
+select saved.user_id, saved.organization_id, saved.saved_at
+from public.saved_organizations saved
+join public.spaces on spaces.id = saved.organization_id
+on conflict (user_id, space_id) do nothing;
+
+insert into public.initiatives_saved (user_id, initiative_id, saved_at)
+select saved.user_id, saved.organization_id, saved.saved_at
+from public.saved_organizations saved
+join public.initiatives on initiatives.id = saved.organization_id
+on conflict (user_id, initiative_id) do nothing;
+
+alter table public.spaces_saved enable row level security;
+alter table public.initiatives_saved enable row level security;
+
+create policy "spaces_saved_select_own"
+on public.spaces_saved
+for select
+to authenticated
+using (user_id = (select auth.uid()));
+
+create policy "initiatives_saved_select_own"
+on public.initiatives_saved
+for select
+to authenticated
+using (user_id = (select auth.uid()));
+
+create policy "spaces_saved_insert_own"
+on public.spaces_saved
+for insert
+to authenticated
+with check (
+  user_id = (select auth.uid())
+  and exists (
+    select 1
+    from public.spaces
+    where spaces.id = spaces_saved.space_id
+      and spaces.status = 'approved'
+  )
+);
+
+create policy "initiatives_saved_insert_own"
+on public.initiatives_saved
+for insert
+to authenticated
+with check (
+  user_id = (select auth.uid())
+  and exists (
+    select 1
+    from public.initiatives
+    where initiatives.id = initiatives_saved.initiative_id
+      and initiatives.status = 'approved'
+  )
+);
+
+create policy "spaces_saved_delete_own"
+on public.spaces_saved
+for delete
+to authenticated
+using (user_id = (select auth.uid()));
+
+create policy "initiatives_saved_delete_own"
+on public.initiatives_saved
+for delete
+to authenticated
+using (user_id = (select auth.uid()));
+
+revoke all on table public.spaces_saved from anon, authenticated;
+revoke all on table public.initiatives_saved from anon, authenticated;
+grant select, insert, delete on table public.spaces_saved to authenticated;
+grant select, insert, delete on table public.initiatives_saved to authenticated;
+
+create table public.spaces_claims (
+  id uuid primary key default gen_random_uuid(),
+  space_id uuid not null references public.spaces(id) on delete cascade,
+  claimant_user_id uuid not null references auth.users(id) on delete cascade,
+  status public.organization_claim_status not null default 'pending',
+  relationship text not null,
+  role_title text,
+  organization_email text not null,
+  verification_note text not null,
+  review_note text,
+  reviewed_by_user_id uuid references auth.users(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  reviewed_at timestamptz
+);
+
+create table public.initiatives_claims (
+  id uuid primary key default gen_random_uuid(),
+  initiative_id uuid not null references public.initiatives(id) on delete cascade,
+  claimant_user_id uuid not null references auth.users(id) on delete cascade,
+  status public.organization_claim_status not null default 'pending',
+  relationship text not null,
+  role_title text,
+  organization_email text not null,
+  verification_note text not null,
+  review_note text,
+  reviewed_by_user_id uuid references auth.users(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  reviewed_at timestamptz
+);
+
+create unique index spaces_claims_one_open_claim_per_user_idx
+on public.spaces_claims (space_id, claimant_user_id)
+where status in ('pending', 'needs_information');
+
+create unique index initiatives_claims_one_open_claim_per_user_idx
+on public.initiatives_claims (initiative_id, claimant_user_id)
+where status in ('pending', 'needs_information');
+
+create index spaces_claims_status_created_at_idx
+on public.spaces_claims (status, created_at);
+
+create index initiatives_claims_status_created_at_idx
+on public.initiatives_claims (status, created_at);
+
+insert into public.spaces_claims (
+  id, space_id, claimant_user_id, status, relationship, role_title,
+  organization_email, verification_note, review_note, reviewed_by_user_id,
+  created_at, updated_at, reviewed_at
+)
+select
+  claims.id, claims.organization_id, claims.claimant_user_id, claims.status,
+  claims.relationship, claims.role_title, claims.organization_email,
+  claims.verification_note, claims.review_note, claims.reviewed_by_user_id,
+  claims.created_at, claims.updated_at, claims.reviewed_at
+from public.organization_claims claims
+join public.spaces on spaces.id = claims.organization_id
+on conflict (id) do nothing;
+
+insert into public.initiatives_claims (
+  id, initiative_id, claimant_user_id, status, relationship, role_title,
+  organization_email, verification_note, review_note, reviewed_by_user_id,
+  created_at, updated_at, reviewed_at
+)
+select
+  claims.id, claims.organization_id, claims.claimant_user_id, claims.status,
+  claims.relationship, claims.role_title, claims.organization_email,
+  claims.verification_note, claims.review_note, claims.reviewed_by_user_id,
+  claims.created_at, claims.updated_at, claims.reviewed_at
+from public.organization_claims claims
+join public.initiatives on initiatives.id = claims.organization_id
+on conflict (id) do nothing;
+
+alter table public.spaces_claims enable row level security;
+alter table public.initiatives_claims enable row level security;
+
+create policy "spaces_claims_select_own_or_curator"
+on public.spaces_claims
+for select
+to authenticated
+using (
+  claimant_user_id = (select auth.uid())
+  or (select private.has_role('curator'::public.app_role))
+);
+
+create policy "initiatives_claims_select_own_or_curator"
+on public.initiatives_claims
+for select
+to authenticated
+using (
+  claimant_user_id = (select auth.uid())
+  or (select private.has_role('curator'::public.app_role))
+);
+
+create policy "spaces_claims_insert_own"
+on public.spaces_claims
 for insert
 to authenticated
 with check (
@@ -236,27 +699,33 @@ with check (
   and status = 'pending'
   and exists (
     select 1
-    from public.directory_entries
-    where directory_entries.id = organization_claims.organization_id
-      and directory_entries.status = 'approved'
-      and directory_entries.owner_user_id is null
+    from public.spaces
+    where spaces.id = spaces_claims.space_id
+      and spaces.status = 'approved'
+      and spaces.owner_user_id is null
   )
 );
 
-drop policy if exists "saved_organizations_insert_own" on public.saved_organizations;
-create policy "saved_organizations_insert_own"
-on public.saved_organizations
+create policy "initiatives_claims_insert_own"
+on public.initiatives_claims
 for insert
 to authenticated
 with check (
-  user_id = (select auth.uid())
+  claimant_user_id = (select auth.uid())
+  and status = 'pending'
   and exists (
     select 1
-    from public.directory_entries
-    where directory_entries.id = saved_organizations.organization_id
-      and directory_entries.status = 'approved'
+    from public.initiatives
+    where initiatives.id = initiatives_claims.initiative_id
+      and initiatives.status = 'approved'
+      and initiatives.owner_user_id is null
   )
 );
+
+revoke all on table public.spaces_claims from anon, authenticated;
+revoke all on table public.initiatives_claims from anon, authenticated;
+grant select, insert on table public.spaces_claims to authenticated;
+grant select, insert on table public.initiatives_claims to authenticated;
 
 create or replace function private.directory_entry_exists_for_photo(
   entry_id uuid,
@@ -277,20 +746,20 @@ as $$
 $$;
 
 drop trigger if exists org_photos_enforce_limit on public.organization_photos;
-create or replace function private.enforce_org_photo_limit()
+create or replace function private.enforce_space_photo_limit()
 returns trigger
 language plpgsql
 set search_path = ''
 as $$
 begin
   if (
-    select count(*) from public.organization_photos
-    where organization_id = new.organization_id
+    select count(*) from public.spaces_photos
+    where space_id = new.space_id
   ) >= 3 then
     raise exception 'A submission can have at most three photos';
   end if;
 
-  if not (select private.directory_entry_exists_for_photo(new.organization_id, new.submitter_id)) then
+  if not (select private.directory_entry_exists_for_photo(new.space_id, new.submitter_id)) then
     raise exception 'Photos can only be added to an owned pending submission';
   end if;
 
@@ -298,31 +767,93 @@ begin
 end;
 $$;
 
-create trigger org_photos_enforce_limit
-before insert on public.organization_photos
-for each row execute function private.enforce_org_photo_limit();
+create or replace function private.enforce_initiative_photo_limit()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if (
+    select count(*) from public.initiatives_photos
+    where initiative_id = new.initiative_id
+  ) >= 3 then
+    raise exception 'A submission can have at most three photos';
+  end if;
+
+  if not (select private.directory_entry_exists_for_photo(new.initiative_id, new.submitter_id)) then
+    raise exception 'Photos can only be added to an owned pending submission';
+  end if;
+
+  return new;
+end;
+$$;
+
+create trigger spaces_photos_enforce_limit
+before insert on public.spaces_photos
+for each row execute function private.enforce_space_photo_limit();
+
+create trigger initiatives_photos_enforce_limit
+before insert on public.initiatives_photos
+for each row execute function private.enforce_initiative_photo_limit();
 
 revoke all on function private.directory_entry_exists_for_photo(uuid, uuid) from public;
-revoke all on function private.enforce_org_photo_limit() from public;
+revoke all on function private.enforce_space_photo_limit() from public;
+revoke all on function private.enforce_initiative_photo_limit() from public;
+
+create policy "spaces_photos_select_own_or_curator"
+on public.spaces_photos
+for select
+to authenticated
+using (
+  (select auth.uid()) = submitter_id
+  or (select private.has_role('curator'::public.app_role))
+);
+
+create policy "initiatives_photos_select_own_or_curator"
+on public.initiatives_photos
+for select
+to authenticated
+using (
+  (select auth.uid()) = submitter_id
+  or (select private.has_role('curator'::public.app_role))
+);
 
 drop policy if exists "org_photos_insert_own_draft" on public.organization_photos;
-create policy "org_photos_insert_own_draft"
-on public.organization_photos
+create policy "spaces_photos_insert_own_draft"
+on public.spaces_photos
 for insert
 to authenticated
 with check (
   (select auth.uid()) = submitter_id
-  and (select private.directory_entry_exists_for_photo(organization_id, submitter_id))
+  and (select private.directory_entry_exists_for_photo(space_id, submitter_id))
+);
+
+create policy "initiatives_photos_insert_own_draft"
+on public.initiatives_photos
+for insert
+to authenticated
+with check (
+  (select auth.uid()) = submitter_id
+  and (select private.directory_entry_exists_for_photo(initiative_id, submitter_id))
 );
 
 drop policy if exists "org_photos_delete_own_draft" on public.organization_photos;
-create policy "org_photos_delete_own_draft"
-on public.organization_photos
+create policy "spaces_photos_delete_own_draft"
+on public.spaces_photos
 for delete
 to authenticated
 using (
   (select auth.uid()) = submitter_id
-  and (select private.directory_entry_exists_for_photo(organization_id, submitter_id))
+  and (select private.directory_entry_exists_for_photo(space_id, submitter_id))
+);
+
+create policy "initiatives_photos_delete_own_draft"
+on public.initiatives_photos
+for delete
+to authenticated
+using (
+  (select auth.uid()) = submitter_id
+  and (select private.directory_entry_exists_for_photo(initiative_id, submitter_id))
 );
 
 drop policy if exists "org_photo_objects_insert_own_draft" on storage.objects;
@@ -372,21 +903,26 @@ begin
 
   update public.spaces
   set status = 'approved', updated_at = now()
-  where id = entry_id and status = 'pending_review'
-  returning * into result;
+  where id = entry_id and status = 'pending_review';
 
-  if result.id is not null then
+  if found then
+    select * into result
+    from public.directory_entries
+    where id = entry_id;
     return result;
   end if;
 
   update public.initiatives
   set status = 'approved', updated_at = now()
-  where id = entry_id and status = 'pending_review'
-  returning * into result;
+  where id = entry_id and status = 'pending_review';
 
-  if result.id is null then
+  if not found then
     raise exception 'Entry not found or not pending review';
   end if;
+
+  select * into result
+  from public.directory_entries
+  where id = entry_id;
 
   return result;
 end;
@@ -407,21 +943,26 @@ begin
 
   update public.spaces
   set status = 'rejected', updated_at = now()
-  where id = entry_id and status = 'pending_review'
-  returning * into result;
+  where id = entry_id and status = 'pending_review';
 
-  if result.id is not null then
+  if found then
+    select * into result
+    from public.directory_entries
+    where id = entry_id;
     return result;
   end if;
 
   update public.initiatives
   set status = 'rejected', updated_at = now()
-  where id = entry_id and status = 'pending_review'
-  returning * into result;
+  where id = entry_id and status = 'pending_review';
 
-  if result.id is null then
+  if not found then
     raise exception 'Entry not found or not pending review';
   end if;
+
+  select * into result
+  from public.directory_entries
+  where id = entry_id;
 
   return result;
 end;
@@ -460,13 +1001,14 @@ create function public.review_organization_claim(
   decision text,
   reviewer_note text default null
 )
-returns public.organization_claims
+returns jsonb
 language plpgsql
 security definer
 set search_path = ''
 as $$
 declare
-  claim public.organization_claims;
+  reviewed_space_claim public.spaces_claims;
+  reviewed_initiative_claim public.initiatives_claims;
 begin
   if not (select private.has_role('curator'::public.app_role)) then
     raise exception 'Insufficient permissions';
@@ -477,61 +1019,70 @@ begin
   end if;
 
   select *
-  into claim
-  from public.organization_claims
+  into reviewed_space_claim
+  from public.spaces_claims
   where id = claim_id
     and status in ('pending', 'needs_information')
   for update;
 
-  if claim.id is null then
+  if reviewed_space_claim.id is not null then
+    if decision = 'approved' then
+      update public.spaces
+      set owner_user_id = reviewed_space_claim.claimant_user_id
+      where id = reviewed_space_claim.space_id
+        and owner_user_id is null;
+    end if;
+
+    update public.spaces_claims
+    set
+      status = decision::public.organization_claim_status,
+      reviewed_by_user_id = (select auth.uid()),
+      reviewed_at = now(),
+      review_note = reviewer_note
+    where id = reviewed_space_claim.id
+    returning * into reviewed_space_claim;
+
+    return jsonb_build_object(
+      'entry_type', 'space',
+      'id', reviewed_space_claim.id,
+      'entry_id', reviewed_space_claim.space_id,
+      'status', reviewed_space_claim.status
+    );
+  end if;
+
+  select *
+  into reviewed_initiative_claim
+  from public.initiatives_claims
+  where id = claim_id
+    and status in ('pending', 'needs_information')
+  for update;
+
+  if reviewed_initiative_claim.id is null then
     raise exception 'Claim not found or already reviewed';
   end if;
 
   if decision = 'approved' then
-    update public.spaces
-    set owner_user_id = claim.claimant_user_id
-    where id = claim.organization_id
+    update public.initiatives
+    set owner_user_id = reviewed_initiative_claim.claimant_user_id
+    where id = reviewed_initiative_claim.initiative_id
       and owner_user_id is null;
-
-    if not found then
-      update public.initiatives
-      set owner_user_id = claim.claimant_user_id
-      where id = claim.organization_id
-        and owner_user_id is null;
-    end if;
   end if;
 
-  update public.organization_claims
+  update public.initiatives_claims
   set
     status = decision::public.organization_claim_status,
-    reviewed_by = (select auth.uid()),
+    reviewed_by_user_id = (select auth.uid()),
     reviewed_at = now(),
     review_note = reviewer_note
-  where id = claim.id
-  returning * into claim;
+  where id = reviewed_initiative_claim.id
+  returning * into reviewed_initiative_claim;
 
-  insert into public.organization_ownership_events (
-    organization_id,
-    event_type,
-    actor_user_id,
-    subject_user_id,
-    claim_id,
-    note
-  )
-  values (
-    claim.organization_id,
-    case
-      when decision = 'approved' then 'claim_approved'
-      when decision = 'rejected' then 'claim_rejected'
-      else 'claim_needs_information'
-    end,
-    (select auth.uid()),
-    claim.claimant_user_id,
-    claim.id,
-    reviewer_note
+  return jsonb_build_object(
+    'entry_type', 'initiative',
+    'id', reviewed_initiative_claim.id,
+    'entry_id', reviewed_initiative_claim.initiative_id,
+    'status', reviewed_initiative_claim.status
   );
-
-  return claim;
 end;
 $$;
 
@@ -564,13 +1115,10 @@ begin
   end if;
 
   if not found then
-    raise exception 'Organization not found or not owned by current user';
+    raise exception 'Entry not found or not owned by current user';
   end if;
 
-  insert into public.organization_ownership_events (
-    organization_id, event_type, actor_user_id, subject_user_id
-  )
-  values (org_id, 'ownership_relinquished', current_owner, current_owner);
+  return;
 end;
 $$;
 
@@ -616,7 +1164,7 @@ set search_path = ''
 as $$
 begin
   if not (select private.can_update_directory_entry_logo(org_id)) then
-    raise exception 'Not allowed to update organization logo.';
+    raise exception 'Not allowed to update entry logo.';
   end if;
 
   update public.spaces
@@ -647,7 +1195,7 @@ set search_path = ''
 as $$
 begin
   if not (select private.can_update_directory_entry_logo(org_id)) then
-    raise exception 'Not allowed to update organization logo.';
+    raise exception 'Not allowed to update entry logo.';
   end if;
 
   update public.spaces
@@ -677,6 +1225,12 @@ grant execute on function public.set_organization_logo(uuid, text, text, text, b
 revoke all on function public.clear_organization_logo(uuid) from public;
 revoke all on function public.clear_organization_logo(uuid) from anon;
 grant execute on function public.clear_organization_logo(uuid) to authenticated;
+
+drop table if exists public.saved_organizations cascade;
+drop table if exists public.organization_photos cascade;
+drop table if exists public.organization_claims cascade;
+drop table if exists public.organization_ownership_events cascade;
+drop table public.organizations cascade;
 
 comment on table public.spaces is
   'Independent records for local places, hubs, groups, or units discovered primarily as a place or participation point.';
