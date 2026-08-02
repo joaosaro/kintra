@@ -29,7 +29,7 @@ export function NeighborhoodCombobox({
           label: neighborhood,
           value: neighborhood,
         }))}
-        placeholder="Search neighborhoods..."
+        placeholder={t("Search neighborhoods...")}
         removeLabel={(option) => `${t("Remove")} ${option.label}`}
         value={selected}
       />

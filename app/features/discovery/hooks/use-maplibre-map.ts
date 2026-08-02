@@ -204,15 +204,20 @@ export function useMapLibreMap({
   }, [selectedSlug]);
 
   useEffect(() => {
+    if (!isReady) {
+      return;
+    }
+
     if (mapLongitude === undefined || mapLatitude === undefined || !mapRef.current) {
       return;
     }
+
     mapRef.current.flyTo({
       center: [mapLongitude, mapLatitude],
       zoom: mapZoom ?? 13,
       duration: 800,
     });
-  }, [mapLatitude, mapLongitude, mapZoom]);
+  }, [isReady, mapLatitude, mapLongitude, mapZoom]);
 
   return { error, isReady, mapElementRef };
 }
