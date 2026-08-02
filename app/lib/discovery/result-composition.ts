@@ -7,7 +7,9 @@ function getMatchedAreas(organizations: OrganizationSummary[]) {
   return [
     ...new Set(
       organizations
-        .map((organization) => [organization.neighborhood, organization.city].filter(Boolean).join(", "))
+        .map((organization) =>
+          [organization.neighborhood, organization.city].filter(Boolean).join(", "),
+        )
         .filter(Boolean),
     ),
   ].slice(0, 4);
@@ -99,8 +101,10 @@ export function composeDiscoveryResults({
       queryMatchesUmbrella(organization, normalizedQuery),
     );
     const shouldGroup =
-      sortedSiblings.length >= 3 ||
-      ((intent === "umbrella" || intent === "broad_family") && isExplicitUmbrellaMatch);
+      intent !== "local" &&
+      (sortedSiblings.length >= 3 ||
+        intent === "broad_family" ||
+        (intent === "umbrella" && isExplicitUmbrellaMatch));
 
     if (!shouldGroup) {
       continue;
