@@ -1,6 +1,6 @@
-import { getCityRegionKey } from "~/lib/organizations/cities";
 import { listOrganizations } from "~/lib/organizations/organizations";
 
+import { organizationMatchesLocationFilter } from "./location-filtering";
 import { composeDiscoveryResults, getInitialDiscoveryFocus } from "./result-composition";
 import { matchesDiscoveryQuery } from "./search-intent";
 
@@ -8,26 +8,8 @@ import type { DiscoveryFilters, DiscoveryPayload } from "./types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { OrganizationSummary } from "~/lib/organizations/types";
 
-function organizationMatchesLocation(organization: OrganizationSummary, filters: DiscoveryFilters) {
-  const { locationFilter } = filters;
-
-  if (locationFilter.type === "region") {
-    return getCityRegionKey(organization.city) === locationFilter.region;
-  }
-
-  if (organization.city !== locationFilter.city) {
-    return false;
-  }
-
-  if (locationFilter.type === "neighborhood") {
-    return organization.neighborhood === locationFilter.neighborhood;
-  }
-
-  return true;
-}
-
 function organizationMatchesFilters(organization: OrganizationSummary, filters: DiscoveryFilters) {
-  if (!organizationMatchesLocation(organization, filters)) {
+  if (!organizationMatchesLocationFilter(organization, filters.locationFilter)) {
     return false;
   }
 
@@ -83,6 +65,7 @@ export async function loadDiscovery(
     organizationMatchesFilters(organization, filters),
   );
   const { intent, results } = composeDiscoveryResults({
+    locationFilter: filters.locationFilter,
     organizations: filteredOrganizations,
     query: filters.query,
   });

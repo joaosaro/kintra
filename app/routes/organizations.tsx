@@ -1,8 +1,8 @@
 import { data } from "react-router";
 
-import { defaultLocationFilter } from "~/features/discovery/components/discovery-filtering";
 import { DiscoveryShell } from "~/features/discovery/components/discovery-shell";
 import { loadDiscovery } from "~/lib/discovery/discovery.server";
+import { defaultLocationFilter } from "~/lib/discovery/location-filtering";
 import { normalizeLocale, translate } from "~/lib/i18n";
 import { listSavedOrganizationSlugs } from "~/lib/saved/saved.server";
 import { createSupabaseServerClient } from "~/lib/supabase.server";

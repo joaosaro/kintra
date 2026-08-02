@@ -1,10 +1,9 @@
+import { organizationMatchesLocationFilter } from "~/lib/discovery/location-filtering";
 import { matchesDiscoveryQuery } from "~/lib/discovery/search-intent";
 import {
   cities,
   getCity,
-  getCityRegionKey,
   getLocationRegion,
-  lisbonMetropolitanArea,
   locationRegions,
 } from "~/lib/organizations/cities";
 
@@ -17,11 +16,6 @@ import type {
 } from "~/lib/organizations/types";
 
 const locationFilterStorageKey = "kintra.discovery.locationFilter.v2";
-
-export const defaultLocationFilter: LocationFilter = {
-  type: "region",
-  region: lisbonMetropolitanArea,
-};
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -118,19 +112,7 @@ export function organizationMatchesLocation(
   organization: OrganizationSummary,
   locationFilter: LocationFilter,
 ) {
-  if (locationFilter.type === "region") {
-    return getCityRegionKey(organization.city) === locationFilter.region;
-  }
-
-  if (organization.city !== locationFilter.city) {
-    return false;
-  }
-
-  if (locationFilter.type !== "neighborhood") {
-    return true;
-  }
-
-  return organization.neighborhood === locationFilter.neighborhood;
+  return organizationMatchesLocationFilter(organization, locationFilter);
 }
 
 export function getLocationScopeKey(locationFilter: LocationFilter) {

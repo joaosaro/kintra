@@ -1,7 +1,8 @@
+import { organizationMatchesLocationFilter } from "./location-filtering";
 import { classifyDiscoverySearchIntent, normalizedDiscoveryText } from "./search-intent";
 
 import type { DiscoveryMapFocus, DiscoveryResultItem, DiscoverySearchIntent } from "./types";
-import type { OrganizationSummary } from "~/lib/organizations/types";
+import type { LocationFilter, OrganizationSummary } from "~/lib/organizations/types";
 
 function getMatchedAreas(organizations: OrganizationSummary[]) {
   return [
@@ -66,20 +67,27 @@ function getRankBucket(item: DiscoveryResultItem, intent: DiscoverySearchIntent)
 }
 
 export function composeDiscoveryResults({
+  locationFilter,
   organizations,
   query,
 }: {
+  locationFilter?: LocationFilter;
   organizations: OrganizationSummary[];
   query: string;
 }) {
   const normalizedQuery = normalizedDiscoveryText(query);
-  const intent = classifyDiscoverySearchIntent(query, organizations);
+  const scopedOrganizations = locationFilter
+    ? organizations.filter((organization) =>
+        organizationMatchesLocationFilter(organization, locationFilter),
+      )
+    : organizations;
+  const intent = classifyDiscoverySearchIntent(query, scopedOrganizations);
   const grouped = new Map<string, OrganizationSummary[]>();
   const groupedSlugs = new Set<string>();
   const groupedUmbrellaIds = new Set<string>();
   const results: DiscoveryResultItem[] = [];
 
-  for (const organization of organizations) {
+  for (const organization of scopedOrganizations) {
     if (!organization.umbrella) {
       continue;
     }
@@ -125,7 +133,7 @@ export function composeDiscoveryResults({
     });
   }
 
-  for (const organization of organizations) {
+  for (const organization of scopedOrganizations) {
     if (groupedSlugs.has(organization.slug)) {
       continue;
     }

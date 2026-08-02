@@ -260,8 +260,8 @@ export function DiscoveryShell({
   }, [category, locationFilter, organizationLegalForm, organizationType, organizations, query]);
 
   const { results } = useMemo(
-    () => composeDiscoveryResults({ organizations: filtered, query }),
-    [filtered, query],
+    () => composeDiscoveryResults({ locationFilter, organizations: filtered, query }),
+    [filtered, locationFilter, query],
   );
   const normalizedQuery = query.trim().toLowerCase();
   const isInitiativeMode = organizationType === "initiative";
