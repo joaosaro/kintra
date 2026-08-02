@@ -11,7 +11,8 @@ import type {
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { PublicPositionStatus, ReligiousAffiliationStatus } from "~/lib/organizations/types";
 
-// Submissions are stored in the organizations table (merged schema).
+// Submissions are stored on the concrete spaces/initiatives tables and read
+// through directory_entries when the workflow does not care about the kind.
 const submissionFields = `
   id,
   submitter_id,
@@ -107,7 +108,9 @@ function isMissingSubmissionColumn(error: unknown) {
 function isDuplicateSlug(error: SubmissionDatabaseError | null) {
   return (
     error?.code === "23505" &&
-    (error.message.includes("organizations_slug_key") || error.message.includes("slug"))
+    (error.message.includes("spaces_slug_key") ||
+      error.message.includes("initiatives_slug_key") ||
+      error.message.includes("slug"))
   );
 }
 
@@ -153,6 +156,30 @@ function organizationTypeFromRow(row: DatabaseRow): SubmissionRecord["organizati
   return row.organization_type === "space" || row.organization_type === "initiative"
     ? row.organization_type
     : "initiative";
+}
+
+function tableForOrganizationType(type: SubmissionRecord["organizationType"]) {
+  return type === "space" ? "spaces" : "initiatives";
+}
+
+function submissionTypeForWrite(
+  values: SubmissionFormValues,
+): SubmissionRecord["organizationType"] {
+  return values.organizationType === "space" ? "space" : "initiative";
+}
+
+async function getEntryTableById(supabase: SupabaseClient, id: string) {
+  const { data, error } = await supabase
+    .from("directory_entries")
+    .select("id, organization_type")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error || !data) {
+    return null;
+  }
+
+  return tableForOrganizationType(organizationTypeFromRow(data as DatabaseRow));
 }
 
 function mapSubmission(row: DatabaseRow): SubmissionRecord {
@@ -231,7 +258,7 @@ function toProfileDatabaseValues(values: SubmissionFormValues) {
 function toOrganizationDatabaseValues(values: SubmissionFormValues) {
   return {
     ...toProfileDatabaseValues(values),
-    organization_type: values.organizationType,
+    organization_type: submissionTypeForWrite(values),
   };
 }
 
@@ -250,7 +277,7 @@ export async function listSubmissions(supabase: SupabaseClient, userId: string) 
 
   {
     const result = await supabase
-      .from("organizations")
+      .from("directory_entries")
       .select(submissionFields)
       .eq("submitter_id", userId)
       .order("updated_at", { ascending: false });
@@ -260,7 +287,7 @@ export async function listSubmissions(supabase: SupabaseClient, userId: string) 
 
   if (error && isMissingSubmissionColumn(error)) {
     const fallback = await supabase
-      .from("organizations")
+      .from("directory_entries")
       .select(legacySubmissionFields)
       .eq("submitter_id", userId)
       .order("updated_at", { ascending: false });
@@ -281,7 +308,7 @@ export async function getSubmission(supabase: SupabaseClient, userId: string, id
 
   {
     const result = await supabase
-      .from("organizations")
+      .from("directory_entries")
       .select(submissionFields)
       .eq("id", id)
       .eq("submitter_id", userId)
@@ -292,7 +319,7 @@ export async function getSubmission(supabase: SupabaseClient, userId: string, id
 
   if (error && isMissingSubmissionColumn(error)) {
     const fallback = await supabase
-      .from("organizations")
+      .from("directory_entries")
       .select(legacySubmissionFields)
       .eq("id", id)
       .eq("submitter_id", userId)
@@ -317,6 +344,7 @@ export async function createSubmission(
     ...submissionPayload(values),
     submitter_id: userId,
   };
+  const table = tableForOrganizationType(submissionTypeForWrite(values));
   const maxSlugAttempts = 3;
 
   for (let attempt = 0; attempt < maxSlugAttempts; attempt += 1) {
@@ -324,17 +352,13 @@ export async function createSubmission(
       ...basePayload,
       slug: placeholderSlug(values.name, attempt),
     };
-    const result = await supabase
-      .from("organizations")
-      .insert(payload)
-      .select(submissionFields)
-      .single();
+    const result = await supabase.from(table).insert(payload).select(submissionFields).single();
     let data = (result.data ?? null) as DatabaseRow | null;
     let error = result.error as SubmissionDatabaseError | null;
 
     if (error && isMissingSubmissionColumn(error)) {
       const fallback = await supabase
-        .from("organizations")
+        .from(table)
         .insert(withoutNewerColumns(payload))
         .select(legacySubmissionFields)
         .single();
@@ -362,6 +386,7 @@ export async function createAnonymousSubmission(
     ...submissionPayload(values, crypto.randomUUID()),
     submitter_id: null,
   };
+  const table = tableForOrganizationType(submissionTypeForWrite(values));
   const maxSlugAttempts = 3;
 
   for (let attempt = 0; attempt < maxSlugAttempts; attempt += 1) {
@@ -369,7 +394,7 @@ export async function createAnonymousSubmission(
       ...basePayload,
       slug: placeholderSlug(values.name, attempt),
     };
-    const { error } = await supabase.from("organizations").insert(payload);
+    const { error } = await supabase.from(table).insert(payload);
 
     if (!error) {
       return;
@@ -390,12 +415,54 @@ export async function updateSubmission(
   values: SubmissionFormValues,
 ) {
   const payload = toDatabaseValues(values);
+  const current = await getSubmission(supabase, userId, id);
+
+  if (!current) {
+    return null;
+  }
+
+  const currentTable = tableForOrganizationType(current.organizationType);
+  const targetTable = tableForOrganizationType(submissionTypeForWrite(values));
+
+  if (currentTable !== targetTable) {
+    const insertPayload = {
+      ...payload,
+      id,
+      slug: current.slug,
+      status: current.status,
+      submitted_at: current.submittedAt,
+      submitter_id: userId,
+    };
+    const insertResult = await supabase
+      .from(targetTable)
+      .insert(insertPayload)
+      .select(submissionFields)
+      .single();
+
+    if (insertResult.error) {
+      throw new Error("Unable to update submission.");
+    }
+
+    const deleteResult = await supabase
+      .from(currentTable)
+      .delete()
+      .eq("id", id)
+      .eq("submitter_id", userId)
+      .eq("status", "pending_review");
+
+    if (deleteResult.error) {
+      throw new Error("Unable to update submission.");
+    }
+
+    return mapSubmission(insertResult.data as DatabaseRow);
+  }
+
   let data: DatabaseRow | null = null;
   let error: { message: string } | null = null;
 
   {
     const result = await supabase
-      .from("organizations")
+      .from(currentTable)
       .update(payload)
       .eq("id", id)
       .eq("submitter_id", userId)
@@ -409,7 +476,7 @@ export async function updateSubmission(
   if (error && isMissingSubmissionColumn(error)) {
     const legacyPayload = withoutNewerColumns(payload);
     const fallback = await supabase
-      .from("organizations")
+      .from(currentTable)
       .update(legacyPayload)
       .eq("id", id)
       .eq("submitter_id", userId)
@@ -437,7 +504,7 @@ export async function getCuratorSubmission(supabase: SupabaseClient, id: string)
 
   {
     const result = await supabase
-      .from("organizations")
+      .from("directory_entries")
       .select(submissionFields)
       .eq("id", id)
       .in("status", ["pending_review", "approved"])
@@ -448,7 +515,7 @@ export async function getCuratorSubmission(supabase: SupabaseClient, id: string)
 
   if (error && isMissingSubmissionColumn(error)) {
     const fallback = await supabase
-      .from("organizations")
+      .from("directory_entries")
       .select(legacySubmissionFields)
       .eq("id", id)
       .in("status", ["pending_review", "approved"])
@@ -485,12 +552,18 @@ export async function updateCuratorOrganization(
     religious_affiliation_status: religiousAffiliationStatus,
     religious_affiliation_text: religiousAffiliationText,
   };
+  const table = await getEntryTableById(supabase, id);
+
+  if (!table) {
+    return null;
+  }
+
   let data: DatabaseRow | null = null;
   let error: { message: string } | null = null;
 
   {
     const result = await supabase
-      .from("organizations")
+      .from(table)
       .update(payload)
       .eq("id", id)
       .in("status", ["pending_review", "approved"])
@@ -503,7 +576,7 @@ export async function updateCuratorOrganization(
   if (error && isMissingSubmissionColumn(error)) {
     const legacyPayload = withoutNewerColumns(payload);
     const fallback = await supabase
-      .from("organizations")
+      .from(table)
       .update(legacyPayload)
       .eq("id", id)
       .in("status", ["pending_review", "approved"])
@@ -530,8 +603,14 @@ export async function updateOwnedOrganization(
   values: SubmissionFormValues,
 ) {
   const payload = toProfileDatabaseValues(values);
+  const table = await getEntryTableById(supabase, id);
+
+  if (!table) {
+    return null;
+  }
+
   const { data, error } = await supabase
-    .from("organizations")
+    .from(table)
     .update(payload)
     .eq("id", id)
     .eq("status", "approved")
@@ -551,7 +630,7 @@ export async function getApprovedOrganizationBySlug(supabase: SupabaseClient, sl
 
   {
     const result = await supabase
-      .from("organizations")
+      .from("directory_entries")
       .select(submissionFields)
       .eq("slug", slug)
       .eq("status", "approved")
@@ -562,7 +641,7 @@ export async function getApprovedOrganizationBySlug(supabase: SupabaseClient, sl
 
   if (error && isMissingSubmissionColumn(error)) {
     const fallback = await supabase
-      .from("organizations")
+      .from("directory_entries")
       .select(legacySubmissionFields)
       .eq("slug", slug)
       .eq("status", "approved")
@@ -595,8 +674,14 @@ export async function deleteSubmission(supabase: SupabaseClient, userId: string,
     }
   }
 
+  const table = await getEntryTableById(supabase, id);
+
+  if (!table) {
+    return;
+  }
+
   const { error } = await supabase
-    .from("organizations")
+    .from(table)
     .delete()
     .eq("id", id)
     .eq("submitter_id", userId)
