@@ -20,11 +20,13 @@ import {
   organizationTypeLabels,
   profileSections,
   publicPositionStatusLabels,
+  religiousAffiliationStatusLabels,
   supportText,
   type ProfileSectionId,
 } from "./organization-profile-data";
 import * as styles from "./organization-profile.css";
 import { PublicPositionEditor } from "./public-position-editor";
+import { ReligiousAffiliationEditor } from "./religious-affiliation-editor";
 import { SupportEditor } from "./support-editor";
 
 import type { OrganizationDetail } from "~/lib/organizations/types";
@@ -499,6 +501,24 @@ export function OrganizationProfile({
                   ) : null}
                   {organization.publicPositionText ? (
                     <p className={styles.body}>{organization.publicPositionText}</p>
+                  ) : null}
+                </div>
+              ) : null}
+              {organization.religiousAffiliationStatus || isCurator ? (
+                <div className={styles.publicPosition}>
+                  <div className={styles.sectionHeader}>
+                    <h3 className={styles.subheading}>
+                      {t("Religious affiliation disclosure")}
+                    </h3>
+                    {isCurator ? <ReligiousAffiliationEditor organization={organization} /> : null}
+                  </div>
+                  {organization.religiousAffiliationStatus ? (
+                    <p className={styles.body}>
+                      {t(religiousAffiliationStatusLabels[organization.religiousAffiliationStatus])}
+                    </p>
+                  ) : null}
+                  {organization.religiousAffiliationText ? (
+                    <p className={styles.body}>{organization.religiousAffiliationText}</p>
                   ) : null}
                 </div>
               ) : null}

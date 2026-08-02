@@ -118,6 +118,28 @@ Product rules:
 - Public profiles show the disclosure only when one has been provided and may
   include neutral explanatory text.
 
+## Religious Affiliation Disclosure
+
+Kintrae includes curator-managed religious affiliation disclosure. This
+describes whether an organization is non-religious, faith-based, or officially
+affiliated with a religious tradition or institution.
+
+Meaning:
+
+- `non_religious`: the organization has no public religious affiliation
+- `faith_based`: the organization is informed by a religious tradition or
+  faith-based community, but no official affiliation has been verified
+- `official_affiliation`: the organization has publicly stated or documented an
+  official religious affiliation
+
+Product rules:
+
+- The disclosure is curator-managed.
+- The classification is optional.
+- Submission authors do not set it.
+- Public profiles show the disclosure only when one has been provided and may
+  include neutral explanatory text.
+
 ## Trust and Safety Rules
 
 - Do not expose more location precision than the selected visibility level

@@ -9,7 +9,7 @@ import type {
   SubmissionStatus,
 } from "./types";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { PublicPositionStatus } from "~/lib/organizations/types";
+import type { PublicPositionStatus, ReligiousAffiliationStatus } from "~/lib/organizations/types";
 
 // Submissions are stored in the organizations table (merged schema).
 const submissionFields = `
@@ -39,6 +39,8 @@ const submissionFields = `
   supporting_note,
   public_position_status,
   public_position_text,
+  religious_affiliation_status,
+  religious_affiliation_text,
   logo_object_path,
   logo_original_name,
   logo_mime_type,
@@ -89,13 +91,16 @@ type SubmissionDatabaseError = {
   message: string;
 };
 
-function isMissingEntranceCriteriaColumn(error: unknown) {
+function isMissingSubmissionColumn(error: unknown) {
   return (
     typeof error === "object" &&
     error !== null &&
     "message" in error &&
     typeof error.message === "string" &&
-    (error.message.includes("entrance_criteria") || error.message.includes("owner_user_id"))
+    (error.message.includes("entrance_criteria") ||
+      error.message.includes("owner_user_id") ||
+      error.message.includes("religious_affiliation_status") ||
+      error.message.includes("religious_affiliation_text"))
   );
 }
 
@@ -115,7 +120,11 @@ function placeholderSlug(name: string, attempt: number) {
 function withoutNewerColumns<T extends Record<string, unknown>>(payload: T) {
   const legacyPayload = { ...payload };
 
-  for (const key of ["entrance_criteria"]) {
+  for (const key of [
+    "entrance_criteria",
+    "religious_affiliation_status",
+    "religious_affiliation_text",
+  ]) {
     delete legacyPayload[key];
   }
 
@@ -179,6 +188,11 @@ function mapSubmission(row: DatabaseRow): SubmissionRecord {
     supportingNote: row.supporting_note ? String(row.supporting_note) : null,
     publicPositionStatus: (row.public_position_status as PublicPositionStatus | null) ?? null,
     publicPositionText: row.public_position_text ? String(row.public_position_text) : null,
+    religiousAffiliationStatus:
+      (row.religious_affiliation_status as ReligiousAffiliationStatus | null) ?? null,
+    religiousAffiliationText: row.religious_affiliation_text
+      ? String(row.religious_affiliation_text)
+      : null,
     updatedAt: String(row.updated_at),
     websiteUrl: String(row.website_url ?? ""),
   };
@@ -244,7 +258,7 @@ export async function listSubmissions(supabase: SupabaseClient, userId: string) 
     error = result.error;
   }
 
-  if (error && isMissingEntranceCriteriaColumn(error)) {
+  if (error && isMissingSubmissionColumn(error)) {
     const fallback = await supabase
       .from("organizations")
       .select(legacySubmissionFields)
@@ -276,7 +290,7 @@ export async function getSubmission(supabase: SupabaseClient, userId: string, id
     error = result.error;
   }
 
-  if (error && isMissingEntranceCriteriaColumn(error)) {
+  if (error && isMissingSubmissionColumn(error)) {
     const fallback = await supabase
       .from("organizations")
       .select(legacySubmissionFields)
@@ -318,7 +332,7 @@ export async function createSubmission(
     let data = (result.data ?? null) as DatabaseRow | null;
     let error = result.error as SubmissionDatabaseError | null;
 
-    if (error && isMissingEntranceCriteriaColumn(error)) {
+    if (error && isMissingSubmissionColumn(error)) {
       const fallback = await supabase
         .from("organizations")
         .insert(withoutNewerColumns(payload))
@@ -392,7 +406,7 @@ export async function updateSubmission(
     error = result.error;
   }
 
-  if (error && isMissingEntranceCriteriaColumn(error)) {
+  if (error && isMissingSubmissionColumn(error)) {
     const legacyPayload = withoutNewerColumns(payload);
     const fallback = await supabase
       .from("organizations")
@@ -432,7 +446,7 @@ export async function getCuratorSubmission(supabase: SupabaseClient, id: string)
     error = result.error;
   }
 
-  if (error && isMissingEntranceCriteriaColumn(error)) {
+  if (error && isMissingSubmissionColumn(error)) {
     const fallback = await supabase
       .from("organizations")
       .select(legacySubmissionFields)
@@ -458,6 +472,8 @@ export async function updateCuratorOrganization(
   acronym: string | null,
   publicPositionStatus: PublicPositionStatus | null,
   publicPositionText: string | null,
+  religiousAffiliationStatus: ReligiousAffiliationStatus | null,
+  religiousAffiliationText: string | null,
   { includeSubmissionFields = true }: { includeSubmissionFields?: boolean } = {},
 ) {
   const payload = {
@@ -466,6 +482,8 @@ export async function updateCuratorOrganization(
     acronym: acronym || null,
     public_position_status: publicPositionStatus,
     public_position_text: publicPositionText,
+    religious_affiliation_status: religiousAffiliationStatus,
+    religious_affiliation_text: religiousAffiliationText,
   };
   let data: DatabaseRow | null = null;
   let error: { message: string } | null = null;
@@ -482,7 +500,7 @@ export async function updateCuratorOrganization(
     error = result.error;
   }
 
-  if (error && isMissingEntranceCriteriaColumn(error)) {
+  if (error && isMissingSubmissionColumn(error)) {
     const legacyPayload = withoutNewerColumns(payload);
     const fallback = await supabase
       .from("organizations")
@@ -542,7 +560,7 @@ export async function getApprovedOrganizationBySlug(supabase: SupabaseClient, sl
     error = result.error;
   }
 
-  if (error && isMissingEntranceCriteriaColumn(error)) {
+  if (error && isMissingSubmissionColumn(error)) {
     const fallback = await supabase
       .from("organizations")
       .select(legacySubmissionFields)

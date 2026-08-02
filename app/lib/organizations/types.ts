@@ -56,6 +56,14 @@ export const publicPositionStatuses = [
 
 export type PublicPositionStatus = (typeof publicPositionStatuses)[number];
 
+export const religiousAffiliationStatuses = [
+  "non_religious",
+  "faith_based",
+  "official_affiliation",
+] as const;
+
+export type ReligiousAffiliationStatus = (typeof religiousAffiliationStatuses)[number];
+
 export const organizationLegalForms = ["association", "cooperative", "informal"] as const;
 
 export type OrganizationLegalForm = (typeof organizationLegalForms)[number];
@@ -114,6 +122,8 @@ export type OrganizationDetail = OrganizationSummary & {
   quote: string;
   publicPositionStatus: PublicPositionStatus | null;
   publicPositionText: string | null;
+  religiousAffiliationStatus: ReligiousAffiliationStatus | null;
+  religiousAffiliationText: string | null;
   activities: Array<{
     id: string;
     dateLabel: string;

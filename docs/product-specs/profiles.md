@@ -72,6 +72,12 @@ Profiles may show a political alignment disclosure when a curator has provided
 a classification and explanation. This information is optional,
 curator-managed, and not set by ordinary contributors.
 
+## Religious Affiliation Disclosure Display
+
+Profiles may show a religious affiliation disclosure when a curator has
+provided a classification and explanation. This information is optional,
+curator-managed, and not set by ordinary contributors.
+
 ## Product Boundaries
 
 - Profiles should answer "what is this?" and "how do I engage?" quickly.

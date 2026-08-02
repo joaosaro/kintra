@@ -139,6 +139,7 @@ const pt = {
   "Edit joining info": "Editar adesão",
   "Edit political alignment": "Editar alinhamento político",
   "Edit public position": "Editar posição pública",
+  "Edit religious affiliation": "Editar afiliação religiosa",
   "Edit submission": "Editar contribuição",
   "Edit submission - Kintrae": "Editar contribuição - Kintrae",
   Education: "Educação",
@@ -238,6 +239,7 @@ const pt = {
   "No local spaces linked yet.": "Ainda não há espaços locais associados.",
   "No stated public position": "Sem posição pública declarada",
   "Neutral across major political alignments": "Neutro entre os principais alinhamentos políticos",
+  "No religious affiliation": "Sem afiliação religiosa",
   "No submissions yet": "Ainda sem contribuições",
   "Not added": "Não adicionado",
   "Not specified": "Não especificado",
@@ -512,6 +514,7 @@ const pt = {
   "About sections": "Secções sobre",
   "Open FAQ": "Abrir FAQ",
   "Official alignment": "Alinhamento oficial",
+  "Official religious affiliation": "Afiliação religiosa oficial",
   "Open a local profile for address, contact, joining details, and ownership.":
     "Abre um perfil local para morada, contacto, detalhes de participação e propriedade.",
   "Questions and criteria": "Perguntas e critérios",
@@ -519,6 +522,9 @@ const pt = {
     "Lê a FAQ para perceber como a Kintrae distingue espaços de iniciativas e que tipos de grupos cabem na plataforma.",
   "Explain the reasoning for this classification. Include public evidence, dates, and links where available. If the alignment is inferred, make clear it is not an official position.":
     "Explica o raciocínio desta classificação. Inclui evidência pública, datas e links quando existirem. Se o alinhamento for inferido, deixa claro que não é uma posição oficial.",
+  "Explain the reasoning for this religious affiliation classification. Include public evidence, dates, and links where available. If the affiliation is inferred, make clear it is not an official position.":
+    "Explica o raciocínio desta classificação de afiliação religiosa. Inclui evidência pública, datas e links quando existirem. Se a afiliação for inferida, deixa claro que não é uma posição oficial.",
+  "Religious affiliation disclosure": "Divulgação de afiliação religiosa",
   "Set to 'has stated public position' only when there is explicit public evidence or organization-provided text.":
     "Define como 'tem posição pública declarada' apenas quando exista evidência pública explícita ou texto fornecido pela organização.",
   "Summarize in neutral editorial language. Do not assign left/right or partisan labels unless the organization uses them itself.":

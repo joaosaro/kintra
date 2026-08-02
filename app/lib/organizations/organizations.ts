@@ -8,6 +8,7 @@ import type {
   OrganizationSummary,
   OrganizationType,
   PublicPositionStatus,
+  ReligiousAffiliationStatus,
 } from "./types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
@@ -83,6 +84,8 @@ const detailFields = `
   quote,
   public_position_status,
   public_position_text,
+  religious_affiliation_status,
+  religious_affiliation_text,
   logo_object_path,
   activities,
   support_options,
@@ -174,6 +177,8 @@ function isMissingOrganizationColumns(error: unknown) {
     message.includes("organization_legal_form") ||
     message.includes("entrance_criteria") ||
     message.includes("location_visibility") ||
+    message.includes("religious_affiliation_status") ||
+    message.includes("religious_affiliation_text") ||
     message.includes("owner_user_id")
   );
 }
@@ -282,6 +287,11 @@ function mapDetail(
     quote: String(row.quote ?? ""),
     publicPositionStatus: (row.public_position_status as PublicPositionStatus | null) ?? null,
     publicPositionText: row.public_position_text ? String(row.public_position_text) : null,
+    religiousAffiliationStatus:
+      (row.religious_affiliation_status as ReligiousAffiliationStatus | null) ?? null,
+    religiousAffiliationText: row.religious_affiliation_text
+      ? String(row.religious_affiliation_text)
+      : null,
     activities: (row.activities as OrganizationDetail["activities"]) ?? [],
     supportOptions: (row.support_options as OrganizationDetail["supportOptions"]) ?? [],
     recommendations: (row.recommendations as OrganizationDetail["recommendations"]) ?? [],

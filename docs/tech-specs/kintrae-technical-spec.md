@@ -176,16 +176,24 @@ Canonical organization identity and content:
   default. Curator-only field.
 - `public_position_text` — nullable explanation text for the selected political
   alignment disclosure level. Curator-only field.
+- `religious_affiliation_status` — `religious_affiliation_status` enum:
+  `non_religious`, `faith_based`, `official_affiliation`. Nullable with no
+  default. Curator-only field.
+- `religious_affiliation_text` — nullable explanation text for the selected
+  religious affiliation disclosure level. Curator-only field.
 - Created and updated timestamps
 
 An organization is independent of a city because it may have a presence in
 multiple cities.
 
-`public_position_status` and `public_position_text` are curator-managed.
-Submitters cannot set them via the submission form. General organizational
-values must not be treated as political alignment unless tied to a political
-issue, party, candidate, policy, or campaign. Internal moderation notes about
-political sensitivity must not be exposed through public API queries.
+`public_position_status`, `public_position_text`,
+`religious_affiliation_status`, and `religious_affiliation_text` are
+curator-managed. Submitters cannot set them via the submission form. General
+organizational values must not be treated as political alignment unless tied to
+a political issue, party, candidate, policy, or campaign. Religious labels must
+be based on public organization identity or documented affiliation rather than
+curator inference alone. Internal moderation notes about political or religious
+sensitivity must not be exposed through public API queries.
 
 ### Organization City Presences
 

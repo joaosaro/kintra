@@ -10,7 +10,7 @@ import {
 
 import type { SubmissionFormValues } from "./types";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { PublicPositionStatus } from "~/lib/organizations/types";
+import type { PublicPositionStatus, ReligiousAffiliationStatus } from "~/lib/organizations/types";
 
 export {
   getApprovedOrganizationBySlug,
@@ -71,6 +71,8 @@ export async function listPendingSubmissions(supabase: SupabaseClient) {
         supporting_note,
         public_position_status,
         public_position_text,
+        religious_affiliation_status,
+        religious_affiliation_text,
         logo_object_path,
         logo_original_name,
         logo_mime_type,
@@ -119,6 +121,10 @@ export async function listPendingSubmissions(supabase: SupabaseClient) {
     ownerUserId: row.owner_user_id ? String(row.owner_user_id) : null,
     publicPositionStatus: row.public_position_status ?? null,
     publicPositionText: row.public_position_text ? String(row.public_position_text) : null,
+    religiousAffiliationStatus: row.religious_affiliation_status ?? null,
+    religiousAffiliationText: row.religious_affiliation_text
+      ? String(row.religious_affiliation_text)
+      : null,
     slug: row.slug ? String(row.slug) : null,
     sourceUrl: row.source_url ? String(row.source_url) : null,
     status: row.status,
@@ -189,6 +195,8 @@ export async function saveCuratorOrganizationEdits({
   id,
   publicPositionStatus,
   publicPositionText,
+  religiousAffiliationStatus,
+  religiousAffiliationText,
   slug,
   supabase,
   values,
@@ -198,6 +206,8 @@ export async function saveCuratorOrganizationEdits({
   id: string;
   publicPositionStatus: PublicPositionStatus | null;
   publicPositionText: string | null;
+  religiousAffiliationStatus: ReligiousAffiliationStatus | null;
+  religiousAffiliationText: string | null;
   slug: string | null;
   supabase: SupabaseClient;
   values: SubmissionFormValues;
@@ -210,6 +220,8 @@ export async function saveCuratorOrganizationEdits({
     acronym,
     publicPositionStatus,
     publicPositionText,
+    religiousAffiliationStatus,
+    religiousAffiliationText,
     {
       includeSubmissionFields: formData.get("scope") !== "profile",
     },

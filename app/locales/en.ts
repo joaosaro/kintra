@@ -135,6 +135,7 @@ const en = {
   "Edit joining info": "Edit joining info",
   "Edit political alignment": "Edit political alignment",
   "Edit public position": "Edit public position",
+  "Edit religious affiliation": "Edit religious affiliation",
   "Edit submission": "Edit submission",
   "Edit submission - Kintrae": "Edit submission - Kintrae",
   Education: "Education",
@@ -234,6 +235,7 @@ const en = {
   "No local spaces linked yet.": "No local spaces linked yet.",
   "No stated public position": "No stated public position",
   "Neutral across major political alignments": "Neutral across major political alignments",
+  "No religious affiliation": "No religious affiliation",
   "No submissions yet": "No submissions yet",
   "Not added": "Not added",
   "Not specified": "Not specified",
@@ -504,6 +506,7 @@ const en = {
   "About sections": "About sections",
   "Open FAQ": "Open FAQ",
   "Official alignment": "Official alignment",
+  "Official religious affiliation": "Official religious affiliation",
   "Open a local profile for address, contact, joining details, and ownership.":
     "Open a local profile for address, contact, joining details, and ownership.",
   "Questions and criteria": "Questions and criteria",
@@ -511,6 +514,9 @@ const en = {
     "Read the FAQ for how Kintrae distinguishes spaces from initiatives and what kinds of groups fit the platform.",
   "Explain the reasoning for this classification. Include public evidence, dates, and links where available. If the alignment is inferred, make clear it is not an official position.":
     "Explain the reasoning for this classification. Include public evidence, dates, and links where available. If the alignment is inferred, make clear it is not an official position.",
+  "Explain the reasoning for this religious affiliation classification. Include public evidence, dates, and links where available. If the affiliation is inferred, make clear it is not an official position.":
+    "Explain the reasoning for this religious affiliation classification. Include public evidence, dates, and links where available. If the affiliation is inferred, make clear it is not an official position.",
+  "Religious affiliation disclosure": "Religious affiliation disclosure",
   "Set to 'has stated public position' only when there is explicit public evidence or organization-provided text.":
     "Set to 'has stated public position' only when there is explicit public evidence or organization-provided text.",
   "Summarize in neutral editorial language. Do not assign left/right or partisan labels unless the organization uses them itself.":

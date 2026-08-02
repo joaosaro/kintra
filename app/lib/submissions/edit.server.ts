@@ -1,4 +1,4 @@
-import { publicPositionStatuses } from "~/lib/organizations/types";
+import { publicPositionStatuses, religiousAffiliationStatuses } from "~/lib/organizations/types";
 
 import { getLogoFile, getOrderedPhotoUpload } from "./files";
 import {
@@ -17,7 +17,7 @@ import {
 import { submissionFormFromFormData, validateSubmission } from "./validation";
 
 import type { SupabaseClient, User } from "@supabase/supabase-js";
-import type { PublicPositionStatus } from "~/lib/organizations/types";
+import type { PublicPositionStatus, ReligiousAffiliationStatus } from "~/lib/organizations/types";
 
 function parsePublicPosition(formData: FormData) {
   const rawStatus = String(formData.get("publicPositionStatus") ?? "");
@@ -30,6 +30,19 @@ function parsePublicPosition(formData: FormData) {
   return {
     publicPositionStatus,
     publicPositionText: String(formData.get("publicPositionText") ?? "").trim() || null,
+  };
+}
+
+function parseReligiousAffiliation(formData: FormData) {
+  const rawStatus = String(formData.get("religiousAffiliationStatus") ?? "");
+  const religiousAffiliationStatus: ReligiousAffiliationStatus | null =
+    religiousAffiliationStatuses.includes(rawStatus as ReligiousAffiliationStatus)
+      ? (rawStatus as ReligiousAffiliationStatus)
+      : null;
+
+  return {
+    religiousAffiliationStatus,
+    religiousAffiliationText: String(formData.get("religiousAffiliationText") ?? "").trim() || null,
   };
 }
 
@@ -109,6 +122,8 @@ export async function saveOrganizationEditState({
       .toLowerCase() || null;
   const acronym = String(formData.get("acronym") ?? "").trim() || null;
   const { publicPositionStatus, publicPositionText } = parsePublicPosition(formData);
+  const { religiousAffiliationStatus, religiousAffiliationText } =
+    parseReligiousAffiliation(formData);
   const updated = state.curatorAccess
     ? await saveCuratorOrganizationEdits({
         acronym,
@@ -116,6 +131,8 @@ export async function saveOrganizationEditState({
         id: state.submission.id,
         publicPositionStatus,
         publicPositionText,
+        religiousAffiliationStatus,
+        religiousAffiliationText,
         slug: slugValue,
         supabase,
         values,
@@ -227,12 +244,16 @@ export async function saveCuratorSubmissionEditState({
       .toLowerCase() || null;
   const acronym = String(formData.get("acronym") ?? "").trim() || null;
   const { publicPositionStatus, publicPositionText } = parsePublicPosition(formData);
+  const { religiousAffiliationStatus, religiousAffiliationText } =
+    parseReligiousAffiliation(formData);
   const submission = await saveCuratorOrganizationEdits({
     acronym,
     formData,
     id,
     publicPositionStatus,
     publicPositionText,
+    religiousAffiliationStatus,
+    religiousAffiliationText,
     slug,
     supabase,
     values,

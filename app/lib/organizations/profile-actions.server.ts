@@ -1,5 +1,5 @@
 import { isCurator } from "~/lib/auth/require-curator.server";
-import { publicPositionStatuses } from "~/lib/organizations/types";
+import { publicPositionStatuses, religiousAffiliationStatuses } from "~/lib/organizations/types";
 import { saveOrganization, unsaveOrganization } from "~/lib/saved/saved.server";
 import {
   getApprovedOrganizationBySlug,
@@ -10,7 +10,7 @@ import { submissionFormFromFormData } from "~/lib/submissions/validation";
 
 import { getOrganizationBySlug, updateOrganizationProfileContent } from "./organizations";
 
-import type { OrganizationDetail, PublicPositionStatus } from "./types";
+import type { OrganizationDetail, PublicPositionStatus, ReligiousAffiliationStatus } from "./types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { SubmissionRecord } from "~/lib/submissions/types";
 
@@ -157,6 +157,30 @@ function parsePublicPosition(
   return { publicPositionStatus, publicPositionText };
 }
 
+function parseReligiousAffiliation(
+  formData: FormData,
+  submission: SubmissionRecord,
+): {
+  religiousAffiliationStatus: ReligiousAffiliationStatus | null;
+  religiousAffiliationText: string | null;
+} {
+  const rawStatus = String(
+    formData.get("religiousAffiliationStatus") ?? submission.religiousAffiliationStatus,
+  );
+  const religiousAffiliationStatus: ReligiousAffiliationStatus | null =
+    religiousAffiliationStatuses.includes(rawStatus as ReligiousAffiliationStatus)
+      ? (rawStatus as ReligiousAffiliationStatus)
+      : rawStatus === ""
+        ? null
+        : submission.religiousAffiliationStatus;
+
+  const religiousAffiliationText = formData.has("religiousAffiliationText")
+    ? String(formData.get("religiousAffiliationText") ?? "").trim() || null
+    : submission.religiousAffiliationText;
+
+  return { religiousAffiliationStatus, religiousAffiliationText };
+}
+
 export async function handleOrganizationProfileAction({
   formData,
   slug,
@@ -204,7 +228,10 @@ export async function handleOrganizationProfileAction({
     return { kind: "forbidden" };
   }
 
-  if (intent === "edit:public-position" && !curatorAccess) {
+  if (
+    (intent === "edit:public-position" || intent === "edit:religious-affiliation") &&
+    !curatorAccess
+  ) {
     return { kind: "forbidden" };
   }
 
@@ -227,6 +254,10 @@ export async function handleOrganizationProfileAction({
 
   const values = submissionFormFromFormData(submissionFormDataWithUpdates(submission, formData));
   const { publicPositionStatus, publicPositionText } = parsePublicPosition(formData, submission);
+  const { religiousAffiliationStatus, religiousAffiliationText } = parseReligiousAffiliation(
+    formData,
+    submission,
+  );
 
   const updated = curatorAccess
     ? await updateCuratorOrganization(
@@ -237,6 +268,8 @@ export async function handleOrganizationProfileAction({
         submission.acronym,
         publicPositionStatus,
         publicPositionText,
+        religiousAffiliationStatus,
+        religiousAffiliationText,
         { includeSubmissionFields: false },
       )
     : await updateOwnedOrganization(supabase, submission.id, values);

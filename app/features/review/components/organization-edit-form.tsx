@@ -14,9 +14,11 @@ import {
   organizationLegalForms,
   organizationTypes,
   publicPositionStatuses,
+  religiousAffiliationStatuses,
   type OrganizationLegalForm,
   type OrganizationType,
   type PublicPositionStatus,
+  type ReligiousAffiliationStatus,
 } from "~/lib/organizations/types";
 
 import { AddressAutocomplete } from "./address-autocomplete";
@@ -47,6 +49,12 @@ const publicPositionStatusLabels: Record<PublicPositionStatus, TKey> = {
   neutral: "Neutral across major political alignments",
   unofficial_tendency: "Unofficial tendency",
   official_alignment: "Official alignment",
+};
+
+const religiousAffiliationStatusLabels: Record<ReligiousAffiliationStatus, TKey> = {
+  non_religious: "No religious affiliation",
+  faith_based: "Faith-based",
+  official_affiliation: "Official religious affiliation",
 };
 
 export function OrganizationEditForm({
@@ -365,6 +373,38 @@ export function OrganizationEditForm({
                     defaultValue={submission.publicPositionText ?? ""}
                     placeholder={t(
                       "Explain the reasoning for this classification. Include public evidence, dates, and links where available. If the alignment is inferred, make clear it is not an official position.",
+                    )}
+                  />
+                </Field>
+              </div>
+            </section>
+          ) : null}
+
+          {/* Religious affiliation */}
+          {canEditModeration ? (
+            <section className={styles.section}>
+              <h2 className={styles.sectionTitle}>{t("Religious affiliation disclosure")}</h2>
+              <div className={styles.fields}>
+                <Field label={t("Religious affiliation disclosure")} hint={t("Optional")}>
+                  <Select
+                    name="religiousAffiliationStatus"
+                    defaultValue={submission.religiousAffiliationStatus ?? ""}
+                  >
+                    <option value="">{t("Not specified")}</option>
+                    {religiousAffiliationStatuses.map((v) => (
+                      <option key={v} value={v}>
+                        {t(religiousAffiliationStatusLabels[v])}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+                <Field label={t("Explanation")} hint={t("Optional")}>
+                  <TextArea
+                    name="religiousAffiliationText"
+                    rows={4}
+                    defaultValue={submission.religiousAffiliationText ?? ""}
+                    placeholder={t(
+                      "Explain the reasoning for this religious affiliation classification. Include public evidence, dates, and links where available. If the affiliation is inferred, make clear it is not an official position.",
                     )}
                   />
                 </Field>
