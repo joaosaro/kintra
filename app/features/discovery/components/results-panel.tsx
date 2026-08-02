@@ -32,6 +32,7 @@ type OrganizationResultItem =
 
 function getResultItems(organizations: OrganizationSummary[]): OrganizationResultItem[] {
   const grouped = new Map<string, OrganizationSummary[]>();
+  const groupedUmbrellaIds = new Set<string>();
   const groupedSlugs = new Set<string>();
   const resultItems: OrganizationResultItem[] = [];
 
@@ -59,6 +60,7 @@ function getResultItems(organizations: OrganizationSummary[]): OrganizationResul
     for (const organization of siblings) {
       groupedSlugs.add(organization.slug);
     }
+    groupedUmbrellaIds.add(siblings[0].umbrella!.id);
 
     resultItems.push({
       type: "umbrella",
@@ -69,6 +71,10 @@ function getResultItems(organizations: OrganizationSummary[]): OrganizationResul
 
   for (const organization of organizations) {
     if (groupedSlugs.has(organization.slug)) {
+      continue;
+    }
+
+    if (organization.isUmbrella && groupedUmbrellaIds.has(organization.id)) {
       continue;
     }
 

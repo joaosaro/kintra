@@ -20,11 +20,13 @@ import {
   organizationTypeLabels,
   profileSections,
   publicPositionStatusLabels,
+  religiousAffiliationStatusLabels,
   supportText,
   type ProfileSectionId,
 } from "./organization-profile-data";
 import * as styles from "./organization-profile.css";
 import { PublicPositionEditor } from "./public-position-editor";
+import { ReligiousAffiliationEditor } from "./religious-affiliation-editor";
 import { SupportEditor } from "./support-editor";
 
 import type { OrganizationDetail } from "~/lib/organizations/types";
@@ -319,7 +321,7 @@ export function OrganizationProfile({
               <span key={item}>{item}</span>
             ))}
           </div>
-          {isUmbrella && organization.childSpaces.length > 0 ? (
+          {isUmbrella ? (
             <section className={styles.childSpacesPanel} aria-label={t("Local spaces")}>
               <div>
                 <h2>{t("Local spaces")}</h2>
@@ -358,6 +360,9 @@ export function OrganizationProfile({
                   );
                 })}
               </div>
+              {organization.childSpaces.length === 0 ? (
+                <p className={styles.body}>{t("No local spaces linked yet.")}</p>
+              ) : null}
             </section>
           ) : null}
           <div className={styles.actions}>
@@ -414,216 +419,238 @@ export function OrganizationProfile({
             </div>
           )}
         </section>
-        <div className={styles.profileContent}>
-          <nav className={styles.tabs} aria-label={t("Profile sections")}>
-            {profileSections.map((section) => (
-              <a
-                aria-current={activeSection === section.id ? "location" : undefined}
-                href={`#${section.id}`}
-                key={section.id}
-                onClick={(event) => handleSectionClick(event, section.id)}
-              >
-                <span>
-                  {section.id === "map" && isUmbrella
-                    ? t("Local spaces")
-                    : section.id === "map" && isInitiative
-                      ? t("Area")
-                      : t(section.label)}
-                </span>
-              </a>
-            ))}
-          </nav>
-          <div className={styles.sections}>
-            <section className={styles.section} id="about">
-              <div className={styles.sectionHeader}>
-                <h2 className={styles.heading}>{t("About")}</h2>
-                {canEditProfile ? <AboutEditor organization={organization} /> : null}
-              </div>
-              <p className={styles.body}>{organization.description} </p>
-              <div className={styles.tags}>
-                {organization.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
-              <div className={styles.infoSection}>
+        {!isUmbrella ? (
+          <div className={styles.profileContent}>
+            <nav className={styles.tabs} aria-label={t("Profile sections")}>
+              {profileSections.map((section) => (
+                <a
+                  aria-current={activeSection === section.id ? "location" : undefined}
+                  href={`#${section.id}`}
+                  key={section.id}
+                  onClick={(event) => handleSectionClick(event, section.id)}
+                >
+                  <span>
+                    {section.id === "map" && isUmbrella
+                      ? t("Local spaces")
+                      : section.id === "map" && isInitiative
+                        ? t("Area")
+                        : t(section.label)}
+                  </span>
+                </a>
+              ))}
+            </nav>
+            <div className={styles.sections}>
+              <section className={styles.section} id="about">
                 <div className={styles.sectionHeader}>
-                  <h3 className={styles.subheading}>{t("Practical information")}</h3>
+                  <h2 className={styles.heading}>{t("About")}</h2>
+                  {canEditProfile ? <AboutEditor organization={organization} /> : null}
                 </div>
-                <div className={styles.info}>
-                  {organization.organizationLegalForm ? (
-                    <Info icon="users" title={t("Legal form")}>
-                      {t(organizationLegalFormLabels[organization.organizationLegalForm])}
-                    </Info>
-                  ) : null}
-                  <Info icon="target" title={t("Entity type")}>
-                    {t(organizationTypeLabels[organization.organizationType])}
-                  </Info>
-                  {isInitiative ? (
-                    <Info icon="world" title={t("Area of activity")}>
-                      {areaLabel}
-                    </Info>
-                  ) : null}
-                  {organization.entranceCriteria ? (
-                    <Info icon="users" title={t("Entrance criteria")}>
-                      {organization.entranceCriteria}
-                    </Info>
-                  ) : null}
-                  <Info icon="world" title={t("Website")}>
-                    <a href={organization.websiteUrl}>
-                      {organization.websiteUrl.replace("https://", "")}
-                    </a>
-                  </Info>
-                  <Info icon="mail" title={t("Email")}>
-                    {organization.email}
-                  </Info>
-                  <Info icon="phone" title={t("Phone")}>
-                    {organization.phone}
-                  </Info>
+                <p className={styles.body}>{organization.description} </p>
+                <div className={styles.tags}>
+                  {organization.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
                 </div>
-                {canEditProfile ? (
-                  <div className={styles.inlineContactEdit}>
-                    <ContactEditor organization={organization} />
-                  </div>
-                ) : null}
-              </div>
-              {organization.publicPositionStatus || isCurator ? (
-                <div className={styles.publicPosition}>
+                <div className={styles.infoSection}>
                   <div className={styles.sectionHeader}>
-                    <h3 className={styles.subheading}>{t("Political alignment disclosure")}</h3>
-                    {isCurator ? <PublicPositionEditor organization={organization} /> : null}
+                    <h3 className={styles.subheading}>{t("Practical information")}</h3>
                   </div>
-                  {organization.publicPositionStatus ? (
-                    <p className={styles.body}>
-                      {t(publicPositionStatusLabels[organization.publicPositionStatus])}
-                    </p>
-                  ) : null}
-                  {organization.publicPositionText ? (
-                    <p className={styles.body}>{organization.publicPositionText}</p>
+                  <div className={styles.info}>
+                    {organization.organizationLegalForm ? (
+                      <Info icon="users" title={t("Legal form")}>
+                        {t(organizationLegalFormLabels[organization.organizationLegalForm])}
+                      </Info>
+                    ) : null}
+                    <Info icon="target" title={t("Entity type")}>
+                      {t(organizationTypeLabels[organization.organizationType])}
+                    </Info>
+                    {isInitiative ? (
+                      <Info icon="world" title={t("Area of activity")}>
+                        {areaLabel}
+                      </Info>
+                    ) : null}
+                    {organization.entranceCriteria ? (
+                      <Info icon="users" title={t("Entrance criteria")}>
+                        {organization.entranceCriteria}
+                      </Info>
+                    ) : null}
+                    <Info icon="world" title={t("Website")}>
+                      <a href={organization.websiteUrl}>
+                        {organization.websiteUrl.replace("https://", "")}
+                      </a>
+                    </Info>
+                    <Info icon="mail" title={t("Email")}>
+                      {organization.email}
+                    </Info>
+                    <Info icon="phone" title={t("Phone")}>
+                      {organization.phone}
+                    </Info>
+                  </div>
+                  {canEditProfile ? (
+                    <div className={styles.inlineContactEdit}>
+                      <ContactEditor organization={organization} />
+                    </div>
                   ) : null}
                 </div>
-              ) : null}
-            </section>
-            <section className={styles.section} id="activities">
-              <div className={styles.sectionHeader}>
-                <h2 className={styles.heading}>{t("Featured activities")}</h2>
-                {canEditProfile ? <ActivitiesEditor organization={organization} /> : null}
-              </div>
-              {activitiesText ? (
-                <p className={styles.textBlock}>{activitiesText}</p>
-              ) : (
-                <p className={styles.body}>No activities shared on Kintrae yet.</p>
-              )}
-            </section>
-            <section className={styles.section} id="support">
-              <div className={styles.sectionHeader}>
-                <h2 className={styles.heading}>{t("How to join")}</h2>
-                {canEditProfile ? <SupportEditor organization={organization} /> : null}
-              </div>
-              {helpText ? <p className={styles.textBlock}>{helpText}</p> : null}
-            </section>
-            <section className={styles.section} id="map">
-              <div className={styles.sectionHeader}>
-                <h2 className={styles.heading}>
-                  {isUmbrella ? t("Local spaces") : isInitiative ? t("Area") : t("Map")}
-                </h2>
-                {canEditProfile ? (
-                  <LocationEditor locationEdit={locationEdit} organization={organization} />
+                {organization.publicPositionStatus || isCurator ? (
+                  <div className={styles.publicPosition}>
+                    <div className={styles.sectionHeader}>
+                      <h3 className={styles.subheading}>{t("Political alignment disclosure")}</h3>
+                      {isCurator ? <PublicPositionEditor organization={organization} /> : null}
+                    </div>
+                    {organization.publicPositionStatus ? (
+                      <p className={styles.body}>
+                        {t(publicPositionStatusLabels[organization.publicPositionStatus])}
+                      </p>
+                    ) : null}
+                    {organization.publicPositionText ? (
+                      <p className={styles.body}>{organization.publicPositionText}</p>
+                    ) : null}
+                  </div>
                 ) : null}
-              </div>
-              {isUmbrella ? (
-                organization.childSpaces.length > 0 ? (
+                {organization.religiousAffiliationStatus || isCurator ? (
+                  <div className={styles.publicPosition}>
+                    <div className={styles.sectionHeader}>
+                      <h3 className={styles.subheading}>{t("Religious affiliation disclosure")}</h3>
+                      {isCurator ? (
+                        <ReligiousAffiliationEditor organization={organization} />
+                      ) : null}
+                    </div>
+                    {organization.religiousAffiliationStatus ? (
+                      <p className={styles.body}>
+                        {t(
+                          religiousAffiliationStatusLabels[organization.religiousAffiliationStatus],
+                        )}
+                      </p>
+                    ) : null}
+                    {organization.religiousAffiliationText ? (
+                      <p className={styles.body}>{organization.religiousAffiliationText}</p>
+                    ) : null}
+                  </div>
+                ) : null}
+              </section>
+              <section className={styles.section} id="activities">
+                <div className={styles.sectionHeader}>
+                  <h2 className={styles.heading}>{t("Featured activities")}</h2>
+                  {canEditProfile ? <ActivitiesEditor organization={organization} /> : null}
+                </div>
+                {activitiesText ? (
+                  <p className={styles.textBlock}>{activitiesText}</p>
+                ) : (
+                  <p className={styles.body}>No activities shared on Kintrae yet.</p>
+                )}
+              </section>
+              <section className={styles.section} id="support">
+                <div className={styles.sectionHeader}>
+                  <h2 className={styles.heading}>{t("How to join")}</h2>
+                  {canEditProfile ? <SupportEditor organization={organization} /> : null}
+                </div>
+                {helpText ? <p className={styles.textBlock}>{helpText}</p> : null}
+              </section>
+              <section className={styles.section} id="map">
+                <div className={styles.sectionHeader}>
+                  <h2 className={styles.heading}>
+                    {isUmbrella ? t("Local spaces") : isInitiative ? t("Area") : t("Map")}
+                  </h2>
+                  {canEditProfile ? (
+                    <LocationEditor locationEdit={locationEdit} organization={organization} />
+                  ) : null}
+                </div>
+                {isUmbrella ? (
+                  organization.childSpaces.length > 0 ? (
+                    <>
+                      <div className={styles.mapAddress}>
+                        <Icon name="map-pin" />
+                        <p>{t("Known local spaces under this umbrella.")}</p>
+                      </div>
+                      <div className={styles.mapSection}>
+                        <DiscoveryMap
+                          compact
+                          organizations={mapOrganizations}
+                          selectedOrganization={firstMappableOrganization}
+                          onSelect={() => undefined}
+                          mapCenter={
+                            firstMappableOrganization?.location
+                              ? [
+                                  firstMappableOrganization.location.longitude,
+                                  firstMappableOrganization.location.latitude,
+                                ]
+                              : undefined
+                          }
+                          mapZoom={12}
+                        />
+                      </div>
+                    </>
+                  ) : (
+                    <p className={styles.body}>{t("No local spaces linked yet.")}</p>
+                  )
+                ) : isInitiative ? (
+                  <div className={styles.areaPanel}>
+                    <div>
+                      <span className={styles.areaIcon}>
+                        <Icon name="world" />
+                      </span>
+                      <h3>{t("Area of activity")}</h3>
+                      <p>
+                        {t(
+                          "This initiative is not primarily discovered as a place to visit. Use its area, topic, and participation details to decide whether it is relevant.",
+                        )}
+                      </p>
+                    </div>
+                    <dl>
+                      <div>
+                        <dt>{t("Area")}</dt>
+                        <dd>{areaLabel}</dd>
+                      </div>
+                      <div>
+                        <dt>{t("Participation path")}</dt>
+                        <dd>
+                          {organization.entranceCriteria ??
+                            t("Check the joining information and contact the organizers.")}
+                        </dd>
+                      </div>
+                      {organization.location ? (
+                        <div>
+                          <dt>{t("Reference point")}</dt>
+                          <dd>
+                            {[organization.address, organization.postalCode]
+                              .filter(Boolean)
+                              .join(", ")}
+                          </dd>
+                        </div>
+                      ) : null}
+                    </dl>
+                  </div>
+                ) : (
                   <>
                     <div className={styles.mapAddress}>
                       <Icon name="map-pin" />
-                      <p>{t("Known local spaces under this umbrella.")}</p>
+                      <p>
+                        {organization.address}
+                        <br />
+                        {organization.postalCode}
+                      </p>
                     </div>
                     <div className={styles.mapSection}>
                       <DiscoveryMap
                         compact
                         organizations={mapOrganizations}
-                        selectedOrganization={firstMappableOrganization}
+                        selectedOrganization={organization}
                         onSelect={() => undefined}
                         mapCenter={
-                          firstMappableOrganization?.location
-                            ? [
-                                firstMappableOrganization.location.longitude,
-                                firstMappableOrganization.location.latitude,
-                              ]
+                          organization.location
+                            ? [organization.location.longitude, organization.location.latitude]
                             : undefined
                         }
-                        mapZoom={12}
+                        mapZoom={15}
                       />
                     </div>
                   </>
-                ) : (
-                  <p className={styles.body}>{t("No local spaces linked yet.")}</p>
-                )
-              ) : isInitiative ? (
-                <div className={styles.areaPanel}>
-                  <div>
-                    <span className={styles.areaIcon}>
-                      <Icon name="world" />
-                    </span>
-                    <h3>{t("Area of activity")}</h3>
-                    <p>
-                      {t(
-                        "This initiative is not primarily discovered as a place to visit. Use its area, topic, and participation details to decide whether it is relevant.",
-                      )}
-                    </p>
-                  </div>
-                  <dl>
-                    <div>
-                      <dt>{t("Area")}</dt>
-                      <dd>{areaLabel}</dd>
-                    </div>
-                    <div>
-                      <dt>{t("Participation path")}</dt>
-                      <dd>
-                        {organization.entranceCriteria ??
-                          t("Check the joining information and contact the organizers.")}
-                      </dd>
-                    </div>
-                    {organization.location ? (
-                      <div>
-                        <dt>{t("Reference point")}</dt>
-                        <dd>
-                          {[organization.address, organization.postalCode]
-                            .filter(Boolean)
-                            .join(", ")}
-                        </dd>
-                      </div>
-                    ) : null}
-                  </dl>
-                </div>
-              ) : (
-                <>
-                  <div className={styles.mapAddress}>
-                    <Icon name="map-pin" />
-                    <p>
-                      {organization.address}
-                      <br />
-                      {organization.postalCode}
-                    </p>
-                  </div>
-                  <div className={styles.mapSection}>
-                    <DiscoveryMap
-                      compact
-                      organizations={mapOrganizations}
-                      selectedOrganization={organization}
-                      onSelect={() => undefined}
-                      mapCenter={
-                        organization.location
-                          ? [organization.location.longitude, organization.location.latitude]
-                          : undefined
-                      }
-                      mapZoom={15}
-                    />
-                  </div>
-                </>
-              )}
-            </section>
+                )}
+              </section>
+            </div>
           </div>
-        </div>
+        ) : null}
       </div>
     </main>
   );

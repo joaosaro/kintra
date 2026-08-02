@@ -45,6 +45,8 @@ export const organizationTestFixtures: OrganizationDetail[] = [
       "We believe fair, accessible, and sustainable food can transform people, communities, and places.",
     publicPositionStatus: null,
     publicPositionText: null,
+    religiousAffiliationStatus: null,
+    religiousAffiliationText: null,
     activities: [
       {
         id: "community-brunch",
@@ -142,6 +144,8 @@ export const organizationTestFixtures: OrganizationDetail[] = [
     quote: "Culture grows stronger when it stays close to the neighborhood.",
     publicPositionStatus: null,
     publicPositionText: null,
+    religiousAffiliationStatus: null,
+    religiousAffiliationText: null,
     activities: [],
     supportOptions: [],
     recommendations: [],
@@ -178,6 +182,8 @@ export const organizationTestFixtures: OrganizationDetail[] = [
     quote: "The city becomes fairer when it moves slowly and locally.",
     publicPositionStatus: null,
     publicPositionText: null,
+    religiousAffiliationStatus: null,
+    religiousAffiliationText: null,
     activities: [],
     supportOptions: [],
     recommendations: [],

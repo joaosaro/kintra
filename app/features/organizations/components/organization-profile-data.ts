@@ -17,6 +17,12 @@ export const publicPositionStatusLabels = {
   official_alignment: "Official alignment",
 } as const;
 
+export const religiousAffiliationStatusLabels = {
+  non_religious: "No religious affiliation",
+  faith_based: "Faith-based",
+  official_affiliation: "Official religious affiliation",
+} as const;
+
 export const profileSections = [
   { id: "about", label: "About" },
   { id: "activities", label: "Activities" },
@@ -31,6 +37,7 @@ export type InlineEditIntent =
   | "edit:location"
   | "edit:contact"
   | "edit:public-position"
+  | "edit:religious-affiliation"
   | "edit:support";
 
 export const profileTextareaMaxLength = 1000;

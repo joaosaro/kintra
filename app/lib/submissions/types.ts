@@ -3,6 +3,7 @@ import type {
   OrganizationLegalForm,
   OrganizationType,
   PublicPositionStatus,
+  ReligiousAffiliationStatus,
 } from "~/lib/organizations/types";
 
 export const submissionStatuses = ["pending_review", "approved", "rejected", "archived"] as const;
@@ -43,6 +44,8 @@ export type SubmissionRecord = Omit<SubmissionFormValues, "organizationType"> & 
   ownerUserId: string | null;
   publicPositionStatus: PublicPositionStatus | null;
   publicPositionText: string | null;
+  religiousAffiliationStatus: ReligiousAffiliationStatus | null;
+  religiousAffiliationText: string | null;
   slug: string | null;
   status: SubmissionStatus;
   submittedAt: string | null;
