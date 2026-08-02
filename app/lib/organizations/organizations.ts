@@ -124,7 +124,9 @@ function isMissingOrganizationColumns(error: unknown) {
       error.message.includes("umbrella_organization_id") ||
       error.message.includes("umbrella_relationship_label") ||
       error.message.includes("umbrella_sort_order") ||
-      error.message.includes("umbrella_aliases"))
+      error.message.includes("umbrella_aliases") ||
+      error.message.includes("organizations_umbrella_organization_id_fkey") ||
+      (error.message.includes("relationship") && error.message.includes("schema cache")))
   );
 }
 
