@@ -18,7 +18,7 @@ const compatibleSummaryFields = `
   name,
   acronym,
   organization_legal_form,
-  organization_type,
+  entry_type,
   primary_category,
   categories,
   neighborhood,
@@ -33,7 +33,8 @@ const compatibleSummaryFields = `
 const summaryFields = `
   ${compatibleSummaryFields},
   is_umbrella,
-  umbrella_organization_id,
+  umbrella_space_id,
+  umbrella_initiative_id,
   umbrella_relationship_label,
   umbrella_sort_order,
   umbrella_aliases
@@ -42,7 +43,8 @@ const summaryFields = `
 const summaryFieldsWithoutUmbrellaJoin = `
   ${compatibleSummaryFields},
   is_umbrella,
-  umbrella_organization_id,
+  umbrella_space_id,
+  umbrella_initiative_id,
   umbrella_relationship_label,
   umbrella_sort_order,
   umbrella_aliases
@@ -158,11 +160,11 @@ function isMissingUmbrellaColumns(error: unknown) {
 
   return (
     message.includes("is_umbrella") ||
-    message.includes("umbrella_organization_id") ||
+    message.includes("umbrella_initiative_id") ||
     message.includes("umbrella_relationship_label") ||
     message.includes("umbrella_sort_order") ||
     message.includes("umbrella_aliases") ||
-    message.includes("organizations_umbrella_organization_id_fkey") ||
+    message.includes("organizations_umbrella_initiative_id_fkey") ||
     (message.includes("relationship") && message.includes("schema cache"))
   );
 }
@@ -171,7 +173,7 @@ function isMissingUmbrellaRelationship(error: unknown) {
   const message = getErrorMessage(error);
 
   return (
-    message.includes("organizations_umbrella_organization_id_fkey") ||
+    message.includes("organizations_umbrella_initiative_id_fkey") ||
     (message.includes("relationship") && message.includes("schema cache"))
   );
 }
@@ -180,7 +182,7 @@ function isMissingOrganizationColumns(error: unknown) {
   const message = getErrorMessage(error);
 
   return (
-    message.includes("organization_type") ||
+    message.includes("entry_type") ||
     message.includes("organization_legal_form") ||
     message.includes("entrance_criteria") ||
     message.includes("location_visibility") ||
@@ -191,8 +193,8 @@ function isMissingOrganizationColumns(error: unknown) {
 }
 
 function organizationTypeFromRow(row: DatabaseRow): OrganizationType {
-  return row.organization_type === "space" || row.organization_type === "initiative"
-    ? row.organization_type
+  return row.entry_type === "space" || row.entry_type === "initiative"
+    ? row.entry_type
     : "initiative";
 }
 
@@ -206,7 +208,7 @@ async function findEntryTable(
 ): Promise<"spaces" | "initiatives" | null> {
   const { data, error } = await supabase
     .from("directory_entries")
-    .select("id, organization_type")
+    .select("id, entry_type")
     .eq("id", id)
     .maybeSingle();
 
@@ -397,9 +399,10 @@ async function attachUmbrellaRows(supabase: SupabaseClient, rows: DatabaseRow[])
   const umbrellaIds = [
     ...new Set(
       rows
-        .map((row) =>
-          row.umbrella_organization_id == null ? null : String(row.umbrella_organization_id),
-        )
+        .flatMap((row) => [
+          row.umbrella_space_id == null ? null : String(row.umbrella_space_id),
+          row.umbrella_initiative_id == null ? null : String(row.umbrella_initiative_id),
+        ])
         .filter((id): id is string => Boolean(id)),
     ),
   ];
@@ -438,7 +441,11 @@ async function attachUmbrellaRows(supabase: SupabaseClient, rows: DatabaseRow[])
 
   return rows.map((row) => {
     const umbrellaId =
-      row.umbrella_organization_id == null ? null : String(row.umbrella_organization_id);
+      row.umbrella_space_id == null
+        ? row.umbrella_initiative_id == null
+          ? null
+          : String(row.umbrella_initiative_id)
+        : String(row.umbrella_space_id);
 
     if (!umbrellaId) {
       return row;
@@ -469,7 +476,7 @@ export async function listOrganizations(
   }
 
   if (filters.organizationType && filters.organizationType !== "all") {
-    query = query.eq("organization_type", filters.organizationType);
+    query = query.eq("entry_type", filters.organizationType);
   }
 
   const search = filters.query?.trim();
@@ -508,7 +515,7 @@ export async function listOrganizations(
     }
 
     if (filters.organizationType && filters.organizationType !== "all") {
-      noJoinQuery = noJoinQuery.eq("organization_type", filters.organizationType);
+      noJoinQuery = noJoinQuery.eq("entry_type", filters.organizationType);
     }
 
     if (search) {
@@ -548,7 +555,7 @@ export async function listOrganizations(
     }
 
     if (filters.organizationType && filters.organizationType !== "all") {
-      compatibleQuery = compatibleQuery.eq("organization_type", filters.organizationType);
+      compatibleQuery = compatibleQuery.eq("entry_type", filters.organizationType);
     }
 
     if (search) {
@@ -602,10 +609,19 @@ export async function listOrganizations(
 }
 
 async function getOrganizationHeroImageUrls(supabase: SupabaseClient, organizationId: string) {
+  const entryTable = await findEntryTable(supabase, organizationId);
+
+  if (!entryTable) {
+    return [];
+  }
+
+  const photoTable = entryTable === "spaces" ? "spaces_photos" : "initiatives_photos";
+  const photoColumn = entryTable === "spaces" ? "space_id" : "initiative_id";
+
   const { data, error } = await supabase
-    .from("organization_photos")
+    .from(photoTable)
     .select("object_path")
-    .eq("organization_id", organizationId)
+    .eq(photoColumn, organizationId)
     .order("sort_order")
     .limit(2);
 
@@ -715,7 +731,7 @@ export async function getOrganizationBySlug(
     .from("directory_entries")
     .select(summaryFields)
     .eq("status", "approved")
-    .eq("umbrella_organization_id", organizationId)
+    .or(`umbrella_space_id.eq.${organizationId},umbrella_initiative_id.eq.${organizationId}`)
     .order("umbrella_sort_order")
     .order("name");
 

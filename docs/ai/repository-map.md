@@ -45,7 +45,9 @@ Important route families:
 - Submissions are represented by records in `spaces` or `initiatives`; status
   drives the lifecycle. Shared discovery reads use the read-only
   `directory_entries` union.
-- Organization photos are stored in `organization_photos` and object storage.
+- Saved entries, claims, and uploaded media metadata are split into `spaces_*`
+  and `initiatives_*` tables. Uploaded media objects still live in the shared
+  object storage bucket.
 - RLS is the database security boundary. UI checks are never sufficient.
 
 Every server loader/action that creates a Supabase server client must return or

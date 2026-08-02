@@ -5,7 +5,8 @@ import type { OrganizationSummary, CategoryKey } from "~/lib/organizations/types
 
 type SavedRow = {
   saved_at: string;
-  organization_id: string;
+  entry_id: string;
+  entry_type: "space" | "initiative";
 };
 
 type SavedOrganizationRow = {
@@ -14,7 +15,7 @@ type SavedOrganizationRow = {
   name: string;
   acronym: string | null;
   organization_legal_form: string | null;
-  organization_type: string;
+  entry_type: string;
   primary_category: string;
   categories: string[];
   neighborhood: string;
@@ -24,6 +25,32 @@ type SavedOrganizationRow = {
   latitude: number | null;
   longitude: number | null;
 };
+
+async function getEntryType(
+  supabase: SupabaseClient,
+  organizationId: string,
+): Promise<"space" | "initiative" | null> {
+  const { data, error } = await supabase
+    .from("directory_entries")
+    .select("id, entry_type")
+    .eq("id", organizationId)
+    .eq("status", "approved")
+    .maybeSingle();
+
+  if (error || !data) {
+    return null;
+  }
+
+  return data.entry_type === "space" || data.entry_type === "initiative" ? data.entry_type : null;
+}
+
+function savedTableForEntryType(type: "space" | "initiative") {
+  return type === "space" ? "spaces_saved" : "initiatives_saved";
+}
+
+function savedIdColumnForEntryType(type: "space" | "initiative") {
+  return type === "space" ? "space_id" : "initiative_id";
+}
 
 function mapSavedRow(
   row: SavedOrganizationRow,
@@ -50,9 +77,7 @@ function mapSavedRow(
     organizationLegalForm:
       row.organization_legal_form as OrganizationSummary["organizationLegalForm"],
     organizationType:
-      row.organization_type === "space" || row.organization_type === "initiative"
-        ? row.organization_type
-        : "initiative",
+      row.entry_type === "space" || row.entry_type === "initiative" ? row.entry_type : "initiative",
     primaryCategory: row.primary_category as CategoryKey,
     categories: row.categories ?? [],
     neighborhood: row.neighborhood ?? "",
@@ -70,11 +95,17 @@ export async function isOrganizationSaved(
   userId: string,
   organizationId: string,
 ): Promise<boolean> {
+  const entryType = await getEntryType(supabase, organizationId);
+
+  if (!entryType) {
+    return false;
+  }
+
   const { data } = await supabase
-    .from("saved_organizations")
-    .select("organization_id")
+    .from(savedTableForEntryType(entryType))
+    .select(savedIdColumnForEntryType(entryType))
     .eq("user_id", userId)
-    .eq("organization_id", organizationId)
+    .eq(savedIdColumnForEntryType(entryType), organizationId)
     .maybeSingle();
 
   return data !== null;
@@ -85,9 +116,16 @@ export async function saveOrganization(
   userId: string,
   organizationId: string,
 ): Promise<void> {
-  const { error } = await supabase
-    .from("saved_organizations")
-    .upsert({ user_id: userId, organization_id: organizationId });
+  const entryType = await getEntryType(supabase, organizationId);
+
+  if (!entryType) {
+    throw new Error("Unable to save organization.");
+  }
+
+  const { error } = await supabase.from(savedTableForEntryType(entryType)).upsert({
+    user_id: userId,
+    [savedIdColumnForEntryType(entryType)]: organizationId,
+  });
 
   if (error) {
     throw new Error("Unable to save organization.");
@@ -99,11 +137,17 @@ export async function unsaveOrganization(
   userId: string,
   organizationId: string,
 ): Promise<void> {
+  const entryType = await getEntryType(supabase, organizationId);
+
+  if (!entryType) {
+    return;
+  }
+
   const { error } = await supabase
-    .from("saved_organizations")
+    .from(savedTableForEntryType(entryType))
     .delete()
     .eq("user_id", userId)
-    .eq("organization_id", organizationId);
+    .eq(savedIdColumnForEntryType(entryType), organizationId);
 
   if (error) {
     throw new Error("Unable to unsave organization.");
@@ -114,16 +158,19 @@ export async function listSavedOrganizationSlugs(
   supabase: SupabaseClient,
   userId: string,
 ): Promise<string[]> {
-  const { data, error } = await supabase
-    .from("saved_organizations")
-    .select("organization_id")
-    .eq("user_id", userId);
+  const [spacesResult, initiativesResult] = await Promise.all([
+    supabase.from("spaces_saved").select("saved_at, space_id").eq("user_id", userId),
+    supabase.from("initiatives_saved").select("saved_at, initiative_id").eq("user_id", userId),
+  ]);
 
-  if (error) {
+  if (spacesResult.error || initiativesResult.error) {
     throw new Error("Unable to load saved organizations.");
   }
 
-  const ids = (data ?? []).map((row) => String(row.organization_id));
+  const ids = [
+    ...(spacesResult.data ?? []).map((row) => String(row.space_id)),
+    ...(initiativesResult.data ?? []).map((row) => String(row.initiative_id)),
+  ];
 
   if (ids.length === 0) {
     return [];
@@ -146,19 +193,29 @@ export async function listSavedOrganizations(
   supabase: SupabaseClient,
   userId: string,
 ): Promise<Array<OrganizationSummary & { savedAt: string }>> {
-  const { data, error } = await supabase
-    .from("saved_organizations")
-    .select("saved_at, organization_id")
-    .eq("user_id", userId)
-    .order("saved_at", { ascending: false });
+  const [spacesResult, initiativesResult] = await Promise.all([
+    supabase.from("spaces_saved").select("saved_at, space_id").eq("user_id", userId),
+    supabase.from("initiatives_saved").select("saved_at, initiative_id").eq("user_id", userId),
+  ]);
 
-  if (error) {
+  if (spacesResult.error || initiativesResult.error) {
     throw new Error("Unable to load saved organizations.");
   }
 
-  const savedRows = (data ?? []) as SavedRow[];
+  const savedRows: SavedRow[] = [
+    ...(spacesResult.data ?? []).map((row) => ({
+      entry_id: String(row.space_id),
+      entry_type: "space" as const,
+      saved_at: String(row.saved_at),
+    })),
+    ...(initiativesResult.data ?? []).map((row) => ({
+      entry_id: String(row.initiative_id),
+      entry_type: "initiative" as const,
+      saved_at: String(row.saved_at),
+    })),
+  ];
   const savedAtById = new Map(
-    savedRows.map((row) => [String(row.organization_id), String(row.saved_at)] as const),
+    savedRows.map((row) => [String(row.entry_id), String(row.saved_at)] as const),
   );
   const ids = [...savedAtById.keys()];
 
@@ -170,7 +227,7 @@ export async function listSavedOrganizations(
     .from("directory_entries")
     .select(
       `
-        id, slug, name, acronym, organization_legal_form, organization_type,
+        id, slug, name, acronym, organization_legal_form, entry_type,
         primary_category, categories, neighborhood, city,
         description,
         location_visibility, latitude, longitude, status

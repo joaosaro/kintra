@@ -32,7 +32,44 @@ const submissionFields = `
   latitude,
   longitude,
   organization_legal_form,
-  organization_type,
+  entry_type,
+  contact_email,
+  website_url,
+  submitter_relationship,
+  source_url,
+  supporting_note,
+  public_position_status,
+  public_position_text,
+  religious_affiliation_status,
+  religious_affiliation_text,
+  logo_object_path,
+  logo_original_name,
+  logo_mime_type,
+  logo_byte_size,
+  created_at,
+  updated_at,
+  submitted_at
+`;
+
+const concreteSubmissionFields = `
+  id,
+  submitter_id,
+  owner_user_id,
+  status,
+  slug,
+  acronym,
+  name,
+  description,
+  entrance_criteria,
+  primary_category,
+  categories,
+  city,
+  address,
+  neighborhood,
+  location_visibility,
+  latitude,
+  longitude,
+  organization_legal_form,
   contact_email,
   website_url,
   submitter_relationship,
@@ -68,7 +105,7 @@ const legacySubmissionFields = `
   latitude,
   longitude,
   organization_legal_form,
-  organization_type,
+  entry_type,
   contact_email,
   website_url,
   submitter_relationship,
@@ -153,8 +190,8 @@ function mapLogo(row: DatabaseRow): SubmissionLogo | null {
 }
 
 function organizationTypeFromRow(row: DatabaseRow): SubmissionRecord["organizationType"] {
-  return row.organization_type === "space" || row.organization_type === "initiative"
-    ? row.organization_type
+  return row.entry_type === "space" || row.entry_type === "initiative"
+    ? row.entry_type
     : "initiative";
 }
 
@@ -171,7 +208,7 @@ function submissionTypeForWrite(
 async function getEntryTableById(supabase: SupabaseClient, id: string) {
   const { data, error } = await supabase
     .from("directory_entries")
-    .select("id, organization_type")
+    .select("id, entry_type")
     .eq("id", id)
     .maybeSingle();
 
@@ -256,10 +293,7 @@ function toProfileDatabaseValues(values: SubmissionFormValues) {
 }
 
 function toOrganizationDatabaseValues(values: SubmissionFormValues) {
-  return {
-    ...toProfileDatabaseValues(values),
-    organization_type: submissionTypeForWrite(values),
-  };
+  return toProfileDatabaseValues(values);
 }
 
 function toDatabaseValues(values: SubmissionFormValues) {
@@ -352,7 +386,11 @@ export async function createSubmission(
       ...basePayload,
       slug: placeholderSlug(values.name, attempt),
     };
-    const result = await supabase.from(table).insert(payload).select(submissionFields).single();
+    const result = await supabase
+      .from(table)
+      .insert(payload)
+      .select(concreteSubmissionFields)
+      .single();
     let data = (result.data ?? null) as DatabaseRow | null;
     let error = result.error as SubmissionDatabaseError | null;
 
@@ -360,14 +398,14 @@ export async function createSubmission(
       const fallback = await supabase
         .from(table)
         .insert(withoutNewerColumns(payload))
-        .select(legacySubmissionFields)
+        .select(legacySubmissionFields.replace("entry_type,", ""))
         .single();
       data = (fallback.data ?? null) as DatabaseRow | null;
       error = fallback.error as SubmissionDatabaseError | null;
     }
 
     if (!error && data) {
-      return mapSubmission(data);
+      return mapSubmission({ ...data, entry_type: submissionTypeForWrite(values) });
     }
 
     if (!isDuplicateSlug(error)) {
@@ -436,7 +474,7 @@ export async function updateSubmission(
     const insertResult = await supabase
       .from(targetTable)
       .insert(insertPayload)
-      .select(submissionFields)
+      .select(concreteSubmissionFields)
       .single();
 
     if (insertResult.error) {
@@ -454,7 +492,10 @@ export async function updateSubmission(
       throw new Error("Unable to update submission.");
     }
 
-    return mapSubmission(insertResult.data as DatabaseRow);
+    return mapSubmission({
+      ...(insertResult.data as DatabaseRow),
+      entry_type: submissionTypeForWrite(values),
+    });
   }
 
   let data: DatabaseRow | null = null;
@@ -467,7 +508,7 @@ export async function updateSubmission(
       .eq("id", id)
       .eq("submitter_id", userId)
       .eq("status", "pending_review")
-      .select(submissionFields)
+      .select(concreteSubmissionFields)
       .maybeSingle();
     data = (result.data ?? null) as DatabaseRow | null;
     error = result.error;
@@ -481,7 +522,7 @@ export async function updateSubmission(
       .eq("id", id)
       .eq("submitter_id", userId)
       .eq("status", "pending_review")
-      .select(legacySubmissionFields)
+      .select(legacySubmissionFields.replace("entry_type,", ""))
       .maybeSingle();
     data = (fallback.data ?? null) as DatabaseRow | null;
     error = fallback.error;
@@ -495,7 +536,7 @@ export async function updateSubmission(
     return null;
   }
 
-  return mapSubmission(data);
+  return mapSubmission({ ...data, entry_type: current.organizationType });
 }
 
 export async function getCuratorSubmission(supabase: SupabaseClient, id: string) {
@@ -567,7 +608,7 @@ export async function updateCuratorOrganization(
       .update(payload)
       .eq("id", id)
       .in("status", ["pending_review", "approved"])
-      .select(submissionFields)
+      .select(concreteSubmissionFields)
       .maybeSingle();
     data = (result.data ?? null) as DatabaseRow | null;
     error = result.error;
@@ -580,7 +621,7 @@ export async function updateCuratorOrganization(
       .update(legacyPayload)
       .eq("id", id)
       .in("status", ["pending_review", "approved"])
-      .select(legacySubmissionFields)
+      .select(legacySubmissionFields.replace("entry_type,", ""))
       .maybeSingle();
     data = (fallback.data ?? null) as DatabaseRow | null;
     error = fallback.error;
@@ -594,7 +635,7 @@ export async function updateCuratorOrganization(
     return null;
   }
 
-  return mapSubmission(data);
+  return mapSubmission({ ...data, entry_type: values.organizationType ?? "initiative" });
 }
 
 export async function updateOwnedOrganization(
@@ -614,14 +655,19 @@ export async function updateOwnedOrganization(
     .update(payload)
     .eq("id", id)
     .eq("status", "approved")
-    .select(submissionFields)
+    .select(concreteSubmissionFields)
     .maybeSingle();
 
   if (error) {
     throw new Error("Unable to save changes.");
   }
 
-  return data ? mapSubmission(data as DatabaseRow) : null;
+  return data
+    ? mapSubmission({
+        ...(data as DatabaseRow),
+        entry_type: values.organizationType ?? "initiative",
+      })
+    : null;
 }
 
 export async function getApprovedOrganizationBySlug(supabase: SupabaseClient, slug: string) {
