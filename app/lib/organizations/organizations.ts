@@ -11,7 +11,7 @@ import type {
 } from "./types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-const summaryFields = `
+const compatibleSummaryFields = `
   id,
   slug,
   name,
@@ -26,7 +26,11 @@ const summaryFields = `
   location_visibility,
   latitude,
   longitude,
-  logo_object_path,
+  logo_object_path
+`;
+
+const summaryFields = `
+  ${compatibleSummaryFields},
   is_umbrella,
   umbrella_organization_id,
   umbrella_relationship_label,
@@ -85,6 +89,31 @@ const detailFields = `
   recommendations
 `;
 
+const compatibleDetailFields = `
+  ${compatibleSummaryFields},
+  id,
+  owner_user_id,
+  acronym,
+  entrance_criteria,
+  organization_legal_form,
+  activity_label,
+  hours_label,
+  address,
+  postal_code,
+  website_url,
+  email,
+  contact_email,
+  phone,
+  tags,
+  quote,
+  public_position_status,
+  public_position_text,
+  logo_object_path,
+  activities,
+  support_options,
+  recommendations
+`;
+
 const legacyDetailFields = `
   ${legacySummaryFields},
   id,
@@ -109,24 +138,43 @@ const legacyDetailFields = `
 
 type DatabaseRow = Record<string, unknown>;
 type LocationVisibility = "exact" | "approximate" | "neighborhood_only";
-function isMissingOrganizationColumns(error: unknown) {
+
+function getErrorMessage(error: unknown) {
+  if (
+    typeof error !== "object" ||
+    error === null ||
+    !("message" in error) ||
+    typeof error.message !== "string"
+  ) {
+    return "";
+  }
+
+  return error.message;
+}
+
+function isMissingUmbrellaColumns(error: unknown) {
+  const message = getErrorMessage(error);
+
   return (
-    typeof error === "object" &&
-    error !== null &&
-    "message" in error &&
-    typeof error.message === "string" &&
-    (error.message.includes("organization_type") ||
-      error.message.includes("organization_legal_form") ||
-      error.message.includes("entrance_criteria") ||
-      error.message.includes("location_visibility") ||
-      error.message.includes("owner_user_id") ||
-      error.message.includes("is_umbrella") ||
-      error.message.includes("umbrella_organization_id") ||
-      error.message.includes("umbrella_relationship_label") ||
-      error.message.includes("umbrella_sort_order") ||
-      error.message.includes("umbrella_aliases") ||
-      error.message.includes("organizations_umbrella_organization_id_fkey") ||
-      (error.message.includes("relationship") && error.message.includes("schema cache")))
+    message.includes("is_umbrella") ||
+    message.includes("umbrella_organization_id") ||
+    message.includes("umbrella_relationship_label") ||
+    message.includes("umbrella_sort_order") ||
+    message.includes("umbrella_aliases") ||
+    message.includes("organizations_umbrella_organization_id_fkey") ||
+    (message.includes("relationship") && message.includes("schema cache"))
+  );
+}
+
+function isMissingOrganizationColumns(error: unknown) {
+  const message = getErrorMessage(error);
+
+  return (
+    message.includes("organization_type") ||
+    message.includes("organization_legal_form") ||
+    message.includes("entrance_criteria") ||
+    message.includes("location_visibility") ||
+    message.includes("owner_user_id")
   );
 }
 
@@ -346,6 +394,42 @@ export async function listOrganizations(
     error = result.error;
   }
 
+  if (error && isMissingUmbrellaColumns(error)) {
+    let compatibleQuery = supabase
+      .from("organizations")
+      .select(compatibleSummaryFields)
+      .eq("status", "approved");
+
+    if (filters.category && filters.category !== "all") {
+      compatibleQuery = compatibleQuery.eq("primary_category", filters.category);
+    }
+
+    if (filters.organizationLegalForm && filters.organizationLegalForm !== "all") {
+      compatibleQuery = compatibleQuery.eq(
+        "organization_legal_form",
+        filters.organizationLegalForm,
+      );
+    }
+
+    if (filters.organizationType && filters.organizationType !== "all") {
+      compatibleQuery = compatibleQuery.eq("organization_type", filters.organizationType);
+    }
+
+    if (search) {
+      compatibleQuery = compatibleQuery.or(
+        [
+          `name.ilike.%${search}%`,
+          `neighborhood.ilike.%${search}%`,
+          `description.ilike.%${search}%`,
+        ].join(","),
+      );
+    }
+
+    const compatibleResult = await compatibleQuery.order("name");
+    data = (compatibleResult.data ?? null) as DatabaseRow[] | null;
+    error = compatibleResult.error;
+  }
+
   if (error && isMissingOrganizationColumns(error)) {
     let legacyQuery = supabase
       .from("organizations")
@@ -355,8 +439,6 @@ export async function listOrganizations(
     if (filters.category && filters.category !== "all") {
       legacyQuery = legacyQuery.eq("primary_category", filters.category);
     }
-
-    const search = filters.query?.trim();
 
     if (search) {
       legacyQuery = legacyQuery.or(
@@ -432,6 +514,17 @@ export async function getOrganizationBySlug(
       .maybeSingle();
     data = (result.data ?? null) as DatabaseRow | null;
     error = result.error;
+  }
+
+  if (error && isMissingUmbrellaColumns(error)) {
+    const compatibleResult = await supabase
+      .from("organizations")
+      .select(compatibleDetailFields)
+      .eq("slug", slug)
+      .eq("status", "approved")
+      .maybeSingle();
+    data = (compatibleResult.data ?? null) as DatabaseRow | null;
+    error = compatibleResult.error;
   }
 
   if (error && isMissingOrganizationColumns(error)) {
