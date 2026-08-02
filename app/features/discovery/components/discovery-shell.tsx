@@ -55,6 +55,25 @@ function getAreaLabel(
   return t("{{area}} and wider Lisbon", { area: organization.neighborhood });
 }
 
+function shouldAutoFitMapToResults({
+  category,
+  locationFilter,
+  normalizedQuery,
+  organizationLegalForm,
+}: {
+  category: CategoryKey | "all";
+  locationFilter: LocationFilter;
+  normalizedQuery: string;
+  organizationLegalForm: OrganizationLegalForm | "all";
+}) {
+  return (
+    locationFilter.type !== "city" ||
+    Boolean(normalizedQuery) ||
+    category !== "all" ||
+    organizationLegalForm !== "all"
+  );
+}
+
 function InitiativeDiscoveryPane({
   organizations,
   selectedOrganization,
@@ -212,6 +231,7 @@ export function DiscoveryShell({
     });
   }, [category, locationFilter, organizationLegalForm, organizationType, organizations, query]);
 
+  const normalizedQuery = query.trim().toLowerCase();
   const isInitiativeMode = organizationType === "initiative";
   const visibleSelectedSlug = getVisibleSelectedSlug({
     filtered,
@@ -220,6 +240,12 @@ export function DiscoveryShell({
   });
   const selected = getSelectedOrganization(organizations, visibleSelectedSlug);
   const locationConfig = getLocationConfig(locationFilter);
+  const autoFitMapToResults = shouldAutoFitMapToResults({
+    category,
+    locationFilter,
+    normalizedQuery,
+    organizationLegalForm,
+  });
   const shouldMountMap = shouldShowMap({
     hydrated,
     isInitiativeMode,
@@ -328,6 +354,7 @@ export function DiscoveryShell({
         onCloseSelection={() => setSelectedSlug(null)}
         mapCenter={locationConfig.center}
         mapZoom={locationConfig.zoom}
+        autoFitBounds={autoFitMapToResults}
       />
     );
   }

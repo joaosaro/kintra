@@ -15,6 +15,7 @@ export function DiscoveryMap({
   compact = false,
   mapCenter,
   mapZoom,
+  autoFitBounds,
 }: {
   organizations: OrganizationSummary[];
   selectedOrganization: OrganizationSummary | null;
@@ -23,6 +24,7 @@ export function DiscoveryMap({
   compact?: boolean;
   mapCenter?: [number, number];
   mapZoom?: number;
+  autoFitBounds?: boolean;
 }) {
   const { t } = useTranslation();
   const { error, mapElementRef, isReady } = useMapLibreMap({
@@ -32,6 +34,7 @@ export function DiscoveryMap({
     compact,
     mapCenter,
     mapZoom,
+    autoFitBounds,
   });
 
   return (

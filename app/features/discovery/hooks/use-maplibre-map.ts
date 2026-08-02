@@ -46,6 +46,7 @@ export function useMapLibreMap({
   compact = false,
   mapCenter,
   mapZoom,
+  autoFitBounds = true,
 }: {
   organizations: OrganizationSummary[];
   selectedSlug: string | null;
@@ -53,6 +54,7 @@ export function useMapLibreMap({
   compact?: boolean;
   mapCenter?: [number, number];
   mapZoom?: number;
+  autoFitBounds?: boolean;
 }) {
   const { t } = useTranslation();
   const mapElementRef = useRef<HTMLDivElement>(null);
@@ -219,6 +221,10 @@ export function useMapLibreMap({
       return;
     }
 
+    if (!autoFitBounds) {
+      return;
+    }
+
     const locatedOrganizations = getLocatedOrganizations(organizations);
 
     if (locatedOrganizations.length === 0) {
@@ -251,7 +257,7 @@ export function useMapLibreMap({
         padding: compact ? 32 : 64,
       },
     );
-  }, [compact, isReady, mapZoom, organizations]);
+  }, [autoFitBounds, compact, isReady, mapZoom, organizations]);
 
   return { error, isReady, mapElementRef };
 }
