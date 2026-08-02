@@ -65,8 +65,8 @@ create table public.spaces (
   logo_mime_type text,
   logo_byte_size bigint check (logo_byte_size is null or logo_byte_size > 0),
   is_umbrella boolean not null default false,
-  umbrella_space_id uuid references public.spaces(id) on delete set null,
-  umbrella_initiative_id uuid references public.initiatives(id) on delete set null,
+  umbrella_space_id uuid,
+  umbrella_initiative_id uuid,
   umbrella_relationship_label text,
   umbrella_sort_order integer not null default 0,
   umbrella_aliases text[] not null default '{}'::text[],
@@ -135,8 +135,8 @@ create table public.initiatives (
   logo_mime_type text,
   logo_byte_size bigint check (logo_byte_size is null or logo_byte_size > 0),
   is_umbrella boolean not null default false,
-  umbrella_space_id uuid references public.spaces(id) on delete set null,
-  umbrella_initiative_id uuid references public.initiatives(id) on delete set null,
+  umbrella_space_id uuid,
+  umbrella_initiative_id uuid,
   umbrella_relationship_label text,
   umbrella_sort_order integer not null default 0,
   umbrella_aliases text[] not null default '{}'::text[],
@@ -148,6 +148,18 @@ create table public.initiatives (
     (umbrella_space_id is null)::integer + (umbrella_initiative_id is null)::integer >= 1
   )
 );
+
+alter table public.spaces
+  add constraint spaces_umbrella_space_id_fkey
+    foreign key (umbrella_space_id) references public.spaces(id) on delete set null,
+  add constraint spaces_umbrella_initiative_id_fkey
+    foreign key (umbrella_initiative_id) references public.initiatives(id) on delete set null;
+
+alter table public.initiatives
+  add constraint initiatives_umbrella_space_id_fkey
+    foreign key (umbrella_space_id) references public.spaces(id) on delete set null,
+  add constraint initiatives_umbrella_initiative_id_fkey
+    foreign key (umbrella_initiative_id) references public.initiatives(id) on delete set null;
 
 insert into public.spaces (
   id, slug, name, acronym, owner_user_id, status, primary_category, categories,
@@ -390,19 +402,21 @@ using (
   and status = 'pending_review'
 );
 
+drop policy if exists "spaces_update_curator" on public.spaces;
 create policy "spaces_update_curator"
 on public.spaces
 for update
 to authenticated
-using (select private.has_role('curator'::public.app_role))
-with check (select private.has_role('curator'::public.app_role));
+using (private.has_role('curator'::public.app_role))
+with check (private.has_role('curator'::public.app_role));
 
+drop policy if exists "initiatives_update_curator" on public.initiatives;
 create policy "initiatives_update_curator"
 on public.initiatives
 for update
 to authenticated
-using (select private.has_role('curator'::public.app_role))
-with check (select private.has_role('curator'::public.app_role));
+using (private.has_role('curator'::public.app_role))
+with check (private.has_role('curator'::public.app_role));
 
 revoke all on table public.spaces from anon, authenticated;
 revoke all on table public.initiatives from anon, authenticated;

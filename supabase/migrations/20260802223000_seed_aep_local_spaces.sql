@@ -2,8 +2,27 @@
 -- Rows are locality-level because the official AEP groups page lists group
 -- locality and contact channel, not public street addresses for every group.
 
-alter table public.initiatives disable trigger initiatives_protect_umbrella_managed_fields;
-alter table public.spaces disable trigger spaces_protect_umbrella_managed_fields;
+do $$
+begin
+  if exists (
+    select 1
+    from pg_trigger
+    where tgname = 'initiatives_protect_umbrella_managed_fields'
+      and tgrelid = 'public.initiatives'::regclass
+  ) then
+    alter table public.initiatives disable trigger initiatives_protect_umbrella_managed_fields;
+  end if;
+
+  if exists (
+    select 1
+    from pg_trigger
+    where tgname = 'spaces_protect_umbrella_managed_fields'
+      and tgrelid = 'public.spaces'::regclass
+  ) then
+    alter table public.spaces disable trigger spaces_protect_umbrella_managed_fields;
+  end if;
+end
+$$;
 
 with umbrella as (
   insert into public.initiatives (
@@ -227,5 +246,24 @@ set
   religious_affiliation_status = excluded.religious_affiliation_status,
   religious_affiliation_text = excluded.religious_affiliation_text;
 
-alter table public.spaces enable trigger spaces_protect_umbrella_managed_fields;
-alter table public.initiatives enable trigger initiatives_protect_umbrella_managed_fields;
+do $$
+begin
+  if exists (
+    select 1
+    from pg_trigger
+    where tgname = 'spaces_protect_umbrella_managed_fields'
+      and tgrelid = 'public.spaces'::regclass
+  ) then
+    alter table public.spaces enable trigger spaces_protect_umbrella_managed_fields;
+  end if;
+
+  if exists (
+    select 1
+    from pg_trigger
+    where tgname = 'initiatives_protect_umbrella_managed_fields'
+      and tgrelid = 'public.initiatives'::regclass
+  ) then
+    alter table public.initiatives enable trigger initiatives_protect_umbrella_managed_fields;
+  end if;
+end
+$$;

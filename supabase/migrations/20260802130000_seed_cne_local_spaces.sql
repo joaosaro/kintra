@@ -180,10 +180,129 @@ with cne as (
   ('cne-1199-santa-apolonia', 'Escuteiros CNE Agrupamento 1199 - Santa Apolónia', 'CNE', 'Local scout group of Corpo Nacional de Escutas in Santa Apolónia.', 'association', 'space', 'education', array['education', 'other']::text[], 'Coimbra', 'Santa Apolónia', 'Rua Aquilino Ribeiro nº 175, 3020-096 Coimbra', '', 'https://1199.escutismo.pt', 'geral.1199@escutismo.pt', 'geral.1199@escutismo.pt', '', array['children', 'volunteering', 'registered-association']::text[], 40.2553169, -8.434957, 'exact', 'approved', 'https://coimbra.escutismo.pt/agrupamentos/', 'Seeded from official CNE regional listing with exact address; coordinates generated from public geocoding and should be verified by the organization.', 'Part of', 168, array['CNE', 'Corpo Nacional de Escutas', 'Escuteiros CNE']::text[]),
   ('cne-1233-almalagues', 'Escuteiros CNE Agrupamento 1233 - Almalaguês', 'CNE', 'Local scout group of Corpo Nacional de Escutas in Almalaguês.', 'association', 'space', 'education', array['education', 'other']::text[], 'Coimbra', 'Almalaguês', 'Rua Fonte das Vinhas, 3040-437 Almalaguês', '', 'https://1233.escutismo.pt', 'geral.1233@escutismo.pt', 'geral.1233@escutismo.pt', '', array['children', 'volunteering', 'registered-association']::text[], null, null, 'neighborhood_only', 'approved', 'https://coimbra.escutismo.pt/agrupamentos/', 'Seeded from official CNE regional listing with exact address; coordinates generated from public geocoding and should be verified by the organization.', 'Part of', 169, array['CNE', 'Corpo Nacional de Escutas', 'Escuteiros CNE']::text[]),
   ('cne-1360-souselas', 'Escuteiros CNE Agrupamento 1360 - Souselas', 'CNE', 'Local scout group of Corpo Nacional de Escutas in Souselas.', 'association', 'space', 'education', array['education', 'other']::text[], 'Coimbra', 'Souselas', 'Antiga Escola Básica do 1º Ciclo, Rua Francisco de Macedo, 3020-521 Botão', '', 'https://1360.escutismo.pt', 'geral.1360@escutismo.pt', 'geral.1360@escutismo.pt', '', array['children', 'volunteering', 'registered-association']::text[], null, null, 'neighborhood_only', 'approved', 'https://coimbra.escutismo.pt/agrupamentos/', 'Seeded from official CNE regional listing with exact address; coordinates generated from public geocoding and should be verified by the organization.', 'Part of', 170, array['CNE', 'Corpo Nacional de Escutas', 'Escuteiros CNE']::text[])
+), canonical_seed_rows as (
+  select
+    seed_rows.*,
+    case
+      when seed_rows.city = 'Coimbra' then 'Coimbra'
+      when seed_rows.neighborhood = any (array['Caxias', 'Paço de Arcos', 'Algés', 'Oeiras', 'Queijas', 'Nova Oeiras', 'Carnaxide', 'Porto Salvo', 'Miraflores', 'Linda-a-Velha', 'Barcarena', 'São Julião da Barra', 'Outurela']::text[]) then 'Oeiras'
+      when seed_rows.neighborhood = any (array['Parede', 'Estoril', 'São Domingos de Rana', 'Manique', 'Tires', 'Cascais', 'Murtal', 'S. Pedro e S. João Estoril', 'Conceição da Abóboda']::text[]) then 'Cascais'
+      when seed_rows.neighborhood = any (array['Odivelas', 'Póvoa de Santo Adrião', 'Famões', 'Ramada']::text[]) then 'Odivelas'
+      when seed_rows.neighborhood = any (array['Santo António dos Cavaleiros', 'Moscavide', 'Camarate', 'São João da Talha', 'Sacavém', 'São Julião do Tojal', 'Bobadela', 'Portela', 'Santa Maria de Loures', 'São Pedro de Lousa']::text[]) then 'Loures'
+      when seed_rows.neighborhood = any (array['Alverca', 'Vialonga', 'Póvoa de Santa Iria', 'Vila Franca de Xira', 'Forte da Casa', 'Alhandra']::text[]) then 'Vila Franca de Xira'
+      when seed_rows.neighborhood = any (array['Mafra', 'São Mamede da Ventosa', 'Ericeira', 'São Pedro da Cadeira', 'Azueira', 'Ribamar', 'Santo Isidoro', 'Milharado', 'Encarnação', 'Igreja Nova']::text[]) then 'Mafra'
+      when seed_rows.neighborhood = any (array['Cacém', 'Queluz', 'Rio de Mouro', 'Mira Sintra', 'Algueirão', 'Monte Abraão', 'Colares', 'Belas', 'Sintra', 'Casal de Cambra']::text[]) then 'Sintra'
+      when seed_rows.neighborhood = any (array['Amadora', 'Damaia', 'Alfragide', 'Brandoa', 'Falagueira', 'Reboleira', 'São Brás', 'Alfornelos']::text[]) then 'Amadora'
+      when seed_rows.city = 'Setúbal' and seed_rows.neighborhood = any (array['Almada', 'Cacilhas', 'Cova da Piedade', 'Laranjeiro-Feijó', 'Pragal', 'Charneca de Caparica', 'Monte de Caparica', 'Sobreda', 'Trafaria']::text[]) then 'Almada'
+      when seed_rows.city = 'Setúbal' and seed_rows.neighborhood = any (array['Alhos Vedros', 'Baixa da Banheira', 'Moita']::text[]) then 'Moita'
+      when seed_rows.city = 'Setúbal' and seed_rows.neighborhood = any (array['Lavradio', 'Palhais/S. António', 'Santa Cruz', 'Santa Maria', 'Santo André']::text[]) then 'Barreiro'
+      when seed_rows.city = 'Setúbal' and seed_rows.neighborhood = any (array['Alcochete', 'Samouco']::text[]) then 'Alcochete'
+      when seed_rows.city = 'Setúbal' and seed_rows.neighborhood = any (array['Montijo', 'Pegões-Cruzamento']::text[]) then 'Montijo'
+      when seed_rows.city = 'Setúbal' and seed_rows.neighborhood = any (array['Poceirão', 'Pinhal Novo', 'Bairro Alentejano', 'Quinta do Anjo']::text[]) then 'Palmela'
+      when seed_rows.city = 'Setúbal' and seed_rows.neighborhood = any (array['Castelo de Sesimbra', 'Quinta do Conde', 'Sesimbra']::text[]) then 'Sesimbra'
+      when seed_rows.city = 'Setúbal' and seed_rows.neighborhood = any (array['Aldeia de Paio Pires', 'Amora', 'Arrentela', 'Corroios', 'Miratejo', 'Pinhal de Frades', 'Seixal', 'Vale de Milhaços']::text[]) then 'Seixal'
+      when seed_rows.city = 'Setúbal' then 'Setúbal'
+      else 'Lisbon'
+    end as canonical_city,
+    case
+      when seed_rows.neighborhood = any (array['Ajuda', 'Alcântara', 'Belém', 'Santa Maria de Belém']::text[]) then 'Alcântara / Belém / Ajuda'
+      when seed_rows.neighborhood = any (array['Anjos', 'São Jorge de Arroios']::text[]) then 'Arroios / Anjos'
+      when seed_rows.neighborhood = any (array['São João de Brito', 'Pio XII', 'São João de Deus']::text[]) then 'Alvalade / Areeiro'
+      when seed_rows.neighborhood = any (array['Campolide', 'N. Sra. R. Fátima', 'São Tomás Aquino']::text[]) then 'Centro / Avenidas'
+      when seed_rows.neighborhood = any (array['Santa Catarina', 'Mercês', 'Santa Engrácia', 'Graça', 'São Mamede']::text[]) then 'Centro Histórico'
+      when seed_rows.neighborhood = any (array['Santa Isabel', 'Prazeres', 'Estrela']::text[]) then 'Estrela / Campo de Ourique'
+      when seed_rows.neighborhood = any (array['Serafina', 'Benfica', 'Carnide', 'Calhariz de Benfica', 'São Domingos de Benfica', 'Boavista', 'Telheiras']::text[]) then 'Benfica / Carnide / Telheiras'
+      when seed_rows.neighborhood = 'Lumiar' then 'Lumiar / Santa Clara'
+      when seed_rows.neighborhood = any (array['Bairro da Encarnação', 'Olivais Sul', 'Santa Maria dos Olivais', 'Parque das Nações']::text[]) then 'Olivais / Parque das Nações'
+      when seed_rows.neighborhood = any (array['Penha de França', 'Beato', 'Bela Vista']::text[]) then 'Marvila / Beato / Penha de França'
+      when seed_rows.neighborhood = any (array['Caxias', 'Paço de Arcos', 'Oeiras', 'Nova Oeiras', 'São Julião da Barra']::text[]) then 'Oeiras / Paço de Arcos / Caxias'
+      when seed_rows.neighborhood = any (array['Algés', 'Linda-a-Velha', 'Miraflores']::text[]) then 'Algés / Linda-a-Velha / Cruz Quebrada-Dafundo'
+      when seed_rows.neighborhood = any (array['Carnaxide', 'Queijas', 'Outurela']::text[]) then 'Carnaxide / Queijas'
+      when seed_rows.neighborhood = any (array['Barcarena', 'Porto Salvo']::text[]) then 'Barcarena / Porto Salvo'
+      when seed_rows.neighborhood = any (array['Parede', 'Murtal', 'S. Pedro e S. João Estoril']::text[]) then 'Carcavelos / Parede'
+      when seed_rows.neighborhood = any (array['Estoril', 'Cascais']::text[]) then 'Cascais / Estoril'
+      when seed_rows.neighborhood = any (array['São Domingos de Rana', 'Tires', 'Conceição da Abóboda']::text[]) then 'São Domingos de Rana'
+      when seed_rows.neighborhood = 'Manique' then 'Alcabideche'
+      when seed_rows.neighborhood = 'Póvoa de Santo Adrião' then 'Póvoa de Santo Adrião / Olival Basto'
+      when seed_rows.neighborhood = 'Famões' then 'Pontinha / Famões'
+      when seed_rows.neighborhood = 'Ramada' then 'Ramada / Caneças'
+      when seed_rows.neighborhood = 'Santo António dos Cavaleiros' then 'Santo António dos Cavaleiros / Frielas'
+      when seed_rows.neighborhood = any (array['Moscavide', 'Portela']::text[]) then 'Moscavide / Portela'
+      when seed_rows.neighborhood = 'Camarate' then 'Camarate / Unhos / Apelação'
+      when seed_rows.neighborhood = any (array['São João da Talha', 'Bobadela']::text[]) then 'Santa Iria de Azóia / São João da Talha / Bobadela'
+      when seed_rows.neighborhood = 'Sacavém' then 'Sacavém / Prior Velho'
+      when seed_rows.neighborhood = 'São Julião do Tojal' then 'Santo Antão do Tojal / São Julião do Tojal'
+      when seed_rows.neighborhood = 'Santa Maria de Loures' then 'Loures'
+      when seed_rows.neighborhood = 'São Pedro de Lousa' then 'Bucelas / Fanhões / Lousa'
+      when seed_rows.neighborhood = 'Alverca' then 'Alverca do Ribatejo / Sobralinho'
+      when seed_rows.neighborhood = any (array['Póvoa de Santa Iria', 'Forte da Casa']::text[]) then 'Póvoa de Santa Iria / Forte da Casa'
+      when seed_rows.neighborhood = 'Alhandra' then 'Alhandra / São João dos Montes / Calhandriz'
+      when seed_rows.neighborhood = 'Vila Franca de Xira' then 'Vila Franca de Xira / Castanheira do Ribatejo / Cachoeiras'
+      when seed_rows.neighborhood = any (array['Mafra', 'Igreja Nova']::text[]) then 'Mafra / Igreja Nova / Cheleiros'
+      when seed_rows.neighborhood = any (array['Ericeira', 'Santo Isidoro', 'Ribamar']::text[]) then 'Ericeira / Carvoeira / Santo Isidoro'
+      when seed_rows.neighborhood = 'Milharado' then 'Malveira / Milharado / São Miguel de Alcainça'
+      when seed_rows.neighborhood = any (array['São Mamede da Ventosa', 'São Pedro da Cadeira', 'Azueira', 'Encarnação']::text[]) then 'Enxara do Bispo / Gradil / Vila Franca do Rosário / Azueira / Sobral da Abelheira / Encarnação'
+      when seed_rows.neighborhood = any (array['Cacém', 'Mira Sintra']::text[]) then 'Cacém / São Marcos'
+      when seed_rows.neighborhood = 'Queluz' then 'Queluz / Belas'
+      when seed_rows.neighborhood = 'Algueirão' then 'Algueirão-Mem Martins'
+      when seed_rows.neighborhood = 'Monte Abraão' then 'Massamá / Monte Abraão'
+      when seed_rows.neighborhood = 'Colares' then 'Colares / São João das Lampas / Terrugem'
+      when seed_rows.neighborhood = 'Belas' then 'Queluz / Belas'
+      when seed_rows.neighborhood = 'Amadora' then 'Mina de Água'
+      when seed_rows.neighborhood = any (array['Damaia', 'Alfornelos']::text[]) then 'Águas Livres'
+      when seed_rows.neighborhood = 'Alfragide' then 'Alfragide / Venteira'
+      when seed_rows.neighborhood = any (array['Brandoa', 'São Brás']::text[]) then 'Encosta do Sol'
+      when seed_rows.neighborhood = any (array['Falagueira', 'Reboleira']::text[]) then 'Falagueira / Venda Nova'
+      when seed_rows.neighborhood = any (array['Almada', 'Cacilhas', 'Cova da Piedade', 'Pragal']::text[]) then 'Almada / Cova da Piedade / Pragal / Cacilhas'
+      when seed_rows.neighborhood = 'Laranjeiro-Feijó' then 'Laranjeiro / Feijó'
+      when seed_rows.neighborhood = any (array['Charneca de Caparica', 'Sobreda']::text[]) then 'Charneca da Caparica / Sobreda'
+      when seed_rows.neighborhood = any (array['Monte de Caparica', 'Trafaria']::text[]) then 'Caparica / Trafaria'
+      when seed_rows.neighborhood = any (array['Alcochete', 'Samouco']::text[]) then 'Alcochete / Samouco / São Francisco'
+      when seed_rows.neighborhood = 'Baixa da Banheira' then 'Baixa da Banheira / Vale da Amoreira'
+      when seed_rows.neighborhood = 'Moita' then 'Moita / Gaio-Rosário / Sarilhos Pequenos'
+      when seed_rows.neighborhood = any (array['Lavradio', 'Santa Maria']::text[]) then 'Barreiro / Lavradio'
+      when seed_rows.neighborhood = any (array['Santo André', 'Santa Cruz']::text[]) then 'Alto do Seixalinho / Santo André / Verderena'
+      when seed_rows.neighborhood = 'Palhais/S. António' then 'Santo António da Charneca / Palhais / Coina'
+      when seed_rows.neighborhood = 'Montijo' then 'Montijo / Afonsoeiro'
+      when seed_rows.neighborhood = 'Pegões-Cruzamento' then 'Atalaia / Alto Estanqueiro-Jardia / Canha / Pegões / Sarilhos Grandes'
+      when seed_rows.neighborhood = any (array['Poceirão', 'Bairro Alentejano']::text[]) then 'Palmela / Poceirão / Marateca'
+      when seed_rows.neighborhood = 'Castelo de Sesimbra' then 'Castelo / Santiago'
+      when seed_rows.neighborhood = 'Sesimbra' then 'Castelo / Santiago'
+      when seed_rows.neighborhood = any (array['S. Lourenço de Azeitão']::text[]) then 'Azeitão'
+      when seed_rows.neighborhood = 'Faralhão/Praias do Sado' then 'Gâmbia / Pontes / Alto da Guerra / Sado'
+      when seed_rows.neighborhood = any (array['Anunciada', 'Santa Maria da Graça - Sé', 'S. José', 'S. Julião']::text[]) then 'Setúbal Central'
+      when seed_rows.neighborhood = any (array['N.ª Sr.ª da Conceição', 'S. Paulo', 'S. Sebastião']::text[]) then 'Setúbal Nascente'
+      when seed_rows.neighborhood = any (array['Aldeia de Paio Pires', 'Arrentela', 'Pinhal de Frades', 'Seixal']::text[]) then 'Seixal / Arrentela / Aldeia de Paio Pires'
+      when seed_rows.neighborhood = any (array['Miratejo', 'Vale de Milhaços']::text[]) then 'Corroios'
+      when seed_rows.neighborhood = any (array['Santo António dos Olivais', 'São Jorge']::text[]) or seed_rows.slug = 'cne-656-coimbra' then 'Celas / Solum / Norton de Matos'
+      when seed_rows.neighborhood = 'Santa Clara' then 'Santa Clara / Margem Sul'
+      when seed_rows.neighborhood = 'Coimbra' and seed_rows.slug = 'cne-163-coimbra' then 'Olivais / Tovim / Portela'
+      when seed_rows.neighborhood = 'Coimbra' and seed_rows.slug = 'cne-796-coimbra' then 'São Martinho / Ribeira de Frades'
+      when seed_rows.neighborhood = 'Coimbra' and seed_rows.slug = 'cne-876-coimbra' then 'Eiras / Pedrulha / São Paulo de Frades'
+      when seed_rows.neighborhood = 'Coimbra' then 'Celas / Solum / Norton de Matos'
+      when seed_rows.neighborhood = 'Montes Claros' then 'Alta / Universidade'
+      when seed_rows.neighborhood = 'Sé Nova' then 'Alta / Universidade'
+      when seed_rows.neighborhood = any (array['Coselhas', 'Pedrulha', 'Santa Apolónia']::text[]) then 'Eiras / Pedrulha / São Paulo de Frades'
+      when seed_rows.neighborhood = any (array['Antanhol', 'Assafarge', 'Fala']::text[]) then 'Taveiro / Cernache / Sudoeste'
+      when seed_rows.neighborhood = any (array['Lamarosa', 'Souselas']::text[]) then 'Norte Rural de Coimbra'
+      when seed_rows.neighborhood = 'Almalaguês' then 'Mondego Este'
+      else seed_rows.neighborhood
+    end as canonical_neighborhood
+  from seed_rows
+), taxonomy_seed_rows as (
+  select
+    canonical_seed_rows.*,
+    location_taxonomy.city as taxonomy_city,
+    location_taxonomy.neighborhood as taxonomy_neighborhood
+  from canonical_seed_rows
+  join public.location_taxonomy
+    on location_taxonomy.city = canonical_seed_rows.canonical_city
+   and location_taxonomy.neighborhood = canonical_seed_rows.canonical_neighborhood
+   and location_taxonomy.is_active
 )
 insert into public.organizations (slug, name, acronym, description, organization_legal_form, organization_type, primary_category, categories, city, neighborhood, address, postal_code, website_url, email, contact_email, phone, tags, latitude, longitude, location_visibility, status, source_url, supporting_note, is_umbrella, umbrella_organization_id, umbrella_relationship_label, umbrella_sort_order, umbrella_aliases)
-select seed_rows.slug, seed_rows.name, seed_rows.acronym, seed_rows.description, seed_rows.organization_legal_form, seed_rows.organization_type, seed_rows.primary_category, seed_rows.categories, seed_rows.city, seed_rows.neighborhood, seed_rows.address, seed_rows.postal_code, seed_rows.website_url, seed_rows.email, seed_rows.contact_email, seed_rows.phone, seed_rows.tags, seed_rows.latitude, seed_rows.longitude, seed_rows.location_visibility, seed_rows.status, seed_rows.source_url, seed_rows.supporting_note, false, cne.id, seed_rows.umbrella_relationship_label, seed_rows.umbrella_sort_order, seed_rows.umbrella_aliases
-from seed_rows
+select seed_rows.slug, seed_rows.name, seed_rows.acronym, seed_rows.description, seed_rows.organization_legal_form, seed_rows.organization_type, seed_rows.primary_category, seed_rows.categories, seed_rows.taxonomy_city, seed_rows.taxonomy_neighborhood, seed_rows.address, seed_rows.postal_code, seed_rows.website_url, seed_rows.email, seed_rows.contact_email, seed_rows.phone, seed_rows.tags, seed_rows.latitude, seed_rows.longitude, seed_rows.location_visibility, seed_rows.status, seed_rows.source_url, seed_rows.supporting_note, false, cne.id, seed_rows.umbrella_relationship_label, seed_rows.umbrella_sort_order, seed_rows.umbrella_aliases
+from taxonomy_seed_rows seed_rows
 cross join cne
 on conflict (slug) do update
 set name = excluded.name, acronym = excluded.acronym, description = excluded.description, organization_legal_form = excluded.organization_legal_form, organization_type = excluded.organization_type, primary_category = excluded.primary_category, categories = excluded.categories, city = excluded.city, neighborhood = excluded.neighborhood, address = excluded.address, postal_code = excluded.postal_code, website_url = excluded.website_url, email = excluded.email, contact_email = excluded.contact_email, phone = excluded.phone, tags = excluded.tags, latitude = excluded.latitude, longitude = excluded.longitude, location_visibility = excluded.location_visibility, status = excluded.status, source_url = excluded.source_url, supporting_note = excluded.supporting_note, is_umbrella = excluded.is_umbrella, umbrella_organization_id = excluded.umbrella_organization_id, umbrella_relationship_label = excluded.umbrella_relationship_label, umbrella_sort_order = excluded.umbrella_sort_order, umbrella_aliases = excluded.umbrella_aliases;
