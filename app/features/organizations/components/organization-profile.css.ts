@@ -233,6 +233,27 @@ globalStyle(`${meta} svg`, {
   width: 18,
 });
 
+export const umbrellaLine = style({
+  display: "flex",
+  flexWrap: "wrap",
+  gap: 7,
+  alignItems: "center",
+  margin: "8px 0 0",
+  color: vars.color.info,
+  fontSize: 14,
+  fontWeight: 750,
+});
+
+globalStyle(`${umbrellaLine} svg`, {
+  width: 17,
+  height: 17,
+});
+
+globalStyle(`${umbrellaLine} a`, {
+  color: "inherit",
+  textUnderlineOffset: 3,
+});
+
 export const description = style({
   maxWidth: 760,
   margin: 0,
@@ -251,6 +272,114 @@ globalStyle(`${categoryList} span`, {
   border: "1px solid rgba(62,124,56,.22)",
   borderRadius: 999,
   color: "#4d7a45",
+});
+
+export const childSpacesPanel = style({
+  display: "grid",
+  gap: 14,
+  maxWidth: 760,
+  padding: 16,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: "rgba(255,255,255,.62)",
+});
+
+globalStyle(`${childSpacesPanel} h2`, {
+  margin: 0,
+  color: vars.color.ink,
+  fontSize: 18,
+  lineHeight: 1.25,
+});
+
+globalStyle(`${childSpacesPanel} p`, {
+  margin: "4px 0 0",
+  color: vars.color.muted,
+  fontSize: 14,
+  lineHeight: 1.45,
+});
+
+export const childSpacesList = style({
+  display: "grid",
+  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+  gap: 8,
+  "@media": {
+    "screen and (max-width: 620px)": {
+      gridTemplateColumns: "1fr",
+    },
+  },
+});
+
+export const childSpaceLink = style({
+  display: "grid",
+  gridTemplateColumns: "40px minmax(0, 1fr)",
+  alignItems: "center",
+  gap: 10,
+  minHeight: 58,
+  padding: 8,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 7,
+  background: "#fff",
+  color: vars.color.ink,
+  textDecoration: "none",
+  selectors: {
+    "&:hover": {
+      borderColor: vars.color.lineStrong,
+    },
+  },
+});
+
+export const childSpaceLogo = style({
+  display: "grid",
+  width: 40,
+  height: 40,
+  placeItems: "center",
+  overflow: "hidden",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 7,
+  background: "#fff",
+});
+
+globalStyle(`${childSpaceLogo} img`, {
+  width: "100%",
+  height: "100%",
+  padding: 4,
+  boxSizing: "border-box",
+  objectFit: "contain",
+});
+
+export const childSpaceFallback = style({
+  display: "grid",
+  width: 40,
+  height: 40,
+  placeItems: "center",
+  overflow: "hidden",
+  borderRadius: 7,
+});
+
+globalStyle(`${childSpaceFallback} > span`, {
+  background: "transparent",
+});
+
+globalStyle(`${childSpaceLink} strong`, {
+  display: "block",
+  minWidth: 0,
+  overflow: "hidden",
+  fontSize: 14,
+  lineHeight: 1.25,
+  textOverflow: "ellipsis",
+  whiteSpace: "nowrap",
+});
+
+globalStyle(`${childSpaceLink} small`, {
+  display: "block",
+  minWidth: 0,
+  overflow: "hidden",
+  marginTop: 3,
+  color: vars.color.muted,
+  fontSize: 12,
+  lineHeight: 1.25,
+  textOverflow: "ellipsis",
+  whiteSpace: "nowrap",
 });
 
 export const actions = style({

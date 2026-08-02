@@ -204,6 +204,7 @@ const pt = {
   "Loading map...": "A carregar o mapa...",
   "Local communities and initiatives.": "Comunidades e iniciativas locais.",
   "Local organization on Kintrae.": "Organização local na Kintrae.",
+  "Local spaces": "Espaços locais",
   "Location privacy": "Privacidade de localização",
   Location: "Localização",
   "Location visibility": "Visibilidade da localização",
@@ -234,6 +235,7 @@ const pt = {
   Neighborhood: "Bairro",
   "Neighborhood only": "Apenas o bairro",
   "No organizations found here yet.": "Ainda não há organizações aqui.",
+  "No local spaces linked yet.": "Ainda não há espaços locais associados.",
   "No stated public position": "Sem posição pública declarada",
   "Neutral across major political alignments": "Neutro entre os principais alinhamentos políticos",
   "No submissions yet": "Ainda sem contribuições",
@@ -359,6 +361,7 @@ const pt = {
   "This initiative is not primarily discovered as a place to visit. Use its area, topic, and participation details to decide whether it is relevant.":
     "Esta iniciativa não é descoberta sobretudo como um lugar a visitar. Usa a área, o tema e os detalhes de participação para perceber se é relevante.",
   "Participation path": "Caminho de participação",
+  "Part of {{name}}": "Parte de {{name}}",
   "Check the joining information and contact the organizers.":
     "Consulta a informação de adesão e contacta a organização.",
   "Reference point": "Ponto de referência",
@@ -467,6 +470,8 @@ const pt = {
   View: "Ver",
   "View full profile": "Ver perfil completo",
   "View profile": "Ver perfil",
+  "View umbrella": "Ver organização-mãe",
+  "Show local spaces": "Mostrar espaços locais",
   "View your Kintrae account information.": "Consulta as informações da tua conta Kintrae.",
   "We could not complete your Google sign-in. Please try again.":
     "Não foi possível concluir o início de sessão com Google. Tenta novamente.",
@@ -507,6 +512,8 @@ const pt = {
   "About sections": "Secções sobre",
   "Open FAQ": "Abrir FAQ",
   "Official alignment": "Alinhamento oficial",
+  "Open a local profile for address, contact, joining details, and ownership.":
+    "Abre um perfil local para morada, contacto, detalhes de participação e propriedade.",
   "Questions and criteria": "Perguntas e critérios",
   "Read the FAQ for how Kintrae distinguishes spaces from initiatives and what kinds of groups fit the platform.":
     "Lê a FAQ para perceber como a Kintrae distingue espaços de iniciativas e que tipos de grupos cabem na plataforma.",
@@ -538,6 +545,8 @@ const pt = {
     "Este manifesto é um rascunho provisório, co-redigido com apoio de IA no âmbito do MVP.",
   "{{count}} result": "{{count}} resultado",
   "{{count}} results": "{{count}} resultados",
+  "{{count}} local space": "{{count}} espaço local",
+  "{{count}} local spaces": "{{count}} espaços locais",
   "{{distance}} from the city center": "{{distance}} do centro da cidade",
   "{{distance}} from you": "{{distance}} de ti",
   "{{name}} logo": "Logótipo de {{name}}",
@@ -595,12 +604,16 @@ const pt = {
     "Este perfil é mantido pela comunidade Kintrae. Inicia sessão para reivindicá-lo como representante da organização.",
   "This profile is managed by a verified organization representative.":
     "Este perfil é gerido por um representante verificado da organização.",
+  "This umbrella profile is curated by Kintrae. Local spaces keep their own ownership.":
+    "Este perfil agregador é curado pela Kintrae. Os espaços locais mantêm a sua própria propriedade.",
+  "Umbrella profile managed by Kintrae": "Perfil agregador gerido pela Kintrae",
   "Ownership claims are temporarily unavailable.":
     "Os pedidos de propriedade estão temporariamente indisponíveis.",
   "Verification note": "Nota de verificação",
   "Verified owner": "Proprietário verificado",
   "Verify that claimants represent an organization before granting management access.":
     "Confirma que os requerentes representam a organização antes de conceder acesso.",
+  "Known local spaces under this umbrella.": "Espaços locais conhecidos sob esta organização-mãe.",
   "You do not manage an organization yet.": "Ainda não geres nenhuma organização.",
   "You have not submitted any ownership claims.": "Ainda não submeteste pedidos de propriedade.",
   "Your relationship to the organization": "A tua relação com a organização",

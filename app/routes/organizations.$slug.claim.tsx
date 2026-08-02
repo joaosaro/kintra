@@ -23,7 +23,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     throw new Response("Not found", { headers, status: 404 });
   }
 
-  if (organization.ownerUserId) {
+  if (organization.ownerUserId || organization.isUmbrella) {
     return redirect(localizePath(locale, `/organizations/${params.slug}`), { headers });
   }
 
@@ -38,6 +38,10 @@ export async function action({ params, request }: Route.ActionArgs) {
 
   if (!organization) {
     throw new Response("Not found", { headers, status: 404 });
+  }
+
+  if (organization.isUmbrella) {
+    return redirect(localizePath(locale, `/organizations/${params.slug}`), { headers });
   }
 
   const formData = await request.formData();

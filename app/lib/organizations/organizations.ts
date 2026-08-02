@@ -12,8 +12,10 @@ import type {
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 const summaryFields = `
+  id,
   slug,
   name,
+  acronym,
   organization_legal_form,
   organization_type,
   primary_category,
@@ -24,12 +26,30 @@ const summaryFields = `
   location_visibility,
   latitude,
   longitude,
-  logo_object_path
+  logo_object_path,
+  is_umbrella,
+  umbrella_organization_id,
+  umbrella_relationship_label,
+  umbrella_sort_order,
+  umbrella:organizations!organizations_umbrella_organization_id_fkey(
+    id,
+    slug,
+    name,
+    acronym,
+    primary_category,
+    categories,
+    description,
+    logo_object_path,
+    is_umbrella,
+    umbrella_aliases
+  )
 `;
 
 const legacySummaryFields = `
+  id,
   slug,
   name,
+  acronym,
   primary_category,
   categories,
   neighborhood,
@@ -99,7 +119,12 @@ function isMissingOrganizationColumns(error: unknown) {
       error.message.includes("organization_legal_form") ||
       error.message.includes("entrance_criteria") ||
       error.message.includes("location_visibility") ||
-      error.message.includes("owner_user_id"))
+      error.message.includes("owner_user_id") ||
+      error.message.includes("is_umbrella") ||
+      error.message.includes("umbrella_organization_id") ||
+      error.message.includes("umbrella_relationship_label") ||
+      error.message.includes("umbrella_sort_order") ||
+      error.message.includes("umbrella_aliases"))
   );
 }
 
@@ -125,9 +150,18 @@ function mapSummary(row: DatabaseRow): OrganizationSummary {
     visibility: locationVisibilityFromRow(row),
   });
 
+  const umbrellaRow =
+    typeof row.umbrella === "object" && row.umbrella !== null
+      ? Array.isArray(row.umbrella)
+        ? row.umbrella[0]
+        : row.umbrella
+      : null;
+
   return {
+    id: String(row.id),
     slug: String(row.slug),
     name: String(row.name ?? ""),
+    acronym: String(row.acronym ?? ""),
     logoUrl: null,
     organizationLegalForm: (row.organization_legal_form as OrganizationLegalForm | null) ?? null,
     organizationType: organizationTypeFromRow(row),
@@ -137,6 +171,25 @@ function mapSummary(row: DatabaseRow): OrganizationSummary {
     city: String(row.city ?? ""),
     description: String(row.description ?? ""),
     location: projection.location,
+    isUmbrella: row.is_umbrella === true,
+    umbrella:
+      umbrellaRow && (umbrellaRow as DatabaseRow).is_umbrella === true
+        ? {
+            id: String((umbrellaRow as DatabaseRow).id),
+            slug: String((umbrellaRow as DatabaseRow).slug),
+            name: String((umbrellaRow as DatabaseRow).name ?? ""),
+            acronym: String((umbrellaRow as DatabaseRow).acronym ?? ""),
+            aliases: ((umbrellaRow as DatabaseRow).umbrella_aliases as string[] | null) ?? [],
+            description: String((umbrellaRow as DatabaseRow).description ?? ""),
+            primaryCategory: (umbrellaRow as DatabaseRow).primary_category as CategoryKey,
+            categories: ((umbrellaRow as DatabaseRow).categories as string[]) ?? [],
+            logoUrl: null,
+            relationshipLabel: row.umbrella_relationship_label
+              ? String(row.umbrella_relationship_label)
+              : null,
+            sortOrder: row.umbrella_sort_order == null ? 0 : Number(row.umbrella_sort_order),
+          }
+        : null,
   };
 }
 
@@ -182,7 +235,74 @@ function mapDetail(
     activities: (row.activities as OrganizationDetail["activities"]) ?? [],
     supportOptions: (row.support_options as OrganizationDetail["supportOptions"]) ?? [],
     recommendations: (row.recommendations as OrganizationDetail["recommendations"]) ?? [],
+    childSpaces: [],
   };
+}
+
+async function signSummaryLogos(
+  supabase: SupabaseClient,
+  rows: DatabaseRow[],
+  organizations: OrganizationSummary[],
+) {
+  const logoRows = rows
+    .flatMap((row, index) => {
+      const umbrellaRow =
+        typeof row.umbrella === "object" && row.umbrella !== null
+          ? Array.isArray(row.umbrella)
+            ? row.umbrella[0]
+            : row.umbrella
+          : null;
+
+      return [
+        {
+          index,
+          kind: "organization" as const,
+          objectPath: row.logo_object_path ? String(row.logo_object_path) : null,
+        },
+        {
+          index,
+          kind: "umbrella" as const,
+          objectPath:
+            umbrellaRow && (umbrellaRow as DatabaseRow).logo_object_path
+              ? String((umbrellaRow as DatabaseRow).logo_object_path)
+              : null,
+        },
+      ];
+    })
+    .filter(
+      (entry): entry is { index: number; kind: "organization" | "umbrella"; objectPath: string } =>
+        entry.objectPath !== null,
+    );
+
+  if (logoRows.length === 0) {
+    return organizations;
+  }
+
+  const { data: signed, error: signedError } = await supabase.storage
+    .from("submission-photos")
+    .createSignedUrls(
+      logoRows.map((entry) => entry.objectPath),
+      60 * 15,
+    );
+
+  if (signedError || !signed) {
+    return organizations;
+  }
+
+  for (const [signedIndex, entry] of logoRows.entries()) {
+    if (entry.kind === "organization") {
+      organizations[entry.index].logoUrl = signed[signedIndex]?.signedUrl ?? null;
+      continue;
+    }
+
+    const umbrella = organizations[entry.index].umbrella;
+
+    if (umbrella) {
+      umbrella.logoUrl = signed[signedIndex]?.signedUrl ?? null;
+    }
+  }
+
+  return organizations;
 }
 
 export async function listOrganizations(
@@ -254,35 +374,11 @@ export async function listOrganizations(
   if (error) {
     throw new Error(`Unable to load organizations: ${error.message}`);
   }
+
   const rows = data ?? [];
   const organizations = rows.map(mapSummary);
-  const logoRows = rows
-    .map((row, index) => ({
-      index,
-      objectPath: row.logo_object_path ? String(row.logo_object_path) : null,
-    }))
-    .filter((entry): entry is { index: number; objectPath: string } => entry.objectPath !== null);
 
-  if (logoRows.length === 0) {
-    return organizations;
-  }
-
-  const { data: signed, error: signedError } = await supabase.storage
-    .from("submission-photos")
-    .createSignedUrls(
-      logoRows.map((entry) => entry.objectPath),
-      60 * 15,
-    );
-
-  if (signedError || !signed) {
-    return organizations;
-  }
-
-  for (const [signedIndex, entry] of logoRows.entries()) {
-    organizations[entry.index].logoUrl = signed[signedIndex]?.signedUrl ?? null;
-  }
-
-  return organizations;
+  return signSummaryLogos(supabase, rows, organizations);
 }
 
 async function getOrganizationHeroImageUrls(supabase: SupabaseClient, organizationId: string) {
@@ -374,11 +470,32 @@ export async function getOrganizationBySlug(
     throw new Error("Unable to load organization.");
   }
 
-  return mapDetail(row, {
+  const organization = mapDetail(row, {
     heroImageUrl: heroImageUrls[0] ?? null,
     heroImageUrls,
     logoUrl,
   });
+
+  if (!organization.isUmbrella) {
+    return organization;
+  }
+
+  const { data: childData, error: childError } = await supabase
+    .from("organizations")
+    .select(summaryFields)
+    .eq("status", "approved")
+    .eq("umbrella_organization_id", organizationId)
+    .order("umbrella_sort_order")
+    .order("name");
+
+  if (childError && !isMissingOrganizationColumns(childError)) {
+    throw new Error("Unable to load organization.");
+  }
+
+  const childRows = (childData ?? []) as DatabaseRow[];
+  organization.childSpaces = await signSummaryLogos(supabase, childRows, childRows.map(mapSummary));
+
+  return organization;
 }
 
 export async function updateOrganizationProfileContent(

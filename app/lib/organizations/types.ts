@@ -65,8 +65,10 @@ export const organizationTypes = ["space", "initiative"] as const;
 export type OrganizationType = (typeof organizationTypes)[number];
 
 export type OrganizationSummary = {
+  id: string;
   slug: string;
   name: string;
+  acronym: string;
   logoUrl: string | null;
   organizationLegalForm: OrganizationLegalForm | null;
   organizationType: OrganizationType;
@@ -77,12 +79,26 @@ export type OrganizationSummary = {
   description: string;
   distanceLabel?: string;
   location: { latitude: number; longitude: number } | null;
+  isUmbrella: boolean;
+  umbrella: OrganizationUmbrellaSummary | null;
+};
+
+export type OrganizationUmbrellaSummary = {
+  id: string;
+  slug: string;
+  name: string;
+  acronym: string;
+  aliases: string[];
+  description: string;
+  primaryCategory: CategoryKey;
+  categories: string[];
+  logoUrl: string | null;
+  relationshipLabel: string | null;
+  sortOrder: number;
 };
 
 export type OrganizationDetail = OrganizationSummary & {
-  id: string;
   ownerUserId: string | null;
-  acronym: string;
   heroImageUrl: string | null;
   heroImageUrls: string[];
   entranceCriteria: string | null;
@@ -120,6 +136,7 @@ export type OrganizationDetail = OrganizationSummary & {
     neighborhood: string;
     distanceLabel?: string;
   }>;
+  childSpaces: OrganizationSummary[];
 };
 
 export type LocationFilter =
