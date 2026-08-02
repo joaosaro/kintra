@@ -123,6 +123,7 @@ export type OrganizationDetail = OrganizationSummary & {
 };
 
 export type LocationFilter =
+  | { type: "region"; region: string }
   | { type: "city"; city: string }
   | { type: "neighborhood"; city: string; neighborhood: string };
 

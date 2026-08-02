@@ -3,7 +3,7 @@
 ## Status
 
 - Stage: MVP / implemented product snapshot
-- Initial market: Lisbon, Portugal
+- Initial market: Lisbon Metropolitan Area, Portugal
 - Product surface: Responsive bilingual web application
 - Supported UI languages: Portuguese and English
 - Last updated: June 14, 2026
@@ -13,9 +13,9 @@
 Kintrae is a map-first platform for discovering local associations,
 cooperatives, collectives, initiatives, and community spaces.
 
-The current product helps people explore community life in Lisbon, inspect
-organization profiles, save organizations, and contribute new or corrected
-entries through a moderated workflow.
+The current product helps people explore community life across the Lisbon
+Metropolitan Area, inspect organization profiles, save organizations, and
+contribute new or corrected entries through a moderated workflow.
 
 The product is intentionally not a neutral database dump. Kintrae presents
 community organizations through curated public records, clear participation
@@ -37,8 +37,8 @@ contributions, and location-privacy controls.
 
 Kintrae should help people:
 
-- Discover relevant Lisbon community organizations by place, category, and
-  context.
+- Discover relevant Lisbon metropolitan community organizations by place,
+  category, and context.
 - Understand whether an organization is relevant, trustworthy, and open to
   participation.
 - Keep track of organizations they may want to revisit.
@@ -232,8 +232,8 @@ representative management begins only after ownership review.
 - Public records must respect location visibility and curator-only safety
   fields.
 - Saved organizations are private utility, not public popularity signals.
-- Kintrae remains Lisbon-first until additional cities have real content and
-  operating support.
+- Kintrae remains Lisbon metropolitan area-first until additional regions have
+  real content and operating support.
 
 ## Current Constraints and Gaps
 

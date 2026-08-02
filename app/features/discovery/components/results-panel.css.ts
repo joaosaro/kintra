@@ -386,12 +386,17 @@ export const popoverOption = style({
   },
 });
 
-export const popoverOptionCity = style({
+export const popoverOptionRegion = style({
   fontWeight: 700,
 });
 
+export const popoverOptionCity = style({
+  paddingLeft: 22,
+  fontWeight: 650,
+});
+
 export const popoverOptionNeighborhood = style({
-  paddingLeft: 28,
+  paddingLeft: 34,
   fontSize: 13,
   color: vars.color.muted,
   selectors: {

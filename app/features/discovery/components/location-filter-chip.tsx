@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { cities } from "~/lib/organizations/cities";
-
+import {
+  buildMatchingGroups,
+  buildNeighborhoodsByCity,
+  getLocationLabel,
+} from "./location-filter-options";
 import * as styles from "./results-panel.css";
 
 import type { LocationFilter, OrganizationSummary } from "~/lib/organizations/types";
@@ -32,57 +35,44 @@ export function LocationFilterChip({
     setSearch("");
   };
 
-  const neighborhoodsByCity = cities.reduce<Record<string, string[]>>((acc, city) => {
-    if (city.neighborhoods.length > 0) {
-      acc[city.key] = [...city.neighborhoods];
-    } else {
-      acc[city.key] = [
-        ...new Set(
-          allOrganizations
-            .filter((o) => o.city === city.key && o.neighborhood)
-            .map((o) => o.neighborhood),
-        ),
-      ].sort();
+  const neighborhoodsByCity = buildNeighborhoodsByCity(allOrganizations);
+  const searchLower = search.toLowerCase();
+  const matchingGroups = buildMatchingGroups({ neighborhoodsByCity, searchLower, t });
+
+  const label = getLocationLabel(locationFilter, t);
+  const isNeighborhood = locationFilter.type === "neighborhood";
+
+  function handleChipClick() {
+    if (isNeighborhood) {
+      onLocationChange({ type: "city", city: locationFilter.city });
+
+      return;
     }
 
-    return acc;
-  }, {});
+    setOpen((value) => !value);
+  }
 
-  const searchLower = search.toLowerCase();
-  const matchingCities = cities.filter((c) => t(c.label).toLowerCase().includes(searchLower));
-  const matchingGroups = cities
-    .map((c) => ({
-      city: c,
-      neighborhoods: (neighborhoodsByCity[c.key] ?? []).filter((n) =>
-        n.toLowerCase().includes(searchLower),
-      ),
-    }))
-    .filter(
-      (g) => g.neighborhoods.length > 0 || matchingCities.some((mc) => mc.key === g.city.key),
-    );
+  function getChipClassName() {
+    if (isNeighborhood) {
+      return `${styles.filterChip} ${styles.filterChipActive}`;
+    }
 
-  const cityObj = cities.find((c) => c.key === locationFilter.city);
-  const label =
-    locationFilter.type === "neighborhood"
-      ? locationFilter.neighborhood
-      : cityObj
-        ? t(cityObj.label)
-        : locationFilter.city;
-  const isNeighborhood = locationFilter.type === "neighborhood";
+    return styles.filterChip;
+  }
+
+  function getChipSuffix() {
+    if (isNeighborhood) {
+      return " ×";
+    }
+
+    return " ▾";
+  }
 
   return (
     <div className={styles.filterChipWrap}>
-      <button
-        type="button"
-        className={`${styles.filterChip} ${isNeighborhood ? styles.filterChipActive : ""}`}
-        onClick={() =>
-          isNeighborhood
-            ? onLocationChange({ type: "city", city: locationFilter.city })
-            : setOpen((v) => !v)
-        }
-      >
+      <button type="button" className={getChipClassName()} onClick={handleChipClick}>
         {label}
-        {isNeighborhood ? " ×" : " ▾"}
+        {getChipSuffix()}
       </button>
       {open ? (
         <>
@@ -97,39 +87,53 @@ export function LocationFilterChip({
               ref={searchInputRef}
               type="search"
               className={styles.popoverSearch}
-              placeholder={t("Search cities or neighborhoods...")}
+              placeholder={t("Search regions, cities, or neighborhoods...")}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
             <div className={styles.popoverList}>
-              {matchingGroups.map(({ city, neighborhoods }) => (
-                <div key={city.key}>
+              {matchingGroups.map(({ region, cities: regionCities }) => (
+                <div key={region.key}>
                   <button
                     type="button"
-                    className={`${styles.popoverOption} ${styles.popoverOptionCity}`}
+                    className={`${styles.popoverOption} ${styles.popoverOptionRegion}`}
                     onClick={() => {
-                      onLocationChange({ type: "city", city: city.key });
+                      onLocationChange({ type: "region", region: region.key });
                       close();
                     }}
                   >
-                    {t(city.label)}
+                    {t(region.label)}
                   </button>
-                  {neighborhoods.map((n) => (
-                    <button
-                      key={n}
-                      type="button"
-                      className={`${styles.popoverOption} ${styles.popoverOptionNeighborhood}`}
-                      onClick={() => {
-                        onLocationChange({
-                          type: "neighborhood",
-                          city: city.key,
-                          neighborhood: n,
-                        });
-                        close();
-                      }}
-                    >
-                      {n}
-                    </button>
+                  {regionCities.map(({ city, neighborhoods }) => (
+                    <div key={city.key}>
+                      <button
+                        type="button"
+                        className={`${styles.popoverOption} ${styles.popoverOptionCity}`}
+                        onClick={() => {
+                          onLocationChange({ type: "city", city: city.key });
+                          close();
+                        }}
+                      >
+                        {t(city.label)}
+                      </button>
+                      {neighborhoods.map((n) => (
+                        <button
+                          key={n}
+                          type="button"
+                          className={`${styles.popoverOption} ${styles.popoverOptionNeighborhood}`}
+                          onClick={() => {
+                            onLocationChange({
+                              type: "neighborhood",
+                              city: city.key,
+                              neighborhood: n,
+                            });
+                            close();
+                          }}
+                        >
+                          {n}
+                        </button>
+                      ))}
+                    </div>
                   ))}
                 </div>
               ))}

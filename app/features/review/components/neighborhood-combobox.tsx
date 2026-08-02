@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import { Combobox } from "~/components/ui/combobox";
 import { cities } from "~/lib/organizations/cities";
@@ -10,6 +11,7 @@ export function NeighborhoodCombobox({
   city: string;
   initialValue: string;
 }) {
+  const { t } = useTranslation();
   const [selected, setSelected] = useState(initialValue);
 
   const cityData = cities.find((c) => c.key === city) ?? cities[0];
@@ -20,13 +22,13 @@ export function NeighborhoodCombobox({
       {selected ? <input type="hidden" name="neighborhood" value={selected} /> : null}
       <Combobox
         allowCustomValue
-        inputLabel="Neighborhood"
+        inputLabel={t("Neighborhood")}
         onChange={(value) => setSelected(value as string)}
         options={neighborhoods.map((neighborhood) => ({
           label: neighborhood,
           value: neighborhood,
         }))}
-        placeholder="Search neighborhoods..."
+        placeholder={t("Search neighborhoods...")}
         value={selected}
       />
     </>

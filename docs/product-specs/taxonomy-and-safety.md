@@ -35,6 +35,53 @@ projects, and networks:
 - Space
 - Initiative
 
+## Location Taxonomy
+
+Kintrae uses a three-level public location taxonomy for Lisbon metropolitan
+discovery:
+
+1. Region
+2. City or municipality
+3. Neighborhood
+
+The initial region is `Área Metropolitana de Lisboa` / `Lisbon Metropolitan
+Area`. It contains the supported metropolitan cities and municipalities:
+
+- Alcochete
+- Almada
+- Amadora
+- Barreiro
+- Cascais
+- Lisboa
+- Loures
+- Mafra
+- Moita
+- Montijo
+- Odivelas
+- Oeiras
+- Palmela
+- Seixal
+- Sesimbra
+- Setúbal
+- Sintra
+- Vila Franca de Xira
+
+The existing neighborhood field remains the third public location level. In
+Lisboa it can represent familiar city neighborhoods or grouped city areas.
+Outside Lisboa, neighborhood values may represent grouped localities or parish
+clusters when that creates a more useful discovery surface than very small
+administrative units.
+
+Grouping principles:
+
+- Keep the hierarchy stable as region -> city or municipality -> neighborhood.
+- Do not replace neighborhood fields with a generic area field.
+- Prefer recognizable local labels over invented statistical names.
+- Group very small localities where needed so filters contain enough
+  organizations to be useful.
+- Treat location taxonomy as discovery context, not as proof of exact address,
+  service boundary, or location visibility.
+
 ## Location Visibility Journey
 
 Contributors and curators choose how precise public location information should
