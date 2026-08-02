@@ -40,7 +40,12 @@ export async function loadRootAuthState(request: Request): Promise<{
   } = await supabase.auth.getUser();
 
   if (error || !user) {
-    return { headers, locale: await resolveRequestLocale(request), pendingReviewCount: null, user: null };
+    return {
+      headers,
+      locale: await resolveRequestLocale(request),
+      pendingReviewCount: null,
+      user: null,
+    };
   }
 
   const [role, profileLocale] = await Promise.all([
@@ -56,7 +61,7 @@ export async function loadRootAuthState(request: Request): Promise<{
 
   if (role === "curator" || role === "admin") {
     const { count } = await supabase
-      .from("organizations")
+      .from("directory_entries")
       .select("id", { count: "exact", head: true })
       .eq("status", "pending_review");
     pendingReviewCount = count ?? 0;

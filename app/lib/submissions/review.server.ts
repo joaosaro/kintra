@@ -42,7 +42,7 @@ export async function getApprovedOrganizationEditorState(
 
 export async function listPendingSubmissions(supabase: SupabaseClient) {
   const { data, error } = await supabase
-    .from("organizations")
+    .from("directory_entries")
     .select(
       `
         id,

@@ -159,16 +159,28 @@ database migrations and RLS design.
 - Optional center coordinates
 - `is_active`
 
-### Organizations
+### Spaces And Initiatives
 
-Canonical organization identity and content:
+Kintrae stores public directory entries in separate first-class tables:
+
+- `spaces` for local places, hubs, groups, or units that people can discover
+  primarily as a place or local participation point.
+- `initiatives` for initiatives, networks, programs, umbrella profiles, or
+  other entities discovered primarily by purpose, affiliation, area, or
+  participation path.
+
+Shared discovery and profile reads use the read-only `directory_entries` union.
+Writes route to the concrete table selected by entry type.
+
+Shared columns:
 
 - `id`
 - `slug`
 - `name`
 - `alternate_name`
 - Description
-- `organization_type`
+- `organization_type` — fixed by table: `space` in `spaces`, `initiative` in
+  `initiatives`
 - Website, Instagram, email, and phone
 - Accessibility notes
 - `public_position_status` — `public_position_status` enum:
@@ -183,23 +195,8 @@ Canonical organization identity and content:
   religious affiliation disclosure level. Curator-only field.
 - Created and updated timestamps
 
-An organization is independent of a city because it may have a presence in
-multiple cities.
-
-Spaces and initiatives are decoupled into first-class membership tables while
-`organizations` remains the canonical identity and shared public profile
-content table. The transitional `organization_type` value is still present on
-`organizations` for compatibility with existing routes and submissions, but the
-database syncs it into:
-
-- `spaces.organization_id` for local places, hubs, groups, or units that people
-  can discover primarily as a place or local participation point.
-- `initiatives.organization_id` for initiatives, networks, programs, umbrella
-  profiles, or other entities that are discovered primarily by purpose,
-  affiliation, area, or participation path.
-
-Future feature-specific fields should prefer the dedicated kind table instead
-of adding more space-only or initiative-only columns to `organizations`.
+Future feature-specific fields should prefer the dedicated concrete table
+instead of adding more nullable shared columns to both entry kinds.
 
 `public_position_status`, `public_position_text`,
 `religious_affiliation_status`, and `religious_affiliation_text` are

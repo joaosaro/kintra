@@ -36,18 +36,7 @@ const summaryFields = `
   umbrella_organization_id,
   umbrella_relationship_label,
   umbrella_sort_order,
-  umbrella:organizations!organizations_umbrella_organization_id_fkey(
-    id,
-    slug,
-    name,
-    acronym,
-    primary_category,
-    categories,
-    description,
-    logo_object_path,
-    is_umbrella,
-    umbrella_aliases
-  )
+  umbrella_aliases
 `;
 
 const summaryFieldsWithoutUmbrellaJoin = `
@@ -205,6 +194,27 @@ function organizationTypeFromRow(row: DatabaseRow): OrganizationType {
   return row.organization_type === "space" || row.organization_type === "initiative"
     ? row.organization_type
     : "initiative";
+}
+
+function tableForOrganizationType(type: OrganizationType) {
+  return type === "space" ? "spaces" : "initiatives";
+}
+
+async function findEntryTable(
+  supabase: SupabaseClient,
+  id: string,
+): Promise<"spaces" | "initiatives" | null> {
+  const { data, error } = await supabase
+    .from("directory_entries")
+    .select("id, organization_type")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error || !data) {
+    return null;
+  }
+
+  return tableForOrganizationType(organizationTypeFromRow(data as DatabaseRow));
 }
 
 function locationVisibilityFromRow(row: DatabaseRow): LocationVisibility | null {
@@ -399,7 +409,7 @@ async function attachUmbrellaRows(supabase: SupabaseClient, rows: DatabaseRow[])
   }
 
   const { data, error } = await supabase
-    .from("organizations")
+    .from("directory_entries")
     .select(
       `
         id,
@@ -448,7 +458,7 @@ export async function listOrganizations(
   supabase: SupabaseClient,
   filters: OrganizationFilters = {},
 ): Promise<OrganizationSummary[]> {
-  let query = supabase.from("organizations").select(summaryFields).eq("status", "approved");
+  let query = supabase.from("directory_entries").select(summaryFields).eq("status", "approved");
 
   if (filters.category && filters.category !== "all") {
     query = query.eq("primary_category", filters.category);
@@ -485,7 +495,7 @@ export async function listOrganizations(
 
   if (error && isMissingUmbrellaRelationship(error)) {
     let noJoinQuery = supabase
-      .from("organizations")
+      .from("directory_entries")
       .select(summaryFieldsWithoutUmbrellaJoin)
       .eq("status", "approved");
 
@@ -522,7 +532,7 @@ export async function listOrganizations(
 
   if (error && isMissingUmbrellaColumns(error)) {
     let compatibleQuery = supabase
-      .from("organizations")
+      .from("directory_entries")
       .select(compatibleSummaryFields)
       .eq("status", "approved");
 
@@ -558,7 +568,7 @@ export async function listOrganizations(
 
   if (error && isMissingOrganizationColumns(error)) {
     let legacyQuery = supabase
-      .from("organizations")
+      .from("directory_entries")
       .select(legacySummaryFields)
       .eq("status", "approved");
 
@@ -633,7 +643,7 @@ export async function getOrganizationBySlug(
 
   {
     const result = await supabase
-      .from("organizations")
+      .from("directory_entries")
       .select(detailFields)
       .eq("slug", slug)
       .eq("status", "approved")
@@ -644,7 +654,7 @@ export async function getOrganizationBySlug(
 
   if (error && isMissingUmbrellaColumns(error)) {
     const compatibleResult = await supabase
-      .from("organizations")
+      .from("directory_entries")
       .select(compatibleDetailFields)
       .eq("slug", slug)
       .eq("status", "approved")
@@ -655,7 +665,7 @@ export async function getOrganizationBySlug(
 
   if (error && isMissingOrganizationColumns(error)) {
     const legacyResult = await supabase
-      .from("organizations")
+      .from("directory_entries")
       .select(legacyDetailFields)
       .eq("slug", slug)
       .eq("status", "approved")
@@ -702,7 +712,7 @@ export async function getOrganizationBySlug(
   }
 
   const { data: childData, error: childError } = await supabase
-    .from("organizations")
+    .from("directory_entries")
     .select(summaryFields)
     .eq("status", "approved")
     .eq("umbrella_organization_id", organizationId)
@@ -742,8 +752,14 @@ export async function updateOrganizationProfileContent(
     payload.support_options = values.supportOptions;
   }
 
+  const table = await findEntryTable(supabase, id);
+
+  if (!table) {
+    return false;
+  }
+
   const { data, error } = await supabase
-    .from("organizations")
+    .from(table)
     .update(payload)
     .eq("id", id)
     .eq("status", "approved")

@@ -42,8 +42,9 @@ Important route families:
 - Supabase Auth owns identities.
 - Application roles are stored in `user_roles`.
 - Profiles store display name and locale.
-- Submissions are represented by records in `organizations`; status drives the
-  lifecycle.
+- Submissions are represented by records in `spaces` or `initiatives`; status
+  drives the lifecycle. Shared discovery reads use the read-only
+  `directory_entries` union.
 - Organization photos are stored in `organization_photos` and object storage.
 - RLS is the database security boundary. UI checks are never sufficient.
 

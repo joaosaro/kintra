@@ -5,59 +5,63 @@ import type { OrganizationSummary, CategoryKey } from "~/lib/organizations/types
 
 type SavedRow = {
   saved_at: string;
-  organizations: {
-    id: string;
-    slug: string;
-    name: string;
-    acronym: string | null;
-    organization_legal_form: string | null;
-    organization_type: string;
-    primary_category: string;
-    categories: string[];
-    neighborhood: string;
-    city: string;
-    description: string;
-    location_visibility: string | null;
-    latitude: number | null;
-    longitude: number | null;
-  };
+  organization_id: string;
 };
 
-function mapSavedRow(row: SavedRow): OrganizationSummary & { savedAt: string } {
-  const org = row.organizations;
+type SavedOrganizationRow = {
+  id: string;
+  slug: string;
+  name: string;
+  acronym: string | null;
+  organization_legal_form: string | null;
+  organization_type: string;
+  primary_category: string;
+  categories: string[];
+  neighborhood: string;
+  city: string;
+  description: string;
+  location_visibility: string | null;
+  latitude: number | null;
+  longitude: number | null;
+};
+
+function mapSavedRow(
+  row: SavedOrganizationRow,
+  savedAt: string,
+): OrganizationSummary & { savedAt: string } {
   const projection = projectPublicLocation({
-    latitude: org.latitude,
-    longitude: org.longitude,
-    seed: org.slug,
+    latitude: row.latitude,
+    longitude: row.longitude,
+    seed: row.slug,
     visibility:
-      org.location_visibility === "exact" ||
-      org.location_visibility === "approximate" ||
-      org.location_visibility === "neighborhood_only"
-        ? org.location_visibility
+      row.location_visibility === "exact" ||
+      row.location_visibility === "approximate" ||
+      row.location_visibility === "neighborhood_only"
+        ? row.location_visibility
         : null,
   });
 
   return {
-    id: org.id,
-    slug: org.slug,
-    name: org.name,
-    acronym: org.acronym ?? "",
+    id: row.id,
+    slug: row.slug,
+    name: row.name,
+    acronym: row.acronym ?? "",
     logoUrl: null,
     organizationLegalForm:
-      org.organization_legal_form as OrganizationSummary["organizationLegalForm"],
+      row.organization_legal_form as OrganizationSummary["organizationLegalForm"],
     organizationType:
-      org.organization_type === "space" || org.organization_type === "initiative"
-        ? org.organization_type
+      row.organization_type === "space" || row.organization_type === "initiative"
+        ? row.organization_type
         : "initiative",
-    primaryCategory: org.primary_category as CategoryKey,
-    categories: org.categories ?? [],
-    neighborhood: org.neighborhood ?? "",
-    city: org.city ?? "",
-    description: org.description,
+    primaryCategory: row.primary_category as CategoryKey,
+    categories: row.categories ?? [],
+    neighborhood: row.neighborhood ?? "",
+    city: row.city ?? "",
+    description: row.description,
     location: projection.location,
     isUmbrella: false,
     umbrella: null,
-    savedAt: row.saved_at,
+    savedAt,
   };
 }
 
@@ -112,15 +116,30 @@ export async function listSavedOrganizationSlugs(
 ): Promise<string[]> {
   const { data, error } = await supabase
     .from("saved_organizations")
-    .select(`organizations!inner(slug)`)
-    .eq("user_id", userId)
-    .eq("organizations.status", "approved");
+    .select("organization_id")
+    .eq("user_id", userId);
 
   if (error) {
     throw new Error("Unable to load saved organizations.");
   }
 
-  return (data ?? []).map((row) => (row.organizations as unknown as { slug: string }).slug);
+  const ids = (data ?? []).map((row) => String(row.organization_id));
+
+  if (ids.length === 0) {
+    return [];
+  }
+
+  const { data: organizations, error: organizationsError } = await supabase
+    .from("directory_entries")
+    .select("slug")
+    .in("id", ids)
+    .eq("status", "approved");
+
+  if (organizationsError) {
+    throw new Error("Unable to load saved organizations.");
+  }
+
+  return (organizations ?? []).map((row) => String(row.slug));
 }
 
 export async function listSavedOrganizations(
@@ -129,24 +148,42 @@ export async function listSavedOrganizations(
 ): Promise<Array<OrganizationSummary & { savedAt: string }>> {
   const { data, error } = await supabase
     .from("saved_organizations")
-    .select(
-      `
-      saved_at,
-      organizations!inner(
-        id, slug, name, acronym, organization_legal_form, organization_type,
-        primary_category, categories, neighborhood, city,
-        description,
-        location_visibility, latitude, longitude, status
-      )
-    `,
-    )
+    .select("saved_at, organization_id")
     .eq("user_id", userId)
-    .eq("organizations.status", "approved")
     .order("saved_at", { ascending: false });
 
   if (error) {
     throw new Error("Unable to load saved organizations.");
   }
 
-  return (data ?? []).map((row) => mapSavedRow(row as unknown as SavedRow));
+  const savedRows = (data ?? []) as SavedRow[];
+  const savedAtById = new Map(
+    savedRows.map((row) => [String(row.organization_id), String(row.saved_at)] as const),
+  );
+  const ids = [...savedAtById.keys()];
+
+  if (ids.length === 0) {
+    return [];
+  }
+
+  const { data: organizations, error: organizationsError } = await supabase
+    .from("directory_entries")
+    .select(
+      `
+        id, slug, name, acronym, organization_legal_form, organization_type,
+        primary_category, categories, neighborhood, city,
+        description,
+        location_visibility, latitude, longitude, status
+      `,
+    )
+    .in("id", ids)
+    .eq("status", "approved");
+
+  if (organizationsError) {
+    throw new Error("Unable to load saved organizations.");
+  }
+
+  return ((organizations ?? []) as SavedOrganizationRow[])
+    .map((row) => mapSavedRow(row, savedAtById.get(row.id) ?? ""))
+    .sort((first, second) => second.savedAt.localeCompare(first.savedAt));
 }
