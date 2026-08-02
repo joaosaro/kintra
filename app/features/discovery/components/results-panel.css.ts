@@ -669,6 +669,18 @@ export const mapAction = style({
 });
 globalStyle(`${mapAction} svg`, { width: 14, height: 14 });
 
+export const mapActionButton = style([
+  mapAction,
+  {
+    border: 0,
+    background: "transparent",
+    padding: 0,
+    fontFamily: "inherit",
+    cursor: "pointer",
+    pointerEvents: "auto",
+  },
+]);
+
 export const profileLink = style({
   display: "inline-flex",
   alignItems: "center",

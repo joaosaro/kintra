@@ -1,0 +1,47 @@
+import type {
+  CategoryKey,
+  LocationFilter,
+  OrganizationLegalForm,
+  OrganizationSummary,
+  OrganizationType,
+  OrganizationUmbrellaSummary,
+} from "~/lib/organizations/types";
+
+export type DiscoverySearchIntent = "broad_family" | "umbrella" | "local" | "generic";
+
+export type DiscoveryFilters = {
+  query: string;
+  category: CategoryKey | "all";
+  organizationLegalForm: OrganizationLegalForm | "all";
+  organizationType: OrganizationType | "all";
+  locationFilter: LocationFilter;
+};
+
+export type DiscoveryResultItem =
+  | {
+      type: "space";
+      organization: OrganizationSummary;
+      umbrellaContext: OrganizationUmbrellaSummary | null;
+      rankReason: "local_match" | "text_match" | "filter_match";
+    }
+  | {
+      type: "umbrella_group";
+      umbrella: OrganizationUmbrellaSummary;
+      organizations: OrganizationSummary[];
+      matchingCount: number;
+      matchedAreas: string[];
+      isExplicitUmbrellaMatch: boolean;
+    };
+
+export type DiscoveryMapFocus =
+  | { type: "none" }
+  | { type: "space"; slug: string }
+  | { type: "umbrella_group"; umbrellaId: string; childSlugs: string[] };
+
+export type DiscoveryPayload = {
+  filters: DiscoveryFilters;
+  intent: DiscoverySearchIntent;
+  organizations: OrganizationSummary[];
+  results: DiscoveryResultItem[];
+  focus: DiscoveryMapFocus;
+};

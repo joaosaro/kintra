@@ -50,6 +50,15 @@ const summaryFields = `
   )
 `;
 
+const summaryFieldsWithoutUmbrellaJoin = `
+  ${compatibleSummaryFields},
+  is_umbrella,
+  umbrella_organization_id,
+  umbrella_relationship_label,
+  umbrella_sort_order,
+  umbrella_aliases
+`;
+
 const legacySummaryFields = `
   id,
   slug,
@@ -164,6 +173,15 @@ function isMissingUmbrellaColumns(error: unknown) {
     message.includes("umbrella_relationship_label") ||
     message.includes("umbrella_sort_order") ||
     message.includes("umbrella_aliases") ||
+    message.includes("organizations_umbrella_organization_id_fkey") ||
+    (message.includes("relationship") && message.includes("schema cache"))
+  );
+}
+
+function isMissingUmbrellaRelationship(error: unknown) {
+  const message = getErrorMessage(error);
+
+  return (
     message.includes("organizations_umbrella_organization_id_fkey") ||
     (message.includes("relationship") && message.includes("schema cache"))
   );
@@ -365,6 +383,67 @@ async function signSummaryLogos(
   return organizations;
 }
 
+async function attachUmbrellaRows(supabase: SupabaseClient, rows: DatabaseRow[]) {
+  const umbrellaIds = [
+    ...new Set(
+      rows
+        .map((row) =>
+          row.umbrella_organization_id == null ? null : String(row.umbrella_organization_id),
+        )
+        .filter((id): id is string => Boolean(id)),
+    ),
+  ];
+
+  if (umbrellaIds.length === 0) {
+    return rows;
+  }
+
+  const { data, error } = await supabase
+    .from("organizations")
+    .select(
+      `
+        id,
+        slug,
+        name,
+        acronym,
+        primary_category,
+        categories,
+        description,
+        logo_object_path,
+        is_umbrella,
+        umbrella_aliases
+      `,
+    )
+    .in("id", umbrellaIds)
+    .eq("status", "approved")
+    .eq("is_umbrella", true);
+
+  if (error || !data) {
+    return rows;
+  }
+
+  const umbrellasById = new Map(
+    (data as DatabaseRow[]).map((row) => [String(row.id), row] as const),
+  );
+
+  return rows.map((row) => {
+    const umbrellaId =
+      row.umbrella_organization_id == null ? null : String(row.umbrella_organization_id);
+
+    if (!umbrellaId) {
+      return row;
+    }
+
+    const umbrella = umbrellasById.get(umbrellaId);
+
+    if (!umbrella) {
+      return row;
+    }
+
+    return { ...row, umbrella };
+  });
+}
+
 export async function listOrganizations(
   supabase: SupabaseClient,
   filters: OrganizationFilters = {},
@@ -402,6 +481,43 @@ export async function listOrganizations(
     const result = await query.order("name");
     data = (result.data ?? null) as DatabaseRow[] | null;
     error = result.error;
+  }
+
+  if (error && isMissingUmbrellaRelationship(error)) {
+    let noJoinQuery = supabase
+      .from("organizations")
+      .select(summaryFieldsWithoutUmbrellaJoin)
+      .eq("status", "approved");
+
+    if (filters.category && filters.category !== "all") {
+      noJoinQuery = noJoinQuery.eq("primary_category", filters.category);
+    }
+
+    if (filters.organizationLegalForm && filters.organizationLegalForm !== "all") {
+      noJoinQuery = noJoinQuery.eq("organization_legal_form", filters.organizationLegalForm);
+    }
+
+    if (filters.organizationType && filters.organizationType !== "all") {
+      noJoinQuery = noJoinQuery.eq("organization_type", filters.organizationType);
+    }
+
+    if (search) {
+      noJoinQuery = noJoinQuery.or(
+        [
+          `name.ilike.%${search}%`,
+          `neighborhood.ilike.%${search}%`,
+          `description.ilike.%${search}%`,
+        ].join(","),
+      );
+    }
+
+    const noJoinResult = await noJoinQuery.order("name");
+    data = (noJoinResult.data ?? null) as DatabaseRow[] | null;
+    error = noJoinResult.error;
+
+    if (!error && data) {
+      data = await attachUmbrellaRows(supabase, data);
+    }
   }
 
   if (error && isMissingUmbrellaColumns(error)) {

@@ -568,6 +568,11 @@ export function OrganizationProfile({
                           compact
                           organizations={mapOrganizations}
                           selectedOrganization={firstMappableOrganization}
+                          focus={
+                            firstMappableOrganization
+                              ? { type: "space", slug: firstMappableOrganization.slug }
+                              : { type: "none" }
+                          }
                           onSelect={() => undefined}
                           mapCenter={
                             firstMappableOrganization?.location
@@ -636,6 +641,7 @@ export function OrganizationProfile({
                         compact
                         organizations={mapOrganizations}
                         selectedOrganization={organization}
+                        focus={{ type: "space", slug: organization.slug }}
                         onSelect={() => undefined}
                         mapCenter={
                           organization.location

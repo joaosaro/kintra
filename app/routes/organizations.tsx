@@ -1,12 +1,22 @@
 import { data } from "react-router";
 
 import { DiscoveryShell } from "~/features/discovery/components/discovery-shell";
+import { loadDiscovery } from "~/lib/discovery/discovery.server";
+import { defaultLocationFilter } from "~/lib/discovery/location-filtering";
 import { normalizeLocale, translate } from "~/lib/i18n";
-import { listOrganizations } from "~/lib/organizations/organizations";
 import { listSavedOrganizationSlugs } from "~/lib/saved/saved.server";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/organizations";
+import type { DiscoveryFilters } from "~/lib/discovery/types";
+
+const defaultDiscoveryFilters: DiscoveryFilters = {
+  query: "",
+  category: "all",
+  organizationLegalForm: "all",
+  organizationType: "space",
+  locationFilter: defaultLocationFilter,
+};
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
@@ -30,14 +40,14 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     {
       data: { user },
     },
-    organizations,
-  ] = await Promise.all([supabase.auth.getUser(), listOrganizations(supabase)]);
+    discovery,
+  ] = await Promise.all([supabase.auth.getUser(), loadDiscovery(supabase, defaultDiscoveryFilters)]);
   const savedSlugs = user ? await listSavedOrganizationSlugs(supabase, user.id) : [];
 
   return data(
     {
       locale,
-      organizations,
+      discovery,
       isAuthenticated: !!user,
       savedSlugs,
     },
@@ -48,7 +58,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 export default function Organizations({ loaderData }: Route.ComponentProps) {
   return (
     <DiscoveryShell
-      organizations={loaderData.organizations}
+      discovery={loaderData.discovery}
       isAuthenticated={loaderData.isAuthenticated}
       savedSlugs={loaderData.savedSlugs}
     />

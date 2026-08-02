@@ -155,6 +155,196 @@ Recommended behavior:
 
 This threshold is a product default and may change after usability testing.
 
+## Discovery UX Handoff
+
+This handoff turns the multi-space product direction into implementable discovery
+behavior for search, results, and map interaction. It does not specify visual
+styling or component implementation.
+
+### Search Behavior
+
+Discovery search should classify multi-space matches by intent:
+
+- **Broad family intent**: generic family terms such as "Escuteiros", "scouts",
+  or equivalent localized aliases. Rank a recognizable family or umbrella
+  grouped result near the top when three or more matching spaces are available.
+- **Umbrella or network intent**: direct umbrella names, aliases, acronyms, and
+  network terms such as "CNE", "AEP", or "Refood". Prioritize the relevant
+  umbrella grouped result, even when fewer than three child spaces match, while
+  keeping child spaces directly accessible.
+- **Local intent**: a query that combines a family or umbrella term with a
+  neighborhood, city, address, or known local group name, such as "Escuteiros
+  Benfica" or "Refood Almada". Rank the matching local space first and show the
+  umbrella as context.
+
+Search ranking should treat spaces as the concrete participation units.
+Umbrella and family groupings help recognition, but they should not bury a clear
+local match. Active filters apply to spaces before grouped result composition.
+When a region, city, neighborhood, map viewport, or other location filter is
+active, search results should include only spaces inside that location scope.
+
+### Result-List Behavior
+
+The result list may contain two result types:
+
+- **Space card**: a direct local space result with normal organization details
+  and a compact relationship label when it belongs to an umbrella.
+- **Grouped umbrella card**: a summary card for currently matching child spaces
+  under the same umbrella or family query.
+
+Grouped umbrella cards should show:
+
+- umbrella or family name
+- short category or relationship context
+- count of matching child spaces for the active query and filters
+- matched cities or neighborhoods
+- compact child-space list with direct links to local profiles
+- an affordance to expand the child-space list inline when more children match
+
+The default grouping rule is:
+
+- group when three or more matching spaces share an umbrella
+- show direct space cards for one or two matching spaces
+- allow an explicit umbrella or network query to show a grouped card with fewer
+  than three matching spaces
+- never require opening an umbrella page before opening a child space
+
+Grouped card counts must describe the active result set. If the active query and
+filters match two Refood nuclei, the card should say two matching spaces, not
+the total global Refood network. Global network counts may appear only when
+explicitly labeled as total known spaces or total network size.
+
+Location filters are strict for grouped cards. A grouped umbrella card should
+summarize and list only child spaces within the active region, city,
+neighborhood, map viewport, or location scope. Sibling spaces outside the active
+location filter should not appear inside the grouped result unless they are
+behind a separate, explicitly labeled affordance such as "View all spaces in
+network."
+
+### Map Marker and Focus Behavior
+
+Map markers represent actual public locations where participation happens.
+Umbrella organizations do not receive artificial central pins unless they have
+their own real public visitor location.
+
+Marker behavior:
+
+- each visible marker belongs to a public space location, not to the umbrella
+  relationship itself
+- exact, approximate, and neighborhood-only visibility rules are preserved per
+  child space
+- neighborhood-only spaces may appear in the list and grouped card without
+  exposing coordinates
+- marker size is not used solely to communicate multi-space membership
+- larger or emphasized markers are reserved for selected, hovered, clustered, or
+  active focus states
+
+Focusing a grouped umbrella result should put the map into a grouped focus
+state. In that state, all matching child markers are highlighted, the viewport
+may fit to matching visible markers, and hidden-coordinate children remain
+represented in the list without leaking coordinates. Focusing a child inside the
+group switches focus to that child marker or child location state.
+
+### Mobile Behavior
+
+Mobile discovery should preserve the same active query, filters, and grouping
+state across list and map views.
+
+Expected behavior:
+
+- selecting a grouped umbrella result in the list opens or emphasizes the
+  grouped result and offers a clear way to view matching markers on the map
+- switching to the map from a grouped result highlights the matching child
+  markers without resetting the query or filters
+- selecting a child space from an expanded grouped card opens the child profile
+  or child preview directly
+- returning from map to list keeps the grouped card expanded or focused when
+  practical
+- location-privacy wording remains available when a child has approximate or
+  neighborhood-only visibility
+
+### States and Edge Cases
+
+- **No matching child spaces**: do not show an umbrella card unless the umbrella
+  itself has a public visitor location or public profile that matches the query.
+- **Only one or two normal matches**: show direct space cards, with umbrella
+  context on each card.
+- **Explicit umbrella query with few matches**: show the grouped card, but list
+  the child spaces directly within it.
+- **Mixed exact and private locations**: focus visible markers only; list
+  private-location children with their allowed city or neighborhood wording.
+- **Location-filtered umbrella**: show only child spaces inside the active
+  location filter. Do not use the grouped card to surface out-of-location
+  siblings as normal results.
+- **Umbrella with its own public visitor location**: render that real location
+  as a normal marker for the umbrella profile, separate from child-space
+  markers.
+- **Multiple umbrellas match a family query**: rank by text relevance, number of
+  matching filtered spaces, local intent, and existing discovery ranking
+  signals. Do not merge separate umbrellas into one organization unless the data
+  model explicitly supports a non-organization family grouping.
+- **Duplicate or uncertain relationships**: prefer direct space cards and avoid
+  public wording that implies verified affiliation until a curator confirms the
+  relationship.
+
+### Suggested Copy Labels
+
+English:
+
+- "Part of {umbrella}"
+- "{count} matching spaces"
+- "{count} spaces match your search"
+- "Matching spaces in {places}"
+- "View local spaces"
+- "Show on map"
+- "Location shown approximately"
+- "Neighborhood only"
+- "No public map pin for this organization"
+
+Portuguese:
+
+- "Parte de {umbrella}"
+- "{count} espaços correspondentes"
+- "{count} espaços correspondem à sua pesquisa"
+- "Espaços correspondentes em {places}"
+- "Ver espaços locais"
+- "Mostrar no mapa"
+- "Localização aproximada"
+- "Apenas bairro/freguesia"
+- "Sem pin público no mapa para esta organização"
+
+### Acceptance Criteria
+
+- Searching "Escuteiros" shows a scout grouped or family result near the top
+  when three or more scout spaces match.
+- Searching "CNE", "AEP", or "Refood" prioritizes the relevant umbrella
+  grouping while still exposing child spaces directly.
+- Searching "Escuteiros Benfica" ranks Benfica or locally matching scout spaces
+  above the umbrella grouping.
+- Searching a specific local group name, neighborhood, city, or address ranks
+  matching local spaces before broader umbrella context.
+- When one or two spaces match an umbrella through normal filters, the list
+  shows direct space cards instead of a grouped card, unless the query is
+  explicitly umbrella or network intent.
+- Umbrella cards show only child spaces matching the active query and filters.
+- With a location filter active, discovery results show only child spaces
+  matching that location filter; umbrella grouped cards summarize only those
+  in-location spaces and do not list out-of-location siblings.
+- Umbrella card counts do not imply total network size unless the copy
+  explicitly labels the number as a global or total known count.
+- Users can open a local child space directly from a grouped umbrella result.
+- Map does not render artificial umbrella pins for organizations without real
+  public visitor locations.
+- Focusing an umbrella or grouped result highlights all matching child markers
+  that are allowed to appear on the map.
+- Marker size is not used solely to communicate multi-space membership.
+- Exact, approximate, and neighborhood-only location visibility rules are
+  preserved in map and list behavior.
+- Neighborhood-only child spaces are never converted into coordinates for group
+  focus, clustering, or viewport fitting.
+- Mobile supports switching from a grouped list result to focused child markers
+  on the map without losing active search or filter context.
+
 ## Profile Behavior
 
 ### Umbrella Profile
@@ -358,14 +548,12 @@ This feature is successful when:
    "member of", "network", "local space of", or curator-selected labels?
 5. Should saving an umbrella save all child spaces, save only the umbrella
    overview, or be disabled until umbrella pages have independent value?
-6. Should umbrella search rank a nearby child space above the umbrella when the
-   user has active location filters?
-7. What evidence should curators require before linking a space to an umbrella:
+6. What evidence should curators require before linking a space to an umbrella:
    official website, public social profile, submitted proof, or curator
    knowledge?
-8. Should umbrella contact details appear on child profiles, or only on the
+7. Should umbrella contact details appear on child profiles, or only on the
    umbrella page to avoid sending visitors to the wrong channel?
-9. How should duplicate cases be handled where one current organization record
+8. How should duplicate cases be handled where one current organization record
    represents a whole umbrella and another represents one local space?
-10. Should local spaces inherit umbrella logo/media when they lack their own,
+9. Should local spaces inherit umbrella logo/media when they lack their own,
     or should missing local media use the normal Kintrae fallback treatment?

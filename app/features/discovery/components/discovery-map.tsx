@@ -5,11 +5,13 @@ import * as styles from "./discovery-map.css";
 import { OrganizationPreview } from "./organization-preview";
 import { useMapLibreMap } from "../hooks/use-maplibre-map";
 
+import type { DiscoveryMapFocus } from "~/lib/discovery/types";
 import type { OrganizationSummary } from "~/lib/organizations/types";
 
 export function DiscoveryMap({
   organizations,
   selectedOrganization,
+  focus,
   onSelect,
   onCloseSelection,
   compact = false,
@@ -19,6 +21,7 @@ export function DiscoveryMap({
 }: {
   organizations: OrganizationSummary[];
   selectedOrganization: OrganizationSummary | null;
+  focus: DiscoveryMapFocus;
   onSelect: (slug: string) => void;
   onCloseSelection?: () => void;
   compact?: boolean;
@@ -29,7 +32,7 @@ export function DiscoveryMap({
   const { t } = useTranslation();
   const { error, mapElementRef, isReady } = useMapLibreMap({
     organizations,
-    selectedSlug: selectedOrganization?.slug ?? null,
+    focus,
     onSelect,
     compact,
     mapCenter,

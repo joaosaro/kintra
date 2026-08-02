@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { getCategory } from "~/lib/organizations/fixtures";
 
 import type { Map as MapLibreMap, Marker as MapLibreMarker } from "maplibre-gl";
+import type { DiscoveryMapFocus } from "~/lib/discovery/types";
 import type { OrganizationSummary } from "~/lib/organizations/types";
 
 const OPENFREEMAP_STYLE = "https://tiles.openfreemap.org/styles/liberty";
@@ -17,12 +18,20 @@ type LocatedOrganization = OrganizationSummary & {
   location: NonNullable<OrganizationSummary["location"]>;
 };
 
-function updateMarkerSelection(element: HTMLButtonElement, selected: boolean) {
+function updateMarkerSelection(
+  element: HTMLButtonElement,
+  state: "normal" | "grouped" | "selected",
+) {
+  const selected = state === "selected";
+  const grouped = state === "grouped";
+
   element.dataset.selected = String(selected);
-  element.style.width = selected ? "26px" : "20px";
-  element.style.height = selected ? "26px" : "20px";
-  element.style.borderWidth = selected ? "4px" : "2px";
-  element.style.zIndex = selected ? "2" : "1";
+  element.dataset.grouped = String(grouped);
+  element.style.width = selected ? "26px" : grouped ? "23px" : "20px";
+  element.style.height = selected ? "26px" : grouped ? "23px" : "20px";
+  element.style.borderWidth = selected ? "4px" : grouped ? "3px" : "2px";
+  element.style.opacity = state === "normal" ? "0.86" : "1";
+  element.style.zIndex = selected ? "3" : grouped ? "2" : "1";
 }
 
 function getLocatedOrganizations(organizations: OrganizationSummary[]): LocatedOrganization[] {
@@ -39,9 +48,40 @@ function fallbackCenter(organizations: OrganizationSummary[]): [number, number] 
     : [-9.1393, 38.7223];
 }
 
+function getFocusedMarkerState(focus: DiscoveryMapFocus, slug: string) {
+  if (focus.type === "space" && focus.slug === slug) {
+    return "selected";
+  }
+
+  if (focus.type === "umbrella_group" && focus.childSlugs.includes(slug)) {
+    return "grouped";
+  }
+
+  return "normal";
+}
+
+function getFocusedLocatedOrganizations(
+  organizations: OrganizationSummary[],
+  focus: DiscoveryMapFocus,
+) {
+  const locatedOrganizations = getLocatedOrganizations(organizations);
+
+  if (focus.type === "space") {
+    return locatedOrganizations.filter((organization) => organization.slug === focus.slug);
+  }
+
+  if (focus.type === "umbrella_group") {
+    const childSlugs = new Set(focus.childSlugs);
+
+    return locatedOrganizations.filter((organization) => childSlugs.has(organization.slug));
+  }
+
+  return locatedOrganizations;
+}
+
 export function useMapLibreMap({
   organizations,
-  selectedSlug,
+  focus,
   onSelect,
   compact = false,
   mapCenter,
@@ -49,7 +89,7 @@ export function useMapLibreMap({
   autoFitBounds = true,
 }: {
   organizations: OrganizationSummary[];
-  selectedSlug: string | null;
+  focus: DiscoveryMapFocus;
   onSelect: (slug: string) => void;
   compact?: boolean;
   mapCenter?: [number, number];
@@ -65,7 +105,7 @@ export function useMapLibreMap({
   const initialMapCenterRef = useRef(mapCenter);
   const initialMapZoomRef = useRef(mapZoom);
   const onSelectRef = useRef(onSelect);
-  const selectedSlugRef = useRef(selectedSlug);
+  const focusRef = useRef(focus);
   const [error, setError] = useState<string | null>(null);
   const [isReady, setIsReady] = useState(false);
   const mapLongitude = mapCenter?.[0];
@@ -76,8 +116,8 @@ export function useMapLibreMap({
   }, [onSelect]);
 
   useEffect(() => {
-    selectedSlugRef.current = selectedSlug;
-  }, [selectedSlug]);
+    focusRef.current = focus;
+  }, [focus]);
 
   // Map init — runs once per compact change, never on organizations/query changes.
   useEffect(() => {
@@ -181,7 +221,7 @@ export function useMapLibreMap({
       element.style.boxShadow = "0 3px 8px rgba(17, 24, 39, 0.28)";
       element.style.cursor = "pointer";
       element.style.padding = "0";
-      updateMarkerSelection(element, organization.slug === selectedSlugRef.current);
+      updateMarkerSelection(element, getFocusedMarkerState(focusRef.current, organization.slug));
       element.addEventListener("click", () => {
         onSelectRef.current(organization.slug);
       });
@@ -196,9 +236,9 @@ export function useMapLibreMap({
 
   useEffect(() => {
     markersRef.current.forEach(({ element }, slug) => {
-      updateMarkerSelection(element, slug === selectedSlug);
+      updateMarkerSelection(element, getFocusedMarkerState(focus, slug));
     });
-  }, [selectedSlug]);
+  }, [focus]);
 
   useEffect(() => {
     if (!isReady) {
@@ -225,7 +265,7 @@ export function useMapLibreMap({
       return;
     }
 
-    const locatedOrganizations = getLocatedOrganizations(organizations);
+    const locatedOrganizations = getFocusedLocatedOrganizations(organizations, focus);
 
     if (locatedOrganizations.length === 0) {
       return;
@@ -257,7 +297,7 @@ export function useMapLibreMap({
         padding: compact ? 32 : 64,
       },
     );
-  }, [autoFitBounds, compact, isReady, mapZoom, organizations]);
+  }, [autoFitBounds, compact, focus, isReady, mapZoom, organizations]);
 
   return { error, isReady, mapElementRef };
 }

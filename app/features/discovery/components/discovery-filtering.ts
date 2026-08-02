@@ -1,7 +1,8 @@
+import { organizationMatchesLocationFilter } from "~/lib/discovery/location-filtering";
+import { matchesDiscoveryQuery } from "~/lib/discovery/search-intent";
 import {
   cities,
   getCity,
-  getCityRegionKey,
   getLocationRegion,
   locationRegions,
 } from "~/lib/organizations/cities";
@@ -14,12 +15,7 @@ import type {
   OrganizationType,
 } from "~/lib/organizations/types";
 
-const locationFilterStorageKey = "kintra.discovery.locationFilter";
-
-export const defaultLocationFilter: LocationFilter = {
-  type: "city",
-  city: "Lisbon",
-};
+const locationFilterStorageKey = "kintra.discovery.locationFilter.v2";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -116,19 +112,7 @@ export function organizationMatchesLocation(
   organization: OrganizationSummary,
   locationFilter: LocationFilter,
 ) {
-  if (locationFilter.type === "region") {
-    return getCityRegionKey(organization.city) === locationFilter.region;
-  }
-
-  if (organization.city !== locationFilter.city) {
-    return false;
-  }
-
-  if (locationFilter.type !== "neighborhood") {
-    return true;
-  }
-
-  return organization.neighborhood === locationFilter.neighborhood;
+  return organizationMatchesLocationFilter(organization, locationFilter);
 }
 
 export function getLocationScopeKey(locationFilter: LocationFilter) {
@@ -294,7 +278,7 @@ function organizationMatchesQuery(organization: OrganizationSummary, normalizedQ
     .join(" ")
     .toLowerCase();
 
-  return text.includes(normalizedQuery);
+  return matchesDiscoveryQuery(text, normalizedQuery);
 }
 
 export function organizationMatchesFilters({
@@ -331,7 +315,7 @@ export function organizationMatchesFilters({
   }
 
   if (!organizationMatchesType(organization, organizationType)) {
-    return organization.isUmbrella && Boolean(normalizedQuery);
+    return false;
   }
 
   return true;
