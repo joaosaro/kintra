@@ -324,9 +324,15 @@ export function organizationMatchesFilters({
     return false;
   }
 
-  if (!organizationMatchesType(organization, organizationType)) {
+  const matchesQuery = organizationMatchesQuery(organization, normalizedQuery);
+
+  if (!matchesQuery) {
     return false;
   }
 
-  return organizationMatchesQuery(organization, normalizedQuery);
+  if (!organizationMatchesType(organization, organizationType)) {
+    return organization.isUmbrella && Boolean(normalizedQuery);
+  }
+
+  return true;
 }

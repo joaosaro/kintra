@@ -35,6 +35,99 @@ grant update (
   umbrella_aliases
 ) on table public.organizations to authenticated;
 
+insert into public.organizations (
+  slug,
+  name,
+  acronym,
+  description,
+  organization_legal_form,
+  organization_type,
+  primary_category,
+  categories,
+  city,
+  neighborhood,
+  address,
+  postal_code,
+  website_url,
+  email,
+  contact_email,
+  phone,
+  tags,
+  location_visibility,
+  status,
+  source_url,
+  supporting_note,
+  is_umbrella,
+  umbrella_aliases
+)
+select
+  'cne-corpo-nacional-de-escutas',
+  'CNE — Corpo Nacional de Escutas',
+  'CNE',
+  'O Corpo Nacional de Escutas — Escutismo Católico Português é uma associação juvenil de educação não-formal com agrupamentos locais em Portugal. Este perfil agrega espaços locais do CNE conhecidos pela Kintrae.',
+  'association',
+  'initiative',
+  'education',
+  array['education', 'other']::text[],
+  'Lisbon',
+  'Centro Histórico',
+  'Rua Dom Luís I, 34',
+  '1200-152 Lisboa',
+  'https://escutismo.pt',
+  'geral@escutismo.pt',
+  'geral@escutismo.pt',
+  '+351 218 427 020',
+  array['children', 'volunteering', 'registered-association']::text[],
+  'neighborhood_only',
+  'approved',
+  'https://escutismo.pt/o-portal/',
+  'Umbrella profile for CNE local scout groups. Child spaces are seeded in the follow-up CNE local spaces migration.',
+  true,
+  array[
+    'CNE',
+    'Corpo Nacional de Escutas',
+    'Escutismo Católico Português',
+    'Escuteiros CNE',
+    'Escuteiros Corpo Nacional de Escutas'
+  ]::text[]
+where not exists (
+  select 1
+  from public.organizations
+  where slug = 'cne-corpo-nacional-de-escutas'
+);
+
+update public.organizations
+set
+  name = 'CNE — Corpo Nacional de Escutas',
+  acronym = 'CNE',
+  description = 'O Corpo Nacional de Escutas — Escutismo Católico Português é uma associação juvenil de educação não-formal com agrupamentos locais em Portugal. Este perfil agrega espaços locais do CNE conhecidos pela Kintrae.',
+  organization_legal_form = 'association',
+  organization_type = 'initiative',
+  primary_category = 'education',
+  categories = array['education', 'other']::text[],
+  city = 'Lisbon',
+  neighborhood = 'Centro Histórico',
+  address = 'Rua Dom Luís I, 34',
+  postal_code = '1200-152 Lisboa',
+  website_url = 'https://escutismo.pt',
+  email = 'geral@escutismo.pt',
+  contact_email = 'geral@escutismo.pt',
+  phone = '+351 218 427 020',
+  tags = array['children', 'volunteering', 'registered-association']::text[],
+  location_visibility = 'neighborhood_only',
+  status = 'approved',
+  source_url = 'https://escutismo.pt/o-portal/',
+  supporting_note = 'Umbrella profile for CNE local scout groups. Child spaces are seeded in the follow-up CNE local spaces migration.',
+  is_umbrella = true,
+  umbrella_aliases = array[
+    'CNE',
+    'Corpo Nacional de Escutas',
+    'Escutismo Católico Português',
+    'Escuteiros CNE',
+    'Escuteiros Corpo Nacional de Escutas'
+  ]::text[]
+where slug = 'cne-corpo-nacional-de-escutas';
+
 create or replace function private.protect_umbrella_managed_fields()
 returns trigger
 language plpgsql
