@@ -186,6 +186,21 @@ Canonical organization identity and content:
 An organization is independent of a city because it may have a presence in
 multiple cities.
 
+Spaces and initiatives are decoupled into first-class membership tables while
+`organizations` remains the canonical identity and shared public profile
+content table. The transitional `organization_type` value is still present on
+`organizations` for compatibility with existing routes and submissions, but the
+database syncs it into:
+
+- `spaces.organization_id` for local places, hubs, groups, or units that people
+  can discover primarily as a place or local participation point.
+- `initiatives.organization_id` for initiatives, networks, programs, umbrella
+  profiles, or other entities that are discovered primarily by purpose,
+  affiliation, area, or participation path.
+
+Future feature-specific fields should prefer the dedicated kind table instead
+of adding more space-only or initiative-only columns to `organizations`.
+
 `public_position_status`, `public_position_text`,
 `religious_affiliation_status`, and `religious_affiliation_text` are
 curator-managed. Submitters cannot set them via the submission form. General
