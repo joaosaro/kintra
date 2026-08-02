@@ -4,6 +4,7 @@ import {
   getCity,
   getCityRegionKey,
   getLocationRegion,
+  lisbonMetropolitanArea,
   locationRegions,
 } from "~/lib/organizations/cities";
 
@@ -15,11 +16,11 @@ import type {
   OrganizationType,
 } from "~/lib/organizations/types";
 
-const locationFilterStorageKey = "kintra.discovery.locationFilter";
+const locationFilterStorageKey = "kintra.discovery.locationFilter.v2";
 
 export const defaultLocationFilter: LocationFilter = {
-  type: "city",
-  city: "Lisbon",
+  type: "region",
+  region: lisbonMetropolitanArea,
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {

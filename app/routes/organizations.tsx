@@ -1,5 +1,6 @@
 import { data } from "react-router";
 
+import { defaultLocationFilter } from "~/features/discovery/components/discovery-filtering";
 import { DiscoveryShell } from "~/features/discovery/components/discovery-shell";
 import { loadDiscovery } from "~/lib/discovery/discovery.server";
 import { normalizeLocale, translate } from "~/lib/i18n";
@@ -14,7 +15,7 @@ const defaultDiscoveryFilters: DiscoveryFilters = {
   category: "all",
   organizationLegalForm: "all",
   organizationType: "space",
-  locationFilter: { type: "city", city: "Lisbon" },
+  locationFilter: defaultLocationFilter,
 };
 
 export function meta({ loaderData }: Route.MetaArgs) {

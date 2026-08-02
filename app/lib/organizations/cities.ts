@@ -1,4 +1,4 @@
-const lisbonMetropolitanArea = "lisbon-metropolitan-area";
+export const lisbonMetropolitanArea = "lisbon-metropolitan-area";
 const coimbraRegion = "coimbra-region";
 
 export const locationRegions = [

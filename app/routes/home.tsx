@@ -1,5 +1,6 @@
 import { data } from "react-router";
 
+import { defaultLocationFilter } from "~/features/discovery/components/discovery-filtering";
 import { DiscoveryShell } from "~/features/discovery/components/discovery-shell";
 import { loadDiscovery } from "~/lib/discovery/discovery.server";
 import { normalizeLocale, translate } from "~/lib/i18n";
@@ -56,7 +57,11 @@ function parseLocationFilter(searchParams: URLSearchParams): LocationFilter {
     return { type: "neighborhood", city, neighborhood };
   }
 
-  return { type: "city", city: city || "Lisbon" };
+  if (city) {
+    return { type: "city", city };
+  }
+
+  return defaultLocationFilter;
 }
 
 function parseDiscoveryFilters(request: Request): DiscoveryFilters {
