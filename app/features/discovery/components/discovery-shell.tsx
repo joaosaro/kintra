@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/icons";
@@ -6,6 +6,7 @@ import { SiteHeader } from "~/components/ui/site-header";
 import { useHydrated, useIsMobileViewport } from "~/lib/utils/use-hydrated";
 
 import {
+  defaultLocationFilter,
   getFilteredByOrganizationType,
   getFirstMappableSlug,
   getInitialSelectedSlug,
@@ -15,7 +16,9 @@ import {
   getVisibleSelectedSlug,
   organizationMatchesFilters,
   organizationMatchesLocation,
+  readStoredLocationFilter,
   shouldShowMap,
+  writeStoredLocationFilter,
 } from "./discovery-filtering";
 import { DiscoveryMap } from "./discovery-map";
 import * as styles from "./discovery-shell.css";
@@ -168,11 +171,31 @@ export function DiscoveryShell({
     "all",
   );
   const [organizationType, setOrganizationType] = useState<OrganizationType | "all">("space");
-  const [locationFilter, setLocationFilter] = useState<LocationFilter>({
-    type: "region",
-    region: "lisbon-metropolitan-area",
-  });
+  const [locationFilter, setLocationFilter] = useState<LocationFilter>(defaultLocationFilter);
+  const [locationFilterRestored, setLocationFilterRestored] = useState(false);
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+
+  useEffect(() => {
+    const restoreTimer = window.setTimeout(() => {
+      const storedLocationFilter = readStoredLocationFilter(window.localStorage);
+
+      if (storedLocationFilter) {
+        setLocationFilter(storedLocationFilter);
+      }
+
+      setLocationFilterRestored(true);
+    }, 0);
+
+    return () => window.clearTimeout(restoreTimer);
+  }, []);
+
+  useEffect(() => {
+    if (!locationFilterRestored) {
+      return;
+    }
+
+    writeStoredLocationFilter(window.localStorage, locationFilter);
+  }, [locationFilter, locationFilterRestored]);
 
   const filtered = useMemo(() => {
     const normalized = query.trim().toLowerCase();
