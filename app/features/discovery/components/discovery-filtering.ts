@@ -332,7 +332,7 @@ export function organizationMatchesFilters({
   }
 
   if (!organizationMatchesType(organization, organizationType)) {
-    return organization.isUmbrella && Boolean(normalizedQuery);
+    return false;
   }
 
   return true;

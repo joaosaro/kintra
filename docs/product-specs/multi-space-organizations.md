@@ -180,6 +180,8 @@ Discovery search should classify multi-space matches by intent:
 Search ranking should treat spaces as the concrete participation units.
 Umbrella and family groupings help recognition, but they should not bury a clear
 local match. Active filters apply to spaces before grouped result composition.
+When a region, city, neighborhood, map viewport, or other location filter is
+active, search results should include only spaces inside that location scope.
 
 ### Result-List Behavior
 
@@ -211,6 +213,13 @@ Grouped card counts must describe the active result set. If the active query and
 filters match two Refood nuclei, the card should say two matching spaces, not
 the total global Refood network. Global network counts may appear only when
 explicitly labeled as total known spaces or total network size.
+
+Location filters are strict for grouped cards. A grouped umbrella card should
+summarize and list only child spaces within the active region, city,
+neighborhood, map viewport, or location scope. Sibling spaces outside the active
+location filter should not appear inside the grouped result unless they are
+behind a separate, explicitly labeled affordance such as "View all spaces in
+network."
 
 ### Map Marker and Focus Behavior
 
@@ -264,6 +273,9 @@ Expected behavior:
   the child spaces directly within it.
 - **Mixed exact and private locations**: focus visible markers only; list
   private-location children with their allowed city or neighborhood wording.
+- **Location-filtered umbrella**: show only child spaces inside the active
+  location filter. Do not use the grouped card to surface out-of-location
+  siblings as normal results.
 - **Umbrella with its own public visitor location**: render that real location
   as a normal marker for the umbrella profile, separate from child-space
   markers.
@@ -315,6 +327,9 @@ Portuguese:
   shows direct space cards instead of a grouped card, unless the query is
   explicitly umbrella or network intent.
 - Umbrella cards show only child spaces matching the active query and filters.
+- With a location filter active, discovery results show only child spaces
+  matching that location filter; umbrella grouped cards summarize only those
+  in-location spaces and do not list out-of-location siblings.
 - Umbrella card counts do not imply total network size unless the copy
   explicitly labels the number as a global or total known count.
 - Users can open a local child space directly from a grouped umbrella result.

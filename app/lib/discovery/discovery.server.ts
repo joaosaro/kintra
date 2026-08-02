@@ -46,7 +46,7 @@ function organizationMatchesFilters(organization: OrganizationSummary, filters: 
     filters.organizationType !== "all" &&
     organization.organizationType !== filters.organizationType
   ) {
-    return organization.isUmbrella && Boolean(filters.query);
+    return false;
   }
 
   if (filters.query.trim()) {
