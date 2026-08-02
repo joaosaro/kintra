@@ -26,6 +26,12 @@ Kintrae should distinguish between:
 Each space remains a first-class public profile. The umbrella is an additional
 discovery and context layer, not a replacement for local records.
 
+At the data-model level, spaces and initiatives are represented as distinct
+kinds. Shared identity and public profile content can still live on the
+canonical organization record, but kind-specific behavior should attach to the
+space or initiative boundary instead of treating both as only an
+`organization_type` filter.
+
 ## Initial Use Cases
 
 ### Scouts
@@ -556,4 +562,4 @@ This feature is successful when:
 8. How should duplicate cases be handled where one current organization record
    represents a whole umbrella and another represents one local space?
 9. Should local spaces inherit umbrella logo/media when they lack their own,
-    or should missing local media use the normal Kintrae fallback treatment?
+   or should missing local media use the normal Kintrae fallback treatment?
