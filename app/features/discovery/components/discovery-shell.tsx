@@ -3,17 +3,16 @@ import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/icons";
 import { SiteHeader } from "~/components/ui/site-header";
+import { composeDiscoveryResults } from "~/lib/discovery/result-composition";
 import { useHydrated, useIsMobileViewport } from "~/lib/utils/use-hydrated";
 
 import {
-  defaultLocationFilter,
   getFilteredByOrganizationType,
   getFirstMappableSlug,
   getInitialSelectedSlug,
   getLocationConfig,
   getLocationScopeKey,
   getSelectedOrganization,
-  getVisibleSelectedSlug,
   organizationMatchesFilters,
   organizationMatchesLocation,
   readStoredLocationFilter,
@@ -24,6 +23,7 @@ import { DiscoveryMap } from "./discovery-map";
 import * as styles from "./discovery-shell.css";
 import { ResultsPanel } from "./results-panel";
 
+import type { DiscoveryMapFocus, DiscoveryPayload } from "~/lib/discovery/types";
 import type {
   CategoryKey,
   LocationFilter,
@@ -72,6 +72,29 @@ function shouldAutoFitMapToResults({
     category !== "all" ||
     organizationLegalForm !== "all"
   );
+}
+
+function getVisibleFocus(
+  focus: DiscoveryMapFocus,
+  organizations: OrganizationSummary[],
+): DiscoveryMapFocus {
+  if (focus.type === "none") {
+    return focus;
+  }
+
+  const visibleSlugs = new Set(organizations.map((organization) => organization.slug));
+
+  if (focus.type === "space") {
+    return visibleSlugs.has(focus.slug) ? focus : { type: "none" };
+  }
+
+  const childSlugs = focus.childSlugs.filter((slug) => visibleSlugs.has(slug));
+
+  if (childSlugs.length === 0) {
+    return { type: "none" };
+  }
+
+  return { ...focus, childSlugs };
 }
 
 function InitiativeDiscoveryPane({
@@ -172,27 +195,32 @@ function InitiativeDiscoveryPane({
 }
 
 export function DiscoveryShell({
-  organizations,
+  discovery,
   isAuthenticated,
   savedSlugs,
 }: {
-  organizations: OrganizationSummary[];
+  discovery: DiscoveryPayload;
   isAuthenticated: boolean;
   savedSlugs: string[];
 }) {
   const { t } = useTranslation();
   const hydrated = useHydrated();
   const isMobileViewport = useIsMobileViewport();
+  const organizations = discovery.organizations;
   const [view, setView] = useState<"list" | "map">("list");
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<CategoryKey | "all">("all");
+  const [query, setQuery] = useState(discovery.filters.query);
+  const [category, setCategory] = useState<CategoryKey | "all">(discovery.filters.category);
   const [organizationLegalForm, setOrganizationLegalForm] = useState<OrganizationLegalForm | "all">(
-    "all",
+    discovery.filters.organizationLegalForm,
   );
-  const [organizationType, setOrganizationType] = useState<OrganizationType | "all">("space");
-  const [locationFilter, setLocationFilter] = useState<LocationFilter>(defaultLocationFilter);
+  const [organizationType, setOrganizationType] = useState<OrganizationType | "all">(
+    discovery.filters.organizationType,
+  );
+  const [locationFilter, setLocationFilter] = useState<LocationFilter>(
+    discovery.filters.locationFilter,
+  );
   const [locationFilterRestored, setLocationFilterRestored] = useState(false);
-  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const [focus, setFocus] = useState<DiscoveryMapFocus>(discovery.focus);
 
   useEffect(() => {
     const restoreTimer = window.setTimeout(() => {
@@ -231,14 +259,15 @@ export function DiscoveryShell({
     });
   }, [category, locationFilter, organizationLegalForm, organizationType, organizations, query]);
 
+  const { results } = useMemo(
+    () => composeDiscoveryResults({ organizations: filtered, query }),
+    [filtered, query],
+  );
   const normalizedQuery = query.trim().toLowerCase();
   const isInitiativeMode = organizationType === "initiative";
-  const visibleSelectedSlug = getVisibleSelectedSlug({
-    filtered,
-    isInitiativeMode,
-    selectedSlug,
-  });
-  const selected = getSelectedOrganization(organizations, visibleSelectedSlug);
+  const visibleFocus = getVisibleFocus(focus, filtered);
+  const focusedSlug = visibleFocus.type === "space" ? visibleFocus.slug : null;
+  const selected = getSelectedOrganization(organizations, focusedSlug);
   const locationConfig = getLocationConfig(locationFilter);
   const autoFitMapToResults = shouldAutoFitMapToResults({
     category,
@@ -261,16 +290,15 @@ export function DiscoveryShell({
       setCategory("all");
       setOrganizationLegalForm("all");
       setOrganizationType("space");
-      setSelectedSlug(
-        getFirstMappableSlug(
-          organizations.filter((organization) => organizationMatchesLocation(organization, next)),
-        ),
+      const firstSlug = getFirstMappableSlug(
+        organizations.filter((organization) => organizationMatchesLocation(organization, next)),
       );
+      setFocus(firstSlug ? { type: "space", slug: firstSlug } : { type: "none" });
     }
   }
 
   function handleSelect(slug: string) {
-    setSelectedSlug(slug);
+    setFocus({ type: "space", slug });
 
     if (!isMobileViewport) {
       return;
@@ -288,13 +316,25 @@ export function DiscoveryShell({
 
     setOrganizationType(next);
     if (next === "initiative") {
-      setSelectedSlug(getInitialSelectedSlug(nextCandidates));
+      const initialSlug = getInitialSelectedSlug(nextCandidates);
+      setFocus(initialSlug ? { type: "space", slug: initialSlug } : { type: "none" });
       setView("list");
 
       return;
     }
 
-    setSelectedSlug(getFirstMappableSlug(nextCandidates));
+    const firstSlug = getFirstMappableSlug(nextCandidates);
+    setFocus(firstSlug ? { type: "space", slug: firstSlug } : { type: "none" });
+  }
+
+  function handleFocus(nextFocus: DiscoveryMapFocus) {
+    setFocus(nextFocus);
+
+    if (!isMobileViewport || isInitiativeMode) {
+      return;
+    }
+
+    setView("map");
   }
 
   function toggleMobileView() {
@@ -350,8 +390,9 @@ export function DiscoveryShell({
       <DiscoveryMap
         organizations={filtered}
         selectedOrganization={selected}
+        focus={visibleFocus}
         onSelect={handleSelect}
-        onCloseSelection={() => setSelectedSlug(null)}
+        onCloseSelection={() => setFocus({ type: "none" })}
         mapCenter={locationConfig.center}
         mapZoom={locationConfig.zoom}
         autoFitBounds={autoFitMapToResults}
@@ -366,6 +407,7 @@ export function DiscoveryShell({
         <div className={getPaneClassName(view === "map")}>
           <ResultsPanel
             organizations={filtered}
+            results={results}
             allOrganizations={organizations}
             query={query}
             category={category}
@@ -378,7 +420,8 @@ export function DiscoveryShell({
             onOrganizationTypeChange={handleOrganizationTypeChange}
             onLocationChange={handleLocationChange}
             onSelect={handleSelect}
-            selectedSlug={visibleSelectedSlug}
+            onFocus={handleFocus}
+            focus={visibleFocus}
             isAuthenticated={isAuthenticated}
             savedSlugs={savedSlugs}
           />

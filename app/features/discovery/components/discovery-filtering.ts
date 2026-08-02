@@ -1,3 +1,4 @@
+import { matchesDiscoveryQuery } from "~/lib/discovery/search-intent";
 import {
   cities,
   getCity,
@@ -294,7 +295,7 @@ function organizationMatchesQuery(organization: OrganizationSummary, normalizedQ
     .join(" ")
     .toLowerCase();
 
-  return text.includes(normalizedQuery);
+  return matchesDiscoveryQuery(text, normalizedQuery);
 }
 
 export function organizationMatchesFilters({

@@ -13,84 +13,18 @@ import { OrganizationTypeFilterChip } from "./organization-type-filter-chip";
 import * as styles from "./results-panel.css";
 import { SaveButton } from "./save-button";
 
+import type { DiscoveryMapFocus, DiscoveryResultItem } from "~/lib/discovery/types";
 import type {
   CategoryKey,
   LocationFilter,
   OrganizationLegalForm,
   OrganizationSummary,
-  OrganizationUmbrellaSummary,
   OrganizationType,
 } from "~/lib/organizations/types";
 
-type OrganizationResultItem =
-  | { type: "organization"; organization: OrganizationSummary }
-  | {
-      type: "umbrella";
-      umbrella: OrganizationUmbrellaSummary;
-      organizations: OrganizationSummary[];
-    };
-
-function getResultItems(organizations: OrganizationSummary[]): OrganizationResultItem[] {
-  const grouped = new Map<string, OrganizationSummary[]>();
-  const groupedUmbrellaIds = new Set<string>();
-  const groupedSlugs = new Set<string>();
-  const resultItems: OrganizationResultItem[] = [];
-
-  for (const organization of organizations) {
-    if (!organization.umbrella) {
-      continue;
-    }
-
-    const siblings = grouped.get(organization.umbrella.id) ?? [];
-    siblings.push(organization);
-    grouped.set(organization.umbrella.id, siblings);
-  }
-
-  for (const siblings of grouped.values()) {
-    if (siblings.length < 3) {
-      continue;
-    }
-
-    siblings.sort((a, b) => {
-      const sortDelta = (a.umbrella?.sortOrder ?? 0) - (b.umbrella?.sortOrder ?? 0);
-
-      return sortDelta || a.name.localeCompare(b.name);
-    });
-
-    for (const organization of siblings) {
-      groupedSlugs.add(organization.slug);
-    }
-    groupedUmbrellaIds.add(siblings[0].umbrella!.id);
-
-    resultItems.push({
-      type: "umbrella",
-      umbrella: siblings[0].umbrella!,
-      organizations: siblings,
-    });
-  }
-
-  for (const organization of organizations) {
-    if (groupedSlugs.has(organization.slug)) {
-      continue;
-    }
-
-    if (organization.isUmbrella && groupedUmbrellaIds.has(organization.id)) {
-      continue;
-    }
-
-    resultItems.push({ type: "organization", organization });
-  }
-
-  return resultItems.sort((a, b) => {
-    const aName = a.type === "umbrella" ? a.umbrella.name : a.organization.name;
-    const bName = b.type === "umbrella" ? b.umbrella.name : b.organization.name;
-
-    return aName.localeCompare(bName);
-  });
-}
-
 export function ResultsPanel({
   organizations,
+  results,
   allOrganizations,
   query,
   category,
@@ -103,11 +37,13 @@ export function ResultsPanel({
   onOrganizationTypeChange,
   onLocationChange,
   onSelect,
-  selectedSlug,
+  onFocus,
+  focus,
   isAuthenticated,
   savedSlugs,
 }: {
   organizations: OrganizationSummary[];
+  results: DiscoveryResultItem[];
   allOrganizations: OrganizationSummary[];
   query: string;
   category: CategoryKey | "all";
@@ -120,14 +56,14 @@ export function ResultsPanel({
   onOrganizationTypeChange: (value: OrganizationType | "all") => void;
   onLocationChange: (value: LocationFilter) => void;
   onSelect: (slug: string) => void;
-  selectedSlug: string | null;
+  onFocus: (focus: DiscoveryMapFocus) => void;
+  focus: DiscoveryMapFocus;
   isAuthenticated: boolean;
   savedSlugs: string[];
 }) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   const isInitiativeMode = organizationType === "initiative";
-  const resultItems = getResultItems(organizations);
 
   return (
     <aside className={styles.panel} aria-label={t("Organization results")}>
@@ -237,17 +173,17 @@ export function ResultsPanel({
             </Link>
           </div>
         ) : (
-          resultItems.map((item) => {
-            if (item.type === "umbrella") {
+          results.map((item) => {
+            if (item.type === "umbrella_group") {
               const color = getCategory(item.umbrella.primaryCategory);
-              const cities = [
-                ...new Set(item.organizations.map((organization) => organization.city)),
-              ]
-                .filter(Boolean)
-                .slice(0, 3);
+              const isSelected =
+                focus.type === "umbrella_group" && focus.umbrellaId === item.umbrella.id;
 
               return (
-                <article className={styles.umbrellaRow} key={`umbrella-${item.umbrella.id}`}>
+                <article
+                  className={`${styles.umbrellaRow} ${isSelected ? styles.rowSelected : ""}`}
+                  key={`umbrella-${item.umbrella.id}`}
+                >
                   {item.umbrella.logoUrl ? (
                     <span className={styles.rowLogo}>
                       <img src={item.umbrella.logoUrl} alt={`${item.umbrella.name} logo`} />
@@ -269,14 +205,14 @@ export function ResultsPanel({
                     <p className={styles.categoryLine}>
                       <span className={styles.neighborhood}>
                         {t(
-                          item.organizations.length === 1
+                          item.matchingCount === 1
                             ? "{{count}} local space"
                             : "{{count}} local spaces",
-                          { count: item.organizations.length },
+                          { count: item.matchingCount },
                         )}
                       </span>
                       <span className={styles.category} style={{ color: color.text }}>
-                        {cities.join(" / ")}
+                        {item.matchedAreas.join(" / ")}
                       </span>
                     </p>
                     <p className={styles.umbrellaDescription}>{item.umbrella.description}</p>
@@ -297,10 +233,20 @@ export function ResultsPanel({
                       ))}
                     </div>
                     <div className={styles.rowActions}>
-                      <span className={styles.mapAction}>
+                      <button
+                        className={styles.mapActionButton}
+                        type="button"
+                        onClick={() =>
+                          onFocus({
+                            type: "umbrella_group",
+                            umbrellaId: item.umbrella.id,
+                            childSlugs: item.organizations.map((organization) => organization.slug),
+                          })
+                        }
+                      >
                         <Icon name="map-pin" />
                         {t("Show local spaces")}
-                      </span>
+                      </button>
                       <Link
                         className={styles.profileLink}
                         to={localizedPath(`/organizations/${item.umbrella.slug}`)}
@@ -319,7 +265,8 @@ export function ResultsPanel({
             const isInitiative = organization.organizationType === "initiative";
             const isSelected =
               (isInitiativeMode || Boolean(organization.location)) &&
-              selectedSlug === organization.slug;
+              focus.type === "space" &&
+              focus.slug === organization.slug;
             const areaLabel = organization.neighborhood
               ? isInitiative
                 ? t("{{area}} and wider Lisbon", { area: organization.neighborhood })
@@ -342,7 +289,7 @@ export function ResultsPanel({
                             name: organization.name,
                           })
                     }
-                    aria-pressed={selectedSlug === organization.slug}
+                    aria-pressed={focus.type === "space" && focus.slug === organization.slug}
                     onClick={() => onSelect(organization.slug)}
                   />
                 ) : null}
