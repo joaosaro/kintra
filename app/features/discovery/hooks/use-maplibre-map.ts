@@ -13,6 +13,10 @@ type OrganizationMarker = {
   marker: MapLibreMarker;
 };
 
+type LocatedOrganization = OrganizationSummary & {
+  location: NonNullable<OrganizationSummary["location"]>;
+};
+
 function updateMarkerSelection(element: HTMLButtonElement, selected: boolean) {
   element.dataset.selected = String(selected);
   element.style.width = selected ? "26px" : "20px";
@@ -21,14 +25,14 @@ function updateMarkerSelection(element: HTMLButtonElement, selected: boolean) {
   element.style.zIndex = selected ? "2" : "1";
 }
 
-function fallbackCenter(organizations: OrganizationSummary[]): [number, number] {
-  const firstWithLocation = organizations.find(
-    (
-      organization,
-    ): organization is OrganizationSummary & {
-      location: NonNullable<OrganizationSummary["location"]>;
-    } => organization.location !== null,
+function getLocatedOrganizations(organizations: OrganizationSummary[]): LocatedOrganization[] {
+  return organizations.filter(
+    (organization): organization is LocatedOrganization => organization.location !== null,
   );
+}
+
+function fallbackCenter(organizations: OrganizationSummary[]): [number, number] {
+  const firstWithLocation = getLocatedOrganizations(organizations)[0];
 
   return firstWithLocation
     ? [firstWithLocation.location.longitude, firstWithLocation.location.latitude]
@@ -146,13 +150,8 @@ export function useMapLibreMap({
     const Marker = MarkerRef.current;
     const map = mapRef.current;
 
-    const visibleSlugs = new Set(
-      organizations
-        .filter(
-          (o): o is typeof o & { location: NonNullable<typeof o.location> } => o.location !== null,
-        )
-        .map((o) => o.slug),
-    );
+    const locatedOrganizations = getLocatedOrganizations(organizations);
+    const visibleSlugs = new Set(locatedOrganizations.map((o) => o.slug));
 
     // Remove markers for orgs no longer in the filtered list.
     for (const [slug, { marker }] of markersRef.current) {
@@ -163,38 +162,34 @@ export function useMapLibreMap({
     }
 
     // Add markers for newly visible orgs.
-    organizations
-      .filter(
-        (o): o is typeof o & { location: NonNullable<typeof o.location> } => o.location !== null,
-      )
-      .forEach((organization) => {
-        if (markersRef.current.has(organization.slug)) {
-          return;
-        }
+    locatedOrganizations.forEach((organization) => {
+      if (markersRef.current.has(organization.slug)) {
+        return;
+      }
 
-        const category = getCategory(organization.primaryCategory);
-        const element = document.createElement("button");
-        element.type = "button";
-        element.ariaLabel = t("Select {{name}}", { name: organization.name });
-        element.title = organization.name;
-        element.style.background = category.tone;
-        element.style.borderColor = category.text;
-        element.style.borderRadius = "999px";
-        element.style.borderStyle = "solid";
-        element.style.boxShadow = "0 3px 8px rgba(17, 24, 39, 0.28)";
-        element.style.cursor = "pointer";
-        element.style.padding = "0";
-        updateMarkerSelection(element, organization.slug === selectedSlugRef.current);
-        element.addEventListener("click", () => {
-          onSelectRef.current(organization.slug);
-        });
-
-        const marker = new Marker({ element })
-          .setLngLat([organization.location.longitude, organization.location.latitude])
-          .addTo(map);
-
-        markersRef.current.set(organization.slug, { element, marker });
+      const category = getCategory(organization.primaryCategory);
+      const element = document.createElement("button");
+      element.type = "button";
+      element.ariaLabel = t("Select {{name}}", { name: organization.name });
+      element.title = organization.name;
+      element.style.background = category.tone;
+      element.style.borderColor = category.text;
+      element.style.borderRadius = "999px";
+      element.style.borderStyle = "solid";
+      element.style.boxShadow = "0 3px 8px rgba(17, 24, 39, 0.28)";
+      element.style.cursor = "pointer";
+      element.style.padding = "0";
+      updateMarkerSelection(element, organization.slug === selectedSlugRef.current);
+      element.addEventListener("click", () => {
+        onSelectRef.current(organization.slug);
       });
+
+      const marker = new Marker({ element })
+        .setLngLat([organization.location.longitude, organization.location.latitude])
+        .addTo(map);
+
+      markersRef.current.set(organization.slug, { element, marker });
+    });
   }, [isReady, organizations, t]);
 
   useEffect(() => {
@@ -218,6 +213,45 @@ export function useMapLibreMap({
       duration: 800,
     });
   }, [isReady, mapLatitude, mapLongitude, mapZoom]);
+
+  useEffect(() => {
+    if (!isReady || !mapRef.current) {
+      return;
+    }
+
+    const locatedOrganizations = getLocatedOrganizations(organizations);
+
+    if (locatedOrganizations.length === 0) {
+      return;
+    }
+
+    if (locatedOrganizations.length === 1) {
+      const [organization] = locatedOrganizations;
+
+      mapRef.current.flyTo({
+        center: [organization.location.longitude, organization.location.latitude],
+        zoom: Math.max(mapZoom ?? 13, 14),
+        duration: 500,
+      });
+
+      return;
+    }
+
+    const longitudes = locatedOrganizations.map((organization) => organization.location.longitude);
+    const latitudes = locatedOrganizations.map((organization) => organization.location.latitude);
+
+    mapRef.current.fitBounds(
+      [
+        [Math.min(...longitudes), Math.min(...latitudes)],
+        [Math.max(...longitudes), Math.max(...latitudes)],
+      ],
+      {
+        duration: 500,
+        maxZoom: mapZoom ?? 13,
+        padding: compact ? 32 : 64,
+      },
+    );
+  }, [compact, isReady, mapZoom, organizations]);
 
   return { error, isReady, mapElementRef };
 }
