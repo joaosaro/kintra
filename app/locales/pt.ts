@@ -189,6 +189,7 @@ const pt = {
   "Help grow the map": "Ajuda a fazer crescer o mapa",
   Informal: "Informal",
   Initiative: "Iniciativa",
+  "Umbrella organization": "Organização agregadora",
   "Kintrae - Local communities and initiatives": "Kintrae - Comunidades e iniciativas locais",
   "Kintrae home": "Página inicial da Kintrae",
   "Kintrae managed": "Gerida pela Kintrae",

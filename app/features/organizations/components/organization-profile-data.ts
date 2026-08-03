@@ -9,6 +9,7 @@ export const organizationLegalFormLabels = {
 export const organizationTypeLabels = {
   initiative: "Initiative",
   space: "Space",
+  umbrella_organization: "Umbrella organization",
 } as const;
 
 export const publicPositionStatusLabels = {

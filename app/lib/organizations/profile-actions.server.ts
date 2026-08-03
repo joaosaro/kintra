@@ -200,12 +200,20 @@ export async function handleOrganizationProfileAction({
   }
 
   if (intent === "save") {
+    if (organization.organizationType === "umbrella_organization") {
+      return { kind: "forbidden" };
+    }
+
     await saveOrganization(supabase, userId, organization.id);
 
     return { kind: "saved", isSaved: true };
   }
 
   if (intent === "unsave") {
+    if (organization.organizationType === "umbrella_organization") {
+      return { kind: "forbidden" };
+    }
+
     await unsaveOrganization(supabase, userId, organization.id);
 
     return { kind: "saved", isSaved: false };

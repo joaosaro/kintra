@@ -159,19 +159,25 @@ database migrations and RLS design.
 - Optional center coordinates
 - `is_active`
 
-### Spaces And Initiatives
+### Spaces, Initiatives, And Umbrella Organizations
 
 Kintrae stores public directory entries in separate first-class tables:
 
 - `spaces` for local places, hubs, groups, or units that people can discover
   primarily as a place or local participation point.
-- `initiatives` for initiatives, networks, programs, umbrella profiles, or
-  other entities discovered primarily by purpose, affiliation, area, or
-  participation path.
+- `initiatives` for initiatives, networks, programs, or other entities
+  discovered primarily by purpose, affiliation, area, or participation path.
+- `umbrella_organizations` for larger organizations, federations, associations,
+  or branded programs that connect multiple local spaces.
+
+Umbrella organizations are not initiatives. They have their own database table
+and are exposed through `directory_entries` with
+`entry_type = 'umbrella_organization'`.
 
 Shared discovery and profile reads use the read-only `directory_entries` union,
 which adds `entry_type` for filtering. Writes route to the concrete table
-selected by entry type.
+selected by entry type. Public contribution writes currently target `spaces`
+or `initiatives`; umbrella organization records are curator-managed.
 
 Shared columns:
 
@@ -206,6 +212,10 @@ entry kind:
 - `initiatives_claims`
 - `spaces_photos`
 - `initiatives_photos`
+
+Umbrella organizations are not saved or claimed as initiatives. Visitors save
+and representatives claim the concrete local spaces or initiatives unless a
+future product path explicitly adds umbrella-level ownership.
 
 `public_position_status`, `public_position_text`,
 `religious_affiliation_status`, and `religious_affiliation_text` are

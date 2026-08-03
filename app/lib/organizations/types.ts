@@ -71,6 +71,7 @@ export type OrganizationLegalForm = (typeof organizationLegalForms)[number];
 export const organizationTypes = ["space", "initiative"] as const;
 
 export type OrganizationType = (typeof organizationTypes)[number];
+export type DirectoryEntryType = OrganizationType | "umbrella_organization";
 
 export type OrganizationSummary = {
   id: string;
@@ -79,7 +80,7 @@ export type OrganizationSummary = {
   acronym: string;
   logoUrl: string | null;
   organizationLegalForm: OrganizationLegalForm | null;
-  organizationType: OrganizationType;
+  organizationType: DirectoryEntryType;
   primaryCategory: CategoryKey;
   categories: string[];
   neighborhood: string;

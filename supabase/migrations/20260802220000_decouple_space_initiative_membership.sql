@@ -1,6 +1,6 @@
--- Replace the transitional organization-backed model with separate spaces and
--- initiatives. The old public.organizations table is used only as a one-time
--- migration source, then removed from the final schema.
+-- Replace the transitional organization-backed model with separate spaces,
+-- initiatives, and umbrella organizations. The old public.organizations table
+-- is used only as a one-time migration source, then removed from the final schema.
 
 drop view if exists public.directory_entries;
 
@@ -11,6 +11,7 @@ drop function if exists private.sync_organization_kind_membership();
 
 drop table if exists public.spaces cascade;
 drop table if exists public.initiatives cascade;
+drop table if exists public.umbrella_organizations cascade;
 
 create table public.spaces (
   id uuid primary key default gen_random_uuid(),
@@ -64,22 +65,14 @@ create table public.spaces (
   logo_original_name text,
   logo_mime_type text,
   logo_byte_size bigint check (logo_byte_size is null or logo_byte_size > 0),
-  is_umbrella boolean not null default false,
-  umbrella_space_id uuid,
-  umbrella_initiative_id uuid,
+  umbrella_organization_id uuid,
   umbrella_relationship_label text,
   umbrella_sort_order integer not null default 0,
   umbrella_aliases text[] not null default '{}'::text[],
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint spaces_latitude_check check (latitude is null or latitude between -90 and 90),
-  constraint spaces_longitude_check check (longitude is null or longitude between -180 and 180),
-  constraint spaces_one_umbrella_parent check (
-    (umbrella_space_id is null)::integer + (umbrella_initiative_id is null)::integer >= 1
-  ),
-  constraint spaces_not_own_umbrella check (
-    umbrella_space_id is null or umbrella_space_id <> id
-  )
+  constraint spaces_longitude_check check (longitude is null or longitude between -180 and 180)
 );
 
 create table public.initiatives (
@@ -134,32 +127,77 @@ create table public.initiatives (
   logo_original_name text,
   logo_mime_type text,
   logo_byte_size bigint check (logo_byte_size is null or logo_byte_size > 0),
-  is_umbrella boolean not null default false,
-  umbrella_space_id uuid,
-  umbrella_initiative_id uuid,
+  umbrella_organization_id uuid,
   umbrella_relationship_label text,
   umbrella_sort_order integer not null default 0,
   umbrella_aliases text[] not null default '{}'::text[],
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint initiatives_latitude_check check (latitude is null or latitude between -90 and 90),
-  constraint initiatives_longitude_check check (longitude is null or longitude between -180 and 180),
-  constraint initiatives_one_umbrella_parent check (
-    (umbrella_space_id is null)::integer + (umbrella_initiative_id is null)::integer >= 1
-  )
+  constraint initiatives_longitude_check check (longitude is null or longitude between -180 and 180)
+);
+
+create table public.umbrella_organizations (
+  id uuid primary key default gen_random_uuid(),
+  slug text unique,
+  name text not null,
+  acronym text,
+  status text not null default 'approved'
+    check (status in ('pending_review', 'approved', 'rejected', 'archived')),
+  primary_category text check (
+    primary_category is null or primary_category in (
+      'food', 'culture', 'environment', 'housing', 'education',
+      'boardgames', 'mobility', 'leisure', 'health', 'sports', 'other'
+    )
+  ),
+  categories text[] not null default '{}'::text[],
+  neighborhood text not null default '',
+  city text not null default 'Lisbon',
+  short_description text not null default '',
+  description text not null default '',
+  organization_legal_form text
+    check (organization_legal_form is null or organization_legal_form in ('association', 'cooperative', 'informal')),
+  address text not null default '',
+  postal_code text not null default '',
+  website_url text,
+  email text,
+  contact_email text not null default '',
+  phone text,
+  location_visibility text
+    check (location_visibility is null or location_visibility in ('exact', 'approximate', 'neighborhood_only')),
+  latitude double precision,
+  longitude double precision,
+  tags text[] not null default '{}'::text[],
+  quote text,
+  activity_label text,
+  hours_label text,
+  activities jsonb not null default '[]'::jsonb,
+  support_options jsonb not null default '[]'::jsonb,
+  recommendations jsonb not null default '[]'::jsonb,
+  source_url text,
+  supporting_note text,
+  public_position_status public.public_position_status,
+  public_position_text text,
+  religious_affiliation_status public.religious_affiliation_status,
+  religious_affiliation_text text,
+  logo_object_path text,
+  logo_original_name text,
+  logo_mime_type text,
+  logo_byte_size bigint check (logo_byte_size is null or logo_byte_size > 0),
+  umbrella_aliases text[] not null default '{}'::text[],
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint umbrella_organizations_latitude_check check (latitude is null or latitude between -90 and 90),
+  constraint umbrella_organizations_longitude_check check (longitude is null or longitude between -180 and 180)
 );
 
 alter table public.spaces
-  add constraint spaces_umbrella_space_id_fkey
-    foreign key (umbrella_space_id) references public.spaces(id) on delete set null,
-  add constraint spaces_umbrella_initiative_id_fkey
-    foreign key (umbrella_initiative_id) references public.initiatives(id) on delete set null;
+  add constraint spaces_umbrella_organization_id_fkey
+    foreign key (umbrella_organization_id) references public.umbrella_organizations(id) on delete set null;
 
 alter table public.initiatives
-  add constraint initiatives_umbrella_space_id_fkey
-    foreign key (umbrella_space_id) references public.spaces(id) on delete set null,
-  add constraint initiatives_umbrella_initiative_id_fkey
-    foreign key (umbrella_initiative_id) references public.initiatives(id) on delete set null;
+  add constraint initiatives_umbrella_organization_id_fkey
+    foreign key (umbrella_organization_id) references public.umbrella_organizations(id) on delete set null;
 
 insert into public.spaces (
   id, slug, name, acronym, owner_user_id, status, primary_category, categories,
@@ -170,7 +208,7 @@ insert into public.spaces (
   submitter_id, submitter_relationship, source_url, supporting_note,
   submitted_at, public_position_status, public_position_text,
   religious_affiliation_status, religious_affiliation_text, logo_object_path,
-  logo_original_name, logo_mime_type, logo_byte_size, is_umbrella,
+  logo_original_name, logo_mime_type, logo_byte_size,
   umbrella_relationship_label, umbrella_sort_order, umbrella_aliases,
   created_at, updated_at
 )
@@ -183,11 +221,12 @@ select
   submitter_id, submitter_relationship, source_url, supporting_note,
   submitted_at, public_position_status, public_position_text,
   religious_affiliation_status, religious_affiliation_text, logo_object_path,
-  logo_original_name, logo_mime_type, logo_byte_size, is_umbrella,
+  logo_original_name, logo_mime_type, logo_byte_size,
   umbrella_relationship_label, umbrella_sort_order, umbrella_aliases,
   created_at, updated_at
 from public.organizations
-where organization_type = 'space';
+where organization_type = 'space'
+  and is_umbrella = false;
 
 insert into public.initiatives (
   id, slug, name, acronym, owner_user_id, status, primary_category, categories,
@@ -198,7 +237,7 @@ insert into public.initiatives (
   submitter_id, submitter_relationship, source_url, supporting_note,
   submitted_at, public_position_status, public_position_text,
   religious_affiliation_status, religious_affiliation_text, logo_object_path,
-  logo_original_name, logo_mime_type, logo_byte_size, is_umbrella,
+  logo_original_name, logo_mime_type, logo_byte_size,
   umbrella_relationship_label, umbrella_sort_order, umbrella_aliases,
   created_at, updated_at
 )
@@ -211,47 +250,57 @@ select
   submitter_id, submitter_relationship, source_url, supporting_note,
   submitted_at, public_position_status, public_position_text,
   religious_affiliation_status, religious_affiliation_text, logo_object_path,
-  logo_original_name, logo_mime_type, logo_byte_size, is_umbrella,
+  logo_original_name, logo_mime_type, logo_byte_size,
   umbrella_relationship_label, umbrella_sort_order, umbrella_aliases,
   created_at, updated_at
 from public.organizations
-where organization_type = 'initiative';
+where organization_type = 'initiative'
+  and is_umbrella = false;
+
+insert into public.umbrella_organizations (
+  id, slug, name, acronym, status, primary_category, categories,
+  neighborhood, city, short_description, description, organization_legal_form,
+  address, postal_code, website_url, email, contact_email, phone,
+  location_visibility, latitude, longitude, tags, quote, activity_label,
+  hours_label, activities, support_options, recommendations, source_url,
+  supporting_note, public_position_status, public_position_text,
+  religious_affiliation_status, religious_affiliation_text, logo_object_path,
+  logo_original_name, logo_mime_type, logo_byte_size, umbrella_aliases,
+  created_at, updated_at
+)
+select
+  id, slug, name, acronym, status, primary_category, categories,
+  neighborhood, city, short_description, description, organization_legal_form,
+  address, postal_code, website_url, email, contact_email, phone,
+  location_visibility, latitude, longitude, tags, quote, activity_label,
+  hours_label, activities, support_options, recommendations, source_url,
+  supporting_note, public_position_status, public_position_text,
+  religious_affiliation_status, religious_affiliation_text, logo_object_path,
+  logo_original_name, logo_mime_type, logo_byte_size, umbrella_aliases,
+  created_at, updated_at
+from public.organizations
+where is_umbrella = true;
 
 update public.spaces
-set umbrella_space_id = parent.id
-from public.spaces parent
-join public.organizations old_child on old_child.id = spaces.id
-where old_child.umbrella_organization_id = parent.id;
-
-update public.spaces
-set umbrella_initiative_id = parent.id
-from public.initiatives parent
+set umbrella_organization_id = parent.id
+from public.umbrella_organizations parent
 join public.organizations old_child on old_child.id = spaces.id
 where old_child.umbrella_organization_id = parent.id;
 
 update public.initiatives
-set umbrella_space_id = parent.id
-from public.spaces parent
-join public.organizations old_child on old_child.id = initiatives.id
-where old_child.umbrella_organization_id = parent.id;
-
-update public.initiatives
-set umbrella_initiative_id = parent.id
-from public.initiatives parent
+set umbrella_organization_id = parent.id
+from public.umbrella_organizations parent
 join public.organizations old_child on old_child.id = initiatives.id
 where old_child.umbrella_organization_id = parent.id;
 
 create index spaces_primary_category_idx on public.spaces (primary_category);
 create index spaces_owner_user_id_idx on public.spaces (owner_user_id);
-create index spaces_umbrella_space_id_idx on public.spaces (umbrella_space_id) where umbrella_space_id is not null;
-create index spaces_umbrella_initiative_id_idx on public.spaces (umbrella_initiative_id) where umbrella_initiative_id is not null;
-create index spaces_is_umbrella_idx on public.spaces (is_umbrella) where is_umbrella = true;
+create index spaces_umbrella_organization_id_idx on public.spaces (umbrella_organization_id) where umbrella_organization_id is not null;
 
 create index initiatives_primary_category_idx on public.initiatives (primary_category);
 create index initiatives_owner_user_id_idx on public.initiatives (owner_user_id);
-create index initiatives_umbrella_space_id_idx on public.initiatives (umbrella_space_id) where umbrella_space_id is not null;
-create index initiatives_umbrella_initiative_id_idx on public.initiatives (umbrella_initiative_id) where umbrella_initiative_id is not null;
-create index initiatives_is_umbrella_idx on public.initiatives (is_umbrella) where is_umbrella = true;
+create index initiatives_umbrella_organization_id_idx on public.initiatives (umbrella_organization_id) where umbrella_organization_id is not null;
+create index umbrella_organizations_primary_category_idx on public.umbrella_organizations (primary_category);
 
 create or replace function private.protect_umbrella_managed_fields()
 returns trigger
@@ -265,9 +314,7 @@ begin
 
   if tg_op = 'INSERT' then
     if
-      new.is_umbrella is distinct from false
-      or new.umbrella_space_id is not null
-      or new.umbrella_initiative_id is not null
+      new.umbrella_organization_id is not null
       or new.umbrella_relationship_label is not null
       or new.umbrella_sort_order is distinct from 0
       or new.umbrella_aliases is distinct from '{}'::text[]
@@ -279,9 +326,7 @@ begin
   end if;
 
   if
-    new.is_umbrella is distinct from old.is_umbrella
-    or new.umbrella_space_id is distinct from old.umbrella_space_id
-    or new.umbrella_initiative_id is distinct from old.umbrella_initiative_id
+    new.umbrella_organization_id is distinct from old.umbrella_organization_id
     or new.umbrella_relationship_label is distinct from old.umbrella_relationship_label
     or new.umbrella_sort_order is distinct from old.umbrella_sort_order
     or new.umbrella_aliases is distinct from old.umbrella_aliases
@@ -303,6 +348,10 @@ create trigger initiatives_set_updated_at
 before update on public.initiatives
 for each row execute function private.set_updated_at();
 
+create trigger umbrella_organizations_set_updated_at
+before update on public.umbrella_organizations
+for each row execute function private.set_updated_at();
+
 create trigger spaces_protect_owner_managed_fields
 before update on public.spaces
 for each row execute function private.protect_owner_managed_fields();
@@ -321,6 +370,7 @@ for each row execute function private.protect_umbrella_managed_fields();
 
 alter table public.spaces enable row level security;
 alter table public.initiatives enable row level security;
+alter table public.umbrella_organizations enable row level security;
 
 create policy "spaces_select_approved_or_own"
 on public.spaces
@@ -337,6 +387,14 @@ for select
 using (
   status = 'approved'
   or ((select auth.uid()) is not null and (select auth.uid()) = submitter_id)
+  or (select private.has_role('curator'::public.app_role))
+);
+
+create policy "umbrella_organizations_select_approved_or_curator"
+on public.umbrella_organizations
+for select
+using (
+  status = 'approved'
   or (select private.has_role('curator'::public.app_role))
 );
 
@@ -418,12 +476,23 @@ to authenticated
 using (private.has_role('curator'::public.app_role))
 with check (private.has_role('curator'::public.app_role));
 
+drop policy if exists "umbrella_organizations_update_curator" on public.umbrella_organizations;
+create policy "umbrella_organizations_update_curator"
+on public.umbrella_organizations
+for update
+to authenticated
+using (private.has_role('curator'::public.app_role))
+with check (private.has_role('curator'::public.app_role));
+
 revoke all on table public.spaces from anon, authenticated;
 revoke all on table public.initiatives from anon, authenticated;
+revoke all on table public.umbrella_organizations from anon, authenticated;
 grant select on table public.spaces to anon, authenticated;
 grant select on table public.initiatives to anon, authenticated;
+grant select on table public.umbrella_organizations to anon, authenticated;
 grant insert, update, delete on table public.spaces to authenticated;
 grant insert, update, delete on table public.initiatives to authenticated;
+grant update on table public.umbrella_organizations to authenticated;
 
 create view public.directory_entries
 with (security_invoker = true)
@@ -438,8 +507,8 @@ select
   submitter_id, submitter_relationship, source_url, supporting_note,
   submitted_at, public_position_status, public_position_text,
   religious_affiliation_status, religious_affiliation_text, logo_object_path,
-  logo_original_name, logo_mime_type, logo_byte_size, is_umbrella,
-  umbrella_space_id, umbrella_initiative_id, umbrella_relationship_label,
+  logo_original_name, logo_mime_type, logo_byte_size, false as is_umbrella,
+  umbrella_organization_id, umbrella_relationship_label,
   umbrella_sort_order, umbrella_aliases, created_at, updated_at
 from public.spaces
 union all
@@ -453,10 +522,25 @@ select
   submitter_id, submitter_relationship, source_url, supporting_note,
   submitted_at, public_position_status, public_position_text,
   religious_affiliation_status, religious_affiliation_text, logo_object_path,
-  logo_original_name, logo_mime_type, logo_byte_size, is_umbrella,
-  umbrella_space_id, umbrella_initiative_id, umbrella_relationship_label,
+  logo_original_name, logo_mime_type, logo_byte_size, false as is_umbrella,
+  umbrella_organization_id, umbrella_relationship_label,
   umbrella_sort_order, umbrella_aliases, created_at, updated_at
-from public.initiatives;
+from public.initiatives
+union all
+select
+  'umbrella_organization'::text as entry_type,
+  id, slug, name, acronym, null::uuid as owner_user_id, status, primary_category, categories,
+  neighborhood, city, short_description, description, null::text as entrance_criteria,
+  organization_legal_form, address, postal_code, website_url, email,
+  contact_email, phone, location_visibility, latitude, longitude, tags, quote,
+  activity_label, hours_label, activities, support_options, recommendations,
+  null::uuid as submitter_id, ''::text as submitter_relationship, source_url, supporting_note,
+  null::timestamptz as submitted_at, public_position_status, public_position_text,
+  religious_affiliation_status, religious_affiliation_text, logo_object_path,
+  logo_original_name, logo_mime_type, logo_byte_size, true as is_umbrella,
+  null::uuid as umbrella_organization_id, null::text as umbrella_relationship_label,
+  0 as umbrella_sort_order, umbrella_aliases, created_at, updated_at
+from public.umbrella_organizations;
 
 grant select on table public.directory_entries to anon, authenticated;
 
@@ -1198,6 +1282,16 @@ begin
       logo_byte_size = _logo_byte_size
     where id = org_id;
   end if;
+
+  if not found then
+    update public.umbrella_organizations
+    set
+      logo_object_path = _logo_object_path,
+      logo_original_name = _logo_original_name,
+      logo_mime_type = _logo_mime_type,
+      logo_byte_size = _logo_byte_size
+    where id = org_id;
+  end if;
 end;
 $$;
 
@@ -1229,6 +1323,16 @@ begin
       logo_byte_size = null
     where id = org_id;
   end if;
+
+  if not found then
+    update public.umbrella_organizations
+    set
+      logo_object_path = null,
+      logo_original_name = null,
+      logo_mime_type = null,
+      logo_byte_size = null
+    where id = org_id;
+  end if;
 end;
 $$;
 
@@ -1250,7 +1354,10 @@ comment on table public.spaces is
   'Independent records for local places, hubs, groups, or units discovered primarily as a place or participation point.';
 
 comment on table public.initiatives is
-  'Independent records for initiatives, networks, programs, umbrella profiles, or purpose-led participation paths.';
+  'Independent records for initiatives, networks, programs, or purpose-led participation paths.';
+
+comment on table public.umbrella_organizations is
+  'Independent records for umbrella organizations that connect multiple local spaces without being initiatives.';
 
 comment on view public.directory_entries is
-  'Read-only union of spaces and initiatives for discovery and profile queries.';
+  'Read-only union of spaces, initiatives, and umbrella organizations for discovery and profile queries.';
