@@ -1,38 +1,42 @@
 import { useEffect, useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
 
 import { getCategory } from "~/lib/organizations/fixtures";
 
-import type { Map as MapLibreMap, Marker as MapLibreMarker } from "maplibre-gl";
+import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
 import type { DiscoveryMapFocus } from "~/lib/discovery/types";
 import type { OrganizationSummary } from "~/lib/organizations/types";
 
 const OPENFREEMAP_STYLE = "https://tiles.openfreemap.org/styles/liberty";
-
-type OrganizationMarker = {
-  element: HTMLButtonElement;
-  marker: MapLibreMarker;
-};
+const ORGANIZATIONS_SOURCE_ID = "organizations";
+const CLUSTER_LAYER_ID = "organization-clusters";
+const CLUSTER_COUNT_LAYER_ID = "organization-cluster-count";
+const POINT_LAYER_ID = "organization-points";
 
 type LocatedOrganization = OrganizationSummary & {
   location: NonNullable<OrganizationSummary["location"]>;
 };
 
-function updateMarkerSelection(
-  element: HTMLButtonElement,
-  state: "normal" | "grouped" | "selected",
-) {
-  const selected = state === "selected";
-  const grouped = state === "grouped";
+type PointFeature = {
+  type: "Feature";
+  geometry: {
+    type: "Point";
+    coordinates: [number, number];
+  };
+  properties: {
+    slug: string;
+    name: string;
+    tone: string;
+    text: string;
+    markerSize: number;
+    markerStrokeWidth: number;
+    markerOpacity: number;
+  };
+};
 
-  element.dataset.selected = String(selected);
-  element.dataset.grouped = String(grouped);
-  element.style.width = selected ? "26px" : grouped ? "23px" : "20px";
-  element.style.height = selected ? "26px" : grouped ? "23px" : "20px";
-  element.style.borderWidth = selected ? "4px" : grouped ? "3px" : "2px";
-  element.style.opacity = state === "normal" ? "0.86" : "1";
-  element.style.zIndex = selected ? "3" : grouped ? "2" : "1";
-}
+type OrganizationFeatureCollection = {
+  type: "FeatureCollection";
+  features: PointFeature[];
+};
 
 function getLocatedOrganizations(organizations: OrganizationSummary[]): LocatedOrganization[] {
   return organizations.filter(
@@ -79,6 +83,146 @@ function getFocusedLocatedOrganizations(
   return locatedOrganizations;
 }
 
+function spreadCoordinates(
+  organization: LocatedOrganization,
+  index: number,
+  total: number,
+): [number, number] {
+  if (total === 1) {
+    return [organization.location.longitude, organization.location.latitude];
+  }
+
+  const ringIndex = Math.floor(index / 6);
+  const slotIndex = index % 6;
+  const angle = (slotIndex / 6) * Math.PI * 2;
+  const radiusMeters = 14 + ringIndex * 10;
+  const latitudeRadians = (organization.location.latitude * Math.PI) / 180;
+  const latitudeOffset = (radiusMeters / 111_320) * Math.sin(angle);
+  const longitudeOffset =
+    (radiusMeters / (111_320 * Math.max(Math.cos(latitudeRadians), 0.2))) * Math.cos(angle);
+
+  return [
+    organization.location.longitude + longitudeOffset,
+    organization.location.latitude + latitudeOffset,
+  ];
+}
+
+function organizationsToFeatureCollection(
+  organizations: OrganizationSummary[],
+  focus: DiscoveryMapFocus,
+): OrganizationFeatureCollection {
+  const duplicates = new Map<string, LocatedOrganization[]>();
+
+  getLocatedOrganizations(organizations).forEach((organization) => {
+    const key = `${organization.location.latitude}:${organization.location.longitude}`;
+    const group = duplicates.get(key);
+
+    if (group) {
+      group.push(organization);
+
+      return;
+    }
+
+    duplicates.set(key, [organization]);
+  });
+
+  const features = Array.from(duplicates.values()).flatMap((group) => {
+    const orderedGroup = [...group].sort((left, right) => left.slug.localeCompare(right.slug));
+
+    return orderedGroup.map((organization, index) => {
+      const category = getCategory(organization.primaryCategory);
+      const markerState = getFocusedMarkerState(focus, organization.slug);
+      const [longitude, latitude] = spreadCoordinates(organization, index, orderedGroup.length);
+      const coordinates: [number, number] = [longitude, latitude];
+
+      return {
+        type: "Feature" as const,
+        geometry: {
+          type: "Point" as const,
+          coordinates,
+        },
+        properties: {
+          slug: organization.slug,
+          name: organization.name,
+          tone: category.tone,
+          text: category.text,
+          markerOpacity: markerState === "normal" ? 0.86 : 1,
+          markerSize: markerState === "selected" ? 13 : markerState === "grouped" ? 11.5 : 10,
+          markerStrokeWidth: markerState === "selected" ? 4 : markerState === "grouped" ? 3 : 2,
+        },
+      };
+    });
+  });
+
+  return {
+    type: "FeatureCollection",
+    features,
+  };
+}
+
+function addOrganizationLayers(map: MapLibreMap, data: OrganizationFeatureCollection) {
+  map.addSource(ORGANIZATIONS_SOURCE_ID, {
+    type: "geojson",
+    data,
+    cluster: true,
+    clusterMaxZoom: 15,
+    clusterRadius: 48,
+  });
+
+  map.addLayer({
+    id: CLUSTER_LAYER_ID,
+    type: "circle",
+    source: ORGANIZATIONS_SOURCE_ID,
+    filter: ["has", "point_count"],
+    paint: {
+      "circle-color": "#1f5139",
+      "circle-opacity": 0.92,
+      "circle-radius": ["step", ["get", "point_count"], 18, 8, 22, 20, 28],
+      "circle-stroke-color": "#f6f5ef",
+      "circle-stroke-width": 2,
+    },
+  });
+
+  map.addLayer({
+    id: CLUSTER_COUNT_LAYER_ID,
+    type: "symbol",
+    source: ORGANIZATIONS_SOURCE_ID,
+    filter: ["has", "point_count"],
+    layout: {
+      "text-field": ["get", "point_count_abbreviated"],
+      "text-font": ["Noto Sans Regular"],
+      "text-size": 12,
+    },
+    paint: {
+      "text-color": "#f6f5ef",
+    },
+  });
+
+  map.addLayer({
+    id: POINT_LAYER_ID,
+    type: "circle",
+    source: ORGANIZATIONS_SOURCE_ID,
+    filter: ["!", ["has", "point_count"]],
+    paint: {
+      "circle-color": ["get", "tone"],
+      "circle-opacity": ["get", "markerOpacity"],
+      "circle-radius": ["get", "markerSize"],
+      "circle-stroke-color": ["get", "text"],
+      "circle-stroke-width": ["get", "markerStrokeWidth"],
+    },
+  });
+}
+
+function getOrganizationsSource(map: MapLibreMap): GeoJSONSource | null {
+  const source = map.getSource(ORGANIZATIONS_SOURCE_ID);
+
+  if (!source) {
+    return null;
+  }
+
+  return source as GeoJSONSource;
+}
+
 export function useMapLibreMap({
   organizations,
   focus,
@@ -96,16 +240,12 @@ export function useMapLibreMap({
   mapZoom?: number;
   autoFitBounds?: boolean;
 }) {
-  const { t } = useTranslation();
   const mapElementRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
-  const markersRef = useRef(new Map<string, OrganizationMarker>());
-  const MarkerRef = useRef<typeof MapLibreMarker | null>(null);
   const initialOrganizationsRef = useRef(organizations);
   const initialMapCenterRef = useRef(mapCenter);
   const initialMapZoomRef = useRef(mapZoom);
   const onSelectRef = useRef(onSelect);
-  const focusRef = useRef(focus);
   const [error, setError] = useState<string | null>(null);
   const [isReady, setIsReady] = useState(false);
   const mapLongitude = mapCenter?.[0];
@@ -115,14 +255,9 @@ export function useMapLibreMap({
     onSelectRef.current = onSelect;
   }, [onSelect]);
 
-  useEffect(() => {
-    focusRef.current = focus;
-  }, [focus]);
-
   // Map init — runs once per compact change, never on organizations/query changes.
   useEffect(() => {
     let disposed = false;
-    const markers = markersRef.current;
 
     async function mount() {
       if (!mapElementRef.current || mapRef.current) {
@@ -130,13 +265,12 @@ export function useMapLibreMap({
       }
 
       try {
-        const { Map, Marker } = await import("maplibre-gl");
+        const { Map } = await import("maplibre-gl");
 
         if (disposed || !mapElementRef.current) {
           return;
         }
 
-        MarkerRef.current = Marker;
         const center =
           initialMapCenterRef.current ?? fallbackCenter(initialOrganizationsRef.current);
         const zoom = initialMapZoomRef.current ?? (compact ? 12 : 13);
@@ -155,6 +289,61 @@ export function useMapLibreMap({
 
         map.once("load", () => {
           loaded = true;
+          addOrganizationLayers(
+            map,
+            organizationsToFeatureCollection(initialOrganizationsRef.current, { type: "none" }),
+          );
+
+          map.on("click", CLUSTER_LAYER_ID, (event) => {
+            const clusterFeature = event.features?.[0];
+            const source = getOrganizationsSource(map);
+
+            if (
+              !source ||
+              !clusterFeature ||
+              clusterFeature.geometry.type !== "Point" ||
+              typeof clusterFeature.properties?.cluster_id !== "number"
+            ) {
+              return;
+            }
+
+            void source.getClusterExpansionZoom(clusterFeature.properties.cluster_id).then((zoomLevel) => {
+              if (!mapRef.current) {
+                return;
+              }
+
+              map.easeTo({
+                center: clusterFeature.geometry.coordinates as [number, number],
+                zoom: zoomLevel,
+                duration: 500,
+              });
+            });
+          });
+
+          map.on("click", POINT_LAYER_ID, (event) => {
+            const pointFeature = event.features?.[0];
+            const slug = pointFeature?.properties?.slug;
+
+            if (typeof slug !== "string") {
+              return;
+            }
+
+            onSelectRef.current(slug);
+          });
+
+          map.on("mouseenter", CLUSTER_LAYER_ID, () => {
+            map.getCanvas().style.cursor = "pointer";
+          });
+          map.on("mouseleave", CLUSTER_LAYER_ID, () => {
+            map.getCanvas().style.cursor = "";
+          });
+          map.on("mouseenter", POINT_LAYER_ID, () => {
+            map.getCanvas().style.cursor = "pointer";
+          });
+          map.on("mouseleave", POINT_LAYER_ID, () => {
+            map.getCanvas().style.cursor = "";
+          });
+
           if (!disposed) {
             setIsReady(true);
           }
@@ -175,70 +364,21 @@ export function useMapLibreMap({
 
     return () => {
       disposed = true;
-      markers.forEach(({ marker }) => marker.remove());
-      markers.clear();
       mapRef.current?.remove();
       mapRef.current = null;
       setIsReady(false);
     };
   }, [compact]);
 
-  // Marker sync — adds/removes markers when filtered organizations change.
   useEffect(() => {
-    if (!isReady || !mapRef.current || !MarkerRef.current) {
+    if (!isReady || !mapRef.current) {
       return;
     }
 
-    const Marker = MarkerRef.current;
-    const map = mapRef.current;
-
-    const locatedOrganizations = getLocatedOrganizations(organizations);
-    const visibleSlugs = new Set(locatedOrganizations.map((o) => o.slug));
-
-    // Remove markers for orgs no longer in the filtered list.
-    for (const [slug, { marker }] of markersRef.current) {
-      if (!visibleSlugs.has(slug)) {
-        marker.remove();
-        markersRef.current.delete(slug);
-      }
-    }
-
-    // Add markers for newly visible orgs.
-    locatedOrganizations.forEach((organization) => {
-      if (markersRef.current.has(organization.slug)) {
-        return;
-      }
-
-      const category = getCategory(organization.primaryCategory);
-      const element = document.createElement("button");
-      element.type = "button";
-      element.ariaLabel = t("Select {{name}}", { name: organization.name });
-      element.title = organization.name;
-      element.style.background = category.tone;
-      element.style.borderColor = category.text;
-      element.style.borderRadius = "999px";
-      element.style.borderStyle = "solid";
-      element.style.boxShadow = "0 3px 8px rgba(17, 24, 39, 0.28)";
-      element.style.cursor = "pointer";
-      element.style.padding = "0";
-      updateMarkerSelection(element, getFocusedMarkerState(focusRef.current, organization.slug));
-      element.addEventListener("click", () => {
-        onSelectRef.current(organization.slug);
-      });
-
-      const marker = new Marker({ element })
-        .setLngLat([organization.location.longitude, organization.location.latitude])
-        .addTo(map);
-
-      markersRef.current.set(organization.slug, { element, marker });
-    });
-  }, [isReady, organizations, t]);
-
-  useEffect(() => {
-    markersRef.current.forEach(({ element }, slug) => {
-      updateMarkerSelection(element, getFocusedMarkerState(focus, slug));
-    });
-  }, [focus]);
+    getOrganizationsSource(mapRef.current)?.setData(
+      organizationsToFeatureCollection(organizations, focus),
+    );
+  }, [focus, isReady, organizations]);
 
   useEffect(() => {
     if (!isReady) {
