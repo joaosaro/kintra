@@ -38,6 +38,11 @@ type OrganizationFeatureCollection = {
   features: PointFeature[];
 };
 
+type MapViewport = {
+  center: [number, number];
+  zoom: number;
+};
+
 function getLocatedOrganizations(organizations: OrganizationSummary[]): LocatedOrganization[] {
   return organizations.filter(
     (organization): organization is LocatedOrganization => organization.location !== null,
@@ -246,6 +251,9 @@ export function useMapLibreMap({
   const initialMapCenterRef = useRef(mapCenter);
   const initialMapZoomRef = useRef(mapZoom);
   const onSelectRef = useRef(onSelect);
+  const previousFocusRef = useRef<DiscoveryMapFocus>(focus);
+  const previousOrganizationsRef = useRef(organizations);
+  const previousViewportRef = useRef<MapViewport | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isReady, setIsReady] = useState(false);
   const mapLongitude = mapCenter?.[0];
@@ -401,7 +409,63 @@ export function useMapLibreMap({
       return;
     }
 
+    const previousFocus = previousFocusRef.current;
+    const organizationsChanged = previousOrganizationsRef.current !== organizations;
+
+    if (organizationsChanged) {
+      previousViewportRef.current = null;
+    }
+
+    if (
+      focus.type === "space" &&
+      (previousFocus.type !== "space" || previousFocus.slug !== focus.slug)
+    ) {
+      const center = mapRef.current.getCenter();
+
+      previousViewportRef.current = {
+        center: [center.lng, center.lat],
+        zoom: mapRef.current.getZoom(),
+      };
+    }
+  }, [focus, isReady, organizations]);
+
+  useEffect(() => {
+    if (!isReady || !mapRef.current) {
+      return;
+    }
+
+    const previousFocus = previousFocusRef.current;
+    const organizationsChanged = previousOrganizationsRef.current !== organizations;
+
     if (!autoFitBounds) {
+      previousFocusRef.current = focus;
+      previousOrganizationsRef.current = organizations;
+      return;
+    }
+
+    const shouldRestorePreviousViewport =
+      focus.type === "none" &&
+      previousFocus.type !== "none" &&
+      !organizationsChanged &&
+      previousViewportRef.current !== null;
+
+    if (shouldRestorePreviousViewport) {
+      const previousViewport = previousViewportRef.current;
+
+      if (!previousViewport) {
+        previousFocusRef.current = focus;
+        previousOrganizationsRef.current = organizations;
+        return;
+      }
+
+      mapRef.current.flyTo({
+        center: previousViewport.center,
+        zoom: previousViewport.zoom,
+        duration: 500,
+      });
+      previousViewportRef.current = null;
+      previousFocusRef.current = focus;
+      previousOrganizationsRef.current = organizations;
       return;
     }
 
@@ -437,6 +501,8 @@ export function useMapLibreMap({
         padding: compact ? 32 : 64,
       },
     );
+    previousFocusRef.current = focus;
+    previousOrganizationsRef.current = organizations;
   }, [autoFitBounds, compact, focus, isReady, mapZoom, organizations]);
 
   return { error, isReady, mapElementRef };
