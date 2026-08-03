@@ -90,6 +90,7 @@ export function OrganizationProfile({
   const activitiesText = activityText(organization);
   const helpText = supportText(organization);
   const isInitiative = organization.organizationType === "initiative";
+  const canSave = organization.organizationType !== "umbrella_organization";
   const areaLabel = isInitiative
     ? organization.neighborhood
       ? t("{{area}} and wider Lisbon", { area: organization.neighborhood })
@@ -366,20 +367,25 @@ export function OrganizationProfile({
             </section>
           ) : null}
           <div className={styles.actions}>
-            {isAuthenticated ? (
-              <saveFetcher.Form method="post">
-                <input type="hidden" name="intent" value={optimisticSaved ? "unsave" : "save"} />
-                <button type="submit" className={optimisticSaved ? styles.savedActive : undefined}>
+            {canSave ? (
+              isAuthenticated ? (
+                <saveFetcher.Form method="post">
+                  <input type="hidden" name="intent" value={optimisticSaved ? "unsave" : "save"} />
+                  <button
+                    type="submit"
+                    className={optimisticSaved ? styles.savedActive : undefined}
+                  >
+                    <Icon name="bookmark" />
+                    {optimisticSaved ? t("Saved") : t("Save")}
+                  </button>
+                </saveFetcher.Form>
+              ) : (
+                <a href={loginWithNext}>
                   <Icon name="bookmark" />
-                  {optimisticSaved ? t("Saved") : t("Save")}
-                </button>
-              </saveFetcher.Form>
-            ) : (
-              <a href={loginWithNext}>
-                <Icon name="bookmark" />
-                {t("Save")}
-              </a>
-            )}
+                  {t("Save")}
+                </a>
+              )
+            ) : null}
             <button type="button" onClick={handleShare}>
               <Icon name="share" />
               {shareStatus === "copied"

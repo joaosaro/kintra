@@ -26,11 +26,10 @@ Kintrae should distinguish between:
 Each space remains a first-class public profile. The umbrella is an additional
 discovery and context layer, not a replacement for local records.
 
-At the data-model level, spaces and initiatives are represented as distinct
-kinds. Shared identity and public profile content can still live on the
-canonical organization record, but kind-specific behavior should attach to the
-space or initiative boundary instead of treating both as only an
-`organization_type` filter.
+At the data-model level, spaces, initiatives, and umbrella organizations are
+represented as distinct entities. Umbrella organizations are not initiatives:
+they have their own record type for parent/profile context, while concrete
+local participation records stay on the space or initiative boundary.
 
 ## Initial Use Cases
 

@@ -26,7 +26,10 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  const savedState = user ? await isOrganizationSaved(supabase, user.id, organization.id) : false;
+  const savedState =
+    user && organization.organizationType !== "umbrella_organization"
+      ? await isOrganizationSaved(supabase, user.id, organization.id)
+      : false;
   const isOwner = user?.id === organization.ownerUserId;
   const locationEdit =
     user && (curatorAccess || isOwner)

@@ -263,6 +263,7 @@ export function ResultsPanel({
             const organization = item.organization;
             const color = getCategory(organization.primaryCategory);
             const isInitiative = organization.organizationType === "initiative";
+            const canSave = organization.organizationType !== "umbrella_organization";
             const isSelected =
               (isInitiativeMode || Boolean(organization.location)) &&
               focus.type === "space" &&
@@ -343,12 +344,14 @@ export function ResultsPanel({
                     </Link>
                   </div>
                 </div>
-                <SaveButton
-                  slug={organization.slug}
-                  name={organization.name}
-                  isSaved={savedSlugs.includes(organization.slug)}
-                  isAuthenticated={isAuthenticated}
-                />
+                {canSave ? (
+                  <SaveButton
+                    slug={organization.slug}
+                    name={organization.name}
+                    isSaved={savedSlugs.includes(organization.slug)}
+                    isAuthenticated={isAuthenticated}
+                  />
+                ) : null}
               </article>
             );
           })

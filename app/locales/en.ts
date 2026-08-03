@@ -185,6 +185,7 @@ const en = {
   "Help grow the map": "Help grow the map",
   Informal: "Informal",
   Initiative: "Initiative",
+  "Umbrella organization": "Umbrella organization",
   "Kintrae - Local communities and initiatives": "Kintrae - Local communities and initiatives",
   "Kintrae home": "Kintrae home",
   "Kintrae managed": "Kintrae managed",

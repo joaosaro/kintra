@@ -43,8 +43,9 @@ Important route families:
 - Application roles are stored in `user_roles`.
 - Profiles store display name and locale.
 - Submissions are represented by records in `spaces` or `initiatives`; status
-  drives the lifecycle. Shared discovery reads use the read-only
-  `directory_entries` union.
+  drives the lifecycle. Umbrella organizations live in
+  `umbrella_organizations`, not `initiatives`. Shared discovery reads use the
+  read-only `directory_entries` union.
 - Saved entries, claims, and uploaded media metadata are split into `spaces_*`
   and `initiatives_*` tables. Uploaded media objects still live in the shared
   object storage bucket.

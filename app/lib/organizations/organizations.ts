@@ -2,6 +2,7 @@ import { projectPublicLocation } from "./location-privacy";
 
 import type {
   CategoryKey,
+  DirectoryEntryType,
   OrganizationDetail,
   OrganizationFilters,
   OrganizationLegalForm,
@@ -33,8 +34,7 @@ const compatibleSummaryFields = `
 const summaryFields = `
   ${compatibleSummaryFields},
   is_umbrella,
-  umbrella_space_id,
-  umbrella_initiative_id,
+  umbrella_organization_id,
   umbrella_relationship_label,
   umbrella_sort_order,
   umbrella_aliases
@@ -43,8 +43,7 @@ const summaryFields = `
 const summaryFieldsWithoutUmbrellaJoin = `
   ${compatibleSummaryFields},
   is_umbrella,
-  umbrella_space_id,
-  umbrella_initiative_id,
+  umbrella_organization_id,
   umbrella_relationship_label,
   umbrella_sort_order,
   umbrella_aliases
@@ -160,11 +159,12 @@ function isMissingUmbrellaColumns(error: unknown) {
 
   return (
     message.includes("is_umbrella") ||
-    message.includes("umbrella_initiative_id") ||
+    message.includes("umbrella_organization_id") ||
     message.includes("umbrella_relationship_label") ||
     message.includes("umbrella_sort_order") ||
     message.includes("umbrella_aliases") ||
-    message.includes("organizations_umbrella_initiative_id_fkey") ||
+    message.includes("spaces_umbrella_organization_id_fkey") ||
+    message.includes("initiatives_umbrella_organization_id_fkey") ||
     (message.includes("relationship") && message.includes("schema cache"))
   );
 }
@@ -173,7 +173,8 @@ function isMissingUmbrellaRelationship(error: unknown) {
   const message = getErrorMessage(error);
 
   return (
-    message.includes("organizations_umbrella_initiative_id_fkey") ||
+    message.includes("spaces_umbrella_organization_id_fkey") ||
+    message.includes("initiatives_umbrella_organization_id_fkey") ||
     (message.includes("relationship") && message.includes("schema cache"))
   );
 }
@@ -192,7 +193,11 @@ function isMissingOrganizationColumns(error: unknown) {
   );
 }
 
-function organizationTypeFromRow(row: DatabaseRow): OrganizationType {
+function organizationTypeFromRow(row: DatabaseRow): DirectoryEntryType {
+  if (row.entry_type === "umbrella_organization") {
+    return "umbrella_organization";
+  }
+
   return row.entry_type === "space" || row.entry_type === "initiative"
     ? row.entry_type
     : "initiative";
@@ -216,7 +221,11 @@ async function findEntryTable(
     return null;
   }
 
-  return tableForOrganizationType(organizationTypeFromRow(data as DatabaseRow));
+  const entryType = organizationTypeFromRow(data as DatabaseRow);
+
+  return entryType === "space" || entryType === "initiative"
+    ? tableForOrganizationType(entryType)
+    : null;
 }
 
 function locationVisibilityFromRow(row: DatabaseRow): LocationVisibility | null {
@@ -399,10 +408,9 @@ async function attachUmbrellaRows(supabase: SupabaseClient, rows: DatabaseRow[])
   const umbrellaIds = [
     ...new Set(
       rows
-        .flatMap((row) => [
-          row.umbrella_space_id == null ? null : String(row.umbrella_space_id),
-          row.umbrella_initiative_id == null ? null : String(row.umbrella_initiative_id),
-        ])
+        .map((row) =>
+          row.umbrella_organization_id == null ? null : String(row.umbrella_organization_id),
+        )
         .filter((id): id is string => Boolean(id)),
     ),
   ];
@@ -441,11 +449,7 @@ async function attachUmbrellaRows(supabase: SupabaseClient, rows: DatabaseRow[])
 
   return rows.map((row) => {
     const umbrellaId =
-      row.umbrella_space_id == null
-        ? row.umbrella_initiative_id == null
-          ? null
-          : String(row.umbrella_initiative_id)
-        : String(row.umbrella_space_id);
+      row.umbrella_organization_id == null ? null : String(row.umbrella_organization_id);
 
     if (!umbrellaId) {
       return row;
@@ -731,7 +735,7 @@ export async function getOrganizationBySlug(
     .from("directory_entries")
     .select(summaryFields)
     .eq("status", "approved")
-    .or(`umbrella_space_id.eq.${organizationId},umbrella_initiative_id.eq.${organizationId}`)
+    .eq("umbrella_organization_id", organizationId)
     .order("umbrella_sort_order")
     .order("name");
 

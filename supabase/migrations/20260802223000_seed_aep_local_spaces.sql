@@ -25,7 +25,7 @@ end
 $$;
 
 with umbrella as (
-  insert into public.initiatives (
+  insert into public.umbrella_organizations (
     slug,
     name,
     acronym,
@@ -46,7 +46,6 @@ with umbrella as (
     status,
     source_url,
     supporting_note,
-    is_umbrella,
     umbrella_aliases,
     religious_affiliation_status,
     religious_affiliation_text
@@ -72,7 +71,6 @@ with umbrella as (
     'approved',
     'https://escoteiros.pt/escoteiros-de-portugal/',
     'Umbrella profile for AEP local scout groups in the Lisbon metropolitan area. Child spaces are seeded from the official AEP groups listing.',
-    true,
     array[
       'AEP',
       'Associação dos Escoteiros de Portugal',
@@ -103,7 +101,6 @@ with umbrella as (
     status = excluded.status,
     source_url = excluded.source_url,
     supporting_note = excluded.supporting_note,
-    is_umbrella = excluded.is_umbrella,
     umbrella_aliases = excluded.umbrella_aliases,
     religious_affiliation_status = excluded.religious_affiliation_status,
     religious_affiliation_text = excluded.religious_affiliation_text
@@ -175,8 +172,7 @@ insert into public.spaces (
   status,
   source_url,
   supporting_note,
-  is_umbrella,
-  umbrella_initiative_id,
+  umbrella_organization_id,
   umbrella_relationship_label,
   umbrella_sort_order,
   umbrella_aliases,
@@ -206,7 +202,6 @@ select
   seed_rows.status,
   seed_rows.source_url,
   seed_rows.supporting_note,
-  false,
   umbrella.id,
   seed_rows.umbrella_relationship_label,
   seed_rows.umbrella_sort_order,
@@ -238,8 +233,7 @@ set
   status = excluded.status,
   source_url = excluded.source_url,
   supporting_note = excluded.supporting_note,
-  is_umbrella = excluded.is_umbrella,
-  umbrella_initiative_id = excluded.umbrella_initiative_id,
+  umbrella_organization_id = excluded.umbrella_organization_id,
   umbrella_relationship_label = excluded.umbrella_relationship_label,
   umbrella_sort_order = excluded.umbrella_sort_order,
   umbrella_aliases = excluded.umbrella_aliases,
