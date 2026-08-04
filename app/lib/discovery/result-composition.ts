@@ -141,11 +141,7 @@ function getRankBucket(item: DiscoveryResultItem, intent: DiscoverySearchIntent)
   }
 
   if (intent === "broad_family") {
-    return item.type === "umbrella_group"
-      ? 0
-      : item.type === "space" && item.rankReason === "umbrella_match"
-        ? 1
-        : 2;
+    return item.type === "umbrella_group" ? 0 : 1;
   }
 
   if (item.type === "space" && item.rankReason === "umbrella_match") {
@@ -265,7 +261,11 @@ export function composeDiscoveryResults({
     const directUmbrellaMatch =
       organization.isUmbrella && getSpaceUmbrellaScore(organization, normalizedQuery) > 0;
 
-    if (organization.isUmbrella && groupedUmbrellaIds.has(organization.id) && !directUmbrellaMatch) {
+    if (
+      organization.isUmbrella &&
+      groupedUmbrellaIds.has(organization.id) &&
+      (intent === "broad_family" || !directUmbrellaMatch)
+    ) {
       continue;
     }
 
