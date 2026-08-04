@@ -40,6 +40,83 @@ function queryMatchesUmbrella(organization: OrganizationSummary, normalizedQuery
     .some((value) => normalizedDiscoveryText(value).includes(normalizedQuery));
 }
 
+function getBestTermScore(terms: Array<string | null | undefined>, normalizedQuery: string) {
+  if (!normalizedQuery) {
+    return 0;
+  }
+
+  let bestScore = 0;
+
+  for (const term of terms) {
+    if (!term) {
+      continue;
+    }
+
+    const normalizedTerm = normalizedDiscoveryText(term);
+
+    if (!normalizedTerm) {
+      continue;
+    }
+
+    if (normalizedTerm === normalizedQuery) {
+      bestScore = Math.max(bestScore, 160);
+      continue;
+    }
+
+    if (normalizedTerm.startsWith(normalizedQuery)) {
+      bestScore = Math.max(bestScore, 120);
+      continue;
+    }
+
+    if (normalizedTerm.includes(normalizedQuery)) {
+      bestScore = Math.max(bestScore, 90);
+      continue;
+    }
+
+    const queryTokens = normalizedQuery.split(/\s+/).filter(Boolean);
+
+    if (queryTokens.length > 0 && queryTokens.every((token) => normalizedTerm.includes(token))) {
+      bestScore = Math.max(bestScore, 70);
+    }
+  }
+
+  return bestScore;
+}
+
+function getSpaceDirectScore(organization: OrganizationSummary, normalizedQuery: string) {
+  return getBestTermScore(
+    [
+      organization.name,
+      organization.acronym,
+      organization.neighborhood,
+      organization.city,
+      organization.description,
+      ...organization.categories,
+    ],
+    normalizedQuery,
+  );
+}
+
+function getSpaceUmbrellaScore(organization: OrganizationSummary, normalizedQuery: string) {
+  if (organization.isUmbrella) {
+    return getBestTermScore([organization.name, organization.acronym, organization.description], normalizedQuery);
+  }
+
+  if (!organization.umbrella) {
+    return 0;
+  }
+
+  return getBestTermScore(
+    [
+      organization.umbrella.name,
+      organization.umbrella.acronym,
+      organization.umbrella.description,
+      ...organization.umbrella.aliases,
+    ],
+    normalizedQuery,
+  );
+}
+
 function sortSpaces(a: OrganizationSummary, b: OrganizationSummary) {
   const sortDelta = (a.umbrella?.sortOrder ?? 0) - (b.umbrella?.sortOrder ?? 0);
 
@@ -56,14 +133,61 @@ function getRankBucket(item: DiscoveryResultItem, intent: DiscoverySearchIntent)
   }
 
   if (intent === "umbrella") {
-    return item.type === "umbrella_group" && item.isExplicitUmbrellaMatch ? 0 : 1;
+    if (item.type === "umbrella_group" && item.isExplicitUmbrellaMatch) {
+      return 0;
+    }
+
+    return item.type === "space" && item.rankReason === "umbrella_match" ? 1 : 2;
   }
 
   if (intent === "broad_family") {
-    return item.type === "umbrella_group" ? 0 : 1;
+    return item.type === "umbrella_group"
+      ? 0
+      : item.type === "space" && item.rankReason === "umbrella_match"
+        ? 1
+        : 2;
+  }
+
+  if (item.type === "space" && item.rankReason === "umbrella_match") {
+    return 0;
   }
 
   return 1;
+}
+
+function getResultScore(item: DiscoveryResultItem, normalizedQuery: string) {
+  if (!normalizedQuery) {
+    return item.type === "umbrella_group" ? item.matchingCount : 0;
+  }
+
+  if (item.type === "umbrella_group") {
+    return (
+      getBestTermScore(
+        [
+          item.umbrella.name,
+          item.umbrella.acronym,
+          item.umbrella.description,
+          ...item.umbrella.aliases,
+        ],
+        normalizedQuery,
+      ) +
+      item.matchingCount * 5
+    );
+  }
+
+  const directScore = getSpaceDirectScore(item.organization, normalizedQuery);
+  const umbrellaScore = getSpaceUmbrellaScore(item.organization, normalizedQuery);
+  const umbrellaBoost = item.organization.isUmbrella ? 25 : 0;
+
+  if (item.rankReason === "local_match") {
+    return directScore + umbrellaScore;
+  }
+
+  if (item.rankReason === "umbrella_match") {
+    return umbrellaScore + directScore + umbrellaBoost;
+  }
+
+  return directScore + Math.floor(umbrellaScore / 2) + umbrellaBoost;
 }
 
 export function composeDiscoveryResults({
@@ -138,7 +262,10 @@ export function composeDiscoveryResults({
       continue;
     }
 
-    if (organization.isUmbrella && groupedUmbrellaIds.has(organization.id)) {
+    const directUmbrellaMatch =
+      organization.isUmbrella && getSpaceUmbrellaScore(organization, normalizedQuery) > 0;
+
+    if (organization.isUmbrella && groupedUmbrellaIds.has(organization.id) && !directUmbrellaMatch) {
       continue;
     }
 
@@ -148,9 +275,11 @@ export function composeDiscoveryResults({
       umbrellaContext: organization.umbrella,
       rankReason: queryMatchesOrganization(organization, normalizedQuery)
         ? "local_match"
-        : normalizedQuery
-          ? "text_match"
-          : "filter_match",
+        : getSpaceUmbrellaScore(organization, normalizedQuery) > 0
+          ? "umbrella_match"
+          : normalizedQuery
+            ? "text_match"
+            : "filter_match",
     });
   }
 
@@ -159,6 +288,12 @@ export function composeDiscoveryResults({
 
     if (rankDelta !== 0) {
       return rankDelta;
+    }
+
+    const scoreDelta = getResultScore(b, normalizedQuery) - getResultScore(a, normalizedQuery);
+
+    if (scoreDelta !== 0) {
+      return scoreDelta;
     }
 
     if (a.type === "umbrella_group" && b.type === "umbrella_group") {

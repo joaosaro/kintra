@@ -22,7 +22,7 @@ export type DiscoveryResultItem =
       type: "space";
       organization: OrganizationSummary;
       umbrellaContext: OrganizationUmbrellaSummary | null;
-      rankReason: "local_match" | "text_match" | "filter_match";
+      rankReason: "local_match" | "umbrella_match" | "text_match" | "filter_match";
     }
   | {
       type: "umbrella_group";
