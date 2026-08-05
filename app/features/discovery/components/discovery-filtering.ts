@@ -10,10 +10,14 @@ import {
 import type {
   CategoryKey,
   LocationFilter,
-  OrganizationLegalForm,
   OrganizationSummary,
   OrganizationType,
 } from "~/lib/organizations/types";
+import type {
+  DiscoveryOrganizationLegalFormFilter,
+  DiscoveryPublicPositionFilter,
+  DiscoveryReligiousAffiliationFilter,
+} from "~/lib/discovery/types";
 
 const locationFilterStorageKey = "kintra.discovery.locationFilter.v2";
 
@@ -236,10 +240,14 @@ function organizationMatchesCategory(
 
 function organizationMatchesLegalForm(
   organization: OrganizationSummary,
-  organizationLegalForm: OrganizationLegalForm | "all",
+  organizationLegalForm: DiscoveryOrganizationLegalFormFilter,
 ) {
   if (organizationLegalForm === "all") {
     return true;
+  }
+
+  if (organizationLegalForm === "not_specified") {
+    return organization.organizationLegalForm === null;
   }
 
   return organization.organizationLegalForm === organizationLegalForm;
@@ -254,6 +262,55 @@ function organizationMatchesType(
   }
 
   return organization.organizationType === organizationType;
+}
+
+function organizationMatchesUmbrellaStructure(
+  organization: OrganizationSummary,
+  umbrellaStructure: "all" | "independent" | "part_of_umbrella" | "umbrella_only",
+) {
+  if (umbrellaStructure === "all") {
+    return true;
+  }
+
+  if (umbrellaStructure === "umbrella_only") {
+    return organization.isUmbrella || organization.organizationType === "umbrella_organization";
+  }
+
+  if (umbrellaStructure === "part_of_umbrella") {
+    return organization.umbrella !== null;
+  }
+
+  return !organization.isUmbrella && organization.umbrella === null;
+}
+
+function organizationMatchesPublicPosition(
+  organization: OrganizationSummary,
+  publicPositionStatus: DiscoveryPublicPositionFilter,
+) {
+  if (publicPositionStatus === "all") {
+    return true;
+  }
+
+  if (publicPositionStatus === "undisclosed") {
+    return organization.publicPositionStatus === null;
+  }
+
+  return organization.publicPositionStatus === publicPositionStatus;
+}
+
+function organizationMatchesReligiousAffiliation(
+  organization: OrganizationSummary,
+  religiousAffiliationStatus: DiscoveryReligiousAffiliationFilter,
+) {
+  if (religiousAffiliationStatus === "all") {
+    return true;
+  }
+
+  if (religiousAffiliationStatus === "undisclosed") {
+    return organization.religiousAffiliationStatus === null;
+  }
+
+  return organization.religiousAffiliationStatus === religiousAffiliationStatus;
 }
 
 function organizationMatchesQuery(organization: OrganizationSummary, normalizedQuery: string) {
@@ -288,13 +345,19 @@ export function organizationMatchesFilters({
   organization,
   organizationLegalForm,
   organizationType,
+  publicPositionStatus,
+  religiousAffiliationStatus,
+  umbrellaStructure,
 }: {
   category: CategoryKey | "all";
   locationFilter: LocationFilter;
   normalizedQuery: string;
   organization: OrganizationSummary;
-  organizationLegalForm: OrganizationLegalForm | "all";
+  organizationLegalForm: DiscoveryOrganizationLegalFormFilter;
   organizationType: OrganizationType | "all";
+  publicPositionStatus: DiscoveryPublicPositionFilter;
+  religiousAffiliationStatus: DiscoveryReligiousAffiliationFilter;
+  umbrellaStructure: "all" | "independent" | "part_of_umbrella" | "umbrella_only";
 }) {
   if (!organizationMatchesLocation(organization, locationFilter)) {
     return false;
@@ -305,6 +368,18 @@ export function organizationMatchesFilters({
   }
 
   if (!organizationMatchesLegalForm(organization, organizationLegalForm)) {
+    return false;
+  }
+
+  if (!organizationMatchesUmbrellaStructure(organization, umbrellaStructure)) {
+    return false;
+  }
+
+  if (!organizationMatchesPublicPosition(organization, publicPositionStatus)) {
+    return false;
+  }
+
+  if (!organizationMatchesReligiousAffiliation(organization, religiousAffiliationStatus)) {
     return false;
   }
 

@@ -5,7 +5,13 @@ import { loadDiscovery } from "~/lib/discovery/discovery.server";
 import { defaultLocationFilter } from "~/lib/discovery/location-filtering";
 import { normalizeLocale, translate } from "~/lib/i18n";
 import { categories } from "~/lib/organizations/fixtures";
-import { organizationLegalForms, organizationTypes } from "~/lib/organizations/types";
+import {
+  organizationLegalForms,
+  organizationTypes,
+  publicPositionStatuses,
+  religiousAffiliationStatuses,
+  umbrellaStructureFilters,
+} from "~/lib/organizations/types";
 import { listSavedOrganizationSlugs } from "~/lib/saved/saved.server";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
@@ -14,9 +20,14 @@ import type { DiscoveryFilters } from "~/lib/discovery/types";
 import type {
   CategoryKey,
   LocationFilter,
-  OrganizationLegalForm,
   OrganizationType,
+  UmbrellaStructureFilter,
 } from "~/lib/organizations/types";
+import type {
+  DiscoveryOrganizationLegalFormFilter,
+  DiscoveryPublicPositionFilter,
+  DiscoveryReligiousAffiliationFilter,
+} from "~/lib/discovery/types";
 
 function parseCategory(value: string | null): CategoryKey | "all" {
   if (!value || value === "all") {
@@ -26,13 +37,49 @@ function parseCategory(value: string | null): CategoryKey | "all" {
   return categories.some((category) => category.key === value) ? (value as CategoryKey) : "all";
 }
 
-function parseOrganizationLegalForm(value: string | null): OrganizationLegalForm | "all" {
-  if (!value || value === "all") {
+function parseOrganizationLegalForm(value: string | null): DiscoveryOrganizationLegalFormFilter {
+  if (!value || value === "all" || value === "not_specified") {
+    return (value as DiscoveryOrganizationLegalFormFilter | null) ?? "all";
+  }
+
+  return organizationLegalForms.includes(value as never)
+    ? (value as DiscoveryOrganizationLegalFormFilter)
+    : "all";
+}
+
+function parsePublicPositionStatus(value: string | null): DiscoveryPublicPositionFilter {
+  if (!value || value === "all" || value === "undisclosed") {
+    return (value as DiscoveryPublicPositionFilter | null) ?? "all";
+  }
+
+  return publicPositionStatuses.includes(value as never)
+    ? (value as DiscoveryPublicPositionFilter)
+    : "all";
+}
+
+function parseReligiousAffiliationStatus(
+  value: string | null,
+): DiscoveryReligiousAffiliationFilter {
+  if (!value || value === "all" || value === "undisclosed") {
+    return (value as DiscoveryReligiousAffiliationFilter | null) ?? "all";
+  }
+
+  return religiousAffiliationStatuses.includes(value as never)
+    ? (value as DiscoveryReligiousAffiliationFilter)
+    : "all";
+}
+
+function parseUmbrellaStructure(value: string | null): UmbrellaStructureFilter {
+  if (!value) {
     return "all";
   }
 
-  return organizationLegalForms.includes(value as OrganizationLegalForm)
-    ? (value as OrganizationLegalForm)
+  if (value === "umbrella_only") {
+    return "part_of_umbrella";
+  }
+
+  return umbrellaStructureFilters.includes(value as never)
+    ? (value as UmbrellaStructureFilter)
     : "all";
 }
 
@@ -72,6 +119,11 @@ function parseDiscoveryFilters(request: Request): DiscoveryFilters {
     category: parseCategory(searchParams.get("category")),
     organizationLegalForm: parseOrganizationLegalForm(searchParams.get("legalForm")),
     organizationType: parseOrganizationType(searchParams.get("type")),
+    umbrellaStructure: parseUmbrellaStructure(searchParams.get("umbrellaStructure")),
+    publicPositionStatus: parsePublicPositionStatus(searchParams.get("publicPosition")),
+    religiousAffiliationStatus: parseReligiousAffiliationStatus(
+      searchParams.get("religiousAffiliation"),
+    ),
     locationFilter: parseLocationFilter(searchParams),
   };
 }

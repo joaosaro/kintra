@@ -24,6 +24,8 @@ type SavedOrganizationRow = {
   location_visibility: string | null;
   latitude: number | null;
   longitude: number | null;
+  public_position_status: OrganizationSummary["publicPositionStatus"];
+  religious_affiliation_status: OrganizationSummary["religiousAffiliationStatus"];
 };
 
 async function getEntryType(
@@ -86,6 +88,8 @@ function mapSavedRow(
     location: projection.location,
     isUmbrella: false,
     umbrella: null,
+    publicPositionStatus: row.public_position_status ?? null,
+    religiousAffiliationStatus: row.religious_affiliation_status ?? null,
     savedAt,
   };
 }
@@ -229,7 +233,7 @@ export async function listSavedOrganizations(
       `
         id, slug, name, acronym, organization_legal_form, entry_type,
         primary_category, categories, neighborhood, city,
-        description,
+        description, public_position_status, religious_affiliation_status,
         location_visibility, latitude, longitude, status
       `,
     )

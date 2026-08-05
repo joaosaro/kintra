@@ -2,18 +2,31 @@ import type {
   CategoryKey,
   LocationFilter,
   OrganizationLegalForm,
+  PublicPositionStatus,
+  ReligiousAffiliationStatus,
   OrganizationSummary,
   OrganizationType,
   OrganizationUmbrellaSummary,
+  UmbrellaStructureFilter,
 } from "~/lib/organizations/types";
 
 export type DiscoverySearchIntent = "broad_family" | "umbrella" | "local" | "generic";
 
+export type DiscoveryOrganizationLegalFormFilter = OrganizationLegalForm | "not_specified" | "all";
+export type DiscoveryPublicPositionFilter = PublicPositionStatus | "undisclosed" | "all";
+export type DiscoveryReligiousAffiliationFilter =
+  | ReligiousAffiliationStatus
+  | "undisclosed"
+  | "all";
+
 export type DiscoveryFilters = {
   query: string;
   category: CategoryKey | "all";
-  organizationLegalForm: OrganizationLegalForm | "all";
+  organizationLegalForm: DiscoveryOrganizationLegalFormFilter;
   organizationType: OrganizationType | "all";
+  umbrellaStructure: UmbrellaStructureFilter;
+  publicPositionStatus: DiscoveryPublicPositionFilter;
+  religiousAffiliationStatus: DiscoveryReligiousAffiliationFilter;
   locationFilter: LocationFilter;
 };
 

@@ -8,6 +8,67 @@ import type { DiscoveryFilters, DiscoveryPayload } from "./types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { OrganizationSummary } from "~/lib/organizations/types";
 
+function organizationMatchesLegalForm(organization: OrganizationSummary, filter: DiscoveryFilters) {
+  if (filter.organizationLegalForm === "all") {
+    return true;
+  }
+
+  if (filter.organizationLegalForm === "not_specified") {
+    return organization.organizationLegalForm === null;
+  }
+
+  return organization.organizationLegalForm === filter.organizationLegalForm;
+}
+
+function organizationMatchesUmbrellaStructure(
+  organization: OrganizationSummary,
+  filters: DiscoveryFilters,
+) {
+  if (filters.umbrellaStructure === "all") {
+    return true;
+  }
+
+  if (filters.umbrellaStructure === "umbrella_only") {
+    return organization.isUmbrella || organization.organizationType === "umbrella_organization";
+  }
+
+  if (filters.umbrellaStructure === "part_of_umbrella") {
+    return organization.umbrella !== null;
+  }
+
+  return !organization.isUmbrella && organization.umbrella === null;
+}
+
+function organizationMatchesPublicPosition(
+  organization: OrganizationSummary,
+  filters: DiscoveryFilters,
+) {
+  if (filters.publicPositionStatus === "all") {
+    return true;
+  }
+
+  if (filters.publicPositionStatus === "undisclosed") {
+    return organization.publicPositionStatus === null;
+  }
+
+  return organization.publicPositionStatus === filters.publicPositionStatus;
+}
+
+function organizationMatchesReligiousAffiliation(
+  organization: OrganizationSummary,
+  filters: DiscoveryFilters,
+) {
+  if (filters.religiousAffiliationStatus === "all") {
+    return true;
+  }
+
+  if (filters.religiousAffiliationStatus === "undisclosed") {
+    return organization.religiousAffiliationStatus === null;
+  }
+
+  return organization.religiousAffiliationStatus === filters.religiousAffiliationStatus;
+}
+
 function organizationMatchesFilters(organization: OrganizationSummary, filters: DiscoveryFilters) {
   if (!organizationMatchesLocationFilter(organization, filters.locationFilter)) {
     return false;
@@ -17,17 +78,23 @@ function organizationMatchesFilters(organization: OrganizationSummary, filters: 
     return false;
   }
 
-  if (
-    filters.organizationLegalForm !== "all" &&
-    organization.organizationLegalForm !== filters.organizationLegalForm
-  ) {
+  if (!organizationMatchesLegalForm(organization, filters)) {
     return false;
   }
 
-  if (
-    filters.organizationType !== "all" &&
-    organization.organizationType !== filters.organizationType
-  ) {
+  if (filters.organizationType !== "all" && organization.organizationType !== filters.organizationType) {
+    return false;
+  }
+
+  if (!organizationMatchesUmbrellaStructure(organization, filters)) {
+    return false;
+  }
+
+  if (!organizationMatchesPublicPosition(organization, filters)) {
+    return false;
+  }
+
+  if (!organizationMatchesReligiousAffiliation(organization, filters)) {
     return false;
   }
 

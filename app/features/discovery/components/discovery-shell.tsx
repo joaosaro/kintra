@@ -27,10 +27,14 @@ import type { DiscoveryMapFocus, DiscoveryPayload } from "~/lib/discovery/types"
 import type {
   CategoryKey,
   LocationFilter,
-  OrganizationLegalForm,
   OrganizationSummary,
   OrganizationType,
 } from "~/lib/organizations/types";
+import type {
+  DiscoveryOrganizationLegalFormFilter,
+  DiscoveryPublicPositionFilter,
+  DiscoveryReligiousAffiliationFilter,
+} from "~/lib/discovery/types";
 
 function getPaneClassName(hidden: boolean) {
   if (hidden) {
@@ -60,17 +64,26 @@ function shouldAutoFitMapToResults({
   locationFilter,
   normalizedQuery,
   organizationLegalForm,
+  publicPositionStatus,
+  religiousAffiliationStatus,
+  umbrellaStructure,
 }: {
   category: CategoryKey | "all";
   locationFilter: LocationFilter;
   normalizedQuery: string;
-  organizationLegalForm: OrganizationLegalForm | "all";
+  organizationLegalForm: DiscoveryOrganizationLegalFormFilter;
+  publicPositionStatus: DiscoveryPublicPositionFilter;
+  religiousAffiliationStatus: DiscoveryReligiousAffiliationFilter;
+  umbrellaStructure: "all" | "independent" | "part_of_umbrella" | "umbrella_only";
 }) {
   return (
     locationFilter.type !== "city" ||
     Boolean(normalizedQuery) ||
     category !== "all" ||
-    organizationLegalForm !== "all"
+    organizationLegalForm !== "all" ||
+    publicPositionStatus !== "all" ||
+    religiousAffiliationStatus !== "all" ||
+    umbrellaStructure !== "all"
   );
 }
 
@@ -210,12 +223,21 @@ export function DiscoveryShell({
   const [view, setView] = useState<"list" | "map">("list");
   const [query, setQuery] = useState(discovery.filters.query);
   const [category, setCategory] = useState<CategoryKey | "all">(discovery.filters.category);
-  const [organizationLegalForm, setOrganizationLegalForm] = useState<OrganizationLegalForm | "all">(
+  const [organizationLegalForm, setOrganizationLegalForm] =
+    useState<DiscoveryOrganizationLegalFormFilter>(
     discovery.filters.organizationLegalForm,
   );
   const [organizationType, setOrganizationType] = useState<OrganizationType | "all">(
     discovery.filters.organizationType,
   );
+  const [umbrellaStructure, setUmbrellaStructure] = useState<
+    "all" | "independent" | "part_of_umbrella" | "umbrella_only"
+  >(discovery.filters.umbrellaStructure);
+  const [publicPositionStatus, setPublicPositionStatus] = useState<DiscoveryPublicPositionFilter>(
+    discovery.filters.publicPositionStatus,
+  );
+  const [religiousAffiliationStatus, setReligiousAffiliationStatus] =
+    useState<DiscoveryReligiousAffiliationFilter>(discovery.filters.religiousAffiliationStatus);
   const [locationFilter, setLocationFilter] = useState<LocationFilter>(
     discovery.filters.locationFilter,
   );
@@ -255,9 +277,22 @@ export function DiscoveryShell({
         organization,
         organizationLegalForm,
         organizationType,
+        publicPositionStatus,
+        religiousAffiliationStatus,
+        umbrellaStructure,
       });
     });
-  }, [category, locationFilter, organizationLegalForm, organizationType, organizations, query]);
+  }, [
+    category,
+    locationFilter,
+    organizationLegalForm,
+    organizationType,
+    organizations,
+    publicPositionStatus,
+    query,
+    religiousAffiliationStatus,
+    umbrellaStructure,
+  ]);
 
   const { results } = useMemo(
     () => composeDiscoveryResults({ locationFilter, organizations: filtered, query }),
@@ -274,6 +309,9 @@ export function DiscoveryShell({
     locationFilter,
     normalizedQuery,
     organizationLegalForm,
+    publicPositionStatus,
+    religiousAffiliationStatus,
+    umbrellaStructure,
   });
   const shouldMountMap = shouldShowMap({
     hydrated,
@@ -290,6 +328,9 @@ export function DiscoveryShell({
       setCategory("all");
       setOrganizationLegalForm("all");
       setOrganizationType("space");
+      setUmbrellaStructure("all");
+      setPublicPositionStatus("all");
+      setReligiousAffiliationStatus("all");
       const firstSlug = getFirstMappableSlug(
         organizations.filter((organization) => organizationMatchesLocation(organization, next)),
       );
@@ -410,17 +451,23 @@ export function DiscoveryShell({
             results={results}
             allOrganizations={organizations}
             query={query}
-            category={category}
-            organizationLegalForm={organizationLegalForm}
-            organizationType={organizationType}
-            locationFilter={locationFilter}
-            onQueryChange={setQuery}
-            onCategoryChange={setCategory}
-            onOrganizationLegalFormChange={setOrganizationLegalForm}
-            onOrganizationTypeChange={handleOrganizationTypeChange}
-            onLocationChange={handleLocationChange}
-            onSelect={handleSelect}
-            onFocus={handleFocus}
+          category={category}
+          organizationLegalForm={organizationLegalForm}
+          organizationType={organizationType}
+          umbrellaStructure={umbrellaStructure}
+          publicPositionStatus={publicPositionStatus}
+          religiousAffiliationStatus={religiousAffiliationStatus}
+          locationFilter={locationFilter}
+          onQueryChange={setQuery}
+          onCategoryChange={setCategory}
+          onOrganizationLegalFormChange={setOrganizationLegalForm}
+          onOrganizationTypeChange={handleOrganizationTypeChange}
+          onUmbrellaStructureChange={setUmbrellaStructure}
+          onPublicPositionStatusChange={setPublicPositionStatus}
+          onReligiousAffiliationStatusChange={setReligiousAffiliationStatus}
+          onLocationChange={handleLocationChange}
+          onSelect={handleSelect}
+          onFocus={handleFocus}
             focus={visibleFocus}
             isAuthenticated={isAuthenticated}
             savedSlugs={savedSlugs}

@@ -8,18 +8,23 @@ import { getCategory } from "~/lib/organizations/fixtures";
 
 import { CategoryFilterChip } from "./category-filter-chip";
 import { LocationFilterChip } from "./location-filter-chip";
-import { OrganizationLegalFormFilterChip } from "./organization-legal-form-filter-chip";
-import { OrganizationTypeFilterChip } from "./organization-type-filter-chip";
+import { MoreFiltersChip } from "./more-filters-chip";
 import * as styles from "./results-panel.css";
 import { SaveButton } from "./save-button";
 
-import type { DiscoveryMapFocus, DiscoveryResultItem } from "~/lib/discovery/types";
+import type {
+  DiscoveryMapFocus,
+  DiscoveryOrganizationLegalFormFilter,
+  DiscoveryPublicPositionFilter,
+  DiscoveryReligiousAffiliationFilter,
+  DiscoveryResultItem,
+} from "~/lib/discovery/types";
 import type {
   CategoryKey,
   LocationFilter,
-  OrganizationLegalForm,
   OrganizationSummary,
   OrganizationType,
+  UmbrellaStructureFilter,
 } from "~/lib/organizations/types";
 
 export function ResultsPanel({
@@ -30,11 +35,17 @@ export function ResultsPanel({
   category,
   organizationLegalForm,
   organizationType,
+  umbrellaStructure,
+  publicPositionStatus,
+  religiousAffiliationStatus,
   locationFilter,
   onQueryChange,
   onCategoryChange,
   onOrganizationLegalFormChange,
   onOrganizationTypeChange,
+  onUmbrellaStructureChange,
+  onPublicPositionStatusChange,
+  onReligiousAffiliationStatusChange,
   onLocationChange,
   onSelect,
   onFocus,
@@ -47,13 +58,19 @@ export function ResultsPanel({
   allOrganizations: OrganizationSummary[];
   query: string;
   category: CategoryKey | "all";
-  organizationLegalForm: OrganizationLegalForm | "all";
+  organizationLegalForm: DiscoveryOrganizationLegalFormFilter;
   organizationType: OrganizationType | "all";
+  umbrellaStructure: UmbrellaStructureFilter;
+  publicPositionStatus: DiscoveryPublicPositionFilter;
+  religiousAffiliationStatus: DiscoveryReligiousAffiliationFilter;
   locationFilter: LocationFilter;
   onQueryChange: (value: string) => void;
   onCategoryChange: (value: CategoryKey | "all") => void;
-  onOrganizationLegalFormChange: (value: OrganizationLegalForm | "all") => void;
+  onOrganizationLegalFormChange: (value: DiscoveryOrganizationLegalFormFilter) => void;
   onOrganizationTypeChange: (value: OrganizationType | "all") => void;
+  onUmbrellaStructureChange: (value: UmbrellaStructureFilter) => void;
+  onPublicPositionStatusChange: (value: DiscoveryPublicPositionFilter) => void;
+  onReligiousAffiliationStatusChange: (value: DiscoveryReligiousAffiliationFilter) => void;
   onLocationChange: (value: LocationFilter) => void;
   onSelect: (slug: string) => void;
   onFocus: (focus: DiscoveryMapFocus) => void;
@@ -135,13 +152,15 @@ export function ResultsPanel({
           onLocationChange={onLocationChange}
         />
         <CategoryFilterChip category={category} onCategoryChange={onCategoryChange} />
-        <OrganizationLegalFormFilterChip
+        <MoreFiltersChip
           organizationLegalForm={organizationLegalForm}
           onOrganizationLegalFormChange={onOrganizationLegalFormChange}
-        />
-        <OrganizationTypeFilterChip
-          organizationType={organizationType}
-          onOrganizationTypeChange={onOrganizationTypeChange}
+          umbrellaStructure={umbrellaStructure}
+          publicPositionStatus={publicPositionStatus}
+          religiousAffiliationStatus={religiousAffiliationStatus}
+          onUmbrellaStructureChange={onUmbrellaStructureChange}
+          onPublicPositionStatusChange={onPublicPositionStatusChange}
+          onReligiousAffiliationStatusChange={onReligiousAffiliationStatusChange}
         />
       </div>
       <p className={styles.trustLine}>
