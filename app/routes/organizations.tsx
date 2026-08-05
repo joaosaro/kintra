@@ -15,6 +15,9 @@ const defaultDiscoveryFilters: DiscoveryFilters = {
   category: "all",
   organizationLegalForm: "all",
   organizationType: "space",
+  umbrellaStructure: "all",
+  publicPositionStatus: "all",
+  religiousAffiliationStatus: "all",
   locationFilter: defaultLocationFilter,
 };
 

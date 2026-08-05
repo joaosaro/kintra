@@ -25,6 +25,8 @@ const compatibleSummaryFields = `
   neighborhood,
   city,
   description,
+  public_position_status,
+  religious_affiliation_status,
   location_visibility,
   latitude,
   longitude,
@@ -187,6 +189,7 @@ function isMissingOrganizationColumns(error: unknown) {
     message.includes("organization_legal_form") ||
     message.includes("entrance_criteria") ||
     message.includes("location_visibility") ||
+    message.includes("public_position_status") ||
     message.includes("religious_affiliation_status") ||
     message.includes("religious_affiliation_text") ||
     message.includes("owner_user_id")
@@ -266,6 +269,9 @@ function mapSummary(row: DatabaseRow): OrganizationSummary {
     description: String(row.description ?? ""),
     location: projection.location,
     isUmbrella: row.is_umbrella === true,
+    publicPositionStatus: (row.public_position_status as PublicPositionStatus | null) ?? null,
+    religiousAffiliationStatus:
+      (row.religious_affiliation_status as ReligiousAffiliationStatus | null) ?? null,
     umbrella:
       umbrellaRow && (umbrellaRow as DatabaseRow).is_umbrella === true
         ? {

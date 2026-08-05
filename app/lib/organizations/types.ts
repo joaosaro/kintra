@@ -64,6 +64,15 @@ export const religiousAffiliationStatuses = [
 
 export type ReligiousAffiliationStatus = (typeof religiousAffiliationStatuses)[number];
 
+export const umbrellaStructureFilters = [
+  "all",
+  "independent",
+  "part_of_umbrella",
+  "umbrella_only",
+] as const;
+
+export type UmbrellaStructureFilter = (typeof umbrellaStructureFilters)[number];
+
 export const organizationLegalForms = ["association", "cooperative", "informal"] as const;
 
 export type OrganizationLegalForm = (typeof organizationLegalForms)[number];
@@ -90,6 +99,8 @@ export type OrganizationSummary = {
   location: { latitude: number; longitude: number } | null;
   isUmbrella: boolean;
   umbrella: OrganizationUmbrellaSummary | null;
+  publicPositionStatus: PublicPositionStatus | null;
+  religiousAffiliationStatus: ReligiousAffiliationStatus | null;
 };
 
 export type OrganizationUmbrellaSummary = {
