@@ -723,10 +723,6 @@ export async function getOrganizationBySlug(
       : Promise.resolve(null),
   ]);
 
-  if (objectPath && !logoUrl) {
-    throw new Error("Unable to load organization.");
-  }
-
   const organization = mapDetail(row, {
     heroImageUrl: heroImageUrls[0] ?? null,
     heroImageUrls,
