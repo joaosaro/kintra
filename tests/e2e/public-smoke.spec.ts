@@ -64,9 +64,9 @@ test.describe("public localized pages", () => {
       await expect(searchbox).toHaveValue("unlikely-public-smoke-search-result");
 
       await expect(page.getByText("No organizations found here yet.")).toBeVisible();
-      await expect(page.getByRole("link", { name: "Sign in to add yours" })).toHaveAttribute(
+      await expect(page.getByRole("link", { name: "Add your organization" })).toHaveAttribute(
         "href",
-        "/en/login",
+        "/en/submissions/new",
       );
     },
   );

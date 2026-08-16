@@ -23,7 +23,7 @@ function loadDotEnvFile() {
 
 loadDotEnvFile();
 
-const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:5173";
+const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:5173";
 const hasSupabaseEnvironment =
   !!process.env.VITE_SUPABASE_URL && !!process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const shouldStartServer = !process.env.PLAYWRIGHT_BASE_URL && hasSupabaseEnvironment;
@@ -48,7 +48,7 @@ export default defineConfig({
   ],
   webServer: shouldStartServer
     ? {
-        command: "npm run dev",
+        command: "HOST=127.0.0.1 npm run dev -- --host 127.0.0.1",
         url: readinessURL,
         reuseExistingServer: !process.env.CI,
         timeout: 120_000,

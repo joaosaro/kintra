@@ -34,7 +34,7 @@ function requireEnv(name: string) {
 }
 
 export function getE2eBaseURL() {
-  return process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:5173";
+  return process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:5173";
 }
 
 function getE2eCookieDomain() {
@@ -51,6 +51,29 @@ export function getAdminClient() {
       transport: WebSocket as WebSocketLikeConstructor,
     },
   });
+}
+
+export async function getAuthenticatedClient(email: string) {
+  const client = createClient(requireEnv("VITE_SUPABASE_URL"), requireEnv("VITE_SUPABASE_PUBLISHABLE_KEY"), {
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false,
+    },
+    realtime: {
+      transport: WebSocket as WebSocketLikeConstructor,
+    },
+  });
+
+  const { error } = await client.auth.signInWithPassword({
+    email,
+    password: E2E_PASSWORD,
+  });
+
+  if (error) {
+    throw new Error(`Unable to create authenticated E2E client for ${email}: ${error.message}`);
+  }
+
+  return client;
 }
 
 export function uniqueE2eId(label: string) {
@@ -192,21 +215,30 @@ export async function signInE2eUser(context: BrowserContext, email: string) {
 export async function seedApprovedOrganization(
   admin: SupabaseClient,
   {
+    approverEmail,
     name,
     organizationType = "space",
     ownerUserId = null,
     slug,
+    submitterEmail,
+    submitterId,
     visibility = "exact",
   }: {
+    approverEmail: string;
     name: string;
     organizationType?: "space" | "initiative";
     ownerUserId?: string | null;
     slug: string;
+    submitterEmail: string;
+    submitterId: string;
     visibility?: "exact" | "approximate" | "neighborhood_only";
   },
 ) {
-  const { data, error } = await admin
-    .from("organizations")
+  const table = organizationType === "space" ? "spaces" : "initiatives";
+  const submitter = await getAuthenticatedClient(submitterEmail);
+  const approver = await getAuthenticatedClient(approverEmail);
+  const { data, error } = await submitter
+    .from(table)
     .insert({
       address: visibility === "neighborhood_only" ? "" : "Rua E2E 10",
       categories: ["E2E", "Community"],
@@ -220,14 +252,14 @@ export async function seedApprovedOrganization(
       name,
       neighborhood: "Arroios",
       organization_legal_form: "association",
-      organization_type: organizationType,
       owner_user_id: ownerUserId,
       phone: "+351 910 000 000",
       postal_code: visibility === "neighborhood_only" ? "" : "1000-001 Lisbon",
       primary_category: "other",
       short_description: `${name} public listing.`,
       slug,
-      status: "approved",
+      status: "pending_review",
+      submitter_id: submitterId,
       tags: ["E2E"],
       website_url: "https://example.com",
     })
@@ -238,23 +270,44 @@ export async function seedApprovedOrganization(
     throw new Error(`Unable to seed approved organization: ${error?.message ?? "unknown error"}`);
   }
 
+  const { error: approvalError } = await approver.rpc("approve_organization", {
+    org_id: data.id,
+  });
+
+  if (approvalError) {
+    throw new Error(`Unable to approve seeded organization: ${approvalError.message}`);
+  }
+
+  if (ownerUserId) {
+    const { error: ownerError } = await admin
+      .from(table)
+      .update({ owner_user_id: ownerUserId })
+      .eq("id", data.id);
+
+    if (ownerError) {
+      throw new Error(`Unable to assign seeded organization owner: ${ownerError.message}`);
+    }
+  }
+
   return data as { id: string; slug: string };
 }
 
 export async function seedPendingSubmission(
-  admin: SupabaseClient,
   {
     name,
     slug = null,
+    submitterEmail,
     submitterId,
   }: {
     name: string;
     slug?: string | null;
+    submitterEmail: string;
     submitterId: string;
   },
 ) {
-  const { data, error } = await admin
-    .from("organizations")
+  const submitter = await getAuthenticatedClient(submitterEmail);
+  const { data, error } = await submitter
+    .from("spaces")
     .insert({
       address: "Rua Pending 20",
       categories: ["E2E"],
@@ -267,7 +320,6 @@ export async function seedPendingSubmission(
       name,
       neighborhood: "Arroios",
       organization_legal_form: "association",
-      organization_type: "space",
       primary_category: "other",
       short_description: `${name} pending listing.`,
       slug,
@@ -290,6 +342,10 @@ export async function seedPendingSubmission(
 }
 
 export async function cleanupE2eData(admin: SupabaseClient, id: string) {
-  await admin.from("organizations").delete().ilike("slug", `${id}%`);
-  await admin.from("organizations").delete().ilike("name", `%${id}%`);
+  await admin.from("spaces").delete().ilike("slug", `${id}%`);
+  await admin.from("initiatives").delete().ilike("slug", `${id}%`);
+  await admin.from("umbrella_organizations").delete().ilike("slug", `${id}%`);
+  await admin.from("spaces").delete().ilike("name", `%${id}%`);
+  await admin.from("initiatives").delete().ilike("name", `%${id}%`);
+  await admin.from("umbrella_organizations").delete().ilike("name", `%${id}%`);
 }
