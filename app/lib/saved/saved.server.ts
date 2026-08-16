@@ -126,10 +126,16 @@ export async function saveOrganization(
     throw new Error("Unable to save organization.");
   }
 
-  const { error } = await supabase.from(savedTableForEntryType(entryType)).upsert({
-    user_id: userId,
-    [savedIdColumnForEntryType(entryType)]: organizationId,
-  });
+  const { error } = await supabase.from(savedTableForEntryType(entryType)).upsert(
+    {
+      user_id: userId,
+      [savedIdColumnForEntryType(entryType)]: organizationId,
+    },
+    {
+      ignoreDuplicates: true,
+      onConflict: `user_id,${savedIdColumnForEntryType(entryType)}`,
+    },
+  );
 
   if (error) {
     throw new Error("Unable to save organization.");
