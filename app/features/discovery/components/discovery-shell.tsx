@@ -331,10 +331,7 @@ export function DiscoveryShell({
       setUmbrellaStructure("all");
       setPublicPositionStatus("all");
       setReligiousAffiliationStatus("all");
-      const firstSlug = getFirstMappableSlug(
-        organizations.filter((organization) => organizationMatchesLocation(organization, next)),
-      );
-      setFocus(firstSlug ? { type: "space", slug: firstSlug } : { type: "none" });
+      setFocus({ type: "none" });
     }
   }
 

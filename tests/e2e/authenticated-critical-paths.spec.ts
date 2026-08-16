@@ -56,24 +56,15 @@ test.describe("authenticated critical paths", () => {
     ).toBeVisible();
     await page.getByLabel("Space").check();
     await page.getByLabel("Organization name").fill(name);
-    await page.getByLabel("Short description", { exact: true }).fill(`${name} short description`);
     await page.getByLabel("Description", { exact: true }).fill(`${name} full description`);
-    await page.getByLabel("Legal form").selectOption("association");
-    await page.getByLabel("City").selectOption("Lisbon");
-    await page.getByRole("combobox", { name: "Neighborhood" }).fill("Arroios");
-    await page.getByRole("button", { name: 'Add "Arroios"' }).click();
-    await page.getByPlaceholder("Search for a street or place...").fill("Rua E2E 20");
-    await page.getByLabel("Latitude").fill("38.7223");
-    await page.getByLabel("Longitude").fill("-9.1393");
-    await page.getByLabel("Exact address").check();
-    await page.getByLabel("Contact email").fill("submitter@example.com");
-    await page.getByLabel("Website", { exact: true }).fill("https://example.com");
-    await page.getByLabel("Your relationship to this group or initiative").fill("E2E contributor");
-    await page.getByLabel("Source URL").fill("https://example.com/source");
     await page.getByRole("button", { name: "Submit for review" }).click();
   }
 
-  async function openSavedPageUntil(page: Page, predicate: () => Promise<boolean>, timeout = 10_000) {
+  async function openSavedPageUntil(
+    page: Page,
+    predicate: () => Promise<boolean>,
+    timeout = 10_000,
+  ) {
     await expect
       .poll(
         async () => {
@@ -86,35 +77,27 @@ test.describe("authenticated critical paths", () => {
       .toBe(true);
   }
 
-  test("P1 member can save, revisit, and unsave an organization", async ({ browser }) => {
-    const id = uniqueE2eId("saved");
-    cleanupIds.push(id);
-    const member = await createUser("member", id);
-    const organization = await seedApprovedOrganization(admin, {
-      name: `${id} Saved Organization`,
-      slug: `${id}-saved-organization`,
-    });
-    const context = await browser.newContext();
-    await signInE2eUser(context, member.email);
-    const page = await context.newPage();
-
+  async function expectCanSaveAndUnsaveOrganization(
+    page: Page,
+    organization: { slug: string },
+    visibleName: string,
+  ) {
     await page.goto(`/en/organizations/${organization.slug}`);
-    await expect(page.getByRole("heading", { name: `${id} Saved Organization` })).toBeVisible();
+    await expect(page.getByRole("heading", { name: visibleName })).toBeVisible();
     const saveResponse = page.waitForResponse(
       (response) =>
         response.request().method() === "POST" &&
         response.url().includes(`/en/organizations/${organization.slug}`),
     );
     await page.getByRole("button", { name: "Save" }).click();
-    await saveResponse;
+    const saveResult = await saveResponse;
+    expect(saveResult.ok()).toBe(true);
     await expect(page.getByRole("button", { name: "Saved" })).toBeVisible();
 
     await openSavedPageUntil(page, async () => {
       await expect(page.getByRole("heading", { name: "Saved", exact: true })).toBeVisible();
 
-      return (
-        (await page.getByRole("link", { name: new RegExp(`${id} Saved Organization`) }).count()) > 0
-      );
+      return (await page.getByRole("link", { name: new RegExp(visibleName) }).count()) > 0;
     });
     const unsaveResponse = page.waitForResponse(
       (response) =>
@@ -122,10 +105,52 @@ test.describe("authenticated critical paths", () => {
         response.url().includes(`/en/organizations/${organization.slug}`),
     );
     await page.getByRole("button", { name: "Remove from saved" }).click();
-    await unsaveResponse;
+    const unsaveResult = await unsaveResponse;
+    expect(unsaveResult.ok()).toBe(true);
     await openSavedPageUntil(page, async () => {
       return (await page.getByText("No saved organizations yet.").count()) > 0;
     });
+  }
+
+  test("P1 member can save, revisit, and unsave an organization", async ({ browser }) => {
+    const id = uniqueE2eId("saved");
+    cleanupIds.push(id);
+    const member = await createUser("member", id);
+    const curator = await createUser("curator", `${id}-curator`);
+    const organization = await seedApprovedOrganization(admin, {
+      approverEmail: curator.email,
+      name: `${id} Saved Organization`,
+      slug: `${id}-saved-organization`,
+      submitterEmail: member.email,
+      submitterId: member.id,
+    });
+    const context = await browser.newContext();
+    await signInE2eUser(context, member.email);
+    const page = await context.newPage();
+
+    await expectCanSaveAndUnsaveOrganization(page, organization, `${id} Saved Organization`);
+
+    await context.close();
+  });
+
+  test("P1 member can save, revisit, and unsave an initiative", async ({ browser }) => {
+    const id = uniqueE2eId("saved-initiative");
+    cleanupIds.push(id);
+    const member = await createUser("member", id);
+    const curator = await createUser("curator", `${id}-curator`);
+    const initiative = await seedApprovedOrganization(admin, {
+      approverEmail: curator.email,
+      name: `${id} Saved Initiative`,
+      organizationType: "initiative",
+      slug: `${id}-saved-initiative`,
+      submitterEmail: member.email,
+      submitterId: member.id,
+    });
+    const context = await browser.newContext();
+    await signInE2eUser(context, member.email);
+    const page = await context.newPage();
+
+    await expectCanSaveAndUnsaveOrganization(page, initiative, `${id} Saved Initiative`);
 
     await context.close();
   });
@@ -168,19 +193,24 @@ test.describe("authenticated critical paths", () => {
     cleanupIds.push(id);
     const member = await createUser("member", id);
     const curator = await createUser("curator", id);
-    const approved = await seedPendingSubmission(admin, {
+    const approved = await seedPendingSubmission({
       name: `${id} Approval Candidate`,
       slug: `${id}-approval-candidate`,
+      submitterEmail: member.email,
       submitterId: member.id,
     });
-    const rejected = await seedPendingSubmission(admin, {
+    const rejected = await seedPendingSubmission({
       name: `${id} Rejection Candidate`,
       slug: `${id}-rejection-candidate`,
+      submitterEmail: member.email,
       submitterId: member.id,
     });
     const approximate = await seedApprovedOrganization(admin, {
+      approverEmail: curator.email,
       name: `${id} Approximate Location`,
       slug: `${id}-approximate-location`,
+      submitterEmail: member.email,
+      submitterId: member.id,
       visibility: "approximate",
     });
     const context = await browser.newContext();
@@ -229,8 +259,11 @@ test.describe("authenticated critical paths", () => {
     const adminUser = await createUser("admin", id);
     const targetMember = await createUser("member", `${id}-target`);
     const organization = await seedApprovedOrganization(admin, {
+      approverEmail: curator.email,
       name: `${id} Claimable Organization`,
       slug: `${id}-claimable-organization`,
+      submitterEmail: member.email,
+      submitterId: member.id,
     });
 
     const memberContext = await browser.newContext();
