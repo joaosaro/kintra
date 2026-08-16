@@ -73,7 +73,11 @@ test.describe("authenticated critical paths", () => {
     await page.getByRole("button", { name: "Submit for review" }).click();
   }
 
-  async function openSavedPageUntil(page: Page, predicate: () => Promise<boolean>, timeout = 10_000) {
+  async function openSavedPageUntil(
+    page: Page,
+    predicate: () => Promise<boolean>,
+    timeout = 10_000,
+  ) {
     await expect
       .poll(
         async () => {
@@ -84,6 +88,41 @@ test.describe("authenticated critical paths", () => {
         { timeout },
       )
       .toBe(true);
+  }
+
+  async function expectCanSaveAndUnsaveOrganization(
+    page: Page,
+    organization: { slug: string },
+    visibleName: string,
+  ) {
+    await page.goto(`/en/organizations/${organization.slug}`);
+    await expect(page.getByRole("heading", { name: visibleName })).toBeVisible();
+    const saveResponse = page.waitForResponse(
+      (response) =>
+        response.request().method() === "POST" &&
+        response.url().includes(`/en/organizations/${organization.slug}`),
+    );
+    await page.getByRole("button", { name: "Save" }).click();
+    const saveResult = await saveResponse;
+    expect(saveResult.ok()).toBe(true);
+    await expect(page.getByRole("button", { name: "Saved" })).toBeVisible();
+
+    await openSavedPageUntil(page, async () => {
+      await expect(page.getByRole("heading", { name: "Saved", exact: true })).toBeVisible();
+
+      return (await page.getByRole("link", { name: new RegExp(visibleName) }).count()) > 0;
+    });
+    const unsaveResponse = page.waitForResponse(
+      (response) =>
+        response.request().method() === "POST" &&
+        response.url().includes(`/en/organizations/${organization.slug}`),
+    );
+    await page.getByRole("button", { name: "Remove from saved" }).click();
+    const unsaveResult = await unsaveResponse;
+    expect(unsaveResult.ok()).toBe(true);
+    await openSavedPageUntil(page, async () => {
+      return (await page.getByText("No saved organizations yet.").count()) > 0;
+    });
   }
 
   test("P1 member can save, revisit, and unsave an organization", async ({ browser }) => {
@@ -98,34 +137,25 @@ test.describe("authenticated critical paths", () => {
     await signInE2eUser(context, member.email);
     const page = await context.newPage();
 
-    await page.goto(`/en/organizations/${organization.slug}`);
-    await expect(page.getByRole("heading", { name: `${id} Saved Organization` })).toBeVisible();
-    const saveResponse = page.waitForResponse(
-      (response) =>
-        response.request().method() === "POST" &&
-        response.url().includes(`/en/organizations/${organization.slug}`),
-    );
-    await page.getByRole("button", { name: "Save" }).click();
-    await saveResponse;
-    await expect(page.getByRole("button", { name: "Saved" })).toBeVisible();
+    await expectCanSaveAndUnsaveOrganization(page, organization, `${id} Saved Organization`);
 
-    await openSavedPageUntil(page, async () => {
-      await expect(page.getByRole("heading", { name: "Saved", exact: true })).toBeVisible();
+    await context.close();
+  });
 
-      return (
-        (await page.getByRole("link", { name: new RegExp(`${id} Saved Organization`) }).count()) > 0
-      );
+  test("P1 member can save, revisit, and unsave an initiative", async ({ browser }) => {
+    const id = uniqueE2eId("saved-initiative");
+    cleanupIds.push(id);
+    const member = await createUser("member", id);
+    const initiative = await seedApprovedOrganization(admin, {
+      name: `${id} Saved Initiative`,
+      organizationType: "initiative",
+      slug: `${id}-saved-initiative`,
     });
-    const unsaveResponse = page.waitForResponse(
-      (response) =>
-        response.request().method() === "POST" &&
-        response.url().includes(`/en/organizations/${organization.slug}`),
-    );
-    await page.getByRole("button", { name: "Remove from saved" }).click();
-    await unsaveResponse;
-    await openSavedPageUntil(page, async () => {
-      return (await page.getByText("No saved organizations yet.").count()) > 0;
-    });
+    const context = await browser.newContext();
+    await signInE2eUser(context, member.email);
+    const page = await context.newPage();
+
+    await expectCanSaveAndUnsaveOrganization(page, initiative, `${id} Saved Initiative`);
 
     await context.close();
   });

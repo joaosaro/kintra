@@ -193,11 +193,13 @@ export async function seedApprovedOrganization(
   admin: SupabaseClient,
   {
     name,
+    organizationType = "space",
     ownerUserId = null,
     slug,
     visibility = "exact",
   }: {
     name: string;
+    organizationType?: "space" | "initiative";
     ownerUserId?: string | null;
     slug: string;
     visibility?: "exact" | "approximate" | "neighborhood_only";
@@ -218,7 +220,7 @@ export async function seedApprovedOrganization(
       name,
       neighborhood: "Arroios",
       organization_legal_form: "association",
-      organization_type: "space",
+      organization_type: organizationType,
       owner_user_id: ownerUserId,
       phone: "+351 910 000 000",
       postal_code: visibility === "neighborhood_only" ? "" : "1000-001 Lisbon",
