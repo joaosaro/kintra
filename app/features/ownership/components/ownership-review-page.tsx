@@ -11,6 +11,23 @@ import type { OrganizationClaim } from "~/lib/ownership/types";
 export function OwnershipReviewPage({ claims }: { claims: OrganizationClaim[] }) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
+  const getClaimantLabel = (claim: OrganizationClaim) => {
+    if (claim.claimantName) {
+      return claim.claimantEmail && claim.claimantEmail !== claim.claimantName
+        ? `${claim.claimantName} (${claim.claimantEmail})`
+        : claim.claimantName;
+    }
+
+    if (claim.claimantEmail) {
+      return claim.claimantEmail;
+    }
+
+    if (claim.claimantUserId) {
+      return `${t("Registered user")} (${claim.claimantUserId.slice(0, 8)})`;
+    }
+
+    return t("Registered user");
+  };
 
   return (
     <div className={styles.page}>
@@ -39,11 +56,7 @@ export function OwnershipReviewPage({ claims }: { claims: OrganizationClaim[] })
                   <span className={styles.status}>{claim.status.replace("_", " ")}</span>
                 </div>
                 <p>
-                  <strong>{t("Requested by")}:</strong>{" "}
-                  {claim.claimantName ?? claim.claimantEmail ?? t("Unknown user")}
-                  {claim.claimantEmail && claim.claimantEmail !== claim.claimantName
-                    ? ` (${claim.claimantEmail})`
-                    : ""}
+                  <strong>{t("Requested by")}:</strong> {getClaimantLabel(claim)}
                 </p>
                 <p>
                   <strong>{t("Relationship")}:</strong> {claim.relationship.replaceAll("_", " ")}

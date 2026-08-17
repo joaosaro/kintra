@@ -13,6 +13,7 @@ export type ManagedOrganization = {
 };
 
 export type OrganizationClaim = {
+  claimantUserId?: string;
   id: string;
   organizationId: string;
   organizationName: string;
