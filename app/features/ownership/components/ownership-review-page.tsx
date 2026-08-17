@@ -22,10 +22,6 @@ export function OwnershipReviewPage({ claims }: { claims: OrganizationClaim[] })
       return claim.claimantEmail;
     }
 
-    if (claim.claimantUserId) {
-      return `${t("Registered user")} (${claim.claimantUserId.slice(0, 8)})`;
-    }
-
     return t("Registered user");
   };
 
