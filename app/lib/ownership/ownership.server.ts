@@ -25,6 +25,23 @@ export type OrganizationClaimSubmissionFailure =
   | "unavailable"
   | "unknown";
 
+type PendingReviewClaimRow = {
+  claimant_email: string | null;
+  claimant_name: string | null;
+  claimant_user_id: string | null;
+  created_at: string;
+  id: string;
+  organization_email: string;
+  organization_id: string;
+  organization_name: string;
+  organization_slug: string;
+  relationship: string;
+  review_note: string | null;
+  role_title: string | null;
+  status: OrganizationClaim["status"];
+  verification_note: string;
+};
+
 export class OrganizationClaimSubmissionError extends Error {
   reason: OrganizationClaimSubmissionFailure;
 
@@ -149,9 +166,7 @@ async function attachClaimants(
   const ids = [
     ...new Set(
       claims
-        .map((claim) =>
-          claim.claimant_user_id ? String(claim.claimant_user_id) : null,
-        )
+        .map((claim) => (claim.claimant_user_id ? String(claim.claimant_user_id) : null))
         .filter((id): id is string => Boolean(id)),
     ),
   ];
@@ -362,6 +377,33 @@ export async function listOwnOrganizationClaims(supabase: SupabaseClient, userId
 }
 
 export async function listPendingOrganizationClaims(supabase: SupabaseClient) {
+  const { data: pendingReviewClaims, error: pendingReviewClaimsError } = await supabase.rpc(
+    "list_pending_organization_claims_for_review",
+  );
+
+  if (!pendingReviewClaimsError && Array.isArray(pendingReviewClaims)) {
+    const rows = pendingReviewClaims as PendingReviewClaimRow[];
+
+    return rows.map(
+      (row): OrganizationClaim => ({
+        claimantEmail: row.claimant_email ?? undefined,
+        claimantName: row.claimant_name ?? undefined,
+        claimantUserId: row.claimant_user_id ?? undefined,
+        createdAt: row.created_at,
+        id: row.id,
+        organizationEmail: row.organization_email,
+        organizationId: row.organization_id,
+        organizationName: row.organization_name,
+        organizationSlug: row.organization_slug,
+        relationship: row.relationship,
+        reviewNote: row.review_note,
+        roleTitle: row.role_title,
+        status: row.status,
+        verificationNote: row.verification_note,
+      }),
+    );
+  }
+
   const [spacesResult, initiativesResult] = await Promise.all([
     supabase
       .from("spaces_claims")
@@ -376,13 +418,24 @@ export async function listPendingOrganizationClaims(supabase: SupabaseClient) {
   ]);
 
   if (spacesResult.error || initiativesResult.error) {
-    if (isMissingOwnershipSchemaError(spacesResult.error ?? initiativesResult.error)) {
+    if (
+      isMissingOwnershipSchemaError(
+        pendingReviewClaimsError ?? spacesResult.error ?? initiativesResult.error,
+      )
+    ) {
       console.warn(
         "Ownership schema is unavailable; pending organization claims will be hidden.",
-        spacesResult.error ?? initiativesResult.error,
+        pendingReviewClaimsError ?? spacesResult.error ?? initiativesResult.error,
       );
 
       return [];
+    }
+
+    if (pendingReviewClaimsError) {
+      console.warn(
+        "Pending claim review RPC is unavailable; falling back to legacy claimant loading.",
+        pendingReviewClaimsError,
+      );
     }
 
     throw new Error("Unable to load ownership claims.");
