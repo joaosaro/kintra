@@ -160,10 +160,6 @@ async function attachClaimants(supabase: SupabaseClient, claims: Row[]) {
     return profileName ? { ...claim, claimant_name: profileName } : claim;
   });
 
-  if (claimsWithProfileNames.every((claim) => claim.claimant_name || claim.claimant_email)) {
-    return claimsWithProfileNames;
-  }
-
   let claimantAuthById = new Map<string, { email?: string | null; user_metadata?: unknown }>();
 
   try {
