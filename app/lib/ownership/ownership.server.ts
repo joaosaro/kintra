@@ -74,6 +74,7 @@ function mapClaim(row: Row, organization: Row | null): OrganizationClaim {
   return {
     claimantName: row.claimant_name ? String(row.claimant_name) : undefined,
     claimantEmail: row.claimant_email ? String(row.claimant_email) : undefined,
+    claimantUserId: row.claimant_user_id ? String(row.claimant_user_id) : undefined,
     createdAt: String(row.created_at),
     id: String(row.id),
     organizationEmail: String(row.organization_email),
