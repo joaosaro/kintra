@@ -82,7 +82,7 @@ begin
       on initiatives.id = ic.initiative_id
     where ic.status in ('pending', 'needs_information')
   ) as claims
-  join auth.users as users
+  left join auth.users as users
     on users.id = claims.claimant_user_id
   left join public.profiles as profiles
     on profiles.id = claims.claimant_user_id
