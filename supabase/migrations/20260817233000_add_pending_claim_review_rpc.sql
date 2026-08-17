@@ -41,7 +41,7 @@ begin
     claims.review_note,
     claims.claimant_user_id,
     coalesce(nullif(btrim(profiles.display_name), ''), nullif(btrim((users.raw_user_meta_data ->> 'full_name')), ''), nullif(btrim((users.raw_user_meta_data ->> 'name')), ''), nullif(btrim(users.email::text), '')) as claimant_name,
-    coalesce(users.email::text, '') as claimant_email,
+    nullif(btrim(users.email::text), '') as claimant_email,
     claims.created_at
   from (
     select
@@ -89,3 +89,7 @@ begin
   order by claims.created_at asc;
 end;
 $$;
+
+revoke all on function public.list_pending_organization_claims_for_review() from public;
+revoke all on function public.list_pending_organization_claims_for_review() from anon;
+grant execute on function public.list_pending_organization_claims_for_review() to authenticated;
