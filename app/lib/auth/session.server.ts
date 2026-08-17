@@ -1,4 +1,5 @@
 import { resolveRequestLocale } from "~/lib/i18n";
+import { countPendingOrganizationClaims } from "~/lib/ownership/ownership.server";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
 import { isAppRole, toAuthUser } from "./user";
@@ -30,6 +31,7 @@ async function getProfileLocale(supabase: SupabaseClient, userId: string) {
 export async function loadRootAuthState(request: Request): Promise<{
   headers: Headers;
   locale: SupportedLocale;
+  pendingOwnershipClaimCount: number | null;
   pendingReviewCount: number | null;
   user: AuthUser | null;
 }> {
@@ -43,6 +45,7 @@ export async function loadRootAuthState(request: Request): Promise<{
     return {
       headers,
       locale: await resolveRequestLocale(request),
+      pendingOwnershipClaimCount: null,
       pendingReviewCount: null,
       user: null,
     };
@@ -58,18 +61,24 @@ export async function loadRootAuthState(request: Request): Promise<{
   });
 
   let pendingReviewCount: number | null = null;
+  let pendingOwnershipClaimCount: number | null = null;
 
   if (role === "curator" || role === "admin") {
-    const { count } = await supabase
-      .from("directory_entries")
-      .select("id", { count: "exact", head: true })
-      .eq("status", "pending_review");
+    const [{ count }, ownershipCount] = await Promise.all([
+      supabase
+        .from("directory_entries")
+        .select("id", { count: "exact", head: true })
+        .eq("status", "pending_review"),
+      countPendingOrganizationClaims(supabase),
+    ]);
     pendingReviewCount = count ?? 0;
+    pendingOwnershipClaimCount = ownershipCount;
   }
 
   return {
     headers,
     locale,
+    pendingOwnershipClaimCount,
     pendingReviewCount,
     user: toAuthUser(user, role, locale),
   };

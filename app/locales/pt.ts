@@ -611,6 +611,7 @@ const pt = {
   "Reject claim": "Rejeitar pedido",
   Relationship: "Relação",
   "Request more information": "Pedir mais informação",
+  "Requested by": "Pedido por",
   "Review note": "Nota de revisão",
   "Review queue": "Fila de revisão",
   "Role or title": "Função ou cargo",
@@ -636,6 +637,7 @@ const pt = {
   "This umbrella profile is curated by Kintrae. Local spaces keep their own ownership.":
     "Este perfil agregador é curado pela Kintrae. Os espaços locais mantêm a sua própria propriedade.",
   "Umbrella profile managed by Kintrae": "Perfil agregador gerido pela Kintrae",
+  "Unknown user": "Utilizador desconhecido",
   "Ownership claims are temporarily unavailable.":
     "Os pedidos de propriedade estão temporariamente indisponíveis.",
   "Verification note": "Nota de verificação",
