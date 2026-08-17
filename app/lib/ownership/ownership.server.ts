@@ -8,6 +8,10 @@ type ClaimantAuthMetadata = {
   full_name?: string;
   name?: string;
 };
+type ClaimantAuthRecord = {
+  email?: string | null;
+  user_metadata?: unknown;
+};
 type SupabaseQueryError = {
   code?: string;
   details?: string;
@@ -120,7 +124,28 @@ async function attachClaimOrganizations(supabase: SupabaseClient, claims: Row[])
   );
 }
 
-async function attachClaimants(supabase: SupabaseClient, claims: Row[]) {
+function getClaimantNameFromAuth(authClaimant: ClaimantAuthRecord | null | undefined) {
+  const authMetadata =
+    authClaimant && typeof authClaimant.user_metadata === "object" && authClaimant.user_metadata
+      ? (authClaimant.user_metadata as ClaimantAuthMetadata)
+      : null;
+
+  if (authMetadata?.full_name && authMetadata.full_name.trim()) {
+    return authMetadata.full_name.trim();
+  }
+
+  if (authMetadata?.name && authMetadata.name.trim()) {
+    return authMetadata.name.trim();
+  }
+
+  return null;
+}
+
+async function attachClaimants(
+  supabase: SupabaseClient,
+  claims: Row[],
+  options?: { includeAuthIdentity?: boolean },
+) {
   const ids = [
     ...new Set(
       claims
@@ -160,7 +185,11 @@ async function attachClaimants(supabase: SupabaseClient, claims: Row[]) {
     return profileName ? { ...claim, claimant_name: profileName } : claim;
   });
 
-  let claimantAuthById = new Map<string, { email?: string | null; user_metadata?: unknown }>();
+  if (!options?.includeAuthIdentity) {
+    return claimsWithProfileNames;
+  }
+
+  let claimantAuthById = new Map<string, ClaimantAuthRecord>();
 
   try {
     const admin = createSupabaseAdminClient();
@@ -191,16 +220,7 @@ async function attachClaimants(supabase: SupabaseClient, claims: Row[]) {
     }
 
     const authClaimant = claimantAuthById.get(claimantId);
-    const authMetadata =
-      authClaimant && typeof authClaimant.user_metadata === "object" && authClaimant.user_metadata
-        ? (authClaimant.user_metadata as ClaimantAuthMetadata)
-        : null;
-    const authName =
-      authMetadata && typeof authMetadata.full_name === "string" && authMetadata.full_name.trim()
-        ? authMetadata.full_name.trim()
-        : authMetadata && typeof authMetadata.name === "string" && authMetadata.name.trim()
-          ? authMetadata.name.trim()
-          : null;
+    const authName = getClaimantNameFromAuth(authClaimant);
     const email = authClaimant?.email?.trim() || null;
 
     return {
@@ -373,7 +393,10 @@ export async function listPendingOrganizationClaims(supabase: SupabaseClient) {
     ...((initiativesResult.data ?? []) as Row[]).map((row) => normalizeClaimRow(row, "initiative")),
   ].sort((first, second) => String(first.created_at).localeCompare(String(second.created_at)));
 
-  return attachClaimOrganizations(supabase, await attachClaimants(supabase, claims));
+  return attachClaimOrganizations(
+    supabase,
+    await attachClaimants(supabase, claims, { includeAuthIdentity: true }),
+  );
 }
 
 export async function countPendingOrganizationClaims(supabase: SupabaseClient) {
