@@ -4,6 +4,10 @@ import type { ManagedOrganization, OrganizationClaim } from "./types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 type Row = Record<string, unknown>;
+type ClaimantAuthMetadata = {
+  full_name?: string;
+  name?: string;
+};
 type SupabaseQueryError = {
   code?: string;
   details?: string;
@@ -137,25 +141,10 @@ async function attachClaimants(supabase: SupabaseClient, claims: Row[]) {
     throw new Error("Unable to load ownership claims.");
   }
 
-  const admin = createSupabaseAdminClient();
-  const claimantAuthEntries = await Promise.all(
-    ids.map(async (id) => {
-      const { data: authUserData, error: authUserError } = await admin.auth.admin.getUserById(id);
-
-      if (authUserError) {
-        throw new Error("Unable to load ownership claims.");
-      }
-
-      return [id, authUserData.user] as const;
-    }),
-  );
-
   const claimantsById = new Map(
     ((data ?? []) as Row[]).map((row) => [String(row.id), row] as const),
   );
-  const claimantAuthById = new Map(claimantAuthEntries);
-
-  return claims.map((claim) => {
+  const claimsWithProfileNames = claims.map((claim) => {
     const claimantId = claim.claimant_user_id ? String(claim.claimant_user_id) : null;
 
     if (!claimantId) {
@@ -163,10 +152,52 @@ async function attachClaimants(supabase: SupabaseClient, claims: Row[]) {
     }
 
     const claimant = claimantsById.get(claimantId);
+    const profileName =
+      claimant?.display_name && String(claimant.display_name).trim()
+        ? String(claimant.display_name).trim()
+        : null;
+
+    return profileName ? { ...claim, claimant_name: profileName } : claim;
+  });
+
+  if (claimsWithProfileNames.every((claim) => claim.claimant_name || claim.claimant_email)) {
+    return claimsWithProfileNames;
+  }
+
+  let claimantAuthById = new Map<string, { email?: string | null; user_metadata?: unknown }>();
+
+  try {
+    const admin = createSupabaseAdminClient();
+    const claimantAuthEntries = await Promise.all(
+      ids.map(async (id) => {
+        const { data: authUserData, error: authUserError } = await admin.auth.admin.getUserById(id);
+
+        if (authUserError) {
+          throw authUserError;
+        }
+
+        return [id, authUserData.user] as const;
+      }),
+    );
+
+    claimantAuthById = new Map(claimantAuthEntries);
+  } catch (error) {
+    console.warn("Unable to load claimant auth details; falling back to profile data.", error);
+
+    return claimsWithProfileNames;
+  }
+
+  return claimsWithProfileNames.map((claim) => {
+    const claimantId = claim.claimant_user_id ? String(claim.claimant_user_id) : null;
+
+    if (!claimantId) {
+      return claim;
+    }
+
     const authClaimant = claimantAuthById.get(claimantId);
     const authMetadata =
       authClaimant && typeof authClaimant.user_metadata === "object" && authClaimant.user_metadata
-        ? authClaimant.user_metadata
+        ? (authClaimant.user_metadata as ClaimantAuthMetadata)
         : null;
     const authName =
       authMetadata && typeof authMetadata.full_name === "string" && authMetadata.full_name.trim()
@@ -174,16 +205,12 @@ async function attachClaimants(supabase: SupabaseClient, claims: Row[]) {
         : authMetadata && typeof authMetadata.name === "string" && authMetadata.name.trim()
           ? authMetadata.name.trim()
           : null;
-    const profileName =
-      claimant?.display_name && String(claimant.display_name).trim()
-        ? String(claimant.display_name).trim()
-        : null;
     const email = authClaimant?.email?.trim() || null;
 
     return {
       ...claim,
       claimant_email: email ?? claim.claimant_email,
-      claimant_name: profileName ?? authName ?? email ?? claim.claimant_name,
+      claimant_name: claim.claimant_name ?? authName ?? email ?? claim.claimant_name,
     };
   });
 }
