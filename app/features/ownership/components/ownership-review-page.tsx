@@ -13,9 +13,7 @@ export function OwnershipReviewPage({ claims }: { claims: OrganizationClaim[] })
   const localizedPath = useLocalizedPath();
   const getClaimantLabel = (claim: OrganizationClaim) => {
     if (claim.claimantName) {
-      return claim.claimantEmail && claim.claimantEmail !== claim.claimantName
-        ? `${claim.claimantName} (${claim.claimantEmail})`
-        : claim.claimantName;
+      return claim.claimantName;
     }
 
     if (claim.claimantEmail) {
@@ -54,6 +52,11 @@ export function OwnershipReviewPage({ claims }: { claims: OrganizationClaim[] })
                 <p>
                   <strong>{t("Requested by")}:</strong> {getClaimantLabel(claim)}
                 </p>
+                {claim.claimantEmail ? (
+                  <p>
+                    <strong>{t("Email")}:</strong> {claim.claimantEmail}
+                  </p>
+                ) : null}
                 <p>
                   <strong>{t("Relationship")}:</strong> {claim.relationship.replaceAll("_", " ")}
                 </p>
