@@ -39,6 +39,13 @@ export function OwnershipReviewPage({ claims }: { claims: OrganizationClaim[] })
                   <span className={styles.status}>{claim.status.replace("_", " ")}</span>
                 </div>
                 <p>
+                  <strong>{t("Requested by")}:</strong>{" "}
+                  {claim.claimantName ?? claim.claimantEmail ?? t("Unknown user")}
+                  {claim.claimantEmail && claim.claimantEmail !== claim.claimantName
+                    ? ` (${claim.claimantEmail})`
+                    : ""}
+                </p>
+                <p>
                   <strong>{t("Relationship")}:</strong> {claim.relationship.replaceAll("_", " ")}
                 </p>
                 {claim.roleTitle ? (

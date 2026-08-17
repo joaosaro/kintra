@@ -17,9 +17,14 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
   const localizedPath = useLocalizedPath();
   const location = useLocation();
   const rootData = useRouteLoaderData("root") as
-    | { user: AuthUser | null; pendingReviewCount: number | null }
+    | {
+        user: AuthUser | null;
+        pendingOwnershipClaimCount: number | null;
+        pendingReviewCount: number | null;
+      }
     | undefined;
   const user = rootData?.user ?? null;
+  const pendingOwnershipClaimCount = rootData?.pendingOwnershipClaimCount ?? null;
   const pendingReviewCount = rootData?.pendingReviewCount ?? null;
   const [menuOpen, setMenuOpen] = useState(false);
   const drawerId = useId();
@@ -115,6 +120,9 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
               <summary className={styles.accountSummary}>
                 <UserAvatar user={user} />
                 <span className={styles.accountName}>{user.name}</span>
+                {pendingOwnershipClaimCount && pendingOwnershipClaimCount > 0 ? (
+                  <span className={styles.summaryPill}>{pendingOwnershipClaimCount}</span>
+                ) : null}
               </summary>
               <div className={styles.accountMenu}>
                 <div className={styles.accountIdentity}>
@@ -153,14 +161,9 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
                 )}
                 {pendingReviewCount !== null && (
                   <Link
-                    className={styles.accountLink}
+                    className={`${styles.accountLink} ${styles.menuLinkWithPill}`}
                     to={localizedPath("/review")}
                     aria-current={reviewCurrent ? "page" : undefined}
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                    }}
                   >
                     {t("Review queue")}
                     {pendingReviewCount > 0 && (
@@ -168,13 +171,16 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
                     )}
                   </Link>
                 )}
-                {pendingReviewCount !== null && (
+                {pendingOwnershipClaimCount !== null && (
                   <Link
-                    className={styles.accountLink}
+                    className={`${styles.accountLink} ${styles.menuLinkWithPill}`}
                     to={localizedPath("/review/ownership")}
                     aria-current={ownershipReviewCurrent ? "page" : undefined}
                   >
                     {t("Ownership claims")}
+                    {pendingOwnershipClaimCount > 0 && (
+                      <span className={styles.reviewPill}>{pendingOwnershipClaimCount}</span>
+                    )}
                   </Link>
                 )}
                 <Form action="/logout" method="post">
@@ -318,14 +324,10 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
                   )}
                   {pendingReviewCount !== null && (
                     <Link
+                      className={styles.menuLinkWithPill}
                       to={localizedPath("/review")}
                       aria-current={reviewCurrent ? "page" : undefined}
                       onClick={closeMenu}
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                      }}
                     >
                       {t("Review queue")}
                       {pendingReviewCount > 0 && (
@@ -333,13 +335,17 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
                       )}
                     </Link>
                   )}
-                  {pendingReviewCount !== null && (
+                  {pendingOwnershipClaimCount !== null && (
                     <Link
+                      className={styles.menuLinkWithPill}
                       to={localizedPath("/review/ownership")}
                       aria-current={ownershipReviewCurrent ? "page" : undefined}
                       onClick={closeMenu}
                     >
                       {t("Ownership claims")}
+                      {pendingOwnershipClaimCount > 0 && (
+                        <span className={styles.reviewPill}>{pendingOwnershipClaimCount}</span>
+                      )}
                     </Link>
                   )}
                   <Form action="/logout" method="post">

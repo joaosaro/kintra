@@ -140,6 +140,7 @@ export const account = style({
 });
 
 export const accountSummary = style({
+  position: "relative",
   display: "flex",
   alignItems: "center",
   gap: 9,
@@ -234,6 +235,25 @@ export const reviewPill = style({
   fontSize: 11,
   fontWeight: 750,
   lineHeight: 1,
+});
+
+export const summaryPill = style([
+  reviewPill,
+  {
+    position: "absolute",
+    top: -6,
+    right: -10,
+    minWidth: 20,
+    height: 20,
+    boxShadow: `0 0 0 2px ${vars.color.paper}`,
+  },
+]);
+
+export const menuLinkWithPill = style({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: 12,
 });
 
 export const signOut = style({

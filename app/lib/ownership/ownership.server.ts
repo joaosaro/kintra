@@ -72,6 +72,7 @@ function getClaimSubmissionFailure(error: SupabaseQueryError): OrganizationClaim
 
 function mapClaim(row: Row, organization: Row | null): OrganizationClaim {
   return {
+    claimantName: row.claimant_name ? String(row.claimant_name) : undefined,
     claimantEmail: row.claimant_email ? String(row.claimant_email) : undefined,
     createdAt: String(row.created_at),
     id: String(row.id),
@@ -110,6 +111,46 @@ async function attachClaimOrganizations(supabase: SupabaseClient, claims: Row[])
   return claims.map((claim) =>
     mapClaim(claim, organizationsById.get(String(claim.entry_id)) ?? null),
   );
+}
+
+async function attachClaimants(supabase: SupabaseClient, claims: Row[]) {
+  const ids = [
+    ...new Set(
+      claims
+        .map((claim) =>
+          claim.claimant_user_id ? String(claim.claimant_user_id) : null,
+        )
+        .filter((id): id is string => Boolean(id)),
+    ),
+  ];
+
+  if (ids.length === 0) {
+    return claims;
+  }
+
+  const { data, error } = await supabase.from("profiles").select("id, display_name").in("id", ids);
+
+  if (error) {
+    throw new Error("Unable to load ownership claims.");
+  }
+
+  const claimantsById = new Map(
+    ((data ?? []) as Row[]).map((row) => [String(row.id), row] as const),
+  );
+
+  return claims.map((claim) => {
+    const claimantId = claim.claimant_user_id ? String(claim.claimant_user_id) : null;
+
+    if (!claimantId) {
+      return claim;
+    }
+
+    const claimant = claimantsById.get(claimantId);
+
+    return claimant?.display_name
+      ? { ...claim, claimant_name: String(claimant.display_name) }
+      : claim;
+  });
 }
 
 async function getEntryType(
@@ -239,7 +280,7 @@ export async function listOwnOrganizationClaims(supabase: SupabaseClient, userId
     ...((initiativesResult.data ?? []) as Row[]).map((row) => normalizeClaimRow(row, "initiative")),
   ].sort((first, second) => String(second.created_at).localeCompare(String(first.created_at)));
 
-  return attachClaimOrganizations(supabase, claims);
+  return attachClaimOrganizations(supabase, await attachClaimants(supabase, claims));
 }
 
 export async function listPendingOrganizationClaims(supabase: SupabaseClient) {
@@ -274,7 +315,35 @@ export async function listPendingOrganizationClaims(supabase: SupabaseClient) {
     ...((initiativesResult.data ?? []) as Row[]).map((row) => normalizeClaimRow(row, "initiative")),
   ].sort((first, second) => String(first.created_at).localeCompare(String(second.created_at)));
 
-  return attachClaimOrganizations(supabase, claims);
+  return attachClaimOrganizations(supabase, await attachClaimants(supabase, claims));
+}
+
+export async function countPendingOrganizationClaims(supabase: SupabaseClient) {
+  const [spacesResult, initiativesResult] = await Promise.all([
+    supabase
+      .from("spaces_claims")
+      .select("id", { count: "exact", head: true })
+      .in("status", ["pending", "needs_information"]),
+    supabase
+      .from("initiatives_claims")
+      .select("id", { count: "exact", head: true })
+      .in("status", ["pending", "needs_information"]),
+  ]);
+
+  if (spacesResult.error || initiativesResult.error) {
+    if (isMissingOwnershipSchemaError(spacesResult.error ?? initiativesResult.error)) {
+      console.warn(
+        "Ownership schema is unavailable; pending organization claim count will be hidden.",
+        spacesResult.error ?? initiativesResult.error,
+      );
+
+      return 0;
+    }
+
+    throw new Error("Unable to load ownership claims.");
+  }
+
+  return (spacesResult.count ?? 0) + (initiativesResult.count ?? 0);
 }
 
 export async function reviewOrganizationClaim(

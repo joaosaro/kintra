@@ -20,11 +20,13 @@ function HeaderStory({
   currentUser,
   mode,
   path = "/en",
+  pendingOwnershipClaimCount = null,
   pendingReviewCount = null,
 }: {
   currentUser: AuthUser | null;
   mode: "discovery" | "profile";
   path?: string;
+  pendingOwnershipClaimCount?: number | null;
   pendingReviewCount?: number | null;
 }) {
   const router = createMemoryRouter(
@@ -32,7 +34,7 @@ function HeaderStory({
       {
         id: "root",
         path: "/:locale?",
-        loader: () => ({ pendingReviewCount, user: currentUser }),
+        loader: () => ({ pendingOwnershipClaimCount, pendingReviewCount, user: currentUser }),
         element: <SiteHeader mode={mode} />,
       },
     ],
@@ -61,7 +63,14 @@ export const SignedOut: Story = {
 };
 
 export const SignedIn: Story = {
-  render: () => <HeaderStory currentUser={user} mode="discovery" pendingReviewCount={3} />,
+  render: () => (
+    <HeaderStory
+      currentUser={user}
+      mode="discovery"
+      pendingOwnershipClaimCount={2}
+      pendingReviewCount={3}
+    />
+  ),
 };
 
 export const ProfileMode: Story = {
