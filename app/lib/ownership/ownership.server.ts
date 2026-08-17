@@ -1,3 +1,5 @@
+import { createSupabaseAdminClient } from "~/lib/supabase.server";
+
 import type { ManagedOrganization, OrganizationClaim } from "./types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
@@ -135,9 +137,23 @@ async function attachClaimants(supabase: SupabaseClient, claims: Row[]) {
     throw new Error("Unable to load ownership claims.");
   }
 
+  const admin = createSupabaseAdminClient();
+  const claimantAuthEntries = await Promise.all(
+    ids.map(async (id) => {
+      const { data: authUserData, error: authUserError } = await admin.auth.admin.getUserById(id);
+
+      if (authUserError) {
+        throw new Error("Unable to load ownership claims.");
+      }
+
+      return [id, authUserData.user] as const;
+    }),
+  );
+
   const claimantsById = new Map(
     ((data ?? []) as Row[]).map((row) => [String(row.id), row] as const),
   );
+  const claimantAuthById = new Map(claimantAuthEntries);
 
   return claims.map((claim) => {
     const claimantId = claim.claimant_user_id ? String(claim.claimant_user_id) : null;
@@ -147,10 +163,28 @@ async function attachClaimants(supabase: SupabaseClient, claims: Row[]) {
     }
 
     const claimant = claimantsById.get(claimantId);
+    const authClaimant = claimantAuthById.get(claimantId);
+    const authMetadata =
+      authClaimant && typeof authClaimant.user_metadata === "object" && authClaimant.user_metadata
+        ? authClaimant.user_metadata
+        : null;
+    const authName =
+      authMetadata && typeof authMetadata.full_name === "string" && authMetadata.full_name.trim()
+        ? authMetadata.full_name.trim()
+        : authMetadata && typeof authMetadata.name === "string" && authMetadata.name.trim()
+          ? authMetadata.name.trim()
+          : null;
+    const profileName =
+      claimant?.display_name && String(claimant.display_name).trim()
+        ? String(claimant.display_name).trim()
+        : null;
+    const email = authClaimant?.email?.trim() || null;
 
-    return claimant?.display_name
-      ? { ...claim, claimant_name: String(claimant.display_name) }
-      : claim;
+    return {
+      ...claim,
+      claimant_email: email ?? claim.claimant_email,
+      claimant_name: profileName ?? authName ?? email ?? claim.claimant_name,
+    };
   });
 }
 
