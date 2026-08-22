@@ -1,18 +1,9 @@
-import { useMemo } from "react";
-import { I18nextProvider } from "react-i18next";
-import {
-  data,
-  isRouteErrorResponse,
-  Links,
-  Meta,
-  Outlet,
-  Scripts,
-  ScrollRestoration,
-  useRouteLoaderData,
-} from "react-router";
+import { data } from "react-router";
 
+import { RootApp } from "~/components/root/root-app";
+import { RootErrorBoundary } from "~/components/root/root-error-boundary";
+import { RootLayout } from "~/components/root/root-layout";
 import { loadRootAuthState } from "~/lib/auth/session.server";
-import { createI18n, normalizeLocale, translate } from "~/lib/i18n";
 
 import type { Route } from "./+types/root";
 import "./styles/global.css";
@@ -32,26 +23,8 @@ export const links: Route.LinksFunction = () => [
   },
 ];
 
-export function Layout({ children }: { children: React.ReactNode }) {
-  const rootData = useRouteLoaderData("root") as { locale: "en" | "pt" } | undefined;
-  const locale = rootData?.locale ?? "pt";
-
-  return (
-    <html lang={locale}>
-      <head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <Meta />
-        <Links />
-      </head>
-      <body>
-        {children}
-        <ScrollRestoration />
-        <Scripts />
-      </body>
-    </html>
-  );
-}
+export const Layout = RootLayout;
+export const ErrorBoundary = RootErrorBoundary;
 
 export async function loader({ request }: Route.LoaderArgs) {
   const { headers, locale, pendingOwnershipClaimCount, pendingReviewCount, user } =
@@ -60,47 +33,4 @@ export async function loader({ request }: Route.LoaderArgs) {
   return data({ locale, pendingOwnershipClaimCount, pendingReviewCount, user }, { headers });
 }
 
-export default function App({ loaderData }: Route.ComponentProps) {
-  const i18n = useMemo(() => createI18n(loaderData.locale), [loaderData.locale]);
-
-  return (
-    <I18nextProvider i18n={i18n}>
-      <Outlet />
-    </I18nextProvider>
-  );
-}
-
-export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  const rootData = useRouteLoaderData("root") as { locale?: string } | undefined;
-  const locale = normalizeLocale(rootData?.locale) ?? "pt";
-  let message = translate(locale, "Oops!");
-  let details = translate(locale, "An unexpected error occurred.");
-  let stack: string | undefined;
-
-  if (isRouteErrorResponse(error)) {
-    message = error.status === 404 ? "404" : translate(locale, "Error");
-    details =
-      error.status === 404
-        ? translate(locale, "The requested page could not be found.")
-        : error.statusText || details;
-  } else if (error && error instanceof Error) {
-    details = error.message;
-    console.error(error);
-
-    if (import.meta.env.DEV) {
-      stack = error.stack;
-    }
-  }
-
-  return (
-    <main>
-      <h1>{message}</h1>
-      <p>{details}</p>
-      {stack ? (
-        <pre>
-          <code>{stack}</code>
-        </pre>
-      ) : null}
-    </main>
-  );
-}
+export default RootApp;

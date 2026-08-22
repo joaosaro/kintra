@@ -18,16 +18,16 @@ import { createSupabaseServerClient } from "~/lib/supabase.server";
 import type { Route } from "./+types/home";
 import type { DiscoveryFilters } from "~/lib/discovery/types";
 import type {
+  DiscoveryOrganizationLegalFormFilter,
+  DiscoveryPublicPositionFilter,
+  DiscoveryReligiousAffiliationFilter,
+} from "~/lib/discovery/types";
+import type {
   CategoryKey,
   LocationFilter,
   OrganizationType,
   UmbrellaStructureFilter,
 } from "~/lib/organizations/types";
-import type {
-  DiscoveryOrganizationLegalFormFilter,
-  DiscoveryPublicPositionFilter,
-  DiscoveryReligiousAffiliationFilter,
-} from "~/lib/discovery/types";
 
 function parseCategory(value: string | null): CategoryKey | "all" {
   if (!value || value === "all") {

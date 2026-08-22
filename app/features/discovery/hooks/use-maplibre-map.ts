@@ -440,6 +440,7 @@ export function useMapLibreMap({
     if (!autoFitBounds) {
       previousFocusRef.current = focus;
       previousOrganizationsRef.current = organizations;
+
       return;
     }
 
@@ -455,6 +456,7 @@ export function useMapLibreMap({
       if (!previousViewport) {
         previousFocusRef.current = focus;
         previousOrganizationsRef.current = organizations;
+
         return;
       }
 
@@ -466,6 +468,7 @@ export function useMapLibreMap({
       previousViewportRef.current = null;
       previousFocusRef.current = focus;
       previousOrganizationsRef.current = organizations;
+
       return;
     }
 

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import { SiteHeader } from "~/components/ui/site-header";
+import { SiteHeader } from "~/components/site-header";
 import { normalizeLocale, translate } from "~/lib/i18n";
 
 import * as styles from "./faq.css";

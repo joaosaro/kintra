@@ -1,7 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useTranslation } from "react-i18next";
 
+import { usePortaledPopover } from "~/components/ui/popover/use-portaled-popover";
+
+import { FilterOptionGroup } from "./filter-option-group";
 import * as styles from "./results-panel.css";
 
 import type {
@@ -40,6 +43,17 @@ const religiousAffiliationOptions: DiscoveryReligiousAffiliationFilter[] = [
   "official_affiliation",
   "undisclosed",
 ];
+
+type MoreFiltersChipProps = {
+  organizationLegalForm: DiscoveryOrganizationLegalFormFilter;
+  umbrellaStructure: UmbrellaStructureFilter;
+  publicPositionStatus: DiscoveryPublicPositionFilter;
+  religiousAffiliationStatus: DiscoveryReligiousAffiliationFilter;
+  onOrganizationLegalFormChange: (value: DiscoveryOrganizationLegalFormFilter) => void;
+  onUmbrellaStructureChange: (value: UmbrellaStructureFilter) => void;
+  onPublicPositionStatusChange: (value: DiscoveryPublicPositionFilter) => void;
+  onReligiousAffiliationStatusChange: (value: DiscoveryReligiousAffiliationFilter) => void;
+};
 
 function getLegalFormLabel(
   value: DiscoveryOrganizationLegalFormFilter,
@@ -109,47 +123,6 @@ function getReligiousAffiliationLabel(
   }
 }
 
-function OptionGroup<T extends string>({
-  id,
-  title,
-  options,
-  selected,
-  onChange,
-  getLabel,
-}: {
-  id: string;
-  title: string;
-  options: readonly T[];
-  selected: T;
-  onChange: (value: T) => void;
-  getLabel: (value: T) => string;
-}) {
-  return (
-    <section className={styles.filterSection} id={id}>
-      <h3>{title}</h3>
-      <div className={styles.filterOptionGrid}>
-        {options.map((value) => {
-          const active = selected === value;
-
-          return (
-            <button
-              key={value}
-              type="button"
-              className={`${styles.filterOptionButton} ${
-                active ? styles.filterOptionButtonActive : ""
-              }`}
-              aria-pressed={active}
-              onClick={() => onChange(value)}
-            >
-              {getLabel(value)}
-            </button>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
 export function MoreFiltersChip({
   organizationLegalForm,
   umbrellaStructure,
@@ -159,27 +132,18 @@ export function MoreFiltersChip({
   onUmbrellaStructureChange,
   onPublicPositionStatusChange,
   onReligiousAffiliationStatusChange,
-}: {
-  organizationLegalForm: DiscoveryOrganizationLegalFormFilter;
-  umbrellaStructure: UmbrellaStructureFilter;
-  publicPositionStatus: DiscoveryPublicPositionFilter;
-  religiousAffiliationStatus: DiscoveryReligiousAffiliationFilter;
-  onOrganizationLegalFormChange: (value: DiscoveryOrganizationLegalFormFilter) => void;
-  onUmbrellaStructureChange: (value: UmbrellaStructureFilter) => void;
-  onPublicPositionStatusChange: (value: DiscoveryPublicPositionFilter) => void;
-  onReligiousAffiliationStatusChange: (value: DiscoveryReligiousAffiliationFilter) => void;
-}) {
+}: MoreFiltersChipProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
-  const [portalReady, setPortalReady] = useState(false);
-  const [dialogFrame, setDialogFrame] = useState<{
-    top: number;
-    left: number;
-    width: number;
-    maxHeight: number;
-  } | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
+  const closePopover = useCallback(() => setOpen(false), []);
+  const { frame: dialogFrame, portalReady } = usePortaledPopover({
+    dialogRef,
+    onClose: closePopover,
+    open,
+    triggerRef,
+  });
   const sections = useMemo(
     () => [
       { id: "filter-legal-form", label: t("Legal form") },
@@ -211,56 +175,6 @@ export function MoreFiltersChip({
     onPublicPositionStatusChange("all");
     onReligiousAffiliationStatusChange("all");
   }
-
-  useEffect(() => {
-    setPortalReady(true);
-  }, []);
-
-  useEffect(() => {
-    if (!open) {
-      return;
-    }
-
-    function updateDialogFrame() {
-      if (window.innerWidth <= 620) {
-        setDialogFrame(null);
-        return;
-      }
-
-      const panel = triggerRef.current?.closest("aside");
-      const rect = panel?.getBoundingClientRect();
-
-      if (!rect) {
-        setDialogFrame(null);
-        return;
-      }
-
-      const top = Math.max(20, rect.top + 12);
-      const left = rect.left + 16;
-      const width = Math.min(760, Math.max(360, rect.width - 32));
-      const maxHeight = Math.max(320, window.innerHeight - top - 20);
-
-      setDialogFrame({ top, left, width, maxHeight });
-    }
-
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setOpen(false);
-      }
-    }
-
-    updateDialogFrame();
-    window.addEventListener("resize", updateDialogFrame);
-    window.addEventListener("scroll", updateDialogFrame, true);
-    window.addEventListener("keydown", handleKeyDown);
-    dialogRef.current?.focus();
-
-    return () => {
-      window.removeEventListener("resize", updateDialogFrame);
-      window.removeEventListener("scroll", updateDialogFrame, true);
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [open]);
 
   function scrollToSection(id: string) {
     const container = dialogRef.current?.querySelector<HTMLElement>(`#${id}`);
@@ -316,7 +230,7 @@ export function MoreFiltersChip({
           ))}
         </div>
         <div className={styles.filtersPopoverBody}>
-          <OptionGroup
+          <FilterOptionGroup
             id="filter-legal-form"
             title={t("Legal form")}
             options={legalFormOptions}
@@ -324,7 +238,7 @@ export function MoreFiltersChip({
             onChange={onOrganizationLegalFormChange}
             getLabel={(value) => getLegalFormLabel(value, t)}
           />
-          <OptionGroup
+          <FilterOptionGroup
             id="filter-structure"
             title={t("Organization structure")}
             options={umbrellaOptions}
@@ -332,7 +246,7 @@ export function MoreFiltersChip({
             onChange={onUmbrellaStructureChange}
             getLabel={(value) => getUmbrellaLabel(value, t)}
           />
-          <OptionGroup
+          <FilterOptionGroup
             id="filter-political"
             title={t("Political statement")}
             options={publicPositionOptions}
@@ -340,7 +254,7 @@ export function MoreFiltersChip({
             onChange={onPublicPositionStatusChange}
             getLabel={(value) => getPublicPositionLabel(value, t)}
           />
-          <OptionGroup
+          <FilterOptionGroup
             id="filter-religious"
             title={t("Religious affiliation")}
             options={religiousAffiliationOptions}

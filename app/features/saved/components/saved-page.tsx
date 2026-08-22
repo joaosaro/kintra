@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import { SiteHeader } from "~/components/ui/site-header";
+import { SiteHeader } from "~/components/site-header";
 
 import { SavedItem, type SavedOrganization } from "./saved-item";
 import * as styles from "./saved-page.css";

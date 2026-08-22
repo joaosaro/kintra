@@ -8,16 +8,16 @@ import {
 } from "~/lib/organizations/cities";
 
 import type {
+  DiscoveryOrganizationLegalFormFilter,
+  DiscoveryPublicPositionFilter,
+  DiscoveryReligiousAffiliationFilter,
+} from "~/lib/discovery/types";
+import type {
   CategoryKey,
   LocationFilter,
   OrganizationSummary,
   OrganizationType,
 } from "~/lib/organizations/types";
-import type {
-  DiscoveryOrganizationLegalFormFilter,
-  DiscoveryPublicPositionFilter,
-  DiscoveryReligiousAffiliationFilter,
-} from "~/lib/discovery/types";
 
 const locationFilterStorageKey = "kintra.discovery.locationFilter.v2";
 
