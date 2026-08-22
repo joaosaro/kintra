@@ -1,7 +1,7 @@
 import { cities, locationRegions } from "~/lib/organizations/cities";
 
 import type { TFunction } from "i18next";
-import type { LocationFilter, OrganizationSummary } from "~/lib/organizations/types";
+import type { OrganizationSummary } from "~/lib/organizations/types";
 
 type Translation = TFunction<"translation", undefined>;
 type City = (typeof cities)[number];
@@ -45,30 +45,6 @@ export function buildNeighborhoodsByCity(allOrganizations: OrganizationSummary[]
 
     return acc;
   }, {});
-}
-
-export function getLocationLabel(locationFilter: LocationFilter, t: Translation) {
-  if (locationFilter.type === "region") {
-    const region = locationRegions.find((item) => item.key === locationFilter.region);
-
-    if (!region) {
-      return locationFilter.region;
-    }
-
-    return t(region.label);
-  }
-
-  if (locationFilter.type === "neighborhood") {
-    return locationFilter.neighborhood;
-  }
-
-  const city = cities.find((item) => item.key === locationFilter.city);
-
-  if (!city) {
-    return locationFilter.city;
-  }
-
-  return t(city.label);
 }
 
 function neighborhoodMatchesSearch({

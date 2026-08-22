@@ -5,10 +5,10 @@ import { Icon } from "~/components/icons";
 import { CategoryMark } from "~/components/ui/category-mark";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { getCategory } from "~/lib/organizations/fixtures";
+import { getCityLabel, getLocationLabel } from "~/lib/organizations/location-labels";
 
 import { CategoryFilterChip } from "./category-filter-chip";
 import { LocationFilterChip } from "./location-filter-chip";
-import { getLocationLabel } from "./location-filter-options";
 import { MoreFiltersChip } from "./more-filters-chip";
 import * as styles from "./results-panel.css";
 import { SaveButton } from "./save-button";
@@ -299,7 +299,7 @@ export function ResultsPanel({
               ? isInitiative
                 ? t("{{area}} and wider {{city}}", {
                     area: organization.neighborhood,
-                    city: organization.city,
+                    city: getCityLabel(organization.city, t),
                   })
                 : organization.neighborhood
               : organization.city;

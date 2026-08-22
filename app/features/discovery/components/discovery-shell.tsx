@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Icon } from "~/components/icons";
 import { SiteHeader } from "~/components/ui/site-header";
 import { composeDiscoveryResults } from "~/lib/discovery/result-composition";
+import { getCityLabel } from "~/lib/organizations/location-labels";
 import { useHydrated, useIsMobileViewport } from "~/lib/utils/use-hydrated";
 
 import {
@@ -14,7 +15,6 @@ import {
   getLocationScopeKey,
   getSelectedOrganization,
   organizationMatchesFilters,
-  organizationMatchesLocation,
   readStoredLocationFilter,
   shouldShowMap,
   writeStoredLocationFilter,
@@ -25,16 +25,16 @@ import { ResultsPanel } from "./results-panel";
 
 import type { DiscoveryMapFocus, DiscoveryPayload } from "~/lib/discovery/types";
 import type {
+  DiscoveryOrganizationLegalFormFilter,
+  DiscoveryPublicPositionFilter,
+  DiscoveryReligiousAffiliationFilter,
+} from "~/lib/discovery/types";
+import type {
   CategoryKey,
   LocationFilter,
   OrganizationSummary,
   OrganizationType,
 } from "~/lib/organizations/types";
-import type {
-  DiscoveryOrganizationLegalFormFilter,
-  DiscoveryPublicPositionFilter,
-  DiscoveryReligiousAffiliationFilter,
-} from "~/lib/discovery/types";
 
 function getPaneClassName(hidden: boolean) {
   if (hidden) {
@@ -52,13 +52,15 @@ function getAreaLabel(
     return [organization.neighborhood, organization.city].filter(Boolean).join(", ");
   }
 
+  const cityLabel = getCityLabel(organization.city, t);
+
   if (!organization.neighborhood) {
-    return t("{{city}}-wide", { city: organization.city });
+    return t("{{city}}-wide", { city: cityLabel });
   }
 
   return t("{{area}} and wider {{city}}", {
     area: organization.neighborhood,
-    city: organization.city,
+    city: cityLabel,
   });
 }
 
@@ -227,9 +229,7 @@ export function DiscoveryShell({
   const [query, setQuery] = useState(discovery.filters.query);
   const [category, setCategory] = useState<CategoryKey | "all">(discovery.filters.category);
   const [organizationLegalForm, setOrganizationLegalForm] =
-    useState<DiscoveryOrganizationLegalFormFilter>(
-    discovery.filters.organizationLegalForm,
-  );
+    useState<DiscoveryOrganizationLegalFormFilter>(discovery.filters.organizationLegalForm);
   const [organizationType, setOrganizationType] = useState<OrganizationType | "all">(
     discovery.filters.organizationType,
   );
@@ -451,23 +451,23 @@ export function DiscoveryShell({
             results={results}
             allOrganizations={organizations}
             query={query}
-          category={category}
-          organizationLegalForm={organizationLegalForm}
-          organizationType={organizationType}
-          umbrellaStructure={umbrellaStructure}
-          publicPositionStatus={publicPositionStatus}
-          religiousAffiliationStatus={religiousAffiliationStatus}
-          locationFilter={locationFilter}
-          onQueryChange={setQuery}
-          onCategoryChange={setCategory}
-          onOrganizationLegalFormChange={setOrganizationLegalForm}
-          onOrganizationTypeChange={handleOrganizationTypeChange}
-          onUmbrellaStructureChange={setUmbrellaStructure}
-          onPublicPositionStatusChange={setPublicPositionStatus}
-          onReligiousAffiliationStatusChange={setReligiousAffiliationStatus}
-          onLocationChange={handleLocationChange}
-          onSelect={handleSelect}
-          onFocus={handleFocus}
+            category={category}
+            organizationLegalForm={organizationLegalForm}
+            organizationType={organizationType}
+            umbrellaStructure={umbrellaStructure}
+            publicPositionStatus={publicPositionStatus}
+            religiousAffiliationStatus={religiousAffiliationStatus}
+            locationFilter={locationFilter}
+            onQueryChange={setQuery}
+            onCategoryChange={setCategory}
+            onOrganizationLegalFormChange={setOrganizationLegalForm}
+            onOrganizationTypeChange={handleOrganizationTypeChange}
+            onUmbrellaStructureChange={setUmbrellaStructure}
+            onPublicPositionStatusChange={setPublicPositionStatus}
+            onReligiousAffiliationStatusChange={setReligiousAffiliationStatus}
+            onLocationChange={handleLocationChange}
+            onSelect={handleSelect}
+            onFocus={handleFocus}
             focus={visibleFocus}
             isAuthenticated={isAuthenticated}
             savedSlugs={savedSlugs}

@@ -3,9 +3,9 @@ import { useTranslation } from "react-i18next";
 import { Form, Link, useLocation, useRouteLoaderData } from "react-router";
 
 import { Icon } from "~/components/icons";
-import { getLocationLabel } from "~/features/discovery/components/location-filter-options";
 import { localeLabels, localizePath, unlocalizePath } from "~/lib/i18n";
 import { useLocale, useLocalizedPath } from "~/lib/i18n-react";
+import { getLocationLabel } from "~/lib/organizations/location-labels";
 
 import * as styles from "./site-header.css";
 import { UserAvatar } from "../user-avatar";
