@@ -1,48 +1,14 @@
-import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+
+import {
+  formatSuggestion,
+  getSuggestionKey,
+  useAddressAutocomplete,
+} from "~/features/organizations/hooks/use-address-autocomplete";
 
 import { ErrorText } from "./error-text";
 import { LocationPickerMap } from "./location-picker-map";
 import * as styles from "./submission-form.css";
-
-type PhotonFeature = {
-  geometry: { coordinates: [number, number] };
-  properties: {
-    name?: string;
-    street?: string;
-    housenumber?: string;
-    district?: string;
-    city?: string;
-    country?: string;
-  };
-};
-
-function formatSuggestion(f: PhotonFeature): string {
-  const p = f.properties;
-  const parts: string[] = [];
-
-  if (p.name && p.name !== p.street) {
-    parts.push(p.name);
-  }
-
-  if (p.street) {
-    parts.push(p.housenumber ? `${p.street} ${p.housenumber}` : p.street);
-  }
-
-  if (p.city || p.district) {
-    parts.push((p.city ?? p.district)!);
-  }
-
-  if (p.country) {
-    parts.push(p.country);
-  }
-
-  return parts.filter(Boolean).join(", ");
-}
-
-function getSuggestionKey(feature: PhotonFeature): string {
-  return `${feature.geometry.coordinates.join(",")}-${formatSuggestion(feature)}`;
-}
 
 export function AddressAutocomplete({
   initialAddress,
@@ -56,47 +22,7 @@ export function AddressAutocomplete({
   latError?: string;
 }) {
   const { t } = useTranslation();
-  const [address, setAddress] = useState(initialAddress);
-  const [lat, setLat] = useState(initialLat != null ? String(initialLat) : "");
-  const [lng, setLng] = useState(initialLng != null ? String(initialLng) : "");
-  const [suggestions, setSuggestions] = useState<PhotonFeature[]>([]);
-  const [open, setOpen] = useState(false);
-  const [showMap, setShowMap] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const search = (query: string) => {
-    if (timerRef.current) {
-      clearTimeout(timerRef.current);
-    }
-
-    if (query.trim().length < 3) {
-      setSuggestions([]);
-      setOpen(false);
-
-      return;
-    }
-    timerRef.current = setTimeout(async () => {
-      try {
-        const res = await fetch(
-          `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=5`,
-        );
-        const data = await res.json();
-        setSuggestions(data.features ?? []);
-        setOpen(true);
-      } catch {
-        setSuggestions([]);
-      }
-    }, 350);
-  };
-
-  const select = (feature: PhotonFeature) => {
-    const [lon, selectedLat] = feature.geometry.coordinates;
-    setAddress(formatSuggestion(feature));
-    setLat(selectedLat.toFixed(6));
-    setLng(lon.toFixed(6));
-    setSuggestions([]);
-    setOpen(false);
-  };
+  const autocomplete = useAddressAutocomplete({ initialAddress, initialLat, initialLng });
 
   return (
     <>
@@ -106,28 +32,28 @@ export function AddressAutocomplete({
           <input
             name="address"
             className={styles.comboboxInput}
-            value={address}
+            value={autocomplete.address}
             placeholder={t("Search for a street or place...")}
             autoComplete="new-password"
-            onChange={(e) => {
-              setAddress(e.target.value);
-              search(e.target.value);
+            onChange={(event) => {
+              autocomplete.setAddress(event.target.value);
+              autocomplete.search(event.target.value);
             }}
-            onBlur={() => setTimeout(() => setOpen(false), 150)}
+            onBlur={() => setTimeout(() => autocomplete.setOpen(false), 150)}
           />
-          {open && suggestions.length > 0 ? (
+          {autocomplete.open && autocomplete.suggestions.length > 0 ? (
             <ul className={styles.comboboxDropdown} role="listbox">
-              {suggestions.map((f) => (
-                <li key={getSuggestionKey(f)} role="option" aria-selected={false}>
+              {autocomplete.suggestions.map((feature) => (
+                <li key={getSuggestionKey(feature)} role="option" aria-selected={false}>
                   <button
                     type="button"
                     className={styles.comboboxOption}
                     onMouseDown={(event) => {
                       event.preventDefault();
-                      select(f);
+                      autocomplete.select(feature);
                     }}
                   >
-                    {formatSuggestion(f)}
+                    {formatSuggestion(feature)}
                   </button>
                 </li>
               ))}
@@ -141,8 +67,8 @@ export function AddressAutocomplete({
           <input
             name="latitude"
             inputMode="decimal"
-            value={lat}
-            onChange={(e) => setLat(e.target.value)}
+            value={autocomplete.lat}
+            onChange={(event) => autocomplete.setLat(event.target.value)}
           />
           <ErrorText>{latError}</ErrorText>
         </label>
@@ -151,23 +77,27 @@ export function AddressAutocomplete({
           <input
             name="longitude"
             inputMode="decimal"
-            value={lng}
-            onChange={(e) => setLng(e.target.value)}
+            value={autocomplete.lng}
+            onChange={(event) => autocomplete.setLng(event.target.value)}
           />
         </label>
       </div>
-      <button type="button" className={styles.mapToggle} onClick={() => setShowMap((v) => !v)}>
-        {showMap ? t("Hide map") : t("Pick on map")}
+      <button
+        type="button"
+        className={styles.mapToggle}
+        onClick={() => autocomplete.setShowMap((value) => !value)}
+      >
+        {autocomplete.showMap ? t("Hide map") : t("Pick on map")}
       </button>
-      {showMap ? (
+      {autocomplete.showMap ? (
         <>
           <p className={styles.mapHint}>{t("Click or drag the marker to set the location.")}</p>
           <LocationPickerMap
-            lat={lat}
-            lng={lng}
+            lat={autocomplete.lat}
+            lng={autocomplete.lng}
             onChange={(newLat, newLng) => {
-              setLat(newLat);
-              setLng(newLng);
+              autocomplete.setLat(newLat);
+              autocomplete.setLng(newLng);
             }}
           />
         </>

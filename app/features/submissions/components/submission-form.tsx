@@ -3,11 +3,12 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Form, Link } from "react-router";
 
+import { SiteHeader } from "~/components/site-header";
 import { Alert } from "~/components/ui/alert";
 import { Button } from "~/components/ui/button";
 import { Field, Select, TextArea, TextInput } from "~/components/ui/field";
 import { LogoDropzone, PhotoDropzone } from "~/components/ui/image-dropzone";
-import { SiteHeader } from "~/components/ui/site-header";
+import { OrganizationContactFields } from "~/features/organizations/components/organization-contact-fields";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { cities } from "~/lib/organizations/cities";
 import {
@@ -292,61 +293,20 @@ export function SubmissionForm({
               </div>
             </div>
             <div className={styles.fields}>
-              <Field
-                label={t("Contact email")}
-                hint={t("Optional")}
-                error={errors.contactEmail ? t(errors.contactEmail as TKey) : undefined}
-              >
-                <TextInput name="contactEmail" type="email" defaultValue={values.contactEmail} />
-              </Field>
-              <Field
-                label={t("Website")}
-                hint={t("Optional")}
-                error={errors.websiteUrl ? t(errors.websiteUrl as TKey) : undefined}
-              >
-                <TextInput
-                  name="websiteUrl"
-                  type="url"
-                  placeholder="https://"
-                  defaultValue={values.websiteUrl}
-                />
-              </Field>
-              <Field
-                label={t("Your relationship to this group or initiative")}
-                hint={t("Optional")}
-                error={
-                  errors.submitterRelationship ? t(errors.submitterRelationship as TKey) : undefined
-                }
-              >
-                <TextInput
-                  name="submitterRelationship"
-                  defaultValue={values.submitterRelationship}
-                />
-              </Field>
-              <fieldset className={styles.sourceFieldset}>
-                <legend>{t("Sources and supporting notes")}</legend>
-                <Field
-                  label={t("Source URL")}
-                  error={errors.sourceUrl ? t(errors.sourceUrl as TKey) : undefined}
-                >
-                  <TextInput
-                    name="sourceUrl"
-                    type="url"
-                    placeholder="https://"
-                    defaultValue={values.sourceUrl ?? ""}
-                  />
-                </Field>
-                <Field
-                  label={t("Supporting note")}
-                  error={errors.evidence ? t(errors.evidence as TKey) : undefined}
-                >
-                  <TextArea
-                    name="supportingNote"
-                    rows={4}
-                    defaultValue={values.supportingNote ?? ""}
-                  />
-                </Field>
-              </fieldset>
+              <OrganizationContactFields
+                errors={{
+                  contactEmail: errors.contactEmail ? t(errors.contactEmail as TKey) : undefined,
+                  evidence: errors.evidence ? t(errors.evidence as TKey) : undefined,
+                  sourceUrl: errors.sourceUrl ? t(errors.sourceUrl as TKey) : undefined,
+                  submitterRelationship: errors.submitterRelationship
+                    ? t(errors.submitterRelationship as TKey)
+                    : undefined,
+                  websiteUrl: errors.websiteUrl ? t(errors.websiteUrl as TKey) : undefined,
+                }}
+                showSubmissionContext
+                sourceFieldsetClassName={styles.sourceFieldset}
+                values={values}
+              />
             </div>
           </section>
 

@@ -3,12 +3,12 @@ import { useTranslation } from "react-i18next";
 import { Form, Link, useLocation, useRouteLoaderData } from "react-router";
 
 import { Icon } from "~/components/icons";
+import { UserAvatar } from "~/components/ui/user-avatar";
 import { localeLabels, localizePath, unlocalizePath } from "~/lib/i18n";
 import { useLocale, useLocalizedPath } from "~/lib/i18n-react";
 import { getLocationLabel } from "~/lib/organizations/location-labels";
 
 import * as styles from "./site-header.css";
-import { UserAvatar } from "../user-avatar";
 
 import type { AuthUser } from "~/lib/auth/user";
 import type { LocationFilter } from "~/lib/organizations/types";

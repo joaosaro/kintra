@@ -3,11 +3,12 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Form, Link, useNavigation } from "react-router";
 
+import { SiteHeader } from "~/components/site-header";
 import { Alert } from "~/components/ui/alert";
 import { Button } from "~/components/ui/button";
 import { Field, Select, TextArea, TextInput } from "~/components/ui/field";
 import { LogoDropzone, PhotoDropzone } from "~/components/ui/image-dropzone";
-import { SiteHeader } from "~/components/ui/site-header";
+import { OrganizationContactFields } from "~/features/organizations/components/organization-contact-fields";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { cities } from "~/lib/organizations/cities";
 import {
@@ -304,47 +305,17 @@ export function OrganizationEditForm({
           <section className={styles.section}>
             <h2 className={styles.sectionTitle}>{t("Contact and context")}</h2>
             <div className={styles.fields}>
-              <Field label={t("Contact email")} hint={t("Optional")} error={errors.contactEmail}>
-                <TextInput
-                  type="email"
-                  name="contactEmail"
-                  defaultValue={submission.contactEmail}
-                />
-              </Field>
-              <Field label={t("Website")} error={errors.websiteUrl}>
-                <TextInput
-                  type="url"
-                  name="websiteUrl"
-                  defaultValue={submission.websiteUrl}
-                  placeholder="https://"
-                />
-              </Field>
-              {showSubmissionContext ? (
-                <>
-                  <Field label={t("Submitter relationship")} error={errors.submitterRelationship}>
-                    <TextInput
-                      type="text"
-                      name="submitterRelationship"
-                      defaultValue={submission.submitterRelationship}
-                    />
-                  </Field>
-                  <Field label={t("Source URL")} error={errors.sourceUrl}>
-                    <TextInput
-                      type="url"
-                      name="sourceUrl"
-                      defaultValue={submission.sourceUrl ?? ""}
-                      placeholder="https://"
-                    />
-                  </Field>
-                  <Field label={t("Supporting note")} error={errors.evidence}>
-                    <TextArea
-                      name="supportingNote"
-                      rows={4}
-                      defaultValue={submission.supportingNote ?? ""}
-                    />
-                  </Field>
-                </>
-              ) : null}
+              <OrganizationContactFields
+                errors={{
+                  contactEmail: errors.contactEmail,
+                  evidence: errors.evidence,
+                  sourceUrl: errors.sourceUrl,
+                  submitterRelationship: errors.submitterRelationship,
+                  websiteUrl: errors.websiteUrl,
+                }}
+                showSubmissionContext={showSubmissionContext}
+                values={submission}
+              />
             </div>
           </section>
 

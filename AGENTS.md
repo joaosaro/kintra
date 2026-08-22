@@ -63,8 +63,11 @@ Environment variables are documented in `.env.example`.
    components.
 5. Keep reusable UI under `app/components/ui`; keep feature-specific UI under
    `app/features/<feature>/components`.
-6. Prefer small, typed functions with clear ownership over generic utilities.
-7. Verify with `npm run typecheck` for TypeScript or route changes; add
+6. Keep React components to one component per file. Extract additional
+   components into sibling files with named `Props` types; keep pure helper
+   functions and type-only files separate when useful.
+7. Prefer small, typed functions with clear ownership over generic utilities.
+8. Verify with `npm run typecheck` for TypeScript or route changes; add
    `npm run lint` and `npm run build` when the change touches shared behavior,
    routing, SSR, styling, or data access.
 
@@ -94,6 +97,41 @@ Keep the server boundary explicit as the app grows:
   an explicit safe caching policy.
 - Prefer deterministic helpers for privacy transforms, projections, and slug
   behavior so SSR and client navigation stay consistent.
+
+## React Component Guidelines
+
+Use these rules when creating or refactoring React components:
+
+- One React component per `.tsx` file. If a file needs another component,
+  extract it into a sibling file and import it.
+- Keep route components as composition shells. Move substantial UI into
+  feature components and substantial server work into `*.server.ts` helpers.
+- Keep feature-specific components under `app/features/<feature>/components`.
+  Move a component to `app/components/ui` only when it is domain-neutral and
+  reusable outside the feature.
+- Keep app-shell components that depend on route/root data outside
+  `app/components/ui`, such as `app/components/site-header`.
+- Use named `Props` types for exported components and for local components with
+  more than a trivial prop shape. Prefer type-only files when several sibling
+  components share the same prop contracts.
+- Avoid prop drilling through more than one layer. Prefer feature-scoped hooks
+  or a feature-scoped provider before adding global context.
+- Keep browser-only effects in focused hooks or leaf components. Route and page
+  components should primarily derive state and compose children.
+- Keep pure rendering helpers as plain functions when they are not components.
+  Do not use JSX or hooks in helper functions unless they are promoted to a
+  component file.
+- Keep styling with the owning component or feature using vanilla-extract.
+  Do not introduce CSS modules, Tailwind, styled-components, or inline style
+  systems.
+- Prefer explicit composition over generic component factories. Add an
+  abstraction only when it removes real duplication or clarifies ownership.
+- Preserve accessibility when extracting components: keep labels,
+  `aria-*` attributes, keyboard handlers, focus behavior, and semantic elements
+  with the interactive component that owns them.
+- After splitting components, run `npm run typecheck` and `npm run lint`.
+  Add `npm run build` when route-visible, SSR, shared UI, or styling boundaries
+  changed.
 
 ## Current Architecture Notes
 

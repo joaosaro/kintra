@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { Icon } from "~/components/icons";
-import { SiteHeader } from "~/components/ui/site-header";
+import { SiteHeader } from "~/components/site-header";
 import { Tabs } from "~/components/ui/tabs";
 import { normalizeLocale, translate } from "~/lib/i18n";
 import { useLocalizedPath } from "~/lib/i18n-react";
