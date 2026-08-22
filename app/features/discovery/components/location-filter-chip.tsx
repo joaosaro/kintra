@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import {
-  buildMatchingGroups,
-  buildNeighborhoodsByCity,
-  getLocationLabel,
-} from "./location-filter-options";
+import { getLocationLabel } from "~/lib/organizations/location-labels";
+
+import { buildMatchingGroups, buildNeighborhoodsByCity } from "./location-filter-options";
 import * as styles from "./results-panel.css";
 
 import type { LocationFilter, OrganizationSummary } from "~/lib/organizations/types";

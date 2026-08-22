@@ -167,6 +167,10 @@ const en = {
   "Explore Lisbon's social fabric.": "Explore Lisbon's social fabric.",
   "Explore associations, cooperatives, collectives, and community spaces in Lisbon.":
     "Explore associations, cooperatives, collectives, and community spaces in Lisbon.",
+  "Local communities and initiatives in {{location}}.":
+    "Local communities and initiatives in {{location}}.",
+  "Local communities and initiatives near {{location}}.":
+    "Local communities and initiatives near {{location}}.",
   "Featured activities": "Featured activities",
   FAQ: "FAQ",
   FAQs: "FAQs",
@@ -343,6 +347,9 @@ const en = {
   "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.":
     "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.",
   "Find local groups and spaces in Lisbon": "Find local groups and spaces in Lisbon",
+  "Find local groups and spaces in {{location}}": "Find local groups and spaces in {{location}}",
+  "Find local groups and spaces near {{location}}":
+    "Find local groups and spaces near {{location}}",
   "Find initiatives by topic, area, and ways to participate":
     "Find initiatives by topic, area, and ways to participate",
   "Reviewed public records for associations, initiatives, and local spaces.":
@@ -355,6 +362,8 @@ const en = {
   Initiatives: "Initiatives",
   "Search by topic, group, activity, or area": "Search by topic, group, activity, or area",
   "Reviewed public records in Lisbon": "Reviewed public records in Lisbon",
+  "Reviewed public records in {{location}}": "Reviewed public records in {{location}}",
+  "Reviewed public records near {{location}}": "Reviewed public records near {{location}}",
   "Reviewed initiatives with public participation paths":
     "Reviewed initiatives with public participation paths",
   "Use map, search, or filters": "Use map, search, or filters",
@@ -362,6 +371,7 @@ const en = {
   "No initiatives found for this topic or area yet.":
     "No initiatives found for this topic or area yet.",
   "{{area}} and wider Lisbon": "{{area}} and wider Lisbon",
+  "{{area}} and wider {{city}}": "{{area}} and wider {{city}}",
   "Preview {{name}}": "Preview {{name}}",
   "How to participate": "How to participate",
   "Initiative discovery": "Initiative discovery",
@@ -372,6 +382,8 @@ const en = {
   "Area of activity": "Area of activity",
   "No topics found": "No topics found",
   "Lisbon-wide": "Lisbon-wide",
+  "{{city}}-wide": "{{city}}-wide",
+  "Area-wide": "Area-wide",
   "Selected initiative": "Selected initiative",
   Area: "Area",
   "Good first step": "Good first step",
