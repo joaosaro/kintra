@@ -8,6 +8,7 @@ import { getCategory } from "~/lib/organizations/fixtures";
 
 import { CategoryFilterChip } from "./category-filter-chip";
 import { LocationFilterChip } from "./location-filter-chip";
+import { getLocationLabel } from "./location-filter-options";
 import { MoreFiltersChip } from "./more-filters-chip";
 import * as styles from "./results-panel.css";
 import { SaveButton } from "./save-button";
@@ -81,6 +82,15 @@ export function ResultsPanel({
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   const isInitiativeMode = organizationType === "initiative";
+  const locationLabel = getLocationLabel(locationFilter, t);
+  const spacesHeading =
+    locationFilter.type === "neighborhood"
+      ? t("Find local groups and spaces near {{location}}", { location: locationLabel })
+      : t("Find local groups and spaces in {{location}}", { location: locationLabel });
+  const trustLine =
+    locationFilter.type === "neighborhood"
+      ? t("Reviewed public records near {{location}}", { location: locationLabel })
+      : t("Reviewed public records in {{location}}", { location: locationLabel });
 
   return (
     <aside className={styles.panel} aria-label={t("Organization results")}>
@@ -89,7 +99,7 @@ export function ResultsPanel({
           <h1 id="discovery-intro-title">
             {isInitiativeMode
               ? t("Find initiatives by topic, area, and ways to participate")
-              : t("Find local groups and spaces in Lisbon")}
+              : spacesHeading}
           </h1>
           <p>
             {isInitiativeMode
@@ -164,9 +174,7 @@ export function ResultsPanel({
         />
       </div>
       <p className={styles.trustLine}>
-        {isInitiativeMode
-          ? t("Reviewed initiatives with public participation paths")
-          : t("Reviewed public records in Lisbon")}
+        {isInitiativeMode ? t("Reviewed initiatives with public participation paths") : trustLine}
       </p>
       <div className={styles.meta}>
         <strong>
@@ -289,7 +297,10 @@ export function ResultsPanel({
               focus.slug === organization.slug;
             const areaLabel = organization.neighborhood
               ? isInitiative
-                ? t("{{area}} and wider Lisbon", { area: organization.neighborhood })
+                ? t("{{area}} and wider {{city}}", {
+                    area: organization.neighborhood,
+                    city: organization.city,
+                  })
                 : organization.neighborhood
               : organization.city;
 

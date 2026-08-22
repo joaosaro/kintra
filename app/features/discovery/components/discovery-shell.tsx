@@ -53,10 +53,13 @@ function getAreaLabel(
   }
 
   if (!organization.neighborhood) {
-    return t("Lisbon-wide");
+    return t("{{city}}-wide", { city: organization.city });
   }
 
-  return t("{{area}} and wider Lisbon", { area: organization.neighborhood });
+  return t("{{area}} and wider {{city}}", {
+    area: organization.neighborhood,
+    city: organization.city,
+  });
 }
 
 function shouldAutoFitMapToResults({
@@ -161,7 +164,7 @@ function InitiativeDiscoveryPane({
             {visibleAreas.length > 0 ? (
               visibleAreas.map((area) => <span key={area}>{area}</span>)
             ) : (
-              <span>{t("Lisbon-wide")}</span>
+              <span>{t("Area-wide")}</span>
             )}
           </div>
         </div>
@@ -440,7 +443,7 @@ export function DiscoveryShell({
 
   return (
     <main className={styles.page}>
-      <SiteHeader mode="discovery" />
+      <SiteHeader mode="discovery" locationFilter={locationFilter} />
       <div className={styles.shell}>
         <div className={getPaneClassName(view === "map")}>
           <ResultsPanel

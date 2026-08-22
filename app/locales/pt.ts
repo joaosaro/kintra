@@ -171,6 +171,10 @@ const pt = {
   "Explore Lisbon's social fabric.": "Explora o tecido social de Lisboa.",
   "Explore associations, cooperatives, collectives, and community spaces in Lisbon.":
     "Explora associações, cooperativas, coletivos e espaços comunitários em Lisboa.",
+  "Local communities and initiatives in {{location}}.":
+    "Comunidades e iniciativas locais em {{location}}.",
+  "Local communities and initiatives near {{location}}.":
+    "Comunidades e iniciativas locais perto de {{location}}.",
   "Featured activities": "Atividades em destaque",
   FAQ: "FAQ",
   FAQs: "FAQs",
@@ -346,6 +350,10 @@ const pt = {
   "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.":
     "Espaço: centrado num local permanente, como uma associação cultural ou livraria cooperativa. Iniciativa: não definida por um único local, como uma rede de apoio mútuo ou comunidade regular de jogos de tabuleiro.",
   "Find local groups and spaces in Lisbon": "Encontra grupos e espaços locais em Lisboa",
+  "Find local groups and spaces in {{location}}":
+    "Encontra grupos e espaços locais em {{location}}",
+  "Find local groups and spaces near {{location}}":
+    "Encontra grupos e espaços locais perto de {{location}}",
   "Find initiatives by topic, area, and ways to participate":
     "Encontra iniciativas por tema, área e formas de participar",
   "Reviewed public records for associations, initiatives, and local spaces.":
@@ -358,6 +366,8 @@ const pt = {
   Initiatives: "Iniciativas",
   "Search by topic, group, activity, or area": "Pesquisar por tema, grupo, atividade ou área",
   "Reviewed public records in Lisbon": "Registos públicos revistos em Lisboa",
+  "Reviewed public records in {{location}}": "Registos públicos revistos em {{location}}",
+  "Reviewed public records near {{location}}": "Registos públicos revistos perto de {{location}}",
   "Reviewed initiatives with public participation paths":
     "Iniciativas revistas com caminhos públicos de participação",
   "Use map, search, or filters": "Usa o mapa, a pesquisa ou os filtros",
@@ -365,6 +375,7 @@ const pt = {
   "No initiatives found for this topic or area yet.":
     "Ainda não há iniciativas para este tema ou área.",
   "{{area}} and wider Lisbon": "{{area}} e Lisboa alargada",
+  "{{area}} and wider {{city}}": "{{area}} e {{city}} alargada",
   "Preview {{name}}": "Pré-visualizar {{name}}",
   "How to participate": "Como participar",
   "Initiative discovery": "Descoberta de iniciativas",
@@ -375,6 +386,8 @@ const pt = {
   "Area of activity": "Área de atuação",
   "No topics found": "Sem temas encontrados",
   "Lisbon-wide": "Toda Lisboa",
+  "{{city}}-wide": "{{city}} inteira",
+  "Area-wide": "Toda a área",
   "Selected initiative": "Iniciativa selecionada",
   Area: "Área",
   "Good first step": "Bom primeiro passo",

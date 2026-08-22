@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Form, Link, useLocation, useRouteLoaderData } from "react-router";
 
 import { Icon } from "~/components/icons";
+import { getLocationLabel } from "~/features/discovery/components/location-filter-options";
 import { localeLabels, localizePath, unlocalizePath } from "~/lib/i18n";
 import { useLocale, useLocalizedPath } from "~/lib/i18n-react";
 
@@ -10,8 +11,15 @@ import * as styles from "./site-header.css";
 import { UserAvatar } from "../user-avatar";
 
 import type { AuthUser } from "~/lib/auth/user";
+import type { LocationFilter } from "~/lib/organizations/types";
 
-export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
+export function SiteHeader({
+  mode,
+  locationFilter,
+}: {
+  mode: "discovery" | "profile";
+  locationFilter?: LocationFilter;
+}) {
   const { t } = useTranslation();
   const locale = useLocale();
   const localizedPath = useLocalizedPath();
@@ -41,13 +49,23 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
   const adminUsersCurrent = routePath === "/admin/users";
   const submissionsCurrent = routePath === "/submissions" || routePath.startsWith("/submissions/");
   const reviewCurrent =
-    routePath === "/review" || (routePath.startsWith("/review/") && routePath !== "/review/ownership");
+    routePath === "/review" ||
+    (routePath.startsWith("/review/") && routePath !== "/review/ownership");
   const ownershipReviewCurrent = routePath === "/review/ownership";
   const localeSwitchPath = (nextLocale: "en" | "pt") => {
     const next = `${localizePath(nextLocale, routePath)}${location.search}`;
 
     return `/locale/${nextLocale}?next=${encodeURIComponent(next)}`;
   };
+  const discoveryTagline = locationFilter
+    ? locationFilter.type === "neighborhood"
+      ? t("Local communities and initiatives near {{location}}.", {
+          location: getLocationLabel(locationFilter, t),
+        })
+      : t("Local communities and initiatives in {{location}}.", {
+          location: getLocationLabel(locationFilter, t),
+        })
+    : t("Local communities and initiatives.");
 
   useEffect(() => {
     if (!menuOpen) {
@@ -79,9 +97,7 @@ export function SiteHeader({ mode }: { mode: "discovery" | "profile" }) {
             <img src="/logo.svg" alt="Kintrae" className={styles.logoImage} />
           </Link>
           <p className={styles.tagline}>
-            {mode === "discovery"
-              ? t("Local communities and initiatives.")
-              : t("Explore Lisbon's social fabric.")}
+            {mode === "discovery" ? discoveryTagline : t("Explore Lisbon's social fabric.")}
           </p>
         </div>
 
