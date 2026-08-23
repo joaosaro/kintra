@@ -21,6 +21,42 @@ const en = {
   "About intro step 3 title": "Act on what you find",
   "About intro step 3 body":
     "Open profiles to understand how to participate, save useful records, or submit missing and corrected information for review.",
+  "Join the team": "Join the team",
+  "Open project": "Open project",
+  "Kintrae is open to collaboration.": "Kintrae is open to collaboration.",
+  "There are no single fixed roles. The project needs people who can share ownership across product, design, engineering, content, and curation.":
+    "There are no single fixed roles. The project needs people who can share ownership across product, design, engineering, content, and curation.",
+  Developers: "Developers",
+  "UX design": "UX design",
+  "Product manager": "Product manager",
+  "Social media": "Social media",
+  Curators: "Curators",
+  "Join role body: developers":
+    "The project already has one developer, but more engineering help is welcome across product code, data workflows, testing, and infrastructure.",
+  "Join role body: ux_design":
+    "Help make discovery, submissions, profile pages, and admin workflows clearer and easier to use.",
+  "Join role body: product":
+    "Help turn open questions into priorities, scope, milestones, and practical delivery decisions.",
+  "Join role body: social_media":
+    "Help explain the project publicly, reach communities respectfully, and keep channels useful.",
+  "Join role body: curation":
+    "Help review records, improve public information, and keep the map trustworthy.",
+  "Ask an admin to contact you": "Ask an admin to contact you",
+  "Sign in, choose any areas you are open to helping with, and an admin will follow up.":
+    "Sign in, choose any areas you are open to helping with, and an admin will follow up.",
+  "Collaboration areas": "Collaboration areas",
+  "Optional. Leave blank if you are open to discussing where you can help.":
+    "Optional. Leave blank if you are open to discussing where you can help.",
+  "Optional note": "Optional note",
+  "Share what you would like to help with.": "Share what you would like to help with.",
+  "I want to collaborate": "I want to collaborate",
+  "Send a message": "Send a message",
+  "Use this form if you prefer a direct note. It sends an email without exposing the contact address.":
+    "Use this form if you prefer a direct note. It sends an email without exposing the contact address.",
+  "Your name": "Your name",
+  "Your email": "Your email",
+  Message: "Message",
+  "Send message": "Send message",
   "About Kintrae": "About Kintrae",
   "About manifesto paragraph 1":
     "We believe a city is not known only by its streets, buildings, or services — but by the people who come together to care, create, resist, learn, and celebrate in common.",
@@ -446,6 +482,31 @@ const en = {
   "An unexpected error occurred.": "An unexpected error occurred.",
   Administration: "Administration",
   Action: "Action",
+  "Team requests": "Team requests",
+  "Team requests - Kintrae": "Team requests - Kintrae",
+  "Review people who asked to collaborate on Kintrae.":
+    "Review people who asked to collaborate on Kintrae.",
+  "Review people who asked to collaborate on Kintrae and track follow-up status.":
+    "Review people who asked to collaborate on Kintrae and track follow-up status.",
+  "There are no single fixed roles; every request is open to conversation.":
+    "There are no single fixed roles; every request is open to conversation.",
+  "No team requests yet.": "No team requests yet.",
+  Person: "Person",
+  Note: "Note",
+  New: "New",
+  Contacted: "Contacted",
+  Closed: "Closed",
+  "Open to discussion": "Open to discussion",
+  "No note added.": "No note added.",
+  "Mark contacted": "Mark contacted",
+  "Close request": "Close request",
+  "Team request updated.": "Team request updated.",
+  "Choose a valid team request.": "Choose a valid team request.",
+  "Choose a valid request status.": "Choose a valid request status.",
+  "Could not update the team request. Please try again.":
+    "Could not update the team request. Please try again.",
+  "Could not load team requests. Please try again.":
+    "Could not load team requests. Please try again.",
   "Admin accounts cannot be edited": "Admin accounts cannot be edited",
   "Admin accounts remain visible but cannot be edited here.":
     "Admin accounts remain visible but cannot be edited here.",
@@ -566,6 +627,19 @@ const en = {
   "Add yourself here if this is part of your world. Show up for others, or keep it just for you.":
     "Add yourself here if this is part of your world. Show up for others, or keep it just for you.",
   "Because belonging is also participating.": "Because belonging is also participating.",
+  "Your interest was sent. An admin will contact you.":
+    "Your interest was sent. An admin will contact you.",
+  "You have already sent your interest. An admin will contact you.":
+    "You have already sent your interest. An admin will contact you.",
+  "Could not send your interest. Please try again.":
+    "Could not send your interest. Please try again.",
+  "Your message was sent. Thank you for reaching out.":
+    "Your message was sent. Thank you for reaching out.",
+  "Add your name, a valid email, and a message.":
+    "Add your name, a valid email, and a message.",
+  "Email contact is not configured yet.": "Email contact is not configured yet.",
+  "Could not send your message. Please try again.":
+    "Could not send your message. Please try again.",
   "FAQ: A space is primarily a place people can go to.":
     "A space is primarily a place people can go to: a headquarters, center, workshop, cooperative shop, cultural venue, community kitchen, or another physical point of gathering. Even if it has members or programming, the defining feature is that there is a recognizable place that is accessible to people beyond the core organizers in some way.",
   "FAQ: A space or initiative must be open outward.":

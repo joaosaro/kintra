@@ -50,6 +50,7 @@ export function SiteHeader({
   const contributeCurrent = routePath === "/submissions/new";
   const profileCurrent = routePath === "/profile";
   const accountOrganizationsCurrent = routePath === "/profile/organizations";
+  const adminTeamCurrent = routePath === "/admin/team";
   const adminUsersCurrent = routePath === "/admin/users";
   const submissionsCurrent = routePath === "/submissions" || routePath.startsWith("/submissions/");
   const reviewCurrent =
@@ -188,14 +189,24 @@ export function SiteHeader({
                     {t("My organizations")}
                   </Link>
                   {user.role === "admin" && (
-                    <Link
-                      className={styles.accountLink}
-                      to={localizedPath("/admin/users")}
-                      aria-current={adminUsersCurrent ? "page" : undefined}
-                      onClick={closeAccountMenu}
-                    >
-                      {t("User administration")}
-                    </Link>
+                    <>
+                      <Link
+                        className={styles.accountLink}
+                        to={localizedPath("/admin/team")}
+                        aria-current={adminTeamCurrent ? "page" : undefined}
+                        onClick={closeAccountMenu}
+                      >
+                        {t("Team requests")}
+                      </Link>
+                      <Link
+                        className={styles.accountLink}
+                        to={localizedPath("/admin/users")}
+                        aria-current={adminUsersCurrent ? "page" : undefined}
+                        onClick={closeAccountMenu}
+                      >
+                        {t("User administration")}
+                      </Link>
+                    </>
                   )}
                   {pendingReviewCount !== null && (
                     <Link
@@ -355,13 +366,22 @@ export function SiteHeader({
                     {t("My organizations")}
                   </Link>
                   {user.role === "admin" && (
-                    <Link
-                      to={localizedPath("/admin/users")}
-                      aria-current={adminUsersCurrent ? "page" : undefined}
-                      onClick={closeMenu}
-                    >
-                      {t("User administration")}
-                    </Link>
+                    <>
+                      <Link
+                        to={localizedPath("/admin/team")}
+                        aria-current={adminTeamCurrent ? "page" : undefined}
+                        onClick={closeMenu}
+                      >
+                        {t("Team requests")}
+                      </Link>
+                      <Link
+                        to={localizedPath("/admin/users")}
+                        aria-current={adminUsersCurrent ? "page" : undefined}
+                        onClick={closeMenu}
+                      >
+                        {t("User administration")}
+                      </Link>
+                    </>
                   )}
                   {pendingReviewCount !== null && (
                     <Link
