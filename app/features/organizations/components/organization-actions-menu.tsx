@@ -1,0 +1,54 @@
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
+
+import { Icon } from "~/components/icons";
+import { useLocalizedPath } from "~/lib/i18n-react";
+
+import * as styles from "./organization-profile.css";
+
+import type { OrganizationDetail } from "~/lib/organizations/types";
+
+export type OrganizationActionsMenuProps = {
+  isAuthenticated: boolean;
+  isCurator: boolean;
+  isOwner: boolean;
+  organization: OrganizationDetail;
+};
+
+export function OrganizationActionsMenu({
+  isAuthenticated,
+  isCurator,
+  isOwner,
+  organization,
+}: OrganizationActionsMenuProps) {
+  const { t } = useTranslation();
+  const localizedPath = useLocalizedPath();
+  const canEditProfile = isCurator || isOwner;
+  const canClaim = !organization.ownerUserId && !organization.isUmbrella;
+
+  if (!isAuthenticated) {
+    return null;
+  }
+
+  return (
+    <details className={styles.actionsMenu}>
+      <summary aria-label={t("Organization actions")} className={styles.actionsMenuTrigger}>
+        <Icon name="more-horizontal" />
+        <span>{t("Actions")}</span>
+      </summary>
+      <div className={styles.actionsMenuPanel}>
+        {canClaim ? (
+          <Link to={localizedPath(`/organizations/${organization.slug}/claim`)}>
+            {t("Take ownership")}
+          </Link>
+        ) : null}
+        {canEditProfile ? (
+          <Link to={localizedPath(`/organizations/${organization.slug}/edit`)}>
+            {isOwner ? t("Manage organization") : t("Edit organization")}
+          </Link>
+        ) : null}
+        <Link to={localizedPath("/profile/organizations")}>{t("My organizations")}</Link>
+      </div>
+    </details>
+  );
+}

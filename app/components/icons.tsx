@@ -8,6 +8,7 @@ export type IconName =
   | "grid"
   | "mail"
   | "map-pin"
+  | "more-horizontal"
   | "phone"
   | "search"
   | "share"
@@ -87,6 +88,13 @@ export function Icon({ name, className }: { name: IconName; className?: string }
       <>
         <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
         <circle cx="12" cy="10" r="2.5" />
+      </>
+    ),
+    "more-horizontal": (
+      <>
+        <circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none" />
+        <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
+        <circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none" />
       </>
     ),
     phone: (

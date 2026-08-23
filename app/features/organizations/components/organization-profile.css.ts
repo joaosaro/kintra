@@ -24,6 +24,7 @@ export const topBar = style({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
+  gap: 16,
   marginBottom: 28,
 });
 
@@ -31,26 +32,82 @@ export const back = style({
   display: "inline-flex",
   alignItems: "center",
   gap: 8,
+  minWidth: 0,
 });
 
 globalStyle(`${back} svg`, {
   width: 18,
 });
 
-export const editLink = style({
+export const actionsMenu = style({
+  position: "relative",
+  flex: "0 0 auto",
+});
+
+export const actionsMenuTrigger = style({
+  display: "inline-flex",
+  minHeight: 36,
+  alignItems: "center",
+  gap: 8,
+  padding: "0 12px",
+  border: `1px solid ${vars.color.lineStrong}`,
+  borderRadius: vars.radius.control,
+  background: vars.color.white,
+  color: vars.color.ink,
   fontSize: 13,
-  fontWeight: 650,
-  padding: "6px 12px",
-  border: `1px solid currentColor`,
-  borderRadius: 6,
-  textDecoration: "none",
-  color: "inherit",
-  opacity: 0.5,
+  fontWeight: 700,
+  lineHeight: 1,
+  cursor: "pointer",
+  listStyle: "none",
+  transition: "border-color 140ms ease, background 140ms ease",
   selectors: {
     "&:hover": {
-      opacity: 1,
+      borderColor: vars.color.ink,
+    },
+    "&:focus-visible": {
+      outline: `2px solid ${vars.color.positive}`,
+      outlineOffset: 2,
     },
   },
+});
+
+globalStyle(`${actionsMenuTrigger}::-webkit-details-marker`, {
+  display: "none",
+});
+
+globalStyle(`${actionsMenuTrigger} svg`, {
+  width: 18,
+  height: 18,
+});
+
+export const actionsMenuPanel = style({
+  position: "absolute",
+  zIndex: 20,
+  top: "calc(100% + 8px)",
+  right: 0,
+  display: "grid",
+  minWidth: 210,
+  overflow: "hidden",
+  border: `1px solid ${vars.color.lineStrong}`,
+  borderRadius: vars.radius.control,
+  background: vars.color.white,
+  boxShadow: vars.shadow.floating,
+});
+
+globalStyle(`${actionsMenuPanel} a`, {
+  display: "flex",
+  alignItems: "center",
+  minHeight: 40,
+  padding: "0 14px",
+  color: vars.color.ink,
+  fontSize: 14,
+  fontWeight: 650,
+  textDecoration: "none",
+  whiteSpace: "nowrap",
+});
+
+globalStyle(`${actionsMenuPanel} a:hover`, {
+  background: vars.color.soft,
 });
 
 export const hero = style({
