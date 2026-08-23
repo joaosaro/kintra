@@ -21,7 +21,7 @@ export function ClaimOrganizationPage({
 
   return (
     <div className={styles.page}>
-      <SiteHeader mode="profile" />
+      <SiteHeader />
       <main className={styles.main}>
         <header className={styles.header}>
           <p className={styles.eyebrow}>{t("Organization ownership")}</p>

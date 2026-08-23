@@ -43,7 +43,7 @@ export function SubmissionDetail({
 
   return (
     <div className={styles.page}>
-      <SiteHeader mode="profile" />
+      <SiteHeader />
       <main className={styles.main}>
         <Link className={styles.back} to={localizedPath("/submissions")}>
           {t("Back to my submissions")}

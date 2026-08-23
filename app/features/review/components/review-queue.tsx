@@ -18,7 +18,7 @@ export function ReviewQueue({
 
   return (
     <div className={styles.page}>
-      <SiteHeader mode="profile" />
+      <SiteHeader />
       <main className={styles.main}>
         <header className={styles.header}>
           <div>

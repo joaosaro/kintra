@@ -10,7 +10,7 @@ export function SavedPage({ organizations }: { organizations: SavedOrganization[
 
   return (
     <div className={styles.page}>
-      <SiteHeader mode="profile" />
+      <SiteHeader />
       <main className={styles.main}>
         <p className={styles.eyebrow}>{t("Your saved organizations")}</p>
         <h1 className={styles.title}>{t("Saved")}</h1>

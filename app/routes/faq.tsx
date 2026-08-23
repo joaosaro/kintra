@@ -61,7 +61,7 @@ export default function Faq() {
 
   return (
     <div className={styles.page}>
-      <SiteHeader mode="discovery" />
+      <SiteHeader />
       <main className={styles.main}>
         <header className={styles.intro}>
           <p className={styles.eyebrow}>FAQ</p>

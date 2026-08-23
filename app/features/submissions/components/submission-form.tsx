@@ -87,7 +87,7 @@ export function SubmissionForm({
 
   return (
     <div className={styles.page}>
-      <SiteHeader mode="profile" />
+      <SiteHeader />
       <main className={styles.main}>
         <header className={styles.intro}>
           <p className={styles.eyebrow}>{t("Community knowledge")}</p>

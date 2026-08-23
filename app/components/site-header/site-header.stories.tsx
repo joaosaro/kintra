@@ -18,13 +18,11 @@ const user = {
 
 function HeaderStory({
   currentUser,
-  mode,
   path = "/en",
   pendingOwnershipClaimCount = null,
   pendingReviewCount = null,
 }: {
   currentUser: AuthUser | null;
-  mode: "discovery" | "profile";
   path?: string;
   pendingOwnershipClaimCount?: number | null;
   pendingReviewCount?: number | null;
@@ -35,7 +33,7 @@ function HeaderStory({
         id: "root",
         path: "/:locale?",
         loader: () => ({ pendingOwnershipClaimCount, pendingReviewCount, user: currentUser }),
-        element: <SiteHeader mode={mode} />,
+        element: <SiteHeader />,
       },
     ],
     { initialEntries: [path] },
@@ -51,7 +49,6 @@ function HeaderStory({
 const meta = {
   title: "Design System/Site Header",
   component: SiteHeader,
-  args: { mode: "discovery" },
   parameters: { layout: "padded" },
 } satisfies Meta<typeof SiteHeader>;
 
@@ -59,20 +56,15 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const SignedOut: Story = {
-  render: () => <HeaderStory currentUser={null} mode="discovery" />,
+  render: () => <HeaderStory currentUser={null} />,
 };
 
 export const SignedIn: Story = {
   render: () => (
-    <HeaderStory
-      currentUser={user}
-      mode="discovery"
-      pendingOwnershipClaimCount={2}
-      pendingReviewCount={3}
-    />
+    <HeaderStory currentUser={user} pendingOwnershipClaimCount={2} pendingReviewCount={3} />
   ),
 };
 
 export const ProfileMode: Story = {
-  render: () => <HeaderStory currentUser={user} mode="profile" path="/en/profile" />,
+  render: () => <HeaderStory currentUser={user} path="/en/profile" />,
 };

@@ -22,7 +22,7 @@ export function UserProfile({ affiliations, profile }: UserProfileProps) {
 
   return (
     <div className={styles.page}>
-      <SiteHeader mode="profile" />
+      <SiteHeader />
       <main className={styles.main}>
         <header className={styles.intro}>
           <p className={styles.eyebrow}>{t("Your account")}</p>

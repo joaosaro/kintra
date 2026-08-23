@@ -131,7 +131,7 @@ export default function About({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className={styles.page}>
-      <SiteHeader mode="discovery" />
+      <SiteHeader />
       <main className={styles.main}>
         <header className={styles.intro}>
           <p className={styles.eyebrow}>{t("About")}</p>

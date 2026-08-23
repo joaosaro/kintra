@@ -12,12 +12,7 @@ import * as styles from "./site-header.css";
 
 import type { AuthUser } from "~/lib/auth/user";
 
-type SiteHeaderProps = {
-  mode: "discovery" | "profile";
-  locationFilter?: unknown;
-};
-
-export function SiteHeader({}: SiteHeaderProps) {
+export function SiteHeader() {
   const { t } = useTranslation();
   const locale = useLocale();
   const localizedPath = useLocalizedPath();
