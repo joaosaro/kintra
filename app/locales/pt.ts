@@ -602,6 +602,10 @@ const pt = {
   "Founder or board member": "Fundador ou membro da direção",
   "How can Kintrae verify your relationship?": "Como pode a Kintrae verificar a tua relação?",
   "Manage organization": "Gerir organização",
+  "Organization actions": "Ações da organização",
+  Actions: "Ações",
+  "Take ownership": "Reivindicar propriedade",
+  "Edit organization": "Editar organização",
   "Managed by Kintrae. Claim this organization.":
     "Gerida pela Kintrae. Reivindica esta organização.",
   "Managed by Kintrae. Sign in to claim this organization.":

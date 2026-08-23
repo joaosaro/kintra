@@ -593,6 +593,10 @@ const en = {
   "Founder or board member": "Founder or board member",
   "How can Kintrae verify your relationship?": "How can Kintrae verify your relationship?",
   "Manage organization": "Manage organization",
+  "Organization actions": "Organization actions",
+  Actions: "Actions",
+  "Take ownership": "Take ownership",
+  "Edit organization": "Edit organization",
   "Managed by Kintrae. Claim this organization.": "Managed by Kintrae. Claim this organization.",
   "Managed by Kintrae. Sign in to claim this organization.":
     "Managed by Kintrae. Sign in to claim this organization.",

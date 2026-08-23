@@ -9,6 +9,7 @@ import { useLocalizedPath } from "~/lib/i18n-react";
 
 import { AboutSection } from "./about-section";
 import { ActivitiesSection } from "./activities-section";
+import { OrganizationActionsMenu } from "./organization-actions-menu";
 import { activityText, supportText } from "./organization-profile-data";
 import * as styles from "./organization-profile.css";
 import { ProfileHero } from "./profile-hero";
@@ -50,14 +51,12 @@ export function OrganizationProfile({
             <Icon name="arrow-left" />
             {t("Back to results")}
           </Link>
-          {isCurator || isOwner ? (
-            <Link
-              className={styles.editLink}
-              to={localizedPath(`/organizations/${organization.slug}/edit`)}
-            >
-              {isOwner ? t("Manage organization") : t("Edit")}
-            </Link>
-          ) : null}
+          <OrganizationActionsMenu
+            isAuthenticated={isAuthenticated}
+            isCurator={isCurator}
+            isOwner={isOwner}
+            organization={organization}
+          />
         </div>
         <ProfileHero
           areaLabel={areaLabel}
