@@ -9,9 +9,11 @@ import * as styles from "./ownership-page.css";
 
 export function ClaimOrganizationPage({
   error,
+  isChallenge = false,
   organization,
 }: {
   error?: string;
+  isChallenge?: boolean;
   organization: { name: string; slug: string };
 }) {
   const { t } = useTranslation();
@@ -23,11 +25,19 @@ export function ClaimOrganizationPage({
       <main className={styles.main}>
         <header className={styles.header}>
           <p className={styles.eyebrow}>{t("Organization ownership")}</p>
-          <h1 className={styles.title}>{t("Claim {{name}}", { name: organization.name })}</h1>
+          <h1 className={styles.title}>
+            {isChallenge
+              ? t("Challenge ownership of {{name}}", { name: organization.name })
+              : t("Claim {{name}}", { name: organization.name })}
+          </h1>
           <p className={styles.intro}>
-            {t(
-              "Tell Kintrae how you represent this organization. A curator will review your request before ownership is granted.",
-            )}
+            {isChallenge
+              ? t(
+                  "Tell Kintrae why the current ownership should be reviewed. A curator will check your request before any access changes.",
+                )
+              : t(
+                  "Tell Kintrae how you represent this organization. A curator will review your request before ownership is granted.",
+                )}
           </p>
         </header>
         {error ? <Alert tone="error">{error}</Alert> : null}
@@ -62,7 +72,7 @@ export function ClaimOrganizationPage({
           </label>
           <div className={styles.actions}>
             <button className={styles.primary} type="submit">
-              {t("Submit claim")}
+              {isChallenge ? t("Submit challenge") : t("Submit claim")}
             </button>
             <Link
               className={styles.secondary}

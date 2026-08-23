@@ -16,18 +16,18 @@ type TranslationKey = Parameters<typeof translate>[1];
 export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
   const path = localizePath(locale, `/organizations/${params.slug}/claim`);
-  const { headers, supabase } = await requireUser(request, path);
+  const { headers, supabase, user } = await requireUser(request, path);
   const organization = await getOrganizationBySlug(supabase, params.slug);
 
   if (!organization) {
     throw new Response("Not found", { headers, status: 404 });
   }
 
-  if (organization.ownerUserId || organization.isUmbrella) {
+  if (organization.isUmbrella || organization.ownerUserId === user.id) {
     return redirect(localizePath(locale, `/organizations/${params.slug}`), { headers });
   }
 
-  return data({ organization }, { headers });
+  return data({ isChallenge: organization.ownerUserId !== null, organization }, { headers });
 }
 
 export async function action({ params, request }: Route.ActionArgs) {
@@ -40,7 +40,7 @@ export async function action({ params, request }: Route.ActionArgs) {
     throw new Response("Not found", { headers, status: 404 });
   }
 
-  if (organization.isUmbrella) {
+  if (organization.isUmbrella || organization.ownerUserId === user.id) {
     return redirect(localizePath(locale, `/organizations/${params.slug}`), { headers });
   }
 
@@ -98,6 +98,7 @@ export default function ClaimOrganization({ actionData, loaderData }: Route.Comp
   return (
     <ClaimOrganizationPage
       error={actionData?.error}
+      isChallenge={loaderData.isChallenge}
       organization={actionData?.organization ?? loaderData.organization}
     />
   );

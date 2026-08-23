@@ -46,10 +46,12 @@ The profile should make the difference clear:
 ## Organization Representative Journey
 
 If a profile is managed by Kintrae, a signed-in organization representative can
-start a claim from the profile. The claim asks for relationship, organization
-email, role title when available, and verification notes. Once a curator accepts
-the claim, the representative can manage the organization from their profile
-area and the profile shows representative-managed status.
+start a claim from the profile. If a profile already has a verified owner,
+another signed-in representative can challenge that ownership from the same
+claim flow. The claim asks for relationship, organization email, role title when
+available, and verification notes. Once a curator accepts the claim, the
+representative can manage the organization from their profile area and the
+profile shows representative-managed status.
 
 ## Curator Journey
 
@@ -81,7 +83,8 @@ steps:
 - get directions or understand location visibility when relevant
 - mark a personal member affiliation when signed in
 - suggest an update when information is missing or stale
-- claim the profile when acting as an organization representative
+- claim the profile when acting as an organization representative, or challenge
+  existing ownership when the verified owner looks wrong
 
 The "How to join" section should be visible when joining, volunteering,
 membership, participation, or support information exists. If the information is
