@@ -4,21 +4,61 @@ const pt = {
   About: "Sobre",
   "About - Kintrae": "Sobre - Kintrae",
   "About Kintrae's purpose and values.": "Sobre a missão e valores do Kintrae.",
+  "What is it?": "O que é?",
   "A public map for Lisbon community life": "Um mapa público da vida comunitária em Lisboa",
+  "A public map for Lisbon metropolitan community life":
+    "Um mapa público da vida comunitária da Área Metropolitana de Lisboa",
   "Find groups, understand them, and help keep the map useful.":
     "Encontra grupos, percebe o que fazem e ajuda a manter o mapa útil.",
   "Kintrae gathers reviewed public records for associations, collectives, cooperatives, initiatives, and community spaces so people can discover where to participate.":
-    "A Kintrae reúne registos públicos revistos de associações, coletivos, cooperativas, iniciativas e espaços comunitários para ajudar as pessoas a descobrir onde participar.",
+    "A Kintrae reúne registos públicos revistos de associações, coletivos, cooperativas, iniciativas e espaços comunitários da Área Metropolitana de Lisboa para ajudar as pessoas a descobrir onde participar.",
   "Open the Lisbon map": "Abrir o mapa de Lisboa",
+  "Open the metropolitan map": "Abrir o mapa metropolitano",
   "About intro step 1 title": "Explora por lugar",
   "About intro step 1 body":
-    "Começa pelo mapa para ver o que existe perto de um bairro, percurso ou zona de Lisboa que te interessa.",
+    "Começa pelo mapa para ver o que existe perto de um município, bairro, percurso ou zona da Área Metropolitana de Lisboa que te interessa.",
   "About intro step 2 title": "Filtra o diretório",
   "About intro step 2 body":
     "Usa a pesquisa e os filtros para encontrar espaços, associações, cooperativas, coletivos e iniciativas por tema ou tipo.",
   "About intro step 3 title": "Age sobre o que encontrares",
   "About intro step 3 body":
     "Abre perfis para perceber como participar, guarda registos úteis ou submete informação em falta ou corrigida para revisão.",
+  "Join the team": "Juntar-se à equipa",
+  "Open project": "Projeto aberto",
+  "Kintrae is open to collaboration.": "A Kintrae está aberta à colaboração.",
+  "There are no single fixed roles. The project needs people who can share ownership across product, design, engineering, content, and curation.":
+    "Não há papéis únicos e fechados. O projeto precisa de pessoas que possam partilhar responsabilidade entre produto, design, engenharia, conteúdo e curadoria.",
+  Developers: "Developers",
+  "UX design": "Design UX",
+  "Product manager": "Product manager",
+  "Social media": "Redes sociais",
+  Curators: "Curadores",
+  "Join role body: developers":
+    "O projeto já tem um developer, mas mais ajuda de engenharia é bem-vinda em código de produto, dados, testes e infraestrutura.",
+  "Join role body: ux_design":
+    "Ajuda a tornar a descoberta, submissões, perfis e fluxos de administração mais claros e fáceis de usar.",
+  "Join role body: product":
+    "Ajuda a transformar perguntas em prioridades, âmbito, etapas e decisões práticas de entrega.",
+  "Join role body: social_media":
+    "Ajuda a explicar o projeto publicamente, chegar às comunidades com respeito e manter os canais úteis.",
+  "Join role body: curation":
+    "Ajuda a rever registos, melhorar informação pública e manter o mapa fiável.",
+  "Ask an admin to contact you": "Pedir contacto a um admin",
+  "Sign in, choose any areas you are open to helping with, and an admin will follow up.":
+    "Inicia sessão, escolhe as áreas em que estás aberto a ajudar e um admin entrará em contacto.",
+  "Collaboration areas": "Áreas de colaboração",
+  "Optional. Leave blank if you are open to discussing where you can help.":
+    "Opcional. Deixa em branco se estiveres aberto a conversar sobre onde podes ajudar.",
+  "Optional note": "Nota opcional",
+  "Share what you would like to help with.": "Partilha em que gostarias de ajudar.",
+  "I want to collaborate": "Quero colaborar",
+  "Send a message": "Enviar mensagem",
+  "Use this form if you prefer a direct note. It sends an email without exposing the contact address.":
+    "Usa este formulário se preferires uma nota direta. Envia um email sem expor o endereço de contacto.",
+  "Your name": "O teu nome",
+  "Your email": "O teu email",
+  Message: "Mensagem",
+  "Send message": "Enviar mensagem",
   "About Kintrae": "Sobre o Kintrae",
   "About manifesto paragraph 1":
     "Acreditamos que uma cidade não se conhece apenas pelas suas ruas, edifícios ou serviços, mas pelas pessoas que se juntam para cuidar, criar, resistir, aprender e celebrar em comum.",
@@ -446,6 +486,31 @@ const pt = {
   "An unexpected error occurred.": "Ocorreu um erro inesperado.",
   Administration: "Administração",
   Action: "Ação",
+  "Team requests": "Pedidos de equipa",
+  "Team requests - Kintrae": "Pedidos de equipa - Kintrae",
+  "Review people who asked to collaborate on Kintrae.":
+    "Revê pessoas que pediram para colaborar na Kintrae.",
+  "Review people who asked to collaborate on Kintrae and track follow-up status.":
+    "Revê pessoas que pediram para colaborar na Kintrae e acompanha o estado do contacto.",
+  "There are no single fixed roles; every request is open to conversation.":
+    "Não há papéis únicos e fechados; cada pedido fica aberto a conversa.",
+  "No team requests yet.": "Ainda não há pedidos de equipa.",
+  Person: "Pessoa",
+  Note: "Nota",
+  New: "Novo",
+  Contacted: "Contactado",
+  Closed: "Fechado",
+  "Open to discussion": "Aberto a conversa",
+  "No note added.": "Sem nota adicionada.",
+  "Mark contacted": "Marcar como contactado",
+  "Close request": "Fechar pedido",
+  "Team request updated.": "Pedido de equipa atualizado.",
+  "Choose a valid team request.": "Escolhe um pedido de equipa válido.",
+  "Choose a valid request status.": "Escolhe um estado de pedido válido.",
+  "Could not update the team request. Please try again.":
+    "Não foi possível atualizar o pedido de equipa. Tenta novamente.",
+  "Could not load team requests. Please try again.":
+    "Não foi possível carregar os pedidos de equipa. Tenta novamente.",
   "Admin accounts cannot be edited": "Contas admin não podem ser editadas",
   "Admin accounts remain visible but cannot be edited here.":
     "As contas admin permanecem visíveis mas não podem ser editadas aqui.",
@@ -571,6 +636,19 @@ const pt = {
   "Add yourself here if this is part of your world. Show up for others, or keep it just for you.":
     "Adiciona-te aqui se isto fizer parte do teu mundo. Aparece para outras pessoas, ou guarda só para ti.",
   "Because belonging is also participating.": "Porque pertencer também é participar.",
+  "Your interest was sent. An admin will contact you.":
+    "O teu interesse foi enviado. Um admin entrará em contacto.",
+  "You have already sent your interest. An admin will contact you.":
+    "Já enviaste o teu interesse. Um admin entrará em contacto.",
+  "Could not send your interest. Please try again.":
+    "Não foi possível enviar o teu interesse. Tenta novamente.",
+  "Your message was sent. Thank you for reaching out.":
+    "A tua mensagem foi enviada. Obrigado pelo contacto.",
+  "Add your name, a valid email, and a message.":
+    "Adiciona o teu nome, um email válido e uma mensagem.",
+  "Email contact is not configured yet.": "O contacto por email ainda não está configurado.",
+  "Could not send your message. Please try again.":
+    "Não foi possível enviar a tua mensagem. Tenta novamente.",
   "FAQ: A space is primarily a place people can go to.":
     "Um espaço é sobretudo um lugar a que as pessoas podem ir: uma sede, centro, oficina, loja cooperativa, espaço cultural, cozinha comunitária, ou outro ponto físico de encontro. Mesmo que tenha programação ou membros, o elemento central é existir um local reconhecível e acessível ao público exterior em algum grau.",
   "FAQ: A space or initiative must be open outward.":

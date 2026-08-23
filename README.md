@@ -71,6 +71,33 @@ The smoke tests skip when `VITE_SUPABASE_URL` or
 `VITE_SUPABASE_PUBLISHABLE_KEY` is missing because the root loader checks
 Supabase auth state on every page.
 
+## Join The Team Email
+
+The About page includes a public Join the team contact form. The app stores
+authenticated join requests in Supabase, and can optionally send direct contact
+messages through Resend without exposing the destination email in the browser.
+
+To enable email delivery:
+
+1. Create a free Resend account.
+2. Create an API key in Resend.
+3. Set these server-only environment variables:
+
+```env
+RESEND_API_KEY=re_xxxxxxxxx
+TEAM_JOIN_NOTIFY_EMAIL=
+TEAM_JOIN_FROM_EMAIL=
+```
+
+Replace `re_xxxxxxxxx` with your real Resend API key in your local or
+deployment environment. Do not commit real API keys.
+
+`TEAM_JOIN_NOTIFY_EMAIL` is the private destination address for incoming
+messages. `TEAM_JOIN_FROM_EMAIL` must be a sender address allowed by your
+Resend account. During initial testing, Resend's onboarding sender can be used
+with the account owner's email; for production, verify a domain in Resend and
+use an address on that domain.
+
 ## Project Structure
 
 - `app/routes.ts`: React Router route configuration.

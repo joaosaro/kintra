@@ -1,4 +1,4 @@
-import { style } from "@vanilla-extract/css";
+import { globalStyle, style } from "@vanilla-extract/css";
 
 import { vars } from "~/styles/theme.css";
 
@@ -15,7 +15,7 @@ export const main = style({
 });
 
 export const intro = style({
-  marginBottom: "clamp(32px, 6vw, 56px)",
+  marginBottom: "clamp(28px, 5vw, 44px)",
   display: "grid",
   gap: 16,
 });
@@ -44,6 +44,12 @@ export const description = style({
   color: vars.color.muted,
   fontSize: "clamp(17px, 2vw, 20px)",
   lineHeight: 1.65,
+});
+
+export const alerts = style({
+  display: "grid",
+  gap: 12,
+  marginBottom: 22,
 });
 
 export const visualIntro = style({
@@ -103,6 +109,30 @@ export const visualText = style({
       fontSize: 16,
     },
   },
+});
+
+export const whatSection = style({
+  display: "grid",
+  gap: "clamp(28px, 5vw, 44px)",
+});
+
+export const whatIntro = style({
+  display: "grid",
+  gap: 16,
+  maxWidth: 720,
+  padding: "clamp(20px, 4vw, 30px)",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: "rgba(255, 255, 255, 0.72)",
+});
+
+export const sectionTitle = style({
+  margin: 0,
+  color: vars.color.ink,
+  fontSize: "clamp(30px, 4vw, 42px)",
+  fontWeight: 560,
+  letterSpacing: 0,
+  lineHeight: 1.08,
 });
 
 export const primaryLink = style({
@@ -278,7 +308,6 @@ export const steps = style({
   display: "grid",
   gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
   gap: 14,
-  marginBottom: "clamp(40px, 7vw, 72px)",
   "@media": {
     "(max-width: 760px)": {
       gridTemplateColumns: "1fr",
@@ -340,6 +369,157 @@ export const stepBody = style({
 export const faqSection = style({
   display: "grid",
   gap: 24,
+});
+
+export const joinSection = style({
+  display: "grid",
+  gap: "clamp(24px, 5vw, 40px)",
+});
+
+export const joinIntro = style({
+  display: "grid",
+  gap: 16,
+  maxWidth: 720,
+});
+
+export const joinGrid = style({
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 230px), 1fr))",
+  gap: 14,
+});
+
+export const joinRole = style({
+  display: "grid",
+  gap: 10,
+  padding: 18,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: "rgba(255, 255, 255, 0.68)",
+});
+
+globalStyle(`${joinRole} h3`, {
+  margin: 0,
+  color: vars.color.ink,
+  fontSize: 18,
+  fontWeight: 650,
+  lineHeight: 1.2,
+});
+
+globalStyle(`${joinRole} p`, {
+  margin: 0,
+  color: vars.color.muted,
+  fontSize: 14,
+  lineHeight: 1.6,
+});
+
+export const joinActions = style({
+  display: "grid",
+  gridTemplateColumns: "minmax(0, 1.1fr) minmax(260px, 0.9fr)",
+  gap: 16,
+  "@media": {
+    "(max-width: 760px)": {
+      gridTemplateColumns: "1fr",
+    },
+  },
+});
+
+export const joinCard = style({
+  display: "grid",
+  alignContent: "start",
+  gap: 14,
+  padding: "clamp(20px, 4vw, 28px)",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: "rgba(255, 255, 255, 0.76)",
+});
+
+globalStyle(`${joinCard} h3`, {
+  margin: 0,
+  color: vars.color.ink,
+  fontSize: 22,
+  fontWeight: 650,
+  lineHeight: 1.2,
+});
+
+globalStyle(`${joinCard} p`, {
+  margin: 0,
+  color: vars.color.muted,
+  fontSize: 15,
+  lineHeight: 1.6,
+});
+
+export const joinForm = style({
+  display: "grid",
+  gap: 16,
+});
+
+export const checkboxGroup = style({
+  display: "grid",
+  gap: 10,
+  minWidth: 0,
+  margin: 0,
+  padding: 0,
+  border: 0,
+});
+
+globalStyle(`${checkboxGroup} legend`, {
+  color: vars.color.muted,
+  fontSize: 12,
+  fontWeight: 750,
+  letterSpacing: ".08em",
+  textTransform: "uppercase",
+});
+
+export const fieldHint = style({
+  margin: "-2px 0 2px",
+  color: vars.color.muted,
+  fontSize: 13,
+  lineHeight: 1.45,
+});
+
+export const checkboxLabel = style({
+  display: "flex",
+  alignItems: "center",
+  gap: 10,
+  color: vars.color.ink,
+  fontSize: 15,
+  fontWeight: 650,
+});
+
+export const messageField = style({
+  display: "grid",
+  gap: 8,
+});
+
+globalStyle(`${messageField} span`, {
+  color: vars.color.muted,
+  fontSize: 12,
+  fontWeight: 750,
+  letterSpacing: ".08em",
+  textTransform: "uppercase",
+});
+
+globalStyle(`${messageField} input, ${messageField} textarea`, {
+  width: "100%",
+  padding: 12,
+  border: `1px solid ${vars.color.lineStrong}`,
+  borderRadius: vars.radius.control,
+  background: vars.color.white,
+  color: vars.color.ink,
+  font: "inherit",
+  lineHeight: 1.5,
+});
+
+globalStyle(`${messageField} textarea`, {
+  resize: "vertical",
+});
+
+export const honeypot = style({
+  position: "absolute",
+  left: "-100vw",
+  width: 1,
+  height: 1,
+  overflow: "hidden",
 });
 
 export const betaNote = style({
