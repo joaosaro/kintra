@@ -47,7 +47,7 @@ export default function Faq() {
     },
     {
       question: "FAQ: What is excluded from Kintrae?",
-      answer: "FAQ: Examples of groups that are excluded from Kintrae.",
+      answer: "FAQ: Examples of communities that are excluded from Kintrae.",
     },
     {
       question: "FAQ: What are some examples of spaces that fit Kintrae?",

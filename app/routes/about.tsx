@@ -93,7 +93,7 @@ export default function About({ loaderData }: Route.ComponentProps) {
     },
     {
       question: "FAQ: What is excluded from Kintrae?",
-      answer: "FAQ: Examples of groups that are excluded from Kintrae.",
+      answer: "FAQ: Examples of communities that are excluded from Kintrae.",
     },
     {
       question: "FAQ: What are some examples of spaces that fit Kintrae?",
@@ -158,7 +158,7 @@ export default function About({ loaderData }: Route.ComponentProps) {
                       {t("A public map for Lisbon metropolitan community life")}
                     </p>
                     <h2 className={styles.sectionTitle} id="about-what-title">
-                      {t("Find groups, understand them, and help keep the map useful.")}
+                      {t("Find communities, understand them, and help keep the map useful.")}
                     </h2>
                     <p className={styles.visualText}>
                       {t(
@@ -222,7 +222,9 @@ export default function About({ loaderData }: Route.ComponentProps) {
                         <fieldset className={styles.checkboxGroup}>
                           <legend>{t("Collaboration areas")}</legend>
                           <p className={styles.fieldHint}>
-                            {t("Optional. Leave blank if you are open to discussing where you can help.")}
+                            {t(
+                              "Optional. Leave blank if you are open to discussing where you can help.",
+                            )}
                           </p>
                           {teamJoinInterests.map((interest) => (
                             <label className={styles.checkboxLabel} key={interest}>
@@ -268,7 +270,9 @@ export default function About({ loaderData }: Route.ComponentProps) {
                         <fieldset className={styles.checkboxGroup}>
                           <legend>{t("Collaboration areas")}</legend>
                           <p className={styles.fieldHint}>
-                            {t("Optional. Leave blank if you are open to discussing where you can help.")}
+                            {t(
+                              "Optional. Leave blank if you are open to discussing where you can help.",
+                            )}
                           </p>
                           {teamJoinInterests.map((interest) => (
                             <label className={styles.checkboxLabel} key={interest}>

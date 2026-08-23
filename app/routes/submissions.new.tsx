@@ -12,7 +12,7 @@ export function meta({ loaderData }: Route.MetaArgs) {
 
   return [
     {
-      title: translate(locale, "Submit a community group or initiative - Kintrae"),
+      title: translate(locale, "Submit a community or initiative - Kintrae"),
     },
   ];
 }

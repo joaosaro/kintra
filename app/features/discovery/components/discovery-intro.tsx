@@ -43,11 +43,11 @@ export function DiscoveryIntro({ isInitiativeMode, spacesHeading }: DiscoveryInt
           <span className={styles.calloutRoute} />
         </div>
         <div>
-          <strong>{t("Know a missing group?")}</strong>
+          <strong>{t("Know a missing community?")}</strong>
           <p>{t("Add it in a few minutes. No account required.")}</p>
         </div>
         <Link className={styles.calloutAction} to={localizedPath("/submissions/new")}>
-          {t("Add a group")}
+          {t("Add a community")}
         </Link>
       </section>
     </>
