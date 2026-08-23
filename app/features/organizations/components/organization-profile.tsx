@@ -110,13 +110,13 @@ export function OrganizationProfile({
               />
               {isAuthenticated ? (
                 <>
-                  <MemberAffiliationControl affiliation={memberAffiliation} />
                   <PeopleConnectedPanel
                     canSeeAllAffiliations={canSeeAllAffiliations}
                     isAuthenticated={isAuthenticated}
                     memberAffiliation={memberAffiliation}
                     stats={publicAffiliationStats}
                   />
+                  <MemberAffiliationControl affiliation={memberAffiliation} />
                 </>
               ) : null}
             </aside>

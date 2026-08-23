@@ -795,6 +795,43 @@ export const connectionComposerIntro = style({
   lineHeight: 1.45,
 });
 
+export const connectionComposerDisclosure = style({
+  display: "grid",
+  gap: 12,
+});
+
+globalStyle(`${connectionComposerDisclosure} summary`, {
+  display: "flex",
+  minHeight: 38,
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: 10,
+  padding: "0 12px",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: "white",
+  color: vars.color.ink,
+  cursor: "pointer",
+  fontSize: 14,
+  fontWeight: 800,
+  listStyle: "none",
+});
+
+globalStyle(`${connectionComposerDisclosure} summary::-webkit-details-marker`, {
+  display: "none",
+});
+
+globalStyle(`${connectionComposerDisclosure} summary svg`, {
+  width: 16,
+  height: 16,
+  flexShrink: 0,
+  transition: "transform .16s ease",
+});
+
+globalStyle(`${connectionComposerDisclosure}[open] summary svg`, {
+  transform: "rotate(180deg)",
+});
+
 export const shareStatus = style({
   position: "absolute",
   width: 1,
@@ -933,15 +970,19 @@ globalStyle(`${connectedAvatars} span`, {
   borderRadius: vars.radius.round,
   background: vars.color.positive,
   color: "white",
+  fontSize: 10,
+  fontWeight: 800,
+  overflow: "hidden",
 });
 
 globalStyle(`${connectedAvatars} span:nth-child(2n)`, {
   background: vars.color.ink,
 });
 
-globalStyle(`${connectedAvatars} svg`, {
-  width: 13,
-  height: 13,
+globalStyle(`${connectedAvatars} img`, {
+  width: "100%",
+  height: "100%",
+  objectFit: "cover",
 });
 
 export const connectedKicker = style({
@@ -1029,6 +1070,13 @@ globalStyle(`${connectedMembers} strong`, {
   color: "white",
   fontSize: 10,
   lineHeight: 1,
+  overflow: "hidden",
+});
+
+globalStyle(`${connectedMembers} strong img`, {
+  width: "100%",
+  height: "100%",
+  objectFit: "cover",
 });
 
 globalStyle(`${connectedMembers} small`, {
