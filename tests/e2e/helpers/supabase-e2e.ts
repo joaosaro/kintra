@@ -278,17 +278,6 @@ export async function seedApprovedOrganization(
     throw new Error(`Unable to approve seeded organization: ${approvalError.message}`);
   }
 
-  if (ownerUserId) {
-    const { error: ownerError } = await admin
-      .from(table)
-      .update({ owner_user_id: ownerUserId })
-      .eq("id", data.id);
-
-    if (ownerError) {
-      throw new Error(`Unable to assign seeded organization owner: ${ownerError.message}`);
-    }
-  }
-
   return data as { id: string; slug: string };
 }
 

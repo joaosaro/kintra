@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { useDismissablePopover } from "~/components/ui/popover/use-dismissable-popover";
 import { categories } from "~/lib/organizations/fixtures";
 
 import * as styles from "./results-panel.css";
@@ -17,16 +18,19 @@ export function CategoryFilterChip({
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const selectedCat = category !== "all" ? categories.find((c) => c.key === category) : null;
   const filtered = categories.filter((c) =>
     t(c.label).toLowerCase().includes(search.toLowerCase()),
   );
 
-  const close = () => {
+  const close = useCallback(() => {
     setOpen(false);
     setSearch("");
-  };
+  }, []);
+  useDismissablePopover({ onClose: close, open, refs: [triggerRef, popoverRef] });
 
   useEffect(() => {
     if (open) {
@@ -38,6 +42,7 @@ export function CategoryFilterChip({
     <div className={styles.filterChipWrap}>
       {selectedCat ? (
         <button
+          ref={triggerRef}
           type="button"
           className={`${styles.filterChip} ${styles.filterChipActive}`}
           style={{
@@ -50,7 +55,12 @@ export function CategoryFilterChip({
           {t(selectedCat.label)} ×
         </button>
       ) : (
-        <button type="button" className={styles.filterChip} onClick={() => setOpen((v) => !v)}>
+        <button
+          ref={triggerRef}
+          type="button"
+          className={styles.filterChip}
+          onClick={() => setOpen((v) => !v)}
+        >
           {t("Category")} ▾
         </button>
       )}
@@ -62,7 +72,7 @@ export function CategoryFilterChip({
             onClick={close}
             type="button"
           />
-          <div className={styles.popover} role="listbox">
+          <div className={styles.popover} ref={popoverRef} role="listbox">
             <input
               ref={searchInputRef}
               type="search"

@@ -1,5 +1,7 @@
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+
+import { useDismissablePopover } from "~/components/ui/popover/use-dismissable-popover";
 
 import * as styles from "./results-panel.css";
 
@@ -14,6 +16,10 @@ export function OrganizationLegalFormFilterChip({
 }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
+  const close = useCallback(() => setOpen(false), []);
+  useDismissablePopover({ onClose: close, open, refs: [triggerRef, popoverRef] });
   const label =
     organizationLegalForm === "all"
       ? t("All legal forms")
@@ -26,6 +32,7 @@ export function OrganizationLegalFormFilterChip({
   return (
     <div className={styles.filterChipWrap}>
       <button
+        ref={triggerRef}
         type="button"
         className={styles.filterChip}
         onClick={() => setOpen((value) => !value)}
@@ -37,10 +44,10 @@ export function OrganizationLegalFormFilterChip({
           <button
             aria-label={t("Close")}
             className={styles.popoverBackdrop}
-            onClick={() => setOpen(false)}
+            onClick={close}
             type="button"
           />
-          <div className={styles.popover} role="listbox">
+          <div className={styles.popover} ref={popoverRef} role="listbox">
             <div className={styles.popoverList}>
               {(["all", "association", "cooperative", "informal"] as const).map((value) => (
                 <button
@@ -49,7 +56,7 @@ export function OrganizationLegalFormFilterChip({
                   className={styles.popoverOption}
                   onClick={() => {
                     onOrganizationLegalFormChange(value);
-                    setOpen(false);
+                    close();
                   }}
                 >
                   {value === "all"

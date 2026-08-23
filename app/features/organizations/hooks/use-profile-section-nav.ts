@@ -43,11 +43,20 @@ export function useProfileSectionNav() {
     const updateActiveSection = () => {
       frameId = 0;
 
-      const activationLine = 140;
+      const activationLine = 150;
       const currentSection =
-        [...sections]
-          .reverse()
-          .find((section) => section.getBoundingClientRect().top <= activationLine) ?? sections[0];
+        sections.find((section) => {
+          const bounds = section.getBoundingClientRect();
+
+          return bounds.top <= activationLine && bounds.bottom > activationLine;
+        }) ??
+        sections
+          .map((section) => ({
+            distance: Math.abs(section.getBoundingClientRect().top - activationLine),
+            section,
+          }))
+          .sort((first, second) => first.distance - second.distance)[0]?.section ??
+        sections[0];
 
       if (currentSection && isProfileSectionId(currentSection.id)) {
         setActiveSection(currentSection.id);

@@ -6,7 +6,7 @@
 - Initial market: Lisbon Metropolitan Area, Portugal
 - Product surface: Responsive bilingual web application
 - Supported UI languages: Portuguese and English
-- Last updated: June 14, 2026
+- Last updated: August 23, 2026
 
 ## Product Summary
 
@@ -15,7 +15,9 @@ cooperatives, collectives, initiatives, and community spaces.
 
 The current product helps people explore community life across the Lisbon
 Metropolitan Area, inspect organization profiles, save organizations, and
-contribute new or corrected entries through a moderated workflow.
+contribute new or corrected entries through a moderated workflow. This spec also
+defines a planned member-affiliation layer for expressing private personal
+relationships with organizations.
 
 The product is intentionally not a neutral database dump. Kintrae presents
 community organizations through curated public records, clear participation
@@ -42,6 +44,8 @@ Kintrae should help people:
 - Understand whether an organization is relevant, trustworthy, and open to
   participation.
 - Keep track of organizations they may want to revisit.
+- Express personal relationships with organizations privately or, in future
+  public profile surfaces, selectively.
 - Improve the directory by contributing missing or corrected information.
 - Trust that public records are reviewed before publication.
 - Use the product in Portuguese or English without losing context.
@@ -76,8 +80,14 @@ actions move them into authentication.
 
 A signed-in member has the public visitor experience plus personal account
 state. They can save and unsave organizations, revisit saved organizations, see
-their profile page, and use safe redirects back to the route that originally
-needed authentication.
+their profile page, mark personal relationships with organizations, and use safe
+redirects back to the route that originally needed authentication.
+
+Member-declared affiliations are personal identity data, not verification,
+ownership, ranking, or public popularity signals. The default visibility for a
+member affiliation is visible to signed-in members on the organization page,
+with private visibility available before and after saving. Anonymous public
+visitors do not see affiliation visibility.
 
 ### Contributor
 
@@ -124,6 +134,7 @@ flowchart LR
 
     auth["Google sign-in"]
     saved["Private saved organizations"]
+    affiliations["Member affiliations"]
     account["Profile and account area"]
 
     submissionForm["Contribution form"]
@@ -154,15 +165,17 @@ flowchart LR
     profile --> discovery
 
     localized -->|"contribute"| auth
-    profile -->|"save or claim"| auth
+    profile -->|"save, affiliate, or claim"| auth
     visitor -->|"restricted action"| auth
     auth --> member
 
     member --> saved
+    member --> affiliations
     member --> account
     member --> contributor
     member --> representative
     saved --> profile
+    affiliations --> account
 
     contributor --> submissionForm
     submissionForm --> pendingSubmission
@@ -199,7 +212,7 @@ flowchart LR
     classDef admin fill:#f7e8ef,stroke:#9b4d6b,color:#111827
 
     class visitor,localized,discovery,filters,profile,editorial public
-    class auth,member,saved,account,contributor,representative auth
+    class auth,member,saved,affiliations,account,contributor,representative auth
     class submissionForm,pendingSubmission,submissionDetail,claimForm,pendingClaim,reviewQueue,curatorEdit,claimReview moderation
     class approvedRecord,rejectedRecord,claimApproved,claimRejected,managedProfile outcome
     class admin,adminUsers,roleChanges admin
@@ -207,9 +220,10 @@ flowchart LR
 
 This map shows the product-level movement between public discovery,
 authentication, contribution, moderation, ownership, and administration. The
-important product boundary is that saved organizations are private, community
-contributions reach public discovery only after submission review, and
-representative management begins only after ownership review.
+important product boundary is that saved organizations remain private utility,
+member affiliations can be made private by the member, community contributions
+reach public discovery only after submission review, and representative
+management begins only after ownership review.
 
 ## Core Journeys
 
@@ -217,13 +231,16 @@ representative management begins only after ownership review.
    understands what the organization does and how to engage.
 2. A signed-in member saves organizations they want to revisit and manages that
    private saved list.
-3. A contributor proposes a missing or corrected organization record and waits
+3. A signed-in member marks personal relationships with organizations, with
+   private visibility by default and explicit control over any future public
+   display.
+4. A contributor proposes a missing or corrected organization record and waits
    for editorial review.
-4. An organization representative claims an existing profile and, after review,
+5. An organization representative claims an existing profile and, after review,
    helps keep that profile accurate.
-5. A curator turns community input into trustworthy public records through
+6. A curator turns community input into trustworthy public records through
    review, editing, and approval.
-6. An administrator manages operational access for members and curators.
+7. An administrator manages operational access for members and curators.
 
 ## Product Boundaries
 
@@ -232,6 +249,8 @@ representative management begins only after ownership review.
 - Public records must respect location visibility and curator-only safety
   fields.
 - Saved organizations are private utility, not public popularity signals.
+- Member affiliations can be visible to signed-in members on organization pages
+  by default, but must not become public organization member lists in the MVP.
 - Kintrae remains Lisbon metropolitan area-first until additional regions have
   real content and operating support.
 
@@ -245,5 +264,7 @@ The following remain outside the current product scope:
 - Public verification history UX on profiles
 - Real-time messaging or notifications
 - Events as first-class records outside profile content blocks
+- Public organization-page member lists
+- Public affiliation aggregates without privacy thresholds and safety review
 - Multiple auth providers
 - Mature multi-city operations

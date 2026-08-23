@@ -1,8 +1,9 @@
-import { useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Form, Link, useLocation, useRouteLoaderData } from "react-router";
 
 import { Icon } from "~/components/icons";
+import { useDismissablePopover } from "~/components/ui/popover/use-dismissable-popover";
 import { UserAvatar } from "~/components/ui/user-avatar";
 import { localeLabels, localizePath, unlocalizePath } from "~/lib/i18n";
 import { useLocale, useLocalizedPath } from "~/lib/i18n-react";
@@ -35,6 +36,9 @@ export function SiteHeader({
   const pendingOwnershipClaimCount = rootData?.pendingOwnershipClaimCount ?? null;
   const pendingReviewCount = rootData?.pendingReviewCount ?? null;
   const [menuOpen, setMenuOpen] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const accountTriggerRef = useRef<HTMLButtonElement>(null);
+  const accountMenuRef = useRef<HTMLDivElement>(null);
   const drawerId = useId();
   const routePath = unlocalizePath(location.pathname);
   const returnPath = `${location.pathname}${location.search}`;
@@ -87,7 +91,13 @@ export function SiteHeader({
     };
   }, [menuOpen]);
 
+  const closeAccountMenu = useCallback(() => setAccountMenuOpen(false), []);
   const closeMenu = () => setMenuOpen(false);
+  useDismissablePopover({
+    onClose: closeAccountMenu,
+    open: accountMenuOpen,
+    refs: [accountTriggerRef, accountMenuRef],
+  });
 
   return (
     <>
@@ -132,80 +142,95 @@ export function SiteHeader({
             {t("Add a group")}
           </Link>
           {user ? (
-            <details className={styles.account}>
-              <summary className={styles.accountSummary}>
+            <div className={styles.account}>
+              <button
+                ref={accountTriggerRef}
+                className={styles.accountSummary}
+                type="button"
+                aria-expanded={accountMenuOpen}
+                aria-haspopup="menu"
+                onClick={() => setAccountMenuOpen((open) => !open)}
+              >
                 <UserAvatar user={user} />
                 <span className={styles.accountName}>{user.name}</span>
                 {pendingOwnershipClaimCount && pendingOwnershipClaimCount > 0 ? (
                   <span className={styles.summaryPill}>{pendingOwnershipClaimCount}</span>
                 ) : null}
-              </summary>
-              <div className={styles.accountMenu}>
-                <div className={styles.accountIdentity}>
-                  <strong>{user.name}</strong>
-                  <span className={styles.accountEmail}>{user.email}</span>
-                </div>
-                <Link
-                  className={styles.accountLink}
-                  to={localizedPath("/profile")}
-                  aria-current={profileCurrent ? "page" : undefined}
-                >
-                  {t("View profile")}
-                </Link>
-                <Link
-                  className={styles.accountLink}
-                  to={localizedPath("/submissions")}
-                  aria-current={submissionsCurrent ? "page" : undefined}
-                >
-                  {t("My submissions")}
-                </Link>
-                <Link
-                  className={styles.accountLink}
-                  to={localizedPath("/profile/organizations")}
-                  aria-current={accountOrganizationsCurrent ? "page" : undefined}
-                >
-                  {t("My organizations")}
-                </Link>
-                {user.role === "admin" && (
+              </button>
+              {accountMenuOpen ? (
+                <div className={styles.accountMenu} ref={accountMenuRef}>
+                  <div className={styles.accountIdentity}>
+                    <strong>{user.name}</strong>
+                    <span className={styles.accountEmail}>{user.email}</span>
+                  </div>
                   <Link
                     className={styles.accountLink}
-                    to={localizedPath("/admin/users")}
-                    aria-current={adminUsersCurrent ? "page" : undefined}
+                    to={localizedPath("/profile")}
+                    aria-current={profileCurrent ? "page" : undefined}
+                    onClick={closeAccountMenu}
                   >
-                    {t("User administration")}
+                    {t("View profile")}
                   </Link>
-                )}
-                {pendingReviewCount !== null && (
                   <Link
-                    className={`${styles.accountLink} ${styles.menuLinkWithPill}`}
-                    to={localizedPath("/review")}
-                    aria-current={reviewCurrent ? "page" : undefined}
+                    className={styles.accountLink}
+                    to={localizedPath("/submissions")}
+                    aria-current={submissionsCurrent ? "page" : undefined}
+                    onClick={closeAccountMenu}
                   >
-                    {t("Review queue")}
-                    {pendingReviewCount > 0 && (
-                      <span className={styles.reviewPill}>{pendingReviewCount}</span>
-                    )}
+                    {t("My submissions")}
                   </Link>
-                )}
-                {pendingOwnershipClaimCount !== null && (
                   <Link
-                    className={`${styles.accountLink} ${styles.menuLinkWithPill}`}
-                    to={localizedPath("/review/ownership")}
-                    aria-current={ownershipReviewCurrent ? "page" : undefined}
+                    className={styles.accountLink}
+                    to={localizedPath("/profile/organizations")}
+                    aria-current={accountOrganizationsCurrent ? "page" : undefined}
+                    onClick={closeAccountMenu}
                   >
-                    {t("Ownership claims")}
-                    {pendingOwnershipClaimCount > 0 && (
-                      <span className={styles.reviewPill}>{pendingOwnershipClaimCount}</span>
-                    )}
+                    {t("My organizations")}
                   </Link>
-                )}
-                <Form action="/logout" method="post">
-                  <button className={styles.signOut} type="submit">
-                    {t("Sign out")}
-                  </button>
-                </Form>
-              </div>
-            </details>
+                  {user.role === "admin" && (
+                    <Link
+                      className={styles.accountLink}
+                      to={localizedPath("/admin/users")}
+                      aria-current={adminUsersCurrent ? "page" : undefined}
+                      onClick={closeAccountMenu}
+                    >
+                      {t("User administration")}
+                    </Link>
+                  )}
+                  {pendingReviewCount !== null && (
+                    <Link
+                      className={`${styles.accountLink} ${styles.menuLinkWithPill}`}
+                      to={localizedPath("/review")}
+                      aria-current={reviewCurrent ? "page" : undefined}
+                      onClick={closeAccountMenu}
+                    >
+                      {t("Review queue")}
+                      {pendingReviewCount > 0 && (
+                        <span className={styles.reviewPill}>{pendingReviewCount}</span>
+                      )}
+                    </Link>
+                  )}
+                  {pendingOwnershipClaimCount !== null && (
+                    <Link
+                      className={`${styles.accountLink} ${styles.menuLinkWithPill}`}
+                      to={localizedPath("/review/ownership")}
+                      aria-current={ownershipReviewCurrent ? "page" : undefined}
+                      onClick={closeAccountMenu}
+                    >
+                      {t("Ownership claims")}
+                      {pendingOwnershipClaimCount > 0 && (
+                        <span className={styles.reviewPill}>{pendingOwnershipClaimCount}</span>
+                      )}
+                    </Link>
+                  )}
+                  <Form action="/logout" method="post">
+                    <button className={styles.signOut} type="submit">
+                      {t("Sign out")}
+                    </button>
+                  </Form>
+                </div>
+              ) : null}
+            </div>
           ) : (
             <Link className={styles.signIn} to={loginPath}>
               {t("Sign in")}

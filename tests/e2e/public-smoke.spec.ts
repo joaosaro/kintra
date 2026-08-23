@@ -59,6 +59,11 @@ test.describe("public localized pages", () => {
       await expect(page.getByRole("complementary", { name: "Organization results" })).toBeVisible();
       await expect(page.getByText(/\d+ results?/)).toBeVisible();
 
+      await page.getByRole("button", { name: /Category/ }).click();
+      await expect(page.getByRole("listbox")).toBeVisible();
+      await page.mouse.click(16, 16);
+      await expect(page.getByRole("listbox")).toBeHidden();
+
       const searchbox = page.getByRole("searchbox", { name: "Search organizations" });
       await searchbox.fill("unlikely-public-smoke-search-result");
       await expect(searchbox).toHaveValue("unlikely-public-smoke-search-result");

@@ -3,6 +3,10 @@ import { data } from "react-router";
 import { OrganizationProfile } from "~/features/organizations/components/organization-profile";
 import { isCurator } from "~/lib/auth/require-curator.server";
 import { normalizeLocale, translate } from "~/lib/i18n";
+import {
+  getMemberAffiliation,
+  getPublicMemberAffiliationStats,
+} from "~/lib/member-affiliations/member-affiliations.server";
 import { getOrganizationBySlug } from "~/lib/organizations/organizations";
 import { handleOrganizationProfileAction } from "~/lib/organizations/profile-actions.server";
 import { isOrganizationSaved } from "~/lib/saved/saved.server";
@@ -30,7 +34,18 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     user && organization.organizationType !== "umbrella_organization"
       ? await isOrganizationSaved(supabase, user.id, organization.id)
       : false;
+  const memberAffiliation =
+    user && organization.organizationType !== "umbrella_organization"
+      ? await getMemberAffiliation(supabase, user.id, organization.id)
+      : null;
   const isOwner = user?.id === organization.ownerUserId;
+  const canSeeAllAffiliations = user !== null && (curatorAccess || isOwner);
+  const publicAffiliationStats =
+    user && organization.organizationType !== "umbrella_organization"
+      ? await getPublicMemberAffiliationStats(supabase, organization.id, {
+          includePrivate: canSeeAllAffiliations,
+        })
+      : { members: [], relationships: [], total: 0 };
   const locationEdit =
     user && (curatorAccess || isOwner)
       ? await getApprovedOrganizationBySlug(supabase, params.slug)
@@ -40,11 +55,14 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     {
       isCurator: curatorAccess,
       isSaved: savedState,
+      canSeeAllAffiliations,
       isAuthenticated: user !== null,
       isOwner,
       locationEdit,
       locale,
+      memberAffiliation,
       organization,
+      publicAffiliationStats,
     },
     { headers },
   );
@@ -70,6 +88,10 @@ export async function action({ params, request }: Route.ActionArgs) {
 
   if (result.kind === "saved") {
     return data({ isSaved: result.isSaved }, { headers });
+  }
+
+  if (result.kind === "affiliation") {
+    return data({ affiliation: result.affiliation }, { headers });
   }
 
   if (result.kind === "updated") {
@@ -108,11 +130,14 @@ export default function OrganizationRoute({ loaderData }: Route.ComponentProps) 
   return (
     <OrganizationProfile
       isAuthenticated={loaderData.isAuthenticated}
+      canSeeAllAffiliations={loaderData.canSeeAllAffiliations}
       isCurator={loaderData.isCurator}
       isOwner={loaderData.isOwner}
       isSaved={loaderData.isSaved}
       locationEdit={loaderData.locationEdit}
+      memberAffiliation={loaderData.memberAffiliation}
       organization={loaderData.organization}
+      publicAffiliationStats={loaderData.publicAffiliationStats}
     />
   );
 }

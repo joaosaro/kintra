@@ -144,9 +144,12 @@ export const accountSummary = style({
   display: "flex",
   alignItems: "center",
   gap: 9,
+  padding: 0,
+  border: 0,
+  background: "transparent",
+  color: "inherit",
+  font: "inherit",
   cursor: "pointer",
-  listStyle: "none",
-  selectors: { "&::-webkit-details-marker": { display: "none" } },
 });
 
 export const avatarImage = style({
