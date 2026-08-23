@@ -20,12 +20,17 @@ export function OrganizationContactFields({
         <TextInput name="contactEmail" type="email" defaultValue={values.contactEmail} />
       </Field>
       <Field label={t("Website")} hint={t("Optional")} error={errors.websiteUrl}>
-        <TextInput name="websiteUrl" type="url" placeholder="https://" defaultValue={values.websiteUrl} />
+        <TextInput
+          name="websiteUrl"
+          type="url"
+          placeholder="https://"
+          defaultValue={values.websiteUrl}
+        />
       </Field>
       {showSubmissionContext ? (
         <>
           <Field
-            label={t("Your relationship to this group or initiative")}
+            label={t("Your relationship to this community or initiative")}
             hint={t("Optional")}
             error={errors.submitterRelationship}
           >

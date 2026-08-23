@@ -19,7 +19,7 @@ export function SubmissionsList({ submissions }: { submissions: SubmissionRecord
 
   return (
     <div className={styles.page}>
-      <SiteHeader mode="profile" />
+      <SiteHeader />
       <main className={styles.main}>
         <header className={styles.header}>
           <div>
@@ -27,16 +27,14 @@ export function SubmissionsList({ submissions }: { submissions: SubmissionRecord
             <h1>{t("My submissions")}</h1>
           </div>
           <Link className={styles.primary} to={localizedPath("/submissions/new")}>
-            {t("Add a community group or initiative")}
+            {t("Add a community or initiative")}
           </Link>
         </header>
 
         {submissions.length === 0 ? (
           <div className={styles.empty}>
             <h2>{t("No submissions yet")}</h2>
-            <p>
-              {t("Share a community group or initiative that should be considered for Kintrae.")}
-            </p>
+            <p>{t("Share a community or initiative that should be considered for Kintrae.")}</p>
           </div>
         ) : (
           <div className={styles.list}>

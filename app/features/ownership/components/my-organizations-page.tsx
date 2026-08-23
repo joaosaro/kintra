@@ -20,7 +20,7 @@ export function MyOrganizationsPage({
 
   return (
     <div className={styles.page}>
-      <SiteHeader mode="profile" />
+      <SiteHeader />
       <main className={styles.main}>
         <header className={styles.header}>
           <p className={styles.eyebrow}>{t("Your account")}</p>

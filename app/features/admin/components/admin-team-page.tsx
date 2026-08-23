@@ -61,7 +61,7 @@ export function AdminTeamPage({ feedback, joinRequests, locale }: AdminTeamPageP
 
   return (
     <div className={styles.page}>
-      <SiteHeader mode="profile" />
+      <SiteHeader />
       <main className={styles.main}>
         <header className={styles.intro}>
           <p className={styles.eyebrow}>{t("Administration")}</p>

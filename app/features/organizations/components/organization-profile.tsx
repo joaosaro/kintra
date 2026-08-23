@@ -49,7 +49,7 @@ export function OrganizationProfile({
 
   return (
     <main className={styles.page}>
-      <SiteHeader mode="profile" />
+      <SiteHeader />
       <div className={styles.main}>
         <div className={styles.topBar}>
           <Link className={styles.back} to={localizedPath("/")}>

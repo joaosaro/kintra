@@ -289,7 +289,7 @@ export function DiscoveryShell({
 
   return (
     <main className={styles.page}>
-      <SiteHeader mode="discovery" locationFilter={locationFilter} />
+      <SiteHeader />
       <div className={styles.shell}>
         <div className={getPaneClassName(view === "map")}>
           <ResultsPanel

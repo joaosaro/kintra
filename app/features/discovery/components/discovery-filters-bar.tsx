@@ -56,7 +56,7 @@ export function DiscoveryFiltersBar({
           aria-label={t("Search organizations")}
           placeholder={
             isInitiativeMode
-              ? t("Search by topic, group, activity, or area")
+              ? t("Search by topic, community, activity, or area")
               : t("Search by name, neighborhood, or topic")
           }
           value={query}

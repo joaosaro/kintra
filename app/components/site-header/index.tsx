@@ -7,20 +7,12 @@ import { useDismissablePopover } from "~/components/ui/popover/use-dismissable-p
 import { UserAvatar } from "~/components/ui/user-avatar";
 import { localeLabels, localizePath, unlocalizePath } from "~/lib/i18n";
 import { useLocale, useLocalizedPath } from "~/lib/i18n-react";
-import { getLocationLabel } from "~/lib/organizations/location-labels";
 
 import * as styles from "./site-header.css";
 
 import type { AuthUser } from "~/lib/auth/user";
-import type { LocationFilter } from "~/lib/organizations/types";
 
-export function SiteHeader({
-  mode,
-  locationFilter,
-}: {
-  mode: "discovery" | "profile";
-  locationFilter?: LocationFilter;
-}) {
+export function SiteHeader() {
   const { t } = useTranslation();
   const locale = useLocale();
   const localizedPath = useLocalizedPath();
@@ -68,16 +60,6 @@ export function SiteHeader({
 
     return `/locale/${nextLocale}?next=${encodeURIComponent(next)}`;
   };
-  const discoveryTagline = locationFilter
-    ? locationFilter.type === "neighborhood"
-      ? t("Local communities and initiatives near {{location}}.", {
-          location: getLocationLabel(locationFilter, t),
-        })
-      : t("Local communities and initiatives in {{location}}.", {
-          location: getLocationLabel(locationFilter, t),
-        })
-    : t("Local communities and initiatives.");
-
   useEffect(() => {
     if (!menuOpen) {
       return;
@@ -113,9 +95,6 @@ export function SiteHeader({
           <Link className={styles.logo} to={localizedPath("/")} aria-label={t("Kintrae home")}>
             <img src="/logo.svg" alt="Kintrae" className={styles.logoImage} />
           </Link>
-          <p className={styles.tagline}>
-            {mode === "discovery" ? discoveryTagline : t("Explore Lisbon's social fabric.")}
-          </p>
         </div>
 
         <nav className={styles.desktopNav} aria-label={t("Main navigation")}>
@@ -146,7 +125,7 @@ export function SiteHeader({
             to={submissionPath}
             aria-current={contributeCurrent ? "page" : undefined}
           >
-            {t("Add a group")}
+            {t("Add a community")}
           </Link>
           {user ? (
             <div className={styles.account}>
@@ -339,7 +318,7 @@ export function SiteHeader({
                 aria-current={contributeCurrent ? "page" : undefined}
                 onClick={closeMenu}
               >
-                {t("Add a group")}
+                {t("Add a community")}
               </Link>
             </nav>
 

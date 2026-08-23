@@ -88,7 +88,7 @@ export function OrganizationEditForm({
 
   return (
     <div className={styles.page}>
-      <SiteHeader mode="profile" />
+      <SiteHeader />
       <main className={styles.main}>
         <header className={styles.header}>
           <div className={styles.headerMeta}>
@@ -163,7 +163,7 @@ export function OrganizationEditForm({
 
           {/* Basic info */}
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>{t("About the group")}</h2>
+            <h2 className={styles.sectionTitle}>{t("About the community")}</h2>
             <div className={styles.fields}>
               <div className={styles.identityRow}>
                 <Field label={t("Organization name")} error={errors.name} required>
