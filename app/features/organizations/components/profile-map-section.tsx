@@ -3,6 +3,11 @@ import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/icons";
 import { DiscoveryMap } from "~/features/discovery/components/discovery-map";
+import {
+  getInitiativeBoundaryRequest,
+  getInitiativeAreaScopeLabel,
+} from "~/lib/organizations/initiative-areas";
+import { useInitiativeBoundary } from "~/features/discovery/hooks/use-initiative-boundary";
 
 import * as styles from "./organization-profile.css";
 
@@ -21,6 +26,10 @@ export function ProfileMapSection({
     [isUmbrella, organization],
   );
   const firstMappableOrganization = mapOrganizations.find((item) => item.location) ?? null;
+  const initiativeBoundaryRequest = isInitiative ? getInitiativeBoundaryRequest(organization) : null;
+  const initiativeBoundary = useInitiativeBoundary({
+    queries: initiativeBoundaryRequest?.queries ?? [],
+  });
 
   return (
     <section className={styles.section} id="map">
@@ -71,11 +80,15 @@ export function ProfileMapSection({
             <h3>{t("Area of activity")}</h3>
             <p>
               {t(
-                "This initiative is not primarily discovered as a place to visit. Use its area, topic, and participation details to decide whether it is relevant.",
+                "This initiative is discovered by coverage and participation path rather than a single street address.",
               )}
             </p>
           </div>
           <dl>
+            <div>
+              <dt>{t("Scope")}</dt>
+              <dd>{getInitiativeAreaScopeLabel(organization, t)}</dd>
+            </div>
             <div>
               <dt>{t("Area")}</dt>
               <dd>{areaLabel}</dd>
@@ -94,6 +107,24 @@ export function ProfileMapSection({
               </div>
             ) : null}
           </dl>
+          {initiativeBoundaryRequest ? (
+            <div className={styles.initiativeAreaMapSection}>
+              <DiscoveryMap
+                compact
+                initiativeBoundary={initiativeBoundary}
+                initiativeReferencePoints={
+                  initiativeBoundaryRequest ? [initiativeBoundaryRequest.referencePoint] : []
+                }
+                organizations={[]}
+                selectedOrganization={null}
+                focus={{ type: "none" }}
+                onSelect={() => undefined}
+                mapCenter={initiativeBoundaryRequest.mapCenter}
+                mapZoom={initiativeBoundaryRequest.mapZoom}
+                autoFitBounds={false}
+              />
+            </div>
+          ) : null}
         </div>
       ) : (
         <>

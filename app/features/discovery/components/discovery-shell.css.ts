@@ -110,6 +110,7 @@ export const initiativeGrid = style({
   display: "grid",
   gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
   gap: 14,
+  marginTop: 14,
   "@media": {
     "screen and (max-width: 720px)": {
       gridTemplateColumns: "1fr",
@@ -173,6 +174,74 @@ export const featuredInitiative = style({
   borderRadius: 8,
   background: vars.color.white,
   boxShadow: "0 18px 42px rgba(45, 38, 24, .08)",
+});
+
+export const initiativeMapCard = style({
+  display: "grid",
+  gap: 14,
+  marginTop: 10,
+  padding: 18,
+  border: `1px solid ${vars.color.lineStrong}`,
+  borderRadius: 12,
+  background: "rgba(255,255,255,.82)",
+  boxShadow: "0 18px 42px rgba(45, 38, 24, .08)",
+});
+
+export const initiativeMapHeader = style({
+  display: "flex",
+  alignItems: "flex-end",
+  justifyContent: "space-between",
+  gap: 16,
+  "@media": {
+    "screen and (max-width: 720px)": {
+      flexDirection: "column",
+      alignItems: "stretch",
+    },
+  },
+});
+
+globalStyle(`${initiativeMapHeader} h3`, {
+  margin: "4px 0 0",
+  color: vars.color.ink,
+  fontSize: 24,
+  lineHeight: 1.1,
+});
+
+export const initiativeMapMeta = style({
+  display: "grid",
+  gap: 4,
+  minWidth: "fit-content",
+  padding: "12px 14px",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 10,
+  background: vars.color.paper,
+});
+
+globalStyle(`${initiativeMapMeta} span`, {
+  color: vars.color.muted,
+  fontSize: 12,
+  fontWeight: 750,
+  letterSpacing: ".03em",
+  textTransform: "uppercase",
+});
+
+globalStyle(`${initiativeMapMeta} strong`, {
+  color: vars.color.ink,
+  fontSize: 14,
+  lineHeight: 1.35,
+});
+
+export const initiativeMapFrame = style({
+  height: 320,
+  overflow: "hidden",
+  borderRadius: 12,
+  border: `1px solid ${vars.color.line}`,
+  background: vars.color.white,
+  "@media": {
+    "screen and (max-width: 900px)": {
+      height: 280,
+    },
+  },
 });
 
 export const featuredEyebrow = style({

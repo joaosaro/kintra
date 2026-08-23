@@ -2,11 +2,19 @@ import { useEffect, useRef, useState } from "react";
 
 import { getCategory } from "~/lib/organizations/fixtures";
 
+import type { BoundaryFeatureCollection } from "./use-initiative-boundary";
 import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
 import type { DiscoveryMapFocus } from "~/lib/discovery/types";
+import type { InitiativeReferencePoint } from "~/lib/organizations/initiative-areas";
 import type { OrganizationSummary } from "~/lib/organizations/types";
 
 const OPENFREEMAP_STYLE = "https://tiles.openfreemap.org/styles/liberty";
+const INITIATIVE_BOUNDARY_SOURCE_ID = "initiative-boundary";
+const INITIATIVE_BOUNDARY_FILL_LAYER_ID = "initiative-boundary-fill";
+const INITIATIVE_BOUNDARY_LINE_LAYER_ID = "initiative-boundary-line";
+const INITIATIVE_REFERENCE_POINTS_SOURCE_ID = "initiative-reference-points";
+const INITIATIVE_REFERENCE_POINT_HALO_LAYER_ID = "initiative-reference-point-halo";
+const INITIATIVE_REFERENCE_POINT_CORE_LAYER_ID = "initiative-reference-point-core";
 const ORGANIZATIONS_SOURCE_ID = "organizations";
 const CLUSTER_LAYER_ID = "organization-clusters";
 const CLUSTER_COUNT_LAYER_ID = "organization-cluster-count";
@@ -36,6 +44,27 @@ type PointFeature = {
 type OrganizationFeatureCollection = {
   type: "FeatureCollection";
   features: PointFeature[];
+};
+
+type ReferencePointFeature = {
+  type: "Feature";
+  geometry: {
+    type: "Point";
+    coordinates: [number, number];
+  };
+  properties: {
+    haloColor: string;
+    haloOpacity: number;
+    haloSize: number;
+    coreColor: string;
+    coreOpacity: number;
+    coreSize: number;
+  };
+};
+
+type ReferencePointFeatureCollection = {
+  type: "FeatureCollection";
+  features: ReferencePointFeature[];
 };
 
 type MapViewport = {
@@ -165,6 +194,29 @@ function organizationsToFeatureCollection(
   };
 }
 
+function referencePointsToFeatureCollection(
+  referencePoints: InitiativeReferencePoint[],
+): ReferencePointFeatureCollection {
+  return {
+    type: "FeatureCollection",
+    features: referencePoints.map((point) => ({
+      type: "Feature",
+      geometry: {
+        type: "Point",
+        coordinates: point.coordinates,
+      },
+      properties: {
+        haloColor: "#5a9a52",
+        haloOpacity: 0.22,
+        haloSize: point.certainty === "approximate" ? 22 : 10,
+        coreColor: "#3e7c38",
+        coreOpacity: 0.46,
+        coreSize: point.certainty === "approximate" ? 6.5 : 7,
+      },
+    })),
+  };
+}
+
 function addOrganizationLayers(map: MapLibreMap, data: OrganizationFeatureCollection) {
   map.addSource(ORGANIZATIONS_SOURCE_ID, {
     type: "geojson",
@@ -218,6 +270,72 @@ function addOrganizationLayers(map: MapLibreMap, data: OrganizationFeatureCollec
   });
 }
 
+function addInitiativeBoundaryLayers(
+  map: MapLibreMap,
+  boundary: BoundaryFeatureCollection | null,
+  referencePoints: ReferencePointFeatureCollection,
+) {
+  map.addSource(INITIATIVE_BOUNDARY_SOURCE_ID, {
+    type: "geojson",
+    data:
+      boundary ??
+      ({
+        type: "FeatureCollection",
+        features: [],
+      } as BoundaryFeatureCollection),
+  });
+
+  map.addLayer({
+    id: INITIATIVE_BOUNDARY_FILL_LAYER_ID,
+    type: "fill",
+    source: INITIATIVE_BOUNDARY_SOURCE_ID,
+    paint: {
+      "fill-color": "#d6ecce",
+      "fill-opacity": 0.18,
+    },
+  });
+
+  map.addLayer({
+    id: INITIATIVE_BOUNDARY_LINE_LAYER_ID,
+    type: "line",
+    source: INITIATIVE_BOUNDARY_SOURCE_ID,
+    paint: {
+      "line-color": "#7ea56e",
+      "line-opacity": 0.5,
+      "line-width": 2,
+    },
+  });
+
+  map.addSource(INITIATIVE_REFERENCE_POINTS_SOURCE_ID, {
+    type: "geojson",
+    data: referencePoints,
+  });
+
+  map.addLayer({
+    id: INITIATIVE_REFERENCE_POINT_HALO_LAYER_ID,
+    type: "circle",
+    source: INITIATIVE_REFERENCE_POINTS_SOURCE_ID,
+    paint: {
+      "circle-color": ["get", "haloColor"],
+      "circle-opacity": ["get", "haloOpacity"],
+      "circle-radius": ["get", "haloSize"],
+      "circle-blur": 0.95,
+    },
+  });
+
+  map.addLayer({
+    id: INITIATIVE_REFERENCE_POINT_CORE_LAYER_ID,
+    type: "circle",
+    source: INITIATIVE_REFERENCE_POINTS_SOURCE_ID,
+    paint: {
+      "circle-color": ["get", "coreColor"],
+      "circle-opacity": ["get", "coreOpacity"],
+      "circle-radius": ["get", "coreSize"],
+      "circle-blur": 0.55,
+    },
+  });
+}
+
 function getOrganizationsSource(map: MapLibreMap): GeoJSONSource | null {
   const source = map.getSource(ORGANIZATIONS_SOURCE_ID);
 
@@ -228,7 +346,29 @@ function getOrganizationsSource(map: MapLibreMap): GeoJSONSource | null {
   return source as GeoJSONSource;
 }
 
+function getInitiativeBoundarySource(map: MapLibreMap): GeoJSONSource | null {
+  const source = map.getSource(INITIATIVE_BOUNDARY_SOURCE_ID);
+
+  if (!source) {
+    return null;
+  }
+
+  return source as GeoJSONSource;
+}
+
+function getInitiativeReferencePointsSource(map: MapLibreMap): GeoJSONSource | null {
+  const source = map.getSource(INITIATIVE_REFERENCE_POINTS_SOURCE_ID);
+
+  if (!source) {
+    return null;
+  }
+
+  return source as GeoJSONSource;
+}
+
 export function useMapLibreMap({
+  initiativeBoundary = null,
+  initiativeReferencePoints = [],
   organizations,
   focus,
   onSelect,
@@ -237,6 +377,8 @@ export function useMapLibreMap({
   mapZoom,
   autoFitBounds = true,
 }: {
+  initiativeBoundary?: BoundaryFeatureCollection | null;
+  initiativeReferencePoints?: InitiativeReferencePoint[];
   organizations: OrganizationSummary[];
   focus: DiscoveryMapFocus;
   onSelect: (slug: string) => void;
@@ -297,6 +439,11 @@ export function useMapLibreMap({
 
         map.once("load", () => {
           loaded = true;
+          addInitiativeBoundaryLayers(
+            map,
+            initiativeBoundary,
+            referencePointsToFeatureCollection(initiativeReferencePoints),
+          );
           addOrganizationLayers(
             map,
             organizationsToFeatureCollection(initialOrganizationsRef.current, { type: "none" }),
@@ -315,17 +462,19 @@ export function useMapLibreMap({
               return;
             }
 
-            void source.getClusterExpansionZoom(clusterFeature.properties.cluster_id).then((zoomLevel) => {
-              if (!mapRef.current) {
-                return;
-              }
+            void source
+              .getClusterExpansionZoom(clusterFeature.properties.cluster_id)
+              .then((zoomLevel) => {
+                if (!mapRef.current) {
+                  return;
+                }
 
-              map.easeTo({
-                center: clusterFeature.geometry.coordinates as [number, number],
-                zoom: zoomLevel,
-                duration: 500,
+                map.easeTo({
+                  center: clusterFeature.geometry.coordinates as [number, number],
+                  zoom: zoomLevel,
+                  duration: 500,
+                });
               });
-            });
           });
 
           map.on("click", POINT_LAYER_ID, (event) => {
@@ -387,6 +536,23 @@ export function useMapLibreMap({
       organizationsToFeatureCollection(organizations, focus),
     );
   }, [focus, isReady, organizations]);
+
+  useEffect(() => {
+    if (!isReady || !mapRef.current) {
+      return;
+    }
+
+    getInitiativeBoundarySource(mapRef.current)?.setData(
+      initiativeBoundary ??
+        ({
+          type: "FeatureCollection",
+          features: [],
+        } as BoundaryFeatureCollection),
+    );
+    getInitiativeReferencePointsSource(mapRef.current)?.setData(
+      referencePointsToFeatureCollection(initiativeReferencePoints),
+    );
+  }, [initiativeBoundary, initiativeReferencePoints, isReady]);
 
   useEffect(() => {
     if (!isReady) {

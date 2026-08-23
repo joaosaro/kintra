@@ -1310,6 +1310,20 @@ export const areaPanel = style({
   },
 });
 
+export const initiativeAreaMapSection = style({
+  gridColumn: "1 / -1",
+  height: 320,
+  overflow: "hidden",
+  borderRadius: 12,
+  border: `1px solid ${vars.color.line}`,
+  background: vars.color.white,
+  "@media": {
+    "screen and (max-width: 760px)": {
+      height: 280,
+    },
+  },
+});
+
 export const areaIcon = style({
   display: "inline-grid",
   width: 38,
