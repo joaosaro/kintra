@@ -565,7 +565,6 @@ const pt = {
   "+{{count}} more": "+{{count}} mais",
   "Who else is here?": "Quem mais está aqui?",
   "Want to be seen here too?": "Também queres aparecer aqui?",
-  "Want to add your name?": "Queres juntar o teu nome?",
   "Sign in to add your connection": "Inicia sessão para adicionar a tua ligação",
   "A small public nod, not official proof or management access.":
     "Um pequeno sinal público, não uma prova oficial nem acesso de gestão.",
@@ -653,8 +652,12 @@ const pt = {
   "Manage organization": "Gerir organização",
   "Organization actions": "Ações da organização",
   Actions: "Ações",
+  "Challenge ownership": "Contestar propriedade",
+  "Challenge ownership of {{name}}": "Contestar propriedade de {{name}}",
   "Take ownership": "Reivindicar propriedade",
   "Edit organization": "Editar organização",
+  "If this ownership looks wrong, use Actions to ask Kintrae to review it.":
+    "Se esta propriedade parecer incorreta, usa Ações para pedir revisão à Kintrae.",
   "Managed by Kintrae. Claim this organization.":
     "Gerida pela Kintrae. Reivindica esta organização.",
   "Managed by Kintrae. Sign in to claim this organization.":
@@ -686,6 +689,11 @@ const pt = {
   "Staff member": "Membro da equipa",
   "Stop managing": "Deixar de gerir",
   "Submit claim": "Submeter pedido",
+  "Submit challenge": "Submeter contestação",
+  "Sign in if this ownership looks wrong and you need Kintrae to review it.":
+    "Inicia sessão se esta propriedade parecer incorreta e precisares que a Kintrae a reveja.",
+  "Tell Kintrae why the current ownership should be reviewed. A curator will check your request before any access changes.":
+    "Explica à Kintrae porque a propriedade atual deve ser revista. Um curador irá verificar o pedido antes de qualquer alteração de acesso.",
   "Tell Kintrae how you represent this organization. A curator will review your request before ownership is granted.":
     "Explica como representas esta organização. Um curador irá rever o pedido antes de atribuir a propriedade.",
   "This claim could not be submitted. You may already have an open claim.":

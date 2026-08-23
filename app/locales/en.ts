@@ -556,7 +556,6 @@ const en = {
   "+{{count}} more": "+{{count}} more",
   "Who else is here?": "Who else is here?",
   "Want to be seen here too?": "Want to be seen here too?",
-  "Want to add your name?": "Want to add your name?",
   "Sign in to add your connection": "Sign in to add your connection",
   "A small public nod, not official proof or management access.":
     "A small public nod, not official proof or management access.",
@@ -644,8 +643,12 @@ const en = {
   "Manage organization": "Manage organization",
   "Organization actions": "Organization actions",
   Actions: "Actions",
+  "Challenge ownership": "Challenge ownership",
+  "Challenge ownership of {{name}}": "Challenge ownership of {{name}}",
   "Take ownership": "Take ownership",
   "Edit organization": "Edit organization",
+  "If this ownership looks wrong, use Actions to ask Kintrae to review it.":
+    "If this ownership looks wrong, use Actions to ask Kintrae to review it.",
   "Managed by Kintrae. Claim this organization.": "Managed by Kintrae. Claim this organization.",
   "Managed by Kintrae. Sign in to claim this organization.":
     "Managed by Kintrae. Sign in to claim this organization.",
@@ -676,6 +679,11 @@ const en = {
   "Staff member": "Staff member",
   "Stop managing": "Stop managing",
   "Submit claim": "Submit claim",
+  "Submit challenge": "Submit challenge",
+  "Sign in if this ownership looks wrong and you need Kintrae to review it.":
+    "Sign in if this ownership looks wrong and you need Kintrae to review it.",
+  "Tell Kintrae why the current ownership should be reviewed. A curator will check your request before any access changes.":
+    "Tell Kintrae why the current ownership should be reviewed. A curator will check your request before any access changes.",
   "Tell Kintrae how you represent this organization. A curator will review your request before ownership is granted.":
     "Tell Kintrae how you represent this organization. A curator will review your request before ownership is granted.",
   "This claim could not be submitted. You may already have an open claim.":

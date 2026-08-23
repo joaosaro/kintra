@@ -121,7 +121,7 @@ export function PeopleConnectedPanel({
             : memberAffiliation
               ? t("Want to be seen here too?")
               : isAuthenticated
-                ? t("Want to add your name?")
+                ? t("Add your connection")
                 : t("Sign in to add your connection")}
         </p>
       </div>

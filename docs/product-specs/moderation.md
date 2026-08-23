@@ -30,11 +30,12 @@ self-publication.
 
 ## Ownership Claim Review Journey
 
-Curators also review organization representative claims. A claim contains the
-claimant's relationship, organization email, optional role title, and
-verification note. The curator can approve, reject, or request more information
-for the claim. Approval gives the claimant management access to that
-organization.
+Curators also review organization representative claims, including challenges to
+an already-owned profile. A claim contains the claimant's relationship,
+organization email, optional role title, and verification note. The curator can
+approve, reject, or request more information for the claim. Approval gives the
+claimant management access to that organization and may replace the previous
+owner when the claim challenged existing ownership.
 
 ## Media Behavior
 

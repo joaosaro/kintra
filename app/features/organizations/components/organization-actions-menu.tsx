@@ -25,6 +25,8 @@ export function OrganizationActionsMenu({
   const localizedPath = useLocalizedPath();
   const canEditProfile = isCurator || isOwner;
   const canClaim = !organization.ownerUserId && !organization.isUmbrella;
+  const canChallengeOwnership =
+    Boolean(organization.ownerUserId) && !isOwner && !organization.isUmbrella;
 
   if (!isAuthenticated) {
     return null;
@@ -40,6 +42,11 @@ export function OrganizationActionsMenu({
         {canClaim ? (
           <Link to={localizedPath(`/organizations/${organization.slug}/claim`)}>
             {t("Take ownership")}
+          </Link>
+        ) : null}
+        {canChallengeOwnership ? (
+          <Link to={localizedPath(`/organizations/${organization.slug}/claim`)}>
+            {t("Challenge ownership")}
           </Link>
         ) : null}
         {canEditProfile ? (

@@ -28,6 +28,8 @@ export function ProfileActionsPanel({
   const optimisticSaved = pendingSaveIntent
     ? pendingSaveIntent === "save"
     : (saveFetcher.data?.isSaved ?? isSaved);
+  const canChallengeOwnership =
+    Boolean(organization.ownerUserId) && !isOwner && !organization.isUmbrella;
 
   return (
     <section className={styles.profileActionsPanel} aria-label={t("Profile sidebar")}>
@@ -70,6 +72,13 @@ export function ProfileActionsPanel({
         isOwner={isOwner}
         organization={organization}
       />
+      {canChallengeOwnership ? (
+        <p className={styles.ownershipChallengeNote}>
+          {isAuthenticated
+            ? t("If this ownership looks wrong, use Actions to ask Kintrae to review it.")
+            : t("Sign in if this ownership looks wrong and you need Kintrae to review it.")}
+        </p>
+      ) : null}
     </section>
   );
 }

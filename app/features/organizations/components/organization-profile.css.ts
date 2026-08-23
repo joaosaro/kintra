@@ -844,6 +844,13 @@ export const shareStatus = style({
   border: 0,
 });
 
+export const ownershipChallengeNote = style({
+  margin: 0,
+  color: vars.color.muted,
+  fontSize: 13,
+  lineHeight: 1.5,
+});
+
 export const primary = style({
   background: `${vars.color.ink} !important`,
   color: "white",
