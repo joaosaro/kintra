@@ -466,6 +466,7 @@ const pt = {
   to: "para",
   "User administration": "Admin de utilizadores",
   "User administration - Kintrae": "Administração de utilizadores - Kintrae",
+  "User administration sections": "Secções de administração de utilizadores",
   "User deleted successfully.": "Utilizador eliminado com sucesso.",
   "User deletion is unavailable until the service role key is configured.":
     "A eliminação de utilizadores não está disponível até que a chave service role esteja configurada.",

@@ -8,10 +8,11 @@ current MVP.
 ## Administrator Journey
 
 An administrator enters the user administration area from role-aware navigation.
-They search the user directory, filter by role, inspect the current role state,
-assign or remove member and curator roles, and delete user accounts that should
-no longer exist. They can also review role-change audit history to understand
-how access changed over time.
+They use the tabbed administration surface to search the user directory, filter
+by role, inspect the current role state, assign or remove member and curator
+roles, and delete user accounts that should no longer exist. They can switch to
+the audit tab to review role-change history and understand how access changed
+over time.
 
 ## Product Boundaries
 

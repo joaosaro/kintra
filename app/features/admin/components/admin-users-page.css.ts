@@ -1,4 +1,4 @@
-import { style } from "@vanilla-extract/css";
+import { globalStyle, style } from "@vanilla-extract/css";
 
 import { vars } from "~/styles/theme.css";
 
@@ -8,7 +8,7 @@ export const page = style({
 });
 
 export const main = style({
-  width: "min(100% - 36px, 1180px)",
+  width: "min(100% - 36px, 1360px)",
   margin: "0 auto",
   padding: "clamp(44px, 7vw, 88px) 0 88px",
 });
@@ -32,7 +32,7 @@ export const title = style({
   margin: 0,
   fontSize: "clamp(42px, 7vw, 72px)",
   fontWeight: 520,
-  letterSpacing: "-.055em",
+  letterSpacing: 0,
   lineHeight: 0.95,
 });
 
@@ -50,23 +50,24 @@ export const alerts = style({
   marginBottom: 22,
 });
 
-export const layout = style({
-  display: "grid",
-  gridTemplateColumns: "minmax(0, 1.6fr) minmax(300px, .8fr)",
-  gap: 26,
-  alignItems: "start",
-  "@media": {
-    "screen and (max-width: 960px)": {
-      gridTemplateColumns: "1fr",
-    },
-  },
-});
-
 export const card = style({
   border: `1px solid ${vars.color.line}`,
-  borderRadius: 24,
+  borderRadius: 8,
   background: vars.color.white,
   boxShadow: "0 18px 44px rgba(17, 24, 39, 0.06)",
+  overflow: "hidden",
+});
+
+export const tabs = style({
+  gap: 0,
+});
+
+globalStyle(`${tabs} > div:first-child`, {
+  margin: "18px 24px",
+});
+
+export const tabSection = style({
+  display: "grid",
 });
 
 export const cardHeader = style({
@@ -101,7 +102,7 @@ export const cardTitle = style({
   margin: 0,
   fontSize: 26,
   fontWeight: 600,
-  letterSpacing: "-.03em",
+  letterSpacing: 0,
 });
 
 export const cardDescription = style({
@@ -282,13 +283,9 @@ export const emptyState = style({
   fontSize: 15,
 });
 
-export const sidebar = style({
-  display: "grid",
-  gap: 18,
-});
-
 export const auditList = style({
   display: "grid",
+  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
 });
 
 export const auditItem = style({
