@@ -466,6 +466,335 @@ globalStyle(`${actions} a, ${actions} button`, {
 
 globalStyle(`${actions} svg`, { width: 18, height: 18 });
 
+export const profileActionsPanel = style({
+  display: "grid",
+  gap: 10,
+  padding: 14,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: "rgba(255,255,255,.72)",
+});
+
+export const profileActionGroup = style({
+  display: "grid",
+  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+  gap: 10,
+});
+
+globalStyle(`${profileActionGroup} form`, {
+  minWidth: 0,
+});
+
+globalStyle(`${profileActionGroup} a, ${profileActionGroup} button`, {
+  display: "inline-flex",
+  width: "100%",
+  minHeight: 44,
+  alignItems: "center",
+  justifyContent: "center",
+  gap: 8,
+  padding: "0 12px",
+  border: `1px solid ${vars.color.lineStrong}`,
+  borderRadius: 8,
+  background: "white",
+  color: vars.color.ink,
+  cursor: "pointer",
+  fontFamily: "inherit",
+  fontSize: 14,
+  fontWeight: 750,
+  lineHeight: 1,
+  textDecoration: "none",
+});
+
+globalStyle(`${profileActionGroup} svg`, {
+  width: 18,
+  height: 18,
+});
+
+globalStyle(`${profileActionsPanel} ${actionsMenu}`, {
+  width: "100%",
+});
+
+globalStyle(`${profileActionsPanel} ${actionsMenuTrigger}`, {
+  width: "100%",
+  minHeight: 42,
+  justifyContent: "center",
+});
+
+globalStyle(`${profileActionsPanel} ${actionsMenuPanel}`, {
+  right: 0,
+  left: "auto",
+  width: "100%",
+  minWidth: 0,
+});
+
+export const affiliationControl = style({
+  position: "relative",
+});
+
+globalStyle(`${actions} ${affiliationControl} summary`, {
+  display: "inline-flex",
+  minHeight: 48,
+  alignItems: "center",
+  justifyContent: "center",
+  gap: 8,
+  padding: "0 18px",
+  border: `1px solid ${vars.color.lineStrong}`,
+  borderRadius: 8,
+  background: "white",
+  fontWeight: 750,
+  cursor: "pointer",
+  listStyle: "none",
+});
+
+globalStyle(`${actions} ${affiliationControl} summary::-webkit-details-marker`, {
+  display: "none",
+});
+
+export const affiliationActive = style({
+  background: `${vars.color.positive} !important`,
+  borderColor: `${vars.color.positive} !important`,
+  color: "white",
+});
+
+export const affiliationPanel = style({
+  position: "absolute",
+  top: "calc(100% + 10px)",
+  left: 0,
+  zIndex: 20,
+  width: "min(440px, calc(100vw - 36px))",
+  padding: 18,
+  border: `1px solid ${vars.color.lineStrong}`,
+  borderRadius: 8,
+  background: "white",
+  boxShadow: "0 18px 44px rgba(23, 32, 23, .16)",
+  "@media": {
+    "screen and (max-width: 620px)": {
+      position: "static",
+      width: "100%",
+      marginTop: 10,
+      boxShadow: "none",
+    },
+  },
+});
+
+globalStyle(`${affiliationPanel} h2`, {
+  margin: "0 0 8px",
+  fontSize: 18,
+  lineHeight: 1.25,
+});
+
+globalStyle(`${affiliationPanel} p`, {
+  margin: "0 0 14px",
+  color: vars.color.muted,
+  fontSize: 13,
+  lineHeight: 1.45,
+});
+
+export const affiliationForm = style({
+  display: "grid",
+  gap: 12,
+});
+
+export const affiliationChoiceGroup = style({
+  display: "grid",
+  gap: 9,
+  minWidth: 0,
+  padding: 0,
+  margin: 0,
+  border: 0,
+});
+
+globalStyle(`${affiliationChoiceGroup} legend`, {
+  marginBottom: 9,
+  color: vars.color.muted,
+  fontSize: 12,
+  fontWeight: 750,
+  letterSpacing: ".08em",
+  textTransform: "uppercase",
+});
+
+export const affiliationChoiceGrid = style({
+  display: "grid",
+  gridTemplateColumns: "1fr",
+  gap: 8,
+});
+
+globalStyle(`${affiliationChoiceGrid} label`, {
+  position: "relative",
+  display: "flex",
+  minHeight: 36,
+  alignItems: "center",
+  justifyContent: "center",
+  padding: "0 10px",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 7,
+  background: vars.color.paper,
+  color: vars.color.ink,
+  cursor: "pointer",
+  fontSize: 13,
+  fontWeight: 750,
+});
+
+globalStyle(`${affiliationChoiceGrid} input`, {
+  position: "absolute",
+  opacity: 0,
+  pointerEvents: "none",
+});
+
+globalStyle(`${affiliationChoiceGrid} label:has(input:checked)`, {
+  borderColor: vars.color.positive,
+  background: vars.color.soft,
+  color: vars.color.positive,
+});
+
+export const visibilityChoiceGroup = style({
+  display: "grid",
+  gap: 8,
+  minWidth: 0,
+  padding: 0,
+  margin: 0,
+  border: 0,
+});
+
+globalStyle(`${visibilityChoiceGroup} legend`, {
+  marginBottom: 9,
+  color: vars.color.muted,
+  fontSize: 12,
+  fontWeight: 750,
+  letterSpacing: ".08em",
+  textTransform: "uppercase",
+});
+
+globalStyle(`${visibilityChoiceGroup} label`, {
+  display: "flex",
+  gap: 8,
+  alignItems: "flex-start",
+  padding: "9px 10px",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 7,
+  background: vars.color.paper,
+  color: vars.color.ink,
+  cursor: "pointer",
+});
+
+globalStyle(`${visibilityChoiceGroup} label:has(input:checked)`, {
+  borderColor: vars.color.positive,
+  background: vars.color.soft,
+});
+
+globalStyle(`${visibilityChoiceGroup} input`, {
+  marginTop: 3,
+  accentColor: vars.color.positive,
+});
+
+globalStyle(`${visibilityChoiceGroup} strong`, {
+  display: "block",
+  fontSize: 14,
+});
+
+globalStyle(`${visibilityChoiceGroup} small`, {
+  display: "block",
+  marginTop: 3,
+  color: vars.color.muted,
+  fontSize: 12,
+  lineHeight: 1.35,
+});
+
+export const affiliationFormActions = style({
+  display: "flex",
+});
+
+globalStyle(`${affiliationFormActions} button`, {
+  minHeight: 38,
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  padding: "0 16px",
+  border: `1px solid ${vars.color.positive}`,
+  borderRadius: 8,
+  background: vars.color.ink,
+  color: "white",
+  cursor: "pointer",
+  fontSize: 14,
+  fontWeight: 800,
+});
+
+export const affiliationRemoveForm = style({
+  marginTop: 0,
+});
+
+globalStyle(`${affiliationRemoveForm} button`, {
+  minHeight: 38,
+  padding: 0,
+  border: 0,
+  background: "transparent",
+  color: vars.color.muted,
+  cursor: "pointer",
+  fontSize: 13,
+  fontWeight: 750,
+  textDecoration: "underline",
+});
+
+export const connectionComposer = style({
+  display: "grid",
+  gap: 12,
+  marginTop: 0,
+  padding: 14,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: "rgba(255,255,255,.72)",
+});
+
+export const connectionComposerHeader = style({
+  display: "flex",
+  gap: 12,
+  alignItems: "center",
+  justifyContent: "space-between",
+  "@media": {
+    "screen and (max-width: 620px)": {
+      alignItems: "flex-start",
+      flexDirection: "column",
+    },
+  },
+});
+
+globalStyle(`${connectionComposerHeader} p`, {
+  margin: "0 0 5px",
+  color: vars.color.positive,
+  fontSize: 12,
+  fontWeight: 800,
+  letterSpacing: ".1em",
+  textTransform: "uppercase",
+});
+
+globalStyle(`${connectionComposerHeader} h2`, {
+  margin: 0,
+  fontSize: 18,
+  fontWeight: 750,
+  lineHeight: 1.2,
+});
+
+globalStyle(`${connectionComposerHeader} > span`, {
+  display: "inline-flex",
+  minHeight: 32,
+  alignItems: "center",
+  padding: "0 11px",
+  borderRadius: vars.radius.round,
+  background: vars.color.positive,
+  color: "white",
+  fontSize: 12,
+  fontWeight: 800,
+  textTransform: "uppercase",
+});
+
+export const connectionComposerIntro = style({
+  maxWidth: 640,
+  margin: 0,
+  color: vars.color.muted,
+  fontSize: 13,
+  lineHeight: 1.45,
+});
+
 export const shareStatus = style({
   position: "absolute",
   width: 1,
@@ -529,8 +858,8 @@ globalStyle(`${heroFallback} > span`, {
 
 export const profileContent = style({
   display: "grid",
-  gridTemplateColumns: "minmax(0, 1fr) 190px",
-  gap: 64,
+  gridTemplateColumns: "minmax(0, 1fr) 260px",
+  gap: 48,
   alignItems: "start",
   "@media": {
     "screen and (max-width: 900px)": {
@@ -544,33 +873,199 @@ export const profileContent = style({
 export const sections = style({
   minWidth: 0,
   gridColumn: 1,
-  gridRow: 1,
+  gridRow: 2,
   width: "100%",
+  "@media": {
+    "screen and (max-width: 900px)": {
+      order: 3,
+    },
+  },
+});
+
+export const profileRail = style({
+  position: "sticky",
+  top: 112,
+  gridColumn: 2,
+  gridRow: 2,
+  display: "grid",
+  gap: 14,
+  minWidth: 0,
+  "@media": {
+    "screen and (max-width: 900px)": {
+      position: "static",
+      order: 2,
+      width: "100%",
+      marginTop: 24,
+    },
+  },
+});
+
+export const connectedPanel = style({
+  display: "grid",
+  gap: 12,
+  margin: 0,
+  padding: 14,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: "rgba(255,255,255,.72)",
+});
+
+export const connectedLead = style({
+  display: "flex",
+  minWidth: 0,
+  gap: 12,
+  alignItems: "center",
+});
+
+export const connectedAvatars = style({
+  display: "flex",
+  flexShrink: 0,
+  paddingLeft: 8,
+});
+
+globalStyle(`${connectedAvatars} span`, {
+  display: "grid",
+  width: 30,
+  height: 30,
+  placeItems: "center",
+  marginLeft: -8,
+  border: `2px solid ${vars.color.paper}`,
+  borderRadius: vars.radius.round,
+  background: vars.color.positive,
+  color: "white",
+});
+
+globalStyle(`${connectedAvatars} span:nth-child(2n)`, {
+  background: vars.color.ink,
+});
+
+globalStyle(`${connectedAvatars} svg`, {
+  width: 13,
+  height: 13,
+});
+
+export const connectedKicker = style({
+  margin: "0 0 6px",
+  color: vars.color.positive,
+  fontSize: 12,
+  fontWeight: 800,
+  letterSpacing: ".1em",
+  textTransform: "uppercase",
+});
+
+globalStyle(`${connectedLead} h2`, {
+  margin: 0,
+  fontSize: 18,
+  fontWeight: 750,
+  lineHeight: 1.2,
+});
+
+export const connectedBody = style({
+  display: "grid",
+  gap: 10,
+});
+
+export const connectedChips = style({
+  display: "flex",
+  flexWrap: "wrap",
+  gap: 8,
+});
+
+globalStyle(`${connectedChips} span`, {
+  display: "inline-flex",
+  minHeight: 28,
+  alignItems: "center",
+  padding: "0 10px",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: vars.radius.round,
+  background: "white",
+  color: vars.color.ink,
+  fontSize: 12,
+  fontWeight: 750,
+});
+
+globalStyle(`${connectedBody} > p`, {
+  margin: 0,
+  color: vars.color.muted,
+  fontSize: 14,
+  lineHeight: 1.5,
+});
+
+export const connectedStatus = style({
+  fontWeight: "750 !important",
+  color: `${vars.color.positive} !important`,
+});
+
+export const connectedMembers = style({
+  display: "flex",
+  flexWrap: "wrap",
+  gap: 8,
+  alignItems: "center",
+});
+
+globalStyle(`${connectedMembers} > span`, {
+  display: "inline-grid",
+  gridTemplateColumns: "24px minmax(0, max-content)",
+  maxWidth: 190,
+  alignItems: "center",
+  gap: 7,
+  minHeight: 32,
+  padding: "3px 9px 3px 3px",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: vars.radius.round,
+  background: "white",
+  color: vars.color.ink,
+  fontSize: 12,
+  fontWeight: 750,
+});
+
+globalStyle(`${connectedMembers} strong`, {
+  display: "grid",
+  width: 24,
+  height: 24,
+  placeItems: "center",
+  borderRadius: vars.radius.round,
+  background: vars.color.ink,
+  color: "white",
+  fontSize: 10,
+  lineHeight: 1,
+});
+
+globalStyle(`${connectedMembers} small`, {
+  display: "inline-block",
+  marginLeft: 5,
+  color: vars.color.muted,
+  fontSize: 11,
+  fontWeight: 650,
+});
+
+globalStyle(`${connectedMembers} em`, {
+  color: vars.color.muted,
+  fontSize: 12,
+  fontStyle: "normal",
+  fontWeight: 750,
 });
 
 export const tabs = style({
   position: "sticky",
-  top: 112,
-  gridColumn: 2,
+  top: 80,
+  zIndex: 5,
+  gridColumn: "1 / -1",
   gridRow: 1,
-  display: "grid",
-  gap: 6,
-  marginTop: 32,
-  paddingLeft: 18,
-  borderLeft: `1px solid ${vars.color.line}`,
+  display: "flex",
+  gap: 24,
+  overflowX: "auto",
+  marginTop: 0,
+  padding: "14px 0 0",
+  borderBottom: `1px solid ${vars.color.line}`,
+  background: "rgba(255, 253, 250, .94)",
+  backdropFilter: "blur(12px)",
+  scrollbarWidth: "none",
   "@media": {
     "screen and (max-width: 900px)": {
-      position: "static",
-      order: -1,
       width: "100%",
-      display: "flex",
-      gap: 28,
-      overflowX: "auto",
-      marginTop: 0,
-      padding: "22px 0 14px",
-      borderLeft: 0,
-      borderBottom: `1px solid ${vars.color.line}`,
-      scrollbarWidth: "none",
+      gap: 20,
+      padding: "18px 0 0",
     },
   },
 });
@@ -580,87 +1075,53 @@ globalStyle(`${tabs} a`, {
   display: "flex",
   minHeight: 40,
   alignItems: "center",
-  padding: "8px 12px",
-  borderRadius: 8,
+  flex: "0 0 auto",
+  padding: "0 2px 12px",
+  borderRadius: 0,
   color: vars.color.muted,
   fontSize: 14,
   fontWeight: 650,
-  transition: "background 180ms ease, color 180ms ease, transform 180ms ease",
+  textDecoration: "none",
+  whiteSpace: "nowrap",
+  transition: "color 180ms ease",
 });
 
 globalStyle(`${tabs} a::before`, {
   content: "",
   position: "absolute",
-  top: "50%",
-  left: -19,
-  width: 3,
-  height: 22,
+  right: 0,
+  bottom: -1,
+  left: 0,
+  width: "100%",
+  height: 3,
   borderRadius: vars.radius.round,
   background: vars.color.positive,
   opacity: 0,
-  transform: "translateY(-50%) scaleY(.45)",
+  transform: "scaleX(.45)",
   transition: "opacity 180ms ease, transform 180ms ease",
 });
 
 globalStyle(`${tabs} a:hover`, {
-  background: vars.color.soft,
   color: vars.color.ink,
-  transform: "translateX(2px)",
 });
 
 globalStyle(`${tabs} a[aria-current="location"]`, {
-  background: vars.color.soft,
   color: vars.color.positive,
 });
 
 globalStyle(`${tabs} a[aria-current="location"]::before`, {
   opacity: 1,
-  transform: "translateY(-50%) scaleY(1)",
+  transform: "scaleX(1)",
 });
 
 globalStyle(`${tabs}::-webkit-scrollbar`, {
   display: "none",
 });
 
-globalStyle(`${tabs} a`, {
-  "@media": {
-    "screen and (max-width: 900px)": {
-      minHeight: "auto",
-      flex: "0 0 auto",
-      padding: "0 0 10px",
-      borderRadius: 0,
-      whiteSpace: "nowrap",
-      transform: "none",
-    },
-  },
-});
-
-globalStyle(`${tabs} a::before`, {
-  "@media": {
-    "screen and (max-width: 900px)": {
-      top: "auto",
-      right: 0,
-      bottom: -15,
-      left: 0,
-      width: "100%",
-      height: 3,
-      transform: "scaleX(.45)",
-    },
-  },
-});
-
-globalStyle(`${tabs} a[aria-current="location"]::before`, {
-  "@media": {
-    "screen and (max-width: 900px)": {
-      transform: "scaleX(1)",
-    },
-  },
-});
-
 export const section = style({
   padding: "32px 0",
   borderBottom: `1px solid ${vars.color.line}`,
-  scrollMarginTop: 112,
+  scrollMarginTop: 132,
 });
 
 export const sectionHeader = style({

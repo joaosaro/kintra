@@ -1,4 +1,4 @@
-import { style } from "@vanilla-extract/css";
+import { globalStyle, style } from "@vanilla-extract/css";
 
 import { vars } from "~/styles/theme.css";
 
@@ -78,4 +78,111 @@ export const value = style({
   overflowWrap: "anywhere",
   fontSize: "clamp(18px, 2.5vw, 22px)",
   fontWeight: 560,
+});
+
+export const affiliations = style({
+  marginTop: 56,
+});
+
+export const sectionHeader = style({
+  maxWidth: 620,
+});
+
+globalStyle(`${sectionHeader} h2`, {
+  margin: "0 0 10px",
+  fontSize: "clamp(28px, 4vw, 42px)",
+  fontWeight: 540,
+  letterSpacing: "-.03em",
+});
+
+globalStyle(`${sectionHeader} p:last-child`, {
+  margin: "0 0 24px",
+  color: vars.color.muted,
+  fontSize: 16,
+  lineHeight: 1.55,
+});
+
+export const emptyState = style({
+  margin: 0,
+  padding: "28px 0",
+  color: vars.color.muted,
+  borderTop: `1px solid ${vars.color.line}`,
+});
+
+export const affiliationList = style({
+  display: "grid",
+  borderTop: `1px solid ${vars.color.lineStrong}`,
+});
+
+export const affiliationItem = style({
+  display: "grid",
+  gridTemplateColumns: "minmax(0, 1fr) auto",
+  gap: 24,
+  alignItems: "center",
+  padding: "22px 0",
+  borderBottom: `1px solid ${vars.color.line}`,
+  "@media": {
+    "screen and (max-width: 700px)": {
+      gridTemplateColumns: "1fr",
+      gap: 16,
+    },
+  },
+});
+
+globalStyle(`${affiliationItem} h3`, {
+  margin: "0 0 6px",
+  fontSize: 21,
+  fontWeight: 560,
+});
+
+export const affiliationMeta = style({
+  margin: "0 0 6px",
+  color: vars.color.positive,
+  fontSize: 12,
+  fontWeight: 750,
+  letterSpacing: ".08em",
+  textTransform: "uppercase",
+});
+
+export const affiliationLocation = style({
+  margin: 0,
+  color: vars.color.muted,
+  fontSize: 14,
+});
+
+export const affiliationActions = style({
+  display: "flex",
+  flexWrap: "wrap",
+  justifyContent: "flex-end",
+  gap: 10,
+  "@media": {
+    "screen and (max-width: 700px)": {
+      justifyContent: "flex-start",
+    },
+  },
+});
+
+globalStyle(`${affiliationActions} a, ${affiliationActions} button`, {
+  display: "inline-flex",
+  minHeight: 38,
+  alignItems: "center",
+  gap: 6,
+  padding: "0 12px",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 6,
+  background: "transparent",
+  color: vars.color.ink,
+  fontSize: 13,
+  fontWeight: 700,
+  textDecoration: "none",
+});
+
+globalStyle(`${affiliationActions} button`, {
+  color: vars.color.muted,
+  cursor: "pointer",
+});
+
+globalStyle(`${affiliationActions} svg`, {
+  width: 15,
+  height: 15,
 });

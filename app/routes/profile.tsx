@@ -3,6 +3,7 @@ import { data, redirect } from "react-router";
 import { UserProfile } from "~/features/profile/components/user-profile";
 import { getAuthenticatedProfile } from "~/lib/auth/session.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
+import { listMemberAffiliations } from "~/lib/member-affiliations/member-affiliations.server";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/profile";
@@ -34,16 +35,21 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     return redirect(`${localizePath(locale, "/login")}?${search}`, { headers });
   }
 
+  let affiliations;
   let profile;
 
   try {
-    profile = await getAuthenticatedProfile(supabase, user.id);
+    [affiliations, profile] = await Promise.all([
+      listMemberAffiliations(supabase, user.id),
+      getAuthenticatedProfile(supabase, user.id),
+    ]);
   } catch {
     throw new Response("Unable to load profile", { headers, status: 500 });
   }
 
   return data(
     {
+      affiliations,
       locale: normalizeLocale(params.language) ?? "pt",
       profile: {
         email: user.email ?? "",
@@ -56,5 +62,5 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 }
 
 export default function Profile({ loaderData }: Route.ComponentProps) {
-  return <UserProfile profile={loaderData.profile} />;
+  return <UserProfile affiliations={loaderData.affiliations} profile={loaderData.profile} />;
 }

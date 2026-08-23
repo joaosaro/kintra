@@ -21,7 +21,8 @@ export function LocationFilterChip({
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
-  const wrapperRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -34,7 +35,7 @@ export function LocationFilterChip({
     setOpen(false);
     setSearch("");
   }, []);
-  useDismissablePopover({ onClose: close, open, refs: [wrapperRef] });
+  useDismissablePopover({ onClose: close, open, refs: [triggerRef, popoverRef] });
 
   const neighborhoodsByCity = buildNeighborhoodsByCity(allOrganizations);
   const searchLower = search.toLowerCase();
@@ -70,8 +71,13 @@ export function LocationFilterChip({
   }
 
   return (
-    <div className={styles.filterChipWrap} ref={wrapperRef}>
-      <button type="button" className={getChipClassName()} onClick={handleChipClick}>
+    <div className={styles.filterChipWrap}>
+      <button
+        ref={triggerRef}
+        type="button"
+        className={getChipClassName()}
+        onClick={handleChipClick}
+      >
         {label}
         {getChipSuffix()}
       </button>
@@ -83,7 +89,7 @@ export function LocationFilterChip({
             onClick={close}
             type="button"
           />
-          <div className={styles.popover} role="listbox">
+          <div className={styles.popover} ref={popoverRef} role="listbox">
             <input
               ref={searchInputRef}
               type="search"

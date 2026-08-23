@@ -203,19 +203,37 @@ Shared columns:
 Future feature-specific fields should prefer the dedicated concrete table
 instead of adding more nullable shared columns to both entry kinds.
 
-Saved records, ownership claims, and uploaded media metadata are also split by
-entry kind:
+Saved records, member-declared affiliations, ownership claims, and uploaded
+media metadata are also split by entry kind:
 
 - `spaces_saved`
 - `initiatives_saved`
+- `spaces_member_affiliations`
+- `initiatives_member_affiliations`
 - `spaces_claims`
 - `initiatives_claims`
 - `spaces_photos`
 - `initiatives_photos`
 
-Umbrella organizations are not saved or claimed as initiatives. Visitors save
-and representatives claim the concrete local spaces or initiatives unless a
-future product path explicitly adds umbrella-level ownership.
+Umbrella organizations are not saved, affiliated with, or claimed as
+initiatives. Visitors save or mark personal affiliations with concrete local
+spaces or initiatives, and representatives claim those concrete records unless
+a future product path explicitly adds umbrella-level ownership.
+
+Member affiliation rows use `relationship` values of `member`, `supporter`, or
+`interested`. Their `visibility` is either
+`organization_page` or `private`; new rows default to `organization_page`.
+Anonymous public organization pages must not read or show affiliation
+visibility. Authenticated organization pages may read relationship counts from
+rows visible on the organization page, but private rows and raw member lists
+must remain protected from ordinary members. Verified organization owners may
+select affiliation rows for their own concrete space or initiative, including
+private rows, through owner-scoped RLS policies. Admins and curators may select
+all affiliation rows through role-scoped RLS policies. Profile display names
+for connected users require matching profile RLS policies: ordinary
+authenticated users may read profiles attached to `organization_page`
+affiliations, while owners and admins/curators may read profiles attached to
+their privileged affiliation view.
 
 `public_position_status`, `public_position_text`,
 `religious_affiliation_status`, and `religious_affiliation_text` are

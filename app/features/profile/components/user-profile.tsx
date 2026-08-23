@@ -2,11 +2,14 @@ import { useTranslation } from "react-i18next";
 
 import { SiteHeader } from "~/components/site-header";
 
+import { MemberAffiliationsList } from "./member-affiliations-list";
 import * as styles from "./user-profile.css";
 
 import type { AppRole } from "~/lib/auth/user";
+import type { MemberAffiliatedOrganization } from "~/lib/member-affiliations/member-affiliations.server";
 
 type UserProfileProps = {
+  affiliations: MemberAffiliatedOrganization[];
   profile: {
     email: string;
     name: string;
@@ -14,7 +17,7 @@ type UserProfileProps = {
   };
 };
 
-export function UserProfile({ profile }: UserProfileProps) {
+export function UserProfile({ affiliations, profile }: UserProfileProps) {
   const { t } = useTranslation();
 
   return (
@@ -51,6 +54,7 @@ export function UserProfile({ profile }: UserProfileProps) {
             </dd>
           </div>
         </dl>
+        <MemberAffiliationsList affiliations={affiliations} />
       </main>
     </div>
   );

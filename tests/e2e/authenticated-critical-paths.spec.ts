@@ -112,6 +112,29 @@ test.describe("authenticated critical paths", () => {
     });
   }
 
+  async function seedMemberAffiliation({
+    organizationId,
+    relationship,
+    userId,
+    visibility,
+  }: {
+    organizationId: string;
+    relationship: "member" | "supporter";
+    userId: string;
+    visibility: "organization_page" | "private";
+  }) {
+    const { error } = await admin.from("spaces_member_affiliations").insert({
+      relationship,
+      space_id: organizationId,
+      user_id: userId,
+      visibility,
+    });
+
+    if (error) {
+      throw new Error(`Unable to seed member affiliation: ${error.message}`);
+    }
+  }
+
   test("P1 member can save, revisit, and unsave an organization", async ({ browser }) => {
     const id = uniqueE2eId("saved");
     cleanupIds.push(id);
@@ -131,6 +154,89 @@ test.describe("authenticated critical paths", () => {
     await expectCanSaveAndUnsaveOrganization(page, organization, `${id} Saved Organization`);
 
     await context.close();
+  });
+
+  test("P1 organization connection visibility follows audience permissions", async ({
+    browser,
+  }) => {
+    const id = uniqueE2eId("affiliations");
+    cleanupIds.push(id);
+    const owner = await createUser("member", `${id}-owner`);
+    const member = await createUser("member", id);
+    const privateMember = await createUser("member", `${id}-private`);
+    const curator = await createUser("curator", id);
+    const organization = await seedApprovedOrganization(admin, {
+      approverEmail: curator.email,
+      name: `${id} Connected Organization`,
+      ownerUserId: owner.id,
+      slug: `${id}-connected-organization`,
+      submitterEmail: member.email,
+      submitterId: member.id,
+    });
+    await seedMemberAffiliation({
+      organizationId: organization.id,
+      relationship: "member",
+      userId: member.id,
+      visibility: "organization_page",
+    });
+    await seedMemberAffiliation({
+      organizationId: organization.id,
+      relationship: "supporter",
+      userId: privateMember.id,
+      visibility: "private",
+    });
+
+    const publicContext = await browser.newContext();
+    const publicPage = await publicContext.newPage();
+    await publicPage.goto(`/en/organizations/${organization.slug}`);
+    await expect(
+      publicPage.getByRole("heading", { name: `${id} Connected Organization` }),
+    ).toBeVisible();
+    await expect(publicPage.getByRole("heading", { name: /people are connected here/i })).toHaveCount(
+      0,
+    );
+    await expect(publicPage.getByText("People connected here")).toHaveCount(0);
+
+    const memberContext = await browser.newContext();
+    await signInE2eUser(memberContext, member.email);
+    const memberPage = await memberContext.newPage();
+    await memberPage.goto(`/en/organizations/${organization.slug}`);
+    await expect(
+      memberPage.getByRole("heading", { name: "1 connected" }),
+    ).toBeVisible();
+    await expect(memberPage.getByText("Member · 1")).toBeVisible();
+    await expect(memberPage.getByText("Supporter · 1")).toHaveCount(0);
+    await expect(memberPage.getByText(member.name)).toBeVisible();
+    await expect(memberPage.getByText(privateMember.name)).toHaveCount(0);
+
+    const ownerContext = await browser.newContext();
+    await signInE2eUser(ownerContext, owner.email);
+    const ownerPage = await ownerContext.newPage();
+    await ownerPage.goto(`/en/organizations/${organization.slug}`);
+    await expect(
+      ownerPage.getByRole("heading", { name: "2 connected" }),
+    ).toBeVisible();
+    await expect(ownerPage.getByText("Member · 1")).toBeVisible();
+    await expect(ownerPage.getByText("Supporter · 1")).toBeVisible();
+    await expect(ownerPage.getByText(member.name)).toBeVisible();
+    await expect(ownerPage.getByText(privateMember.name)).toBeVisible();
+
+    const curatorContext = await browser.newContext();
+    await signInE2eUser(curatorContext, curator.email);
+    const curatorPage = await curatorContext.newPage();
+    await curatorPage.goto(`/en/organizations/${organization.slug}`);
+    await expect(
+      curatorPage.getByRole("heading", { name: "2 connected" }),
+    ).toBeVisible();
+    await expect(curatorPage.getByText("Member · 1")).toBeVisible();
+    await expect(curatorPage.getByText("Supporter · 1")).toBeVisible();
+    await expect(curatorPage.getByText(member.name)).toBeVisible();
+    await expect(curatorPage.getByText(privateMember.name)).toBeVisible();
+
+    await publicContext.close();
+    await memberContext.close();
+    await ownerContext.close();
+    await curatorContext.close();
   });
 
   test("P1 member can save, revisit, and unsave an initiative", async ({ browser }) => {

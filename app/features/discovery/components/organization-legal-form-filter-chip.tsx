@@ -16,9 +16,10 @@ export function OrganizationLegalFormFilterChip({
 }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
-  const wrapperRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
   const close = useCallback(() => setOpen(false), []);
-  useDismissablePopover({ onClose: close, open, refs: [wrapperRef] });
+  useDismissablePopover({ onClose: close, open, refs: [triggerRef, popoverRef] });
   const label =
     organizationLegalForm === "all"
       ? t("All legal forms")
@@ -29,8 +30,9 @@ export function OrganizationLegalFormFilterChip({
           : t("Informal");
 
   return (
-    <div className={styles.filterChipWrap} ref={wrapperRef}>
+    <div className={styles.filterChipWrap}>
       <button
+        ref={triggerRef}
         type="button"
         className={styles.filterChip}
         onClick={() => setOpen((value) => !value)}
@@ -45,7 +47,7 @@ export function OrganizationLegalFormFilterChip({
             onClick={close}
             type="button"
           />
-          <div className={styles.popover} role="listbox">
+          <div className={styles.popover} ref={popoverRef} role="listbox">
             <div className={styles.popoverList}>
               {(["all", "association", "cooperative", "informal"] as const).map((value) => (
                 <button

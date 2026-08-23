@@ -30,10 +30,11 @@ bookmarking only; it does not create public signals, collections, rankings, or
 recommendations.
 
 A signed-in member can also mark a personal relationship with the organization,
-such as member, volunteer, supporter, interested, or former member. This is
-separate from saving. The relationship defaults to private and can be edited or
-removed by the member. Public display is opt-in only and belongs to member
-profile surfaces, not public organization member lists in the MVP.
+such as member, supporter, or interested. This is
+separate from saving. The relationship defaults to visible on the organization
+page for signed-in members to encourage participation signals, can be switched
+to private, and can be edited or removed by the member. Anonymous visitors do
+not see organization connection visibility.
 
 The profile should make the difference clear:
 
@@ -116,8 +117,8 @@ curator-managed, and not set by ordinary contributors.
 - Profiles should answer "what is this?" and "how do I engage?" quickly.
 - Save and share actions support lightweight participation without turning
   Kintrae into a social platform.
-- Member affiliations support belonging but are private by default and are not
-  proof of membership or representative status.
+- Member affiliations support belonging but are not proof of membership or
+  representative status.
 - Public organization pages should not show member lists in the MVP.
 - Representative-managed status should be visible when a profile has an
   approved organization owner.

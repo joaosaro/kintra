@@ -16,10 +16,8 @@ political, migrant, and support contexts.
 Kintrae should support a small set of user-facing relationship labels:
 
 - **Member**: the user currently belongs to the organization.
-- **Volunteer**: the user helps the organization through volunteer work.
 - **Supporter**: the user supports the organization but may not formally belong.
 - **Interested**: the user wants to follow or revisit the organization.
-- **Former member**: the user previously belonged to the organization.
 
 These labels are self-declared member profile information. They are not proof of
 formal membership, authorization, employment, or representative status.
@@ -37,11 +35,12 @@ saving:
 After selecting a relationship, the member chooses its visibility:
 
 - **Private**: visible only to the member.
-- **Visible on my profile**: visible on the member's public profile if public
-  profile pages are enabled.
+- **Show on this organization**: visible to other signed-in members on the
+  organization's connection signal.
 
-The default visibility must be private. Kintrae should never make a user's
-declared affiliation public by default.
+The default visibility is "Show on this organization" to encourage belonging
+and visible community participation. The member must still be able to switch to
+private before saving and can change visibility later.
 
 Members can change the relationship type, change visibility, or remove the
 affiliation at any time.
@@ -60,25 +59,41 @@ For signed-in members, a profile may show a secondary personal action such as
 "I'm connected here" or "Add to my profile." The action should open relationship
 choices and visibility settings.
 
-For public visitors, the profile may explain that members can save or mark a
-relationship after sign-in. Public visitors should not see member names or
-personal affiliation controls.
+Public visitors should not see organization connection visibility, connection
+counts, private affiliations, or personal affiliation controls.
+
+For signed-in members, the profile may show a "People connected here" module
+based only on member affiliations that chose **Show on this organization**.
 
 ## Public Display Rules
 
-The MVP should not show public member lists on organization pages.
+The MVP may show organization-page connection signals to signed-in users from
+opted-in member affiliations. The module may include:
 
-Public organization pages may eventually show privacy-preserving aggregate
-signals, such as "Kintrae members are connected here," only when the following
-conditions are met:
+- total visible connections
+- relationship counts such as member, supporter, or interested
+- a compact list of visible member profile names
+- a prompt to add or show a connection
+
+Anonymous member names and profile links remain future scope. Signed-in member
+profile names can appear only when the member chose **Show on this
+organization**; private connection names are restricted to the relevant owner
+and Kintrae admins/curators.
+
+Authenticated organization-page connection signals should remain
+privacy-preserving and appear only when the following conditions are met:
 
 - the aggregate cannot identify individual users
-- the count is high enough to avoid exposing a small group
 - the organization type is not sensitive by policy or curator override
 - the signal does not imply endorsement, ranking, popularity, or verification
 
-Until those conditions are specified and implemented, organization profiles
-should not display affiliation counts or member lists.
+Private affiliations must never appear in anonymous views, ordinary signed-in
+member counts, member lists, public APIs, metadata, or search indexes.
+
+Verified organization owners and Kintrae admins/curators can see all
+member-declared connections for the organization, including private
+connections. This is a privileged management view and must not make private
+connections public.
 
 ## Member Profile Journey
 
@@ -120,11 +135,18 @@ them as member-controlled data.
 
 Required rules:
 
-- Default all affiliations to private.
+- Default new affiliations to visible on the organization page, while making
+  private visibility available in the same control.
 - Let members remove affiliations without curator approval.
-- Do not expose private affiliations in public discovery, organization pages,
-  public APIs, metadata, or search indexes.
-- Do not show names of affiliated members on organization pages in the MVP.
+- Do not expose any affiliation visibility in anonymous public discovery,
+  organization pages, public APIs, metadata, or search indexes.
+- Let ordinary signed-in users see only connections that chose **Show on this
+  organization**.
+- Let verified organization owners see private and visible connections for
+  their own organization only.
+- Let Kintrae admins/curators see private and visible connections for moderation
+  and support.
+- Do not show names of affiliated members to anonymous visitors.
 - Do not use affiliation counts for public ranking or recommendation.
 - Do not let organizations see private member affiliation lists unless a future
   representative-facing feature explicitly defines consent and access.
@@ -136,12 +158,15 @@ Required rules:
 The first implementation should include:
 
 - signed-in member can add one relationship label to an organization
-- relationship defaults to private
+- relationship defaults to visible on the organization page
 - signed-in member can edit or remove the relationship
 - organization profile shows the member's own current relationship state
+- signed-in organization profile shows opted-in connection totals and
+  relationship counts plus compact visible member names
+- organization owner and admin/curator profile views include all connections
+  and connected member names
 - member account/profile area lists the member's own affiliations
-- no public member lists on organization profiles
-- no public aggregate counts on organization profiles
+- no anonymous member lists on organization profiles
 - no notifications, invitations, endorsements, or comments
 
 ## Future Scope

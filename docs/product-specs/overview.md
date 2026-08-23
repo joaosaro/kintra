@@ -85,7 +85,9 @@ redirects back to the route that originally needed authentication.
 
 Member-declared affiliations are personal identity data, not verification,
 ownership, ranking, or public popularity signals. The default visibility for a
-member affiliation is private.
+member affiliation is visible to signed-in members on the organization page,
+with private visibility available before and after saving. Anonymous public
+visitors do not see affiliation visibility.
 
 ### Contributor
 
@@ -132,7 +134,7 @@ flowchart LR
 
     auth["Google sign-in"]
     saved["Private saved organizations"]
-    affiliations["Private member affiliations"]
+    affiliations["Member affiliations"]
     account["Profile and account area"]
 
     submissionForm["Contribution form"]
@@ -218,10 +220,10 @@ flowchart LR
 
 This map shows the product-level movement between public discovery,
 authentication, contribution, moderation, ownership, and administration. The
-important product boundary is that saved organizations and member affiliations
-are private by default, community contributions reach public discovery only
-after submission review, and representative management begins only after
-ownership review.
+important product boundary is that saved organizations remain private utility,
+member affiliations can be made private by the member, community contributions
+reach public discovery only after submission review, and representative
+management begins only after ownership review.
 
 ## Core Journeys
 
@@ -247,8 +249,8 @@ ownership review.
 - Public records must respect location visibility and curator-only safety
   fields.
 - Saved organizations are private utility, not public popularity signals.
-- Member affiliations are private by default and must not become public
-  organization member lists in the MVP.
+- Member affiliations can be visible to signed-in members on organization pages
+  by default, but must not become public organization member lists in the MVP.
 - Kintrae remains Lisbon metropolitan area-first until additional regions have
   real content and operating support.
 

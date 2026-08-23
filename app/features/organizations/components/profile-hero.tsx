@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Link, useFetcher, useLocation } from "react-router";
+import { Link } from "react-router";
 
 import { Icon } from "~/components/icons";
 import { CategoryMark } from "~/components/ui/category-mark";
@@ -13,28 +13,17 @@ import type { ProfileHeroProps } from "./organization-profile.types";
 
 export function ProfileHero({
   areaLabel,
-  handleShare,
   isAuthenticated,
-  isSaved,
   isUmbrella,
   organization,
-  shareStatus,
 }: ProfileHeroProps) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
-  const location = useLocation();
   const category = getCategory(organization.primaryCategory);
   const isInitiative = organization.organizationType === "initiative";
-  const canSave = organization.organizationType !== "umbrella_organization";
   const claimPath = localizedPath(`/organizations/${organization.slug}/claim`);
   const claimLoginPath = `${localizedPath("/login")}?next=${encodeURIComponent(claimPath)}`;
-  const loginWithNext = `${localizedPath("/login")}?next=${encodeURIComponent(location.pathname)}`;
   const heroImages = organization.heroImageUrls;
-  const saveFetcher = useFetcher<{ isSaved: boolean }>();
-  const pendingSaveIntent = saveFetcher.formData?.get("intent");
-  const optimisticSaved = pendingSaveIntent
-    ? pendingSaveIntent === "save"
-    : (saveFetcher.data?.isSaved ?? isSaved);
 
   return (
     <section className={styles.hero}>
@@ -124,46 +113,12 @@ export function ProfileHero({
           ) : null}
         </div>
       </div>
-      <p className={styles.description}>{organization.description}</p>
       <div className={styles.categoryList}>
         {organization.categories.map((item) => (
           <span key={item}>{item}</span>
         ))}
       </div>
       {isUmbrella ? <UmbrellaSpacesPanel organization={organization} /> : null}
-      <div className={styles.actions}>
-        {canSave ? (
-          isAuthenticated ? (
-            <saveFetcher.Form method="post">
-              <input type="hidden" name="intent" value={optimisticSaved ? "unsave" : "save"} />
-              <button type="submit" className={optimisticSaved ? styles.savedActive : undefined}>
-                <Icon name="bookmark" />
-                {optimisticSaved ? t("Saved") : t("Save")}
-              </button>
-            </saveFetcher.Form>
-          ) : (
-            <a href={loginWithNext}>
-              <Icon name="bookmark" />
-              {t("Save")}
-            </a>
-          )
-        ) : null}
-        <button type="button" onClick={handleShare}>
-          <Icon name="share" />
-          {shareStatus === "copied"
-            ? t("Link copied")
-            : shareStatus === "error"
-              ? t("Could not copy link")
-              : t("Share")}
-        </button>
-        <span className={styles.shareStatus} aria-live="polite">
-          {shareStatus === "copied"
-            ? t("Link copied")
-            : shareStatus === "error"
-              ? t("Could not copy link")
-              : ""}
-        </span>
-      </div>
       {heroImages.length > 0 ? (
         <div className={heroImages.length > 1 ? styles.heroImageGrid : styles.heroImageSingle}>
           {heroImages.map((imageUrl, index) => (

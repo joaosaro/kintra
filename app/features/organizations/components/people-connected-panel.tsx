@@ -1,0 +1,115 @@
+import { useTranslation } from "react-i18next";
+
+import { Icon } from "~/components/icons";
+
+import * as styles from "./organization-profile.css";
+
+import type {
+  MemberAffiliation,
+  MemberAffiliationRelationship,
+  PublicMemberAffiliationStats,
+} from "~/lib/member-affiliations/member-affiliations.server";
+
+export type PeopleConnectedPanelProps = {
+  canSeeAllAffiliations: boolean;
+  isAuthenticated: boolean;
+  memberAffiliation: MemberAffiliation | null;
+  stats: PublicMemberAffiliationStats;
+};
+
+const relationshipLabels = {
+  interested: "Interested",
+  member: "Member",
+  supporter: "Supporter",
+} as const satisfies Record<MemberAffiliationRelationship, string>;
+
+const avatarSlots = ["first", "second", "third", "fourth", "fifth", "sixth"] as const;
+
+function initialsFromName(name: string) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
+}
+
+export function PeopleConnectedPanel({
+  canSeeAllAffiliations,
+  isAuthenticated,
+  memberAffiliation,
+  stats,
+}: PeopleConnectedPanelProps) {
+  const { t } = useTranslation();
+  const isVisibleHere = memberAffiliation?.visibility === "organization_page";
+  const hasConnections = stats.total > 0;
+  const avatarCount = Math.min(Math.max(stats.total, 1), 4);
+  const visibleMembers = stats.members.slice(0, 5);
+  const hiddenMemberCount = Math.max(stats.total - visibleMembers.length, 0);
+
+  return (
+    <section className={styles.connectedPanel} aria-labelledby="people-connected-title">
+      <div className={styles.connectedLead}>
+        <div className={styles.connectedAvatars} aria-hidden="true">
+          {avatarSlots.slice(0, avatarCount).map((slot) => (
+            <span key={slot}>
+              <Icon name="users" />
+            </span>
+          ))}
+        </div>
+        <div>
+          <p className={styles.connectedKicker}>{t("People connected here")}</p>
+          <h2 id="people-connected-title">
+            {hasConnections
+              ? t("{{count}} connected", { count: stats.total })
+              : t("Who else is here?")}
+          </h2>
+        </div>
+      </div>
+      <div className={styles.connectedBody}>
+        {hasConnections ? (
+          <div className={styles.connectedChips} aria-label={t("Public connection types")}>
+            {stats.relationships.slice(0, 4).map((item) => (
+              <span key={item.relationship}>
+                {t(relationshipLabels[item.relationship])} · {item.count}
+              </span>
+            ))}
+          </div>
+        ) : (
+          <p>
+            {canSeeAllAffiliations
+              ? t("Organization owners and staff can see private and public connections.")
+              : t(
+                  "Visible connections help signed-in members see the community around this organization.",
+                )}
+          </p>
+        )}
+        {visibleMembers.length > 0 ? (
+          <div className={styles.connectedMembers} aria-label={t("Visible member profiles")}>
+            {visibleMembers.map((member) => (
+              <span key={member.userId}>
+                <strong aria-hidden="true">{initialsFromName(member.displayName)}</strong>
+                <span>
+                  {member.displayName}
+                  {canSeeAllAffiliations && member.visibility === "private" ? (
+                    <small>{t("Private")}</small>
+                  ) : null}
+                </span>
+              </span>
+            ))}
+            {hiddenMemberCount > 0 ? <em>{t("+{{count}} more", { count: hiddenMemberCount })}</em> : null}
+          </div>
+        ) : null}
+        <p className={styles.connectedStatus}>
+          {isVisibleHere
+            ? t("You are showing up here")
+            : memberAffiliation
+              ? t("Want to be seen here too?")
+              : isAuthenticated
+                ? t("Want to add your name?")
+                : t("Sign in to add your connection")}
+        </p>
+      </div>
+    </section>
+  );
+}
