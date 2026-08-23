@@ -1,6 +1,7 @@
 import { resolveRequestLocale } from "~/lib/i18n";
 import { countPendingOrganizationClaims } from "~/lib/ownership/ownership.server";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
+import { countNewTeamJoinRequests } from "~/lib/team/team-join.server";
 
 import { isAppRole, toAuthUser } from "./user";
 
@@ -33,6 +34,7 @@ export async function loadRootAuthState(request: Request): Promise<{
   locale: SupportedLocale;
   pendingOwnershipClaimCount: number | null;
   pendingReviewCount: number | null;
+  pendingTeamJoinRequestCount: number | null;
   user: AuthUser | null;
 }> {
   const { headers, supabase } = createSupabaseServerClient(request);
@@ -47,6 +49,7 @@ export async function loadRootAuthState(request: Request): Promise<{
       locale: await resolveRequestLocale(request),
       pendingOwnershipClaimCount: null,
       pendingReviewCount: null,
+      pendingTeamJoinRequestCount: null,
       user: null,
     };
   }
@@ -62,6 +65,7 @@ export async function loadRootAuthState(request: Request): Promise<{
 
   let pendingReviewCount: number | null = null;
   let pendingOwnershipClaimCount: number | null = null;
+  let pendingTeamJoinRequestCount: number | null = null;
 
   if (role === "curator" || role === "admin") {
     const [{ count }, ownershipCount] = await Promise.all([
@@ -75,11 +79,16 @@ export async function loadRootAuthState(request: Request): Promise<{
     pendingOwnershipClaimCount = ownershipCount;
   }
 
+  if (role === "admin") {
+    pendingTeamJoinRequestCount = await countNewTeamJoinRequests(supabase);
+  }
+
   return {
     headers,
     locale,
     pendingOwnershipClaimCount,
     pendingReviewCount,
+    pendingTeamJoinRequestCount,
     user: toAuthUser(user, role, locale),
   };
 }

@@ -27,10 +27,19 @@ export const Layout = RootLayout;
 export const ErrorBoundary = RootErrorBoundary;
 
 export async function loader({ request }: Route.LoaderArgs) {
-  const { headers, locale, pendingOwnershipClaimCount, pendingReviewCount, user } =
-    await loadRootAuthState(request);
+  const {
+    headers,
+    locale,
+    pendingOwnershipClaimCount,
+    pendingReviewCount,
+    pendingTeamJoinRequestCount,
+    user,
+  } = await loadRootAuthState(request);
 
-  return data({ locale, pendingOwnershipClaimCount, pendingReviewCount, user }, { headers });
+  return data(
+    { locale, pendingOwnershipClaimCount, pendingReviewCount, pendingTeamJoinRequestCount, user },
+    { headers },
+  );
 }
 
 export default RootApp;

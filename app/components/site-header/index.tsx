@@ -30,11 +30,17 @@ export function SiteHeader({
         user: AuthUser | null;
         pendingOwnershipClaimCount: number | null;
         pendingReviewCount: number | null;
+        pendingTeamJoinRequestCount: number | null;
       }
     | undefined;
   const user = rootData?.user ?? null;
   const pendingOwnershipClaimCount = rootData?.pendingOwnershipClaimCount ?? null;
   const pendingReviewCount = rootData?.pendingReviewCount ?? null;
+  const pendingTeamJoinRequestCount = rootData?.pendingTeamJoinRequestCount ?? null;
+  const accountPendingCount =
+    (pendingOwnershipClaimCount ?? 0) +
+    (pendingReviewCount ?? 0) +
+    (pendingTeamJoinRequestCount ?? 0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const accountTriggerRef = useRef<HTMLButtonElement>(null);
@@ -154,8 +160,8 @@ export function SiteHeader({
               >
                 <UserAvatar user={user} />
                 <span className={styles.accountName}>{user.name}</span>
-                {pendingOwnershipClaimCount && pendingOwnershipClaimCount > 0 ? (
-                  <span className={styles.summaryPill}>{pendingOwnershipClaimCount}</span>
+                {accountPendingCount > 0 ? (
+                  <span className={styles.summaryPill}>{accountPendingCount}</span>
                 ) : null}
               </button>
               {accountMenuOpen ? (
@@ -191,12 +197,15 @@ export function SiteHeader({
                   {user.role === "admin" && (
                     <>
                       <Link
-                        className={styles.accountLink}
+                        className={`${styles.accountLink} ${styles.menuLinkWithPill}`}
                         to={localizedPath("/admin/team")}
                         aria-current={adminTeamCurrent ? "page" : undefined}
                         onClick={closeAccountMenu}
                       >
                         {t("Team requests")}
+                        {pendingTeamJoinRequestCount && pendingTeamJoinRequestCount > 0 ? (
+                          <span className={styles.reviewPill}>{pendingTeamJoinRequestCount}</span>
+                        ) : null}
                       </Link>
                       <Link
                         className={styles.accountLink}
@@ -368,11 +377,15 @@ export function SiteHeader({
                   {user.role === "admin" && (
                     <>
                       <Link
+                        className={styles.menuLinkWithPill}
                         to={localizedPath("/admin/team")}
                         aria-current={adminTeamCurrent ? "page" : undefined}
                         onClick={closeMenu}
                       >
                         {t("Team requests")}
+                        {pendingTeamJoinRequestCount && pendingTeamJoinRequestCount > 0 ? (
+                          <span className={styles.reviewPill}>{pendingTeamJoinRequestCount}</span>
+                        ) : null}
                       </Link>
                       <Link
                         to={localizedPath("/admin/users")}

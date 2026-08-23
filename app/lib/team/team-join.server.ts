@@ -263,6 +263,21 @@ export async function listTeamJoinRequests(supabase: SupabaseClient) {
   );
 }
 
+export async function countNewTeamJoinRequests(supabase: SupabaseClient) {
+  const { count, error } = await supabase
+    .from("team_join_requests")
+    .select("id", { count: "exact", head: true })
+    .eq("status", "new");
+
+  if (error) {
+    console.warn("Team join request count is unavailable.", error);
+
+    return null;
+  }
+
+  return count ?? 0;
+}
+
 export async function updateTeamJoinRequestStatus(
   supabase: SupabaseClient,
   requestId: string,
