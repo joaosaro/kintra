@@ -32,16 +32,6 @@ export const profileSections = [
 ] as const;
 
 export type ProfileSectionId = (typeof profileSections)[number]["id"];
-export type InlineEditIntent =
-  | "edit:about"
-  | "edit:activities"
-  | "edit:location"
-  | "edit:contact"
-  | "edit:public-position"
-  | "edit:religious-affiliation"
-  | "edit:support";
-
-export const profileTextareaMaxLength = 1000;
 
 export function activityText(organization: OrganizationDetail) {
   if (organization.activities.length === 1 && organization.activities[0].id === "activities-text") {

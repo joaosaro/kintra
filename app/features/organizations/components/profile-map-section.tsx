@@ -4,17 +4,14 @@ import { useTranslation } from "react-i18next";
 import { Icon } from "~/components/icons";
 import { DiscoveryMap } from "~/features/discovery/components/discovery-map";
 
-import { LocationEditor } from "./location-editor";
 import * as styles from "./organization-profile.css";
 
 import type { ProfileMapSectionProps } from "./organization-profile.types";
 
 export function ProfileMapSection({
   areaLabel,
-  canEditProfile,
   isInitiative,
   isUmbrella,
-  locationEdit,
   organization,
 }: ProfileMapSectionProps) {
   const { t } = useTranslation();
@@ -31,9 +28,6 @@ export function ProfileMapSection({
         <h2 className={styles.heading}>
           {isUmbrella ? t("Local spaces") : isInitiative ? t("Area") : t("Map")}
         </h2>
-        {canEditProfile ? (
-          <LocationEditor locationEdit={locationEdit} organization={organization} />
-        ) : null}
       </div>
       {isUmbrella ? (
         organization.childSpaces.length > 0 ? (

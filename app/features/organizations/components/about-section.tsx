@@ -1,7 +1,5 @@
 import { useTranslation } from "react-i18next";
 
-import { AboutEditor } from "./about-editor";
-import { ContactEditor } from "./contact-editor";
 import { Info } from "./organization-info";
 import {
   organizationLegalFormLabels,
@@ -10,15 +8,11 @@ import {
   religiousAffiliationStatusLabels,
 } from "./organization-profile-data";
 import * as styles from "./organization-profile.css";
-import { PublicPositionEditor } from "./public-position-editor";
-import { ReligiousAffiliationEditor } from "./religious-affiliation-editor";
 
 import type { AboutSectionProps } from "./organization-profile.types";
 
 export function AboutSection({
   areaLabel,
-  canEditProfile,
-  isCurator,
   isInitiative,
   organization,
 }: AboutSectionProps) {
@@ -28,7 +22,6 @@ export function AboutSection({
     <section className={styles.section} id="about">
       <div className={styles.sectionHeader}>
         <h2 className={styles.heading}>{t("About")}</h2>
-        {canEditProfile ? <AboutEditor organization={organization} /> : null}
       </div>
       <p className={styles.body}>{organization.description} </p>
       <div className={styles.tags}>
@@ -69,17 +62,11 @@ export function AboutSection({
             {organization.phone}
           </Info>
         </div>
-        {canEditProfile ? (
-          <div className={styles.inlineContactEdit}>
-            <ContactEditor organization={organization} />
-          </div>
-        ) : null}
       </div>
-      {organization.publicPositionStatus || isCurator ? (
+      {organization.publicPositionStatus ? (
         <div className={styles.publicPosition}>
           <div className={styles.sectionHeader}>
             <h3 className={styles.subheading}>{t("Political alignment disclosure")}</h3>
-            {isCurator ? <PublicPositionEditor organization={organization} /> : null}
           </div>
           {organization.publicPositionStatus ? (
             <p className={styles.body}>
@@ -91,11 +78,10 @@ export function AboutSection({
           ) : null}
         </div>
       ) : null}
-      {organization.religiousAffiliationStatus || isCurator ? (
+      {organization.religiousAffiliationStatus ? (
         <div className={styles.publicPosition}>
           <div className={styles.sectionHeader}>
             <h3 className={styles.subheading}>{t("Religious affiliation disclosure")}</h3>
-            {isCurator ? <ReligiousAffiliationEditor organization={organization} /> : null}
           </div>
           {organization.religiousAffiliationStatus ? (
             <p className={styles.body}>

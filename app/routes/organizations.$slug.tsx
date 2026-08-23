@@ -10,7 +10,6 @@ import {
 import { getOrganizationBySlug } from "~/lib/organizations/organizations";
 import { handleOrganizationProfileAction } from "~/lib/organizations/profile-actions.server";
 import { isOrganizationSaved } from "~/lib/saved/saved.server";
-import { getApprovedOrganizationBySlug } from "~/lib/submissions/review.server";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/organizations.$slug";
@@ -44,12 +43,9 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     user && organization.organizationType !== "umbrella_organization"
       ? await getPublicMemberAffiliationStats(supabase, organization.id, {
           includePrivate: canSeeAllAffiliations,
+          ownerUserId: organization.ownerUserId,
         })
       : { members: [], relationships: [], total: 0 };
-  const locationEdit =
-    user && (curatorAccess || isOwner)
-      ? await getApprovedOrganizationBySlug(supabase, params.slug)
-      : null;
 
   return data(
     {
@@ -58,7 +54,6 @@ export async function loader({ params, request }: Route.LoaderArgs) {
       canSeeAllAffiliations,
       isAuthenticated: user !== null,
       isOwner,
-      locationEdit,
       locale,
       memberAffiliation,
       organization,
@@ -92,10 +87,6 @@ export async function action({ params, request }: Route.ActionArgs) {
 
   if (result.kind === "affiliation") {
     return data({ affiliation: result.affiliation }, { headers });
-  }
-
-  if (result.kind === "updated") {
-    return data({ ok: true }, { headers });
   }
 
   if (result.kind === "forbidden") {
@@ -134,7 +125,6 @@ export default function OrganizationRoute({ loaderData }: Route.ComponentProps) 
       isCurator={loaderData.isCurator}
       isOwner={loaderData.isOwner}
       isSaved={loaderData.isSaved}
-      locationEdit={loaderData.locationEdit}
       memberAffiliation={loaderData.memberAffiliation}
       organization={loaderData.organization}
       publicAffiliationStats={loaderData.publicAffiliationStats}
