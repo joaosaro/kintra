@@ -2,15 +2,19 @@ const en = {
   About: "About",
   "About - Kintrae": "About - Kintrae",
   "About Kintrae's purpose and values.": "About Kintrae's purpose and values.",
+  "What is it?": "What is it?",
   "A public map for Lisbon community life": "A public map for Lisbon community life",
+  "A public map for Lisbon metropolitan community life":
+    "A public map for Lisbon metropolitan community life",
   "Find groups, understand them, and help keep the map useful.":
     "Find groups, understand them, and help keep the map useful.",
   "Kintrae gathers reviewed public records for associations, collectives, cooperatives, initiatives, and community spaces so people can discover where to participate.":
-    "Kintrae gathers reviewed public records for associations, collectives, cooperatives, initiatives, and community spaces so people can discover where to participate.",
+    "Kintrae gathers reviewed public records for associations, collectives, cooperatives, initiatives, and community spaces across the Lisbon Metropolitan Area so people can discover where to participate.",
   "Open the Lisbon map": "Open the Lisbon map",
+  "Open the metropolitan map": "Open the metropolitan map",
   "About intro step 1 title": "Explore by place",
   "About intro step 1 body":
-    "Start with the map to see what is near a neighborhood, route, or part of Lisbon you care about.",
+    "Start with the map to see what is near a municipality, neighborhood, route, or part of the Lisbon Metropolitan Area you care about.",
   "About intro step 2 title": "Narrow the directory",
   "About intro step 2 body":
     "Use search and filters to find spaces, associations, cooperatives, collectives, and initiatives by topic or type.",

@@ -15,7 +15,7 @@ export const main = style({
 });
 
 export const intro = style({
-  marginBottom: "clamp(32px, 6vw, 56px)",
+  marginBottom: "clamp(28px, 5vw, 44px)",
   display: "grid",
   gap: 16,
 });
@@ -103,6 +103,30 @@ export const visualText = style({
       fontSize: 16,
     },
   },
+});
+
+export const whatSection = style({
+  display: "grid",
+  gap: "clamp(28px, 5vw, 44px)",
+});
+
+export const whatIntro = style({
+  display: "grid",
+  gap: 16,
+  maxWidth: 720,
+  padding: "clamp(20px, 4vw, 30px)",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: "rgba(255, 255, 255, 0.72)",
+});
+
+export const sectionTitle = style({
+  margin: 0,
+  color: vars.color.ink,
+  fontSize: "clamp(30px, 4vw, 42px)",
+  fontWeight: 560,
+  letterSpacing: 0,
+  lineHeight: 1.08,
 });
 
 export const primaryLink = style({
@@ -278,7 +302,6 @@ export const steps = style({
   display: "grid",
   gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
   gap: 14,
-  marginBottom: "clamp(40px, 7vw, 72px)",
   "@media": {
     "(max-width: 760px)": {
       gridTemplateColumns: "1fr",

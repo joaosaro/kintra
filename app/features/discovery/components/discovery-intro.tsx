@@ -32,7 +32,7 @@ export function DiscoveryIntro({ isInitiativeMode, spacesHeading }: DiscoveryInt
           </p>
         </div>
         <Link className={styles.introLink} to={localizedPath("/about")}>
-          {t("How it works")}
+          {t("What is it?")}
         </Link>
       </section>
       <section className={styles.contributeCallout} aria-label={t("Help grow the map")}>

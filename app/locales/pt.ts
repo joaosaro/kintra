@@ -4,15 +4,19 @@ const pt = {
   About: "Sobre",
   "About - Kintrae": "Sobre - Kintrae",
   "About Kintrae's purpose and values.": "Sobre a missão e valores do Kintrae.",
+  "What is it?": "O que é?",
   "A public map for Lisbon community life": "Um mapa público da vida comunitária em Lisboa",
+  "A public map for Lisbon metropolitan community life":
+    "Um mapa público da vida comunitária da Área Metropolitana de Lisboa",
   "Find groups, understand them, and help keep the map useful.":
     "Encontra grupos, percebe o que fazem e ajuda a manter o mapa útil.",
   "Kintrae gathers reviewed public records for associations, collectives, cooperatives, initiatives, and community spaces so people can discover where to participate.":
-    "A Kintrae reúne registos públicos revistos de associações, coletivos, cooperativas, iniciativas e espaços comunitários para ajudar as pessoas a descobrir onde participar.",
+    "A Kintrae reúne registos públicos revistos de associações, coletivos, cooperativas, iniciativas e espaços comunitários da Área Metropolitana de Lisboa para ajudar as pessoas a descobrir onde participar.",
   "Open the Lisbon map": "Abrir o mapa de Lisboa",
+  "Open the metropolitan map": "Abrir o mapa metropolitano",
   "About intro step 1 title": "Explora por lugar",
   "About intro step 1 body":
-    "Começa pelo mapa para ver o que existe perto de um bairro, percurso ou zona de Lisboa que te interessa.",
+    "Começa pelo mapa para ver o que existe perto de um município, bairro, percurso ou zona da Área Metropolitana de Lisboa que te interessa.",
   "About intro step 2 title": "Filtra o diretório",
   "About intro step 2 body":
     "Usa a pesquisa e os filtros para encontrar espaços, associações, cooperativas, coletivos e iniciativas por tema ou tipo.",

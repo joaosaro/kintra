@@ -91,60 +91,50 @@ export default function About() {
       <main className={styles.main}>
         <header className={styles.intro}>
           <p className={styles.eyebrow}>{t("About")}</p>
-          <h1 className={styles.title}>{t("About Kintrae")}</h1>
+          <h1 className={styles.title}>{t("What is it?")}</h1>
           <p className={styles.description}>{t("How Kintrae decides what belongs on the map.")}</p>
         </header>
-        <section className={styles.visualIntro} aria-labelledby="about-visual-intro-title">
-          <div className={styles.visualCopy}>
-            <p className={styles.kicker}>{t("A public map for Lisbon community life")}</p>
-            <h2 className={styles.visualTitle} id="about-visual-intro-title">
-              {t("Find groups, understand them, and help keep the map useful.")}
-            </h2>
-            <p className={styles.visualText}>
-              {t(
-                "Kintrae gathers reviewed public records for associations, collectives, cooperatives, initiatives, and community spaces so people can discover where to participate.",
-              )}
-            </p>
-            <Link className={styles.primaryLink} to={localizedPath("/")}>
-              {t("Open the Lisbon map")}
-              <Icon className={styles.linkIcon} name="arrow-right" />
-            </Link>
-          </div>
-          <div className={styles.mapPreview} aria-hidden="true">
-            <div className={styles.previewToolbar}>
-              <span className={styles.previewToolbarItem} />
-              <span className={styles.previewToolbarItem} />
-              <span className={styles.previewToolbarItem} />
-            </div>
-            <div className={styles.previewMap}>
-              <span className={styles.routeLine} />
-              <span className={`${styles.pin} ${styles.pinOne}`} />
-              <span className={`${styles.pin} ${styles.pinTwo}`} />
-              <span className={`${styles.pin} ${styles.pinThree}`} />
-            </div>
-            <div className={styles.previewCard}>
-              <span className={styles.previewMark} />
-              <span className={styles.previewLines}>
-                <span className={styles.previewLineStrong} />
-                <span className={styles.previewLineMuted} />
-              </span>
-            </div>
-          </div>
-        </section>
-        <section className={styles.steps} aria-label={t("How it works")}>
-          {introSteps.map((step, index) => (
-            <article className={styles.step} key={step.title as string}>
-              <span className={styles.stepNumber}>{String(index + 1).padStart(2, "0")}</span>
-              <Icon className={styles.stepIcon} name={step.icon} />
-              <h2 className={styles.stepTitle}>{t(step.title)}</h2>
-              <p className={styles.stepBody}>{t(step.body)}</p>
-            </article>
-          ))}
-        </section>
         <Tabs
-          defaultValue="faqs"
+          defaultValue="what-is-it"
           label={t("About sections")}
           tabs={[
+            {
+              id: "what-is-it",
+              label: t("What is it?"),
+              content: (
+                <section className={styles.whatSection} aria-labelledby="about-what-title">
+                  <div className={styles.whatIntro}>
+                    <p className={styles.kicker}>
+                      {t("A public map for Lisbon metropolitan community life")}
+                    </p>
+                    <h2 className={styles.sectionTitle} id="about-what-title">
+                      {t("Find groups, understand them, and help keep the map useful.")}
+                    </h2>
+                    <p className={styles.visualText}>
+                      {t(
+                        "Kintrae gathers reviewed public records for associations, collectives, cooperatives, initiatives, and community spaces so people can discover where to participate.",
+                      )}
+                    </p>
+                    <Link className={styles.primaryLink} to={localizedPath("/")}>
+                      {t("Open the metropolitan map")}
+                      <Icon className={styles.linkIcon} name="arrow-right" />
+                    </Link>
+                  </div>
+                  <div className={styles.steps} aria-label={t("How it works")}>
+                    {introSteps.map((step, index) => (
+                      <article className={styles.step} key={step.title as string}>
+                        <span className={styles.stepNumber}>
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <Icon className={styles.stepIcon} name={step.icon} />
+                        <h3 className={styles.stepTitle}>{t(step.title)}</h3>
+                        <p className={styles.stepBody}>{t(step.body)}</p>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              ),
+            },
             {
               id: "faqs",
               label: t("FAQs"),
