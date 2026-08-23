@@ -98,6 +98,11 @@ Resend account. During initial testing, Resend's onboarding sender can be used
 with the account owner's email; for production, verify a domain in Resend and
 use an address on that domain.
 
+Do not set `TEAM_JOIN_FROM_EMAIL` to a Gmail address. Resend requires the
+`from` domain to be either `resend.dev` for restricted testing or a domain you
+have verified in Resend. User replies are handled through the form submitter's
+email as the reply-to address.
+
 ## Project Structure
 
 - `app/routes.ts`: React Router route configuration.

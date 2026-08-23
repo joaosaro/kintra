@@ -115,7 +115,21 @@ function escapeText(value: string) {
 }
 
 function getServerEnv(name: string) {
-  return process.env[name] ?? (import.meta.env as Record<string, string | undefined>)[name];
+  const value = process.env[name] ?? (import.meta.env as Record<string, string | undefined>)[name];
+  const trimmed = value?.trim();
+
+  if (!trimmed) {
+    return undefined;
+  }
+
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+
+  return trimmed;
 }
 
 export async function sendTeamJoinContactEmail({
@@ -178,7 +192,10 @@ export async function sendTeamJoinContactEmail({
     });
 
     if (error) {
-      console.error("Resend team contact failed", error);
+      console.error("Resend team contact failed", {
+        message: error.message,
+        name: error.name,
+      });
 
       return redirect(buildAboutJoinPath(locale, { error: "email-failed" }));
     }
