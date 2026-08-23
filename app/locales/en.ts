@@ -457,6 +457,7 @@ const en = {
   to: "to",
   "User administration": "User administration",
   "User administration - Kintrae": "User administration - Kintrae",
+  "User administration sections": "User administration sections",
   "User deleted successfully.": "User deleted successfully.",
   "User deletion is unavailable until the service role key is configured.":
     "User deletion is unavailable until the service role key is configured.",
