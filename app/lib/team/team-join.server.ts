@@ -114,6 +114,10 @@ function escapeText(value: string) {
     .replaceAll('"', "&quot;");
 }
 
+function getServerEnv(name: string) {
+  return process.env[name] ?? (import.meta.env as Record<string, string | undefined>)[name];
+}
+
 export async function sendTeamJoinContactEmail({
   formData,
   locale,
@@ -136,9 +140,9 @@ export async function sendTeamJoinContactEmail({
     return redirect(buildAboutJoinPath(locale, { error: "email-invalid" }));
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.TEAM_JOIN_NOTIFY_EMAIL;
-  const from = process.env.TEAM_JOIN_FROM_EMAIL ?? "Kintrae <onboarding@resend.dev>";
+  const apiKey = getServerEnv("RESEND_API_KEY");
+  const to = getServerEnv("TEAM_JOIN_NOTIFY_EMAIL");
+  const from = getServerEnv("TEAM_JOIN_FROM_EMAIL") ?? "Kintrae <onboarding@resend.dev>";
 
   if (!apiKey || !to) {
     return redirect(buildAboutJoinPath(locale, { error: "email-unavailable" }));
