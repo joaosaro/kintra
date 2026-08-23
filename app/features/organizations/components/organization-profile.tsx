@@ -27,7 +27,6 @@ export function OrganizationProfile({
   isCurator = false,
   isOwner = false,
   isSaved = false,
-  locationEdit = null,
   memberAffiliation = null,
   organization,
   publicAffiliationStats = { members: [], relationships: [], total: 0 },
@@ -37,7 +36,6 @@ export function OrganizationProfile({
   const isUmbrella = organization.isUmbrella;
   const { activeSection, handleSectionClick } = useProfileSectionNav();
   const { handleShare, shareStatus } = useShareOrganization(organization);
-  const canEditProfile = isCurator || isOwner;
   const activitiesText = activityText(organization);
   const helpText = supportText(organization);
   const isInitiative = organization.organizationType === "initiative";
@@ -74,27 +72,15 @@ export function OrganizationProfile({
             <div className={styles.sections}>
               <AboutSection
                 areaLabel={areaLabel}
-                canEditProfile={canEditProfile}
-                isCurator={isCurator}
                 isInitiative={isInitiative}
                 organization={organization}
               />
-              <ActivitiesSection
-                canEditProfile={canEditProfile}
-                organization={organization}
-                text={activitiesText}
-              />
-              <SupportSection
-                canEditProfile={canEditProfile}
-                organization={organization}
-                text={helpText}
-              />
+              <ActivitiesSection text={activitiesText} />
+              <SupportSection text={helpText} />
               <ProfileMapSection
                 areaLabel={areaLabel}
-                canEditProfile={canEditProfile}
                 isInitiative={isInitiative}
                 isUmbrella={isUmbrella}
-                locationEdit={locationEdit}
                 organization={organization}
               />
             </div>

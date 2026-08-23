@@ -101,13 +101,18 @@ export function PeopleConnectedPanel({
                 </strong>
                 <span>
                   {member.displayName}
+                  {member.connectionRole === "owner" ? (
+                    <small className={styles.connectedOwnerLabel}>{t("Owner")}</small>
+                  ) : null}
                   {canSeeAllAffiliations && member.visibility === "private" ? (
                     <small>{t("Private")}</small>
                   ) : null}
                 </span>
               </span>
             ))}
-            {hiddenMemberCount > 0 ? <em>{t("+{{count}} more", { count: hiddenMemberCount })}</em> : null}
+            {hiddenMemberCount > 0 ? (
+              <em>{t("+{{count}} more", { count: hiddenMemberCount })}</em>
+            ) : null}
           </div>
         ) : null}
         <p className={styles.connectedStatus}>

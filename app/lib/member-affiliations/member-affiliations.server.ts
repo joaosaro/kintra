@@ -23,6 +23,7 @@ export type PublicMemberAffiliationStats = {
   total: number;
   members: Array<{
     avatarUrl: string | null;
+    connectionRole?: "owner";
     displayName: string;
     relationship: MemberAffiliationRelationship;
     userId: string;
@@ -334,7 +335,7 @@ export async function listMemberAffiliations(
 export async function getPublicMemberAffiliationStats(
   supabase: SupabaseClient,
   organizationId: string,
-  options: { includePrivate?: boolean } = {},
+  options: { includePrivate?: boolean; ownerUserId?: string | null } = {},
 ): Promise<PublicMemberAffiliationStats> {
   const entryType = await getEntryType(supabase, organizationId);
 
@@ -386,7 +387,10 @@ export async function getPublicMemberAffiliationStats(
     counts.set(row.relationship, (counts.get(row.relationship) ?? 0) + 1);
   }
 
-  const profileIds = [...new Set(rows.map((row) => row.userId))].slice(0, 12);
+  const ownerUserId = options.ownerUserId ?? null;
+  const profileIds = [
+    ...new Set([...rows.map((row) => row.userId), ...(ownerUserId ? [ownerUserId] : [])]),
+  ].slice(0, 12);
   const profilesById = new Map<string, { avatarUrl: string | null; displayName: string }>();
 
   if (profileIds.length > 0) {
@@ -406,21 +410,41 @@ export async function getPublicMemberAffiliationStats(
     }
   }
 
-  return {
-    members: rows
-      .filter((row) => profilesById.has(row.userId))
-      .slice(0, 8)
-      .map((row) => {
-        const profile = profilesById.get(row.userId);
+  const members = rows
+    .filter((row) => profilesById.has(row.userId))
+    .slice(0, 8)
+    .map((row) => {
+      const profile = profilesById.get(row.userId);
 
-        return {
-          avatarUrl: profile?.avatarUrl ?? null,
-          displayName: profile?.displayName ?? "",
-          relationship: row.relationship,
-          userId: row.userId,
-          visibility: row.visibility,
-        };
-      }),
+      return {
+        avatarUrl: profile?.avatarUrl ?? null,
+        connectionRole: row.userId === ownerUserId ? ("owner" as const) : undefined,
+        displayName: profile?.displayName ?? "",
+        relationship: row.relationship,
+        userId: row.userId,
+        visibility: row.visibility,
+      };
+    });
+
+  if (
+    ownerUserId &&
+    profilesById.has(ownerUserId) &&
+    !members.some((row) => row.userId === ownerUserId)
+  ) {
+    const profile = profilesById.get(ownerUserId);
+
+    members.unshift({
+      avatarUrl: profile?.avatarUrl ?? null,
+      connectionRole: "owner",
+      displayName: profile?.displayName ?? "",
+      relationship: "member",
+      userId: ownerUserId,
+      visibility: "organization_page",
+    });
+  }
+
+  return {
+    members: members.slice(0, 8),
     relationships: [...counts.entries()]
       .map(([relationship, count]) => ({ count, relationship }))
       .sort((first, second) => second.count - first.count),
