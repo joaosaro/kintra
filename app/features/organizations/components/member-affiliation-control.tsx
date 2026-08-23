@@ -1,6 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 
+import { Icon } from "~/components/icons";
+
 import * as styles from "./organization-profile.css";
 
 import type {
@@ -83,66 +85,72 @@ export function MemberAffiliationControl({ affiliation }: MemberAffiliationContr
           "Add yourself here if this is part of your world. Show up for others, or keep it just for you.",
         )}
       </p>
-      <fetcher.Form method="post" className={styles.affiliationForm}>
-        <input type="hidden" name="intent" value="set-affiliation" />
-        <fieldset className={styles.affiliationChoiceGroup}>
-          <legend>{t("Relationship")}</legend>
-          <div className={styles.affiliationChoiceGrid}>
-            {relationshipOptions.map((relationship) => (
-              <label key={relationship}>
-                <input
-                  type="radio"
-                  name="relationship"
-                  value={relationship}
-                  defaultChecked={selectedRelationship === relationship}
-                />
-                <span>{t(relationshipLabels[relationship])}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        <fieldset className={styles.visibilityChoiceGroup}>
-          <legend>{t("Visibility")}</legend>
-          <label>
-            <input
-              type="radio"
-              name="visibility"
-              value="private"
-              aria-label={t("Private")}
-              defaultChecked={selectedVisibility === "private"}
-            />
+      <details className={styles.connectionComposerDisclosure}>
+        <summary>
+          <span>{optimisticAffiliation ? t("Edit") : t("Add connection")}</span>
+          <Icon name="chevron-down" />
+        </summary>
+        <fetcher.Form method="post" className={styles.affiliationForm}>
+          <input type="hidden" name="intent" value="set-affiliation" />
+          <fieldset className={styles.affiliationChoiceGroup}>
+            <legend>{t("Relationship")}</legend>
+            <div className={styles.affiliationChoiceGrid}>
+              {relationshipOptions.map((relationship) => (
+                <label key={relationship}>
+                  <input
+                    type="radio"
+                    name="relationship"
+                    value={relationship}
+                    defaultChecked={selectedRelationship === relationship}
+                  />
+                  <span>{t(relationshipLabels[relationship])}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset className={styles.visibilityChoiceGroup}>
+            <legend>{t("Visibility")}</legend>
+            <label>
+              <input
+                type="radio"
+                name="visibility"
+                value="private"
+                aria-label={t("Private")}
+                defaultChecked={selectedVisibility === "private"}
+              />
               <span>
                 <strong>{t("Private")}</strong>
                 <small>{t("Hidden from public visitors")}</small>
               </span>
-          </label>
-          <label>
-            <input
-              type="radio"
-              name="visibility"
-              value="organization_page"
-              aria-label={t("Show on this organization")}
-              defaultChecked={selectedVisibility === "organization_page"}
-            />
-            <span>
-              <strong>{t("Show on this organization")}</strong>
-              <small>{t("Let others spot a familiar face")}</small>
-            </span>
-          </label>
-        </fieldset>
-        <p>{t("A small public nod, not official proof or management access.")}</p>
-        <div className={styles.affiliationFormActions}>
-          <button type="submit">
-            {optimisticAffiliation ? t("Update my connection") : t("Add me here")}
-          </button>
-        </div>
-      </fetcher.Form>
-      {optimisticAffiliation ? (
-        <fetcher.Form method="post" className={styles.affiliationRemoveForm}>
-          <input type="hidden" name="intent" value="remove-affiliation" />
-          <button type="submit">{t("Remove connection")}</button>
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="visibility"
+                value="organization_page"
+                aria-label={t("Show on this organization")}
+                defaultChecked={selectedVisibility === "organization_page"}
+              />
+              <span>
+                <strong>{t("Show on this organization")}</strong>
+                <small>{t("Let others spot a familiar face")}</small>
+              </span>
+            </label>
+          </fieldset>
+          <p>{t("A small public nod, not official proof or management access.")}</p>
+          <div className={styles.affiliationFormActions}>
+            <button type="submit">
+              {optimisticAffiliation ? t("Update my connection") : t("Add me here")}
+            </button>
+          </div>
         </fetcher.Form>
-      ) : null}
+        {optimisticAffiliation ? (
+          <fetcher.Form method="post" className={styles.affiliationRemoveForm}>
+            <input type="hidden" name="intent" value="remove-affiliation" />
+            <button type="submit">{t("Remove connection")}</button>
+          </fetcher.Form>
+        ) : null}
+      </details>
     </section>
   );
 }

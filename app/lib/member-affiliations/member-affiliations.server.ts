@@ -22,6 +22,7 @@ export type MemberAffiliatedOrganization = OrganizationSummary &
 export type PublicMemberAffiliationStats = {
   total: number;
   members: Array<{
+    avatarUrl: string | null;
     displayName: string;
     relationship: MemberAffiliationRelationship;
     userId: string;
@@ -386,20 +387,21 @@ export async function getPublicMemberAffiliationStats(
   }
 
   const profileIds = [...new Set(rows.map((row) => row.userId))].slice(0, 12);
-  const profilesById = new Map<string, string>();
+  const profilesById = new Map<string, { avatarUrl: string | null; displayName: string }>();
 
   if (profileIds.length > 0) {
     const { data: profiles } = await supabase
       .from("profiles")
-      .select("id, display_name")
+      .select("id, avatar_url, display_name")
       .in("id", profileIds);
 
     for (const profile of profiles ?? []) {
       const id = String(profile.id ?? "");
+      const avatarUrl = String(profile.avatar_url ?? "").trim() || null;
       const displayName = String(profile.display_name ?? "").trim();
 
       if (id && displayName) {
-        profilesById.set(id, displayName);
+        profilesById.set(id, { avatarUrl, displayName });
       }
     }
   }
@@ -408,12 +410,17 @@ export async function getPublicMemberAffiliationStats(
     members: rows
       .filter((row) => profilesById.has(row.userId))
       .slice(0, 8)
-      .map((row) => ({
-        displayName: profilesById.get(row.userId) ?? "",
-        relationship: row.relationship,
-        userId: row.userId,
-        visibility: row.visibility,
-      })),
+      .map((row) => {
+        const profile = profilesById.get(row.userId);
+
+        return {
+          avatarUrl: profile?.avatarUrl ?? null,
+          displayName: profile?.displayName ?? "",
+          relationship: row.relationship,
+          userId: row.userId,
+          visibility: row.visibility,
+        };
+      }),
     relationships: [...counts.entries()]
       .map(([relationship, count]) => ({ count, relationship }))
       .sort((first, second) => second.count - first.count),

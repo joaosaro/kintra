@@ -1,7 +1,5 @@
 import { useTranslation } from "react-i18next";
 
-import { Icon } from "~/components/icons";
-
 import * as styles from "./organization-profile.css";
 
 import type {
@@ -23,8 +21,6 @@ const relationshipLabels = {
   supporter: "Supporter",
 } as const satisfies Record<MemberAffiliationRelationship, string>;
 
-const avatarSlots = ["first", "second", "third", "fourth", "fifth", "sixth"] as const;
-
 function initialsFromName(name: string) {
   return name
     .split(/\s+/)
@@ -43,18 +39,26 @@ export function PeopleConnectedPanel({
   const { t } = useTranslation();
   const isVisibleHere = memberAffiliation?.visibility === "organization_page";
   const hasConnections = stats.total > 0;
-  const avatarCount = Math.min(Math.max(stats.total, 1), 4);
   const visibleMembers = stats.members.slice(0, 5);
+  const leadMembers = visibleMembers.slice(0, 4);
+  const fallbackAvatarCount = Math.max(Math.min(stats.total, 4) - leadMembers.length, 0);
   const hiddenMemberCount = Math.max(stats.total - visibleMembers.length, 0);
 
   return (
     <section className={styles.connectedPanel} aria-labelledby="people-connected-title">
       <div className={styles.connectedLead}>
         <div className={styles.connectedAvatars} aria-hidden="true">
-          {avatarSlots.slice(0, avatarCount).map((slot) => (
-            <span key={slot}>
-              <Icon name="users" />
+          {leadMembers.map((member) => (
+            <span key={member.userId}>
+              {member.avatarUrl ? (
+                <img src={member.avatarUrl} alt="" referrerPolicy="no-referrer" />
+              ) : (
+                initialsFromName(member.displayName)
+              )}
             </span>
+          ))}
+          {Array.from({ length: hasConnections ? fallbackAvatarCount : 1 }, (_, index) => (
+            <span key={`fallback-${index}`} />
           ))}
         </div>
         <div>
@@ -88,7 +92,13 @@ export function PeopleConnectedPanel({
           <div className={styles.connectedMembers} aria-label={t("Visible member profiles")}>
             {visibleMembers.map((member) => (
               <span key={member.userId}>
-                <strong aria-hidden="true">{initialsFromName(member.displayName)}</strong>
+                <strong aria-hidden="true">
+                  {member.avatarUrl ? (
+                    <img src={member.avatarUrl} alt="" referrerPolicy="no-referrer" />
+                  ) : (
+                    initialsFromName(member.displayName)
+                  )}
+                </strong>
                 <span>
                   {member.displayName}
                   {canSeeAllAffiliations && member.visibility === "private" ? (
