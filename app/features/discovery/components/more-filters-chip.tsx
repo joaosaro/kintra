@@ -187,7 +187,7 @@ export function MoreFiltersChip({
       <button
         aria-label={t("Close")}
         className={styles.popoverBackdrop}
-        onClick={() => setOpen(false)}
+        onClick={closePopover}
         type="button"
       />
       <div
@@ -267,7 +267,7 @@ export function MoreFiltersChip({
           <button type="button" className={styles.filterResetButton} onClick={clear}>
             {t("Clear filters")}
           </button>
-          <button type="button" className={styles.filterDoneButton} onClick={() => setOpen(false)}>
+          <button type="button" className={styles.filterDoneButton} onClick={closePopover}>
             {t("Done")}
           </button>
         </div>

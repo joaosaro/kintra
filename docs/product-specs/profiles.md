@@ -29,6 +29,19 @@ that saved state reflected across profile and discovery UI. Saving is personal
 bookmarking only; it does not create public signals, collections, rankings, or
 recommendations.
 
+A signed-in member can also mark a personal relationship with the organization,
+such as member, volunteer, supporter, interested, or former member. This is
+separate from saving. The relationship defaults to private and can be edited or
+removed by the member. Public display is opt-in only and belongs to member
+profile surfaces, not public organization member lists in the MVP.
+
+The profile should make the difference clear:
+
+- Save means the user wants to revisit the organization.
+- A member affiliation means the user is declaring a personal connection.
+- A claim means the user is asking to manage the public profile as a verified
+  representative.
+
 ## Organization Representative Journey
 
 If a profile is managed by Kintrae, a signed-in organization representative can
@@ -50,9 +63,29 @@ and ordinary contributor surfaces.
 
 The public profile should give visitors enough context to understand the
 organization without needing to inspect an internal record. The top area
-combines identity, location, claim status, save/share actions, category context,
-media or fallback media, practical information, and navigation to profile
-sections.
+combines identity, location, claim status, save/share actions, optional personal
+affiliation state for signed-in members, category context, media or fallback
+media, practical information, and navigation to profile sections.
+
+## Engagement Actions
+
+Organization profiles are the main product surface for turning discovery into
+participation. The top profile action area should prioritize practical next
+steps:
+
+- save for later
+- share the profile
+- contact the organization
+- open the website or social profile when available
+- get directions or understand location visibility when relevant
+- mark a personal member affiliation when signed in
+- suggest an update when information is missing or stale
+- claim the profile when acting as an organization representative
+
+The "How to join" section should be visible when joining, volunteering,
+membership, participation, or support information exists. If the information is
+missing, the profile may invite a signed-in contributor to suggest an update
+instead of presenting a dead end.
 
 ## Media Behavior
 
@@ -83,6 +116,9 @@ curator-managed, and not set by ordinary contributors.
 - Profiles should answer "what is this?" and "how do I engage?" quickly.
 - Save and share actions support lightweight participation without turning
   Kintrae into a social platform.
+- Member affiliations support belonging but are private by default and are not
+  proof of membership or representative status.
+- Public organization pages should not show member lists in the MVP.
 - Representative-managed status should be visible when a profile has an
   approved organization owner.
 - Curator-only controls and safety fields should not appear to public visitors

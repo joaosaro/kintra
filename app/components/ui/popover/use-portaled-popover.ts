@@ -2,6 +2,8 @@ import { useEffect, useState, type RefObject } from "react";
 
 import { useHydrated } from "~/lib/utils/use-hydrated";
 
+import { useDismissablePopover } from "./use-dismissable-popover";
+
 type PopoverFrame = {
   top: number;
   left: number;
@@ -32,6 +34,11 @@ export function usePortaledPopover({
 }) {
   const portalReady = useHydrated();
   const [frame, setFrame] = useState<PopoverFrame | null>(null);
+  useDismissablePopover({
+    onClose,
+    open,
+    refs: [dialogRef, triggerRef],
+  });
 
   useEffect(() => {
     if (!open) {

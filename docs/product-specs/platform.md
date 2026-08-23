@@ -12,13 +12,15 @@ of scope.
 
 ## Authentication Journey
 
-When a visitor tries to save, contribute, claim, or use a role-restricted area,
-Kintrae sends them through Google sign-in with Supabase Auth. After sign-in, the
-app returns them only to a safe destination inside the product. Logout removes
-the authenticated session from the app experience.
+When a visitor tries to save, mark a personal affiliation, contribute, claim, or
+use a role-restricted area, Kintrae sends them through Google sign-in with
+Supabase Auth. After sign-in, the app returns them only to a safe destination
+inside the product. Logout removes the authenticated session from the app
+experience.
 
-A signed-in user can see their profile page with name, email, and assigned role.
-Navigation adapts for member, curator, and admin roles.
+A signed-in user can see their profile page with name, email, assigned role,
+saved organizations, and private member affiliations. Navigation adapts for
+member, curator, and admin roles.
 
 Current constraint: Google is the only implemented sign-in method.
 
@@ -27,6 +29,8 @@ Current constraint: Google is the only implemented sign-in method.
 - Localization is not a future feature; it already shapes route structure and
   navigation
 - Authentication is necessary for saving and contributing
+- Authentication is necessary for member affiliations, and affiliations are
+  private by default
 - Editorial framing is part of the product, not just supporting content
 - Role-aware navigation should reveal appropriate operational entry points
   without exposing restricted actions to the wrong clients

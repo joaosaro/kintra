@@ -8,6 +8,7 @@ Use the split product spec set in this folder instead:
 - [Overview](./overview.md)
 - [Discovery](./discovery.md)
 - [Profiles](./profiles.md)
+- [Member Affiliations](./member-affiliations.md)
 - [Contributions](./contributions.md)
 - [Moderation](./moderation.md)
 - [Admin](./admin.md)

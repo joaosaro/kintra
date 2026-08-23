@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { useDismissablePopover } from "~/components/ui/popover/use-dismissable-popover";
 import { getLocationLabel } from "~/lib/organizations/location-labels";
 
 import { buildMatchingGroups, buildNeighborhoodsByCity } from "./location-filter-options";
@@ -20,6 +21,7 @@ export function LocationFilterChip({
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -28,10 +30,11 @@ export function LocationFilterChip({
     }
   }, [open]);
 
-  const close = () => {
+  const close = useCallback(() => {
     setOpen(false);
     setSearch("");
-  };
+  }, []);
+  useDismissablePopover({ onClose: close, open, refs: [wrapperRef] });
 
   const neighborhoodsByCity = buildNeighborhoodsByCity(allOrganizations);
   const searchLower = search.toLowerCase();
@@ -67,7 +70,7 @@ export function LocationFilterChip({
   }
 
   return (
-    <div className={styles.filterChipWrap}>
+    <div className={styles.filterChipWrap} ref={wrapperRef}>
       <button type="button" className={getChipClassName()} onClick={handleChipClick}>
         {label}
         {getChipSuffix()}

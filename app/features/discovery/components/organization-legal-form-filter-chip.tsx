@@ -1,5 +1,7 @@
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+
+import { useDismissablePopover } from "~/components/ui/popover/use-dismissable-popover";
 
 import * as styles from "./results-panel.css";
 
@@ -14,6 +16,9 @@ export function OrganizationLegalFormFilterChip({
 }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const close = useCallback(() => setOpen(false), []);
+  useDismissablePopover({ onClose: close, open, refs: [wrapperRef] });
   const label =
     organizationLegalForm === "all"
       ? t("All legal forms")
@@ -24,7 +29,7 @@ export function OrganizationLegalFormFilterChip({
           : t("Informal");
 
   return (
-    <div className={styles.filterChipWrap}>
+    <div className={styles.filterChipWrap} ref={wrapperRef}>
       <button
         type="button"
         className={styles.filterChip}
@@ -37,7 +42,7 @@ export function OrganizationLegalFormFilterChip({
           <button
             aria-label={t("Close")}
             className={styles.popoverBackdrop}
-            onClick={() => setOpen(false)}
+            onClick={close}
             type="button"
           />
           <div className={styles.popover} role="listbox">
@@ -49,7 +54,7 @@ export function OrganizationLegalFormFilterChip({
                   className={styles.popoverOption}
                   onClick={() => {
                     onOrganizationLegalFormChange(value);
-                    setOpen(false);
+                    close();
                   }}
                 >
                   {value === "all"
