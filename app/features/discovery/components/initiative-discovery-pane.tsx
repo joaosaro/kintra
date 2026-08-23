@@ -2,15 +2,16 @@ import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/icons";
 import { DiscoveryMap } from "~/features/discovery/components/discovery-map";
+import { useInitiativeBoundary } from "~/features/discovery/hooks/use-initiative-boundary";
 import {
   getInitiativeBoundaryRequest,
   getInitiativeAreaScopeLabel,
 } from "~/lib/organizations/initiative-areas";
-import { useInitiativeBoundary } from "~/features/discovery/hooks/use-initiative-boundary";
 import { getCityLabel } from "~/lib/organizations/location-labels";
 
 import * as styles from "./discovery-shell.css";
 
+import type { TFunction } from "i18next";
 import type { OrganizationSummary } from "~/lib/organizations/types";
 
 type InitiativeDiscoveryPaneProps = {
@@ -21,7 +22,7 @@ type InitiativeDiscoveryPaneProps = {
 
 function getAreaLabel(
   organization: OrganizationSummary,
-  t: ReturnType<typeof useTranslation>["t"],
+  t: TFunction<"translation", undefined>,
 ) {
   if (organization.organizationType !== "initiative") {
     return [organization.neighborhood, organization.city].filter(Boolean).join(", ");
@@ -30,13 +31,13 @@ function getAreaLabel(
   const cityLabel = getCityLabel(organization.city, t);
 
   if (!organization.neighborhood) {
-    return t("{{city}}-wide", { city: cityLabel });
+    return String(t("{{city}}-wide", { city: cityLabel }));
   }
 
-  return t("{{area}} and wider {{city}}", {
+  return String(t("{{area}} and wider {{city}}", {
     area: organization.neighborhood,
     city: cityLabel,
-  });
+  }));
 }
 
 export function InitiativeDiscoveryPane({

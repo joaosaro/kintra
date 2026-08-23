@@ -3,11 +3,11 @@ import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/icons";
 import { DiscoveryMap } from "~/features/discovery/components/discovery-map";
+import { useInitiativeBoundary } from "~/features/discovery/hooks/use-initiative-boundary";
 import {
   getInitiativeBoundaryRequest,
   getInitiativeAreaScopeLabel,
 } from "~/lib/organizations/initiative-areas";
-import { useInitiativeBoundary } from "~/features/discovery/hooks/use-initiative-boundary";
 
 import * as styles from "./organization-profile.css";
 

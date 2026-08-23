@@ -1,0 +1,162 @@
+import { useTranslation } from "react-i18next";
+import { Form, Link } from "react-router";
+
+import { SiteHeader } from "~/components/site-header";
+import {
+  communityIdeaMemberVisibilities,
+  communityIdeaParticipationTypes,
+} from "~/lib/community-ideas/types";
+import {
+  getCommunityIdeaParticipationLabel,
+} from "~/lib/community-ideas/validation";
+import { useLocalizedPath } from "~/lib/i18n-react";
+import { categories } from "~/lib/organizations/fixtures";
+
+import * as styles from "./community-ideas.css";
+
+import type { CommunityIdeaFormValues } from "~/lib/community-ideas/types";
+import type {
+  CommunityIdeaFormErrors,
+} from "~/lib/community-ideas/validation";
+import type en from "~/locales/en";
+
+type TKey = keyof typeof en;
+
+const defaultValues: CommunityIdeaFormValues = {
+  category: "other",
+  city: "",
+  description: "",
+  neighborhood: "",
+  organizerVisibility: "members",
+  participationNeeds: [],
+  summary: "",
+  title: "",
+};
+
+export function CommunityIdeaForm({
+  errors,
+  mode,
+  values,
+}: {
+  errors?: CommunityIdeaFormErrors;
+  mode: "create" | "edit";
+  values?: CommunityIdeaFormValues;
+}) {
+  const { t } = useTranslation();
+  const localizedPath = useLocalizedPath();
+  const formValues = values ?? defaultValues;
+
+  return (
+    <div className={styles.page}>
+      <SiteHeader />
+      <main className={styles.main}>
+        <header className={styles.header}>
+          <div>
+            <p className={styles.eyebrow}>{t("Community Ideas")}</p>
+            <h1>{mode === "create" ? t("Start a community idea") : t("Edit community idea")}</h1>
+            <p>{t("Describe what should exist, where it could happen, and how others can help.")}</p>
+          </div>
+          <Link className={styles.secondary} to={localizedPath("/ideas")}>
+            {t("Back to ideas")}
+          </Link>
+        </header>
+
+        {errors?.form ? <p className={styles.dangerNotice}>{t(errors.form as TKey)}</p> : null}
+
+        <Form className={styles.form} method="post">
+          <div className={styles.field}>
+            <label htmlFor="title">{t("Idea title")}</label>
+            <input id="title" name="title" defaultValue={formValues.title} maxLength={120} />
+            {errors?.title ? <p className={styles.error}>{t(errors.title as TKey)}</p> : null}
+          </div>
+
+          <div className={styles.field}>
+            <label htmlFor="summary">{t("Short summary")}</label>
+            <textarea id="summary" name="summary" defaultValue={formValues.summary} maxLength={240} />
+            <p className={styles.hint}>{t("Use one or two sentences people can scan quickly.")}</p>
+            {errors?.summary ? <p className={styles.error}>{t(errors.summary as TKey)}</p> : null}
+          </div>
+
+          <div className={styles.field}>
+            <label htmlFor="description">{t("Full description")}</label>
+            <textarea
+              id="description"
+              name="description"
+              defaultValue={formValues.description}
+              maxLength={4000}
+            />
+            {errors?.description ? (
+              <p className={styles.error}>{t(errors.description as TKey)}</p>
+            ) : null}
+          </div>
+
+          <div className={styles.field}>
+            <label htmlFor="category">{t("Category")}</label>
+            <select id="category" name="category" defaultValue={formValues.category}>
+              {categories.map((category) => (
+                <option key={category.key} value={category.key}>
+                  {t(category.label)}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className={styles.field}>
+            <label htmlFor="city">{t("City")}</label>
+            <input id="city" name="city" defaultValue={formValues.city} maxLength={120} />
+            {errors?.city ? <p className={styles.error}>{t(errors.city as TKey)}</p> : null}
+          </div>
+
+          <div className={styles.field}>
+            <label htmlFor="neighborhood">{t("Neighborhood")}</label>
+            <input
+              id="neighborhood"
+              name="neighborhood"
+              defaultValue={formValues.neighborhood}
+              maxLength={120}
+            />
+          </div>
+
+          <div className={styles.field}>
+            <label>{t("What this idea needs")}</label>
+            <div className={styles.checkGrid}>
+              {communityIdeaParticipationTypes.map((type) => (
+                <label className={styles.checkbox} key={type}>
+                  <input
+                    type="checkbox"
+                    name="participationNeeds"
+                    value={type}
+                    defaultChecked={formValues.participationNeeds.includes(type)}
+                  />
+                  {t(getCommunityIdeaParticipationLabel(type) as TKey)}
+                </label>
+              ))}
+            </div>
+            {errors?.participationNeeds ? (
+              <p className={styles.error}>{t(errors.participationNeeds as TKey)}</p>
+            ) : null}
+          </div>
+
+          <div className={styles.field}>
+            <label htmlFor="organizerVisibility">{t("Organizer visibility")}</label>
+            <select
+              id="organizerVisibility"
+              name="organizerVisibility"
+              defaultValue={formValues.organizerVisibility}
+            >
+              {communityIdeaMemberVisibilities.map((visibility) => (
+                <option key={visibility} value={visibility}>
+                  {t(visibility === "private" ? "Private" : visibility === "public" ? "Public" : "Members only")}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <button className={styles.primary} type="submit">
+            {mode === "create" ? t("Submit idea for review") : t("Save idea")}
+          </button>
+        </Form>
+      </main>
+    </div>
+  );
+}

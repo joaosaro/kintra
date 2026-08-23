@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 
-import type { InitiativeReferencePoint } from "~/lib/organizations/initiative-areas";
-
 type GeoJsonGeometry = {
   type: "Polygon" | "MultiPolygon";
   coordinates: unknown;
@@ -132,7 +130,6 @@ export function useInitiativeBoundary({
       }
     }
 
-    setBoundary(null);
     void load();
 
     return () => {

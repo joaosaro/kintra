@@ -1,0 +1,597 @@
+import { redirect } from "react-router";
+
+import { localizePath } from "~/lib/i18n";
+import { categories } from "~/lib/organizations/fixtures";
+import { slugify } from "~/lib/utils/slugify";
+
+import {
+  isCommunityIdeaParticipationType,
+  isCommunityIdeaStatus,
+  parseCommunityIdeaForm,
+  parseCommunityIdeaJoinForm,
+} from "./validation";
+
+import type {
+  CommunityIdeaDetail,
+  CommunityIdeaFilters,
+  CommunityIdeaFormValues,
+  CommunityIdeaJoinValues,
+  CommunityIdeaMember,
+  CommunityIdeaMemberVisibility,
+  CommunityIdeaParticipationType,
+  CommunityIdeaReply,
+  CommunityIdeaStatus,
+  CommunityIdeaSummary,
+  CommunityIdeaUpdate,
+} from "./types";
+import type { SupabaseClient, User } from "@supabase/supabase-js";
+import type { SupportedLocale } from "~/lib/i18n";
+import type { CategoryKey } from "~/lib/organizations/types";
+
+type DatabaseRow = Record<string, unknown>;
+
+const ideaFields = `
+  id,
+  slug,
+  title,
+  summary,
+  description,
+  category,
+  city,
+  neighborhood,
+  status,
+  participation_needs,
+  created_by,
+  creator_display_name,
+  organizer_visibility,
+  member_count,
+  update_count,
+  created_at,
+  updated_at
+`;
+
+function isMissingCommunityIdeasTable(error: unknown) {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "message" in error &&
+    typeof error.message === "string" &&
+    (error.message.includes("community_ideas") ||
+      error.message.includes("community_idea_members") ||
+      error.message.includes("does not exist"))
+  );
+}
+
+function isDuplicateSlug(error: unknown) {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    error.code === "23505"
+  );
+}
+
+function getCategory(value: unknown): CategoryKey {
+  return categories.some((category) => category.key === value) ? (value as CategoryKey) : "other";
+}
+
+function getParticipationNeeds(value: unknown): CommunityIdeaParticipationType[] {
+  return Array.isArray(value) ? value.map(String).filter(isCommunityIdeaParticipationType) : [];
+}
+
+function getStatus(value: unknown): CommunityIdeaStatus {
+  return typeof value === "string" && isCommunityIdeaStatus(value) ? value : "pending_review";
+}
+
+function getVisibility(value: unknown): CommunityIdeaMemberVisibility {
+  return value === "private" || value === "public" || value === "members" ? value : "members";
+}
+
+function mapIdeaSummary(row: DatabaseRow): CommunityIdeaSummary {
+  return {
+    category: getCategory(row.category),
+    city: String(row.city ?? ""),
+    createdAt: String(row.created_at),
+    id: String(row.id),
+    memberCount: Number(row.member_count ?? 0),
+    neighborhood: String(row.neighborhood ?? ""),
+    participationNeeds: getParticipationNeeds(row.participation_needs),
+    slug: String(row.slug),
+    status: getStatus(row.status),
+    summary: String(row.summary ?? ""),
+    title: String(row.title ?? ""),
+    updateCount: Number(row.update_count ?? 0),
+    updatedAt: String(row.updated_at),
+  };
+}
+
+function mapMember(row: DatabaseRow): CommunityIdeaMember {
+  return {
+    createdAt: String(row.created_at),
+    displayName: String(row.display_name ?? "Member"),
+    id: String(row.id),
+    introNote: row.intro_note ? String(row.intro_note) : null,
+    participationType: isCommunityIdeaParticipationType(String(row.participation_type))
+      ? (String(row.participation_type) as CommunityIdeaParticipationType)
+      : "attend",
+    visibility: getVisibility(row.visibility),
+  };
+}
+
+function mapUpdate(row: DatabaseRow): CommunityIdeaUpdate {
+  return {
+    authorDisplayName: String(row.author_display_name ?? "Organizer"),
+    body: String(row.body ?? ""),
+    createdAt: String(row.created_at),
+    id: String(row.id),
+  };
+}
+
+function mapReply(row: DatabaseRow): CommunityIdeaReply {
+  return {
+    authorDisplayName: String(row.author_display_name ?? "Member"),
+    body: String(row.body ?? ""),
+    createdAt: String(row.created_at),
+    id: String(row.id),
+  };
+}
+
+function getDisplayName(user: User) {
+  const metadata = user.user_metadata;
+  const name = metadata.full_name ?? metadata.name;
+
+  return typeof name === "string" && name.trim() ? name.trim().slice(0, 120) : user.email ?? "Member";
+}
+
+function getIdeaPath(locale: SupportedLocale, slug: string, search?: Record<string, string>) {
+  const path = localizePath(locale, `/ideas/${slug}`);
+  const params = new URLSearchParams(search);
+  const suffix = params.size > 0 ? `?${params.toString()}` : "";
+
+  return `${path}${suffix}`;
+}
+
+function buildSlug(title: string, attempt: number) {
+  const base = slugify(title) || "community-idea";
+
+  return attempt === 0 ? base : `${base}-${crypto.randomUUID().slice(0, 8)}`;
+}
+
+function filterIdeas(ideas: CommunityIdeaSummary[], filters: CommunityIdeaFilters) {
+  const query = filters.query.trim().toLowerCase();
+
+  return ideas.filter((idea) => {
+    const matchesQuery =
+      !query ||
+      idea.title.toLowerCase().includes(query) ||
+      idea.summary.toLowerCase().includes(query) ||
+      idea.city.toLowerCase().includes(query) ||
+      idea.neighborhood.toLowerCase().includes(query);
+    const matchesCategory = filters.category === "all" || idea.category === filters.category;
+    const matchesStatus = filters.status === "all" || idea.status === filters.status;
+
+    return matchesQuery && matchesCategory && matchesStatus;
+  });
+}
+
+export function parseCommunityIdeaFilters(request: Request): CommunityIdeaFilters {
+  const searchParams = new URL(request.url).searchParams;
+  const category = searchParams.get("category") ?? "all";
+  const status = searchParams.get("status") ?? "all";
+
+  return {
+    category:
+      category === "all" || categories.some((candidate) => candidate.key === category)
+        ? (category as CommunityIdeaFilters["category"])
+        : "all",
+    query: searchParams.get("q")?.trim() ?? "",
+    status:
+      status === "all" || isCommunityIdeaStatus(status)
+        ? (status as CommunityIdeaFilters["status"])
+        : "all",
+  };
+}
+
+export async function listCommunityIdeas(
+  supabase: SupabaseClient,
+  filters: CommunityIdeaFilters,
+) {
+  const { data, error } = await supabase
+    .from("community_ideas")
+    .select(ideaFields)
+    .in("status", ["open", "launched", "paused"])
+    .order("updated_at", { ascending: false });
+
+  if (error) {
+    if (isMissingCommunityIdeasTable(error)) {
+      return [];
+    }
+
+    throw error;
+  }
+
+  return filterIdeas((data ?? []).map((row) => mapIdeaSummary(row as DatabaseRow)), filters);
+}
+
+export async function listMyCommunityIdeas(supabase: SupabaseClient, userId: string) {
+  const [{ data: owned, error: ownedError }, { data: joined, error: joinedError }] =
+    await Promise.all([
+      supabase
+        .from("community_ideas")
+        .select(ideaFields)
+        .eq("created_by", userId)
+        .order("updated_at", { ascending: false }),
+      supabase
+        .from("community_idea_members")
+        .select(`community_ideas(${ideaFields})`)
+        .eq("user_id", userId)
+        .order("updated_at", { ascending: false }),
+    ]);
+
+  if (ownedError || joinedError) {
+    if (isMissingCommunityIdeasTable(ownedError ?? joinedError)) {
+      return { joined: [], owned: [] };
+    }
+
+    throw ownedError ?? joinedError;
+  }
+
+  return {
+    joined: (joined ?? [])
+      .flatMap((row) => {
+        const idea = (row as DatabaseRow).community_ideas;
+
+        return idea && typeof idea === "object" ? [mapIdeaSummary(idea as DatabaseRow)] : [];
+      })
+      .filter((idea, index, ideas) => ideas.findIndex((candidate) => candidate.id === idea.id) === index),
+    owned: (owned ?? []).map((row) => mapIdeaSummary(row as DatabaseRow)),
+  };
+}
+
+export async function listPendingCommunityIdeas(supabase: SupabaseClient) {
+  const { data, error } = await supabase
+    .from("community_ideas")
+    .select(ideaFields)
+    .eq("status", "pending_review")
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    if (isMissingCommunityIdeasTable(error)) {
+      return [];
+    }
+
+    throw error;
+  }
+
+  return (data ?? []).map((row) => mapIdeaSummary(row as DatabaseRow));
+}
+
+export async function getCommunityIdeaDetail(
+  supabase: SupabaseClient,
+  slug: string,
+  userId?: string | null,
+) {
+  const { data, error } = await supabase
+    .from("community_ideas")
+    .select(ideaFields)
+    .eq("slug", slug)
+    .maybeSingle();
+
+  if (error) {
+    if (isMissingCommunityIdeasTable(error)) {
+      return null;
+    }
+
+    throw error;
+  }
+
+  if (!data) {
+    return null;
+  }
+
+  const idea = mapIdeaSummary(data as DatabaseRow);
+  const detailBase = data as DatabaseRow;
+  const [{ data: members }, { data: updates }, { data: replies }, membershipResult] =
+    await Promise.all([
+      supabase
+        .from("community_idea_members")
+        .select("id, display_name, participation_type, intro_note, visibility, created_at")
+        .eq("idea_id", idea.id)
+        .in("visibility", ["members", "public"])
+        .order("created_at", { ascending: true }),
+      supabase
+        .from("community_idea_updates")
+        .select("id, body, author_display_name, created_at")
+        .eq("idea_id", idea.id)
+        .eq("is_hidden", false)
+        .order("created_at", { ascending: false }),
+      supabase
+        .from("community_idea_replies")
+        .select("id, body, author_display_name, created_at")
+        .eq("idea_id", idea.id)
+        .eq("is_hidden", false)
+        .order("created_at", { ascending: true }),
+      userId
+        ? supabase
+            .from("community_idea_members")
+            .select("id, display_name, participation_type, intro_note, visibility, created_at")
+            .eq("idea_id", idea.id)
+            .eq("user_id", userId)
+            .maybeSingle()
+        : Promise.resolve({ data: null }),
+    ]);
+
+  return {
+    ...idea,
+    createdBy: String(detailBase.created_by ?? ""),
+    creatorDisplayName: String(detailBase.creator_display_name ?? "Organizer"),
+    description: String(detailBase.description ?? ""),
+    members: (members ?? []).map((row) => mapMember(row as DatabaseRow)),
+    organizerVisibility: getVisibility(detailBase.organizer_visibility),
+    replies: (replies ?? []).map((row) => mapReply(row as DatabaseRow)),
+    updates: (updates ?? []).map((row) => mapUpdate(row as DatabaseRow)),
+    viewerMembership: membershipResult.data ? mapMember(membershipResult.data as DatabaseRow) : null,
+  } satisfies CommunityIdeaDetail;
+}
+
+export async function createCommunityIdea({
+  formData,
+  headers,
+  locale,
+  supabase,
+  user,
+}: {
+  formData: FormData;
+  headers: Headers;
+  locale: SupportedLocale;
+  supabase: SupabaseClient;
+  user: User;
+}) {
+  const parsed = parseCommunityIdeaForm(formData);
+
+  if (Object.keys(parsed.errors).length > 0) {
+    return { errors: parsed.errors, values: parsed.values };
+  }
+
+  const displayName = getDisplayName(user);
+
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const payload = toIdeaPayload(parsed.values, {
+      displayName,
+      slug: buildSlug(parsed.values.title, attempt),
+      userId: user.id,
+    });
+    const { data, error } = await supabase
+      .from("community_ideas")
+      .insert(payload)
+      .select("slug")
+      .single();
+
+    if (!error && data) {
+      throw redirect(getIdeaPath(locale, String(data.slug), { notice: "submitted" }), { headers });
+    }
+
+    if (!isDuplicateSlug(error)) {
+      return {
+        errors: { form: "Could not start this community idea. Please try again." },
+        values: parsed.values,
+      };
+    }
+  }
+
+  return {
+    errors: { form: "Could not create a unique idea link. Please try again." },
+    values: parsed.values,
+  };
+}
+
+function toIdeaPayload(
+  values: CommunityIdeaFormValues,
+  context: { displayName: string; slug: string; userId: string },
+) {
+  return {
+    category: values.category,
+    city: values.city,
+    created_by: context.userId,
+    creator_display_name: context.displayName,
+    description: values.description,
+    neighborhood: values.neighborhood || null,
+    organizer_visibility: values.organizerVisibility,
+    participation_needs: values.participationNeeds,
+    slug: context.slug,
+    status: "pending_review",
+    summary: values.summary,
+    title: values.title,
+  };
+}
+
+export async function updateCommunityIdea({
+  formData,
+  headers,
+  idea,
+  locale,
+  supabase,
+}: {
+  formData: FormData;
+  headers: Headers;
+  idea: CommunityIdeaDetail;
+  locale: SupportedLocale;
+  supabase: SupabaseClient;
+}) {
+  const parsed = parseCommunityIdeaForm(formData);
+
+  if (Object.keys(parsed.errors).length > 0) {
+    return { errors: parsed.errors, values: parsed.values };
+  }
+
+  const { error } = await supabase
+    .from("community_ideas")
+    .update({
+      category: parsed.values.category,
+      city: parsed.values.city,
+      description: parsed.values.description,
+      neighborhood: parsed.values.neighborhood || null,
+      organizer_visibility: parsed.values.organizerVisibility,
+      participation_needs: parsed.values.participationNeeds,
+      summary: parsed.values.summary,
+      title: parsed.values.title,
+    })
+    .eq("id", idea.id);
+
+  if (error) {
+    return {
+      errors: { form: "Could not save this community idea. Please try again." },
+      values: parsed.values,
+    };
+  }
+
+  throw redirect(getIdeaPath(locale, idea.slug, { notice: "updated" }), { headers });
+}
+
+export async function joinCommunityIdea({
+  formData,
+  headers,
+  idea,
+  locale,
+  supabase,
+  user,
+}: {
+  formData: FormData;
+  headers: Headers;
+  idea: CommunityIdeaDetail;
+  locale: SupportedLocale;
+  supabase: SupabaseClient;
+  user: User;
+}) {
+  const parsed = parseCommunityIdeaJoinForm(formData);
+  const payload = toJoinPayload(parsed.values, {
+    displayName: getDisplayName(user),
+    ideaId: idea.id,
+    userId: user.id,
+  });
+  const { error } = await supabase
+    .from("community_idea_members")
+    .upsert(payload, { onConflict: "idea_id,user_id" });
+
+  if (error) {
+    throw redirect(getIdeaPath(locale, idea.slug, { error: "join-failed" }), { headers });
+  }
+
+  throw redirect(getIdeaPath(locale, idea.slug, { notice: "joined" }), { headers });
+}
+
+function toJoinPayload(
+  values: CommunityIdeaJoinValues,
+  context: { displayName: string; ideaId: string; userId: string },
+) {
+  return {
+    display_name: context.displayName,
+    idea_id: context.ideaId,
+    intro_note: values.introNote || null,
+    participation_type: values.participationType,
+    user_id: context.userId,
+    visibility: values.visibility,
+  };
+}
+
+export async function leaveCommunityIdea({
+  headers,
+  idea,
+  locale,
+  supabase,
+  userId,
+}: {
+  headers: Headers;
+  idea: CommunityIdeaDetail;
+  locale: SupportedLocale;
+  supabase: SupabaseClient;
+  userId: string;
+}) {
+  await supabase.from("community_idea_members").delete().eq("idea_id", idea.id).eq("user_id", userId);
+
+  throw redirect(getIdeaPath(locale, idea.slug, { notice: "left" }), { headers });
+}
+
+export async function addCommunityIdeaUpdate({
+  body,
+  headers,
+  idea,
+  locale,
+  supabase,
+  user,
+}: {
+  body: string;
+  headers: Headers;
+  idea: CommunityIdeaDetail;
+  locale: SupportedLocale;
+  supabase: SupabaseClient;
+  user: User;
+}) {
+  const trimmed = body.trim().slice(0, 1600);
+
+  if (trimmed.length >= 5) {
+    await supabase.from("community_idea_updates").insert({
+      author_display_name: getDisplayName(user),
+      author_id: user.id,
+      body: trimmed,
+      idea_id: idea.id,
+    });
+  }
+
+  throw redirect(getIdeaPath(locale, idea.slug), { headers });
+}
+
+export async function addCommunityIdeaReply({
+  body,
+  headers,
+  idea,
+  locale,
+  supabase,
+  user,
+}: {
+  body: string;
+  headers: Headers;
+  idea: CommunityIdeaDetail;
+  locale: SupportedLocale;
+  supabase: SupabaseClient;
+  user: User;
+}) {
+  const trimmed = body.trim().slice(0, 1200);
+
+  if (trimmed.length >= 5) {
+    await supabase.from("community_idea_replies").insert({
+      author_display_name: getDisplayName(user),
+      author_id: user.id,
+      body: trimmed,
+      idea_id: idea.id,
+    });
+  }
+
+  throw redirect(getIdeaPath(locale, idea.slug), { headers });
+}
+
+export async function reviewCommunityIdea({
+  formData,
+  headers,
+  idea,
+  locale,
+  supabase,
+}: {
+  formData: FormData;
+  headers: Headers;
+  idea: CommunityIdeaSummary;
+  locale: SupportedLocale;
+  supabase: SupabaseClient;
+}) {
+  const intent = String(formData.get("intent") ?? "");
+  const nextStatus = intent === "approve" ? "open" : intent === "reject" ? "rejected" : null;
+
+  if (nextStatus) {
+    await supabase
+      .from("community_ideas")
+      .update({ reviewed_at: new Date().toISOString(), status: nextStatus })
+      .eq("id", idea.id);
+  }
+
+  throw redirect(localizePath(locale, "/review/ideas"), { headers });
+}

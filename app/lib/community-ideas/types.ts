@@ -1,0 +1,98 @@
+import type { CategoryKey } from "~/lib/organizations/types";
+
+export const communityIdeaStatuses = [
+  "draft",
+  "pending_review",
+  "open",
+  "paused",
+  "launched",
+  "closed",
+  "rejected",
+] as const;
+
+export const communityIdeaParticipationTypes = [
+  "attend",
+  "organize",
+  "volunteer",
+  "offer_space",
+  "offer_skills",
+] as const;
+
+export const communityIdeaMemberVisibilities = ["private", "members", "public"] as const;
+
+export type CommunityIdeaStatus = (typeof communityIdeaStatuses)[number];
+export type CommunityIdeaParticipationType = (typeof communityIdeaParticipationTypes)[number];
+export type CommunityIdeaMemberVisibility = (typeof communityIdeaMemberVisibilities)[number];
+
+export type CommunityIdeaSummary = {
+  id: string;
+  slug: string;
+  title: string;
+  summary: string;
+  category: CategoryKey;
+  city: string;
+  neighborhood: string;
+  status: CommunityIdeaStatus;
+  participationNeeds: CommunityIdeaParticipationType[];
+  memberCount: number;
+  updateCount: number;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type CommunityIdeaMember = {
+  id: string;
+  displayName: string;
+  participationType: CommunityIdeaParticipationType;
+  introNote: string | null;
+  visibility: CommunityIdeaMemberVisibility;
+  createdAt: string;
+};
+
+export type CommunityIdeaUpdate = {
+  id: string;
+  body: string;
+  authorDisplayName: string;
+  createdAt: string;
+};
+
+export type CommunityIdeaReply = {
+  id: string;
+  body: string;
+  authorDisplayName: string;
+  createdAt: string;
+};
+
+export type CommunityIdeaDetail = CommunityIdeaSummary & {
+  description: string;
+  createdBy: string;
+  creatorDisplayName: string;
+  organizerVisibility: CommunityIdeaMemberVisibility;
+  viewerMembership: CommunityIdeaMember | null;
+  members: CommunityIdeaMember[];
+  updates: CommunityIdeaUpdate[];
+  replies: CommunityIdeaReply[];
+};
+
+export type CommunityIdeaFormValues = {
+  title: string;
+  summary: string;
+  description: string;
+  category: CategoryKey;
+  city: string;
+  neighborhood: string;
+  participationNeeds: CommunityIdeaParticipationType[];
+  organizerVisibility: CommunityIdeaMemberVisibility;
+};
+
+export type CommunityIdeaJoinValues = {
+  participationType: CommunityIdeaParticipationType;
+  introNote: string;
+  visibility: CommunityIdeaMemberVisibility;
+};
+
+export type CommunityIdeaFilters = {
+  query: string;
+  category: CategoryKey | "all";
+  status: CommunityIdeaStatus | "all";
+};

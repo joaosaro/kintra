@@ -14,10 +14,10 @@ Kintrae is a map-first platform for discovering local associations,
 cooperatives, collectives, initiatives, and community spaces.
 
 The current product helps people explore community life across the Lisbon
-Metropolitan Area, inspect organization profiles, save organizations, and
-contribute new or corrected entries through a moderated workflow. This spec also
-defines a planned member-affiliation layer for expressing private personal
-relationships with organizations.
+Metropolitan Area, inspect organization profiles, save organizations, start or
+join new community ideas, and contribute new or corrected entries through a
+moderated workflow. This spec also defines a planned member-affiliation layer
+for expressing private personal relationships with organizations.
 
 The product is intentionally not a neutral database dump. Kintrae presents
 community organizations through curated public records, clear participation
@@ -44,6 +44,7 @@ Kintrae should help people:
 - Understand whether an organization is relevant, trustworthy, and open to
   participation.
 - Keep track of organizations they may want to revisit.
+- Start or join structured community ideas with others nearby.
 - Express personal relationships with organizations privately or, in future
   public profile surfaces, selectively.
 - Improve the directory by contributing missing or corrected information.
@@ -80,14 +81,20 @@ actions move them into authentication.
 
 A signed-in member has the public visitor experience plus personal account
 state. They can save and unsave organizations, revisit saved organizations, see
-their profile page, mark personal relationships with organizations, and use safe
-redirects back to the route that originally needed authentication.
+their profile page, start or join community ideas, mark personal relationships
+with organizations, and use safe redirects back to the route that originally
+needed authentication.
 
 Member-declared affiliations are personal identity data, not verification,
 ownership, ranking, or public popularity signals. The default visibility for a
 member affiliation is visible to signed-in members on the organization page,
 with private visibility available before and after saving. Anonymous public
 visitors do not see affiliation visibility.
+
+Community Ideas are also member-controlled participation data. They should help
+people coordinate around practical local ideas without becoming public
+popularity rankings, unrestricted feeds, or organization records before
+moderation.
 
 ### Contributor
 

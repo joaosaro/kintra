@@ -1,8 +1,9 @@
 import { getCity } from "./cities";
 
 import type { OrganizationDetail, OrganizationSummary } from "./types";
+import type { TFunction } from "i18next";
 
-type Translation = (...args: any[]) => string;
+type Translation = TFunction<"translation", undefined>;
 
 type InitiativeLike = Pick<OrganizationSummary, "city" | "neighborhood">;
 

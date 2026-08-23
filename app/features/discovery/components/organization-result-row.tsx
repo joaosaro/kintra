@@ -11,10 +11,11 @@ import * as styles from "./results-panel.css";
 import { SaveButton } from "./save-button";
 
 import type { DiscoverySelection, DiscoveryViewer } from "./results-panel.types";
+import type { TFunction } from "i18next";
 import type { DiscoveryResultItem } from "~/lib/discovery/types";
 import type { OrganizationSummary } from "~/lib/organizations/types";
 
-type Translation = ReturnType<typeof useTranslation>["t"];
+type Translation = TFunction<"translation", undefined>;
 
 type OrganizationResultRowProps = {
   isInitiativeMode: boolean;
@@ -40,10 +41,10 @@ function getOrganizationAreaLabel({
     return organization.neighborhood;
   }
 
-  return t("{{area}} and wider {{city}}", {
+  return String(t("{{area}} and wider {{city}}", {
     area: organization.neighborhood,
     city: getCityLabel(organization.city, t),
-  });
+  }));
 }
 
 export function OrganizationResultRow({
