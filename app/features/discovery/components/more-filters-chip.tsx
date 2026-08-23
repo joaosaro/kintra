@@ -55,9 +55,11 @@ type MoreFiltersChipProps = {
   onReligiousAffiliationStatusChange: (value: DiscoveryReligiousAffiliationFilter) => void;
 };
 
+type TranslateLabel = (key: string) => string;
+
 function getLegalFormLabel(
   value: DiscoveryOrganizationLegalFormFilter,
-  t: ReturnType<typeof useTranslation>["t"],
+  t: TranslateLabel,
 ) {
   switch (value) {
     case "association":
@@ -75,7 +77,7 @@ function getLegalFormLabel(
 
 function getUmbrellaLabel(
   value: UmbrellaStructureFilter,
-  t: ReturnType<typeof useTranslation>["t"],
+  t: TranslateLabel,
 ) {
   switch (value) {
     case "independent":
@@ -89,7 +91,7 @@ function getUmbrellaLabel(
 
 function getPublicPositionLabel(
   value: DiscoveryPublicPositionFilter,
-  t: ReturnType<typeof useTranslation>["t"],
+  t: TranslateLabel,
 ) {
   switch (value) {
     case "neutral":
@@ -107,7 +109,7 @@ function getPublicPositionLabel(
 
 function getReligiousAffiliationLabel(
   value: DiscoveryReligiousAffiliationFilter,
-  t: ReturnType<typeof useTranslation>["t"],
+  t: TranslateLabel,
 ) {
   switch (value) {
     case "non_religious":
@@ -134,6 +136,7 @@ export function MoreFiltersChip({
   onReligiousAffiliationStatusChange,
 }: MoreFiltersChipProps) {
   const { t } = useTranslation();
+  const translateLabel = t as TranslateLabel;
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -236,7 +239,7 @@ export function MoreFiltersChip({
             options={legalFormOptions}
             selected={organizationLegalForm}
             onChange={onOrganizationLegalFormChange}
-            getLabel={(value) => getLegalFormLabel(value, t)}
+            getLabel={(value) => getLegalFormLabel(value, translateLabel)}
           />
           <FilterOptionGroup
             id="filter-structure"
@@ -244,7 +247,7 @@ export function MoreFiltersChip({
             options={umbrellaOptions}
             selected={umbrellaStructure}
             onChange={onUmbrellaStructureChange}
-            getLabel={(value) => getUmbrellaLabel(value, t)}
+            getLabel={(value) => getUmbrellaLabel(value, translateLabel)}
           />
           <FilterOptionGroup
             id="filter-political"
@@ -252,7 +255,7 @@ export function MoreFiltersChip({
             options={publicPositionOptions}
             selected={publicPositionStatus}
             onChange={onPublicPositionStatusChange}
-            getLabel={(value) => getPublicPositionLabel(value, t)}
+            getLabel={(value) => getPublicPositionLabel(value, translateLabel)}
           />
           <FilterOptionGroup
             id="filter-religious"
@@ -260,7 +263,7 @@ export function MoreFiltersChip({
             options={religiousAffiliationOptions}
             selected={religiousAffiliationStatus}
             onChange={onReligiousAffiliationStatusChange}
-            getLabel={(value) => getReligiousAffiliationLabel(value, t)}
+            getLabel={(value) => getReligiousAffiliationLabel(value, translateLabel)}
           />
         </div>
         <div className={styles.filtersPopoverFooter}>

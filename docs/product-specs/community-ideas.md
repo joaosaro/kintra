@@ -1,0 +1,92 @@
+# Community Ideas
+
+## Purpose
+
+Community Ideas let signed-in members start new local community ideas and let
+other members join them before they become formal organizations, initiatives, or
+directory records.
+
+The product value is early participation with structure. Kintrae should help
+people find others nearby who can attend, organize, volunteer, offer space, or
+offer skills around a practical community idea.
+
+## Product Boundary
+
+Community Ideas are not the same as directory contributions.
+
+- **Add a community** is for submitting an existing community, organization,
+  space, or initiative for directory review.
+- **Start a community idea** is for proposing something that does not yet have a
+  stable public record.
+
+Community Ideas are intentionally not a generic social feed. They are structured
+around participation, location scope, safety, and moderation.
+
+## Public Visitor Journey
+
+A public visitor can browse approved community ideas, search by title or place,
+filter by category or status, and open idea detail pages.
+
+Public visitors can understand what an idea is, where it is intended to happen,
+what help is needed, and how many members have joined. Joining and interaction
+require sign-in.
+
+## Signed-In Member Journey
+
+A signed-in member can:
+
+- Start a community idea.
+- Join an approved idea.
+- Choose how they can participate: attend, organize, volunteer, offer space, or
+  offer skills.
+- Add an optional intro note.
+- Choose membership visibility.
+- Reply to ideas they joined.
+- Track started and joined ideas from their profile.
+
+Membership visibility is controlled by the member. Private participation should
+not become a public popularity or identity signal.
+
+## Organizer Journey
+
+The member who starts an idea becomes its organizer. They can edit the idea
+while it is pending review and post organizer updates after it is approved.
+
+Organizer updates are for practical progress, such as next steps, meeting
+plans, open needs, or a launch decision. They are not intended to become an
+unbounded discussion feed.
+
+## Curator Journey
+
+New community ideas enter review before publication. Curators can approve or
+reject pending ideas.
+
+Curators should reject ideas that are spammy, unsafe, discriminatory, outside
+Kintrae's scope, or too vague to support useful participation.
+
+## Status Lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> pending_review : member submits
+    pending_review --> open : curator approves
+    pending_review --> rejected : curator rejects
+    open --> paused : organizer pauses
+    open --> launched : idea becomes active
+    open --> closed : organizer closes
+    paused --> open : organizer resumes
+    launched --> [*]
+    closed --> [*]
+    rejected --> [*]
+```
+
+## Product Boundaries
+
+- Ideas require sign-in to start or join.
+- Public publication requires curator approval.
+- Interaction is structured around participation and updates.
+- Member visibility is user-controlled.
+- Ideas should not expose sensitive exact locations by default.
+- Ideas should not rank by public popularity.
+- Ideas should not replace organization profiles, submissions, or ownership
+  claims.

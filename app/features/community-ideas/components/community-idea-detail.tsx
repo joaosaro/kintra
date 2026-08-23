@@ -1,0 +1,108 @@
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
+
+import { SiteHeader } from "~/components/site-header";
+import {
+  getCommunityIdeaParticipationLabel,
+  getCommunityIdeaStatusLabel,
+} from "~/lib/community-ideas/validation";
+import { useLocalizedPath } from "~/lib/i18n-react";
+
+import * as styles from "./community-ideas.css";
+import { IdeaInteractionPanel } from "./idea-interaction-panel";
+import { JoinIdeaPanel } from "./join-idea-panel";
+
+import type { CommunityIdeaDetail as CommunityIdeaDetailType } from "~/lib/community-ideas/types";
+import type en from "~/locales/en";
+
+type TKey = keyof typeof en;
+
+export function CommunityIdeaDetail({
+  idea,
+  isAuthenticated,
+  userId,
+}: {
+  idea: CommunityIdeaDetailType;
+  isAuthenticated: boolean;
+  userId: string | null;
+}) {
+  const { t } = useTranslation();
+  const localizedPath = useLocalizedPath();
+  const location = [idea.neighborhood, idea.city].filter(Boolean).join(", ");
+  const isOwner = userId === idea.createdBy;
+  const canEdit = isOwner && (idea.status === "draft" || idea.status === "pending_review");
+  const canReply = Boolean(idea.viewerMembership || isOwner);
+
+  return (
+    <div className={styles.page}>
+      <SiteHeader />
+      <main className={styles.main}>
+        <header className={styles.header}>
+          <div>
+            <p className={styles.eyebrow}>{t("Community Ideas")}</p>
+            <h1>{idea.title}</h1>
+            <p>{idea.summary}</p>
+          </div>
+          <div className={styles.actions}>
+            <Link className={styles.secondary} to={localizedPath("/ideas")}>
+              {t("Back to ideas")}
+            </Link>
+            {canEdit ? (
+              <Link className={styles.primary} to={localizedPath(`/ideas/${idea.slug}/edit`)}>
+                {t("Edit idea")}
+              </Link>
+            ) : null}
+          </div>
+        </header>
+
+        <div className={styles.detailLayout}>
+          <div>
+            <section className={styles.section}>
+              <div className={styles.cardMeta}>
+                <span className={styles.pill}>
+                  {t(getCommunityIdeaStatusLabel(idea.status) as TKey)}
+                </span>
+                <span>{location}</span>
+                <span>{t("{{count}} joined", { count: idea.memberCount })}</span>
+              </div>
+              <p>{idea.description}</p>
+            </section>
+
+            <section className={styles.section}>
+              <h2>{t("What this idea needs")}</h2>
+              <div className={styles.needs}>
+                {idea.participationNeeds.map((need) => (
+                  <span className={styles.pill} key={need}>
+                    {t(getCommunityIdeaParticipationLabel(need) as TKey)}
+                  </span>
+                ))}
+              </div>
+            </section>
+
+            <IdeaInteractionPanel canPostUpdate={isOwner} canReply={canReply} idea={idea} />
+          </div>
+
+          <aside className={styles.sidePanel}>
+            <JoinIdeaPanel idea={idea} isAuthenticated={isAuthenticated} />
+            <section className={styles.panel}>
+              <h2>{t("Joined members")}</h2>
+              {idea.members.length === 0 ? (
+                <p>{t("No visible members yet.")}</p>
+              ) : (
+                <div className={styles.stack}>
+                  {idea.members.map((member) => (
+                    <article className={styles.timelineItem} key={member.id}>
+                      <strong>{member.displayName}</strong>
+                      <p>{t(getCommunityIdeaParticipationLabel(member.participationType) as TKey)}</p>
+                      {member.introNote ? <p>{member.introNote}</p> : null}
+                    </article>
+                  ))}
+                </div>
+              )}
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  );
+}

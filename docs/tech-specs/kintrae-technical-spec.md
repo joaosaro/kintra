@@ -51,10 +51,16 @@ users, and authenticated E2E cleanup.
 - `/organizations/:slug`: Public organization profile
 - `/login`: Authentication
 - `/saved`: Saved organizations
+- `/ideas`: Community ideas listing
+- `/ideas/new`: New community idea
+- `/ideas/:slug`: Community idea detail and interaction
+- `/ideas/:slug/edit`: Owner idea editing
+- `/profile/ideas`: Member's started and joined ideas
 - `/submissions/new`: New organization or city presence submission
 - `/submissions/:id`: Submission status and editing
 - `/staff/submissions`: Moderation queue
 - `/staff/submissions/:id`: Submission review
+- `/review/ideas`: Community idea review queue
 
 Final route names may change as each feature is specified.
 
@@ -65,10 +71,15 @@ graph TD
     lang --> org["/organizations/:slug — public profile"]
     lang --> login["/login — authentication"]
     lang --> saved["/saved — saved organizations"]
+    lang --> ideas["/ideas — community ideas"]
+    lang --> ideaNew["/ideas/new — start idea"]
+    lang --> idea["/ideas/:slug — idea detail"]
+    lang --> profileIdeas["/profile/ideas — my ideas"]
     lang --> submNew["/submissions/new — new submission"]
     lang --> submId["/submissions/:id — submission status"]
     lang --> staffQ["/staff/submissions — moderation queue\n🔒 curator only"]
     lang --> staffId["/staff/submissions/:id — submission review\n🔒 curator only"]
+    lang --> ideaReview["/review/ideas — idea review\n🔒 curator only"]
 ```
 
 ## Supabase Client Architecture
@@ -214,6 +225,18 @@ media metadata are also split by entry kind:
 - `initiatives_claims`
 - `spaces_photos`
 - `initiatives_photos`
+
+Community Ideas are stored separately from public directory entries:
+
+- `community_ideas`
+- `community_idea_members`
+- `community_idea_updates`
+- `community_idea_replies`
+- `community_idea_reports`
+
+Community ideas do not become public directory entries automatically. Curator
+approval controls public idea visibility, and a later product workflow may turn
+a launched idea into a formal submitted community or initiative.
 
 Umbrella organizations are not saved, affiliated with, or claimed as
 initiatives. Visitors save or mark personal affiliations with concrete local

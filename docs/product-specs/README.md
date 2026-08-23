@@ -15,12 +15,13 @@ curators, and administrators.
 2. [Platform](./platform.md)
 3. [Discovery](./discovery.md)
 4. [Profiles](./profiles.md)
-5. [Member Affiliations](./member-affiliations.md)
-6. [Multi-Space Organizations](./multi-space-organizations.md)
-7. [Contributions](./contributions.md)
-8. [Moderation](./moderation.md)
-9. [Admin](./admin.md)
-10. [Taxonomy and Safety](./taxonomy-and-safety.md)
+5. [Community Ideas](./community-ideas.md)
+6. [Member Affiliations](./member-affiliations.md)
+7. [Multi-Space Organizations](./multi-space-organizations.md)
+8. [Contributions](./contributions.md)
+9. [Moderation](./moderation.md)
+10. [Admin](./admin.md)
+11. [Taxonomy and Safety](./taxonomy-and-safety.md)
 
 ## Quick Snapshot
 
@@ -29,8 +30,8 @@ curators, and administrators.
 - Languages: Portuguese and English
 - Current stage: MVP / implemented product snapshot
 - Core idea: Discover community organizations on a map, inspect profiles, save
-  them, mark personal affiliations privately, and contribute updates through
-  moderation
+  them, start or join community ideas, mark personal affiliations privately, and
+  contribute updates through moderation
 - Project flow map: [Overview: Product Flow Map](./overview.md#product-flow-map)
 
 ## Product Areas
@@ -42,6 +43,8 @@ curators, and administrators.
   organizations
 - [Profiles](./profiles.md): how visitors, members, representatives, and
   curators use organization pages
+- [Community Ideas](./community-ideas.md): how members propose and join new
+  community ideas before they become formal directory records
 - [Member Affiliations](./member-affiliations.md): how signed-in members can
   privately or selectively present personal relationships with organizations
 - [Multi-Space Organizations](./multi-space-organizations.md): how umbrella

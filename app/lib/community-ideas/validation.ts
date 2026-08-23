@@ -1,0 +1,138 @@
+import { categories } from "~/lib/organizations/fixtures";
+
+import {
+  communityIdeaMemberVisibilities,
+  communityIdeaParticipationTypes,
+  communityIdeaStatuses,
+} from "./types";
+
+import type {
+  CommunityIdeaFormValues,
+  CommunityIdeaJoinValues,
+  CommunityIdeaMemberVisibility,
+  CommunityIdeaParticipationType,
+  CommunityIdeaStatus,
+} from "./types";
+import type { CategoryKey } from "~/lib/organizations/types";
+
+export type CommunityIdeaFormErrors = Partial<Record<keyof CommunityIdeaFormValues | "form", string>>;
+export type CommunityIdeaJoinErrors = Partial<Record<keyof CommunityIdeaJoinValues | "form", string>>;
+
+export function isCommunityIdeaStatus(value: string): value is CommunityIdeaStatus {
+  return communityIdeaStatuses.includes(value as CommunityIdeaStatus);
+}
+
+export function isCommunityIdeaParticipationType(
+  value: string,
+): value is CommunityIdeaParticipationType {
+  return communityIdeaParticipationTypes.includes(value as CommunityIdeaParticipationType);
+}
+
+export function isCommunityIdeaMemberVisibility(
+  value: string,
+): value is CommunityIdeaMemberVisibility {
+  return communityIdeaMemberVisibilities.includes(value as CommunityIdeaMemberVisibility);
+}
+
+export function isCommunityIdeaCategory(value: string): value is CategoryKey {
+  return categories.some((category) => category.key === value);
+}
+
+export function parseCommunityIdeaForm(formData: FormData): {
+  errors: CommunityIdeaFormErrors;
+  values: CommunityIdeaFormValues;
+} {
+  const title = String(formData.get("title") ?? "").trim().slice(0, 120);
+  const summary = String(formData.get("summary") ?? "").trim().slice(0, 240);
+  const description = String(formData.get("description") ?? "").trim().slice(0, 4000);
+  const categoryValue = String(formData.get("category") ?? "");
+  const city = String(formData.get("city") ?? "").trim().slice(0, 120);
+  const neighborhood = String(formData.get("neighborhood") ?? "").trim().slice(0, 120);
+  const visibilityValue = String(formData.get("organizerVisibility") ?? "members");
+  const participationNeeds = [...new Set(formData.getAll("participationNeeds").map(String))].filter(
+    isCommunityIdeaParticipationType,
+  );
+  const category = isCommunityIdeaCategory(categoryValue) ? categoryValue : "other";
+  const organizerVisibility = isCommunityIdeaMemberVisibility(visibilityValue)
+    ? visibilityValue
+    : "members";
+  const errors: CommunityIdeaFormErrors = {};
+
+  if (!title) {
+    errors.title = "Add a title.";
+  }
+
+  if (summary.length < 20) {
+    errors.summary = "Add a short summary with at least 20 characters.";
+  }
+
+  if (description.length < 40) {
+    errors.description = "Describe the idea with at least 40 characters.";
+  }
+
+  if (!city) {
+    errors.city = "Add a city or municipality.";
+  }
+
+  if (participationNeeds.length === 0) {
+    errors.participationNeeds = "Choose at least one kind of help.";
+  }
+
+  return {
+    errors,
+    values: {
+      category,
+      city,
+      description,
+      neighborhood,
+      organizerVisibility,
+      participationNeeds,
+      summary,
+      title,
+    },
+  };
+}
+
+export function parseCommunityIdeaJoinForm(formData: FormData): {
+  errors: CommunityIdeaJoinErrors;
+  values: CommunityIdeaJoinValues;
+} {
+  const participationValue = String(formData.get("participationType") ?? "attend");
+  const visibilityValue = String(formData.get("visibility") ?? "members");
+  const introNote = String(formData.get("introNote") ?? "").trim().slice(0, 600);
+  const participationType = isCommunityIdeaParticipationType(participationValue)
+    ? participationValue
+    : "attend";
+  const visibility = isCommunityIdeaMemberVisibility(visibilityValue) ? visibilityValue : "members";
+
+  return {
+    errors: {},
+    values: { introNote, participationType, visibility },
+  };
+}
+
+export function getCommunityIdeaStatusLabel(status: CommunityIdeaStatus) {
+  const labels: Record<CommunityIdeaStatus, string> = {
+    closed: "Closed",
+    draft: "Draft",
+    launched: "Launched",
+    open: "Open",
+    paused: "Paused",
+    pending_review: "Pending review",
+    rejected: "Rejected",
+  };
+
+  return labels[status];
+}
+
+export function getCommunityIdeaParticipationLabel(type: CommunityIdeaParticipationType) {
+  const labels: Record<CommunityIdeaParticipationType, string> = {
+    attend: "Attend",
+    offer_skills: "Offer skills",
+    offer_space: "Offer space",
+    organize: "Organize",
+    volunteer: "Volunteer",
+  };
+
+  return labels[type];
+}

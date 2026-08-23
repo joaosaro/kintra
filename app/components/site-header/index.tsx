@@ -43,10 +43,12 @@ export function SiteHeader() {
   const loginSearch = new URLSearchParams({ next: returnPath });
   const loginPath = `${localizedPath("/login")}?${loginSearch.toString()}`;
   const submissionPath = localizedPath("/submissions/new");
+  const ideasPath = localizedPath("/ideas");
   const mapCurrent = routePath === "/";
-  const aboutCurrent = routePath === "/about";
+  const ideasCurrent = routePath === "/ideas" || routePath.startsWith("/ideas/");
   const contributeCurrent = routePath === "/submissions/new";
   const profileCurrent = routePath === "/profile";
+  const profileIdeasCurrent = routePath === "/profile/ideas";
   const accountOrganizationsCurrent = routePath === "/profile/organizations";
   const adminTeamCurrent = routePath === "/admin/team";
   const adminUsersCurrent = routePath === "/admin/users";
@@ -107,10 +109,10 @@ export function SiteHeader() {
           </Link>
           <Link
             className={styles.secondary}
-            to={localizedPath("/about")}
-            aria-current={aboutCurrent ? "page" : undefined}
+            to={ideasPath}
+            aria-current={ideasCurrent ? "page" : undefined}
           >
-            {t("About")}
+            {t("Community Ideas")}
           </Link>
           <Link
             className={styles.saved}
@@ -164,6 +166,14 @@ export function SiteHeader() {
                     onClick={closeAccountMenu}
                   >
                     {t("My submissions")}
+                  </Link>
+                  <Link
+                    className={styles.accountLink}
+                    to={localizedPath("/profile/ideas")}
+                    aria-current={profileIdeasCurrent ? "page" : undefined}
+                    onClick={closeAccountMenu}
+                  >
+                    {t("My ideas")}
                   </Link>
                   <Link
                     className={styles.accountLink}
@@ -298,11 +308,11 @@ export function SiteHeader() {
                 {t("Map")}
               </Link>
               <Link
-                to={localizedPath("/about")}
-                aria-current={aboutCurrent ? "page" : undefined}
+                to={ideasPath}
+                aria-current={ideasCurrent ? "page" : undefined}
                 onClick={closeMenu}
               >
-                {t("About")}
+                {t("Community Ideas")}
               </Link>
               <Link
                 to={localizedPath("/saved")}
@@ -345,6 +355,13 @@ export function SiteHeader() {
                     onClick={closeMenu}
                   >
                     {t("My submissions")}
+                  </Link>
+                  <Link
+                    to={localizedPath("/profile/ideas")}
+                    aria-current={profileIdeasCurrent ? "page" : undefined}
+                    onClick={closeMenu}
+                  >
+                    {t("My ideas")}
                   </Link>
                   <Link
                     to={localizedPath("/profile/organizations")}

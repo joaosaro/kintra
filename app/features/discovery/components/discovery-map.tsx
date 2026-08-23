@@ -5,8 +5,8 @@ import * as styles from "./discovery-map.css";
 import { OrganizationPreview } from "./organization-preview";
 import { useMapLibreMap } from "../hooks/use-maplibre-map";
 
-import type { DiscoveryMapFocus } from "~/lib/discovery/types";
 import type { BoundaryFeatureCollection } from "../hooks/use-initiative-boundary";
+import type { DiscoveryMapFocus } from "~/lib/discovery/types";
 import type { InitiativeReferencePoint } from "~/lib/organizations/initiative-areas";
 import type { OrganizationSummary } from "~/lib/organizations/types";
 
