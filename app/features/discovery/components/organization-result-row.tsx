@@ -116,8 +116,8 @@ export function OrganizationResultRow({
         <div className={styles.rowActions}>
           {isInitiative ? (
             <span className={styles.mapAction}>
-              <Icon name="users" />
-              {t("How to participate")}
+              <Icon name="world" />
+              {t("Preview area")}
             </span>
           ) : organization.location ? (
             <span className={styles.mapAction}>

@@ -1,6 +1,12 @@
 import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/icons";
+import { DiscoveryMap } from "~/features/discovery/components/discovery-map";
+import {
+  getInitiativeBoundaryRequest,
+  getInitiativeAreaScopeLabel,
+} from "~/lib/organizations/initiative-areas";
+import { useInitiativeBoundary } from "~/features/discovery/hooks/use-initiative-boundary";
 import { getCityLabel } from "~/lib/organizations/location-labels";
 
 import * as styles from "./discovery-shell.css";
@@ -45,11 +51,10 @@ export function InitiativeDiscoveryPane({
   ]
     .filter(Boolean)
     .slice(0, 8);
-  const visibleAreas = [
-    ...new Set(organizations.map((organization) => getAreaLabel(organization, t))),
-  ]
-    .filter(Boolean)
-    .slice(0, 5);
+  const boundaryRequest = featured ? getInitiativeBoundaryRequest(featured) : null;
+  const initiativeBoundary = useInitiativeBoundary({
+    queries: boundaryRequest?.queries ?? [],
+  });
 
   return (
     <section className={styles.initiativePane} aria-label={t("Initiative discovery")}>
@@ -57,30 +62,47 @@ export function InitiativeDiscoveryPane({
         <p>{t("Initiatives are discovered by purpose, area, and ways to participate.")}</p>
         <h2>{t("Find the right way in")}</h2>
       </div>
+      {featured && boundaryRequest ? (
+        <div className={styles.initiativeMapCard}>
+          <div className={styles.initiativeMapHeader}>
+            <div>
+              <p className={styles.featuredEyebrow}>{t("Coverage map")}</p>
+              <h3>{t("See where this initiative is active")}</h3>
+            </div>
+            <div className={styles.initiativeMapMeta}>
+              <span>{getInitiativeAreaScopeLabel(featured, t)}</span>
+              <strong>{getAreaLabel(featured, t)}</strong>
+            </div>
+          </div>
+          <div className={styles.initiativeMapFrame}>
+            <DiscoveryMap
+              compact
+              initiativeBoundary={initiativeBoundary}
+              initiativeReferencePoints={
+                boundaryRequest ? [boundaryRequest.referencePoint] : []
+              }
+              organizations={[]}
+              selectedOrganization={null}
+              focus={{ type: "none" }}
+              onSelect={() => undefined}
+              mapCenter={boundaryRequest.mapCenter}
+              mapZoom={boundaryRequest.mapZoom}
+              autoFitBounds={false}
+            />
+          </div>
+        </div>
+      ) : null}
       <div className={styles.initiativeGrid}>
         <div className={styles.initiativeBlock}>
           <span className={styles.initiativeBlockIcon}>
             <Icon name="target" />
           </span>
-          <h3>{t("Topics")}</h3>
+          <h3>{t("Categories")}</h3>
           <div className={styles.initiativeChips}>
             {visibleTopics.length > 0 ? (
               visibleTopics.map((topic) => <span key={topic}>{topic}</span>)
             ) : (
               <span>{t("No topics found")}</span>
-            )}
-          </div>
-        </div>
-        <div className={styles.initiativeBlock}>
-          <span className={styles.initiativeBlockIcon}>
-            <Icon name="world" />
-          </span>
-          <h3>{t("Area of activity")}</h3>
-          <div className={styles.initiativeChips}>
-            {visibleAreas.length > 0 ? (
-              visibleAreas.map((area) => <span key={area}>{area}</span>)
-            ) : (
-              <span>{t("Area-wide")}</span>
             )}
           </div>
         </div>
@@ -91,6 +113,10 @@ export function InitiativeDiscoveryPane({
           <h3>{featured.name}</h3>
           <p>{featured.description}</p>
           <dl>
+            <div>
+              <dt>{t("Scope")}</dt>
+              <dd>{getInitiativeAreaScopeLabel(featured, t)}</dd>
+            </div>
             <div>
               <dt>{t("Area")}</dt>
               <dd>{getAreaLabel(featured, t)}</dd>

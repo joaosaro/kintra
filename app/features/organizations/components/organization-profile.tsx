@@ -6,6 +6,7 @@ import { SiteHeader } from "~/components/site-header";
 import { useProfileSectionNav } from "~/features/organizations/hooks/use-profile-section-nav";
 import { useShareOrganization } from "~/features/organizations/hooks/use-share-organization";
 import { useLocalizedPath } from "~/lib/i18n-react";
+import { getCityLabel } from "~/lib/organizations/location-labels";
 
 import { AboutSection } from "./about-section";
 import { ActivitiesSection } from "./activities-section";
@@ -39,10 +40,11 @@ export function OrganizationProfile({
   const activitiesText = activityText(organization);
   const helpText = supportText(organization);
   const isInitiative = organization.organizationType === "initiative";
+  const cityLabel = getCityLabel(organization.city, t);
   const areaLabel = isInitiative
     ? organization.neighborhood
-      ? t("{{area}} and wider Lisbon", { area: organization.neighborhood })
-      : t("Lisbon-wide")
+      ? t("{{area}} and wider {{city}}", { area: organization.neighborhood, city: cityLabel })
+      : t("{{city}}-wide", { city: cityLabel })
     : [organization.neighborhood, organization.city].filter(Boolean).join(", ");
 
   return (

@@ -6,9 +6,13 @@ import { OrganizationPreview } from "./organization-preview";
 import { useMapLibreMap } from "../hooks/use-maplibre-map";
 
 import type { DiscoveryMapFocus } from "~/lib/discovery/types";
+import type { BoundaryFeatureCollection } from "../hooks/use-initiative-boundary";
+import type { InitiativeReferencePoint } from "~/lib/organizations/initiative-areas";
 import type { OrganizationSummary } from "~/lib/organizations/types";
 
 export function DiscoveryMap({
+  initiativeBoundary,
+  initiativeReferencePoints,
   organizations,
   selectedOrganization,
   focus,
@@ -19,6 +23,8 @@ export function DiscoveryMap({
   mapZoom,
   autoFitBounds,
 }: {
+  initiativeBoundary?: BoundaryFeatureCollection | null;
+  initiativeReferencePoints?: InitiativeReferencePoint[];
   organizations: OrganizationSummary[];
   selectedOrganization: OrganizationSummary | null;
   focus: DiscoveryMapFocus;
@@ -31,6 +37,8 @@ export function DiscoveryMap({
 }) {
   const { t } = useTranslation();
   const { error, mapElementRef, isReady } = useMapLibreMap({
+    initiativeBoundary,
+    initiativeReferencePoints,
     organizations,
     focus,
     onSelect,
