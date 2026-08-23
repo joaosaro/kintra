@@ -135,6 +135,25 @@ test.describe("authenticated critical paths", () => {
     }
   }
 
+  test("P1 member can access their profile page", async ({ browser }) => {
+    const id = uniqueE2eId("profile");
+    const member = await createUser("member", id);
+    const context = await browser.newContext();
+    await signInE2eUser(context, member.email);
+    const page = await context.newPage();
+
+    await page.goto("/en/profile");
+
+    const main = page.getByRole("main");
+    await expect(main.getByRole("heading", { name: "Profile" })).toBeVisible();
+    await expect(main.getByText(member.name)).toBeVisible();
+    await expect(main.getByText(member.email)).toBeVisible();
+    await expect(main.getByText("Member", { exact: true })).toBeVisible();
+    await expect(page.getByText("An unexpected error occurred.")).toHaveCount(0);
+
+    await context.close();
+  });
+
   test("P1 member can save, revisit, and unsave an organization", async ({ browser }) => {
     const id = uniqueE2eId("saved");
     cleanupIds.push(id);

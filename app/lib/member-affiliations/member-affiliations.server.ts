@@ -3,11 +3,7 @@ import { projectPublicLocation } from "~/lib/organizations/location-privacy";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CategoryKey, OrganizationSummary } from "~/lib/organizations/types";
 
-export const memberAffiliationRelationships = [
-  "member",
-  "supporter",
-  "interested",
-] as const;
+export const memberAffiliationRelationships = ["member", "supporter", "interested"] as const;
 
 export type MemberAffiliationRelationship = (typeof memberAffiliationRelationships)[number];
 export type MemberAffiliationVisibility = "private" | "organization_page";
@@ -67,8 +63,17 @@ type AffiliatedOrganizationRow = {
   religious_affiliation_status: OrganizationSummary["religiousAffiliationStatus"];
 };
 
+type SupabaseQueryError = {
+  code?: string;
+  message?: string;
+};
+
 function isAffiliationRelationship(value: string): value is MemberAffiliationRelationship {
   return memberAffiliationRelationships.includes(value as MemberAffiliationRelationship);
+}
+
+function isUnavailableAffiliationsTableError(error: SupabaseQueryError | null) {
+  return error?.code === "PGRST205" && /member_affiliations/.test(error.message ?? "");
 }
 
 function affiliationVisibilityFromValue(
@@ -260,12 +265,16 @@ export async function listMemberAffiliations(
       .eq("user_id", userId),
   ]);
 
-  if (spacesResult.error || initiativesResult.error) {
+  if (spacesResult.error && !isUnavailableAffiliationsTableError(spacesResult.error)) {
+    throw new Error("Unable to load member affiliations.");
+  }
+
+  if (initiativesResult.error && !isUnavailableAffiliationsTableError(initiativesResult.error)) {
     throw new Error("Unable to load member affiliations.");
   }
 
   const rows: AffiliationRow[] = [
-    ...(spacesResult.data ?? [])
+    ...(spacesResult.error ? [] : (spacesResult.data ?? []))
       .filter((row) => isAffiliationRelationship(String(row.relationship)))
       .map((row) => ({
         entry_id: String(row.space_id),
@@ -275,7 +284,7 @@ export async function listMemberAffiliations(
         created_at: String(row.created_at),
         updated_at: String(row.updated_at),
       })),
-    ...(initiativesResult.data ?? [])
+    ...(initiativesResult.error ? [] : (initiativesResult.data ?? []))
       .filter((row) => isAffiliationRelationship(String(row.relationship)))
       .map((row) => ({
         entry_id: String(row.initiative_id),
@@ -362,11 +371,15 @@ export async function getPublicMemberAffiliationStats(
         visibility: affiliationVisibilityFromValue(row.visibility),
       };
     })
-    .filter((row): row is {
-      relationship: MemberAffiliationRelationship;
-      userId: string;
-      visibility: MemberAffiliationVisibility;
-    } => row !== null && row.userId.length > 0);
+    .filter(
+      (
+        row,
+      ): row is {
+        relationship: MemberAffiliationRelationship;
+        userId: string;
+        visibility: MemberAffiliationVisibility;
+      } => row !== null && row.userId.length > 0,
+    );
 
   for (const row of rows) {
     counts.set(row.relationship, (counts.get(row.relationship) ?? 0) + 1);
