@@ -7,6 +7,7 @@ import { slugify } from "~/lib/utils/slugify";
 import {
   isCommunityIdeaParticipationType,
   isCommunityIdeaStatus,
+  isCommunityIdeaType,
   parseCommunityIdeaForm,
   parseCommunityIdeaJoinForm,
 } from "./validation";
@@ -26,7 +27,7 @@ import type {
 } from "./types";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import type { SupportedLocale } from "~/lib/i18n";
-import type { CategoryKey } from "~/lib/organizations/types";
+import type { CategoryKey, OrganizationType } from "~/lib/organizations/types";
 
 type DatabaseRow = Record<string, unknown>;
 
@@ -36,6 +37,7 @@ const ideaFields = `
   title,
   summary,
   description,
+  idea_type,
   category,
   city,
   neighborhood,
@@ -83,6 +85,10 @@ function getStatus(value: unknown): CommunityIdeaStatus {
   return typeof value === "string" && isCommunityIdeaStatus(value) ? value : "pending_review";
 }
 
+function getIdeaType(value: unknown): OrganizationType {
+  return typeof value === "string" && isCommunityIdeaType(value) ? value : "initiative";
+}
+
 function getVisibility(value: unknown): CommunityIdeaMemberVisibility {
   return value === "private" || value === "public" || value === "members" ? value : "members";
 }
@@ -92,6 +98,7 @@ function mapIdeaSummary(row: DatabaseRow): CommunityIdeaSummary {
     category: getCategory(row.category),
     city: String(row.city ?? ""),
     createdAt: String(row.created_at),
+    ideaType: getIdeaType(row.idea_type),
     id: String(row.id),
     memberCount: Number(row.member_count ?? 0),
     neighborhood: String(row.neighborhood ?? ""),
@@ -168,21 +175,27 @@ function filterIdeas(ideas: CommunityIdeaSummary[], filters: CommunityIdeaFilter
       idea.city.toLowerCase().includes(query) ||
       idea.neighborhood.toLowerCase().includes(query);
     const matchesCategory = filters.category === "all" || idea.category === filters.category;
+    const matchesIdeaType = filters.ideaType === "all" || idea.ideaType === filters.ideaType;
     const matchesStatus = filters.status === "all" || idea.status === filters.status;
 
-    return matchesQuery && matchesCategory && matchesStatus;
+    return matchesQuery && matchesCategory && matchesIdeaType && matchesStatus;
   });
 }
 
 export function parseCommunityIdeaFilters(request: Request): CommunityIdeaFilters {
   const searchParams = new URL(request.url).searchParams;
   const category = searchParams.get("category") ?? "all";
+  const ideaType = searchParams.get("type") ?? "all";
   const status = searchParams.get("status") ?? "all";
 
   return {
     category:
       category === "all" || categories.some((candidate) => candidate.key === category)
         ? (category as CommunityIdeaFilters["category"])
+        : "all",
+    ideaType:
+      ideaType === "all" || isCommunityIdeaType(ideaType)
+        ? (ideaType as CommunityIdeaFilters["ideaType"])
         : "all",
     query: searchParams.get("q")?.trim() ?? "",
     status:
@@ -395,6 +408,7 @@ function toIdeaPayload(
     created_by: context.userId,
     creator_display_name: context.displayName,
     description: values.description,
+    idea_type: values.ideaType,
     neighborhood: values.neighborhood || null,
     organizer_visibility: values.organizerVisibility,
     participation_needs: values.participationNeeds,
@@ -430,6 +444,7 @@ export async function updateCommunityIdea({
       category: parsed.values.category,
       city: parsed.values.city,
       description: parsed.values.description,
+      idea_type: parsed.values.ideaType,
       neighborhood: parsed.values.neighborhood || null,
       organizer_visibility: parsed.values.organizerVisibility,
       participation_needs: parsed.values.participationNeeds,

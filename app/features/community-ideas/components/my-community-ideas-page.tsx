@@ -1,10 +1,9 @@
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
-import { useLocalizedPath } from "~/lib/i18n-react";
 
 import { CommunityIdeaCard } from "./community-idea-card";
+import { CommunityIdeaStartCta } from "./community-idea-start-cta";
 import * as styles from "./community-ideas.css";
 
 import type { CommunityIdeaSummary } from "~/lib/community-ideas/types";
@@ -17,7 +16,6 @@ export function MyCommunityIdeasPage({
   owned: CommunityIdeaSummary[];
 }) {
   const { t } = useTranslation();
-  const localizedPath = useLocalizedPath();
 
   return (
     <div className={styles.page}>
@@ -29,9 +27,7 @@ export function MyCommunityIdeasPage({
             <h1>{t("My ideas")}</h1>
             <p>{t("Track ideas you started and ideas you joined.")}</p>
           </div>
-          <Link className={styles.primary} to={localizedPath("/ideas/new")}>
-            {t("Start a community idea")}
-          </Link>
+          <CommunityIdeaStartCta label={t("Start your own community")} />
         </header>
 
         <section className={styles.section}>

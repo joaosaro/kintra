@@ -45,6 +45,123 @@ export const primary = style({
   color: vars.color.white,
   fontWeight: 750,
 });
+export const heroCta = style({
+  minWidth: 250,
+  minHeight: 54,
+  paddingInline: 22,
+  boxShadow: "0 14px 30px rgba(17, 24, 39, 0.18)",
+  "@media": {
+    "screen and (max-width: 720px)": {
+      width: "100%",
+    },
+  },
+});
+export const startCta = style({
+  display: "grid",
+  justifyItems: "center",
+  gap: 12,
+  minWidth: 270,
+  "@media": {
+    "screen and (max-width: 720px)": {
+      width: "100%",
+      justifyItems: "stretch",
+    },
+  },
+});
+export const startIllustration = style({
+  position: "relative",
+  width: 168,
+  height: 112,
+  color: vars.color.ink,
+  "@media": {
+    "screen and (max-width: 720px)": {
+      justifySelf: "center",
+    },
+  },
+});
+export const illustrationMap = style({
+  position: "absolute",
+  inset: "30px 30px 14px 18px",
+  border: `1px solid ${vars.color.lineStrong}`,
+  borderRadius: 8,
+  background: vars.color.white,
+  boxShadow: "0 12px 24px rgba(17, 24, 39, 0.08)",
+  overflow: "hidden",
+});
+globalStyle(`${illustrationMap} i:first-child`, {
+  position: "absolute",
+  top: 18,
+  right: -18,
+  width: 116,
+  height: 42,
+  borderTop: `2px solid ${vars.color.positive}`,
+  borderRadius: "50%",
+  transform: "rotate(-18deg)",
+});
+globalStyle(`${illustrationMap} i:last-child`, {
+  position: "absolute",
+  left: 18,
+  bottom: 14,
+  width: 42,
+  height: 20,
+  borderTop: `2px solid ${vars.color.info}`,
+  borderRadius: "50%",
+  transform: "rotate(16deg)",
+});
+export const illustrationSpark = style({
+  position: "absolute",
+  top: 6,
+  right: 16,
+  width: 38,
+  height: 38,
+  display: "grid",
+  placeItems: "center",
+  borderRadius: 8,
+  background: vars.color.warningSoft,
+  color: vars.color.warning,
+  boxShadow: "0 10px 20px rgba(138, 90, 18, 0.12)",
+});
+globalStyle(`${illustrationSpark} svg`, {
+  width: 22,
+  height: 22,
+});
+const illustrationPersonBase = {
+  position: "absolute",
+  width: 28,
+  height: 38,
+  border: `1px solid ${vars.color.lineStrong}`,
+  borderRadius: "999px 999px 8px 8px",
+  background: vars.color.white,
+  boxShadow: "0 10px 18px rgba(17, 24, 39, 0.1)",
+} as const;
+export const illustrationPersonOne = style({
+  ...illustrationPersonBase,
+  left: 4,
+  top: 46,
+  background: vars.color.positiveSoft,
+});
+export const illustrationPersonTwo = style({
+  ...illustrationPersonBase,
+  right: 8,
+  top: 58,
+  background: vars.color.infoSoft,
+});
+export const illustrationPersonThree = style({
+  ...illustrationPersonBase,
+  left: 58,
+  top: 8,
+  background: vars.color.soft,
+});
+export const illustrationPath = style({
+  position: "absolute",
+  left: 34,
+  bottom: 24,
+  width: 92,
+  height: 34,
+  borderBottom: `2px dashed ${vars.color.lineStrong}`,
+  borderRadius: "50%",
+  transform: "rotate(-4deg)",
+});
 export const secondary = style({
   minHeight: 42,
   display: "inline-flex",
@@ -61,7 +178,7 @@ export const secondary = style({
 });
 export const filters = style({
   display: "grid",
-  gridTemplateColumns: "minmax(220px, 1fr) repeat(2, minmax(160px, 220px)) auto",
+  gridTemplateColumns: "minmax(220px, 1fr) repeat(3, minmax(140px, 190px)) auto",
   gap: 12,
   padding: "24px 0",
   "@media": {

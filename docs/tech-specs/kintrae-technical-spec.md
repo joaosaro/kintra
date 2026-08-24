@@ -238,6 +238,10 @@ Community ideas do not become public directory entries automatically. Curator
 approval controls public idea visibility, and a later product workflow may turn
 a launched idea into a formal submitted community or initiative.
 
+`community_ideas.idea_type` uses the existing directory distinction between
+`space` and `initiative`. It is used for filtering and for later conversion
+paths, but it does not write to the concrete directory tables by itself.
+
 Umbrella organizations are not saved, affiliated with, or claimed as
 initiatives. Visitors save or mark personal affiliations with concrete local
 spaces or initiatives, and representatives claim those concrete records unless

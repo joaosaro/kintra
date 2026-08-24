@@ -818,6 +818,7 @@ const en = {
   "Start or join something new": "Start or join something new",
   "Find community ideas gathering people, skills, spaces, and momentum.":
     "Find community ideas gathering people, skills, spaces, and momentum.",
+  "Start your own community": "Start your own community",
   "Start a community idea": "Start a community idea",
   "Search community ideas": "Search community ideas",
   "Search by title, city, or need": "Search by title, city, or need",
@@ -840,6 +841,9 @@ const en = {
   "Use one or two sentences people can scan quickly.":
     "Use one or two sentences people can scan quickly.",
   "Full description": "Full description",
+  "Idea type": "Idea type",
+  "Space ideas need a recognizable place. Initiative ideas are organized around a purpose, area, or participation path.":
+    "Space ideas need a recognizable place. Initiative ideas are organized around a purpose, area, or participation path.",
   "Organizer visibility": "Organizer visibility",
   Public: "Public",
   "Members only": "Members only",

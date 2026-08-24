@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Form, Link } from "react-router";
+import { Form } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
 import {
@@ -8,10 +8,12 @@ import {
   type CommunityIdeaSummary,
 } from "~/lib/community-ideas/types";
 import { getCommunityIdeaStatusLabel } from "~/lib/community-ideas/validation";
-import { useLocalizedPath } from "~/lib/i18n-react";
+import { getCommunityIdeaTypeLabel } from "~/lib/community-ideas/validation";
 import { categories } from "~/lib/organizations/fixtures";
+import { organizationTypes } from "~/lib/organizations/types";
 
 import { CommunityIdeaCard } from "./community-idea-card";
+import { CommunityIdeaStartCta } from "./community-idea-start-cta";
 import * as styles from "./community-ideas.css";
 
 import type en from "~/locales/en";
@@ -26,7 +28,6 @@ export function CommunityIdeasPage({
   ideas: CommunityIdeaSummary[];
 }) {
   const { t } = useTranslation();
-  const localizedPath = useLocalizedPath();
 
   return (
     <div className={styles.page}>
@@ -38,9 +39,7 @@ export function CommunityIdeasPage({
             <h1>{t("Start or join something new")}</h1>
             <p>{t("Find community ideas gathering people, skills, spaces, and momentum.")}</p>
           </div>
-          <Link className={styles.primary} to={localizedPath("/ideas/new")}>
-            {t("Start a community idea")}
-          </Link>
+          <CommunityIdeaStartCta label={t("Start your own community")} />
         </header>
 
         <Form className={styles.filters} method="get">
@@ -55,6 +54,14 @@ export function CommunityIdeasPage({
             {categories.map((category) => (
               <option key={category.key} value={category.key}>
                 {t(category.label)}
+              </option>
+            ))}
+          </select>
+          <select aria-label={t("Idea type")} defaultValue={filters.ideaType} name="type">
+            <option value="all">{t("All types")}</option>
+            {organizationTypes.map((ideaType) => (
+              <option key={ideaType} value={ideaType}>
+                {t(getCommunityIdeaTypeLabel(ideaType) as TKey)}
               </option>
             ))}
           </select>

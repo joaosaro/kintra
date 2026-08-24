@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import {
   getCommunityIdeaParticipationLabel,
   getCommunityIdeaStatusLabel,
+  getCommunityIdeaTypeLabel,
 } from "~/lib/community-ideas/validation";
 import { useLocale, useLocalizedPath } from "~/lib/i18n-react";
 
@@ -24,6 +25,7 @@ export function CommunityIdeaCard({ idea }: { idea: CommunityIdeaSummary }) {
     <article className={styles.card}>
       <div className={styles.cardMeta}>
         <span className={styles.pill}>{t(getCommunityIdeaStatusLabel(idea.status) as TKey)}</span>
+        <span>{t(getCommunityIdeaTypeLabel(idea.ideaType) as TKey)}</span>
         <span>{location}</span>
         <span>
           {t("Updated")}{" "}

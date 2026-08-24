@@ -1,4 +1,4 @@
-import type { CategoryKey } from "~/lib/organizations/types";
+import type { CategoryKey, OrganizationType } from "~/lib/organizations/types";
 
 export const communityIdeaStatuses = [
   "draft",
@@ -29,6 +29,7 @@ export type CommunityIdeaSummary = {
   slug: string;
   title: string;
   summary: string;
+  ideaType: OrganizationType;
   category: CategoryKey;
   city: string;
   neighborhood: string;
@@ -78,6 +79,7 @@ export type CommunityIdeaFormValues = {
   title: string;
   summary: string;
   description: string;
+  ideaType: OrganizationType;
   category: CategoryKey;
   city: string;
   neighborhood: string;
@@ -93,6 +95,7 @@ export type CommunityIdeaJoinValues = {
 
 export type CommunityIdeaFilters = {
   query: string;
+  ideaType: OrganizationType | "all";
   category: CategoryKey | "all";
   status: CommunityIdeaStatus | "all";
 };
