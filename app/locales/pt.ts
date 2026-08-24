@@ -830,6 +830,7 @@ const pt = {
   "Start or join something new": "Começa ou junta-te a algo novo",
   "Find community ideas gathering people, skills, spaces, and momentum.":
     "Encontra ideias comunitárias que juntam pessoas, competências, espaços e energia.",
+  "Start your own community": "Começa a tua comunidade",
   "Start a community idea": "Iniciar ideia comunitária",
   "Search community ideas": "Pesquisar ideias comunitárias",
   "Search by title, city, or need": "Pesquisar por título, cidade ou necessidade",
@@ -852,6 +853,9 @@ const pt = {
   "Use one or two sentences people can scan quickly.":
     "Usa uma ou duas frases que sejam fáceis de ler rapidamente.",
   "Full description": "Descrição completa",
+  "Idea type": "Tipo de ideia",
+  "Space ideas need a recognizable place. Initiative ideas are organized around a purpose, area, or participation path.":
+    "Ideias de espaço precisam de um lugar reconhecível. Ideias de iniciativa organizam-se em torno de um propósito, área ou forma de participação.",
   "Organizer visibility": "Visibilidade de organizador",
   Public: "Público",
   "Members only": "Só membros",

@@ -8,9 +8,11 @@ import {
 } from "~/lib/community-ideas/types";
 import {
   getCommunityIdeaParticipationLabel,
+  getCommunityIdeaTypeLabel,
 } from "~/lib/community-ideas/validation";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { categories } from "~/lib/organizations/fixtures";
+import { organizationTypes } from "~/lib/organizations/types";
 
 import * as styles from "./community-ideas.css";
 
@@ -26,6 +28,7 @@ const defaultValues: CommunityIdeaFormValues = {
   category: "other",
   city: "",
   description: "",
+  ideaType: "initiative",
   neighborhood: "",
   organizerVisibility: "members",
   participationNeeds: [],
@@ -88,6 +91,22 @@ export function CommunityIdeaForm({
             {errors?.description ? (
               <p className={styles.error}>{t(errors.description as TKey)}</p>
             ) : null}
+          </div>
+
+          <div className={styles.field}>
+            <label htmlFor="ideaType">{t("Idea type")}</label>
+            <select id="ideaType" name="ideaType" defaultValue={formValues.ideaType}>
+              {organizationTypes.map((ideaType) => (
+                <option key={ideaType} value={ideaType}>
+                  {t(getCommunityIdeaTypeLabel(ideaType) as TKey)}
+                </option>
+              ))}
+            </select>
+            <p className={styles.hint}>
+              {t(
+                "Space ideas need a recognizable place. Initiative ideas are organized around a purpose, area, or participation path.",
+              )}
+            </p>
           </div>
 
           <div className={styles.field}>

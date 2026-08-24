@@ -5,6 +5,7 @@ import { SiteHeader } from "~/components/site-header";
 import {
   getCommunityIdeaParticipationLabel,
   getCommunityIdeaStatusLabel,
+  getCommunityIdeaTypeLabel,
 } from "~/lib/community-ideas/validation";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
@@ -62,6 +63,7 @@ export function CommunityIdeaDetail({
                 <span className={styles.pill}>
                   {t(getCommunityIdeaStatusLabel(idea.status) as TKey)}
                 </span>
+                <span>{t(getCommunityIdeaTypeLabel(idea.ideaType) as TKey)}</span>
                 <span>{location}</span>
                 <span>{t("{{count}} joined", { count: idea.memberCount })}</span>
               </div>

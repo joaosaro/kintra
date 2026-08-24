@@ -43,6 +43,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
         category: idea.category,
         city: idea.city,
         description: idea.description,
+        ideaType: idea.ideaType,
         neighborhood: idea.neighborhood,
         organizerVisibility: idea.organizerVisibility,
         participationNeeds: idea.participationNeeds,

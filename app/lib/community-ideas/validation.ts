@@ -1,4 +1,5 @@
 import { categories } from "~/lib/organizations/fixtures";
+import { organizationTypes } from "~/lib/organizations/types";
 
 import {
   communityIdeaMemberVisibilities,
@@ -13,7 +14,7 @@ import type {
   CommunityIdeaParticipationType,
   CommunityIdeaStatus,
 } from "./types";
-import type { CategoryKey } from "~/lib/organizations/types";
+import type { CategoryKey, OrganizationType } from "~/lib/organizations/types";
 
 export type CommunityIdeaFormErrors = Partial<Record<keyof CommunityIdeaFormValues | "form", string>>;
 export type CommunityIdeaJoinErrors = Partial<Record<keyof CommunityIdeaJoinValues | "form", string>>;
@@ -38,6 +39,10 @@ export function isCommunityIdeaCategory(value: string): value is CategoryKey {
   return categories.some((category) => category.key === value);
 }
 
+export function isCommunityIdeaType(value: string): value is OrganizationType {
+  return organizationTypes.includes(value as OrganizationType);
+}
+
 export function parseCommunityIdeaForm(formData: FormData): {
   errors: CommunityIdeaFormErrors;
   values: CommunityIdeaFormValues;
@@ -45,6 +50,7 @@ export function parseCommunityIdeaForm(formData: FormData): {
   const title = String(formData.get("title") ?? "").trim().slice(0, 120);
   const summary = String(formData.get("summary") ?? "").trim().slice(0, 240);
   const description = String(formData.get("description") ?? "").trim().slice(0, 4000);
+  const ideaTypeValue = String(formData.get("ideaType") ?? "initiative");
   const categoryValue = String(formData.get("category") ?? "");
   const city = String(formData.get("city") ?? "").trim().slice(0, 120);
   const neighborhood = String(formData.get("neighborhood") ?? "").trim().slice(0, 120);
@@ -53,6 +59,7 @@ export function parseCommunityIdeaForm(formData: FormData): {
     isCommunityIdeaParticipationType,
   );
   const category = isCommunityIdeaCategory(categoryValue) ? categoryValue : "other";
+  const ideaType = isCommunityIdeaType(ideaTypeValue) ? ideaTypeValue : "initiative";
   const organizerVisibility = isCommunityIdeaMemberVisibility(visibilityValue)
     ? visibilityValue
     : "members";
@@ -84,6 +91,7 @@ export function parseCommunityIdeaForm(formData: FormData): {
       category,
       city,
       description,
+      ideaType,
       neighborhood,
       organizerVisibility,
       participationNeeds,
@@ -132,6 +140,15 @@ export function getCommunityIdeaParticipationLabel(type: CommunityIdeaParticipat
     offer_space: "Offer space",
     organize: "Organize",
     volunteer: "Volunteer",
+  };
+
+  return labels[type];
+}
+
+export function getCommunityIdeaTypeLabel(type: OrganizationType) {
+  const labels: Record<OrganizationType, string> = {
+    initiative: "Initiative",
+    space: "Space",
   };
 
   return labels[type];

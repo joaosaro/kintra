@@ -1,4 +1,4 @@
-import { style, styleVariants } from "@vanilla-extract/css";
+import { globalStyle, style, styleVariants } from "@vanilla-extract/css";
 
 import { vars } from "~/styles/theme.css";
 
@@ -11,6 +11,7 @@ export const button = style({
   borderRadius: vars.radius.control,
   fontWeight: 700,
   lineHeight: 1,
+  textAlign: "center",
   transition: "background 140ms ease, border-color 140ms ease, color 140ms ease",
   selectors: {
     "&:disabled": {
@@ -18,6 +19,12 @@ export const button = style({
       opacity: 0.52,
     },
   },
+});
+
+globalStyle(`${button} svg`, {
+  width: 16,
+  height: 16,
+  flex: "0 0 16px",
 });
 
 export const variants = styleVariants({

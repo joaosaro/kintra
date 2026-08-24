@@ -1,6 +1,6 @@
 import { Icon } from "~/components/icons";
 
-import { Button, IconButton } from ".";
+import { Button, ButtonLink, IconButton } from ".";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
@@ -30,6 +30,14 @@ export const WithIcons: Story = {
     leadingIcon: <Icon name="spark" />,
     trailingIcon: <Icon name="arrow-right" />,
   },
+};
+
+export const LinkButton: Story = {
+  render: () => (
+    <ButtonLink to="/ideas/new" variant="primary">
+      Start your own community
+    </ButtonLink>
+  ),
 };
 
 export const IconOnly: Story = {

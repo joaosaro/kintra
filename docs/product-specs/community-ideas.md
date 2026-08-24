@@ -25,7 +25,7 @@ around participation, location scope, safety, and moderation.
 ## Public Visitor Journey
 
 A public visitor can browse approved community ideas, search by title or place,
-filter by category or status, and open idea detail pages.
+filter by idea type, category, or status, and open idea detail pages.
 
 Public visitors can understand what an idea is, where it is intended to happen,
 what help is needed, and how many members have joined. Joining and interaction
@@ -36,6 +36,7 @@ require sign-in.
 A signed-in member can:
 
 - Start a community idea.
+- Choose whether the idea is for a **space** or an **initiative**.
 - Join an approved idea.
 - Choose how they can participate: attend, organize, volunteer, offer space, or
   offer skills.
@@ -83,6 +84,8 @@ stateDiagram-v2
 ## Product Boundaries
 
 - Ideas require sign-in to start or join.
+- Ideas use the same space versus initiative distinction as the public
+  directory.
 - Public publication requires curator approval.
 - Interaction is structured around participation and updates.
 - Member visibility is user-controlled.

@@ -4,6 +4,8 @@ create table if not exists public.community_ideas (
   title text not null check (char_length(title) between 1 and 120),
   summary text not null check (char_length(summary) between 20 and 240),
   description text not null check (char_length(description) between 40 and 4000),
+  idea_type text not null default 'initiative'
+    check (idea_type in ('space', 'initiative')),
   category text not null,
   city text not null check (char_length(city) between 1 and 120),
   neighborhood text,
@@ -85,6 +87,9 @@ on public.community_ideas(status, updated_at desc);
 
 create index if not exists community_ideas_created_by_idx
 on public.community_ideas(created_by);
+
+create index if not exists community_ideas_idea_type_status_idx
+on public.community_ideas(idea_type, status);
 
 create index if not exists community_idea_members_user_id_idx
 on public.community_idea_members(user_id);
