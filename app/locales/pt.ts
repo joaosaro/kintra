@@ -824,6 +824,7 @@ const pt = {
   "Could not save this community idea. Please try again.":
     "Não foi possível guardar esta ideia comunitária. Tenta novamente.",
   "Community Ideas": "Ideias Comunitárias",
+  Ideas: "Ideias",
   "Community Ideas - Kintrae": "Ideias Comunitárias - Kintrae",
   "Start or join community ideas in the Lisbon Metropolitan Area.":
     "Inicia ou junta-te a ideias comunitárias na Área Metropolitana de Lisboa.",
