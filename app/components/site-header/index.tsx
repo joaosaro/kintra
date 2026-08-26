@@ -45,6 +45,7 @@ export function SiteHeader() {
   const submissionPath = localizedPath("/submissions/new");
   const ideasPath = localizedPath("/ideas");
   const mapCurrent = routePath === "/";
+  const aboutCurrent = routePath === "/about";
   const ideasCurrent = routePath === "/ideas" || routePath.startsWith("/ideas/");
   const contributeCurrent = routePath === "/submissions/new";
   const profileCurrent = routePath === "/profile";
@@ -112,7 +113,14 @@ export function SiteHeader() {
             to={ideasPath}
             aria-current={ideasCurrent ? "page" : undefined}
           >
-            {t("Community Ideas")}
+            {t("Ideas")}
+          </Link>
+          <Link
+            className={styles.secondary}
+            to={localizedPath("/about")}
+            aria-current={aboutCurrent ? "page" : undefined}
+          >
+            {t("About")}
           </Link>
           <Link
             className={styles.saved}
@@ -312,7 +320,14 @@ export function SiteHeader() {
                 aria-current={ideasCurrent ? "page" : undefined}
                 onClick={closeMenu}
               >
-                {t("Community Ideas")}
+                {t("Ideas")}
+              </Link>
+              <Link
+                to={localizedPath("/about")}
+                aria-current={aboutCurrent ? "page" : undefined}
+                onClick={closeMenu}
+              >
+                {t("About")}
               </Link>
               <Link
                 to={localizedPath("/saved")}

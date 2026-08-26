@@ -812,6 +812,7 @@ const en = {
   "Could not save this community idea. Please try again.":
     "Could not save this community idea. Please try again.",
   "Community Ideas": "Community Ideas",
+  Ideas: "Ideas",
   "Community Ideas - Kintrae": "Community Ideas - Kintrae",
   "Start or join community ideas in the Lisbon Metropolitan Area.":
     "Start or join community ideas in the Lisbon Metropolitan Area.",
