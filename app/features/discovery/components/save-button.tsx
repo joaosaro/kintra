@@ -1,10 +1,10 @@
 import { useTranslation } from "react-i18next";
-import { useFetcher, useLocation } from "react-router";
+import { Link, useFetcher, useLocation } from "react-router";
 
 import { Icon } from "~/components/icons";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
-import * as styles from "./results-panel.css";
+import * as styles from "./save-button.css";
 
 export function SaveButton({
   slug,
@@ -25,13 +25,13 @@ export function SaveButton({
 
   if (!isAuthenticated) {
     return (
-      <a
-        href={`${localizedPath("/login")}?next=${encodeURIComponent(location.pathname)}`}
-        className={styles.save}
+      <Link
+        to={`${localizedPath("/login")}?next=${encodeURIComponent(location.pathname)}`}
         aria-label={`${t("Save")} ${name}`}
+        className={styles.save}
       >
         <Icon name="bookmark" />
-      </a>
+      </Link>
     );
   }
 
@@ -44,8 +44,9 @@ export function SaveButton({
       <input type="hidden" name="intent" value={optimisticSaved ? "unsave" : "save"} />
       <button
         type="submit"
-        className={`${styles.save} ${optimisticSaved ? styles.saveActive : ""}`}
         aria-label={`${t("Save")} ${name}`}
+        aria-pressed={optimisticSaved}
+        className={`${styles.save} ${optimisticSaved ? styles.saveActive : ""}`}
       >
         <Icon name="bookmark" />
       </button>

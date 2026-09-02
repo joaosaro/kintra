@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 
 import { Icon } from "~/components/icons";
+import { Button } from "~/components/ui/button";
 
 import * as styles from "./organization-profile.css";
 
@@ -18,11 +19,7 @@ export type MemberAffiliationControlProps = {
   affiliation: MemberAffiliation | null;
 };
 
-const relationshipOptions: MemberAffiliationRelationship[] = [
-  "member",
-  "supporter",
-  "interested",
-];
+const relationshipOptions: MemberAffiliationRelationship[] = ["member", "supporter", "interested"];
 
 const relationshipLabels = {
   interested: "Interested",
@@ -58,7 +55,9 @@ function getOptimisticAffiliation(
     }
   }
 
-  return fetcher.data && "affiliation" in fetcher.data ? (fetcher.data.affiliation ?? null) : fallback;
+  return fetcher.data && "affiliation" in fetcher.data
+    ? (fetcher.data.affiliation ?? null)
+    : fallback;
 }
 
 export function MemberAffiliationControl({ affiliation }: MemberAffiliationControlProps) {
@@ -139,15 +138,17 @@ export function MemberAffiliationControl({ affiliation }: MemberAffiliationContr
           </fieldset>
           <p>{t("A small public nod, not official proof or management access.")}</p>
           <div className={styles.affiliationFormActions}>
-            <button type="submit">
+            <Button type="submit" variant="primary">
               {optimisticAffiliation ? t("Update my connection") : t("Add me here")}
-            </button>
+            </Button>
           </div>
         </fetcher.Form>
         {optimisticAffiliation ? (
           <fetcher.Form method="post" className={styles.affiliationRemoveForm}>
             <input type="hidden" name="intent" value="remove-affiliation" />
-            <button type="submit">{t("Remove connection")}</button>
+            <Button type="submit" variant="danger">
+              {t("Remove connection")}
+            </Button>
           </fetcher.Form>
         ) : null}
       </details>

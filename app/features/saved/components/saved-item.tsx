@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Link, useFetcher } from "react-router";
 
 import { Icon } from "~/components/icons";
+import { Button } from "~/components/ui/button";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
 import * as styles from "./saved-page.css";
@@ -31,10 +32,10 @@ export function SavedItem({ org }: { org: SavedOrganization }) {
         className={styles.unsaveForm}
       >
         <input type="hidden" name="intent" value="unsave" />
-        <button type="submit" className={styles.unsaveBtn} aria-label={t("Remove from saved")}>
+        <Button type="submit" aria-label={t("Remove from saved")}>
           <Icon name="bookmark" />
           {t("Saved")}
-        </button>
+        </Button>
       </fetcher.Form>
     </div>
   );

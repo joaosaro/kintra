@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { Form, Link } from "react-router";
+import { Form } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
+import { Button, ButtonLink } from "~/components/ui/button";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
 import * as styles from "./ownership-page.css";
@@ -75,21 +76,18 @@ export function OwnershipReviewPage({ claims }: { claims: OrganizationClaim[] })
                     <textarea className={styles.textarea} name="reviewNote" />
                   </label>
                   <div className={styles.actions}>
-                    <button className={styles.primary} name="decision" value="approved">
+                    <Button name="decision" value="approved" variant="primary">
                       {t("Approve ownership")}
-                    </button>
-                    <button className={styles.secondary} name="decision" value="needs_information">
+                    </Button>
+                    <Button name="decision" value="needs_information">
                       {t("Request more information")}
-                    </button>
-                    <button className={styles.danger} name="decision" value="rejected">
+                    </Button>
+                    <Button name="decision" value="rejected" variant="danger">
                       {t("Reject claim")}
-                    </button>
-                    <Link
-                      className={styles.secondary}
-                      to={localizedPath(`/organizations/${claim.organizationSlug}`)}
-                    >
+                    </Button>
+                    <ButtonLink to={localizedPath(`/organizations/${claim.organizationSlug}`)}>
                       {t("View profile")}
-                    </Link>
+                    </ButtonLink>
                   </div>
                 </Form>
               </article>

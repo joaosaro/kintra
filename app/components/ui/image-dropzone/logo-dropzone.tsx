@@ -3,6 +3,7 @@ import { useDropzone } from "react-dropzone";
 import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/icons";
+import { Button } from "~/components/ui/button";
 import { MAX_ORGANIZATION_LOGO_BYTES } from "~/lib/submissions/validation";
 
 import { imageAccept, rejectionMessage, type TKey } from "./image-dropzone-utils";
@@ -103,10 +104,10 @@ export function LogoDropzone({
         )}
       </div>
       {file || (!removeExisting && existingLogo) ? (
-        <button
+        <Button
           type="button"
-          className={styles.overlayAction}
-          style={{ position: "static", justifySelf: "start" }}
+          size="sm"
+          variant="danger"
           onClick={(event) => {
             event.stopPropagation();
             clearLocalFile();
@@ -119,7 +120,7 @@ export function LogoDropzone({
         >
           <Icon name="x" />
           {t("Remove logo")}
-        </button>
+        </Button>
       ) : null}
       {removeExisting ? <input type="hidden" name="removeLogo" value="1" /> : null}
       {error ? (

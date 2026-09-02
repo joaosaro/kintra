@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Form, Link } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
+import { Button, ButtonLink } from "~/components/ui/button";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { categories } from "~/lib/organizations/fixtures";
 import { getSubmissionStatusLabel } from "~/lib/submissions/validation";
@@ -58,11 +59,13 @@ export function SubmissionDetail({
           </div>
           {submission.status === "pending_review" && (
             <div className={styles.rowActions}>
-              <Link to={localizedPath(`/submissions/${submission.id}/edit`)}>
+              <ButtonLink size="sm" to={localizedPath(`/submissions/${submission.id}/edit`)}>
                 {t("Edit submission")}
-              </Link>
+              </ButtonLink>
               <Form action={localizedPath(`/submissions/${submission.id}/delete`)} method="post">
-                <button type="submit">{t("Delete submission")}</button>
+                <Button size="sm" type="submit" variant="danger">
+                  {t("Delete submission")}
+                </Button>
               </Form>
             </div>
           )}

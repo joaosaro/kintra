@@ -135,38 +135,6 @@ export const sectionTitle = style({
   lineHeight: 1.08,
 });
 
-export const primaryLink = style({
-  width: "fit-content",
-  minHeight: vars.control.md,
-  display: "inline-flex",
-  alignItems: "center",
-  gap: 8,
-  padding: "0 16px",
-  borderRadius: vars.radius.control,
-  background: vars.color.ink,
-  color: vars.color.white,
-  fontSize: 14,
-  fontWeight: 750,
-  textDecoration: "none",
-  transition: "background 140ms ease, transform 140ms ease",
-  selectors: {
-    "&:hover": {
-      background: "#243042",
-      transform: "translateY(-1px)",
-    },
-    "&:focus-visible": {
-      outline: `2px solid ${vars.color.positive}`,
-      outlineOffset: 3,
-    },
-  },
-});
-
-export const linkIcon = style({
-  width: 17,
-  height: 17,
-  flex: "0 0 auto",
-});
-
 export const mapPreview = style({
   position: "relative",
   minHeight: 300,
@@ -281,8 +249,7 @@ export const previewMark = style({
   width: 48,
   height: 48,
   borderRadius: 8,
-  background:
-    "linear-gradient(135deg, rgba(62, 124, 56, 0.95), rgba(45, 111, 130, 0.9))",
+  background: "linear-gradient(135deg, rgba(62, 124, 56, 0.95), rgba(45, 111, 130, 0.9))",
 });
 
 export const previewLines = style({

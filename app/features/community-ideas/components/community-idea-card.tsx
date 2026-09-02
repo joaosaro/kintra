@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
 
+import { ButtonLink } from "~/components/ui/button";
 import {
   getCommunityIdeaParticipationLabel,
   getCommunityIdeaStatusLabel,
@@ -46,9 +46,7 @@ export function CommunityIdeaCard({ idea }: { idea: CommunityIdeaSummary }) {
         ))}
       </div>
       <div className={styles.actions}>
-        <Link className={styles.secondary} to={localizedPath(`/ideas/${idea.slug}`)}>
-          {t("View idea")}
-        </Link>
+        <ButtonLink to={localizedPath(`/ideas/${idea.slug}`)}>{t("View idea")}</ButtonLink>
         <span className={styles.cardMeta}>
           {t("{{count}} joined", { count: idea.memberCount })}
         </span>

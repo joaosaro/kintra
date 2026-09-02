@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { Form, Link } from "react-router";
+import { Form } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
+import { Button, ButtonLink } from "~/components/ui/button";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
 import * as styles from "./community-ideas.css";
@@ -38,20 +39,20 @@ export function IdeaReviewQueue({ ideas }: { ideas: CommunityIdeaSummary[] }) {
                   <p>{idea.summary}</p>
                 </div>
                 <div className={styles.actions}>
-                  <Link className={styles.secondary} to={localizedPath(`/ideas/${idea.slug}`)}>
+                  <ButtonLink to={localizedPath(`/ideas/${idea.slug}`)}>
                     {t("View idea")}
-                  </Link>
+                  </ButtonLink>
                   <Form method="post">
                     <input type="hidden" name="ideaId" value={idea.id} />
-                    <button className={styles.primary} name="intent" value="approve" type="submit">
+                    <Button name="intent" value="approve" type="submit" variant="primary">
                       {t("Approve")}
-                    </button>
+                    </Button>
                   </Form>
                   <Form method="post">
                     <input type="hidden" name="ideaId" value={idea.id} />
-                    <button className={styles.secondary} name="intent" value="reject" type="submit">
+                    <Button name="intent" value="reject" type="submit">
                       {t("Reject")}
-                    </button>
+                    </Button>
                   </Form>
                 </div>
               </article>

@@ -34,16 +34,6 @@ globalStyle(`${header} h1`, {
   letterSpacing: "-.05em",
   lineHeight: 1,
 });
-export const primary = style({
-  minHeight: 48,
-  display: "inline-flex",
-  alignItems: "center",
-  padding: "0 18px",
-  borderRadius: 8,
-  background: vars.color.ink,
-  color: "#fff",
-  fontWeight: 700,
-});
 export const empty = style({ maxWidth: 560, padding: "56px 0" });
 globalStyle(`${empty} h2`, { margin: "0 0 10px", fontSize: 26 });
 globalStyle(`${empty} p`, { color: vars.color.muted, lineHeight: 1.6 });
@@ -67,19 +57,6 @@ export const rowActions = style({
   flexWrap: "wrap",
   alignItems: "center",
   gap: 9,
-});
-globalStyle(`${rowActions} a, ${rowActions} button`, {
-  minHeight: 40,
-  display: "inline-flex",
-  alignItems: "center",
-  padding: "0 13px",
-  border: `1px solid ${vars.color.lineStrong}`,
-  borderRadius: 7,
-  background: "#fff",
-  color: vars.color.ink,
-  font: "inherit",
-  fontWeight: 650,
-  cursor: "pointer",
 });
 export const back = style({ display: "inline-flex", marginBottom: 34, color: vars.color.muted });
 export const notice = style({

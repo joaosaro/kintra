@@ -1,8 +1,9 @@
 import { useTranslation } from "react-i18next";
-import { Form, Link } from "react-router";
+import { Form } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
 import { Alert } from "~/components/ui/alert";
+import { Button, ButtonLink } from "~/components/ui/button";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
 import * as styles from "./ownership-page.css";
@@ -71,15 +72,12 @@ export function ClaimOrganizationPage({
             <textarea className={styles.textarea} name="verificationNote" required />
           </label>
           <div className={styles.actions}>
-            <button className={styles.primary} type="submit">
+            <Button type="submit" variant="primary">
               {isChallenge ? t("Submit challenge") : t("Submit claim")}
-            </button>
-            <Link
-              className={styles.secondary}
-              to={localizedPath(`/organizations/${organization.slug}`)}
-            >
+            </Button>
+            <ButtonLink to={localizedPath(`/organizations/${organization.slug}`)}>
               {t("Cancel")}
-            </Link>
+            </ButtonLink>
           </div>
         </Form>
       </main>

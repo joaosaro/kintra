@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { Form, Link } from "react-router";
+import { Form } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
+import { Button, ButtonLink } from "~/components/ui/button";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
 import * as styles from "./ownership-page.css";
@@ -43,28 +44,20 @@ export function MyOrganizationsPage({
                     <span className={styles.status}>{t("Owner")}</span>
                   </div>
                   <div className={styles.actions}>
-                    <Link
-                      className={styles.primary}
+                    <ButtonLink
+                      variant="primary"
                       to={localizedPath(`/organizations/${organization.slug}/edit`)}
                     >
                       {t("Manage organization")}
-                    </Link>
-                    <Link
-                      className={styles.secondary}
-                      to={localizedPath(`/organizations/${organization.slug}`)}
-                    >
+                    </ButtonLink>
+                    <ButtonLink to={localizedPath(`/organizations/${organization.slug}`)}>
                       {t("View profile")}
-                    </Link>
+                    </ButtonLink>
                     <Form method="post">
                       <input name="organizationId" type="hidden" value={organization.id} />
-                      <button
-                        className={styles.danger}
-                        name="intent"
-                        type="submit"
-                        value="relinquish"
-                      >
+                      <Button name="intent" type="submit" value="relinquish" variant="danger">
                         {t("Stop managing")}
-                      </button>
+                      </Button>
                     </Form>
                   </div>
                 </article>
@@ -86,12 +79,9 @@ export function MyOrganizationsPage({
                     <span className={styles.status}>{claim.status.replace("_", " ")}</span>
                   </div>
                   {claim.reviewNote ? <p className={styles.muted}>{claim.reviewNote}</p> : null}
-                  <Link
-                    className={styles.secondary}
-                    to={localizedPath(`/organizations/${claim.organizationSlug}`)}
-                  >
+                  <ButtonLink to={localizedPath(`/organizations/${claim.organizationSlug}`)}>
                     {t("View profile")}
-                  </Link>
+                  </ButtonLink>
                 </article>
               ))}
             </div>

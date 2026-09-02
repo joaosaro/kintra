@@ -2,11 +2,13 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { Icon } from "~/components/icons";
+import { Button } from "~/components/ui/button";
 import { CategoryMark } from "~/components/ui/category-mark";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { getCategory } from "~/lib/organizations/fixtures";
 
-import * as styles from "./results-panel.css";
+import * as rowStyles from "./result-row.css";
+import * as styles from "./umbrella-result-row.css";
 
 import type { DiscoverySelection } from "./results-panel.types";
 import type { DiscoveryResultItem } from "~/lib/discovery/types";
@@ -25,16 +27,16 @@ export function UmbrellaResultRow({ item, selection }: UmbrellaResultRowProps) {
 
   return (
     <article
-      className={`${styles.umbrellaRow} ${isSelected ? styles.rowSelected : ""}`}
+      className={`${styles.umbrellaRow} ${isSelected ? rowStyles.rowSelected : ""}`}
       key={`umbrella-${item.umbrella.id}`}
     >
       {item.umbrella.logoUrl ? (
-        <span className={styles.rowLogo}>
+        <span className={rowStyles.rowLogo}>
           <img src={item.umbrella.logoUrl} alt={`${item.umbrella.name} logo`} />
         </span>
       ) : (
         <span
-          className={styles.rowFallback}
+          className={rowStyles.rowFallback}
           data-testid="organization-category-fallback"
           aria-hidden="true"
           style={{ background: color.tone }}
@@ -42,24 +44,24 @@ export function UmbrellaResultRow({ item, selection }: UmbrellaResultRowProps) {
           <CategoryMark category={item.umbrella.primaryCategory} />
         </span>
       )}
-      <div className={styles.copy}>
-        <div className={styles.heading}>
+      <div className={rowStyles.copy}>
+        <div className={rowStyles.heading}>
           <h2>{item.umbrella.name}</h2>
         </div>
-        <p className={styles.categoryLine}>
-          <span className={styles.neighborhood}>
+        <p className={rowStyles.categoryLine}>
+          <span className={rowStyles.neighborhood}>
             {t(item.matchingCount === 1 ? "{{count}} local space" : "{{count}} local spaces", {
               count: item.matchingCount,
             })}
           </span>
-          <span className={styles.category} style={{ color: color.text }}>
+          <span className={rowStyles.category} style={{ color: color.text }}>
             {item.matchedAreas.join(" / ")}
           </span>
         </p>
         <p className={styles.umbrellaDescription}>{item.umbrella.description}</p>
         <div className={styles.umbrellaChildren}>
           {item.organizations.map((organization) => (
-            <button
+            <Button
               key={organization.slug}
               type="button"
               onClick={() => selection.onSelect(organization.slug)}
@@ -68,12 +70,12 @@ export function UmbrellaResultRow({ item, selection }: UmbrellaResultRowProps) {
               <small>
                 {[organization.neighborhood, organization.city].filter(Boolean).join(", ")}
               </small>
-            </button>
+            </Button>
           ))}
         </div>
-        <div className={styles.rowActions}>
+        <div className={rowStyles.rowActions}>
           <button
-            className={styles.mapActionButton}
+            className={rowStyles.mapActionButton}
             type="button"
             onClick={() =>
               selection.onFocus({
@@ -87,7 +89,7 @@ export function UmbrellaResultRow({ item, selection }: UmbrellaResultRowProps) {
             {t("Show local spaces")}
           </button>
           <Link
-            className={styles.profileLink}
+            className={rowStyles.profileLink}
             to={localizedPath(`/organizations/${item.umbrella.slug}`)}
           >
             {t("View umbrella")}

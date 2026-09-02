@@ -38,28 +38,6 @@ export const cardHeader = style({
 export const cardTitle = style({ margin: 0, fontSize: 22 });
 export const muted = style({ margin: 0, color: vars.color.muted, lineHeight: 1.5 });
 export const actions = style({ display: "flex", flexWrap: "wrap", gap: 10 });
-export const primary = style({
-  display: "inline-flex",
-  minHeight: 42,
-  alignItems: "center",
-  padding: "0 16px",
-  border: 0,
-  borderRadius: 8,
-  background: vars.color.ink,
-  color: vars.color.white,
-  fontWeight: 700,
-  textDecoration: "none",
-  cursor: "pointer",
-});
-export const secondary = style([
-  primary,
-  {
-    border: `1px solid ${vars.color.lineStrong}`,
-    background: vars.color.white,
-    color: vars.color.ink,
-  },
-]);
-export const danger = style([secondary, { color: "#9b2c2c" }]);
 export const field = style({ display: "grid", gap: 7 });
 export const input = style({
   minHeight: 44,

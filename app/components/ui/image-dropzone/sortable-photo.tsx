@@ -3,6 +3,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/icons";
+import { IconButton } from "~/components/ui/button";
 
 import { itemKey, type PhotoItem } from "./image-dropzone-utils";
 import * as styles from "./image-dropzone.css";
@@ -22,26 +23,24 @@ export function SortablePhoto({ item, onRemove }: { item: PhotoItem; onRemove: (
     >
       <img src={item.previewUrl} alt="" className={styles.photoImage} />
       <div className={styles.photoActions}>
-        <button
+        <IconButton
           type="button"
-          className={styles.iconButton}
           aria-label={t("Drag {{name}} to reorder", { name: item.name })}
           {...attributes}
           {...listeners}
         >
           <Icon name="grip" />
-        </button>
+        </IconButton>
         <span className={styles.filename} title={item.name}>
           {item.name}
         </span>
-        <button
+        <IconButton
           type="button"
-          className={styles.iconButton}
           aria-label={t("Remove {{name}}", { name: item.name })}
           onClick={onRemove}
         >
           <Icon name="x" />
-        </button>
+        </IconButton>
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import * as styles from "./results-panel.css";
+import * as styles from "./discovery-results-meta.css";
 
 type DiscoveryResultsMetaProps = {
   count: number;

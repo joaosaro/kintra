@@ -185,98 +185,6 @@ export const titleRow = style({
   gap: 10,
 });
 
-const ownershipBadgeBase = style({
-  position: "relative",
-  display: "inline-flex",
-  minHeight: 24,
-  alignItems: "center",
-  gap: 5,
-  padding: "2px 8px",
-  border: `1px solid ${vars.color.line}`,
-  borderRadius: 999,
-  fontFamily: "inherit",
-  fontSize: 11,
-  fontWeight: 750,
-  letterSpacing: ".02em",
-  lineHeight: 1,
-  textDecoration: "none",
-  whiteSpace: "nowrap",
-  cursor: "help",
-  selectors: {
-    "&::after": {
-      content: "attr(data-tooltip)",
-      position: "absolute",
-      zIndex: 10,
-      top: "calc(100% + 9px)",
-      left: "50%",
-      width: 230,
-      padding: "9px 11px",
-      borderRadius: 8,
-      background: vars.color.ink,
-      color: vars.color.white,
-      fontSize: 12,
-      fontWeight: 500,
-      letterSpacing: 0,
-      lineHeight: 1.45,
-      opacity: 0,
-      pointerEvents: "none",
-      transform: "translate(-50%, -4px)",
-      transition: "opacity 140ms ease, transform 140ms ease",
-      whiteSpace: "normal",
-    },
-    "&:hover::after, &:focus-visible::after": {
-      opacity: 1,
-      transform: "translate(-50%, 0)",
-    },
-    "&:focus-visible": {
-      outline: `2px solid ${vars.color.positive}`,
-      outlineOffset: 2,
-    },
-  },
-  "@media": {
-    "screen and (max-width: 620px)": {
-      selectors: {
-        "&::after": {
-          left: 0,
-          transform: "translate(0, -4px)",
-        },
-        "&:hover::after, &:focus-visible::after": {
-          transform: "translate(0, 0)",
-        },
-      },
-    },
-  },
-});
-
-export const ownerBadge = style([
-  ownershipBadgeBase,
-  {
-    borderColor: "rgba(62,124,56,.28)",
-    background: "rgba(120,187,162,.16)",
-    color: vars.color.positive,
-  },
-]);
-
-export const kintraeBadge = style([
-  ownershipBadgeBase,
-  {
-    background: vars.color.white,
-    color: vars.color.muted,
-    cursor: "pointer",
-    selectors: {
-      "&:hover": {
-        borderColor: vars.color.positive,
-        color: vars.color.positive,
-      },
-    },
-  },
-]);
-
-globalStyle(`${kintraeBadge} img`, {
-  width: 15,
-  height: 15,
-});
-
 export const meta = style({
   display: "flex",
   flexWrap: "wrap",
@@ -439,33 +347,6 @@ globalStyle(`${childSpaceLink} small`, {
   whiteSpace: "nowrap",
 });
 
-export const actions = style({
-  display: "flex",
-  flexWrap: "wrap",
-  gap: 12,
-  marginTop: 24,
-  "@media": {
-    "screen and (max-width: 620px)": {
-      flexDirection: "column",
-    },
-  },
-});
-
-globalStyle(`${actions} a, ${actions} button`, {
-  display: "inline-flex",
-  minHeight: 48,
-  alignItems: "center",
-  justifyContent: "center",
-  gap: 8,
-  padding: "0 18px",
-  border: `1px solid ${vars.color.lineStrong}`,
-  borderRadius: 8,
-  background: "white",
-  fontWeight: 750,
-});
-
-globalStyle(`${actions} svg`, { width: 18, height: 18 });
-
 export const profileActionsPanel = style({
   display: "grid",
   gap: 10,
@@ -483,26 +364,6 @@ export const profileActionGroup = style({
 
 globalStyle(`${profileActionGroup} form`, {
   minWidth: 0,
-});
-
-globalStyle(`${profileActionGroup} a, ${profileActionGroup} button`, {
-  display: "inline-flex",
-  width: "100%",
-  minHeight: 44,
-  alignItems: "center",
-  justifyContent: "center",
-  gap: 8,
-  padding: "0 12px",
-  border: `1px solid ${vars.color.lineStrong}`,
-  borderRadius: 8,
-  background: "white",
-  color: vars.color.ink,
-  cursor: "pointer",
-  fontFamily: "inherit",
-  fontSize: 14,
-  fontWeight: 750,
-  lineHeight: 1,
-  textDecoration: "none",
 });
 
 globalStyle(`${profileActionGroup} svg`, {
@@ -531,7 +392,7 @@ export const affiliationControl = style({
   position: "relative",
 });
 
-globalStyle(`${actions} ${affiliationControl} summary`, {
+globalStyle(`${affiliationControl} summary`, {
   display: "inline-flex",
   minHeight: 48,
   alignItems: "center",
@@ -546,7 +407,7 @@ globalStyle(`${actions} ${affiliationControl} summary`, {
   listStyle: "none",
 });
 
-globalStyle(`${actions} ${affiliationControl} summary::-webkit-details-marker`, {
+globalStyle(`${affiliationControl} summary::-webkit-details-marker`, {
   display: "none",
 });
 
@@ -704,35 +565,8 @@ export const affiliationFormActions = style({
   display: "flex",
 });
 
-globalStyle(`${affiliationFormActions} button`, {
-  minHeight: 38,
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  padding: "0 16px",
-  border: `1px solid ${vars.color.positive}`,
-  borderRadius: 8,
-  background: vars.color.ink,
-  color: "white",
-  cursor: "pointer",
-  fontSize: 14,
-  fontWeight: 800,
-});
-
 export const affiliationRemoveForm = style({
   marginTop: 0,
-});
-
-globalStyle(`${affiliationRemoveForm} button`, {
-  minHeight: 38,
-  padding: 0,
-  border: 0,
-  background: "transparent",
-  color: vars.color.muted,
-  cursor: "pointer",
-  fontSize: 13,
-  fontWeight: 750,
-  textDecoration: "underline",
 });
 
 export const connectionComposer = style({
@@ -849,17 +683,6 @@ export const ownershipChallengeNote = style({
   color: vars.color.muted,
   fontSize: 13,
   lineHeight: 1.5,
-});
-
-export const primary = style({
-  background: `${vars.color.ink} !important`,
-  color: "white",
-});
-
-export const savedActive = style({
-  background: `${vars.color.positive} !important`,
-  borderColor: `${vars.color.positive} !important`,
-  color: "white",
 });
 
 export const heroImageSingle = style({

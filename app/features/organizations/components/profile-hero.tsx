@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { Icon } from "~/components/icons";
+import { Button, ButtonLink } from "~/components/ui/button";
 import { CategoryMark } from "~/components/ui/category-mark";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { getCategory } from "~/lib/organizations/fixtures";
@@ -29,7 +30,11 @@ export function ProfileHero({
     <section className={styles.hero}>
       <div className={styles.identity}>
         {organization.logoUrl ? (
-          <img className={styles.logo} src={organization.logoUrl} alt={`${organization.name} logo`} />
+          <img
+            className={styles.logo}
+            src={organization.logoUrl}
+            alt={`${organization.name} logo`}
+          />
         ) : (
           <div
             className={styles.logoFallback}
@@ -43,51 +48,30 @@ export function ProfileHero({
           <div className={styles.titleRow}>
             <h1 className={styles.title}>{organization.name}</h1>
             {organization.ownerUserId ? (
-              <button
-                aria-label={t("Verified owner")}
-                className={styles.ownerBadge}
-                data-tooltip={t(
-                  "This profile is managed by a verified organization representative.",
-                )}
-                type="button"
-              >
+              <Button aria-label={t("Verified owner")} type="button" variant="quiet">
                 <span aria-hidden="true">✓</span>
                 {t("Owner")}
-              </button>
+              </Button>
             ) : isUmbrella ? (
-              <button
+              <Button
                 aria-label={t("Umbrella profile managed by Kintrae")}
-                className={styles.kintraeBadge}
-                data-tooltip={t(
-                  "This umbrella profile is curated by Kintrae. Local spaces keep their own ownership.",
-                )}
                 type="button"
+                variant="quiet"
               >
-                <img alt="" aria-hidden="true" src="/favicon.svg" />
                 <span>{t("Kintrae managed")}</span>
-              </button>
+              </Button>
             ) : (
-              <Link
+              <ButtonLink
                 aria-label={
                   isAuthenticated
                     ? t("Managed by Kintrae. Claim this organization.")
                     : t("Managed by Kintrae. Sign in to claim this organization.")
                 }
-                className={styles.kintraeBadge}
-                data-tooltip={
-                  isAuthenticated
-                    ? t(
-                        "This profile is maintained by Kintrae's community. Organization representatives can claim it.",
-                      )
-                    : t(
-                        "This profile is maintained by Kintrae's community. Sign in to claim it as an organization representative.",
-                      )
-                }
                 to={isAuthenticated ? claimPath : claimLoginPath}
+                variant="quiet"
               >
-                <img alt="" aria-hidden="true" src="/favicon.svg" />
                 <span>{isAuthenticated ? t("Kintrae managed") : t("Sign in to claim")}</span>
-              </Link>
+              </ButtonLink>
             )}
           </div>
           <p className={styles.meta}>
@@ -131,7 +115,11 @@ export function ProfileHero({
           ))}
         </div>
       ) : (
-        <div className={styles.heroFallback} aria-hidden="true" style={{ background: category.tone }}>
+        <div
+          className={styles.heroFallback}
+          aria-hidden="true"
+          style={{ background: category.tone }}
+        >
           <CategoryMark category={organization.primaryCategory} />
         </div>
       )}

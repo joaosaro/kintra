@@ -1,10 +1,10 @@
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
 
 import { Icon } from "~/components/icons";
+import { ButtonLink } from "~/components/ui/button";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
-import * as styles from "./results-panel.css";
+import * as styles from "./empty-results.css";
 
 type EmptyResultsProps = {
   isInitiativeMode: boolean;
@@ -22,9 +22,9 @@ export function EmptyResults({ isInitiativeMode }: EmptyResultsProps) {
           ? t("No initiatives found for this topic or area yet.")
           : t("No organizations found here yet.")}
       </p>
-      <Link to={localizedPath("/submissions/new")} className={styles.emptyAction}>
+      <ButtonLink to={localizedPath("/submissions/new")} variant="primary">
         {t("Add your organization")}
-      </Link>
+      </ButtonLink>
     </div>
   );
 }

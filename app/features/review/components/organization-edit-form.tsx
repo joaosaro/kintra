@@ -1,11 +1,11 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Form, Link, useNavigation } from "react-router";
+import { Form, useNavigation } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
 import { Alert } from "~/components/ui/alert";
-import { Button } from "~/components/ui/button";
+import { Button, ButtonLink } from "~/components/ui/button";
 import { Field, Select, TextArea, TextInput } from "~/components/ui/field";
 import { LogoDropzone, PhotoDropzone } from "~/components/ui/image-dropzone";
 import { OrganizationContactFields } from "~/features/organizations/components/organization-contact-fields";
@@ -395,15 +395,9 @@ export function OrganizationEditForm({
             <Button aria-busy={isSaving} loading={isSaving} type="submit" variant="primary">
               {isSaving ? t("Saving...") : t("Save changes")}
             </Button>
-            <Link
-              aria-disabled={isSaving}
-              className={styles.cancelLink}
-              onClick={isSaving ? (event) => event.preventDefault() : undefined}
-              tabIndex={isSaving ? -1 : undefined}
-              to={localizedPath(cancelPath)}
-            >
+            <ButtonLink disabled={isSaving} to={localizedPath(cancelPath)} variant="secondary">
               {cancelPath === "/review" ? t("Back to review") : t("Back to profile")}
-            </Link>
+            </ButtonLink>
           </div>
           {errors.form ? (
             <Alert className={styles.errorMessage} tone="error">

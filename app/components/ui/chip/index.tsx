@@ -1,3 +1,5 @@
+import { IconButton } from "~/components/ui/button";
+
 import * as styles from "./chip.css";
 
 import type { HTMLAttributes, ReactNode } from "react";
@@ -17,14 +19,9 @@ export function Chip({
     <span {...props} className={[styles.chip, className ?? ""].filter(Boolean).join(" ")}>
       {children}
       {onRemove ? (
-        <button
-          aria-label={removeLabel ?? "Remove"}
-          className={styles.remove}
-          onClick={onRemove}
-          type="button"
-        >
+        <IconButton aria-label={removeLabel ?? "Remove"} onClick={onRemove} size="sm" type="button">
           ×
-        </button>
+        </IconButton>
       ) : null}
     </span>
   );

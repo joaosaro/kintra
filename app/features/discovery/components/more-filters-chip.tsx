@@ -2,10 +2,12 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 
+import { Button } from "~/components/ui/button";
 import { usePortaledPopover } from "~/components/ui/popover/use-portaled-popover";
 
+import * as chipStyles from "./filter-chip.css";
 import { FilterOptionGroup } from "./filter-option-group";
-import * as styles from "./results-panel.css";
+import * as styles from "./more-filters-chip.css";
 
 import type {
   DiscoveryOrganizationLegalFormFilter,
@@ -22,11 +24,7 @@ const legalFormOptions: DiscoveryOrganizationLegalFormFilter[] = [
   "not_specified",
 ];
 
-const umbrellaOptions: UmbrellaStructureFilter[] = [
-  "all",
-  "independent",
-  "part_of_umbrella",
-];
+const umbrellaOptions: UmbrellaStructureFilter[] = ["all", "independent", "part_of_umbrella"];
 
 const publicPositionOptions: DiscoveryPublicPositionFilter[] = [
   "all",
@@ -57,10 +55,7 @@ type MoreFiltersChipProps = {
 
 type TranslateLabel = (key: string) => string;
 
-function getLegalFormLabel(
-  value: DiscoveryOrganizationLegalFormFilter,
-  t: TranslateLabel,
-) {
+function getLegalFormLabel(value: DiscoveryOrganizationLegalFormFilter, t: TranslateLabel) {
   switch (value) {
     case "association":
       return t("Association");
@@ -75,10 +70,7 @@ function getLegalFormLabel(
   }
 }
 
-function getUmbrellaLabel(
-  value: UmbrellaStructureFilter,
-  t: TranslateLabel,
-) {
+function getUmbrellaLabel(value: UmbrellaStructureFilter, t: TranslateLabel) {
   switch (value) {
     case "independent":
       return t("Single-space organizations");
@@ -89,10 +81,7 @@ function getUmbrellaLabel(
   }
 }
 
-function getPublicPositionLabel(
-  value: DiscoveryPublicPositionFilter,
-  t: TranslateLabel,
-) {
+function getPublicPositionLabel(value: DiscoveryPublicPositionFilter, t: TranslateLabel) {
   switch (value) {
     case "neutral":
       return t("Neutral across major political alignments");
@@ -164,12 +153,7 @@ export function MoreFiltersChip({
         publicPositionStatus !== "all",
         religiousAffiliationStatus !== "all",
       ].filter(Boolean).length,
-    [
-      organizationLegalForm,
-      umbrellaStructure,
-      publicPositionStatus,
-      religiousAffiliationStatus,
-    ],
+    [organizationLegalForm, umbrellaStructure, publicPositionStatus, religiousAffiliationStatus],
   );
 
   function clear() {
@@ -189,12 +173,12 @@ export function MoreFiltersChip({
     <>
       <button
         aria-label={t("Close")}
-        className={styles.popoverBackdrop}
+        className={chipStyles.popoverBackdrop}
         onClick={closePopover}
         type="button"
       />
       <div
-        className={`${styles.popover} ${styles.filtersPopover} ${styles.portaledPopover}`}
+        className={`${chipStyles.popover} ${styles.filtersPopover} ${styles.portaledPopover}`}
         role="dialog"
         aria-modal="true"
         aria-label={t("More filters")}
@@ -216,20 +200,21 @@ export function MoreFiltersChip({
             <strong>{t("More filters")}</strong>
             <p>{t("Refine the directory without losing the main map context.")}</p>
           </div>
-          <button type="button" className={styles.filterResetButton} onClick={clear}>
+          <Button type="button" size="sm" onClick={clear}>
             {t("Clear filters")}
-          </button>
+          </Button>
         </div>
         <div className={styles.filtersPopoverNav} aria-label={t("Filter sections")}>
           {sections.map((section) => (
-            <button
+            <Button
               key={section.id}
               type="button"
-              className={styles.filterNavButton}
+              size="sm"
+              variant="quiet"
               onClick={() => scrollToSection(section.id)}
             >
               {section.label}
-            </button>
+            </Button>
           ))}
         </div>
         <div className={styles.filtersPopoverBody}>
@@ -267,30 +252,31 @@ export function MoreFiltersChip({
           />
         </div>
         <div className={styles.filtersPopoverFooter}>
-          <button type="button" className={styles.filterResetButton} onClick={clear}>
+          <Button type="button" size="sm" onClick={clear}>
             {t("Clear filters")}
-          </button>
-          <button type="button" className={styles.filterDoneButton} onClick={closePopover}>
+          </Button>
+          <Button type="button" size="sm" variant="primary" onClick={closePopover}>
             {t("Done")}
-          </button>
+          </Button>
         </div>
       </div>
     </>
   ) : null;
 
   return (
-    <div className={styles.filterChipWrap}>
-      <button
+    <div className={chipStyles.filterChipWrap}>
+      <Button
         ref={triggerRef}
         type="button"
-        className={`${styles.filterChip} ${activeCount > 0 ? styles.filterChipActive : ""}`}
+        size="sm"
+        variant={activeCount > 0 ? "primary" : "secondary"}
         onClick={() => setOpen((value) => !value)}
       >
         {activeCount > 0
           ? t("More filters ({{count}})", { count: activeCount })
           : t("More filters")}
         {" ▾"}
-      </button>
+      </Button>
       {portalReady && popover ? createPortal(popover, document.body) : null}
     </div>
   );

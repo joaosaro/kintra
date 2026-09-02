@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Form } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
+import { Button } from "~/components/ui/button";
 import {
   communityIdeaStatuses,
   type CommunityIdeaFilters,
@@ -75,9 +76,7 @@ export function CommunityIdeasPage({
                 </option>
               ))}
           </select>
-          <button className={styles.secondary} type="submit">
-            {t("Filter")}
-          </button>
+          <Button type="submit">{t("Filter")}</Button>
         </Form>
 
         {ideas.length === 0 ? (

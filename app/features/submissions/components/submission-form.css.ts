@@ -269,22 +269,6 @@ export const coordinates = style({
   gap: 16,
   "@media": { "screen and (max-width: 520px)": { gridTemplateColumns: "1fr" } },
 });
-export const mapToggle = style({
-  justifySelf: "start",
-  display: "inline-flex",
-  alignItems: "center",
-  gap: 6,
-  padding: "8px 14px",
-  border: `1px solid ${vars.color.lineStrong}`,
-  borderRadius: vars.radius.control,
-  background: "#fff",
-  color: vars.color.muted,
-  font: "inherit",
-  fontSize: 14,
-  fontWeight: 600,
-  cursor: "pointer",
-  selectors: { "&:hover": { color: vars.color.ink } },
-});
 export const locationMap = style({
   height: 280,
   borderRadius: vars.radius.control,
@@ -305,23 +289,4 @@ export const actions = style({
   gap: 12,
   paddingTop: 30,
   borderTop: `1px solid ${vars.color.line}`,
-});
-globalStyle(`${actions} button, ${actions} a`, {
-  minHeight: 46,
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  padding: "0 18px",
-  border: `1px solid ${vars.color.lineStrong}`,
-  borderRadius: 8,
-  background: "#fff",
-  color: vars.color.ink,
-  font: "inherit",
-  fontWeight: 700,
-  cursor: "pointer",
-});
-export const primary = style({
-  borderColor: `${vars.color.ink} !important`,
-  background: `${vars.color.ink} !important`,
-  color: "#fff !important",
 });

@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { Button } from "~/components/ui/button";
 import { useDismissablePopover } from "~/components/ui/popover/use-dismissable-popover";
 import { getLocationLabel } from "~/lib/organizations/location-labels";
 
+import * as styles from "./filter-chip.css";
 import { buildMatchingGroups, buildNeighborhoodsByCity } from "./location-filter-options";
-import * as styles from "./results-panel.css";
 
 import type { LocationFilter, OrganizationSummary } from "~/lib/organizations/types";
 
@@ -54,14 +55,6 @@ export function LocationFilterChip({
     setOpen((value) => !value);
   }
 
-  function getChipClassName() {
-    if (isNeighborhood) {
-      return `${styles.filterChip} ${styles.filterChipActive}`;
-    }
-
-    return styles.filterChip;
-  }
-
   function getChipSuffix() {
     if (isNeighborhood) {
       return " ×";
@@ -72,15 +65,16 @@ export function LocationFilterChip({
 
   return (
     <div className={styles.filterChipWrap}>
-      <button
+      <Button
         ref={triggerRef}
         type="button"
-        className={getChipClassName()}
+        size="sm"
+        variant={isNeighborhood ? "primary" : "secondary"}
         onClick={handleChipClick}
       >
         {label}
         {getChipSuffix()}
-      </button>
+      </Button>
       {open ? (
         <>
           <button

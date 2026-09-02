@@ -80,34 +80,6 @@ export const saved = style({
   selectors: { "&:hover": { color: vars.color.positive } },
 });
 
-export const contribute = style({
-  minHeight: 42,
-  display: "inline-flex",
-  alignItems: "center",
-  padding: "0 16px",
-  border: `1px solid ${vars.color.ink}`,
-  borderRadius: vars.radius.round,
-  fontSize: 14,
-  fontWeight: 750,
-  selectors: {
-    "&:hover": { background: vars.color.ink, color: "#fff" },
-    '&[aria-current="page"]': { background: vars.color.ink, color: "#fff" },
-  },
-});
-
-export const signIn = style({
-  minHeight: 42,
-  display: "inline-flex",
-  alignItems: "center",
-  padding: "0 17px",
-  border: `1px solid ${vars.color.ink}`,
-  borderRadius: vars.radius.round,
-  background: vars.color.ink,
-  color: "#fff",
-  fontSize: 14,
-  fontWeight: 750,
-});
-
 export const language = style({
   display: "flex",
   gap: 4,
@@ -137,19 +109,6 @@ export const icon = style({
 
 export const account = style({
   position: "relative",
-});
-
-export const accountSummary = style({
-  position: "relative",
-  display: "flex",
-  alignItems: "center",
-  gap: 9,
-  padding: 0,
-  border: 0,
-  background: "transparent",
-  color: "inherit",
-  font: "inherit",
-  cursor: "pointer",
 });
 
 export const avatarImage = style({
@@ -259,29 +218,8 @@ export const menuLinkWithPill = style({
   gap: 12,
 });
 
-export const signOut = style({
-  width: "100%",
-  marginTop: 2,
-  padding: "10px 8px",
-  border: 0,
-  borderRadius: 8,
-  background: "transparent",
-  textAlign: "left",
-  fontWeight: 650,
-  selectors: { "&:hover": { background: vars.color.soft } },
-});
-
-export const menuButton = style({
+export const menuButtonSlot = style({
   display: "none",
-  minHeight: 42,
-  alignItems: "center",
-  gap: 10,
-  padding: "0 14px",
-  border: `1px solid ${vars.color.lineStrong}`,
-  borderRadius: vars.radius.round,
-  background: "transparent",
-  color: vars.color.ink,
-  fontWeight: 700,
   "@media": { "screen and (max-width: 900px)": { display: "inline-flex" } },
 });
 
@@ -347,15 +285,6 @@ export const drawerLogoImage = style({
   display: "block",
 });
 
-export const closeButton = style({
-  minHeight: 40,
-  padding: "0 12px",
-  border: `1px solid ${vars.color.lineStrong}`,
-  borderRadius: vars.radius.round,
-  background: "transparent",
-  fontWeight: 700,
-});
-
 export const mobileNav = style({
   display: "grid",
   padding: "20px 0",
@@ -378,12 +307,6 @@ globalStyle(`${mobileNav} a[aria-current="page"]`, {
   color: vars.color.positive,
 });
 
-export const mobileContribute = style({
-  marginTop: 8,
-  justifyContent: "center",
-  border: `1px solid ${vars.color.ink}`,
-});
-
 export const mobileAccount = style({
   display: "grid",
   gap: 4,
@@ -391,7 +314,7 @@ export const mobileAccount = style({
   paddingTop: 22,
 });
 
-globalStyle(`${mobileAccount} > a, ${mobileAccount} button`, {
+globalStyle(`${mobileAccount} > a`, {
   width: "100%",
   minHeight: 48,
   display: "flex",
@@ -404,6 +327,16 @@ globalStyle(`${mobileAccount} > a, ${mobileAccount} button`, {
   font: "inherit",
   fontWeight: 650,
   textAlign: "left",
+  transition: "background 140ms ease, color 140ms ease, transform 90ms ease",
+});
+
+globalStyle(`${mobileAccount} > a:hover`, {
+  background: vars.color.soft,
+});
+
+globalStyle(`${mobileAccount} > a:active`, {
+  background: "#ebe7dd",
+  transform: "translateY(1px)",
 });
 
 globalStyle(`${mobileAccount} > a[aria-current="page"]`, {
@@ -435,12 +368,6 @@ globalStyle(`${mobileIdentity} strong, ${mobileIdentity} span`, {
 globalStyle(`${mobileIdentity} span`, {
   color: vars.color.muted,
   fontSize: 13,
-});
-
-export const mobileSignIn = style({
-  justifyContent: "center",
-  background: `${vars.color.ink} !important`,
-  color: "#fff !important",
 });
 
 export const mobileLanguage = style({

@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { Button } from "~/components/ui/button";
 import { useDismissablePopover } from "~/components/ui/popover/use-dismissable-popover";
 import { categories } from "~/lib/organizations/fixtures";
 
-import * as styles from "./results-panel.css";
+import * as styles from "./filter-chip.css";
 
 import type { CategoryKey } from "~/lib/organizations/types";
 
@@ -41,28 +42,19 @@ export function CategoryFilterChip({
   return (
     <div className={styles.filterChipWrap}>
       {selectedCat ? (
-        <button
+        <Button
           ref={triggerRef}
           type="button"
-          className={`${styles.filterChip} ${styles.filterChipActive}`}
-          style={{
-            background: selectedCat.tone,
-            color: selectedCat.text,
-            borderColor: selectedCat.tone,
-          }}
+          size="sm"
+          variant="primary"
           onClick={() => onCategoryChange("all")}
         >
           {t(selectedCat.label)} ×
-        </button>
+        </Button>
       ) : (
-        <button
-          ref={triggerRef}
-          type="button"
-          className={styles.filterChip}
-          onClick={() => setOpen((v) => !v)}
-        >
+        <Button ref={triggerRef} type="button" size="sm" onClick={() => setOpen((v) => !v)}>
           {t("Category")} ▾
-        </button>
+        </Button>
       )}
       {open ? (
         <>

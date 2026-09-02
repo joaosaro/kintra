@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { Link, useFetcher } from "react-router";
+import { useFetcher } from "react-router";
 
 import { Icon } from "~/components/icons";
+import { Button, ButtonLink } from "~/components/ui/button";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
 import * as styles from "./user-profile.css";
@@ -52,19 +53,21 @@ export function MemberAffiliationsList({ affiliations }: MemberAffiliationsListP
                 </p>
               </div>
               <div className={styles.affiliationActions}>
-                <Link to={localizedPath(`/organizations/${affiliation.slug}`)}>
+                <ButtonLink size="sm" to={localizedPath(`/organizations/${affiliation.slug}`)}>
                   {t("View profile")}
-                </Link>
-                <Link to={localizedPath(`/organizations/${affiliation.slug}`)}>{t("Edit")}</Link>
+                </ButtonLink>
+                <ButtonLink size="sm" to={localizedPath(`/organizations/${affiliation.slug}`)}>
+                  {t("Edit")}
+                </ButtonLink>
                 <fetcher.Form
                   method="post"
                   action={localizedPath(`/organizations/${affiliation.slug}`)}
                 >
                   <input type="hidden" name="intent" value="remove-affiliation" />
-                  <button type="submit">
+                  <Button size="sm" type="submit" variant="danger">
                     <Icon name="x" />
                     {t("Remove")}
-                  </button>
+                  </Button>
                 </fetcher.Form>
               </div>
             </div>

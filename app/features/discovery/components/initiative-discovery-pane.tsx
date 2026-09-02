@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/icons";
+import { Button } from "~/components/ui/button";
 import { DiscoveryMap } from "~/features/discovery/components/discovery-map";
 import { useInitiativeBoundary } from "~/features/discovery/hooks/use-initiative-boundary";
 import {
@@ -9,7 +10,7 @@ import {
 } from "~/lib/organizations/initiative-areas";
 import { getCityLabel } from "~/lib/organizations/location-labels";
 
-import * as styles from "./discovery-shell.css";
+import * as styles from "./initiative-discovery-pane.css";
 
 import type { TFunction } from "i18next";
 import type { OrganizationSummary } from "~/lib/organizations/types";
@@ -20,10 +21,7 @@ type InitiativeDiscoveryPaneProps = {
   onSelect: (slug: string) => void;
 };
 
-function getAreaLabel(
-  organization: OrganizationSummary,
-  t: TFunction<"translation", undefined>,
-) {
+function getAreaLabel(organization: OrganizationSummary, t: TFunction<"translation", undefined>) {
   if (organization.organizationType !== "initiative") {
     return [organization.neighborhood, organization.city].filter(Boolean).join(", ");
   }
@@ -34,10 +32,12 @@ function getAreaLabel(
     return String(t("{{city}}-wide", { city: cityLabel }));
   }
 
-  return String(t("{{area}} and wider {{city}}", {
-    area: organization.neighborhood,
-    city: cityLabel,
-  }));
+  return String(
+    t("{{area}} and wider {{city}}", {
+      area: organization.neighborhood,
+      city: cityLabel,
+    }),
+  );
 }
 
 export function InitiativeDiscoveryPane({
@@ -79,9 +79,7 @@ export function InitiativeDiscoveryPane({
             <DiscoveryMap
               compact
               initiativeBoundary={initiativeBoundary}
-              initiativeReferencePoints={
-                boundaryRequest ? [boundaryRequest.referencePoint] : []
-              }
+              initiativeReferencePoints={boundaryRequest ? [boundaryRequest.referencePoint] : []}
               organizations={[]}
               selectedOrganization={null}
               focus={{ type: "none" }}
@@ -138,7 +136,7 @@ export function InitiativeDiscoveryPane({
       )}
       <div className={styles.initiativeRail}>
         {organizations.slice(0, 5).map((organization) => (
-          <button
+          <Button
             aria-pressed={featured?.slug === organization.slug}
             key={organization.slug}
             onClick={() => onSelect(organization.slug)}
@@ -146,7 +144,7 @@ export function InitiativeDiscoveryPane({
           >
             <strong>{organization.name}</strong>
             <span>{getAreaLabel(organization, t)}</span>
-          </button>
+          </Button>
         ))}
       </div>
     </section>

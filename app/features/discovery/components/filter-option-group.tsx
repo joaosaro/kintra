@@ -1,4 +1,6 @@
-import * as styles from "./results-panel.css";
+import { Button } from "~/components/ui/button";
+
+import * as styles from "./filter-option-group.css";
 
 type FilterOptionGroupProps<T extends string> = {
   id: string;
@@ -25,17 +27,16 @@ export function FilterOptionGroup<T extends string>({
           const active = selected === value;
 
           return (
-            <button
+            <Button
               key={value}
               type="button"
-              className={`${styles.filterOptionButton} ${
-                active ? styles.filterOptionButtonActive : ""
-              }`}
+              size="sm"
+              variant={active ? "primary" : "secondary"}
               aria-pressed={active}
               onClick={() => onChange(value)}
             >
               {getLabel(value)}
-            </button>
+            </Button>
           );
         })}
       </div>

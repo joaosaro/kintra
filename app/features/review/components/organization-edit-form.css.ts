@@ -279,23 +279,6 @@ export const coordinates = style({
   gap: 12,
 });
 
-export const mapToggle = style({
-  justifySelf: "start",
-  display: "inline-flex",
-  alignItems: "center",
-  gap: 6,
-  padding: "7px 12px",
-  border: `1px solid ${vars.color.line}`,
-  borderRadius: 6,
-  background: "#fff",
-  color: vars.color.muted,
-  font: "inherit",
-  fontSize: 14,
-  fontWeight: 600,
-  cursor: "pointer",
-  selectors: { "&:hover": { color: vars.color.ink } },
-});
-
 export const locationMap = style({
   height: 280,
   borderRadius: 6,
@@ -337,13 +320,6 @@ export const saveBtn = style({
   fontSize: 15,
   cursor: "pointer",
   selectors: { "&:hover": { opacity: 0.9 } },
-});
-
-export const cancelLink = style({
-  fontSize: 14,
-  color: vars.color.muted,
-  textDecoration: "none",
-  selectors: { "&:hover": { color: vars.color.ink } },
 });
 
 export const errorMessage = style({
