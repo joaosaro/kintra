@@ -751,8 +751,13 @@ const pt = {
     "Gerida pela Kintrae. Inicia sessão para reivindicar esta organização.",
   "Manage organization profiles you own and follow the status of ownership claims.":
     "Gere os perfis das organizações que representas e acompanha os pedidos de propriedade.",
+  "Claim this profile": "Reivindicar este perfil",
   "My organizations": "As minhas organizações",
   "My organizations - Kintrae": "As minhas organizações - Kintrae",
+  "No verified owner yet. If you represent this organization, claim the profile or invite the right owner to claim it.":
+    "Ainda não há um proprietário verificado. Se representas esta organização, reivindica o perfil ou convida a pessoa certa a reivindicá-lo.",
+  "No verified owner yet. Sign in to claim this profile or invite the right owner to claim it.":
+    "Ainda não há um proprietário verificado. Inicia sessão para reivindicar este perfil ou convida a pessoa certa a reivindicá-lo.",
   "No ownership claims need review.": "Não há pedidos de propriedade por rever.",
   "Organization email": "Email da organização",
   "Organization ownership": "Propriedade da organização",

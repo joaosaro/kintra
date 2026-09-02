@@ -18,7 +18,6 @@ export type EditableProfileSectionProps = {
 
 export type ProfileHeroProps = {
   areaLabel: string;
-  isAuthenticated: boolean;
   isUmbrella: boolean;
   organization: OrganizationDetail;
 };

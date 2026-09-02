@@ -1,9 +1,6 @@
 import { useMemo, useState } from "react";
-import { useTranslation } from "react-i18next";
 
-import { Icon } from "~/components/icons";
 import { SiteHeader } from "~/components/site-header";
-import { Button } from "~/components/ui/button";
 import { composeDiscoveryResults } from "~/lib/discovery/result-composition";
 import { useHydrated, useIsMobileViewport } from "~/lib/utils/use-hydrated";
 
@@ -17,9 +14,9 @@ import {
   organizationMatchesFilters,
   shouldShowMap,
 } from "./discovery-filtering";
-import { DiscoveryMap } from "./discovery-map";
+import { DiscoveryMapPane } from "./discovery-map-pane";
 import * as styles from "./discovery-shell.css";
-import { InitiativeDiscoveryPane } from "./initiative-discovery-pane";
+import { MobileViewToggle } from "./mobile-view-toggle";
 import { ResultsPanel } from "./results-panel";
 import { useDiscoveryFilters } from "../hooks/use-discovery-filters";
 
@@ -104,7 +101,6 @@ export function DiscoveryShell({
   isAuthenticated: boolean;
   savedSlugs: string[];
 }) {
-  const { t } = useTranslation();
   const hydrated = useHydrated();
   const isMobileViewport = useIsMobileViewport();
   const organizations = discovery.organizations;
@@ -235,59 +231,6 @@ export function DiscoveryShell({
     setView("list");
   }
 
-  function getToggleIconName(): "map-pin" | "grid" {
-    if (view === "list") {
-      return "map-pin";
-    }
-
-    return "grid";
-  }
-
-  function getToggleLabel() {
-    if (view === "list") {
-      return t("Map");
-    }
-
-    return t("List");
-  }
-
-  function getToggleButtonClassName() {
-    if (isInitiativeMode) {
-      return `${styles.toggleButton} ${styles.toggleButtonHidden}`;
-    }
-
-    return styles.toggleButton;
-  }
-
-  function renderMapPaneContent() {
-    if (isInitiativeMode) {
-      return (
-        <InitiativeDiscoveryPane
-          organizations={filtered}
-          selectedOrganization={selected}
-          onSelect={handleSelect}
-        />
-      );
-    }
-
-    if (!shouldMountMap) {
-      return null;
-    }
-
-    return (
-      <DiscoveryMap
-        organizations={filtered}
-        selectedOrganization={selected}
-        focus={visibleFocus}
-        onSelect={handleSelect}
-        onCloseSelection={() => setFocus({ type: "none" })}
-        mapCenter={locationConfig.center}
-        mapZoom={locationConfig.zoom}
-        autoFitBounds={autoFitMapToResults}
-      />
-    );
-  }
-
   return (
     <main className={styles.page}>
       <SiteHeader />
@@ -313,18 +256,22 @@ export function DiscoveryShell({
             viewer={{ isAuthenticated, savedSlugs }}
           />
         </div>
-        <div className={getPaneClassName(view === "list")}>{renderMapPaneContent()}</div>
+        <div className={getPaneClassName(view === "list")}>
+          <DiscoveryMapPane
+            autoFitMapToResults={autoFitMapToResults}
+            focus={visibleFocus}
+            isInitiativeMode={isInitiativeMode}
+            mapCenter={locationConfig.center}
+            mapZoom={locationConfig.zoom}
+            onCloseSelection={() => setFocus({ type: "none" })}
+            onSelect={handleSelect}
+            organizations={filtered}
+            selectedOrganization={selected}
+            shouldMountMap={shouldMountMap}
+          />
+        </div>
       </div>
-      <div className={getToggleButtonClassName()}>
-        <Button
-          leadingIcon={<Icon name={getToggleIconName()} />}
-          type="button"
-          variant="primary"
-          onClick={toggleMobileView}
-        >
-          {getToggleLabel()}
-        </Button>
-      </div>
+      <MobileViewToggle isInitiativeMode={isInitiativeMode} onToggle={toggleMobileView} view={view} />
     </main>
   );
 }

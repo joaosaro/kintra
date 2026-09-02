@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { Icon } from "~/components/icons";
-import { Button, ButtonLink } from "~/components/ui/button";
+import { Button } from "~/components/ui/button";
 import { CategoryMark } from "~/components/ui/category-mark";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { getCategory } from "~/lib/organizations/fixtures";
@@ -14,7 +14,6 @@ import type { ProfileHeroProps } from "./organization-profile.types";
 
 export function ProfileHero({
   areaLabel,
-  isAuthenticated,
   isUmbrella,
   organization,
 }: ProfileHeroProps) {
@@ -22,8 +21,6 @@ export function ProfileHero({
   const localizedPath = useLocalizedPath();
   const category = getCategory(organization.primaryCategory);
   const isInitiative = organization.organizationType === "initiative";
-  const claimPath = localizedPath(`/organizations/${organization.slug}/claim`);
-  const claimLoginPath = `${localizedPath("/login")}?next=${encodeURIComponent(claimPath)}`;
   const heroImages = organization.heroImageUrls;
 
   return (
@@ -60,19 +57,7 @@ export function ProfileHero({
               >
                 <span>{t("Kintrae managed")}</span>
               </Button>
-            ) : (
-              <ButtonLink
-                aria-label={
-                  isAuthenticated
-                    ? t("Managed by Kintrae. Claim this organization.")
-                    : t("Managed by Kintrae. Sign in to claim this organization.")
-                }
-                to={isAuthenticated ? claimPath : claimLoginPath}
-                variant="quiet"
-              >
-                <span>{isAuthenticated ? t("Kintrae managed") : t("Sign in to claim")}</span>
-              </ButtonLink>
-            )}
+            ) : null}
           </div>
           <p className={styles.meta}>
             <Icon name={isInitiative ? "world" : "map-pin"} />
