@@ -19,7 +19,7 @@ export const communityIdeaParticipationTypes = [
 ] as const;
 
 export const communityIdeaOrganizerVisibilities = ["members", "public"] as const;
-export const communityIdeaMemberVisibilities = ["private", "members", "public"] as const;
+export const communityIdeaMemberVisibilities = ["members", "public"] as const;
 
 export type CommunityIdeaStatus = (typeof communityIdeaStatuses)[number];
 export type CommunityIdeaParticipationType = (typeof communityIdeaParticipationTypes)[number];
