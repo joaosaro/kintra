@@ -20,7 +20,6 @@ export function LanguageSwitcher({
 
   return (
     <div className={className} aria-label={label}>
-      {label ? <span>{label}</span> : null}
       {(["pt", "en"] as const).map((supportedLocale) => (
         <Link
           aria-current={locale === supportedLocale ? "true" : undefined}

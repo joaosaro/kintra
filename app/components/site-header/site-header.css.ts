@@ -379,13 +379,6 @@ export const mobileLanguage = style({
   borderTop: `1px solid ${vars.color.line}`,
 });
 
-globalStyle(`${mobileLanguage} > span`, {
-  marginRight: "auto",
-  color: vars.color.muted,
-  fontSize: 13,
-  fontWeight: 650,
-});
-
 globalStyle(`${mobileLanguage} > a`, {
   display: "inline-flex",
   alignItems: "center",
