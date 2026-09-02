@@ -1,57 +1,36 @@
-import {
-  closestCenter,
-  DndContext,
-  KeyboardSensor,
-  PointerSensor,
-  TouchSensor,
-  useSensor,
-  useSensors,
-  type DragEndEvent,
-} from "@dnd-kit/core";
-import { arrayMove, SortableContext, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
-import { useEffect, useRef, useState } from "react";
+import { DndContext } from "@dnd-kit/core";
+import { SortableContext } from "@dnd-kit/sortable";
+import { useEffect } from "react";
 import { useDropzone } from "react-dropzone";
 import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/icons";
-import { MAX_SUBMISSION_PHOTO_BYTES, MAX_SUBMISSION_PHOTOS } from "~/lib/submissions/validation";
+import { MAX_SUBMISSION_PHOTO_BYTES } from "~/lib/submissions/validation";
 
-import {
-  imageAccept,
-  itemKey,
-  rejectionMessage,
-  type PhotoItem,
-  type TKey,
-} from "./image-dropzone-utils";
+import { imageAccept, itemKey, type TKey } from "./image-dropzone-utils";
 import * as styles from "./image-dropzone.css";
 import { SortablePhoto } from "./sortable-photo";
+import { usePhotoDropzoneItems } from "./use-photo-dropzone-items";
 
 import type { SubmissionPhoto } from "~/lib/submissions/types";
 
 export function PhotoDropzone({ existingPhotos }: { existingPhotos: SubmissionPhoto[] }) {
   const { t } = useTranslation();
-  const [items, setItems] = useState<PhotoItem[]>(() =>
-    existingPhotos.map((photo) => ({
-      id: photo.id,
-      kind: "existing",
-      name: photo.originalName,
-      previewUrl: photo.signedUrl,
-    })),
-  );
-  const [error, setError] = useState("");
-  const [announcement, setAnnouncement] = useState("");
-  const objectUrls = useRef(new Set<string>());
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
-    useSensor(TouchSensor, {
-      activationConstraint: { delay: 180, tolerance: 5 },
-    }),
-    useSensor(KeyboardSensor, {
-      coordinateGetter: sortableKeyboardCoordinates,
-    }),
-  );
-  const atCapacity = items.length >= MAX_SUBMISSION_PHOTOS;
-
+  const {
+    announcement,
+    atCapacity,
+    collisionDetection,
+    error,
+    handleDragEnd,
+    handleDropAccepted,
+    handleDropRejected,
+    items,
+    newItems,
+    order,
+    removeItem,
+    sensors,
+    tokens,
+  } = usePhotoDropzoneItems(existingPhotos);
   const { getInputProps, getRootProps, inputRef, isDragAccept, isDragReject } = useDropzone({
     accept: imageAccept,
     maxSize: MAX_SUBMISSION_PHOTO_BYTES,
@@ -59,33 +38,9 @@ export function PhotoDropzone({ existingPhotos }: { existingPhotos: SubmissionPh
     noClick: atCapacity,
     noDrag: atCapacity,
     noKeyboard: atCapacity,
-    onDropAccepted: (files) => {
-      const remaining = MAX_SUBMISSION_PHOTOS - items.length;
-      const accepted = files.slice(0, remaining);
-      const additions = accepted.map<PhotoItem>((file) => {
-        const previewUrl = URL.createObjectURL(file);
-        objectUrls.current.add(previewUrl);
-
-        return {
-          file,
-          kind: "new",
-          name: file.name,
-          previewUrl,
-          token: crypto.randomUUID(),
-        };
-      });
-      setItems((current) => [...current, ...additions]);
-      setError(files.length > remaining ? t("Choose no more than 2 photos.") : "");
-      setAnnouncement(t("Added {{count}} photos", { count: additions.length }));
-    },
-    onDropRejected: (rejections) => {
-      setError(rejectionMessage(rejections, "Could not add these images."));
-    },
+    onDropAccepted: handleDropAccepted,
+    onDropRejected: handleDropRejected,
   });
-
-  const newItems = items.filter(
-    (item): item is Extract<PhotoItem, { kind: "new" }> => item.kind === "new",
-  );
 
   useEffect(() => {
     if (!inputRef.current || typeof DataTransfer === "undefined") {
@@ -103,59 +58,12 @@ export function PhotoDropzone({ existingPhotos }: { existingPhotos: SubmissionPh
     }
   }, [inputRef, newItems]);
 
-  useEffect(
-    () => () => {
-      objectUrls.current.forEach((url) => URL.revokeObjectURL(url));
-      objectUrls.current.clear();
-    },
-    [],
-  );
-
-  const order = items.map((item) =>
-    item.kind === "existing"
-      ? { kind: "existing" as const, id: item.id }
-      : { kind: "new" as const, token: item.token },
-  );
-  const tokens = newItems.map((item) => item.token);
-
-  const handleDragEnd = ({ active, over }: DragEndEvent) => {
-    if (!over || active.id === over.id) {
-      return;
-    }
-    setItems((current) => {
-      const oldIndex = current.findIndex((item) => itemKey(item) === active.id);
-      const newIndex = current.findIndex((item) => itemKey(item) === over.id);
-      const reordered = arrayMove(current, oldIndex, newIndex);
-      setAnnouncement(t("Photo order updated."));
-
-      return reordered;
-    });
-  };
-
-  const removeItem = (key: string) => {
-    setItems((current) => {
-      const item = current.find((candidate) => itemKey(candidate) === key);
-
-      if (item?.kind === "new") {
-        URL.revokeObjectURL(item.previewUrl);
-        objectUrls.current.delete(item.previewUrl);
-      }
-
-      if (item) {
-        setAnnouncement(t("Removed {{name}}", { name: item.name }));
-      }
-
-      return current.filter((candidate) => itemKey(candidate) !== key);
-    });
-    setError("");
-  };
-
   return (
     <div className={styles.field}>
       <input type="hidden" name="photoOrder" value={JSON.stringify(order)} readOnly />
       <input type="hidden" name="photoTokens" value={JSON.stringify(tokens)} readOnly />
       {items.length > 0 && (
-        <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd} sensors={sensors}>
+        <DndContext collisionDetection={collisionDetection} onDragEnd={handleDragEnd} sensors={sensors}>
           <SortableContext items={items.map(itemKey)}>
             <div className={styles.gallery}>
               {items.map((item) => (
