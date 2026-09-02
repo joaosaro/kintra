@@ -74,13 +74,7 @@ export function JoinIdeaPanel({
           <select id="visibility" name="visibility">
             {communityIdeaMemberVisibilities.map((visibility) => (
               <option key={visibility} value={visibility}>
-                {t(
-                  visibility === "private"
-                    ? "Private"
-                    : visibility === "public"
-                      ? "Public"
-                      : "Members only",
-                )}
+                {t(visibility === "public" ? "Public" : "Members only")}
               </option>
             ))}
           </select>
