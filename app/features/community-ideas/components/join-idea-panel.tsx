@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Form, Link } from "react-router";
+import { Form } from "react-router";
 
+import { Button, ButtonLink } from "~/components/ui/button";
 import {
   communityIdeaMemberVisibilities,
   communityIdeaParticipationTypes,
@@ -30,9 +31,9 @@ export function JoinIdeaPanel({
       <section className={styles.panel}>
         <h2>{t("Join this idea")}</h2>
         <p>{t("Sign in to join, offer help, or interact with this idea.")}</p>
-        <Link className={styles.primary} to={localizedPath(`/login?next=/ideas/${idea.slug}`)}>
+        <ButtonLink variant="primary" to={localizedPath(`/login?next=/ideas/${idea.slug}`)}>
           {t("Sign in")}
-        </Link>
+        </ButtonLink>
       </section>
     );
   }
@@ -47,9 +48,7 @@ export function JoinIdeaPanel({
         </p>
         <Form method="post">
           <input type="hidden" name="intent" value="leave" />
-          <button className={styles.secondary} type="submit">
-            {t("Leave idea")}
-          </button>
+          <Button type="submit">{t("Leave idea")}</Button>
         </Form>
       </section>
     );
@@ -95,9 +94,9 @@ export function JoinIdeaPanel({
             placeholder={t("Share what you can help with.")}
           />
         </div>
-        <button className={styles.primary} type="submit">
+        <Button type="submit" variant="primary">
           {t("Join this idea")}
-        </button>
+        </Button>
       </Form>
     </section>
   );

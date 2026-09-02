@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { Form, Link } from "react-router";
+import { Form } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
+import { Button, ButtonLink } from "~/components/ui/button";
 import { useLocale, useLocalizedPath } from "~/lib/i18n-react";
 import { getSubmissionStatusLabel } from "~/lib/submissions/validation";
 
@@ -26,9 +27,9 @@ export function SubmissionsList({ submissions }: { submissions: SubmissionRecord
             <p className={styles.eyebrow}>{t("Your contributions")}</p>
             <h1>{t("My submissions")}</h1>
           </div>
-          <Link className={styles.primary} to={localizedPath("/submissions/new")}>
+          <ButtonLink variant="primary" to={localizedPath("/submissions/new")}>
             {t("Add a community or initiative")}
-          </Link>
+          </ButtonLink>
         </header>
 
         {submissions.length === 0 ? (
@@ -53,17 +54,24 @@ export function SubmissionsList({ submissions }: { submissions: SubmissionRecord
                   </p>
                 </div>
                 <div className={styles.rowActions}>
-                  <Link to={localizedPath(`/submissions/${submission.id}`)}>{t("View")}</Link>
+                  <ButtonLink size="sm" to={localizedPath(`/submissions/${submission.id}`)}>
+                    {t("View")}
+                  </ButtonLink>
                   {submission.status === "pending_review" && (
                     <>
-                      <Link to={localizedPath(`/submissions/${submission.id}/edit`)}>
+                      <ButtonLink
+                        size="sm"
+                        to={localizedPath(`/submissions/${submission.id}/edit`)}
+                      >
                         {t("Edit submission")}
-                      </Link>
+                      </ButtonLink>
                       <Form
                         action={localizedPath(`/submissions/${submission.id}/delete`)}
                         method="post"
                       >
-                        <button type="submit">{t("Delete submission")}</button>
+                        <Button size="sm" type="submit" variant="danger">
+                          {t("Delete submission")}
+                        </Button>
                       </Form>
                     </>
                   )}

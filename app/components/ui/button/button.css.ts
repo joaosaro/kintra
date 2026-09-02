@@ -4,6 +4,8 @@ import { vars } from "~/styles/theme.css";
 
 export const button = style({
   display: "inline-flex",
+  width: "max-content",
+  maxWidth: "100%",
   alignItems: "center",
   justifyContent: "center",
   gap: vars.space.sm,
@@ -12,9 +14,18 @@ export const button = style({
   fontWeight: 700,
   lineHeight: 1,
   textAlign: "center",
-  transition: "background 140ms ease, border-color 140ms ease, color 140ms ease",
+  textDecoration: "none",
+  transition:
+    "background 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease, transform 90ms ease",
   selectors: {
+    "&:not(:disabled):not([aria-disabled='true']):active": {
+      transform: "translateY(1px)",
+    },
     "&:disabled": {
+      cursor: "not-allowed",
+      opacity: 0.52,
+    },
+    "&[aria-disabled='true']": {
       cursor: "not-allowed",
       opacity: 0.52,
     },
@@ -31,20 +42,36 @@ export const variants = styleVariants({
   primary: {
     background: vars.color.ink,
     color: vars.color.white,
-    selectors: { "&:not(:disabled):hover": { background: vars.color.positive } },
+    selectors: {
+      "&:not(:disabled):not([aria-disabled='true']):hover": { background: vars.color.positive },
+      "&:not(:disabled):not([aria-disabled='true']):active": { background: "#32672d" },
+    },
   },
   secondary: {
     borderColor: vars.color.lineStrong,
     background: vars.color.white,
     color: vars.color.ink,
-    selectors: { "&:not(:disabled):hover": { borderColor: vars.color.ink } },
+    selectors: {
+      "&:not(:disabled):not([aria-disabled='true']):hover": {
+        borderColor: vars.color.ink,
+        background: vars.color.soft,
+      },
+      "&:not(:disabled):not([aria-disabled='true']):active": {
+        borderColor: vars.color.ink,
+        background: "#ebe7dd",
+      },
+    },
   },
   quiet: {
     background: "transparent",
     color: vars.color.muted,
     selectors: {
-      "&:not(:disabled):hover": {
+      "&:not(:disabled):not([aria-disabled='true']):hover": {
         background: vars.color.soft,
+        color: vars.color.ink,
+      },
+      "&:not(:disabled):not([aria-disabled='true']):active": {
+        background: "#ebe7dd",
         color: vars.color.ink,
       },
     },
@@ -52,7 +79,10 @@ export const variants = styleVariants({
   danger: {
     background: vars.color.danger,
     color: vars.color.white,
-    selectors: { "&:not(:disabled):hover": { background: "#7f2d1b" } },
+    selectors: {
+      "&:not(:disabled):not([aria-disabled='true']):hover": { background: "#7f2d1b" },
+      "&:not(:disabled):not([aria-disabled='true']):active": { background: "#662314" },
+    },
   },
 });
 

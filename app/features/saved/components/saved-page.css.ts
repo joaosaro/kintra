@@ -65,18 +65,3 @@ export const itemMeta = style({
   lineHeight: 1.5,
 });
 export const unsaveForm = style({ flexShrink: 0 });
-export const unsaveBtn = style({
-  display: "inline-flex",
-  alignItems: "center",
-  gap: 6,
-  padding: "8px 14px",
-  border: `1px solid ${vars.color.line}`,
-  borderRadius: 6,
-  background: "transparent",
-  fontSize: 13,
-  color: vars.color.muted,
-  cursor: "pointer",
-  selectors: {
-    "&:hover": { borderColor: vars.color.lineStrong, color: vars.color.ink },
-  },
-});

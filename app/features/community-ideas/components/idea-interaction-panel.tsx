@@ -1,6 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { Form } from "react-router";
 
+import { Button } from "~/components/ui/button";
+
 import * as styles from "./community-ideas.css";
 
 import type { CommunityIdeaDetail } from "~/lib/community-ideas/types";
@@ -44,9 +46,7 @@ export function IdeaInteractionPanel({
             <label htmlFor="updateBody">{t("Post organizer update")}</label>
             <textarea id="updateBody" name="body" maxLength={1600} />
           </div>
-          <button className={styles.secondary} type="submit">
-            {t("Post update")}
-          </button>
+          <Button type="submit">{t("Post update")}</Button>
         </Form>
       ) : null}
 
@@ -76,9 +76,7 @@ export function IdeaInteractionPanel({
             <label htmlFor="replyBody">{t("Reply")}</label>
             <textarea id="replyBody" name="body" maxLength={1200} />
           </div>
-          <button className={styles.secondary} type="submit">
-            {t("Post reply")}
-          </button>
+          <Button type="submit">{t("Post reply")}</Button>
         </Form>
       ) : null}
     </section>

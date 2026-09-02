@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Form, Link, useLocation, useRouteLoaderData } from "react-router";
 
 import { Icon } from "~/components/icons";
+import { Button, ButtonLink } from "~/components/ui/button";
 import { useDismissablePopover } from "~/components/ui/popover/use-dismissable-popover";
 import { UserAvatar } from "~/components/ui/user-avatar";
 import { localeLabels, localizePath, unlocalizePath } from "~/lib/i18n";
@@ -130,19 +131,19 @@ export function SiteHeader() {
             <Icon className={styles.icon} name="bookmark" />
             {t("Saved")}
           </Link>
-          <Link
-            className={styles.contribute}
+          <ButtonLink
+            size="md"
             to={submissionPath}
-            aria-current={contributeCurrent ? "page" : undefined}
+            variant={contributeCurrent ? "primary" : "secondary"}
           >
             {t("Add a community")}
-          </Link>
+          </ButtonLink>
           {user ? (
             <div className={styles.account}>
-              <button
+              <Button
                 ref={accountTriggerRef}
-                className={styles.accountSummary}
                 type="button"
+                variant="quiet"
                 aria-expanded={accountMenuOpen}
                 aria-haspopup="menu"
                 onClick={() => setAccountMenuOpen((open) => !open)}
@@ -152,7 +153,7 @@ export function SiteHeader() {
                 {accountPendingCount > 0 ? (
                   <span className={styles.summaryPill}>{accountPendingCount}</span>
                 ) : null}
-              </button>
+              </Button>
               {accountMenuOpen ? (
                 <div className={styles.accountMenu} ref={accountMenuRef}>
                   <div className={styles.accountIdentity}>
@@ -241,17 +242,17 @@ export function SiteHeader() {
                     </Link>
                   )}
                   <Form action="/logout" method="post">
-                    <button className={styles.signOut} type="submit">
+                    <Button fullWidth type="submit" variant="quiet">
                       {t("Sign out")}
-                    </button>
+                    </Button>
                   </Form>
                 </div>
               ) : null}
             </div>
           ) : (
-            <Link className={styles.signIn} to={loginPath}>
+            <ButtonLink to={loginPath} variant="primary">
               {t("Sign in")}
-            </Link>
+            </ButtonLink>
           )}
           <div className={styles.language} aria-label={t("Language")}>
             {(["pt", "en"] as const).map((supportedLocale) => (
@@ -266,19 +267,20 @@ export function SiteHeader() {
           </div>
         </nav>
 
-        <button
-          className={styles.menuButton}
-          type="button"
-          aria-expanded={menuOpen}
-          aria-controls={drawerId}
-          onClick={() => setMenuOpen(true)}
-        >
-          <span aria-hidden="true" className={styles.menuIcon}>
-            <i />
-            <i />
-          </span>
-          {t("Menu")}
-        </button>
+        <div className={styles.menuButtonSlot}>
+          <Button
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls={drawerId}
+            onClick={() => setMenuOpen(true)}
+          >
+            <span aria-hidden="true" className={styles.menuIcon}>
+              <i />
+              <i />
+            </span>
+            {t("Menu")}
+          </Button>
+        </div>
       </header>
       {menuOpen ? (
         <div className={styles.mobileLayer}>
@@ -297,14 +299,9 @@ export function SiteHeader() {
           >
             <div className={styles.drawerHeader}>
               <img src="/logo.svg" alt="Kintrae" className={styles.drawerLogoImage} />
-              <button
-                className={styles.closeButton}
-                type="button"
-                aria-label={t("Close menu")}
-                onClick={closeMenu}
-              >
+              <Button type="button" aria-label={t("Close menu")} onClick={closeMenu}>
                 {t("Close")}
-              </button>
+              </Button>
             </div>
 
             <nav className={styles.mobileNav} aria-label={t("Mobile menu")}>
@@ -337,14 +334,14 @@ export function SiteHeader() {
                 <Icon className={styles.icon} name="bookmark" />
                 {t("Saved")}
               </Link>
-              <Link
-                className={styles.mobileContribute}
+              <ButtonLink
+                fullWidth
                 to={submissionPath}
-                aria-current={contributeCurrent ? "page" : undefined}
+                variant={contributeCurrent ? "primary" : "secondary"}
                 onClick={closeMenu}
               >
                 {t("Add a community")}
-              </Link>
+              </ButtonLink>
             </nav>
 
             <div className={styles.mobileAccount}>
@@ -434,13 +431,15 @@ export function SiteHeader() {
                     </Link>
                   )}
                   <Form action="/logout" method="post">
-                    <button type="submit">{t("Sign out")}</button>
+                    <Button fullWidth type="submit" variant="quiet">
+                      {t("Sign out")}
+                    </Button>
                   </Form>
                 </>
               ) : (
-                <Link className={styles.mobileSignIn} to={loginPath} onClick={closeMenu}>
+                <ButtonLink fullWidth to={loginPath} variant="primary" onClick={closeMenu}>
                   {t("Sign in")}
-                </Link>
+                </ButtonLink>
               )}
               <div className={styles.mobileLanguage}>
                 <span>{t("Language")}</span>

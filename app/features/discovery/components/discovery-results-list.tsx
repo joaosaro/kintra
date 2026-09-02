@@ -1,6 +1,6 @@
+import * as styles from "./discovery-results-list.css";
 import { EmptyResults } from "./empty-results";
 import { OrganizationResultRow } from "./organization-result-row";
-import * as styles from "./results-panel.css";
 import { UmbrellaResultRow } from "./umbrella-result-row";
 
 import type { DiscoverySelection, DiscoveryViewer } from "./results-panel.types";

@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
 
+import { ButtonLink } from "~/components/ui/button";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
-import * as styles from "./results-panel.css";
+import * as styles from "./discovery-intro.css";
 
 type DiscoveryIntroProps = {
   isInitiativeMode: boolean;
@@ -31,9 +31,9 @@ export function DiscoveryIntro({ isInitiativeMode, spacesHeading }: DiscoveryInt
               : t("Reviewed public records for associations, initiatives, and local spaces.")}
           </p>
         </div>
-        <Link className={styles.introLink} to={localizedPath("/about")}>
+        <ButtonLink to={localizedPath("/about")} variant="secondary">
           {t("What is it?")}
-        </Link>
+        </ButtonLink>
       </section>
       <section className={styles.contributeCallout} aria-label={t("Help grow the map")}>
         <div className={styles.calloutMap} aria-hidden="true">
@@ -46,9 +46,9 @@ export function DiscoveryIntro({ isInitiativeMode, spacesHeading }: DiscoveryInt
           <strong>{t("Know a missing community?")}</strong>
           <p>{t("Add it in a few minutes. No account required.")}</p>
         </div>
-        <Link className={styles.calloutAction} to={localizedPath("/submissions/new")}>
+        <ButtonLink to={localizedPath("/submissions/new")} variant="primary">
           {t("Add a community")}
-        </Link>
+        </ButtonLink>
       </section>
     </>
   );

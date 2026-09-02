@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
+import { ButtonLink } from "~/components/ui/button";
 import {
   getCommunityIdeaParticipationLabel,
   getCommunityIdeaStatusLabel,
@@ -45,13 +45,11 @@ export function CommunityIdeaDetail({
             <p>{idea.summary}</p>
           </div>
           <div className={styles.actions}>
-            <Link className={styles.secondary} to={localizedPath("/ideas")}>
-              {t("Back to ideas")}
-            </Link>
+            <ButtonLink to={localizedPath("/ideas")}>{t("Back to ideas")}</ButtonLink>
             {canEdit ? (
-              <Link className={styles.primary} to={localizedPath(`/ideas/${idea.slug}/edit`)}>
+              <ButtonLink variant="primary" to={localizedPath(`/ideas/${idea.slug}/edit`)}>
                 {t("Edit idea")}
-              </Link>
+              </ButtonLink>
             ) : null}
           </div>
         </header>
@@ -95,7 +93,9 @@ export function CommunityIdeaDetail({
                   {idea.members.map((member) => (
                     <article className={styles.timelineItem} key={member.id}>
                       <strong>{member.displayName}</strong>
-                      <p>{t(getCommunityIdeaParticipationLabel(member.participationType) as TKey)}</p>
+                      <p>
+                        {t(getCommunityIdeaParticipationLabel(member.participationType) as TKey)}
+                      </p>
                       {member.introNote ? <p>{member.introNote}</p> : null}
                     </article>
                   ))}

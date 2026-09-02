@@ -176,24 +176,6 @@ export const filterActions = style({
   },
 });
 
-export const clearFilters = style({
-  display: "inline-flex",
-  minHeight: vars.control.md,
-  alignItems: "center",
-  justifyContent: "center",
-  padding: "0 12px",
-  color: vars.color.muted,
-  fontSize: 14,
-  fontWeight: 700,
-  textDecoration: "none",
-  selectors: {
-    "&:hover": {
-      color: vars.color.ink,
-      textDecoration: "underline",
-    },
-  },
-});
-
 export const directoryMeta = style({
   display: "flex",
   alignItems: "center",

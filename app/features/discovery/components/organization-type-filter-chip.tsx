@@ -1,9 +1,10 @@
 import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { Button } from "~/components/ui/button";
 import { useDismissablePopover } from "~/components/ui/popover/use-dismissable-popover";
 
-import * as styles from "./results-panel.css";
+import * as styles from "./filter-chip.css";
 
 import type { OrganizationType } from "~/lib/organizations/types";
 
@@ -29,14 +30,9 @@ export function OrganizationTypeFilterChip({
 
   return (
     <div className={styles.filterChipWrap}>
-      <button
-        ref={triggerRef}
-        type="button"
-        className={styles.filterChip}
-        onClick={() => setOpen((value) => !value)}
-      >
+      <Button ref={triggerRef} type="button" size="sm" onClick={() => setOpen((value) => !value)}>
         {label} ▾
-      </button>
+      </Button>
       {open ? (
         <>
           <button

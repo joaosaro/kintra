@@ -162,26 +162,6 @@ export const affiliationActions = style({
   },
 });
 
-globalStyle(`${affiliationActions} a, ${affiliationActions} button`, {
-  display: "inline-flex",
-  minHeight: 38,
-  alignItems: "center",
-  gap: 6,
-  padding: "0 12px",
-  border: `1px solid ${vars.color.line}`,
-  borderRadius: 6,
-  background: "transparent",
-  color: vars.color.ink,
-  fontSize: 13,
-  fontWeight: 700,
-  textDecoration: "none",
-});
-
-globalStyle(`${affiliationActions} button`, {
-  color: vars.color.muted,
-  cursor: "pointer",
-});
-
 globalStyle(`${affiliationActions} svg`, {
   width: 15,
   height: 15,

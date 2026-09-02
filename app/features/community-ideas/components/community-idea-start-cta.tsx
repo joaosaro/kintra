@@ -23,7 +23,6 @@ export function CommunityIdeaStartCta({ label }: { label: string }) {
         <span className={styles.illustrationPath} />
       </div>
       <ButtonLink
-        className={styles.heroCta}
         leadingIcon={<Icon name="spark" />}
         size="lg"
         to={localizedPath("/ideas/new")}

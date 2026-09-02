@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/icons";
 import { SiteHeader } from "~/components/site-header";
+import { Button } from "~/components/ui/button";
 import { composeDiscoveryResults } from "~/lib/discovery/result-composition";
 import { useHydrated, useIsMobileViewport } from "~/lib/utils/use-hydrated";
 
@@ -314,10 +315,16 @@ export function DiscoveryShell({
         </div>
         <div className={getPaneClassName(view === "list")}>{renderMapPaneContent()}</div>
       </div>
-      <button type="button" className={getToggleButtonClassName()} onClick={toggleMobileView}>
-        <Icon name={getToggleIconName()} />
-        {getToggleLabel()}
-      </button>
+      <div className={getToggleButtonClassName()}>
+        <Button
+          leadingIcon={<Icon name={getToggleIconName()} />}
+          type="button"
+          variant="primary"
+          onClick={toggleMobileView}
+        >
+          {getToggleLabel()}
+        </Button>
+      </div>
     </main>
   );
 }

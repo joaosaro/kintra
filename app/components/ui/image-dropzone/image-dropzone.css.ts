@@ -195,32 +195,6 @@ export const filename = style({
   whiteSpace: "nowrap",
 });
 
-export const iconButton = style({
-  display: "inline-grid",
-  placeItems: "center",
-  width: 34,
-  height: 34,
-  padding: 0,
-  border: 0,
-  borderRadius: 6,
-  background: "transparent",
-  color: vars.color.muted,
-  cursor: "pointer",
-  touchAction: "none",
-  selectors: {
-    "&:hover": { background: "#f2f0e8", color: vars.color.ink },
-    "&:focus-visible": {
-      outline: `2px solid ${vars.color.positive}`,
-      outlineOffset: 1,
-    },
-  },
-});
-
-globalStyle(`${iconButton} svg`, {
-  width: 18,
-  height: 18,
-});
-
 export const visuallyHidden = style({
   position: "absolute",
   width: 1,

@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 
+import { Button } from "~/components/ui/button";
 import {
   formatSuggestion,
   getSuggestionKey,
@@ -82,13 +83,9 @@ export function AddressAutocomplete({
           />
         </label>
       </div>
-      <button
-        type="button"
-        className={styles.mapToggle}
-        onClick={() => autocomplete.setShowMap((value) => !value)}
-      >
+      <Button type="button" onClick={() => autocomplete.setShowMap((value) => !value)}>
         {autocomplete.showMap ? t("Hide map") : t("Pick on map")}
-      </button>
+      </Button>
       {autocomplete.showMap ? (
         <>
           <p className={styles.mapHint}>{t("Click or drag the marker to set the location.")}</p>

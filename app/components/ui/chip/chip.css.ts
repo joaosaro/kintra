@@ -15,18 +15,3 @@ export const chip = style({
   fontSize: 14,
   fontWeight: 600,
 });
-export const remove = style({
-  display: "inline-grid",
-  width: 18,
-  height: 18,
-  padding: 0,
-  placeItems: "center",
-  border: 0,
-  borderRadius: "50%",
-  background: "transparent",
-  color: vars.color.muted,
-  lineHeight: 1,
-  selectors: {
-    "&:hover": { background: vars.color.white, color: vars.color.ink },
-  },
-});

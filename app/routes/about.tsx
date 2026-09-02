@@ -1,10 +1,10 @@
 import { useTranslation } from "react-i18next";
-import { Form, Link } from "react-router";
+import { Form } from "react-router";
 
 import { Icon } from "~/components/icons";
 import { SiteHeader } from "~/components/site-header";
 import { Alert } from "~/components/ui/alert";
-import { Button } from "~/components/ui/button";
+import { Button, ButtonLink } from "~/components/ui/button";
 import { Tabs } from "~/components/ui/tabs";
 import { requireUser } from "~/lib/auth/require-user.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
@@ -165,10 +165,13 @@ export default function About({ loaderData }: Route.ComponentProps) {
                         "Kintrae gathers reviewed public records for associations, collectives, cooperatives, initiatives, and community spaces so people can discover where to participate.",
                       )}
                     </p>
-                    <Link className={styles.primaryLink} to={localizedPath("/")}>
+                    <ButtonLink
+                      trailingIcon={<Icon name="arrow-right" />}
+                      to={localizedPath("/")}
+                      variant="primary"
+                    >
                       {t("Open the metropolitan map")}
-                      <Icon className={styles.linkIcon} name="arrow-right" />
-                    </Link>
+                    </ButtonLink>
                   </div>
                   <div className={styles.steps} aria-label={t("How it works")}>
                     {introSteps.map((step, index) => (

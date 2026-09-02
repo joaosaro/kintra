@@ -35,31 +35,11 @@ export const preview = style({
     },
   },
 });
-export const close = style({
+export const closeSlot = style({
   position: "absolute",
   top: 8,
   right: 8,
   zIndex: 1,
-  display: "inline-flex",
-  width: 32,
-  height: 32,
-  alignItems: "center",
-  justifyContent: "center",
-  padding: 0,
-  border: `1px solid ${vars.color.line}`,
-  borderRadius: "50%",
-  background: "rgba(255,253,250,.96)",
-  color: vars.color.ink,
-  fontSize: 20,
-  lineHeight: 1,
-  cursor: "pointer",
-  selectors: {
-    "&:hover": { background: "#fff" },
-    "&:focus-visible": {
-      outline: `2px solid ${vars.color.positive}`,
-      outlineOffset: 2,
-    },
-  },
 });
 export const media = style({
   display: "grid",
@@ -113,18 +93,4 @@ export const actions = style({
   marginTop: 8,
   "@media": { "screen and (max-width: 620px)": { flexDirection: "column" } },
 });
-globalStyle(`${actions} a, ${actions} button`, {
-  display: "inline-flex",
-  minHeight: 36,
-  alignItems: "center",
-  justifyContent: "center",
-  gap: 7,
-  padding: "0 12px",
-  border: `1px solid ${vars.color.line}`,
-  borderRadius: 6,
-  background: "white",
-  fontSize: 13,
-  fontWeight: 700,
-});
 globalStyle(`${actions} svg`, { width: 16, height: 16 });
-export const primary = style({ background: `${vars.color.ink} !important`, color: "white" });

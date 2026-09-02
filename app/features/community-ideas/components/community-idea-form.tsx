@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { Form, Link } from "react-router";
+import { Form } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
+import { Button, ButtonLink } from "~/components/ui/button";
 import {
   communityIdeaMemberVisibilities,
   communityIdeaParticipationTypes,
@@ -17,9 +18,7 @@ import { organizationTypes } from "~/lib/organizations/types";
 import * as styles from "./community-ideas.css";
 
 import type { CommunityIdeaFormValues } from "~/lib/community-ideas/types";
-import type {
-  CommunityIdeaFormErrors,
-} from "~/lib/community-ideas/validation";
+import type { CommunityIdeaFormErrors } from "~/lib/community-ideas/validation";
 import type en from "~/locales/en";
 
 type TKey = keyof typeof en;
@@ -57,11 +56,11 @@ export function CommunityIdeaForm({
           <div>
             <p className={styles.eyebrow}>{t("Community Ideas")}</p>
             <h1>{mode === "create" ? t("Start a community idea") : t("Edit community idea")}</h1>
-            <p>{t("Describe what should exist, where it could happen, and how others can help.")}</p>
+            <p>
+              {t("Describe what should exist, where it could happen, and how others can help.")}
+            </p>
           </div>
-          <Link className={styles.secondary} to={localizedPath("/ideas")}>
-            {t("Back to ideas")}
-          </Link>
+          <ButtonLink to={localizedPath("/ideas")}>{t("Back to ideas")}</ButtonLink>
         </header>
 
         {errors?.form ? <p className={styles.dangerNotice}>{t(errors.form as TKey)}</p> : null}
@@ -75,7 +74,12 @@ export function CommunityIdeaForm({
 
           <div className={styles.field}>
             <label htmlFor="summary">{t("Short summary")}</label>
-            <textarea id="summary" name="summary" defaultValue={formValues.summary} maxLength={240} />
+            <textarea
+              id="summary"
+              name="summary"
+              defaultValue={formValues.summary}
+              maxLength={240}
+            />
             <p className={styles.hint}>{t("Use one or two sentences people can scan quickly.")}</p>
             {errors?.summary ? <p className={styles.error}>{t(errors.summary as TKey)}</p> : null}
           </div>
@@ -165,15 +169,21 @@ export function CommunityIdeaForm({
             >
               {communityIdeaMemberVisibilities.map((visibility) => (
                 <option key={visibility} value={visibility}>
-                  {t(visibility === "private" ? "Private" : visibility === "public" ? "Public" : "Members only")}
+                  {t(
+                    visibility === "private"
+                      ? "Private"
+                      : visibility === "public"
+                        ? "Public"
+                        : "Members only",
+                  )}
                 </option>
               ))}
             </select>
           </div>
 
-          <button className={styles.primary} type="submit">
+          <Button type="submit" variant="primary">
             {mode === "create" ? t("Submit idea for review") : t("Save idea")}
-          </button>
+          </Button>
         </Form>
       </main>
     </div>

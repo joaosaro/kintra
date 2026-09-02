@@ -34,28 +34,6 @@ globalStyle(`${header} h1`, {
   lineHeight: 1,
 });
 globalStyle(`${header} p`, { maxWidth: 660, color: vars.color.muted, lineHeight: 1.6 });
-export const primary = style({
-  minHeight: 48,
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  padding: "0 18px",
-  borderRadius: vars.radius.control,
-  background: vars.color.ink,
-  color: vars.color.white,
-  fontWeight: 750,
-});
-export const heroCta = style({
-  minWidth: 250,
-  minHeight: 54,
-  paddingInline: 22,
-  boxShadow: "0 14px 30px rgba(17, 24, 39, 0.18)",
-  "@media": {
-    "screen and (max-width: 720px)": {
-      width: "100%",
-    },
-  },
-});
 export const startCta = style({
   display: "grid",
   justifyItems: "center",
@@ -161,20 +139,6 @@ export const illustrationPath = style({
   borderBottom: `2px dashed ${vars.color.lineStrong}`,
   borderRadius: "50%",
   transform: "rotate(-4deg)",
-});
-export const secondary = style({
-  minHeight: 42,
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  padding: "0 14px",
-  border: `1px solid ${vars.color.lineStrong}`,
-  borderRadius: vars.radius.control,
-  background: vars.color.white,
-  color: vars.color.ink,
-  font: "inherit",
-  fontWeight: 700,
-  cursor: "pointer",
 });
 export const filters = style({
   display: "grid",

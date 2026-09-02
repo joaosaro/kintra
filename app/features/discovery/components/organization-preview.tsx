@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
 
 import { Icon } from "~/components/icons";
+import { Button, ButtonLink, IconButton } from "~/components/ui/button";
 import { CategoryMark } from "~/components/ui/category-mark";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { getCategory } from "~/lib/organizations/fixtures";
@@ -23,14 +23,11 @@ export function OrganizationPreview({
 
   return (
     <article className={styles.preview}>
-      <button
-        type="button"
-        className={styles.close}
-        aria-label={t("Close organization card")}
-        onClick={onClose}
-      >
-        ×
-      </button>
+      <div className={styles.closeSlot}>
+        <IconButton type="button" aria-label={t("Close organization card")} onClick={onClose}>
+          ×
+        </IconButton>
+      </div>
       {organization.logoUrl ? (
         <div className={styles.media}>
           <img src={organization.logoUrl} alt={`${organization.name} logo`} />
@@ -61,15 +58,16 @@ export function OrganizationPreview({
           </p>
         ) : null}
         <div className={styles.actions}>
-          <Link
-            className={styles.primary}
+          <ButtonLink
+            size="sm"
+            variant="primary"
             to={localizedPath(`/organizations/${organization.slug}`)}
           >
             {t("View profile")}
-          </Link>
-          <button type="button">
+          </ButtonLink>
+          <Button size="sm" type="button">
             <Icon name="bookmark" /> {t("Save")}
-          </button>
+          </Button>
         </div>
       </div>
     </article>

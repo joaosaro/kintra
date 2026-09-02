@@ -1,5 +1,6 @@
-import { Form, Link } from "react-router";
+import { Form } from "react-router";
 
+import { Button, ButtonLink } from "~/components/ui/button";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { categories } from "~/lib/organizations/fixtures";
 
@@ -59,20 +60,18 @@ export function SubmissionCard({
           </div>
         </div>
         <div className={styles.actions}>
-          <Link to={localizedPath(`/review/${submission.id}/edit`)} className={styles.editBtn}>
-            Edit
-          </Link>
+          <ButtonLink to={localizedPath(`/review/${submission.id}/edit`)}>Edit</ButtonLink>
           <Form method="post">
             <input type="hidden" name="id" value={submission.id} />
-            <button name="intent" value="reject" type="submit" className={styles.rejectBtn}>
+            <Button name="intent" value="reject" type="submit" variant="danger">
               Reject
-            </button>
+            </Button>
           </Form>
           <Form method="post">
             <input type="hidden" name="id" value={submission.id} />
-            <button name="intent" value="approve" type="submit" className={styles.approveBtn}>
+            <Button name="intent" value="approve" type="submit" variant="primary">
               Approve
-            </button>
+            </Button>
           </Form>
         </div>
       </div>

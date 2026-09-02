@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useFetcher, useLocation } from "react-router";
 
 import { Icon } from "~/components/icons";
+import { Button, ButtonLink } from "~/components/ui/button";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
 import { OrganizationActionsMenu } from "./organization-actions-menu";
@@ -38,26 +39,26 @@ export function ProfileActionsPanel({
           isAuthenticated ? (
             <saveFetcher.Form method="post">
               <input type="hidden" name="intent" value={optimisticSaved ? "unsave" : "save"} />
-              <button type="submit" className={optimisticSaved ? styles.savedActive : undefined}>
+              <Button fullWidth type="submit" variant={optimisticSaved ? "primary" : "secondary"}>
                 <Icon name="bookmark" />
                 {optimisticSaved ? t("Saved") : t("Save")}
-              </button>
+              </Button>
             </saveFetcher.Form>
           ) : (
-            <a href={loginWithNext}>
+            <ButtonLink fullWidth to={loginWithNext}>
               <Icon name="bookmark" />
               {t("Save")}
-            </a>
+            </ButtonLink>
           )
         ) : null}
-        <button type="button" onClick={handleShare}>
+        <Button fullWidth type="button" onClick={handleShare}>
           <Icon name="share" />
           {shareStatus === "copied"
             ? t("Link copied")
             : shareStatus === "error"
               ? t("Could not copy link")
               : t("Share")}
-        </button>
+        </Button>
       </div>
       <span className={styles.shareStatus} aria-live="polite">
         {shareStatus === "copied"

@@ -1,9 +1,11 @@
 import { useTranslation } from "react-i18next";
 
+import { Button } from "~/components/ui/button";
+
 import { CategoryFilterChip } from "./category-filter-chip";
+import * as styles from "./discovery-filters-bar.css";
 import { LocationFilterChip } from "./location-filter-chip";
 import { MoreFiltersChip } from "./more-filters-chip";
-import * as styles from "./results-panel.css";
 
 import type { DiscoveryFilterActions } from "../hooks/use-discovery-filters";
 import type { DiscoveryFilters } from "~/lib/discovery/types";
@@ -38,16 +40,16 @@ export function DiscoveryFiltersBar({
     <>
       <div className={styles.modeSwitch} aria-label={t("Discovery mode")}>
         {(["space", "initiative", "all"] as const).map((mode) => (
-          <button
-            className={`${styles.modeButton} ${
-              organizationType === mode ? styles.modeButtonActive : ""
-            }`}
+          <Button
+            fullWidth
             key={mode}
             onClick={() => filterActions.setOrganizationType(mode)}
+            size="sm"
             type="button"
+            variant={organizationType === mode ? "primary" : "quiet"}
           >
             {mode === "space" ? t("Spaces") : mode === "initiative" ? t("Initiatives") : t("All")}
-          </button>
+          </Button>
         ))}
       </div>
       <form className={styles.search} role="search" aria-label={t("Discover organizations")}>

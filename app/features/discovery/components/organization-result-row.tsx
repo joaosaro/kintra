@@ -7,7 +7,8 @@ import { useLocalizedPath } from "~/lib/i18n-react";
 import { getCategory } from "~/lib/organizations/fixtures";
 import { getCityLabel } from "~/lib/organizations/location-labels";
 
-import * as styles from "./results-panel.css";
+import * as styles from "./organization-result-row.css";
+import * as rowStyles from "./result-row.css";
 import { SaveButton } from "./save-button";
 
 import type { DiscoverySelection, DiscoveryViewer } from "./results-panel.types";
@@ -41,10 +42,12 @@ function getOrganizationAreaLabel({
     return organization.neighborhood;
   }
 
-  return String(t("{{area}} and wider {{city}}", {
-    area: organization.neighborhood,
-    city: getCityLabel(organization.city, t),
-  }));
+  return String(
+    t("{{area}} and wider {{city}}", {
+      area: organization.neighborhood,
+      city: getCityLabel(organization.city, t),
+    }),
+  );
 }
 
 export function OrganizationResultRow({
@@ -67,12 +70,12 @@ export function OrganizationResultRow({
 
   return (
     <article
-      className={`${styles.row} ${isSelected ? styles.rowSelected : ""}`}
+      className={`${rowStyles.row} ${isSelected ? rowStyles.rowSelected : ""}`}
       key={organization.slug}
     >
       {organization.location || isInitiativeMode ? (
         <button
-          className={styles.select}
+          className={rowStyles.select}
           type="button"
           aria-label={
             isInitiative
@@ -81,17 +84,19 @@ export function OrganizationResultRow({
                   name: organization.name,
                 })
           }
-          aria-pressed={selection.focus.type === "space" && selection.focus.slug === organization.slug}
+          aria-pressed={
+            selection.focus.type === "space" && selection.focus.slug === organization.slug
+          }
           onClick={() => selection.onSelect(organization.slug)}
         />
       ) : null}
       {organization.logoUrl ? (
-        <span className={styles.rowLogo}>
+        <span className={rowStyles.rowLogo}>
           <img src={organization.logoUrl} alt={`${organization.name} logo`} />
         </span>
       ) : (
         <span
-          className={styles.rowFallback}
+          className={rowStyles.rowFallback}
           data-testid="organization-category-fallback"
           aria-hidden="true"
           style={{ background: color.tone }}
@@ -99,8 +104,8 @@ export function OrganizationResultRow({
           <CategoryMark category={organization.primaryCategory} />
         </span>
       )}
-      <div className={styles.copy}>
-        <div className={styles.heading}>
+      <div className={rowStyles.copy}>
+        <div className={rowStyles.heading}>
           <h2>{organization.name}</h2>
           {organization.umbrella ? (
             <p className={styles.umbrellaContext}>
@@ -108,26 +113,26 @@ export function OrganizationResultRow({
             </p>
           ) : null}
         </div>
-        <p className={styles.categoryLine}>
-          {areaLabel ? <span className={styles.neighborhood}>{areaLabel}</span> : null}
-          <span className={styles.category} style={{ color: color.text }}>
+        <p className={rowStyles.categoryLine}>
+          {areaLabel ? <span className={rowStyles.neighborhood}>{areaLabel}</span> : null}
+          <span className={rowStyles.category} style={{ color: color.text }}>
             {organization.categories.join(" / ")}
           </span>
         </p>
-        <div className={styles.rowActions}>
+        <div className={rowStyles.rowActions}>
           {isInitiative ? (
-            <span className={styles.mapAction}>
+            <span className={rowStyles.mapAction}>
               <Icon name="world" />
               {t("Preview area")}
             </span>
           ) : organization.location ? (
-            <span className={styles.mapAction}>
+            <span className={rowStyles.mapAction}>
               <Icon name="map-pin" />
               {t("Show on map")}
             </span>
           ) : null}
           <Link
-            className={styles.profileLink}
+            className={rowStyles.profileLink}
             to={localizedPath(`/organizations/${organization.slug}`)}
           >
             {t("View profile")}
