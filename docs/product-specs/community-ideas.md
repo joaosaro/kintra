@@ -48,6 +48,10 @@ A signed-in member can:
 Membership visibility is controlled by the member. Private participation should
 not become a public popularity or identity signal.
 
+Idea organizer visibility is not private. An idea can show organizer context to
+joined members only or publicly, but the idea itself must keep a responsible
+owner. Seeded or imported ideas without a human owner are owned by Kintrae.
+
 ## Organizer Journey
 
 The member who starts an idea becomes its organizer. They can edit the idea

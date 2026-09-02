@@ -2,6 +2,7 @@ import { categories } from "~/lib/organizations/fixtures";
 import { organizationTypes } from "~/lib/organizations/types";
 
 import {
+  communityIdeaOrganizerVisibilities,
   communityIdeaMemberVisibilities,
   communityIdeaParticipationTypes,
   communityIdeaStatuses,
@@ -11,6 +12,7 @@ import type {
   CommunityIdeaFormValues,
   CommunityIdeaJoinValues,
   CommunityIdeaMemberVisibility,
+  CommunityIdeaOrganizerVisibility,
   CommunityIdeaParticipationType,
   CommunityIdeaStatus,
 } from "./types";
@@ -33,6 +35,12 @@ export function isCommunityIdeaMemberVisibility(
   value: string,
 ): value is CommunityIdeaMemberVisibility {
   return communityIdeaMemberVisibilities.includes(value as CommunityIdeaMemberVisibility);
+}
+
+export function isCommunityIdeaOrganizerVisibility(
+  value: string,
+): value is CommunityIdeaOrganizerVisibility {
+  return communityIdeaOrganizerVisibilities.includes(value as CommunityIdeaOrganizerVisibility);
 }
 
 export function isCommunityIdeaCategory(value: string): value is CategoryKey {
@@ -60,7 +68,7 @@ export function parseCommunityIdeaForm(formData: FormData): {
   );
   const category = isCommunityIdeaCategory(categoryValue) ? categoryValue : "other";
   const ideaType = isCommunityIdeaType(ideaTypeValue) ? ideaTypeValue : "initiative";
-  const organizerVisibility = isCommunityIdeaMemberVisibility(visibilityValue)
+  const organizerVisibility = isCommunityIdeaOrganizerVisibility(visibilityValue)
     ? visibilityValue
     : "members";
   const errors: CommunityIdeaFormErrors = {};
