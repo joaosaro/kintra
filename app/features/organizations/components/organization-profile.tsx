@@ -59,7 +59,6 @@ export function OrganizationProfile({
         </div>
         <ProfileHero
           areaLabel={areaLabel}
-          isAuthenticated={isAuthenticated}
           isUmbrella={isUmbrella}
           organization={organization}
         />
@@ -102,6 +101,7 @@ export function OrganizationProfile({
                     canSeeAllAffiliations={canSeeAllAffiliations}
                     isAuthenticated={isAuthenticated}
                     memberAffiliation={memberAffiliation}
+                    organization={organization}
                     stats={publicAffiliationStats}
                   />
                   <MemberAffiliationControl affiliation={memberAffiliation} />

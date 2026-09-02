@@ -1,5 +1,8 @@
 import { useTranslation } from "react-i18next";
 
+import { ButtonLink } from "~/components/ui/button";
+import { useLocalizedPath } from "~/lib/i18n-react";
+
 import * as styles from "./organization-profile.css";
 
 import type {
@@ -7,11 +10,13 @@ import type {
   MemberAffiliationRelationship,
   PublicMemberAffiliationStats,
 } from "~/lib/member-affiliations/member-affiliations.server";
+import type { OrganizationDetail } from "~/lib/organizations/types";
 
 export type PeopleConnectedPanelProps = {
   canSeeAllAffiliations: boolean;
   isAuthenticated: boolean;
   memberAffiliation: MemberAffiliation | null;
+  organization: OrganizationDetail;
   stats: PublicMemberAffiliationStats;
 };
 
@@ -34,15 +39,20 @@ export function PeopleConnectedPanel({
   canSeeAllAffiliations,
   isAuthenticated,
   memberAffiliation,
+  organization,
   stats,
 }: PeopleConnectedPanelProps) {
   const { t } = useTranslation();
+  const localizedPath = useLocalizedPath();
   const isVisibleHere = memberAffiliation?.visibility === "organization_page";
   const hasConnections = stats.total > 0;
   const visibleMembers = stats.members.slice(0, 5);
   const leadMembers = visibleMembers.slice(0, 4);
   const fallbackAvatarCount = Math.max(Math.min(stats.total, 4) - leadMembers.length, 0);
   const hiddenMemberCount = Math.max(stats.total - visibleMembers.length, 0);
+  const canClaimOwnership = !organization.ownerUserId && !organization.isUmbrella;
+  const claimPath = localizedPath(`/organizations/${organization.slug}/claim`);
+  const claimLoginPath = `${localizedPath("/login")}?next=${encodeURIComponent(claimPath)}`;
 
   return (
     <section className={styles.connectedPanel} aria-labelledby="people-connected-title">
@@ -71,6 +81,23 @@ export function PeopleConnectedPanel({
         </div>
       </div>
       <div className={styles.connectedBody}>
+        {canClaimOwnership ? (
+          <div className={styles.connectedOwnership}>
+            <span className={styles.connectedOwnershipBadge}>{t("Kintrae managed")}</span>
+            <p className={styles.connectedOwnershipText}>
+              {isAuthenticated
+                ? t(
+                    "No verified owner yet. If you represent this organization, claim the profile or invite the right owner to claim it.",
+                  )
+                : t(
+                    "No verified owner yet. Sign in to claim this profile or invite the right owner to claim it.",
+                  )}
+            </p>
+            <ButtonLink to={isAuthenticated ? claimPath : claimLoginPath} size="sm">
+              {isAuthenticated ? t("Claim this profile") : t("Sign in to claim")}
+            </ButtonLink>
+          </div>
+        ) : null}
         {hasConnections ? (
           <div className={styles.connectedChips} aria-label={t("Public connection types")}>
             {stats.relationships.slice(0, 4).map((item) => (

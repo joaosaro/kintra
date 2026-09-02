@@ -836,6 +836,33 @@ export const connectedBody = style({
   gap: 10,
 });
 
+export const connectedOwnership = style({
+  display: "grid",
+  gap: 8,
+  padding: 12,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: vars.color.soft,
+  justifyItems: "start",
+});
+
+export const connectedOwnershipBadge = style({
+  display: "inline-flex",
+  minHeight: 28,
+  alignItems: "center",
+  padding: "0 10px",
+  borderRadius: vars.radius.round,
+  background: vars.color.ink,
+  color: vars.color.white,
+  fontSize: 12,
+  fontWeight: 750,
+});
+
+export const connectedOwnershipText = style({
+  margin: "0 !important",
+  color: `${vars.color.ink} !important`,
+});
+
 export const connectedChips = style({
   display: "flex",
   flexWrap: "wrap",

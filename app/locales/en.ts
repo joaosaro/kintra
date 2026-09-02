@@ -740,8 +740,13 @@ const en = {
     "Managed by Kintrae. Sign in to claim this organization.",
   "Manage organization profiles you own and follow the status of ownership claims.":
     "Manage organization profiles you own and follow the status of ownership claims.",
+  "Claim this profile": "Claim this profile",
   "My organizations": "My organizations",
   "My organizations - Kintrae": "My organizations - Kintrae",
+  "No verified owner yet. If you represent this organization, claim the profile or invite the right owner to claim it.":
+    "No verified owner yet. If you represent this organization, claim the profile or invite the right owner to claim it.",
+  "No verified owner yet. Sign in to claim this profile or invite the right owner to claim it.":
+    "No verified owner yet. Sign in to claim this profile or invite the right owner to claim it.",
   "No ownership claims need review.": "No ownership claims need review.",
   "Organization email": "Organization email",
   "Organization ownership": "Organization ownership",
