@@ -19,6 +19,7 @@ import type {
   CommunityIdeaJoinValues,
   CommunityIdeaMember,
   CommunityIdeaMemberVisibility,
+  CommunityIdeaOrganizerVisibility,
   CommunityIdeaParticipationType,
   CommunityIdeaReply,
   CommunityIdeaStatus,
@@ -89,8 +90,12 @@ function getIdeaType(value: unknown): OrganizationType {
   return typeof value === "string" && isCommunityIdeaType(value) ? value : "initiative";
 }
 
-function getVisibility(value: unknown): CommunityIdeaMemberVisibility {
+function getMemberVisibility(value: unknown): CommunityIdeaMemberVisibility {
   return value === "private" || value === "public" || value === "members" ? value : "members";
+}
+
+function getOrganizerVisibility(value: unknown): CommunityIdeaOrganizerVisibility {
+  return value === "public" || value === "members" ? value : "members";
 }
 
 function mapIdeaSummary(row: DatabaseRow): CommunityIdeaSummary {
@@ -121,7 +126,7 @@ function mapMember(row: DatabaseRow): CommunityIdeaMember {
     participationType: isCommunityIdeaParticipationType(String(row.participation_type))
       ? (String(row.participation_type) as CommunityIdeaParticipationType)
       : "attend",
-    visibility: getVisibility(row.visibility),
+    visibility: getMemberVisibility(row.visibility),
   };
 }
 
@@ -340,7 +345,7 @@ export async function getCommunityIdeaDetail(
     creatorDisplayName: String(detailBase.creator_display_name ?? "Organizer"),
     description: String(detailBase.description ?? ""),
     members: (members ?? []).map((row) => mapMember(row as DatabaseRow)),
-    organizerVisibility: getVisibility(detailBase.organizer_visibility),
+    organizerVisibility: getOrganizerVisibility(detailBase.organizer_visibility),
     replies: (replies ?? []).map((row) => mapReply(row as DatabaseRow)),
     updates: (updates ?? []).map((row) => mapUpdate(row as DatabaseRow)),
     viewerMembership: membershipResult.data ? mapMember(membershipResult.data as DatabaseRow) : null,

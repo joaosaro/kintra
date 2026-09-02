@@ -18,10 +18,13 @@ export const communityIdeaParticipationTypes = [
   "offer_skills",
 ] as const;
 
+export const communityIdeaOrganizerVisibilities = ["members", "public"] as const;
 export const communityIdeaMemberVisibilities = ["private", "members", "public"] as const;
 
 export type CommunityIdeaStatus = (typeof communityIdeaStatuses)[number];
 export type CommunityIdeaParticipationType = (typeof communityIdeaParticipationTypes)[number];
+export type CommunityIdeaOrganizerVisibility =
+  (typeof communityIdeaOrganizerVisibilities)[number];
 export type CommunityIdeaMemberVisibility = (typeof communityIdeaMemberVisibilities)[number];
 
 export type CommunityIdeaSummary = {
@@ -68,7 +71,7 @@ export type CommunityIdeaDetail = CommunityIdeaSummary & {
   description: string;
   createdBy: string;
   creatorDisplayName: string;
-  organizerVisibility: CommunityIdeaMemberVisibility;
+  organizerVisibility: CommunityIdeaOrganizerVisibility;
   viewerMembership: CommunityIdeaMember | null;
   members: CommunityIdeaMember[];
   updates: CommunityIdeaUpdate[];
@@ -84,7 +87,7 @@ export type CommunityIdeaFormValues = {
   city: string;
   neighborhood: string;
   participationNeeds: CommunityIdeaParticipationType[];
-  organizerVisibility: CommunityIdeaMemberVisibility;
+  organizerVisibility: CommunityIdeaOrganizerVisibility;
 };
 
 export type CommunityIdeaJoinValues = {

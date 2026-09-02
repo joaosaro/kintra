@@ -4,7 +4,7 @@ import { Form } from "react-router";
 import { SiteHeader } from "~/components/site-header";
 import { Button, ButtonLink } from "~/components/ui/button";
 import {
-  communityIdeaMemberVisibilities,
+  communityIdeaOrganizerVisibilities,
   communityIdeaParticipationTypes,
 } from "~/lib/community-ideas/types";
 import {
@@ -167,15 +167,9 @@ export function CommunityIdeaForm({
               name="organizerVisibility"
               defaultValue={formValues.organizerVisibility}
             >
-              {communityIdeaMemberVisibilities.map((visibility) => (
+              {communityIdeaOrganizerVisibilities.map((visibility) => (
                 <option key={visibility} value={visibility}>
-                  {t(
-                    visibility === "private"
-                      ? "Private"
-                      : visibility === "public"
-                        ? "Public"
-                        : "Members only",
-                  )}
+                  {t(visibility === "public" ? "Public" : "Members only")}
                 </option>
               ))}
             </select>
