@@ -169,11 +169,27 @@ export const grid = style({
 });
 export const card = style({
   display: "grid",
-  gap: 16,
-  padding: 20,
-  border: `1px solid ${vars.color.line}`,
+  alignContent: "space-between",
+  gap: 18,
+  minHeight: 310,
+  padding: 18,
+  border: `1px solid ${vars.color.lineStrong}`,
   borderRadius: 8,
-  background: vars.color.white,
+  background: `linear-gradient(180deg, ${vars.color.white} 0%, ${vars.color.paper} 100%)`,
+  boxShadow: "0 18px 42px rgba(17, 24, 39, 0.08)",
+  overflow: "hidden",
+});
+export const cardTop = style({
+  display: "grid",
+  gridTemplateColumns: "minmax(0, 1fr) 138px",
+  gap: 16,
+  alignItems: "start",
+  minHeight: 124,
+  "@media": {
+    "screen and (max-width: 520px)": {
+      gridTemplateColumns: "1fr",
+    },
+  },
 });
 export const cardMeta = style({
   display: "flex",
@@ -182,6 +198,81 @@ export const cardMeta = style({
   gap: 8,
   color: vars.color.muted,
   fontSize: 13,
+});
+export const categoryIllustration = style({
+  position: "relative",
+  width: 138,
+  height: 116,
+  justifySelf: "end",
+  color: "var(--idea-category-fg)",
+  "@media": {
+    "screen and (max-width: 520px)": {
+      justifySelf: "start",
+    },
+  },
+});
+export const categoryIllustrationHalo = style({
+  position: "absolute",
+  inset: "8px 0 0 24px",
+  borderRadius: 8,
+  background:
+    "linear-gradient(135deg, color-mix(in srgb, var(--idea-category-bg) 85%, white), rgba(255, 255, 255, 0.72))",
+});
+export const categoryIllustrationPanel = style({
+  position: "absolute",
+  right: 10,
+  bottom: 6,
+  width: 104,
+  height: 74,
+  border: "1px solid color-mix(in srgb, var(--idea-category-fg) 30%, transparent)",
+  borderRadius: 8,
+  background: "rgba(255, 255, 255, 0.74)",
+  boxShadow: "0 16px 28px rgba(17, 24, 39, 0.12)",
+  overflow: "hidden",
+});
+globalStyle(`${categoryIllustrationPanel} i`, {
+  position: "absolute",
+  display: "block",
+  borderRadius: 8,
+  background: "color-mix(in srgb, var(--idea-category-fg) 18%, transparent)",
+});
+globalStyle(`${categoryIllustrationPanel} i:nth-child(1)`, {
+  left: 14,
+  top: 14,
+  width: 58,
+  height: 8,
+});
+globalStyle(`${categoryIllustrationPanel} i:nth-child(2)`, {
+  left: 14,
+  top: 32,
+  width: 76,
+  height: 8,
+});
+globalStyle(`${categoryIllustrationPanel} i:nth-child(3)`, {
+  left: 14,
+  top: 50,
+  width: 42,
+  height: 8,
+});
+export const categoryIllustrationMark = style({
+  position: "absolute",
+  left: 2,
+  top: 4,
+  display: "grid",
+  width: 74,
+  height: 74,
+  placeItems: "center",
+  borderRadius: 8,
+  background: vars.color.white,
+  boxShadow: "0 16px 30px rgba(17, 24, 39, 0.14)",
+});
+globalStyle(`${categoryIllustrationMark} > span`, {
+  width: 54,
+  height: 54,
+});
+globalStyle(`${categoryIllustrationMark} svg`, {
+  width: 30,
+  height: 30,
 });
 export const pill = style({
   display: "inline-flex",
