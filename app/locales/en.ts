@@ -70,6 +70,11 @@ const en = {
   "Based in Lisbon": "Based in Lisbon",
   Portuguese: "Portuguese",
   English: "English",
+  "Help build Kintrae": "Help build Kintrae",
+  "Want to join the team?": "Want to join the team?",
+  "Bring product, design, engineering, content, curation, or community knowledge into the project.":
+    "Bring product, design, engineering, content, curation, or community knowledge into the project.",
+  "Go to the form": "Go to the form",
   "About Kintrae": "About Kintrae",
   "About manifesto paragraph 1":
     "We believe a city is not known only by its streets, buildings, or services — but by the people who come together to care, create, resist, learn, and celebrate in common.",
@@ -554,8 +559,7 @@ const en = {
   "No role changes yet.": "No role changes yet.",
   "No users match these filters.": "No users match these filters.",
   "No users matched this search.": "No users matched this search.",
-  "Choose a valid role before updating the user.":
-    "Choose a valid role before updating the user.",
+  "Choose a valid role before updating the user.": "Choose a valid role before updating the user.",
   "New role for {{name}}": "New role for {{name}}",
   "Only admins can manage user roles.": "Only admins can manage user roles.",
   "Promote to curator": "Promote to curator",
@@ -901,8 +905,7 @@ const en = {
   "My ideas - Kintrae": "My ideas - Kintrae",
   "Track ideas you started and ideas you joined.": "Track ideas you started and ideas you joined.",
   "Started by you": "Started by you",
-  "You have not started any community ideas yet.":
-    "You have not started any community ideas yet.",
+  "You have not started any community ideas yet.": "You have not started any community ideas yet.",
   "Joined by you": "Joined by you",
   "You have not joined any community ideas yet.": "You have not joined any community ideas yet.",
   "Idea review": "Idea review",

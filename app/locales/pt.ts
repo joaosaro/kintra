@@ -72,6 +72,11 @@ const pt = {
   "Based in Lisbon": "Com base em Lisboa",
   Portuguese: "Português",
   English: "Inglês",
+  "Help build Kintrae": "Ajuda a construir o Kintrae",
+  "Want to join the team?": "Queres juntar-te à equipa?",
+  "Bring product, design, engineering, content, curation, or community knowledge into the project.":
+    "Traz produto, design, engenharia, conteúdo, curadoria ou conhecimento comunitário para o projeto.",
+  "Go to the form": "Ir para o formulário",
   "About Kintrae": "Sobre o Kintrae",
   "About manifesto paragraph 1":
     "Acreditamos que uma cidade não se conhece apenas pelas suas ruas, edifícios ou serviços, mas pelas pessoas que se juntam para cuidar, criar, resistir, aprender e celebrar em comum.",

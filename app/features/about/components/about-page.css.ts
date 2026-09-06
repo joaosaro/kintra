@@ -792,3 +792,176 @@ globalStyle(`${teamConnectionsPopover} div li + li`, {
 globalStyle(`${teamConnectionsPopover} div li + li::before`, {
   display: "none",
 });
+
+export const joinBanner = style({
+  position: "relative",
+  display: "grid",
+  gridTemplateColumns: "minmax(0, 1fr) minmax(240px, 320px)",
+  gap: "clamp(22px, 5vw, 44px)",
+  alignItems: "center",
+  marginTop: "clamp(28px, 5vw, 44px)",
+  padding: "clamp(22px, 5vw, 36px)",
+  overflow: "hidden",
+  border: `1px solid ${vars.color.lineStrong}`,
+  borderRadius: 8,
+  background:
+    "linear-gradient(135deg, rgba(45, 111, 130, 0.13), transparent 42%), linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(240, 247, 239, 0.9))",
+  boxShadow: "0 18px 42px rgba(17, 24, 39, 0.08)",
+  "@media": {
+    "(max-width: 720px)": {
+      gridTemplateColumns: "1fr",
+    },
+  },
+});
+
+export const joinBannerCopy = style({
+  position: "relative",
+  zIndex: 1,
+  display: "grid",
+  justifyItems: "start",
+  gap: 14,
+  maxWidth: 520,
+});
+
+export const joinBannerTitle = style({
+  margin: 0,
+  color: vars.color.ink,
+  fontSize: "clamp(28px, 4vw, 42px)",
+  fontWeight: 650,
+  letterSpacing: 0,
+  lineHeight: 1.08,
+});
+
+export const joinBannerText = style({
+  margin: 0,
+  color: vars.color.muted,
+  fontSize: 16,
+  lineHeight: 1.65,
+});
+
+export const joinBannerIllustration = style({
+  position: "relative",
+  minHeight: 220,
+  "@media": {
+    "(max-width: 720px)": {
+      minHeight: 170,
+    },
+  },
+});
+
+export const joinBannerMap = style({
+  position: "absolute",
+  inset: "8px 0 0 24px",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background:
+    "linear-gradient(rgba(17, 24, 39, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(17, 24, 39, 0.055) 1px, transparent 1px), rgba(252, 251, 247, 0.82)",
+  backgroundSize: "30px 30px",
+  boxShadow: "0 14px 34px rgba(17, 24, 39, 0.1)",
+  transform: "rotate(1.5deg)",
+});
+
+export const joinBannerRoute = style({
+  position: "absolute",
+  left: "16%",
+  top: "26%",
+  width: "66%",
+  height: "48%",
+  borderTop: `3px solid ${vars.color.info}`,
+  borderRight: `3px solid ${vars.color.info}`,
+  borderRadius: "0 72px 0 0",
+  opacity: 0.4,
+});
+
+const joinBannerNode = style({
+  position: "absolute",
+  width: 26,
+  height: 26,
+  border: "4px solid rgba(255, 255, 255, 0.92)",
+  borderRadius: vars.radius.round,
+  boxShadow: "0 8px 18px rgba(17, 24, 39, 0.16)",
+});
+
+export const joinBannerNodeOne = style([
+  joinBannerNode,
+  {
+    left: "12%",
+    top: "22%",
+    background: vars.color.positive,
+  },
+]);
+
+export const joinBannerNodeTwo = style([
+  joinBannerNode,
+  {
+    right: "16%",
+    top: "42%",
+    background: vars.color.info,
+  },
+]);
+
+export const joinBannerNodeThree = style([
+  joinBannerNode,
+  {
+    left: "42%",
+    bottom: "15%",
+    background: vars.color.warning,
+  },
+]);
+
+export const joinBannerPeople = style({
+  position: "absolute",
+  right: 14,
+  bottom: 0,
+  display: "flex",
+  alignItems: "end",
+  gap: 8,
+});
+
+const joinBannerPerson = style({
+  width: 54,
+  height: 74,
+  border: `1px solid ${vars.color.lineStrong}`,
+  borderRadius: "28px 28px 8px 8px",
+  background: vars.color.white,
+  boxShadow: "0 12px 24px rgba(17, 24, 39, 0.12)",
+  selectors: {
+    "&::before": {
+      content: "",
+      position: "absolute",
+      width: 26,
+      height: 26,
+      borderRadius: vars.radius.round,
+      background: "currentColor",
+      top: 9,
+      left: "50%",
+      transform: "translateX(-50%)",
+    },
+  },
+});
+
+export const joinBannerPersonOne = style([
+  joinBannerPerson,
+  {
+    position: "relative",
+    color: vars.color.positive,
+  },
+]);
+
+export const joinBannerPersonTwo = style([
+  joinBannerPerson,
+  {
+    position: "relative",
+    width: 62,
+    height: 92,
+    color: vars.color.info,
+  },
+]);
+
+export const joinBannerPersonThree = style([
+  joinBannerPerson,
+  {
+    position: "relative",
+    color: vars.color.warning,
+  },
+]);
