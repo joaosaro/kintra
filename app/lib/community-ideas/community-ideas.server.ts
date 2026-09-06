@@ -1,6 +1,7 @@
 import { redirect } from "react-router";
 
 import { localizePath } from "~/lib/i18n";
+import { notifyCommunityIdeaCreated } from "~/lib/notifications/admin-notifications.server";
 import { categories } from "~/lib/organizations/fixtures";
 import { slugify } from "~/lib/utils/slugify";
 
@@ -66,12 +67,7 @@ function isMissingCommunityIdeasTable(error: unknown) {
 }
 
 function isDuplicateSlug(error: unknown) {
-  return (
-    typeof error === "object" &&
-    error !== null &&
-    "code" in error &&
-    error.code === "23505"
-  );
+  return typeof error === "object" && error !== null && "code" in error && error.code === "23505";
 }
 
 function getCategory(value: unknown): CategoryKey {
@@ -152,7 +148,9 @@ function getDisplayName(user: User) {
   const metadata = user.user_metadata;
   const name = metadata.full_name ?? metadata.name;
 
-  return typeof name === "string" && name.trim() ? name.trim().slice(0, 120) : user.email ?? "Member";
+  return typeof name === "string" && name.trim()
+    ? name.trim().slice(0, 120)
+    : (user.email ?? "Member");
 }
 
 function getIdeaPath(locale: SupportedLocale, slug: string, search?: Record<string, string>) {
@@ -210,10 +208,7 @@ export function parseCommunityIdeaFilters(request: Request): CommunityIdeaFilter
   };
 }
 
-export async function listCommunityIdeas(
-  supabase: SupabaseClient,
-  filters: CommunityIdeaFilters,
-) {
+export async function listCommunityIdeas(supabase: SupabaseClient, filters: CommunityIdeaFilters) {
   const { data, error } = await supabase
     .from("community_ideas")
     .select(ideaFields)
@@ -228,7 +223,10 @@ export async function listCommunityIdeas(
     throw error;
   }
 
-  return filterIdeas((data ?? []).map((row) => mapIdeaSummary(row as DatabaseRow)), filters);
+  return filterIdeas(
+    (data ?? []).map((row) => mapIdeaSummary(row as DatabaseRow)),
+    filters,
+  );
 }
 
 export async function listMyCommunityIdeas(supabase: SupabaseClient, userId: string) {
@@ -261,7 +259,9 @@ export async function listMyCommunityIdeas(supabase: SupabaseClient, userId: str
 
         return idea && typeof idea === "object" ? [mapIdeaSummary(idea as DatabaseRow)] : [];
       })
-      .filter((idea, index, ideas) => ideas.findIndex((candidate) => candidate.id === idea.id) === index),
+      .filter(
+        (idea, index, ideas) => ideas.findIndex((candidate) => candidate.id === idea.id) === index,
+      ),
     owned: (owned ?? []).map((row) => mapIdeaSummary(row as DatabaseRow)),
   };
 }
@@ -348,7 +348,9 @@ export async function getCommunityIdeaDetail(
     organizerVisibility: getOrganizerVisibility(detailBase.organizer_visibility),
     replies: (replies ?? []).map((row) => mapReply(row as DatabaseRow)),
     updates: (updates ?? []).map((row) => mapUpdate(row as DatabaseRow)),
-    viewerMembership: membershipResult.data ? mapMember(membershipResult.data as DatabaseRow) : null,
+    viewerMembership: membershipResult.data
+      ? mapMember(membershipResult.data as DatabaseRow)
+      : null,
   } satisfies CommunityIdeaDetail;
 }
 
@@ -386,6 +388,18 @@ export async function createCommunityIdea({
       .single();
 
     if (!error && data) {
+      await notifyCommunityIdeaCreated({
+        category: parsed.values.category,
+        city: parsed.values.city,
+        creatorEmail: user.email,
+        creatorName: displayName,
+        ideaType: parsed.values.ideaType,
+        neighborhood: parsed.values.neighborhood,
+        slug: String(data.slug),
+        summary: parsed.values.summary,
+        title: parsed.values.title,
+      });
+
       throw redirect(getIdeaPath(locale, String(data.slug), { notice: "submitted" }), { headers });
     }
 
@@ -418,7 +432,7 @@ function toIdeaPayload(
     organizer_visibility: values.organizerVisibility,
     participation_needs: values.participationNeeds,
     slug: context.slug,
-    status: "pending_review",
+    status: "open",
     summary: values.summary,
     title: values.title,
   };
@@ -527,7 +541,11 @@ export async function leaveCommunityIdea({
   supabase: SupabaseClient;
   userId: string;
 }) {
-  await supabase.from("community_idea_members").delete().eq("idea_id", idea.id).eq("user_id", userId);
+  await supabase
+    .from("community_idea_members")
+    .delete()
+    .eq("idea_id", idea.id)
+    .eq("user_id", userId);
 
   throw redirect(getIdeaPath(locale, idea.slug, { notice: "left" }), { headers });
 }

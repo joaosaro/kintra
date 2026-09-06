@@ -176,7 +176,7 @@ export function CommunityIdeaForm({
           </div>
 
           <Button type="submit" variant="primary">
-            {mode === "create" ? t("Submit idea for review") : t("Save idea")}
+            {mode === "create" ? t("Publish idea") : t("Save idea")}
           </Button>
         </Form>
       </main>

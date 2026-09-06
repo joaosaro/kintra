@@ -29,10 +29,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     throw new Response("Not found", { headers, status: 404 });
   }
 
-  if (
-    idea.createdBy !== user.id ||
-    (idea.status !== "draft" && idea.status !== "pending_review")
-  ) {
+  if (idea.createdBy !== user.id || ["closed", "launched", "rejected"].includes(idea.status)) {
     throw new Response("Forbidden", { headers, status: 403 });
   }
 
@@ -68,10 +65,7 @@ export async function action({ params, request }: Route.ActionArgs) {
     throw new Response("Not found", { headers, status: 404 });
   }
 
-  if (
-    idea.createdBy !== user.id ||
-    (idea.status !== "draft" && idea.status !== "pending_review")
-  ) {
+  if (idea.createdBy !== user.id || ["closed", "launched", "rejected"].includes(idea.status)) {
     throw new Response("Forbidden", { headers, status: 403 });
   }
 

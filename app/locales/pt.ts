@@ -885,6 +885,7 @@ const pt = {
   Public: "Público",
   "Members only": "Só membros",
   "Submit idea for review": "Submeter ideia para revisão",
+  "Publish idea": "Publicar ideia",
   "Save idea": "Guardar ideia",
   Open: "Aberta",
   Paused: "Pausada",

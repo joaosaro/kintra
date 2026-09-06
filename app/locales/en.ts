@@ -872,6 +872,7 @@ const en = {
   Public: "Public",
   "Members only": "Members only",
   "Submit idea for review": "Submit idea for review",
+  "Publish idea": "Publish idea",
   "Save idea": "Save idea",
   Open: "Open",
   Paused: "Paused",

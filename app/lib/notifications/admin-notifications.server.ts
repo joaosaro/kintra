@@ -3,7 +3,11 @@ import { Resend } from "resend";
 import type { User } from "@supabase/supabase-js";
 import type { OrganizationType } from "~/lib/organizations/types";
 
-type NotificationKind = "organization_claim" | "organization_submission" | "user_registration";
+type NotificationKind =
+  | "community_idea"
+  | "organization_claim"
+  | "organization_submission"
+  | "user_registration";
 
 type NotificationPayload = {
   html: string;
@@ -19,6 +23,18 @@ type OrganizationSubmissionNotification = {
   name: string;
   organizationType: OrganizationType;
   websiteUrl: string;
+};
+
+type CommunityIdeaNotification = {
+  category: string;
+  city: string;
+  creatorEmail?: string | null;
+  creatorName: string;
+  ideaType: OrganizationType;
+  neighborhood: string;
+  slug: string;
+  summary: string;
+  title: string;
 };
 
 function escapeText(value: string) {
@@ -158,6 +174,42 @@ export async function notifyOrganizationSubmission(submission: OrganizationSubmi
   await sendAdminNotification("organization_submission", {
     html,
     replyTo: submission.contactEmail || undefined,
+    subject,
+    text,
+  });
+}
+
+export async function notifyCommunityIdeaCreated(idea: CommunityIdeaNotification) {
+  const location = [idea.neighborhood, idea.city].filter(Boolean).join(", ");
+  const subject = `New Kintrae community idea: ${idea.title}`;
+  const text = [
+    "New Kintrae community idea",
+    "",
+    `Title: ${idea.title}`,
+    `Type: ${idea.ideaType}`,
+    `Category: ${idea.category}`,
+    `Location: ${location}`,
+    `Creator: ${idea.creatorName}`,
+    `Creator email: ${idea.creatorEmail || "Not available"}`,
+    `Profile: /ideas/${idea.slug}`,
+    "",
+    idea.summary,
+  ].join("\n");
+  const html = `
+    <h2>New Kintrae community idea</h2>
+    <p><strong>Title:</strong> ${escapeText(idea.title)}</p>
+    <p><strong>Type:</strong> ${escapeText(idea.ideaType)}</p>
+    <p><strong>Category:</strong> ${escapeText(idea.category)}</p>
+    <p><strong>Location:</strong> ${escapeText(location)}</p>
+    <p><strong>Creator:</strong> ${escapeText(idea.creatorName)}</p>
+    <p><strong>Creator email:</strong> ${escapeText(idea.creatorEmail || "Not available")}</p>
+    <p><strong>Profile:</strong> /ideas/${escapeText(idea.slug)}</p>
+    <p>${escapeText(idea.summary)}</p>
+  `;
+
+  await sendAdminNotification("community_idea", {
+    html,
+    replyTo: idea.creatorEmail ?? undefined,
     subject,
     text,
   });
