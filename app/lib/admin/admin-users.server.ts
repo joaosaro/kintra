@@ -129,7 +129,7 @@ export function getAdminUsersFeedback(
     return {
       message: translate(
         locale,
-        "User deletion is unavailable until the service role key is configured.",
+        "User deletion is unavailable until the Supabase service role or secret key is configured.",
       ),
       tone: "error",
     };

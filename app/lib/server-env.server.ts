@@ -1,8 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-let fileEnvCache: Record<string, string> | null = null;
-
 function stripWrappingQuotes(value: string) {
   if (
     (value.startsWith('"') && value.endsWith('"')) ||
@@ -48,10 +46,6 @@ function parseEnvFile(contents: string) {
 }
 
 function loadFileEnv() {
-  if (fileEnvCache) {
-    return fileEnvCache;
-  }
-
   const values: Record<string, string> = {};
 
   for (const filename of [".env", ".env.local"]) {
@@ -61,10 +55,14 @@ function loadFileEnv() {
       continue;
     }
 
-    Object.assign(values, parseEnvFile(readFileSync(path, "utf8")));
-  }
+    for (const [name, value] of Object.entries(parseEnvFile(readFileSync(path, "utf8")))) {
+      const normalizedValue = normalizeEnvValue(value);
 
-  fileEnvCache = values;
+      if (normalizedValue) {
+        values[name] = normalizedValue;
+      }
+    }
+  }
 
   return values;
 }

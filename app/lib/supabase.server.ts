@@ -69,10 +69,11 @@ export function createSupabaseServerClient(request: Request) {
 
 export function createSupabaseAdminClient() {
   const { url } = getSupabaseEnvironment();
-  const serviceRoleKey = getServerEnv("SUPABASE_SERVICE_ROLE_KEY");
+  const serviceRoleKey =
+    getServerEnv("SUPABASE_SERVICE_ROLE_KEY") ?? getServerEnv("SUPABASE_SECRET_KEY");
 
   if (!serviceRoleKey) {
-    throw new Error("Missing SUPABASE_SERVICE_ROLE_KEY.");
+    throw new Error("Missing SUPABASE_SERVICE_ROLE_KEY or SUPABASE_SECRET_KEY.");
   }
 
   return createClient(url, serviceRoleKey, {
