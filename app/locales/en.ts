@@ -528,9 +528,6 @@ const en = {
     "Could not update the team request. Please try again.",
   "Could not load team requests. Please try again.":
     "Could not load team requests. Please try again.",
-  "Admin accounts cannot be edited": "Admin accounts cannot be edited",
-  "Admin accounts remain visible but cannot be edited here.":
-    "Admin accounts remain visible but cannot be edited here.",
   "Admin role management is unavailable until the admin role management migration is applied.":
     "Admin role management is unavailable until the admin role management migration is applied.",
   "All roles": "All roles",
@@ -557,8 +554,10 @@ const en = {
   "No role changes yet.": "No role changes yet.",
   "No users match these filters.": "No users match these filters.",
   "No users matched this search.": "No users matched this search.",
-  "Only member and curator roles can be assigned here.":
-    "Only member and curator roles can be assigned here.",
+  "Choose a valid role before updating the user.":
+    "Choose a valid role before updating the user.",
+  "New role for {{name}}": "New role for {{name}}",
+  "Only admins can manage user roles.": "Only admins can manage user roles.",
   "Promote to curator": "Promote to curator",
   "Demote to member": "Demote to member",
   "Recent role changes": "Recent role changes",
@@ -581,11 +580,13 @@ const en = {
     "User deletion is unavailable until the service role key is configured.",
   User: "User",
   "You cannot delete your own account here.": "You cannot delete your own account here.",
+  "You cannot change your own role here.": "You cannot change your own role here.",
   "Under review": "Under review",
   "Untitled draft": "Untitled draft",
   "Untitled submission": "Untitled submission",
   Updated: "Updated",
   Update: "Update",
+  "Update role": "Update role",
   "Update connection": "Update connection",
   "Update my connection": "Update my connection",
   "URL slug": "URL slug",

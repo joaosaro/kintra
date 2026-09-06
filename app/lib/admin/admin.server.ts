@@ -1,4 +1,4 @@
-import { isAppRole } from "~/lib/auth/user";
+import { isAppRole, type AppRole } from "~/lib/auth/user";
 import { createSupabaseAdminClient } from "~/lib/supabase.server";
 
 import type { AdminDirectoryRoleFilter, AdminDirectoryUser, AdminRoleAuditEntry } from "./types";
@@ -116,54 +116,27 @@ export async function listAdminRoleAudit(supabase: SupabaseClient, limit = 12) {
 export async function setAdminUserRole(
   supabase: SupabaseClient,
   targetUserId: string,
-  nextRole: "member" | "curator",
+  nextRole: AppRole,
 ) {
-  const { data: existingRole, error: existingRoleError } = await supabase
-    .from("user_roles")
-    .select("user_id, role")
-    .eq("user_id", targetUserId)
-    .maybeSingle();
-
-  if (existingRoleError) {
-    throw existingRoleError;
-  }
-
-  if (!existingRole) {
-    throw new Error("User role not found");
-  }
-
-  if (!isAppRole(existingRole.role)) {
-    throw new Error("Unable to update role.");
-  }
-
-  if (existingRole.role === "admin") {
-    throw new Error("Admin accounts cannot be edited");
-  }
-
-  if (existingRole.role === nextRole) {
-    throw new Error("Role is already set");
-  }
-
-  const { data, error } = await supabase
-    .from("user_roles")
-    .update({ role: nextRole })
-    .eq("user_id", targetUserId)
-    .eq("role", existingRole.role)
-    .select("user_id, role, updated_at")
-    .single();
+  const { data, error } = await supabase.rpc("admin_set_user_role", {
+    next_role: nextRole,
+    target_user_id: targetUserId,
+  });
 
   if (error) {
     throw error;
   }
 
-  if (!data || !isAppRole(data.role)) {
+  const [updatedRole] = (data ?? []) as { changed_at: string; role: string; user_id: string }[];
+
+  if (!updatedRole || !isAppRole(updatedRole.role)) {
     throw new Error("Unable to update role.");
   }
 
   return {
-    changedAt: data.updated_at,
-    role: data.role,
-    userId: data.user_id,
+    changedAt: updatedRole.changed_at,
+    role: updatedRole.role,
+    userId: updatedRole.user_id,
   };
 }
 

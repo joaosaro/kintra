@@ -243,7 +243,9 @@ export const roleBadge = style({
 });
 
 export const rowForm = style({
-  display: "grid",
+  display: "flex",
+  alignItems: "center",
+  flexWrap: "wrap",
   gap: 10,
 });
 
@@ -254,9 +256,33 @@ export const rowActions = style({
 });
 
 export const disabledNote = style({
+  margin: 0,
   color: vars.color.muted,
   fontSize: 13,
   lineHeight: 1.45,
+});
+
+export const compactField = style({
+  display: "grid",
+});
+
+export const compactSelect = style([
+  select,
+  {
+    minWidth: 150,
+  },
+]);
+
+export const visuallyHidden = style({
+  position: "absolute",
+  width: 1,
+  height: 1,
+  padding: 0,
+  margin: -1,
+  overflow: "hidden",
+  clip: "rect(0, 0, 0, 0)",
+  whiteSpace: "nowrap",
+  border: 0,
 });
 
 export const emptyState = style({

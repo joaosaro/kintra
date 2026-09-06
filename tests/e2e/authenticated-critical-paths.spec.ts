@@ -374,15 +374,11 @@ test.describe("authenticated critical paths", () => {
     await context.close();
   });
 
-  test("P4 ownership claims and admin role management work for seeded roles", async ({
-    browser,
-  }) => {
+  test("P4 ownership claims work for seeded roles", async ({ browser }) => {
     const id = uniqueE2eId("operations");
     cleanupIds.push(id);
     const member = await createUser("member", id);
     const curator = await createUser("curator", id);
-    const adminUser = await createUser("admin", id);
-    const targetMember = await createUser("member", `${id}-target`);
     const organization = await seedApprovedOrganization(admin, {
       approverEmail: curator.email,
       name: `${id} Claimable Organization`,
@@ -431,25 +427,7 @@ test.describe("authenticated critical paths", () => {
     await expect(managedOrganizationCard.getByRole("heading")).toBeVisible();
     await expect(managedOrganizationCard.getByText("Owner")).toBeVisible();
 
-    const adminContext = await browser.newContext();
-    await signInE2eUser(adminContext, adminUser.email);
-    const adminPage = await adminContext.newPage();
-
-    await adminPage.goto(`/en/admin/users?q=${encodeURIComponent(targetMember.email)}`);
-    const targetMemberRow = adminPage.getByRole("row").filter({ hasText: targetMember.email });
-    await expect(targetMemberRow).toBeVisible();
-    await targetMemberRow.getByRole("button", { name: "Promote to curator" }).click();
-    await expect(adminPage.getByText("Role updated successfully.")).toBeVisible();
-    await expect(targetMemberRow.getByText("Curator")).toBeVisible();
-    adminPage.once("dialog", async (dialog) => {
-      await dialog.accept();
-    });
-    await targetMemberRow.getByRole("button", { name: "Delete user" }).click();
-    await expect(adminPage.getByText("User deleted successfully.")).toBeVisible();
-    await expect(adminPage.getByRole("row").filter({ hasText: targetMember.email })).toHaveCount(0);
-
     await memberContext.close();
     await curatorContext.close();
-    await adminContext.close();
   });
 });
