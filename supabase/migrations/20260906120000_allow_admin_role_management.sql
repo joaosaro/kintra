@@ -61,6 +61,10 @@ begin
   returning user_roles.user_id, user_roles.role, user_roles.updated_at
   into user_id, role, changed_at;
 
+  if user_id is null then
+    raise exception 'User role update failed';
+  end if;
+
   insert into public.role_change_audit (
     target_user_id,
     previous_role,

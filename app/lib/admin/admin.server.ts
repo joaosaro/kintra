@@ -124,6 +124,10 @@ export async function setAdminUserRole(
   });
 
   if (error) {
+    if (isMissingAdminRoleManagement(error)) {
+      throw new Error("Admin role management is not available.");
+    }
+
     throw error;
   }
 
