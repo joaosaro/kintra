@@ -1,5 +1,7 @@
 import { Resend } from "resend";
 
+import { getServerEnv } from "~/lib/server-env.server";
+
 import type { User } from "@supabase/supabase-js";
 import type { OrganizationType } from "~/lib/organizations/types";
 
@@ -43,24 +45,6 @@ function escapeText(value: string) {
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
-}
-
-function getServerEnv(name: string) {
-  const value = process.env[name] ?? (import.meta.env as Record<string, string | undefined>)[name];
-  const trimmed = value?.trim();
-
-  if (!trimmed) {
-    return undefined;
-  }
-
-  if (
-    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
-    (trimmed.startsWith("'") && trimmed.endsWith("'"))
-  ) {
-    return trimmed.slice(1, -1).trim();
-  }
-
-  return trimmed;
 }
 
 function getUserDisplayName(user: User) {

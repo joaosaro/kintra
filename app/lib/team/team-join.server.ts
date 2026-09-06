@@ -2,6 +2,7 @@ import { redirect } from "react-router";
 import { Resend } from "resend";
 
 import { localizePath, translate } from "~/lib/i18n";
+import { getServerEnv } from "~/lib/server-env.server";
 import { teamJoinInterests } from "~/lib/team/team-join";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -112,24 +113,6 @@ function escapeText(value: string) {
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
-}
-
-function getServerEnv(name: string) {
-  const value = process.env[name] ?? (import.meta.env as Record<string, string | undefined>)[name];
-  const trimmed = value?.trim();
-
-  if (!trimmed) {
-    return undefined;
-  }
-
-  if (
-    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
-    (trimmed.startsWith("'") && trimmed.endsWith("'"))
-  ) {
-    return trimmed.slice(1, -1).trim();
-  }
-
-  return trimmed;
 }
 
 export async function sendTeamJoinContactEmail({

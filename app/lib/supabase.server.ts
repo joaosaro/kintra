@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import WebSocket from "ws";
 
 import { resolveRequestLocale } from "~/lib/i18n";
+import { getServerEnv } from "~/lib/server-env.server";
 
 import type { WebSocketLikeConstructor } from "@supabase/supabase-js";
 
@@ -68,7 +69,7 @@ export function createSupabaseServerClient(request: Request) {
 
 export function createSupabaseAdminClient() {
   const { url } = getSupabaseEnvironment();
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const serviceRoleKey = getServerEnv("SUPABASE_SERVICE_ROLE_KEY");
 
   if (!serviceRoleKey) {
     throw new Error("Missing SUPABASE_SERVICE_ROLE_KEY.");
