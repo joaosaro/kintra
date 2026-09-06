@@ -31,7 +31,7 @@ export function CommunityIdeaDetail({
   const localizedPath = useLocalizedPath();
   const location = [idea.neighborhood, idea.city].filter(Boolean).join(", ");
   const isOwner = userId === idea.createdBy;
-  const canEdit = isOwner && (idea.status === "draft" || idea.status === "pending_review");
+  const canEdit = isOwner && !["closed", "launched", "rejected"].includes(idea.status);
   const canReply = Boolean(idea.viewerMembership || isOwner);
 
   return (

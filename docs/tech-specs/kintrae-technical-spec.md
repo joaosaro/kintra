@@ -234,9 +234,9 @@ Community Ideas are stored separately from public directory entries:
 - `community_idea_replies`
 - `community_idea_reports`
 
-Community ideas do not become public directory entries automatically. Curator
-approval controls public idea visibility, and a later product workflow may turn
-a launched idea into a formal submitted community or initiative.
+Community ideas do not become public directory entries automatically. New ideas
+are publicly visible immediately, and a later product workflow may turn a
+launched idea into a formal submitted community or initiative.
 
 `community_ideas.idea_type` uses the existing directory distinction between
 `space` and `initiative`. It is used for filtering and for later conversion

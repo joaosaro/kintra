@@ -17,9 +17,10 @@ time.
 ## Operational Notifications
 
 When email notifications are configured, Kintrae sends an administrator email
-when a user registers, a new organization submission is created, or a user
-submits an organization ownership request. These emails are awareness signals;
-moderation decisions and access changes still happen inside the app.
+when a user registers, a new organization submission is created, a community
+idea is created, or a user submits an organization ownership request. These
+emails are awareness signals; moderation decisions and access changes still
+happen inside the app.
 
 ## Product Boundaries
 

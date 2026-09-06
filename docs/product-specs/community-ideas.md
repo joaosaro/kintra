@@ -63,8 +63,8 @@ unbounded discussion feed.
 
 ## Curator Journey
 
-New community ideas enter review before publication. Curators can approve or
-reject pending ideas.
+New community ideas are published immediately after a signed-in member submits
+them. Curators can still approve or reject any older pending ideas.
 
 Curators should reject ideas that are spammy, unsafe, discriminatory, outside
 Kintrae's scope, or too vague to support useful participation.
@@ -73,7 +73,8 @@ Kintrae's scope, or too vague to support useful participation.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> pending_review : member submits
+    [*] --> open : member submits
+    [*] --> pending_review : older pending idea
     pending_review --> open : curator approves
     pending_review --> rejected : curator rejects
     open --> paused : organizer pauses
@@ -90,7 +91,7 @@ stateDiagram-v2
 - Ideas require sign-in to start or join.
 - Ideas use the same space versus initiative distinction as the public
   directory.
-- Public publication requires curator approval.
+- Public publication does not require curator approval.
 - Interaction is structured around participation and updates.
 - Member visibility is user-controlled.
 - Ideas should not expose sensitive exact locations by default.
