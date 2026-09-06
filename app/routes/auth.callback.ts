@@ -2,6 +2,7 @@ import { redirect } from "react-router";
 
 import { getSafeReturnPath } from "~/lib/auth/redirects";
 import { localeFromPathname, localizePath } from "~/lib/i18n";
+import { notifyUserRegistration } from "~/lib/notifications/admin-notifications.server";
 import { createSupabaseServerClient, resolveSupabaseRequestLocale } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/auth.callback";
@@ -31,12 +32,25 @@ export async function loader({ request }: Route.LoaderArgs) {
     });
   }
 
-  const { error } = await supabase.auth.exchangeCodeForSession(code);
+  const { data, error } = await supabase.auth.exchangeCodeForSession(code);
 
   if (error) {
     return redirect(await getLoginErrorRedirect("oauth_callback_failed", next, request, supabase), {
       headers,
     });
+  }
+
+  const user = data.user;
+  const createdAt = user?.created_at ? new Date(user.created_at).getTime() : null;
+  const lastSignInAt = user?.last_sign_in_at ? new Date(user.last_sign_in_at).getTime() : null;
+  const isNewRegistration =
+    Boolean(user) &&
+    createdAt !== null &&
+    lastSignInAt !== null &&
+    Math.abs(lastSignInAt - createdAt) < 60_000;
+
+  if (user && isNewRegistration) {
+    await notifyUserRegistration(user);
   }
 
   return redirect(next, { headers });

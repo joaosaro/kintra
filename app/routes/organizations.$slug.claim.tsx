@@ -2,7 +2,9 @@ import { data, redirect } from "react-router";
 
 import { ClaimOrganizationPage } from "~/features/ownership/components/claim-organization-page";
 import { requireUser } from "~/lib/auth/require-user.server";
+import { toAuthUser } from "~/lib/auth/user";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
+import { notifyOrganizationClaim } from "~/lib/notifications/admin-notifications.server";
 import { getOrganizationBySlug } from "~/lib/organizations/organizations";
 import {
   createOrganizationClaim,
@@ -66,6 +68,15 @@ export async function action({ params, request }: Route.ActionArgs) {
       relationship,
       roleTitle,
       verificationNote,
+    });
+    await notifyOrganizationClaim({
+      claimantEmail: user.email,
+      claimantName: toAuthUser(user).name,
+      organizationEmail,
+      organizationName: organization.name,
+      organizationSlug: organization.slug,
+      relationship,
+      roleTitle,
     });
   } catch (error) {
     let message: TranslationKey = "This claim could not be submitted. Please try again.";
