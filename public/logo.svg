@@ -1,6 +1,6 @@
 <svg width="1200" height="360" viewBox="0 0 1200 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
-  <title id="title">Krintrae logo</title>
-  <desc id="desc">Krintrae logo with community location symbol and wordmark.</desc>
+  <title id="title">Kintrae logo</title>
+  <desc id="desc">Kintrae logo with community location symbol and wordmark.</desc>
 
   <defs>
     <style>
@@ -38,5 +38,5 @@
   </g>
 
   <!-- Wordmark -->
-  <text class="wordmark" x="390" y="220">Krintrae</text>
+  <text class="wordmark" x="390" y="220">Kintrae</text>
 </svg>
