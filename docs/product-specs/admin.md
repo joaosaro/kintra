@@ -14,6 +14,13 @@ roles, and delete user accounts that should no longer exist. They can switch to
 the audit tab to review role-change history and understand how access changed
 over time.
 
+## Operational Notifications
+
+When email notifications are configured, Kintrae sends an administrator email
+when a user registers, a new organization submission is created, or a user
+submits an organization ownership request. These emails are awareness signals;
+moderation decisions and access changes still happen inside the app.
+
 ## Product Boundaries
 
 - Admin scope is intentionally narrow.

@@ -1,0 +1,212 @@
+import { Resend } from "resend";
+
+import type { User } from "@supabase/supabase-js";
+import type { OrganizationType } from "~/lib/organizations/types";
+
+type NotificationKind = "organization_claim" | "organization_submission" | "user_registration";
+
+type NotificationPayload = {
+  html: string;
+  replyTo?: string;
+  subject: string;
+  text: string;
+};
+
+type OrganizationSubmissionNotification = {
+  city: string;
+  contactEmail: string;
+  id: string;
+  name: string;
+  organizationType: OrganizationType;
+  websiteUrl: string;
+};
+
+function escapeText(value: string) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function getServerEnv(name: string) {
+  const value = process.env[name] ?? (import.meta.env as Record<string, string | undefined>)[name];
+  const trimmed = value?.trim();
+
+  if (!trimmed) {
+    return undefined;
+  }
+
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+
+  return trimmed;
+}
+
+function getUserDisplayName(user: User) {
+  const fullName = user.user_metadata.full_name;
+  const name = user.user_metadata.name;
+
+  if (typeof fullName === "string" && fullName.trim()) {
+    return fullName.trim();
+  }
+
+  if (typeof name === "string" && name.trim()) {
+    return name.trim();
+  }
+
+  return user.email ?? user.id;
+}
+
+function getNotificationConfig() {
+  const apiKey = getServerEnv("RESEND_API_KEY");
+  const to = getServerEnv("ADMIN_NOTIFICATION_EMAIL");
+  const from =
+    getServerEnv("ADMIN_NOTIFICATION_FROM_EMAIL") ??
+    getServerEnv("TEAM_JOIN_FROM_EMAIL") ??
+    "Kintrae <onboarding@resend.dev>";
+
+  if (!apiKey || !to) {
+    return null;
+  }
+
+  return { apiKey, from, to };
+}
+
+async function sendAdminNotification(kind: NotificationKind, payload: NotificationPayload) {
+  const config = getNotificationConfig();
+
+  if (!config) {
+    return;
+  }
+
+  try {
+    const resend = new Resend(config.apiKey);
+    const { error } = await resend.emails.send({
+      from: config.from,
+      html: payload.html,
+      replyTo: payload.replyTo,
+      subject: payload.subject,
+      text: payload.text,
+      to: config.to,
+    });
+
+    if (error) {
+      console.error("Resend admin notification failed", {
+        kind,
+        message: error.message,
+        name: error.name,
+      });
+    }
+  } catch (error) {
+    console.error("Resend admin notification failed", { error, kind });
+  }
+}
+
+export async function notifyUserRegistration(user: User) {
+  const name = getUserDisplayName(user);
+  const email = user.email ?? "No email";
+  const subject = `New Kintrae user registered: ${name}`;
+  const text = [
+    "New Kintrae user registration",
+    "",
+    `Name: ${name}`,
+    `Email: ${email}`,
+    `User ID: ${user.id}`,
+  ].join("\n");
+  const html = `
+    <h2>New Kintrae user registration</h2>
+    <p><strong>Name:</strong> ${escapeText(name)}</p>
+    <p><strong>Email:</strong> ${escapeText(email)}</p>
+    <p><strong>User ID:</strong> ${escapeText(user.id)}</p>
+  `;
+
+  await sendAdminNotification("user_registration", {
+    html,
+    replyTo: user.email,
+    subject,
+    text,
+  });
+}
+
+export async function notifyOrganizationSubmission(submission: OrganizationSubmissionNotification) {
+  const subject = `New Kintrae organization submission: ${submission.name}`;
+  const text = [
+    "New Kintrae organization submission",
+    "",
+    `Name: ${submission.name}`,
+    `Type: ${submission.organizationType}`,
+    `City: ${submission.city}`,
+    `Contact email: ${submission.contactEmail || "Not provided"}`,
+    `Website: ${submission.websiteUrl || "Not provided"}`,
+    `Submission ID: ${submission.id}`,
+  ].join("\n");
+  const html = `
+    <h2>New Kintrae organization submission</h2>
+    <p><strong>Name:</strong> ${escapeText(submission.name)}</p>
+    <p><strong>Type:</strong> ${escapeText(submission.organizationType)}</p>
+    <p><strong>City:</strong> ${escapeText(submission.city)}</p>
+    <p><strong>Contact email:</strong> ${escapeText(submission.contactEmail || "Not provided")}</p>
+    <p><strong>Website:</strong> ${escapeText(submission.websiteUrl || "Not provided")}</p>
+    <p><strong>Submission ID:</strong> ${escapeText(submission.id)}</p>
+  `;
+
+  await sendAdminNotification("organization_submission", {
+    html,
+    replyTo: submission.contactEmail || undefined,
+    subject,
+    text,
+  });
+}
+
+export async function notifyOrganizationClaim({
+  claimantEmail,
+  claimantName,
+  organizationEmail,
+  organizationName,
+  organizationSlug,
+  relationship,
+  roleTitle,
+}: {
+  claimantEmail?: string | null;
+  claimantName: string;
+  organizationEmail: string;
+  organizationName: string;
+  organizationSlug: string;
+  relationship: string;
+  roleTitle: string | null;
+}) {
+  const subject = `New Kintrae ownership request: ${organizationName}`;
+  const text = [
+    "New Kintrae ownership request",
+    "",
+    `Organization: ${organizationName}`,
+    `Profile: /organizations/${organizationSlug}`,
+    `Organization email: ${organizationEmail}`,
+    `Claimant: ${claimantName}`,
+    `Claimant email: ${claimantEmail || "Not available"}`,
+    `Relationship: ${relationship}`,
+    `Role/title: ${roleTitle || "Not provided"}`,
+  ].join("\n");
+  const html = `
+    <h2>New Kintrae ownership request</h2>
+    <p><strong>Organization:</strong> ${escapeText(organizationName)}</p>
+    <p><strong>Profile:</strong> /organizations/${escapeText(organizationSlug)}</p>
+    <p><strong>Organization email:</strong> ${escapeText(organizationEmail)}</p>
+    <p><strong>Claimant:</strong> ${escapeText(claimantName)}</p>
+    <p><strong>Claimant email:</strong> ${escapeText(claimantEmail || "Not available")}</p>
+    <p><strong>Relationship:</strong> ${escapeText(relationship)}</p>
+    <p><strong>Role/title:</strong> ${escapeText(roleTitle || "Not provided")}</p>
+  `;
+
+  await sendAdminNotification("organization_claim", {
+    html,
+    replyTo: claimantEmail ?? undefined,
+    subject,
+    text,
+  });
+}

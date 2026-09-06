@@ -1,6 +1,7 @@
 import { data, redirect } from "react-router";
 
 import { localizePath, type SupportedLocale } from "~/lib/i18n";
+import { notifyOrganizationSubmission } from "~/lib/notifications/admin-notifications.server";
 
 import { getLogoFile, getOrderedPhotoUpload } from "./files";
 import {
@@ -52,7 +53,8 @@ export async function handleSubmissionAction({
   }
 
   if (!user) {
-    await createAnonymousSubmission(supabase, values);
+    const submission = await createAnonymousSubmission(supabase, values);
+    await notifyOrganizationSubmission(submission);
 
     return redirect(`${localizePath(locale, "/submissions/new")}?submitted=1`, {
       headers,
@@ -122,6 +124,8 @@ export async function handleSubmissionAction({
   }
 
   if (!id) {
+    await notifyOrganizationSubmission(submission);
+
     return redirect(`${localizePath(locale, `/submissions/${submission.id}`)}?submitted=1`, {
       headers,
     });

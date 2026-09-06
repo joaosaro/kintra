@@ -420,8 +420,9 @@ export async function createAnonymousSubmission(
   supabase: SupabaseClient,
   values: SubmissionFormValues,
 ) {
+  const id = crypto.randomUUID();
   const basePayload = {
-    ...submissionPayload(values, crypto.randomUUID()),
+    ...submissionPayload(values, id),
     submitter_id: null,
   };
   const table = tableForOrganizationType(submissionTypeForWrite(values));
@@ -435,7 +436,14 @@ export async function createAnonymousSubmission(
     const { error } = await supabase.from(table).insert(payload);
 
     if (!error) {
-      return;
+      return {
+        city: values.city,
+        contactEmail: values.contactEmail,
+        id,
+        name: values.name,
+        organizationType: submissionTypeForWrite(values),
+        websiteUrl: values.websiteUrl,
+      };
     }
 
     if (!isDuplicateSlug(error as SubmissionDatabaseError)) {
