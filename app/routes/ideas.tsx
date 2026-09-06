@@ -26,7 +26,12 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
   const { headers, supabase } = createSupabaseServerClient(request);
   const filters = parseCommunityIdeaFilters(request);
-  const ideas = await listCommunityIdeas(supabase, filters);
+  const ideas = await listCommunityIdeas(supabase, {
+    category: "all",
+    ideaType: "all",
+    query: "",
+    status: "all",
+  });
 
   return data({ filters, ideas, locale }, { headers });
 }

@@ -67,6 +67,12 @@ export function OrganizationResultRow({
     selection.focus.type === "space" &&
     selection.focus.slug === organization.slug;
   const areaLabel = getOrganizationAreaLabel({ isInitiative, organization, t });
+  const typeLabel =
+    organization.organizationType === "space"
+      ? t("Community space")
+      : organization.organizationType === "initiative"
+        ? t("Initiative")
+        : t("Umbrella community");
 
   return (
     <article
@@ -105,6 +111,15 @@ export function OrganizationResultRow({
         </span>
       )}
       <div className={rowStyles.copy}>
+        <div className={rowStyles.badges}>
+          <span className={rowStyles.typeBadge}>{typeLabel}</span>
+          {areaLabel ? (
+            <span className={rowStyles.locationLine}>
+              <Icon name="map-pin" />
+              {areaLabel}
+            </span>
+          ) : null}
+        </div>
         <div className={rowStyles.heading}>
           <h2>{organization.name}</h2>
           {organization.umbrella ? (
@@ -113,8 +128,10 @@ export function OrganizationResultRow({
             </p>
           ) : null}
         </div>
-        <p className={rowStyles.categoryLine}>
-          {areaLabel ? <span className={rowStyles.neighborhood}>{areaLabel}</span> : null}
+        <p className={rowStyles.description}>{organization.description}</p>
+        <p className={rowStyles.activitySignal}>
+          <span aria-hidden="true" />
+          {t("Reviewed profile")}
           <span className={rowStyles.category} style={{ color: color.text }}>
             {organization.categories.join(" / ")}
           </span>
@@ -123,19 +140,19 @@ export function OrganizationResultRow({
           {isInitiative ? (
             <span className={rowStyles.mapAction}>
               <Icon name="world" />
-              {t("Preview area")}
+              {t("See area")}
             </span>
           ) : organization.location ? (
             <span className={rowStyles.mapAction}>
               <Icon name="map-pin" />
-              {t("Show on map")}
+              {t("Locate")}
             </span>
           ) : null}
           <Link
             className={rowStyles.profileLink}
             to={localizedPath(`/organizations/${organization.slug}`)}
           >
-            {t("View profile")}
+            {t("View community")}
             <Icon name="arrow-right" />
           </Link>
         </div>

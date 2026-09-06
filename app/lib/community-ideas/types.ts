@@ -23,8 +23,7 @@ export const communityIdeaMemberVisibilities = ["members", "public"] as const;
 
 export type CommunityIdeaStatus = (typeof communityIdeaStatuses)[number];
 export type CommunityIdeaParticipationType = (typeof communityIdeaParticipationTypes)[number];
-export type CommunityIdeaOrganizerVisibility =
-  (typeof communityIdeaOrganizerVisibilities)[number];
+export type CommunityIdeaOrganizerVisibility = (typeof communityIdeaOrganizerVisibilities)[number];
 export type CommunityIdeaMemberVisibility = (typeof communityIdeaMemberVisibilities)[number];
 
 export type CommunityIdeaSummary = {
@@ -41,6 +40,7 @@ export type CommunityIdeaSummary = {
   memberCount: number;
   updateCount: number;
   createdAt: string;
+  creatorDisplayName: string;
   updatedAt: string;
 };
 

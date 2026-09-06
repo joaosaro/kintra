@@ -53,7 +53,8 @@ export function SiteHeader() {
     accountOrganizationsCurrent: routePath === "/profile/organizations",
     adminTeamCurrent: routePath === "/admin/team",
     adminUsersCurrent: routePath === "/admin/users",
-    contributeCurrent: routePath === "/submissions/new",
+    contributeCurrent: routePath === "/submissions/new" || routePath === "/ideas/new",
+    discoveryCurrent: routePath === "/" || routePath === "/ideas",
     ideasCurrent: routePath === "/ideas" || routePath.startsWith("/ideas/"),
     mapCurrent: routePath === "/",
     ownershipReviewCurrent: routePath === "/review/ownership",
@@ -112,11 +113,17 @@ export function SiteHeader() {
       user={user}
     />
   ) : null;
-  const accountMenu = user && accountMenuOpen ? (
-    <div ref={accountMenuRef}>
-      <AccountMenu counts={counts} navState={navState} onNavigate={closeAccountMenu} user={user} />
-    </div>
-  ) : null;
+  const accountMenu =
+    user && accountMenuOpen ? (
+      <div ref={accountMenuRef}>
+        <AccountMenu
+          counts={counts}
+          navState={navState}
+          onNavigate={closeAccountMenu}
+          user={user}
+        />
+      </div>
+    ) : null;
 
   return (
     <>

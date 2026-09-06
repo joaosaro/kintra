@@ -33,20 +33,24 @@ export function DesktopNavigation({
 
   return (
     <nav className={styles.desktopNav} aria-label={t("Main navigation")}>
-      <Link
-        className={styles.secondary}
-        to={localizedPath("/")}
-        aria-current={navState.mapCurrent ? "page" : undefined}
-      >
-        {t("Map")}
-      </Link>
-      <Link
-        className={styles.secondary}
-        to={paths.ideasPath}
-        aria-current={navState.ideasCurrent ? "page" : undefined}
-      >
-        {t("Ideas")}
-      </Link>
+      {!navState.discoveryCurrent ? (
+        <>
+          <Link
+            className={styles.secondary}
+            to={localizedPath("/")}
+            aria-current={navState.mapCurrent ? "page" : undefined}
+          >
+            {t("Map")}
+          </Link>
+          <Link
+            className={styles.secondary}
+            to={paths.ideasPath}
+            aria-current={navState.ideasCurrent ? "page" : undefined}
+          >
+            {t("Ideas")}
+          </Link>
+        </>
+      ) : null}
       <Link
         className={styles.secondary}
         to={localizedPath("/about")}
@@ -62,13 +66,15 @@ export function DesktopNavigation({
         <Icon className={styles.icon} name="bookmark" />
         {t("Saved")}
       </Link>
-      <ButtonLink
-        size="md"
-        to={paths.submissionPath}
-        variant={navState.contributeCurrent ? "primary" : "secondary"}
-      >
-        {t("Add a community")}
-      </ButtonLink>
+      {!navState.discoveryCurrent ? (
+        <ButtonLink
+          size="md"
+          to={navState.ideasCurrent ? localizedPath("/ideas/new") : paths.submissionPath}
+          variant={navState.contributeCurrent ? "primary" : "secondary"}
+        >
+          {navState.ideasCurrent ? t("Start an idea") : t("Add a community")}
+        </ButtonLink>
+      ) : null}
       {user ? (
         <div className={styles.account}>
           {accountTrigger}

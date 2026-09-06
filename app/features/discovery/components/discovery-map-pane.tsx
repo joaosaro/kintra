@@ -1,5 +1,4 @@
 import { DiscoveryMap } from "./discovery-map";
-import { InitiativeDiscoveryPane } from "./initiative-discovery-pane";
 
 import type { DiscoveryMapFocus } from "~/lib/discovery/types";
 import type { OrganizationSummary } from "~/lib/organizations/types";
@@ -7,7 +6,6 @@ import type { OrganizationSummary } from "~/lib/organizations/types";
 type DiscoveryMapPaneProps = {
   autoFitMapToResults: boolean;
   focus: DiscoveryMapFocus;
-  isInitiativeMode: boolean;
   mapCenter: [number, number];
   mapZoom: number;
   onCloseSelection: () => void;
@@ -20,7 +18,6 @@ type DiscoveryMapPaneProps = {
 export function DiscoveryMapPane({
   autoFitMapToResults,
   focus,
-  isInitiativeMode,
   mapCenter,
   mapZoom,
   onCloseSelection,
@@ -29,16 +26,6 @@ export function DiscoveryMapPane({
   selectedOrganization,
   shouldMountMap,
 }: DiscoveryMapPaneProps) {
-  if (isInitiativeMode) {
-    return (
-      <InitiativeDiscoveryPane
-        organizations={organizations}
-        selectedOrganization={selectedOrganization}
-        onSelect={onSelect}
-      />
-    );
-  }
-
   if (!shouldMountMap) {
     return null;
   }

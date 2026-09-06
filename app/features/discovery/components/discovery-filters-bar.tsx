@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 
-import { Button } from "~/components/ui/button";
+import { Icon } from "~/components/icons";
+import { Button, IconButton } from "~/components/ui/button";
 
 import { CategoryFilterChip } from "./category-filter-chip";
 import * as styles from "./discovery-filters-bar.css";
@@ -16,6 +17,8 @@ type DiscoveryFiltersBarProps = {
   filterActions: DiscoveryFilterActions;
   filters: DiscoveryFilters;
   isInitiativeMode: boolean;
+  onSortChange: (sort: "nearby" | "recent") => void;
+  sort: "nearby" | "recent";
 };
 
 export function DiscoveryFiltersBar({
@@ -23,6 +26,8 @@ export function DiscoveryFiltersBar({
   filterActions,
   filters,
   isInitiativeMode,
+  onSortChange,
+  sort,
 }: DiscoveryFiltersBarProps) {
   const { t } = useTranslation();
   const {
@@ -53,13 +58,14 @@ export function DiscoveryFiltersBar({
         ))}
       </div>
       <form className={styles.search} role="search" aria-label={t("Discover organizations")}>
+        <Icon name="search" />
         <input
           type="search"
           aria-label={t("Search organizations")}
           placeholder={
             isInitiativeMode
-              ? t("Search by topic, community, activity, or area")
-              : t("Search by name, neighborhood, or topic")
+              ? t("Search by name, interest, activity, or place")
+              : t("Search by name, interest, activity, or place")
           }
           value={query}
           onChange={(event) => filterActions.setQuery(event.target.value)}
@@ -82,6 +88,30 @@ export function DiscoveryFiltersBar({
           onPublicPositionStatusChange={filterActions.setPublicPositionStatus}
           onReligiousAffiliationStatusChange={filterActions.setReligiousAffiliationStatus}
         />
+        <div className={styles.sortControls} aria-label={t("Sort results")} role="group">
+          <IconButton
+            aria-label={t("Popular nearby")}
+            aria-pressed={sort === "nearby"}
+            onClick={() => onSortChange("nearby")}
+            size="sm"
+            title={t("Popular nearby")}
+            type="button"
+            variant={sort === "nearby" ? "primary" : "secondary"}
+          >
+            <Icon name="map-pin" />
+          </IconButton>
+          <IconButton
+            aria-label={t("Recently active")}
+            aria-pressed={sort === "recent"}
+            onClick={() => onSortChange("recent")}
+            size="sm"
+            title={t("Recently active")}
+            type="button"
+            variant={sort === "recent" ? "primary" : "secondary"}
+          >
+            <Icon name="clock" />
+          </IconButton>
+        </div>
       </div>
     </>
   );

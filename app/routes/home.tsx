@@ -85,10 +85,12 @@ function parseUmbrellaStructure(value: string | null): UmbrellaStructureFilter {
 
 function parseOrganizationType(value: string | null): OrganizationType | "all" {
   if (!value || value === "all") {
-    return "space";
+    return "all";
   }
 
-  return organizationTypes.includes(value as OrganizationType) ? (value as OrganizationType) : "all";
+  return organizationTypes.includes(value as OrganizationType)
+    ? (value as OrganizationType)
+    : "all";
 }
 
 function parseLocationFilter(searchParams: URLSearchParams): LocationFilter {

@@ -1,11 +1,6 @@
 import { organizationMatchesLocationFilter } from "~/lib/discovery/location-filtering";
 import { matchesDiscoveryQuery } from "~/lib/discovery/search-intent";
-import {
-  cities,
-  getCity,
-  getLocationRegion,
-  locationRegions,
-} from "~/lib/organizations/cities";
+import { cities, getCity, getLocationRegion, locationRegions } from "~/lib/organizations/cities";
 
 import type {
   DiscoveryOrganizationLegalFormFilter,
@@ -190,7 +185,6 @@ export function getLocationConfig(locationFilter: LocationFilter) {
 
 export function shouldShowMap({
   hydrated,
-  isInitiativeMode,
   isMobileViewport,
   view,
 }: {
@@ -200,10 +194,6 @@ export function shouldShowMap({
   view: "list" | "map";
 }) {
   if (!hydrated) {
-    return false;
-  }
-
-  if (isInitiativeMode) {
     return false;
   }
 

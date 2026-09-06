@@ -14,6 +14,11 @@ export type ResultsPanelProps = {
   };
   filters: DiscoveryFilters;
   filterActions: DiscoveryFilterActions;
+  isLoading: boolean;
+  onMobileViewToggle: () => void;
+  onSortChange: (sort: "nearby" | "recent") => void;
+  sort: "nearby" | "recent";
+  view: "list" | "map";
   selection: {
     focus: DiscoveryMapFocus;
     onFocus: (focus: DiscoveryMapFocus) => void;

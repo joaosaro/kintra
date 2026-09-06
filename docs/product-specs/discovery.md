@@ -53,6 +53,113 @@ results as one coordinated surface. Visitors can search, filter, inspect result
 cards, locate entries on the map, and continue into full profiles without
 leaving the discovery context.
 
+## Homepage Onboarding Layer
+
+Kintrae should keep the localized home page as a map-first discovery surface.
+The page should not become a separate marketing landing page unless discovery
+stops being the primary public entry point.
+
+### Discovery Hierarchy
+
+The landing and Ideas directory now share one consistent hierarchy:
+
+1. **Communities / Ideas** is the primary destination switch.
+2. Search accepts a name, interest, activity, or place.
+3. **Popular nearby / Recently active / More filters** provides compact
+   refinement. Community type, place, and category remain subordinate filters.
+4. Desktop presents results and the map together. Mobile presents
+   **List / Map** as a one-tap view change.
+5. Real records begin directly below the controls. Contribution is a compact,
+   contextual action beside the results heading.
+
+Only one contribution context is shown in discovery: **Add community** for
+Communities and **Start an idea** for Ideas.
+
+### Result Content
+
+Community results lead with identity, type, area, purpose, review status, and a
+single profile action. Idea results lead with the proposal, affected area,
+stage, supporter count, organizer, freshness, and a single action to open the
+idea.
+
+Idea stages are presented in public language rather than moderation language:
+new, gathering interest, active, and completed.
+
+### Responsive And State Behavior
+
+- Desktop always renders the result list and map side by side.
+- Mobile defaults to real list results and keeps Map inside the results controls
+  so it never covers a card.
+- The map state provides a visible List return action over the map.
+- Advanced filters use a compact dialog on desktop and a bottom sheet on
+  mobile.
+- Loading shows lightweight result placeholders.
+- An empty directory offers the contextual contribution path.
+- A filter set with no matches explains the mismatch and offers Clear filters.
+
+### Quick Critique Of The Previous Top Area
+
+- The map and results were useful immediately, but first-time visitors had to
+  infer the three core journeys from navigation and scattered controls.
+- The contribution CTA only explained missing communities, so community ideas
+  felt secondary even though they are a core participation path.
+- The phrase "reviewed public records" was present but too terse; it did not
+  explain why review matters for trust.
+- The mobile contribution CTA could clip because the card tried to keep media,
+  copy, and a fixed-width button in too little horizontal space.
+
+### Desktop State
+
+- Keep a two-pane layout with results and onboarding on the left and the map
+  prominent on the right.
+- On first load, the left panel starts with a compact Communities/Ideas
+  destination switch, an introductory heading, and a reviewed-records trust
+  line before filters and results.
+- In list view, the onboarding layer remains above filters but stays compact
+  enough that results are visible without turning the page into a hero.
+- In map view, the map keeps the dominant desktop surface; selected organization
+  previews appear over the map without hiding the left-panel orientation.
+
+### Mobile State
+
+- Mobile defaults to list view so search, filters, intro, and results are
+  accessible before the map.
+- The map/list control sits in the results header instead of floating over
+  content.
+- The contextual contribution action stays compact and secondary to results.
+- When the user switches to map view, the intro and list are hidden and the map
+  fills the viewport below the header.
+
+### Compact Journey Pattern
+
+- Do not present discovery and contribution as three equivalent cards.
+  Discovery is already represented by the list and map, while adding a record
+  and starting an idea are actions with different contexts.
+- Use a compact **Communities / Ideas** destination switch above the page
+  heading. Communities remains the map-first home; Ideas links to the separate
+  public ideas directory and shows the same switch with Ideas active.
+- Beside the community results heading, show the compact contextual action
+  **Add community**. It links to `/:language/submissions/new`.
+- The Ideas page owns its contextual **Start a community idea** action.
+
+### Copy Recommendations
+
+English:
+
+- Destination switch: "Communities" / "Ideas"
+- Trust line: "Kintrae uses reviewed public records so you can check where each
+  community is and how to participate."
+- Contribution prompt: "Something missing or incorrect?" / "Add or correct a
+  community"
+
+Portuguese:
+
+- Destination switch: "Comunidades" / "Ideias"
+- Trust line: "A Kintrae usa registos públicos revistos para poderes confirmar
+  onde fica cada comunidade e como participar."
+- Contribution prompt: "Falta alguma coisa ou há algo incorreto?" / "Adicionar
+  ou corrigir comunidade"
+
 ## Media Behavior
 
 Discovery may use organization logos, photos, category marks, or fallback
