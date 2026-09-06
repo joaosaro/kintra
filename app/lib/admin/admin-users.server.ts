@@ -1,5 +1,6 @@
 import { redirect } from "react-router";
 
+import { isAppRole } from "~/lib/auth/user";
 import { localizePath, translate } from "~/lib/i18n";
 
 import {
@@ -77,7 +78,7 @@ export function getAdminUsersFeedback(
 
   if (error === "invalid-role") {
     return {
-      message: translate(locale, "Only member and curator roles can be assigned here."),
+      message: translate(locale, "Choose a valid role before updating the user."),
       tone: "error",
     };
   }
@@ -89,16 +90,16 @@ export function getAdminUsersFeedback(
     };
   }
 
-  if (error === "admin-target") {
+  if (error === "self-delete") {
     return {
-      message: translate(locale, "Admin accounts cannot be edited"),
+      message: translate(locale, "You cannot delete your own account here."),
       tone: "error",
     };
   }
 
-  if (error === "self-delete") {
+  if (error === "self-role") {
     return {
-      message: translate(locale, "You cannot delete your own account here."),
+      message: translate(locale, "You cannot change your own role here."),
       tone: "error",
     };
   }
@@ -205,8 +206,14 @@ export async function handleAdminUsersAction({
     });
   }
 
-  if (nextRole !== "member" && nextRole !== "curator") {
+  if (!isAppRole(nextRole)) {
     return redirect(buildAdminUsersPath(locale, { error: "invalid-role", query, role }), {
+      headers,
+    });
+  }
+
+  if (targetUserId === user.id) {
+    return redirect(buildAdminUsersPath(locale, { error: "self-role", query, role }), {
       headers,
     });
   }
@@ -216,8 +223,8 @@ export async function handleAdminUsersAction({
   } catch (error) {
     console.error("Admin role update failed", error);
     const message = getErrorMessage(error);
-    const errorCode = message.includes("Admin accounts cannot be edited")
-      ? "admin-target"
+    const errorCode = message.includes("Cannot change your own role")
+      ? "self-role"
       : message.includes("Role is already set")
         ? "stale-role"
         : message.includes("not available")

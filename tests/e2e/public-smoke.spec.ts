@@ -27,7 +27,7 @@ test.describe("public localized pages", () => {
 
       await expect(page).toHaveURL(/\/(en|pt)\/about$/);
       await expect(
-        page.getByRole("heading", { name: /About Kintrae|Sobre o Kintrae/ }),
+        page.getByRole("heading", { name: /What is it\?|O que é\?/ }),
       ).toBeVisible();
     },
   );
@@ -36,7 +36,7 @@ test.describe("public localized pages", () => {
     await page.goto("/en/about");
 
     await expect(page).toHaveTitle(/About - Kintrae/);
-    await expect(page.getByRole("heading", { name: "About Kintrae" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "What is it?" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Kintrae home" })).toBeVisible();
   });
 

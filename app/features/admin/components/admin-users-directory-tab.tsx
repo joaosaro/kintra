@@ -35,9 +35,7 @@ export function AdminUsersDirectoryTab({
         <div className={styles.cardTitleGroup}>
           <p className={styles.cardEyebrow}>{t("Directory")}</p>
           <h2 className={styles.cardTitle}>{t("Registered users")}</h2>
-          <p className={styles.cardDescription}>
-            {t("Admin accounts remain visible but cannot be edited here.")}
-          </p>
+          <p className={styles.cardDescription}>{t("Only admins can manage user roles.")}</p>
         </div>
       </header>
 
@@ -117,8 +115,6 @@ export function AdminUsersDirectoryTab({
             </thead>
             <tbody>
               {users.map((user) => {
-                const nextRole = user.role === "member" ? "curator" : "member";
-                const isAdmin = user.role === "admin";
                 const isCurrentUser = user.userId === currentUserId;
 
                 return (
@@ -142,19 +138,35 @@ export function AdminUsersDirectoryTab({
                     </td>
                     <td className={styles.tableCell}>
                       <div className={styles.rowActions}>
-                        {isAdmin ? (
-                          <p className={styles.disabledNote}>{t("Admin accounts cannot be edited")}</p>
+                        {isCurrentUser ? (
+                          <p className={styles.disabledNote}>
+                            {t("You cannot change your own role here.")}
+                          </p>
                         ) : (
                           <Form className={styles.rowForm} method="post">
                             <input name="intent" type="hidden" value="change-role" />
                             <input name="targetUserId" type="hidden" value={user.userId} />
-                            <input name="nextRole" type="hidden" value={nextRole} />
                             <input name="q" type="hidden" value={filters.query} />
                             <input name="role" type="hidden" value={filters.role} />
+                            <label className={styles.compactField}>
+                              <span className={styles.visuallyHidden}>
+                                {t("New role for {{name}}", { name: user.displayName })}
+                              </span>
+                              <select
+                                aria-label={t("New role for {{name}}", { name: user.displayName })}
+                                className={styles.compactSelect}
+                                defaultValue={user.role}
+                                name="nextRole"
+                              >
+                                {appRoles.map((role) => (
+                                  <option key={role} value={role}>
+                                    {t(roleTranslationKey(role))}
+                                  </option>
+                                ))}
+                              </select>
+                            </label>
                             <Button type="submit" variant="secondary">
-                              {nextRole === "curator"
-                                ? t("Promote to curator")
-                                : t("Demote to member")}
+                              {t("Update role")}
                             </Button>
                           </Form>
                         )}

@@ -532,9 +532,6 @@ const pt = {
     "Não foi possível atualizar o pedido de equipa. Tenta novamente.",
   "Could not load team requests. Please try again.":
     "Não foi possível carregar os pedidos de equipa. Tenta novamente.",
-  "Admin accounts cannot be edited": "Contas admin não podem ser editadas",
-  "Admin accounts remain visible but cannot be edited here.":
-    "As contas admin permanecem visíveis mas não podem ser editadas aqui.",
   "Admin role management is unavailable until the admin role management migration is applied.":
     "A gestão de papéis de administração não está disponível até que a migração de gestão de papéis de administração seja aplicada.",
   "All roles": "Todos os papéis",
@@ -566,8 +563,10 @@ const pt = {
   "No role changes yet.": "Ainda não há alterações de papel.",
   "No users match these filters.": "Nenhum utilizador corresponde a estes filtros.",
   "No users matched this search.": "Nenhum utilizador correspondeu a esta pesquisa.",
-  "Only member and curator roles can be assigned here.":
-    "Aqui só podem ser atribuídos os papéis membro e curador.",
+  "Choose a valid role before updating the user.":
+    "Escolhe um papel válido antes de atualizar o utilizador.",
+  "New role for {{name}}": "Novo papel para {{name}}",
+  "Only admins can manage user roles.": "Só admins podem gerir papéis de utilizadores.",
   "Promote to curator": "Promover a curador",
   "Demote to member": "Despromover para membro",
   "Recent role changes": "Alterações recentes de papel",
@@ -590,11 +589,13 @@ const pt = {
     "A eliminação de utilizadores não está disponível até que a chave service role esteja configurada.",
   User: "Utilizador",
   "You cannot delete your own account here.": "Não podes eliminar a tua própria conta aqui.",
+  "You cannot change your own role here.": "Não podes alterar o teu próprio papel aqui.",
   "Under review": "Em revisão",
   "Untitled draft": "Rascunho sem título",
   "Untitled submission": "Contribuição sem título",
   Updated: "Atualizado",
   Update: "Atualizar",
+  "Update role": "Atualizar papel",
   "Update connection": "Atualizar ligação",
   "Update my connection": "Atualizar a minha ligação",
   "URL slug": "Slug do URL",
