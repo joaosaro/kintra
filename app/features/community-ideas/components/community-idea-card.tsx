@@ -1,36 +1,51 @@
 import { useTranslation } from "react-i18next";
 
-import { ButtonLink } from "~/components/ui/button";
-import {
-  getCommunityIdeaParticipationLabel,
-  getCommunityIdeaStatusLabel,
-  getCommunityIdeaTypeLabel,
-} from "~/lib/community-ideas/validation";
+import { Icon } from "~/components/icons";
+import { Button, ButtonLink } from "~/components/ui/button";
 import { useLocale, useLocalizedPath } from "~/lib/i18n-react";
-import { getCategory } from "~/lib/organizations/fixtures";
 
 import { CommunityIdeaCategoryIllustration } from "./community-idea-category-illustration";
 import * as styles from "./community-ideas.css";
 
 import type { CommunityIdeaSummary } from "~/lib/community-ideas/types";
-import type en from "~/locales/en";
 
-type TKey = keyof typeof en;
+type Props = {
+  idea: CommunityIdeaSummary;
+  isSelected?: boolean;
+  onMapSelect?: (slug: string) => void;
+};
 
-export function CommunityIdeaCard({ idea }: { idea: CommunityIdeaSummary }) {
+function getStage(idea: CommunityIdeaSummary) {
+  if (idea.status === "launched" || idea.status === "closed") {
+    return "Completed" as const;
+  }
+
+  if (idea.updateCount > 0 || idea.memberCount >= 5) {
+    return "Active" as const;
+  }
+
+  if (idea.memberCount > 0) {
+    return "Gathering interest" as const;
+  }
+
+  return "New" as const;
+}
+
+export function CommunityIdeaCard({ idea, isSelected = false, onMapSelect }: Props) {
   const { t } = useTranslation();
   const locale = useLocale();
   const localizedPath = useLocalizedPath();
   const location = [idea.neighborhood, idea.city].filter(Boolean).join(", ");
-  const category = getCategory(idea.category);
 
   return (
-    <article className={styles.card}>
+    <article className={[styles.card, isSelected ? styles.cardSelected : ""].join(" ")}>
       <div className={styles.cardTop}>
         <div className={styles.cardMeta}>
-          <span className={styles.pill}>{t(getCommunityIdeaStatusLabel(idea.status) as TKey)}</span>
-          <span>{t(category.label)}</span>
-          <span>{t(getCommunityIdeaTypeLabel(idea.ideaType) as TKey)}</span>
+          <span className={styles.stagePill}>{t(getStage(idea))}</span>
+          <span className={styles.locationMeta}>
+            <Icon name="map-pin" />
+            {location || t("Lisbon Metropolitan Area")}
+          </span>
         </div>
         <CommunityIdeaCategoryIllustration category={idea.category} />
       </div>
@@ -38,19 +53,31 @@ export function CommunityIdeaCard({ idea }: { idea: CommunityIdeaSummary }) {
         <h2>{idea.title}</h2>
         <p>{idea.summary}</p>
       </div>
-      <div className={styles.needs} aria-label={t("What this idea needs")}>
-        {idea.participationNeeds.map((need) => (
-          <span className={styles.pill} key={need}>
-            {t(getCommunityIdeaParticipationLabel(need) as TKey)}
-          </span>
-        ))}
+      <div className={styles.ideaSignals}>
+        <strong>
+          <Icon name="users" />
+          {t(idea.memberCount === 1 ? "{{count}} supporter" : "{{count}} supporters", {
+            count: idea.memberCount,
+          })}
+        </strong>
+        <span>{t("By {{name}}", { name: idea.creatorDisplayName })}</span>
       </div>
       <div className={styles.actions}>
-        <ButtonLink to={localizedPath(`/ideas/${idea.slug}`)}>{t("View idea")}</ButtonLink>
-        <span className={styles.cardMeta}>
-          {t("{{count}} joined", { count: idea.memberCount })}
-          {location ? ` / ${location}` : ""}
-          {" / "}
+        <ButtonLink to={localizedPath("/ideas/" + idea.slug)} variant="primary">
+          {t("Open idea")}
+        </ButtonLink>
+        {onMapSelect ? (
+          <Button
+            leadingIcon={<Icon name="map-pin" />}
+            onClick={() => onMapSelect(idea.slug)}
+            size="sm"
+            type="button"
+            variant="quiet"
+          >
+            {t("Locate")}
+          </Button>
+        ) : null}
+        <span className={styles.updatedMeta}>
           {t("Updated")}{" "}
           {new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(
             new Date(idea.updatedAt),

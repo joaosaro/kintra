@@ -3,7 +3,11 @@ import { style } from "@vanilla-extract/css";
 import { vars } from "~/styles/theme.css";
 import { zIndex } from "~/styles/z-index";
 
-export const filterChipWrap = style({ position: "relative" });
+export const filterChipWrap = style({
+  position: "relative",
+  minWidth: 0,
+  maxWidth: "100%",
+});
 
 export const popoverBackdrop = style({
   position: "fixed",
@@ -29,7 +33,7 @@ export const popover = style({
       position: "fixed",
       top: "auto",
       right: 12,
-      bottom: "calc(84px + env(safe-area-inset-bottom))",
+      bottom: "calc(12px + env(safe-area-inset-bottom))",
       left: 12,
       maxHeight: "min(60svh, 420px)",
       borderRadius: 18,

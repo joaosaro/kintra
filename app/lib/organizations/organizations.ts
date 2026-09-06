@@ -25,6 +25,7 @@ const compatibleSummaryFields = `
   neighborhood,
   city,
   description,
+  updated_at,
   public_position_status,
   religious_affiliation_status,
   location_visibility,
@@ -61,6 +62,7 @@ const legacySummaryFields = `
   neighborhood,
   city,
   description,
+  updated_at,
   latitude,
   longitude,
   logo_object_path
@@ -267,6 +269,7 @@ function mapSummary(row: DatabaseRow): OrganizationSummary {
     neighborhood: String(row.neighborhood ?? ""),
     city: String(row.city ?? ""),
     description: String(row.description ?? ""),
+    updatedAt: row.updated_at ? String(row.updated_at) : undefined,
     location: projection.location,
     isUmbrella: row.is_umbrella === true,
     publicPositionStatus: (row.public_position_status as PublicPositionStatus | null) ?? null,

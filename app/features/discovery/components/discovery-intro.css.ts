@@ -3,15 +3,12 @@ import { globalStyle, keyframes, style } from "@vanilla-extract/css";
 import { vars } from "~/styles/theme.css";
 
 export const intro = style({
-  display: "flex",
-  alignItems: "flex-start",
-  justifyContent: "space-between",
-  gap: 14,
-  padding: "24px 28px 18px",
+  display: "grid",
+  gap: 12,
+  padding: "18px 28px 14px",
   "@media": {
     "screen and (max-width: 620px)": {
-      gap: 10,
-      padding: "18px 16px 14px",
+      padding: "14px 16px 12px",
     },
   },
 });
@@ -19,16 +16,35 @@ export const intro = style({
 globalStyle(`${intro} h1`, {
   margin: 0,
   color: vars.color.ink,
-  fontSize: 24,
+  fontSize: 22,
   lineHeight: 1.18,
   fontWeight: 750,
 });
 
 globalStyle(`${intro} p`, {
-  margin: "8px 0 0",
+  margin: "5px 0 0",
   color: vars.color.muted,
   fontSize: 14,
   lineHeight: 1.45,
+});
+
+export const headingCopy = style({
+  display: "grid",
+  gap: 2,
+});
+
+export const trustLine = style({
+  display: "flex",
+  alignItems: "flex-start",
+  gap: 7,
+});
+
+globalStyle(`${trustLine} svg`, {
+  width: 15,
+  height: 15,
+  flex: "0 0 15px",
+  marginTop: 2,
+  color: vars.color.positive,
 });
 
 const pinPulse = keyframes({

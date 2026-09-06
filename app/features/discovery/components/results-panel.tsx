@@ -2,10 +2,12 @@ import { useTranslation } from "react-i18next";
 
 import { getLocationLabel } from "~/lib/organizations/location-labels";
 
+import { DiscoveryContributionPrompt } from "./discovery-contribution-prompt";
 import { DiscoveryFiltersBar } from "./discovery-filters-bar";
 import { DiscoveryIntro } from "./discovery-intro";
 import { DiscoveryResultsList } from "./discovery-results-list";
 import { DiscoveryResultsMeta } from "./discovery-results-meta";
+import { MobileViewToggle } from "./mobile-view-toggle";
 import * as styles from "./results-panel.css";
 
 import type { ResultsPanelProps } from "./results-panel.types";
@@ -13,8 +15,13 @@ import type { ResultsPanelProps } from "./results-panel.types";
 export function ResultsPanel({
   filterActions,
   filters,
+  isLoading,
+  onMobileViewToggle,
+  onSortChange,
   resultSet,
   selection,
+  sort,
+  view,
   viewer,
 }: ResultsPanelProps) {
   const { t } = useTranslation();
@@ -39,14 +46,25 @@ export function ResultsPanel({
         filterActions={filterActions}
         filters={filters}
         isInitiativeMode={isInitiativeMode}
+        onSortChange={onSortChange}
+        sort={sort}
       />
-      <DiscoveryResultsMeta
-        count={organizations.length}
-        isInitiativeMode={isInitiativeMode}
-        trustLine={trustLine}
-      />
+      <div className={styles.resultsHeader}>
+        <DiscoveryResultsMeta
+          count={organizations.length}
+          isInitiativeMode={isInitiativeMode}
+          trustLine={trustLine}
+        />
+        <div className={styles.resultsActions}>
+          <MobileViewToggle onToggle={onMobileViewToggle} view={view} />
+          <DiscoveryContributionPrompt />
+        </div>
+      </div>
       <DiscoveryResultsList
+        allOrganizationsCount={allOrganizations.length}
+        isLoading={isLoading}
         isInitiativeMode={isInitiativeMode}
+        onClearFilters={filterActions.reset}
         organizations={organizations}
         results={results}
         selection={selection}

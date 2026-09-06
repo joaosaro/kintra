@@ -6,6 +6,7 @@ export type HeaderNavState = {
   adminTeamCurrent: boolean;
   adminUsersCurrent: boolean;
   contributeCurrent: boolean;
+  discoveryCurrent: boolean;
   ideasCurrent: boolean;
   mapCurrent: boolean;
   ownershipReviewCurrent: boolean;

@@ -1,16 +1,22 @@
 import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/icons";
-import { ButtonLink } from "~/components/ui/button";
+import { Button, ButtonLink } from "~/components/ui/button";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
 import * as styles from "./empty-results.css";
 
 type EmptyResultsProps = {
+  hasDirectoryContent: boolean;
   isInitiativeMode: boolean;
+  onClearFilters: () => void;
 };
 
-export function EmptyResults({ isInitiativeMode }: EmptyResultsProps) {
+export function EmptyResults({
+  hasDirectoryContent,
+  isInitiativeMode,
+  onClearFilters,
+}: EmptyResultsProps) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
 
@@ -18,13 +24,21 @@ export function EmptyResults({ isInitiativeMode }: EmptyResultsProps) {
     <div className={styles.empty}>
       <Icon name="search" />
       <p>
-        {isInitiativeMode
-          ? t("No initiatives found for this topic or area yet.")
-          : t("No organizations found here yet.")}
+        {hasDirectoryContent
+          ? t("No results match these filters. Try a broader place or interest.")
+          : isInitiativeMode
+            ? t("No initiatives found for this topic or area yet.")
+            : t("No organizations found here yet.")}
       </p>
-      <ButtonLink to={localizedPath("/submissions/new")} variant="primary">
-        {t("Add your organization")}
-      </ButtonLink>
+      {hasDirectoryContent ? (
+        <Button onClick={onClearFilters} type="button" variant="primary">
+          {t("Clear filters")}
+        </Button>
+      ) : (
+        <ButtonLink to={localizedPath("/submissions/new")} variant="primary">
+          {t("Add a community")}
+        </ButtonLink>
+      )}
     </div>
   );
 }

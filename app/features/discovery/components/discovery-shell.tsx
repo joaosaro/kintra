@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useNavigation } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
 import { composeDiscoveryResults } from "~/lib/discovery/result-composition";
@@ -102,9 +103,11 @@ export function DiscoveryShell({
   savedSlugs: string[];
 }) {
   const hydrated = useHydrated();
+  const navigation = useNavigation();
   const isMobileViewport = useIsMobileViewport();
   const organizations = discovery.organizations;
   const [view, setView] = useState<"list" | "map">("list");
+  const [sort, setSort] = useState<"nearby" | "recent">("nearby");
   const { actions: filterActions, filters } = useDiscoveryFilters(discovery.filters);
   const [focus, setFocus] = useState<DiscoveryMapFocus>(discovery.focus);
   const {
@@ -146,13 +149,28 @@ export function DiscoveryShell({
     umbrellaStructure,
   ]);
 
+  const sorted = useMemo(() => {
+    if (sort === "recent") {
+      return [...filtered].sort((left, right) => {
+        return (right.updatedAt ?? "").localeCompare(left.updatedAt ?? "");
+      });
+    }
+
+    return [...filtered].sort((left, right) => {
+      const leftHasLocation = left.location ? 0 : 1;
+      const rightHasLocation = right.location ? 0 : 1;
+
+      return leftHasLocation - rightHasLocation || left.name.localeCompare(right.name);
+    });
+  }, [filtered, sort]);
+
   const { results } = useMemo(
-    () => composeDiscoveryResults({ locationFilter, organizations: filtered, query }),
-    [filtered, locationFilter, query],
+    () => composeDiscoveryResults({ locationFilter, organizations: sorted, query }),
+    [locationFilter, query, sorted],
   );
   const normalizedQuery = query.trim().toLowerCase();
   const isInitiativeMode = organizationType === "initiative";
-  const visibleFocus = getVisibleFocus(focus, filtered);
+  const visibleFocus = getVisibleFocus(focus, sorted);
   const focusedSlug = visibleFocus.type === "space" ? visibleFocus.slug : null;
   const selected = getSelectedOrganization(organizations, focusedSlug);
   const locationConfig = getLocationConfig(locationFilter);
@@ -188,10 +206,6 @@ export function DiscoveryShell({
       return;
     }
 
-    if (isInitiativeMode) {
-      return;
-    }
-
     setView("map");
   }
 
@@ -214,7 +228,7 @@ export function DiscoveryShell({
   function handleFocus(nextFocus: DiscoveryMapFocus) {
     setFocus(nextFocus);
 
-    if (!isMobileViewport || isInitiativeMode) {
+    if (!isMobileViewport) {
       return;
     }
 
@@ -239,9 +253,11 @@ export function DiscoveryShell({
           <ResultsPanel
             resultSet={{
               allOrganizations: organizations,
-              organizations: filtered,
+              organizations: sorted,
               results,
             }}
+            isLoading={navigation.state !== "idle"}
+            onMobileViewToggle={toggleMobileView}
             filters={filters}
             filterActions={{
               ...filterActions,
@@ -254,24 +270,30 @@ export function DiscoveryShell({
               onSelect: handleSelect,
             }}
             viewer={{ isAuthenticated, savedSlugs }}
+            sort={sort}
+            onSortChange={setSort}
+            view={view}
           />
         </div>
         <div className={getPaneClassName(view === "list")}>
           <DiscoveryMapPane
             autoFitMapToResults={autoFitMapToResults}
             focus={visibleFocus}
-            isInitiativeMode={isInitiativeMode}
             mapCenter={locationConfig.center}
             mapZoom={locationConfig.zoom}
             onCloseSelection={() => setFocus({ type: "none" })}
             onSelect={handleSelect}
-            organizations={filtered}
+            organizations={sorted}
             selectedOrganization={selected}
             shouldMountMap={shouldMountMap}
           />
         </div>
       </div>
-      <MobileViewToggle isInitiativeMode={isInitiativeMode} onToggle={toggleMobileView} view={view} />
+      {view === "map" ? (
+        <div className={styles.mapBackButton}>
+          <MobileViewToggle onToggle={toggleMobileView} view={view} />
+        </div>
+      ) : null}
     </main>
   );
 }

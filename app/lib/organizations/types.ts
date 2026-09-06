@@ -95,6 +95,7 @@ export type OrganizationSummary = {
   neighborhood: string;
   city: string;
   description: string;
+  updatedAt?: string;
   distanceLabel?: string;
   location: { latitude: number; longitude: number } | null;
   isUmbrella: boolean;

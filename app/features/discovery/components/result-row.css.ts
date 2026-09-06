@@ -6,16 +6,16 @@ export const row = style({
   position: "relative",
   display: "grid",
   gridTemplateColumns: "auto minmax(0,1fr) auto",
-  gap: 18,
-  padding: "20px 10px",
+  gap: 16,
+  padding: "16px 10px",
   margin: "0 -10px",
   borderBottom: `1px solid ${vars.color.line}`,
   transition: "background 140ms ease",
   "@media": {
     "screen and (max-width: 620px)": {
-      gridTemplateColumns: "44px minmax(0,1fr) 28px",
+      gridTemplateColumns: "56px minmax(0,1fr) 28px",
       gap: 12,
-      padding: "18px 8px",
+      padding: "15px 8px",
       margin: "0 -8px",
     },
   },
@@ -39,19 +39,19 @@ const rowVisual = {
   position: "relative",
   zIndex: 1,
   display: "grid",
-  width: 56,
-  height: 56,
+  width: 72,
+  height: 72,
   alignSelf: "start",
   placeItems: "center",
   overflow: "hidden",
-  borderRadius: 10,
+  borderRadius: 8,
 } as const;
 
 export const rowLogo = style({
   ...rowVisual,
   border: `1px solid ${vars.color.line}`,
   background: "#fff",
-  "@media": { "screen and (max-width: 620px)": { width: 44, height: 44 } },
+  "@media": { "screen and (max-width: 620px)": { width: 56, height: 56 } },
 });
 
 globalStyle(`${rowLogo} img`, {
@@ -64,7 +64,7 @@ globalStyle(`${rowLogo} img`, {
 
 export const rowFallback = style({
   ...rowVisual,
-  "@media": { "screen and (max-width: 620px)": { width: 44, height: 44 } },
+  "@media": { "screen and (max-width: 620px)": { width: 56, height: 56 } },
 });
 
 globalStyle(`${rowFallback} > span`, {
@@ -104,12 +104,77 @@ export const heading = style({
 
 globalStyle(`${heading} h2`, {
   margin: 0,
-  fontSize: 16,
+  fontSize: 17,
   lineHeight: 1.3,
   fontWeight: 750,
 });
 
 export const category = style({ fontSize: 14, fontWeight: 500 });
+
+export const badges = style({
+  display: "flex",
+  minWidth: 0,
+  alignItems: "center",
+  gap: 8,
+  marginBottom: 5,
+  color: vars.color.muted,
+  fontSize: 11,
+});
+
+export const typeBadge = style({
+  flex: "0 0 auto",
+  padding: "3px 7px",
+  borderRadius: vars.radius.round,
+  background: vars.color.soft,
+  color: vars.color.ink,
+  fontWeight: 750,
+});
+
+export const locationLine = style({
+  display: "flex",
+  minWidth: 0,
+  alignItems: "center",
+  gap: 3,
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+  whiteSpace: "nowrap",
+});
+
+globalStyle(`${locationLine} svg`, { width: 12, height: 12, flex: "0 0 12px" });
+
+export const description = style({
+  display: "-webkit-box",
+  overflow: "hidden",
+  color: vars.color.muted,
+  fontSize: 13,
+  lineHeight: 1.4,
+  WebkitBoxOrient: "vertical",
+  WebkitLineClamp: 2,
+});
+
+export const activitySignal = style({
+  display: "flex",
+  alignItems: "center",
+  gap: 6,
+  color: vars.color.positive,
+  fontSize: 11,
+  fontWeight: 700,
+});
+
+globalStyle(`${activitySignal} > span:first-child`, {
+  width: 6,
+  height: 6,
+  flex: "0 0 6px",
+  borderRadius: "50%",
+  background: vars.color.positive,
+});
+
+globalStyle(`${activitySignal} > span:last-child`, {
+  marginLeft: 3,
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+  whiteSpace: "nowrap",
+});
 
 export const categoryLine = style({
   display: "flex",
@@ -144,7 +209,7 @@ export const rowActions = style({
   alignItems: "center",
   justifyContent: "space-between",
   gap: 14,
-  marginTop: 12,
+  marginTop: 9,
   "@media": {
     "screen and (max-width: 380px)": {
       alignItems: "flex-start",

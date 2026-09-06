@@ -26,7 +26,7 @@ export const portaledPopover = style({
       top: "auto",
       left: 12,
       right: 12,
-      bottom: "calc(84px + env(safe-area-inset-bottom))",
+      bottom: "calc(12px + env(safe-area-inset-bottom))",
       gridTemplateRows: "auto auto minmax(0, 1fr) auto",
     },
   },

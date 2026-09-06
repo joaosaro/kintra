@@ -16,20 +16,12 @@ export function DiscoveryResultsMeta({
   const { t } = useTranslation();
 
   return (
-    <>
+    <div className={styles.meta}>
+      <strong>{t("Results")}</strong>
+      <span>{t(count === 1 ? "{{count}} community" : "{{count}} communities", { count })}</span>
       <p className={styles.trustLine}>
-        {isInitiativeMode ? t("Reviewed initiatives with public participation paths") : trustLine}
+        {isInitiativeMode ? t("Reviewed participation paths") : trustLine}
       </p>
-      <div className={styles.meta}>
-        <strong>
-          {t(count === 1 ? "{{count}} result" : "{{count}} results", {
-            count,
-          })}
-        </strong>
-        <span>
-          {isInitiativeMode ? t("Use topics, area, or filters") : t("Use map, search, or filters")}
-        </span>
-      </div>
-    </>
+    </div>
   );
 }

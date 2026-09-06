@@ -1,12 +1,319 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 
 import { vars } from "~/styles/theme.css";
+import { zIndex } from "~/styles/z-index";
 
-export const page = style({ minHeight: "100vh", background: vars.color.paper });
+export const page = style({
+  minHeight: "100svh",
+  background: vars.color.paper,
+});
+export const discoveryPage = style({
+  height: "100svh",
+  display: "flex",
+  flexDirection: "column",
+  overflow: "hidden",
+  background: vars.color.paper,
+  "@media": {
+    "screen and (max-width: 900px)": {
+      height: "auto",
+      minHeight: "100svh",
+      overflow: "visible",
+    },
+  },
+});
+export const discoveryShell = style({
+  minHeight: 0,
+  flex: 1,
+  display: "grid",
+  gridTemplateColumns: "minmax(430px, 44vw) minmax(0, 1fr)",
+  overflow: "hidden",
+  "@media": {
+    "screen and (max-width: 900px)": {
+      display: "block",
+      overflow: "visible",
+    },
+  },
+});
+export const resultsPane = style({
+  minWidth: 0,
+  height: "100%",
+  overflowY: "auto",
+  borderRight: "1px solid " + vars.color.line,
+  background: "rgba(255,253,250,.96)",
+  "@media": {
+    "screen and (max-width: 900px)": {
+      height: "auto",
+      overflow: "visible",
+    },
+  },
+});
+export const discoveryTop = style({
+  display: "grid",
+  gap: 12,
+  padding: "18px 28px 14px",
+  borderBottom: "1px solid " + vars.color.line,
+  "@media": {
+    "screen and (max-width: 620px)": {
+      gap: 10,
+      padding: "14px 16px 12px",
+    },
+  },
+});
+export const compactHeader = style({ display: "grid", gap: 4 });
+globalStyle(`${compactHeader} h1`, {
+  margin: 0,
+  color: vars.color.ink,
+  fontSize: 22,
+  lineHeight: 1.18,
+  fontWeight: 750,
+});
+globalStyle(`${compactHeader} p`, {
+  margin: 0,
+  color: vars.color.muted,
+  fontSize: 13,
+  lineHeight: 1.4,
+});
+export const searchField = style({
+  position: "relative",
+  display: "block",
+});
+globalStyle(`${searchField} > svg`, {
+  position: "absolute",
+  top: 14,
+  left: 14,
+  width: 18,
+  height: 18,
+  color: vars.color.muted,
+});
+globalStyle(`${searchField} input`, {
+  width: "100%",
+  minHeight: 46,
+  boxSizing: "border-box",
+  padding: "0 14px 0 42px",
+  border: "1px solid " + vars.color.lineStrong,
+  borderRadius: vars.radius.control,
+  background: vars.color.white,
+  color: vars.color.ink,
+  font: "inherit",
+});
+export const discoveryRefinements = style({
+  display: "flex",
+  minWidth: 0,
+  flexWrap: "wrap",
+  alignItems: "center",
+  gap: 8,
+});
+export const refinementSortControls = style({
+  display: "flex",
+  flexShrink: 0,
+  gap: 6,
+  marginLeft: "auto",
+});
+export const resultsHeader = style({
+  minHeight: 58,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: 12,
+  padding: "8px 28px",
+  borderBottom: "1px solid " + vars.color.line,
+  "@media": {
+    "screen and (max-width: 620px)": {
+      display: "grid",
+      padding: "8px 16px",
+    },
+  },
+});
+export const resultsHeaderActions = style({
+  display: "flex",
+  alignItems: "center",
+  gap: 4,
+  "@media": {
+    "screen and (max-width: 620px)": {
+      width: "100%",
+      justifyContent: "space-between",
+    },
+  },
+});
+export const mobileInlineToggle = style({
+  display: "none !important",
+  "@media": {
+    "screen and (max-width: 900px)": {
+      display: "inline-flex !important",
+    },
+  },
+});
+globalStyle(`${resultsHeader} > div`, {
+  display: "flex",
+  alignItems: "baseline",
+  gap: 8,
+});
+globalStyle(`${resultsHeader} span`, {
+  color: vars.color.muted,
+  fontSize: 12,
+});
+export const ideaList = style({
+  display: "grid",
+  gap: 0,
+  padding: "0 28px 84px",
+  "@media": {
+    "screen and (max-width: 620px)": {
+      padding: "0 16px 96px",
+    },
+  },
+});
+export const ideaMapPaneWrap = style({ minWidth: 0, minHeight: 0 });
+export const mapPane = style({ position: "relative", width: "100%", height: "100%" });
+export const ideaMapSelection = style({
+  position: "absolute",
+  right: 18,
+  bottom: 28,
+  left: 18,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: 18,
+  maxWidth: 520,
+  boxSizing: "border-box",
+  padding: 14,
+  border: "1px solid " + vars.color.lineStrong,
+  borderRadius: 10,
+  background: "rgba(255,253,250,.96)",
+  boxShadow: vars.shadow.floating,
+});
+globalStyle(`${ideaMapSelection} > div`, { display: "grid", gap: 3, minWidth: 0 });
+globalStyle(`${ideaMapSelection} span`, {
+  color: vars.color.positive,
+  fontSize: 11,
+  fontWeight: 750,
+  textTransform: "uppercase",
+});
+globalStyle(`${ideaMapSelection} strong`, {
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+  whiteSpace: "nowrap",
+});
+export const mobileHidden = style({
+  "@media": {
+    "screen and (max-width: 900px)": {
+      display: "none",
+    },
+  },
+});
+export const mapBackButton = style({
+  display: "none",
+  "@media": {
+    "screen and (max-width: 900px)": {
+      position: "fixed",
+      top: 84,
+      left: 14,
+      zIndex: zIndex.fab,
+      display: "block",
+    },
+  },
+});
+export const filterLayer = style({
+  position: "fixed",
+  inset: 0,
+  zIndex: zIndex.drawer,
+});
+export const filterBackdrop = style({
+  position: "absolute",
+  inset: 0,
+  width: "100%",
+  border: 0,
+  background: "rgba(17,24,39,.35)",
+});
+export const filterSheet = style({
+  position: "absolute",
+  top: 112,
+  left: "50%",
+  width: "min(560px, calc(100vw - 32px))",
+  display: "grid",
+  gap: 16,
+  boxSizing: "border-box",
+  padding: 20,
+  transform: "translateX(-50%)",
+  border: "1px solid " + vars.color.lineStrong,
+  borderRadius: 12,
+  background: vars.color.white,
+  boxShadow: vars.shadow.floating,
+  "@media": {
+    "screen and (max-width: 620px)": {
+      top: "auto",
+      right: 0,
+      bottom: 0,
+      left: 0,
+      width: "100%",
+      maxHeight: "82svh",
+      overflowY: "auto",
+      padding: "20px 18px calc(20px + env(safe-area-inset-bottom))",
+      transform: "none",
+      borderRadius: "18px 18px 0 0",
+    },
+  },
+});
+export const filterSheetHeader = style({
+  display: "flex",
+  alignItems: "flex-start",
+  justifyContent: "space-between",
+  gap: 16,
+  paddingBottom: 14,
+  borderBottom: "1px solid " + vars.color.line,
+});
+globalStyle(`${filterSheetHeader} p`, {
+  margin: "4px 0 0",
+  color: vars.color.muted,
+  fontSize: 13,
+});
+export const filterField = style({ display: "grid", gap: 7, fontSize: 13, fontWeight: 750 });
+globalStyle(`${filterField} select`, {
+  width: "100%",
+  minHeight: 44,
+  padding: "0 12px",
+  border: "1px solid " + vars.color.lineStrong,
+  borderRadius: vars.radius.control,
+  background: vars.color.white,
+  color: vars.color.ink,
+  font: "inherit",
+});
+export const filterSheetActions = style({
+  display: "flex",
+  justifyContent: "space-between",
+  gap: 12,
+  paddingTop: 6,
+});
+export const visuallyHidden = style({
+  position: "absolute",
+  width: 1,
+  height: 1,
+  padding: 0,
+  margin: -1,
+  overflow: "hidden",
+  clip: "rect(0, 0, 0, 0)",
+  whiteSpace: "nowrap",
+  border: 0,
+});
+export const loadingList = style({
+  display: "grid",
+  gap: 10,
+  padding: 18,
+  color: vars.color.muted,
+  fontSize: 13,
+});
+globalStyle(`${loadingList} > span`, {
+  display: "block",
+  height: 110,
+  borderRadius: vars.radius.control,
+  background: vars.color.soft,
+});
 export const main = style({
   width: "min(100% - 36px, 1120px)",
   margin: "0 auto",
   padding: "clamp(42px,7vw,82px) 0 88px",
+});
+export const journeyNav = style({
+  marginBottom: 26,
 });
 export const header = style({
   display: "flex",
@@ -169,61 +476,54 @@ export const grid = style({
 });
 export const card = style({
   display: "grid",
-  alignContent: "space-between",
-  gap: 18,
-  minHeight: 310,
-  padding: 18,
-  border: `1px solid ${vars.color.lineStrong}`,
-  borderRadius: 8,
-  background: `linear-gradient(180deg, ${vars.color.white} 0%, ${vars.color.paper} 100%)`,
-  boxShadow: "0 18px 42px rgba(17, 24, 39, 0.08)",
+  gridTemplateColumns: "minmax(0, 1fr) 84px",
+  gap: 10,
+  minHeight: 0,
+  padding: "16px 8px",
+  borderBottom: `1px solid ${vars.color.line}`,
+  background: vars.color.paper,
   overflow: "hidden",
 });
+export const cardSelected = style({
+  background: vars.color.positiveSoft,
+  boxShadow: "inset 3px 0 0 " + vars.color.positive,
+});
 export const cardTop = style({
-  display: "grid",
-  gridTemplateColumns: "minmax(0, 1fr) 138px",
-  gap: 16,
-  alignItems: "start",
-  minHeight: 124,
-  "@media": {
-    "screen and (max-width: 520px)": {
-      gridTemplateColumns: "1fr",
-    },
-  },
+  display: "contents",
 });
 export const cardMeta = style({
   display: "flex",
   flexWrap: "wrap",
   alignItems: "center",
   gap: 8,
+  gridColumn: 1,
   color: vars.color.muted,
-  fontSize: 13,
+  fontSize: 11,
 });
 export const categoryIllustration = style({
   position: "relative",
-  width: 138,
-  height: 116,
+  gridColumn: 2,
+  gridRow: "1 / span 3",
+  width: 78,
+  height: 78,
+  alignSelf: "start",
   justifySelf: "end",
   color: "var(--idea-category-fg)",
   "@media": {
     "screen and (max-width: 520px)": {
-      justifySelf: "start",
+      justifySelf: "end",
     },
   },
 });
 export const categoryIllustrationHalo = style({
   position: "absolute",
-  inset: "8px 0 0 24px",
+  inset: 0,
   borderRadius: 8,
   background:
     "linear-gradient(135deg, color-mix(in srgb, var(--idea-category-bg) 85%, white), rgba(255, 255, 255, 0.72))",
 });
 export const categoryIllustrationPanel = style({
-  position: "absolute",
-  right: 10,
-  bottom: 6,
-  width: 104,
-  height: 74,
+  display: "none",
   border: "1px solid color-mix(in srgb, var(--idea-category-fg) 30%, transparent)",
   borderRadius: 8,
   background: "rgba(255, 255, 255, 0.74)",
@@ -256,15 +556,14 @@ globalStyle(`${categoryIllustrationPanel} i:nth-child(3)`, {
 });
 export const categoryIllustrationMark = style({
   position: "absolute",
-  left: 2,
-  top: 4,
+  inset: 8,
   display: "grid",
-  width: 74,
-  height: 74,
+  width: "auto",
+  height: "auto",
   placeItems: "center",
   borderRadius: 8,
   background: vars.color.white,
-  boxShadow: "0 16px 30px rgba(17, 24, 39, 0.14)",
+  boxShadow: "0 8px 20px rgba(17, 24, 39, 0.10)",
 });
 globalStyle(`${categoryIllustrationMark} > span`, {
   width: 54,
@@ -285,15 +584,74 @@ export const pill = style({
   fontSize: 13,
   fontWeight: 750,
 });
-globalStyle(`${card} h2`, { margin: 0, fontSize: 24, lineHeight: 1.15 });
-globalStyle(`${card} p`, { margin: 0, color: vars.color.muted, lineHeight: 1.55 });
+globalStyle(`${card} > div:nth-child(2)`, { gridColumn: 1 });
+globalStyle(`${card} h2`, { margin: 0, fontSize: 18, lineHeight: 1.2 });
+globalStyle(`${card} p`, {
+  display: "-webkit-box",
+  margin: "5px 0 0",
+  overflow: "hidden",
+  color: vars.color.muted,
+  fontSize: 13,
+  lineHeight: 1.45,
+  WebkitBoxOrient: "vertical",
+  WebkitLineClamp: 2,
+});
 export const needs = style({ display: "flex", flexWrap: "wrap", gap: 8 });
-export const actions = style({ display: "flex", flexWrap: "wrap", gap: 10 });
+export const stagePill = style([
+  pill,
+  {
+    minHeight: 24,
+    padding: "0 8px",
+    fontSize: 11,
+  },
+]);
+export const locationMeta = style({
+  display: "inline-flex",
+  minWidth: 0,
+  alignItems: "center",
+  gap: 4,
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+  whiteSpace: "nowrap",
+});
+globalStyle(`${locationMeta} svg`, { width: 12, height: 12, flex: "0 0 12px" });
+export const ideaSignals = style({
+  gridColumn: 1,
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  gap: 8,
+  color: vars.color.muted,
+  fontSize: 12,
+});
+globalStyle(`${ideaSignals} strong`, {
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 5,
+  color: vars.color.positive,
+});
+globalStyle(`${ideaSignals} svg`, { width: 14, height: 14 });
+export const actions = style({
+  gridColumn: "1 / -1",
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  gap: 8,
+});
+export const updatedMeta = style({
+  marginLeft: "auto",
+  color: vars.color.muted,
+  fontSize: 11,
+});
 export const empty = style({
-  padding: "48px 0",
+  display: "grid",
+  justifyItems: "start",
+  gap: 10,
+  padding: "48px 28px",
   maxWidth: 560,
 });
-globalStyle(`${empty} h2`, { margin: "0 0 10px", fontSize: 28 });
+globalStyle(`${empty} > svg`, { width: 28, height: 28, color: vars.color.positive });
+globalStyle(`${empty} h2`, { margin: 0, fontSize: 24 });
 globalStyle(`${empty} p`, { margin: 0, color: vars.color.muted, lineHeight: 1.6 });
 export const form = style({
   display: "grid",

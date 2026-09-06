@@ -28,6 +28,7 @@ type DiscoveryFilterAction =
   | { type: "setPublicPositionStatus"; value: DiscoveryPublicPositionFilter }
   | { type: "setReligiousAffiliationStatus"; value: DiscoveryReligiousAffiliationFilter }
   | { type: "setLocationFilter"; value: LocationFilter }
+  | { type: "reset"; value: DiscoveryFilters }
   | { type: "restoreLocationFilter"; value: LocationFilter };
 
 function discoveryFiltersReducer(
@@ -35,6 +36,8 @@ function discoveryFiltersReducer(
   action: DiscoveryFilterAction,
 ): DiscoveryFilters {
   switch (action.type) {
+    case "reset":
+      return action.value;
     case "setQuery":
       return { ...filters, query: action.value };
     case "setCategory":
@@ -64,7 +67,7 @@ function discoveryFiltersReducer(
         category: "all",
         locationFilter: action.value,
         organizationLegalForm: "all",
-        organizationType: "space",
+        organizationType: "all",
         publicPositionStatus: "all",
         query: "",
         religiousAffiliationStatus: "all",
@@ -105,8 +108,7 @@ export function useDiscoveryFilters(initialFilters: DiscoveryFilters) {
   const actions = useMemo(
     () => ({
       setCategory: (value: CategoryKey | "all") => dispatch({ type: "setCategory", value }),
-      setLocationFilter: (value: LocationFilter) =>
-        dispatch({ type: "setLocationFilter", value }),
+      setLocationFilter: (value: LocationFilter) => dispatch({ type: "setLocationFilter", value }),
       setOrganizationLegalForm: (value: DiscoveryOrganizationLegalFormFilter) =>
         dispatch({ type: "setOrganizationLegalForm", value }),
       setOrganizationType: (value: OrganizationType | "all") =>
@@ -116,10 +118,11 @@ export function useDiscoveryFilters(initialFilters: DiscoveryFilters) {
       setQuery: (value: string) => dispatch({ type: "setQuery", value }),
       setReligiousAffiliationStatus: (value: DiscoveryReligiousAffiliationFilter) =>
         dispatch({ type: "setReligiousAffiliationStatus", value }),
+      reset: () => dispatch({ type: "reset", value: initialFilters }),
       setUmbrellaStructure: (value: UmbrellaStructureFilter) =>
         dispatch({ type: "setUmbrellaStructure", value }),
     }),
-    [],
+    [initialFilters],
   );
 
   return { actions, filters };

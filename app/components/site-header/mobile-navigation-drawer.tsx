@@ -9,7 +9,12 @@ import { useLocalizedPath } from "~/lib/i18n-react";
 import { LanguageSwitcher } from "./language-switcher";
 import * as styles from "./site-header.css";
 
-import type { HeaderNavState, HeaderPaths, HeaderPendingCounts, HeaderUser } from "./site-header.types";
+import type {
+  HeaderNavState,
+  HeaderPaths,
+  HeaderPendingCounts,
+  HeaderUser,
+} from "./site-header.types";
 
 type MobileNavigationDrawerProps = {
   counts: HeaderPendingCounts;
@@ -85,14 +90,16 @@ export function MobileNavigationDrawer({
             <Icon className={styles.icon} name="bookmark" />
             {t("Saved")}
           </Link>
-          <ButtonLink
-            fullWidth
-            to={paths.submissionPath}
-            variant={navState.contributeCurrent ? "primary" : "secondary"}
-            onClick={onClose}
-          >
-            {t("Add a community")}
-          </ButtonLink>
+          {!navState.discoveryCurrent ? (
+            <ButtonLink
+              fullWidth
+              to={navState.ideasCurrent ? localizedPath("/ideas/new") : paths.submissionPath}
+              variant={navState.contributeCurrent ? "primary" : "secondary"}
+              onClick={onClose}
+            >
+              {navState.ideasCurrent ? t("Start an idea") : t("Add a community")}
+            </ButtonLink>
+          ) : null}
         </nav>
 
         <div className={styles.mobileAccount}>
@@ -142,8 +149,11 @@ export function MobileNavigationDrawer({
                     onClick={onClose}
                   >
                     {t("Team requests")}
-                    {counts.pendingTeamJoinRequestCount && counts.pendingTeamJoinRequestCount > 0 ? (
-                      <span className={styles.reviewPill}>{counts.pendingTeamJoinRequestCount}</span>
+                    {counts.pendingTeamJoinRequestCount &&
+                    counts.pendingTeamJoinRequestCount > 0 ? (
+                      <span className={styles.reviewPill}>
+                        {counts.pendingTeamJoinRequestCount}
+                      </span>
                     ) : null}
                   </Link>
                   <Link

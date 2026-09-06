@@ -99,6 +99,7 @@ function mapIdeaSummary(row: DatabaseRow): CommunityIdeaSummary {
     category: getCategory(row.category),
     city: String(row.city ?? ""),
     createdAt: String(row.created_at),
+    creatorDisplayName: String(row.creator_display_name ?? "Kintrae Community"),
     ideaType: getIdeaType(row.idea_type),
     id: String(row.id),
     memberCount: Number(row.member_count ?? 0),
