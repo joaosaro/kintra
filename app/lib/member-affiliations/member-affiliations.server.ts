@@ -255,17 +255,23 @@ export async function removeMemberAffiliation(
 export async function listMemberAffiliations(
   supabase: SupabaseClient,
   userId: string,
+  options: { includePrivate?: boolean } = {},
 ): Promise<MemberAffiliatedOrganization[]> {
-  const [spacesResult, initiativesResult] = await Promise.all([
-    supabase
-      .from("spaces_member_affiliations")
-      .select("created_at, updated_at, relationship, visibility, space_id")
-      .eq("user_id", userId),
-    supabase
-      .from("initiatives_member_affiliations")
-      .select("created_at, updated_at, relationship, visibility, initiative_id")
-      .eq("user_id", userId),
-  ]);
+  let spacesQuery = supabase
+    .from("spaces_member_affiliations")
+    .select("created_at, updated_at, relationship, visibility, space_id")
+    .eq("user_id", userId);
+  let initiativesQuery = supabase
+    .from("initiatives_member_affiliations")
+    .select("created_at, updated_at, relationship, visibility, initiative_id")
+    .eq("user_id", userId);
+
+  if (options.includePrivate === false) {
+    spacesQuery = spacesQuery.eq("visibility", "organization_page");
+    initiativesQuery = initiativesQuery.eq("visibility", "organization_page");
+  }
+
+  const [spacesResult, initiativesResult] = await Promise.all([spacesQuery, initiativesQuery]);
 
   if (spacesResult.error && !isUnavailableAffiliationsTableError(spacesResult.error)) {
     throw new Error("Unable to load member affiliations.");

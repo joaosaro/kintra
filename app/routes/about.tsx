@@ -1,6 +1,7 @@
 import { AboutPage } from "~/features/about/components/about-page";
 import { requireUser } from "~/lib/auth/require-user.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
+import { listPublicTeamMemberConnections } from "~/lib/team/current-team.server";
 import {
   createTeamJoinRequest,
   getTeamJoinFeedback,
@@ -10,6 +11,8 @@ import {
 import type { Route } from "./+types/about";
 
 type AboutTab = "what-is-it" | "join" | "faqs" | "manifesto";
+
+const currentTeamMemberId = "fa857b2c-6e83-4388-96c7-b50f524ec169";
 
 function parseAboutTab(value: string | null): AboutTab {
   return value === "join" || value === "faqs" || value === "manifesto" ? value : "what-is-it";
@@ -27,7 +30,7 @@ export function meta({ loaderData }: Route.MetaArgs) {
   ];
 }
 
-export function loader({ params, request }: Route.LoaderArgs) {
+export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
   const searchParams = new URL(request.url).searchParams;
   const tab = searchParams.get("tab");
@@ -36,6 +39,7 @@ export function loader({ params, request }: Route.LoaderArgs) {
     feedback: getTeamJoinFeedback(locale, searchParams),
     locale,
     tab: parseAboutTab(tab),
+    teamConnections: await listPublicTeamMemberConnections(currentTeamMemberId),
   };
 }
 
@@ -60,5 +64,11 @@ export async function action({ params, request }: Route.ActionArgs) {
 }
 
 export default function About({ loaderData }: Route.ComponentProps) {
-  return <AboutPage feedback={loaderData.feedback} tab={loaderData.tab} />;
+  return (
+    <AboutPage
+      feedback={loaderData.feedback}
+      tab={loaderData.tab}
+      teamConnections={loaderData.teamConnections}
+    />
+  );
 }

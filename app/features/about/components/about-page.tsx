@@ -5,17 +5,21 @@ import { Alert } from "~/components/ui/alert";
 import { Tabs } from "~/components/ui/tabs";
 
 import * as styles from "./about-page.css";
+import { CurrentTeamSection } from "./current-team-section";
 import { FaqsTab } from "./faqs-tab";
 import { JoinTeamTab } from "./join-team-tab";
 import { ManifestoTab } from "./manifesto-tab";
 import { WhatIsItTab } from "./what-is-it-tab";
 
+import type { TeamConnection } from "~/lib/team/current-team.server";
+
 type AboutPageProps = {
   feedback: { tone: "error" | "success"; message: string } | null;
   tab: "what-is-it" | "join" | "faqs" | "manifesto";
+  teamConnections: TeamConnection[];
 };
 
-export function AboutPage({ feedback, tab }: AboutPageProps) {
+export function AboutPage({ feedback, tab, teamConnections }: AboutPageProps) {
   const { t } = useTranslation();
 
   return (
@@ -43,6 +47,7 @@ export function AboutPage({ feedback, tab }: AboutPageProps) {
             { id: "manifesto", label: t("Manifesto"), content: <ManifestoTab /> },
           ]}
         />
+        <CurrentTeamSection connections={teamConnections} />
       </main>
     </div>
   );

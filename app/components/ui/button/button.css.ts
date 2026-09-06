@@ -6,6 +6,7 @@ export const button = style({
   display: "inline-flex",
   width: "max-content",
   maxWidth: "100%",
+  flexShrink: 0,
   alignItems: "center",
   justifyContent: "center",
   gap: vars.space.sm,
