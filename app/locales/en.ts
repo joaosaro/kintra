@@ -582,6 +582,8 @@ const en = {
   "User deleted successfully.": "User deleted successfully.",
   "User deletion is unavailable until the service role key is configured.":
     "User deletion is unavailable until the service role key is configured.",
+  "User deletion is unavailable until the Supabase service role or secret key is configured.":
+    "User deletion is unavailable until the Supabase service role or secret key is configured.",
   User: "User",
   "You cannot delete your own account here.": "You cannot delete your own account here.",
   "You cannot change your own role here.": "You cannot change your own role here.",
