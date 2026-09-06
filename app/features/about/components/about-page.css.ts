@@ -569,3 +569,226 @@ export const notice = style({
   lineHeight: 1.6,
   fontStyle: "italic",
 });
+
+export const teamSection = style({
+  display: "grid",
+  gap: 18,
+  marginTop: "clamp(56px, 8vw, 86px)",
+  paddingTop: "clamp(28px, 5vw, 44px)",
+  borderTop: `1px solid ${vars.color.line}`,
+});
+
+export const teamIntro = style({
+  display: "grid",
+  gap: 12,
+  maxWidth: 680,
+});
+
+export const teamCard = style({
+  display: "grid",
+  gridTemplateColumns: "128px minmax(0, 1fr)",
+  gap: 22,
+  alignItems: "start",
+  padding: "clamp(20px, 4vw, 28px)",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: "rgba(255, 255, 255, 0.74)",
+  boxShadow: "0 16px 34px rgba(17, 24, 39, 0.07)",
+  "@media": {
+    "(max-width: 560px)": {
+      gridTemplateColumns: "1fr",
+    },
+  },
+});
+
+export const teamPhoto = style({
+  display: "block",
+  width: 128,
+  height: 128,
+  borderRadius: 8,
+  border: `1px solid ${vars.color.lineStrong}`,
+  objectFit: "cover",
+  objectPosition: "50% 32%",
+  boxShadow: "0 12px 28px rgba(17, 24, 39, 0.14)",
+});
+
+export const teamBio = style({
+  display: "grid",
+  gap: 14,
+  minWidth: 0,
+});
+
+export const teamName = style({
+  margin: 0,
+  color: vars.color.ink,
+  fontSize: "clamp(24px, 3vw, 30px)",
+  fontWeight: 650,
+  letterSpacing: 0,
+  lineHeight: 1.1,
+});
+
+export const teamRole = style({
+  margin: "6px 0 0",
+  color: vars.color.info,
+  fontSize: 14,
+  fontWeight: vars.font.strong,
+  lineHeight: 1.35,
+});
+
+export const teamDescription = style({
+  margin: 0,
+  maxWidth: 660,
+  color: vars.color.ink,
+  fontSize: 16,
+  lineHeight: 1.7,
+});
+
+export const teamMetaList = style({
+  display: "flex",
+  flexWrap: "wrap",
+  gap: 8,
+  margin: 0,
+  padding: 0,
+  listStyle: "none",
+});
+
+globalStyle(`${teamMetaList} li`, {
+  padding: "7px 10px",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: vars.radius.control,
+  background: "rgba(252, 251, 247, 0.86)",
+  color: vars.color.muted,
+  fontSize: 13,
+  fontWeight: vars.font.strong,
+  lineHeight: 1,
+});
+
+export const teamConnections = style({
+  display: "grid",
+  gap: 10,
+  marginTop: 4,
+});
+
+globalStyle(`${teamConnections} h4`, {
+  margin: 0,
+  color: vars.color.ink,
+  fontSize: 15,
+  fontWeight: 750,
+  lineHeight: 1.2,
+});
+
+globalStyle(`${teamConnections} p`, {
+  margin: 0,
+  color: vars.color.muted,
+  fontSize: 14,
+  lineHeight: 1.55,
+});
+
+export const teamConnectionGroups = style({
+  display: "grid",
+  gap: 12,
+});
+
+export const teamConnectionGroup = style({
+  position: "relative",
+  display: "flex",
+  flexWrap: "wrap",
+  gap: 8,
+  alignItems: "center",
+});
+
+export const teamConnectionType = style({
+  padding: "6px 9px",
+  borderRadius: vars.radius.control,
+  background: "rgba(45, 111, 130, 0.09)",
+  color: vars.color.info,
+  fontSize: 12,
+  fontWeight: 750,
+  lineHeight: 1,
+});
+
+globalStyle(`${teamConnectionGroup} ul`, {
+  display: "flex",
+  flexWrap: "wrap",
+  gap: 8,
+  margin: 0,
+  padding: 0,
+  listStyle: "none",
+});
+
+globalStyle(`${teamConnectionGroup} li`, {
+  display: "flex",
+  alignItems: "center",
+  gap: 8,
+});
+
+globalStyle(`${teamConnectionGroup} li + li::before`, {
+  content: "",
+  display: "block",
+  width: 4,
+  height: 4,
+  borderRadius: vars.radius.round,
+  background: vars.color.lineStrong,
+});
+
+globalStyle(`${teamConnectionGroup} a`, {
+  color: vars.color.ink,
+  fontSize: 14,
+  fontWeight: 650,
+  lineHeight: 1.35,
+  textDecorationColor: "rgba(17, 24, 39, 0.28)",
+  textUnderlineOffset: 3,
+});
+
+export const teamConnectionsPopover = style({
+  position: "relative",
+});
+
+globalStyle(`${teamConnectionsPopover} summary`, {
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  minWidth: 34,
+  height: 28,
+  padding: "0 9px",
+  border: `1px solid ${vars.color.lineStrong}`,
+  borderRadius: vars.radius.control,
+  background: vars.color.white,
+  color: vars.color.ink,
+  cursor: "pointer",
+  fontSize: 13,
+  fontWeight: 750,
+  lineHeight: 1,
+  listStyle: "none",
+});
+
+globalStyle(`${teamConnectionsPopover} summary::-webkit-details-marker`, {
+  display: "none",
+});
+
+globalStyle(`${teamConnectionsPopover} div`, {
+  position: "absolute",
+  right: 0,
+  top: "calc(100% + 8px)",
+  zIndex: 4,
+  width: "min(260px, calc(100vw - 48px))",
+  padding: 12,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: vars.color.white,
+  boxShadow: vars.shadow.floating,
+});
+
+globalStyle(`${teamConnectionsPopover} div ul`, {
+  display: "grid",
+  gap: 10,
+});
+
+globalStyle(`${teamConnectionsPopover} div li + li`, {
+  paddingTop: 10,
+  borderTop: `1px solid ${vars.color.line}`,
+});
+
+globalStyle(`${teamConnectionsPopover} div li + li::before`, {
+  display: "none",
+});
