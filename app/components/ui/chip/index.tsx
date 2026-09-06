@@ -1,4 +1,4 @@
-import { IconButton } from "~/components/ui/button";
+import { Icon } from "~/components/icons";
 
 import * as styles from "./chip.css";
 
@@ -19,9 +19,14 @@ export function Chip({
     <span {...props} className={[styles.chip, className ?? ""].filter(Boolean).join(" ")}>
       {children}
       {onRemove ? (
-        <IconButton aria-label={removeLabel ?? "Remove"} onClick={onRemove} size="sm" type="button">
-          ×
-        </IconButton>
+        <button
+          aria-label={removeLabel ?? "Remove"}
+          className={styles.removeButton}
+          onClick={onRemove}
+          type="button"
+        >
+          <Icon name="x" />
+        </button>
       ) : null}
     </span>
   );
