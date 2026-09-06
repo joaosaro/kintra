@@ -31,7 +31,7 @@ export function JoinTeamTab() {
           </article>
         ))}
       </div>
-      <div className={styles.joinActions}>
+      <div className={styles.joinActions} id="join-team-form">
         <div className={styles.joinCard}>
           <h3>{t("Ask an admin to contact you")}</h3>
           <p>
@@ -55,7 +55,11 @@ export function JoinTeamTab() {
             </fieldset>
             <label className={styles.messageField}>
               <span>{t("Optional note")}</span>
-              <textarea name="message" placeholder={t("Share what you would like to help with.")} rows={4} />
+              <textarea
+                name="message"
+                placeholder={t("Share what you would like to help with.")}
+                rows={4}
+              />
             </label>
             <Button type="submit" variant="primary">
               {t("I want to collaborate")}

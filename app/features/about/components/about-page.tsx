@@ -7,6 +7,7 @@ import { Tabs } from "~/components/ui/tabs";
 import * as styles from "./about-page.css";
 import { CurrentTeamSection } from "./current-team-section";
 import { FaqsTab } from "./faqs-tab";
+import { JoinTeamBanner } from "./join-team-banner";
 import { JoinTeamTab } from "./join-team-tab";
 import { ManifestoTab } from "./manifesto-tab";
 import { WhatIsItTab } from "./what-is-it-tab";
@@ -48,6 +49,7 @@ export function AboutPage({ feedback, tab, teamConnections }: AboutPageProps) {
           ]}
         />
         <CurrentTeamSection connections={teamConnections} />
+        <JoinTeamBanner />
       </main>
     </div>
   );
