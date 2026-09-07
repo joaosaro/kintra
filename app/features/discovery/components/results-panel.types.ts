@@ -16,6 +16,7 @@ export type ResultsPanelProps = {
   filterActions: DiscoveryFilterActions;
   isLoading: boolean;
   onMobileViewToggle: () => void;
+  onOpenGuide?: () => void;
   onSortChange: (sort: "nearby" | "recent") => void;
   sort: "nearby" | "recent";
   view: "list" | "map";

@@ -17,6 +17,7 @@ export function ResultsPanel({
   filters,
   isLoading,
   onMobileViewToggle,
+  onOpenGuide,
   onSortChange,
   resultSet,
   selection,
@@ -40,7 +41,11 @@ export function ResultsPanel({
 
   return (
     <aside className={styles.panel} aria-label={t("Organization results")}>
-      <DiscoveryIntro isInitiativeMode={isInitiativeMode} spacesHeading={spacesHeading} />
+      <DiscoveryIntro
+        isInitiativeMode={isInitiativeMode}
+        onOpenGuide={onOpenGuide}
+        spacesHeading={spacesHeading}
+      />
       <DiscoveryFiltersBar
         allOrganizations={allOrganizations}
         filterActions={filterActions}

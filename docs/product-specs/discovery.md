@@ -97,6 +97,26 @@ new, gathering interest, active, and completed.
 - An empty directory offers the contextual contribution path.
 - A filter set with no matches explains the mismatch and offers Clear filters.
 
+### First-Run Field Guide
+
+On a visitor's first unfiltered visit to the localized home page, discovery
+opens a dismissible three-step visual field guide over the real map and result
+surface. It demonstrates the connection between map pins and records, shows how
+search and filters narrow the city, and explains the path from a profile to
+participation or a community idea.
+
+- Completion, Skip, Close, and Escape all dismiss the guide and store a
+  versioned device-local preference in `localStorage`.
+- Storage is progressive enhancement. Discovery remains usable when browser
+  storage is blocked or unavailable.
+- Filtered URLs and other discovery routes do not open the guide automatically.
+- A persistent **How it works** action in the compact homepage introduction
+  lets any visitor reopen it.
+- Desktop uses a centered split visual dialog. Mobile uses a bottom-aligned
+  sheet while keeping each step and its controls visible within the viewport.
+- The guide is keyboard accessible, uses native modal focus behavior, and
+  removes nonessential motion when the visitor prefers reduced motion.
+
 ### Quick Critique Of The Previous Top Area
 
 - The map and results were useful immediately, but first-time visitors had to

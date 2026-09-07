@@ -7,4 +7,5 @@ export const zIndex = {
   fab: 600,
   header: 1000,
   drawer: 1200,
+  onboarding: 1400,
 } as const;
