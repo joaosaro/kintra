@@ -33,6 +33,23 @@ export const headingCopy = style({
   gap: 2,
 });
 
+export const introTopRow = style({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: 8,
+  "@media": {
+    "screen and (max-width: 480px)": {
+      alignItems: "stretch",
+      flexDirection: "column",
+    },
+  },
+});
+
+globalStyle(`${introTopRow} > button`, {
+  whiteSpace: "nowrap",
+});
+
 export const trustLine = style({
   display: "flex",
   alignItems: "flex-start",

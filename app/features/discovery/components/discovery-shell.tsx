@@ -16,10 +16,12 @@ import {
   shouldShowMap,
 } from "./discovery-filtering";
 import { DiscoveryMapPane } from "./discovery-map-pane";
+import { DiscoveryOnboarding } from "./discovery-onboarding";
 import * as styles from "./discovery-shell.css";
 import { MobileViewToggle } from "./mobile-view-toggle";
 import { ResultsPanel } from "./results-panel";
 import { useDiscoveryFilters } from "../hooks/use-discovery-filters";
+import { useDiscoveryOnboarding } from "../hooks/use-discovery-onboarding";
 
 import type { DiscoveryMapFocus, DiscoveryPayload } from "~/lib/discovery/types";
 import type {
@@ -95,10 +97,12 @@ function getVisibleFocus(
 
 export function DiscoveryShell({
   discovery,
+  enableFirstRunGuide = false,
   isAuthenticated,
   savedSlugs,
 }: {
   discovery: DiscoveryPayload;
+  enableFirstRunGuide?: boolean;
   isAuthenticated: boolean;
   savedSlugs: string[];
 }) {
@@ -108,6 +112,7 @@ export function DiscoveryShell({
   const organizations = discovery.organizations;
   const [view, setView] = useState<"list" | "map">("list");
   const [sort, setSort] = useState<"nearby" | "recent">("nearby");
+  const onboarding = useDiscoveryOnboarding(enableFirstRunGuide);
   const { actions: filterActions, filters } = useDiscoveryFilters(discovery.filters);
   const [focus, setFocus] = useState<DiscoveryMapFocus>(discovery.focus);
   const {
@@ -258,6 +263,7 @@ export function DiscoveryShell({
             }}
             isLoading={navigation.state !== "idle"}
             onMobileViewToggle={toggleMobileView}
+            onOpenGuide={enableFirstRunGuide ? onboarding.open : undefined}
             filters={filters}
             filterActions={{
               ...filterActions,
@@ -294,6 +300,7 @@ export function DiscoveryShell({
           <MobileViewToggle onToggle={toggleMobileView} view={view} />
         </div>
       ) : null}
+      {onboarding.isOpen ? <DiscoveryOnboarding onDismiss={onboarding.dismiss} /> : null}
     </main>
   );
 }
