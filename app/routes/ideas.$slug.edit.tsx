@@ -1,7 +1,7 @@
 import { data } from "react-router";
 
 import { CommunityIdeaForm } from "~/features/community-ideas/components/community-idea-form";
-import { isCurator } from "~/lib/auth/require-curator.server";
+import { isCuratorByUserId } from "~/lib/auth/require-curator.server";
 import { requireUser } from "~/lib/auth/require-user.server";
 import {
   getCommunityIdeaDetail,
@@ -26,7 +26,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   );
   const [idea, privilegedAccess] = await Promise.all([
     getCommunityIdeaDetail(supabase, slug, user.id),
-    isCurator(supabase),
+    isCuratorByUserId(supabase, user.id),
   ]);
 
   if (!idea) {
@@ -68,7 +68,7 @@ export async function action({ params, request }: Route.ActionArgs) {
   );
   const [idea, privilegedAccess] = await Promise.all([
     getCommunityIdeaDetail(supabase, slug, user.id),
-    isCurator(supabase),
+    isCuratorByUserId(supabase, user.id),
   ]);
 
   if (!idea) {

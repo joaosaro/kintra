@@ -1,7 +1,7 @@
 import { data } from "react-router";
 
 import { CommunityIdeaDetail } from "~/features/community-ideas/components/community-idea-detail";
-import { isCurator } from "~/lib/auth/require-curator.server";
+import { isCuratorByUserId } from "~/lib/auth/require-curator.server";
 import { requireUser } from "~/lib/auth/require-user.server";
 import {
   addCommunityIdeaReply,
@@ -31,7 +31,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   } = await supabase.auth.getUser();
   const [idea, privilegedAccess] = await Promise.all([
     getCommunityIdeaDetail(supabase, slug, user?.id),
-    user ? isCurator(supabase) : Promise.resolve(false),
+    user ? isCuratorByUserId(supabase, user.id) : Promise.resolve(false),
   ]);
 
   if (!idea) {
