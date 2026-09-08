@@ -18,20 +18,20 @@ import type en from "~/locales/en";
 
 type TKey = keyof typeof en;
 
-export function CommunityIdeaDetail({
-  idea,
-  isAuthenticated,
-  userId,
-}: {
+type Props = {
   idea: CommunityIdeaDetailType;
   isAuthenticated: boolean;
+  privilegedAccess: boolean;
   userId: string | null;
-}) {
+};
+
+export function CommunityIdeaDetail({ idea, isAuthenticated, privilegedAccess, userId }: Props) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   const location = [idea.neighborhood, idea.city].filter(Boolean).join(", ");
   const isOwner = userId === idea.createdBy;
-  const canEdit = isOwner && !["closed", "launched", "rejected"].includes(idea.status);
+  const canEdit =
+    privilegedAccess || (isOwner && !["closed", "launched", "rejected"].includes(idea.status));
   const canReply = Boolean(idea.viewerMembership || isOwner);
 
   return (

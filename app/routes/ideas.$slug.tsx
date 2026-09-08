@@ -1,6 +1,7 @@
 import { data } from "react-router";
 
 import { CommunityIdeaDetail } from "~/features/community-ideas/components/community-idea-detail";
+import { isCurator } from "~/lib/auth/require-curator.server";
 import { requireUser } from "~/lib/auth/require-user.server";
 import {
   addCommunityIdeaReply,
@@ -28,13 +29,25 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  const idea = await getCommunityIdeaDetail(supabase, slug, user?.id);
+  const [idea, privilegedAccess] = await Promise.all([
+    getCommunityIdeaDetail(supabase, slug, user?.id),
+    user ? isCurator(supabase) : Promise.resolve(false),
+  ]);
 
   if (!idea) {
     throw new Response("Not found", { headers, status: 404 });
   }
 
-  return data({ idea, isAuthenticated: Boolean(user), locale, userId: user?.id ?? null }, { headers });
+  return data(
+    {
+      idea,
+      isAuthenticated: Boolean(user),
+      locale,
+      privilegedAccess,
+      userId: user?.id ?? null,
+    },
+    { headers },
+  );
 }
 
 export async function action({ params, request }: Route.ActionArgs) {
@@ -91,6 +104,7 @@ export default function IdeaDetail({ loaderData }: Route.ComponentProps) {
     <CommunityIdeaDetail
       idea={loaderData.idea}
       isAuthenticated={loaderData.isAuthenticated}
+      privilegedAccess={loaderData.privilegedAccess}
       userId={loaderData.userId}
     />
   );

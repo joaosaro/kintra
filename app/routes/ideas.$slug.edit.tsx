@@ -1,6 +1,7 @@
 import { data } from "react-router";
 
 import { CommunityIdeaForm } from "~/features/community-ideas/components/community-idea-form";
+import { isCurator } from "~/lib/auth/require-curator.server";
 import { requireUser } from "~/lib/auth/require-user.server";
 import {
   getCommunityIdeaDetail,
@@ -23,13 +24,19 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     request,
     localizePath(locale, `/ideas/${slug}/edit`),
   );
-  const idea = await getCommunityIdeaDetail(supabase, slug, user.id);
+  const [idea, privilegedAccess] = await Promise.all([
+    getCommunityIdeaDetail(supabase, slug, user.id),
+    isCurator(supabase),
+  ]);
 
   if (!idea) {
     throw new Response("Not found", { headers, status: 404 });
   }
 
-  if (idea.createdBy !== user.id || ["closed", "launched", "rejected"].includes(idea.status)) {
+  const ownerCanEdit =
+    idea.createdBy === user.id && !["closed", "launched", "rejected"].includes(idea.status);
+
+  if (!ownerCanEdit && !privilegedAccess) {
     throw new Response("Forbidden", { headers, status: 403 });
   }
 
@@ -59,13 +66,19 @@ export async function action({ params, request }: Route.ActionArgs) {
     request,
     localizePath(locale, `/ideas/${slug}/edit`),
   );
-  const idea = await getCommunityIdeaDetail(supabase, slug, user.id);
+  const [idea, privilegedAccess] = await Promise.all([
+    getCommunityIdeaDetail(supabase, slug, user.id),
+    isCurator(supabase),
+  ]);
 
   if (!idea) {
     throw new Response("Not found", { headers, status: 404 });
   }
 
-  if (idea.createdBy !== user.id || ["closed", "launched", "rejected"].includes(idea.status)) {
+  const ownerCanEdit =
+    idea.createdBy === user.id && !["closed", "launched", "rejected"].includes(idea.status);
+
+  if (!ownerCanEdit && !privilegedAccess) {
     throw new Response("Forbidden", { headers, status: 403 });
   }
 
