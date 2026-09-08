@@ -69,6 +69,10 @@ them. Curators can still approve or reject any older pending ideas.
 Curators should reject ideas that are spammy, unsafe, discriminatory, outside
 Kintrae's scope, or too vague to support useful participation.
 
+Curators and administrators can edit any community idea regardless of its
+owner or lifecycle status. This access supports moderation corrections and
+maintenance of ideas that have already launched, closed, or been rejected.
+
 ## Status Lifecycle
 
 ```mermaid

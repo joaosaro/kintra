@@ -34,6 +34,21 @@ export async function requireCurator(request: Request, returnPath: string) {
   return { headers, role, supabase, user };
 }
 
+export async function isCuratorByUserId(
+  supabase: SupabaseClient,
+  userId: string,
+): Promise<boolean> {
+  const { data } = await supabase
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", userId)
+    .maybeSingle();
+
+  const role = isAppRole(data?.role) ? data.role : "member";
+
+  return role === "curator" || role === "admin";
+}
+
 export async function isCurator(supabase: SupabaseClient): Promise<boolean> {
   const {
     data: { user },
@@ -42,11 +57,6 @@ export async function isCurator(supabase: SupabaseClient): Promise<boolean> {
   if (!user) {
     return false;
   }
-  const { data } = await supabase
-    .from("user_roles")
-    .select("role")
-    .eq("user_id", user.id)
-    .maybeSingle();
 
-  return data?.role === "curator" || data?.role === "admin";
+  return isCuratorByUserId(supabase, user.id);
 }
