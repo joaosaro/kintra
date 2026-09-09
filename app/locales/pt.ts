@@ -891,6 +891,8 @@ const pt = {
   "Community Ideas": "Ideias Comunitárias",
   Communities: "Comunidades",
   Ideas: "Ideias",
+  "Groups and spaces that already exist": "Grupos e espaços que já existem",
+  "Proposals looking for people": "Propostas à procura de pessoas",
   Results: "Resultados",
   "Active initiatives near you": "Iniciativas ativas perto de ti",
   "Search by name, interest, activity, or place":

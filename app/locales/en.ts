@@ -878,6 +878,8 @@ const en = {
   "Community Ideas": "Community Ideas",
   Communities: "Communities",
   Ideas: "Ideas",
+  "Groups and spaces that already exist": "Groups and spaces that already exist",
+  "Proposals looking for people": "Proposals looking for people",
   Results: "Results",
   "Active initiatives near you": "Active initiatives near you",
   "Search by name, interest, activity, or place": "Search by name, interest, activity, or place",
