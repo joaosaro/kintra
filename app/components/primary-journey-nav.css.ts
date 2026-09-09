@@ -5,24 +5,24 @@ import { vars } from "~/styles/theme.css";
 export const nav = style({
   display: "inline-grid",
   gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-  width: "min(100%, 330px)",
-  padding: 4,
-  border: `1px solid ${vars.color.line}`,
-  borderRadius: vars.radius.control,
-  background: vars.color.soft,
+  gap: 8,
+  width: "100%",
 });
 
 const linkBase = style({
-  display: "grid",
-  placeItems: "center",
-  minHeight: 40,
-  padding: "8px 16px",
-  borderRadius: `calc(${vars.radius.control} - 2px)`,
+  display: "flex",
+  minWidth: 0,
+  minHeight: 68,
+  alignItems: "center",
+  gap: 10,
+  boxSizing: "border-box",
+  padding: "10px 11px",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: vars.radius.control,
+  background: vars.color.white,
   color: vars.color.muted,
-  fontSize: 15,
-  fontWeight: 750,
-  lineHeight: 1.15,
   textDecoration: "none",
+  transition: "border-color 140ms ease, background 140ms ease, box-shadow 140ms ease",
   selectors: {
     "&:focus-visible": {
       outline: `2px solid ${vars.color.info}`,
@@ -38,7 +38,8 @@ export const link = styleVariants({
       selectors: {
         "&:hover": {
           color: vars.color.ink,
-          background: vars.color.white,
+          borderColor: vars.color.lineStrong,
+          boxShadow: "0 4px 14px rgba(17, 24, 39, 0.06)",
         },
       },
     },
@@ -47,12 +48,76 @@ export const link = styleVariants({
     linkBase,
     {
       color: vars.color.ink,
-      background: vars.color.white,
-      boxShadow: "0 1px 4px rgba(17, 24, 39, 0.12)",
+      borderColor: "currentColor",
+      boxShadow: "0 5px 18px rgba(17, 24, 39, 0.09)",
     },
   ],
 });
 
-globalStyle(`${nav} a`, {
+export const tone = styleVariants({
+  communities: {
+    selectors: {
+      "&[aria-current='page']": {
+        color: vars.color.positive,
+        background: vars.color.positiveSoft,
+      },
+    },
+  },
+  ideas: {
+    selectors: {
+      "&[aria-current='page']": {
+        color: vars.color.warning,
+        background: vars.color.warningSoft,
+      },
+    },
+  },
+});
+
+export const icon = style({
+  width: 31,
+  height: 31,
+  flex: "0 0 31px",
+  display: "grid",
+  placeItems: "center",
+  borderRadius: 7,
+  background: vars.color.soft,
+  color: vars.color.ink,
+});
+
+globalStyle(`${icon} svg`, {
+  width: 18,
+  height: 18,
+});
+
+globalStyle(`${tone.communities}[aria-current='page'] ${icon}`, {
+  background: "rgba(62, 124, 56, 0.13)",
+  color: vars.color.positive,
+});
+
+globalStyle(`${tone.ideas}[aria-current='page'] ${icon}`, {
+  background: "rgba(138, 90, 18, 0.13)",
+  color: vars.color.warning,
+});
+
+export const copy = style({
   minWidth: 0,
+  display: "grid",
+  gap: 3,
+  color: vars.color.muted,
+});
+
+globalStyle(`${copy} strong`, {
+  color: vars.color.ink,
+  fontSize: 14,
+  fontWeight: 750,
+  lineHeight: 1.1,
+});
+
+globalStyle(`${copy} > span`, {
+  fontSize: 11,
+  lineHeight: 1.25,
+});
+
+globalStyle(`${link.active} ${copy} > span`, {
+  color: "currentColor",
 });
