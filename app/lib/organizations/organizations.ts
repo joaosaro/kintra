@@ -1,5 +1,3 @@
-import { projectPublicLocation } from "./location-privacy";
-
 import type {
   CategoryKey,
   DirectoryEntryType,
@@ -12,6 +10,8 @@ import type {
   ReligiousAffiliationStatus,
 } from "./types";
 import type { SupabaseClient } from "@supabase/supabase-js";
+
+const publicDirectoryEntriesTable = "public_directory_entries";
 
 const compatibleSummaryFields = `
   id,
@@ -71,7 +71,6 @@ const legacySummaryFields = `
 const detailFields = `
   ${summaryFields},
   id,
-  owner_user_id,
   acronym,
   entrance_criteria,
   organization_legal_form,
@@ -80,7 +79,6 @@ const detailFields = `
   address,
   postal_code,
   website_url,
-  email,
   contact_email,
   phone,
   tags,
@@ -98,7 +96,6 @@ const detailFields = `
 const compatibleDetailFields = `
   ${compatibleSummaryFields},
   id,
-  owner_user_id,
   acronym,
   entrance_criteria,
   organization_legal_form,
@@ -107,7 +104,6 @@ const compatibleDetailFields = `
   address,
   postal_code,
   website_url,
-  email,
   contact_email,
   phone,
   tags,
@@ -129,7 +125,6 @@ const legacyDetailFields = `
   address,
   postal_code,
   website_url,
-  email,
   contact_email,
   phone,
   tags,
@@ -143,7 +138,6 @@ const legacyDetailFields = `
 `;
 
 type DatabaseRow = Record<string, unknown>;
-type LocationVisibility = "exact" | "approximate" | "neighborhood_only";
 
 function getErrorMessage(error: unknown) {
   if (
@@ -217,7 +211,7 @@ async function findEntryTable(
   id: string,
 ): Promise<"spaces" | "initiatives" | null> {
   const { data, error } = await supabase
-    .from("directory_entries")
+    .from(publicDirectoryEntriesTable)
     .select("id, entry_type")
     .eq("id", id)
     .maybeSingle();
@@ -233,21 +227,9 @@ async function findEntryTable(
     : null;
 }
 
-function locationVisibilityFromRow(row: DatabaseRow): LocationVisibility | null {
-  return row.location_visibility === "exact" ||
-    row.location_visibility === "approximate" ||
-    row.location_visibility === "neighborhood_only"
-    ? row.location_visibility
-    : null;
-}
-
 function mapSummary(row: DatabaseRow): OrganizationSummary {
-  const projection = projectPublicLocation({
-    latitude: row.latitude == null ? null : Number(row.latitude),
-    longitude: row.longitude == null ? null : Number(row.longitude),
-    seed: String(row.slug ?? row.id ?? ""),
-    visibility: locationVisibilityFromRow(row),
-  });
+  const latitude = row.latitude == null ? null : Number(row.latitude);
+  const longitude = row.longitude == null ? null : Number(row.longitude);
 
   const umbrellaRow =
     typeof row.umbrella === "object" && row.umbrella !== null
@@ -270,7 +252,7 @@ function mapSummary(row: DatabaseRow): OrganizationSummary {
     city: String(row.city ?? ""),
     description: String(row.description ?? ""),
     updatedAt: row.updated_at ? String(row.updated_at) : undefined,
-    location: projection.location,
+    location: latitude === null || longitude === null ? null : { latitude, longitude },
     isUmbrella: row.is_umbrella === true,
     publicPositionStatus: (row.public_position_status as PublicPositionStatus | null) ?? null,
     religiousAffiliationStatus:
@@ -304,32 +286,23 @@ function mapDetail(
     logoUrl = null,
   }: { heroImageUrl?: string | null; heroImageUrls?: string[]; logoUrl?: string | null } = {},
 ): OrganizationDetail {
-  const projection = projectPublicLocation({
-    address: String(row.address ?? ""),
-    latitude: row.latitude == null ? null : Number(row.latitude),
-    longitude: row.longitude == null ? null : Number(row.longitude),
-    postalCode: String(row.postal_code ?? ""),
-    seed: String(row.slug ?? row.id ?? ""),
-    visibility: locationVisibilityFromRow(row),
-  });
-
   return {
     ...mapSummary(row),
     heroImageUrl,
     heroImageUrls,
     logoUrl,
     id: String(row.id),
-    ownerUserId: row.owner_user_id ? String(row.owner_user_id) : null,
+    ownerUserId: null,
     acronym: String(row.acronym ?? ""),
     entranceCriteria: row.entrance_criteria ? String(row.entrance_criteria) : null,
     organizationLegalForm:
       (row.organization_legal_form as OrganizationDetail["organizationLegalForm"]) ?? null,
     activityLabel: row.activity_label ? String(row.activity_label) : undefined,
     hoursLabel: row.hours_label ? String(row.hours_label) : undefined,
-    address: projection.address,
-    postalCode: projection.postalCode,
+    address: String(row.address ?? ""),
+    postalCode: String(row.postal_code ?? ""),
     websiteUrl: String(row.website_url ?? ""),
-    email: String(row.contact_email || row.email || ""),
+    email: String(row.contact_email ?? ""),
     phone: String(row.phone ?? ""),
     tags: (row.tags as string[]) ?? [],
     quote: String(row.quote ?? ""),
@@ -429,7 +402,7 @@ async function attachUmbrellaRows(supabase: SupabaseClient, rows: DatabaseRow[])
   }
 
   const { data, error } = await supabase
-    .from("directory_entries")
+    .from(publicDirectoryEntriesTable)
     .select(
       `
         id,
@@ -478,7 +451,10 @@ export async function listOrganizations(
   supabase: SupabaseClient,
   filters: OrganizationFilters = {},
 ): Promise<OrganizationSummary[]> {
-  let query = supabase.from("directory_entries").select(summaryFields).eq("status", "approved");
+  let query = supabase
+    .from(publicDirectoryEntriesTable)
+    .select(summaryFields)
+    .eq("status", "approved");
 
   if (filters.category && filters.category !== "all") {
     query = query.eq("primary_category", filters.category);
@@ -515,7 +491,7 @@ export async function listOrganizations(
 
   if (error && isMissingUmbrellaRelationship(error)) {
     let noJoinQuery = supabase
-      .from("directory_entries")
+      .from(publicDirectoryEntriesTable)
       .select(summaryFieldsWithoutUmbrellaJoin)
       .eq("status", "approved");
 
@@ -552,7 +528,7 @@ export async function listOrganizations(
 
   if (error && isMissingUmbrellaColumns(error)) {
     let compatibleQuery = supabase
-      .from("directory_entries")
+      .from(publicDirectoryEntriesTable)
       .select(compatibleSummaryFields)
       .eq("status", "approved");
 
@@ -588,7 +564,7 @@ export async function listOrganizations(
 
   if (error && isMissingOrganizationColumns(error)) {
     let legacyQuery = supabase
-      .from("directory_entries")
+      .from(publicDirectoryEntriesTable)
       .select(legacySummaryFields)
       .eq("status", "approved");
 
@@ -672,7 +648,7 @@ export async function getOrganizationBySlug(
 
   {
     const result = await supabase
-      .from("directory_entries")
+      .from(publicDirectoryEntriesTable)
       .select(detailFields)
       .eq("slug", slug)
       .eq("status", "approved")
@@ -683,7 +659,7 @@ export async function getOrganizationBySlug(
 
   if (error && isMissingUmbrellaColumns(error)) {
     const compatibleResult = await supabase
-      .from("directory_entries")
+      .from(publicDirectoryEntriesTable)
       .select(compatibleDetailFields)
       .eq("slug", slug)
       .eq("status", "approved")
@@ -694,7 +670,7 @@ export async function getOrganizationBySlug(
 
   if (error && isMissingOrganizationColumns(error)) {
     const legacyResult = await supabase
-      .from("directory_entries")
+      .from(publicDirectoryEntriesTable)
       .select(legacyDetailFields)
       .eq("slug", slug)
       .eq("status", "approved")
@@ -737,7 +713,7 @@ export async function getOrganizationBySlug(
   }
 
   const { data: childData, error: childError } = await supabase
-    .from("directory_entries")
+    .from(publicDirectoryEntriesTable)
     .select(summaryFields)
     .eq("status", "approved")
     .eq("umbrella_organization_id", organizationId)
