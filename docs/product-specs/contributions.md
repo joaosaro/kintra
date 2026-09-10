@@ -39,7 +39,8 @@ The contributor supplies the information needed for a curator to evaluate and
 shape the record: name, description, city, neighborhood, category data, legal
 form, entity type, website, contact email, address, coordinates, location
 visibility, entrance criteria, submitter relationship, source URL, supporting
-note, optional logo, and up to two optional photos with manual ordering.
+note, optional logo, and up to two optional photos with manual ordering. An
+exact map location requires coordinates; its textual address may be omitted.
 
 ## Media Behavior
 
