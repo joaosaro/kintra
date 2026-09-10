@@ -138,6 +138,8 @@ const pt = {
   "Choose whether this stays private or helps others discover the community around this organization.":
     "Escolhe se isto fica privado ou ajuda outras pessoas a descobrir a comunidade à volta desta organização.",
   "Could not add this image.": "Não foi possível adicionar esta imagem.",
+  "Choose the logo again or explicitly continue without it.":
+    "Selecione novamente o logótipo ou escolha explicitamente continuar sem ele.",
   "Could not add these images.": "Não foi possível adicionar estas imagens.",
   Category: "Categoria",
   "Choose a category": "Escolhe uma categoria",
@@ -314,6 +316,10 @@ const pt = {
   Location: "Localização",
   "Location visibility": "Visibilidade da localização",
   Logo: "Logótipo",
+  "The previous upload failed. Choose the logo again before submitting.":
+    "O envio anterior falhou. Selecione novamente o logótipo antes de submeter.",
+  "Keep the current logo": "Manter o logótipo atual",
+  "Continue without a logo": "Continuar sem logótipo",
   "Political alignment disclosure": "Divulgação de alinhamento político",
   "Public position": "Posição pública",
   "Public position unknown": "Posição pública desconhecida",

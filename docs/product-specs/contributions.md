@@ -53,6 +53,10 @@ able to remove or reorder submitted photos while the submission remains pending.
 Approved media can become part of the public organization profile; rejected or
 unapproved media should not appear publicly.
 
+If a logo upload fails, the retry flow must require the contributor to select
+the logo again or explicitly choose to continue without it. A failed upload must
+not be silently treated as though the contributor removed the logo.
+
 ## Product Boundaries
 
 - Basic text contributions do not require sign-in

@@ -134,6 +134,8 @@ const en = {
   "Choose whether this stays private or helps others discover the community around this organization.":
     "Choose whether this stays private or helps others discover the community around this organization.",
   "Could not add this image.": "Could not add this image.",
+  "Choose the logo again or explicitly continue without it.":
+    "Choose the logo again or explicitly continue without it.",
   "Could not add these images.": "Could not add these images.",
   Category: "Category",
   "Choose a category": "Choose a category",
@@ -310,6 +312,10 @@ const en = {
   Location: "Location",
   "Location visibility": "Location visibility",
   Logo: "Logo",
+  "The previous upload failed. Choose the logo again before submitting.":
+    "The previous upload failed. Choose the logo again before submitting.",
+  "Keep the current logo": "Keep the current logo",
+  "Continue without a logo": "Continue without a logo",
   "Political alignment disclosure": "Political alignment disclosure",
   "Public position": "Public position",
   "Public position unknown": "Public position unknown",

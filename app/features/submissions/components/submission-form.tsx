@@ -49,6 +49,7 @@ type SubmissionFormProps = {
   isAuthenticated?: boolean;
   logo?: SubmissionLogo | null;
   photos?: SubmissionPhoto[];
+  retryLogoUpload?: boolean;
   submitted?: boolean;
   values?: SubmissionFormValues;
 };
@@ -58,6 +59,7 @@ export function SubmissionForm({
   isAuthenticated = true,
   logo = null,
   photos = [],
+  retryLogoUpload = false,
   submitted = false,
   values = emptyValues,
 }: SubmissionFormProps) {
@@ -90,6 +92,7 @@ export function SubmissionForm({
             errors={errors}
             isAuthenticated={isAuthenticated}
             logo={logo}
+            retryLogoUpload={retryLogoUpload}
             values={values}
           />
           <SubmissionLocationSection
