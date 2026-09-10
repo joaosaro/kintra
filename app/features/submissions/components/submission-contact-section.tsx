@@ -7,7 +7,11 @@ import * as styles from "./submission-form.css";
 
 import type { SubmissionFormSectionProps } from "./submission-form.types";
 
-export function SubmissionContactSection({ errors, values }: SubmissionFormSectionProps) {
+export function SubmissionContactSection({
+  errors,
+  isAuthenticated,
+  values,
+}: SubmissionFormSectionProps & { isAuthenticated: boolean }) {
   const { t } = useTranslation();
 
   return (
@@ -34,6 +38,24 @@ export function SubmissionContactSection({ errors, values }: SubmissionFormSecti
           sourceFieldsetClassName={styles.sourceFieldset}
           values={values}
         />
+        {isAuthenticated ? (
+          <fieldset className={styles.claimFieldset}>
+            <label
+              aria-label={t("I represent this community and want to claim its profile")}
+              htmlFor="claim-request"
+            >
+              <input id="claim-request" name="claimRequest" type="checkbox" value="1" />
+              <span>
+                <strong>{t("I represent this community and want to claim its profile")}</strong>
+                <small>
+                  {t(
+                    "Your request will be reviewed after the community is approved. Ownership is not assigned automatically.",
+                  )}
+                </small>
+              </span>
+            </label>
+          </fieldset>
+        ) : null}
       </div>
     </section>
   );
