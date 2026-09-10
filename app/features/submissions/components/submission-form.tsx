@@ -101,7 +101,11 @@ export function SubmissionForm({
             selectedCity={selectedCity}
             values={values}
           />
-          <SubmissionContactSection errors={errors} values={values} />
+          <SubmissionContactSection
+            errors={errors}
+            isAuthenticated={isAuthenticated}
+            values={values}
+          />
           <SubmissionPhotosSection isAuthenticated={isAuthenticated} photos={photos} />
 
           <div className={styles.actions}>

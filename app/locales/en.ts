@@ -180,6 +180,8 @@ const en = {
   "Contact and context": "Contact and context",
   Contact: "Contact",
   "Contact email": "Contact email",
+  "I represent this community and want to claim its profile":
+    "I represent this community and want to claim its profile",
   Coordinates: "Coordinates",
   Curator: "Curator",
   "Community venue interior": "Community venue interior",
@@ -543,6 +545,8 @@ const en = {
   "Reference point": "Reference point",
   "Supporting note": "Supporting note",
   "Sources and supporting notes": "Sources and supporting notes",
+  "Your request will be reviewed after the community is approved. Ownership is not assigned automatically.":
+    "Your request will be reviewed after the community is approved. Ownership is not assigned automatically.",
   "Submitter relationship": "Submitter relationship",
   "This image is too large.": "This image is too large.",
   "Added {{count}} photos": "Added {{count}} photos",

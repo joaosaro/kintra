@@ -184,6 +184,8 @@ const pt = {
   "Contact and context": "Contacto e contexto",
   Contact: "Contacto",
   "Contact email": "Email de contacto",
+  "I represent this community and want to claim its profile":
+    "Represento esta comunidade e quero reivindicar o seu perfil",
   Coordinates: "Coordenadas",
   Curator: "Curador",
   "Community venue interior": "Interior de um espaço comunitário",
@@ -547,6 +549,8 @@ const pt = {
   "Reference point": "Ponto de referência",
   "Supporting note": "Nota de suporte",
   "Sources and supporting notes": "Fontes e notas de suporte",
+  "Your request will be reviewed after the community is approved. Ownership is not assigned automatically.":
+    "O teu pedido será analisado depois de a comunidade ser aprovada. A propriedade não é atribuída automaticamente.",
   "Submitter relationship": "Relação do autor da contribuição",
   "This image is too large.": "Esta imagem é demasiado grande.",
   "Added {{count}} photos": "{{count}} fotos adicionadas",

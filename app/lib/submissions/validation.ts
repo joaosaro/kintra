@@ -129,8 +129,7 @@ export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormV
 
 export function submissionFormFromFormData(formData: FormData) {
   const value = (name: string) => String(formData.get(name) ?? "");
-
-  return normalizeSubmissionForm({
+  const values = normalizeSubmissionForm({
     address: value("address"),
     categories: formData.getAll("categories").map(String),
     city: value("city"),
@@ -149,6 +148,21 @@ export function submissionFormFromFormData(formData: FormData) {
     supportingNote: value("supportingNote"),
     websiteUrl: value("websiteUrl"),
   });
+
+  if (formData.get("claimRequest") !== "1") {
+    return values;
+  }
+
+  return {
+    ...values,
+    submitterRelationship: values.submitterRelationship || "Organization representative",
+    supportingNote: [
+      values.supportingNote,
+      "The submitter requested an ownership claim after approval.",
+    ]
+      .filter(Boolean)
+      .join("\n\n"),
+  };
 }
 
 export function validateSubmission(
