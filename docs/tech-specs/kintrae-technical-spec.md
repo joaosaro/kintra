@@ -228,6 +228,12 @@ media metadata are also split by entry kind:
 - `spaces_photos`
 - `initiatives_photos`
 
+Submission media remains in the private `submission-photos` bucket. Storage and
+photo-metadata policies allow contributors to manage media only on their own
+pending submissions, while curators may manage media on pending or approved
+directory entries. Upload paths must begin with the authenticated uploader's
+user ID and the target directory-entry ID.
+
 Community Ideas are stored separately from public directory entries:
 
 - `community_ideas`
