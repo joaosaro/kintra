@@ -223,8 +223,6 @@ const en = {
   "Entity type": "Entity type",
   Error: "Error",
   "Exact address": "Exact address",
-  "Exact locations require an address and coordinates.":
-    "Exact locations require an address and coordinates.",
   "Exact locations require coordinates.": "Exact locations require coordinates.",
   "Entrance criteria": "Entrance criteria",
   "Entrance criteria (English)": "Entrance criteria (English)",
