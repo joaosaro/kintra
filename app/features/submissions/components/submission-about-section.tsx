@@ -15,12 +15,14 @@ import type { SubmissionLogo } from "~/lib/submissions/types";
 type SubmissionAboutSectionProps = SubmissionFormSectionProps & {
   isAuthenticated: boolean;
   logo: SubmissionLogo | null;
+  retryLogoUpload: boolean;
 };
 
 export function SubmissionAboutSection({
   errors,
   isAuthenticated,
   logo,
+  retryLogoUpload,
   values,
 }: SubmissionAboutSectionProps) {
   const { t } = useTranslation();
@@ -43,7 +45,13 @@ export function SubmissionAboutSection({
           >
             <TextInput name="name" defaultValue={values.name} required />
           </Field>
-          {isAuthenticated ? <LogoDropzone existingLogo={logo} organizationName={values.name} /> : null}
+          {isAuthenticated ? (
+            <LogoDropzone
+              existingLogo={logo}
+              organizationName={values.name}
+              retryUpload={retryLogoUpload}
+            />
+          ) : null}
         </div>
         <Field
           label={t("Description")}
@@ -52,11 +60,7 @@ export function SubmissionAboutSection({
           <TextArea name="description" rows={6} defaultValue={values.description} />
         </Field>
         <Field label={t("Entrance criteria")} hint={t("Optional")}>
-          <TextArea
-            name="entranceCriteria"
-            rows={4}
-            defaultValue={values.entranceCriteria ?? ""}
-          />
+          <TextArea name="entranceCriteria" rows={4} defaultValue={values.entranceCriteria ?? ""} />
         </Field>
         <Field
           label={t("Legal form")}
@@ -74,7 +78,9 @@ export function SubmissionAboutSection({
         </Field>
         <div className={styles.fieldset}>
           <span className={styles.fieldLabel}>{t("Category")}</span>
-          <span className={styles.fieldHint}>{t("You can select or add multiple categories.")}</span>
+          <span className={styles.fieldHint}>
+            {t("You can select or add multiple categories.")}
+          </span>
           <CategoryCombobox
             initialSelected={[...(values.category ? [values.category] : []), ...values.categories]}
           />

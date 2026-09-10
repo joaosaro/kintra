@@ -11,17 +11,22 @@ import * as styles from "./image-dropzone.css";
 
 import type { SubmissionLogo } from "~/lib/submissions/types";
 
+type LogoDropzoneProps = {
+  existingLogo?: SubmissionLogo | null;
+  organizationName: string;
+  retryUpload?: boolean;
+};
+
 export function LogoDropzone({
   existingLogo = null,
   organizationName,
-}: {
-  existingLogo?: SubmissionLogo | null;
-  organizationName: string;
-}) {
+  retryUpload = false,
+}: LogoDropzoneProps) {
   const { t } = useTranslation();
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [removeExisting, setRemoveExisting] = useState(false);
+  const [retryDismissed, setRetryDismissed] = useState(false);
   const [error, setError] = useState("");
 
   const clearLocalFile = () => {
@@ -51,6 +56,7 @@ export function LogoDropzone({
       setFile(accepted);
       setPreviewUrl(URL.createObjectURL(accepted));
       setRemoveExisting(Boolean(existingLogo));
+      setRetryDismissed(false);
       setError("");
     },
     onDropRejected: (rejections) => {
@@ -60,6 +66,7 @@ export function LogoDropzone({
 
   const visibleUrl = previewUrl ?? (!removeExisting ? existingLogo?.signedUrl : undefined);
   const hasImage = Boolean(visibleUrl);
+  const retryRequired = retryUpload && !file && !retryDismissed;
 
   return (
     <div className={styles.field}>
@@ -115,6 +122,7 @@ export function LogoDropzone({
               inputRef.current.value = "";
             }
             setRemoveExisting(Boolean(existingLogo));
+            setRetryDismissed(true);
             setError("");
           }}
         >
@@ -123,6 +131,25 @@ export function LogoDropzone({
         </Button>
       ) : null}
       {removeExisting ? <input type="hidden" name="removeLogo" value="1" /> : null}
+      {retryRequired ? <input type="hidden" name="retryLogoUpload" value="1" /> : null}
+      {retryRequired ? (
+        <div>
+          <p className={styles.error} role="alert">
+            {t("The previous upload failed. Choose the logo again before submitting.")}
+          </p>
+          <Button
+            type="button"
+            size="sm"
+            variant="secondary"
+            onClick={() => {
+              setRemoveExisting(false);
+              setRetryDismissed(true);
+            }}
+          >
+            {t(existingLogo ? "Keep the current logo" : "Continue without a logo")}
+          </Button>
+        </div>
+      ) : null}
       {error ? (
         <p className={styles.error} role="alert">
           {t(error as TKey)}

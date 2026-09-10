@@ -62,11 +62,22 @@ export async function handleSubmissionAction({
   }
 
   const orderedPhotos = getOrderedPhotoUpload(formData);
+  const logoFile = getLogoFile(formData);
 
   if (orderedPhotos.error || !orderedPhotos.data) {
     return data(
       {
         errors: { form: orderedPhotos.error ?? "The photo selection could not be read." },
+        values,
+      },
+      { headers, status: 400 },
+    );
+  }
+
+  if (formData.get("retryLogoUpload") === "1" && !logoFile) {
+    return data(
+      {
+        errors: { form: "Choose the logo again or explicitly continue without it." },
         values,
       },
       { headers, status: 400 },
@@ -84,8 +95,6 @@ export async function handleSubmissionAction({
     });
   }
 
-  const logoFile = getLogoFile(formData);
-
   if (logoFile) {
     const logoErrors = await uploadOrganizationLogo(
       supabase,
@@ -96,7 +105,10 @@ export async function handleSubmissionAction({
     );
 
     if (logoErrors.length > 0) {
-      const search = new URLSearchParams({ error: logoErrors[0] });
+      const search = new URLSearchParams({
+        error: logoErrors[0],
+        retryLogo: "1",
+      });
 
       return redirect(`${localizePath(locale, `/submissions/${submission.id}/edit`)}?${search}`, {
         headers,
