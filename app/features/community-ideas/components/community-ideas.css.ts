@@ -59,6 +59,21 @@ export const discoveryTop = style({
     },
   },
 });
+export const introTopRow = style({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: 8,
+  "@media": {
+    "screen and (max-width: 480px)": {
+      alignItems: "stretch",
+      flexDirection: "column",
+    },
+  },
+});
+globalStyle(`${introTopRow} > button`, {
+  whiteSpace: "nowrap",
+});
 export const compactHeader = style({ display: "grid", gap: 4 });
 globalStyle(`${compactHeader} h1`, {
   margin: 0,

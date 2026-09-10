@@ -229,6 +229,7 @@ const pt = {
   "Exact address": "Morada exata",
   "Exact locations require an address and coordinates.":
     "Localizações exatas requerem morada e coordenadas.",
+  "Exact locations require coordinates.": "Localizações exatas requerem coordenadas.",
   "Entrance criteria": "Critérios de entrada",
   "Entrance criteria (English)": "Critérios de entrada (inglês)",
   "Entrance criteria (Portuguese)": "Critérios de entrada (português)",

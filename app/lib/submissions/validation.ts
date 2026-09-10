@@ -207,9 +207,9 @@ export function validateSubmission(
 
   if (
     values.locationVisibility === "exact" &&
-    (!values.address || values.latitude === null || values.longitude === null)
+    (values.latitude === null || values.longitude === null)
   ) {
-    errors.location = "Exact locations require an address and coordinates.";
+    errors.location = "Exact locations require coordinates.";
   }
 
   if (
