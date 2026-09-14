@@ -8,6 +8,7 @@ import {
   updateCommunityIdea,
 } from "~/lib/community-ideas/community-ideas.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
+import { listLocationCityOptions } from "~/lib/locations/location-taxonomy.server";
 
 import type { Route } from "./+types/ideas.$slug.edit";
 
@@ -24,9 +25,10 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     request,
     localizePath(locale, `/ideas/${slug}/edit`),
   );
-  const [idea, privilegedAccess] = await Promise.all([
+  const [idea, privilegedAccess, locationOptions] = await Promise.all([
     getCommunityIdeaDetail(supabase, slug, user.id),
     isCuratorByUserId(supabase, user.id),
+    listLocationCityOptions(supabase),
   ]);
 
   if (!idea) {
@@ -43,6 +45,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   return data(
     {
       locale,
+      locationOptions,
       values: {
         category: idea.category,
         city: idea.city,
@@ -97,6 +100,7 @@ export default function EditIdea({ actionData, loaderData }: Route.ComponentProp
   return (
     <CommunityIdeaForm
       errors={actionData?.errors}
+      locationOptions={loaderData.locationOptions}
       mode="edit"
       values={actionData?.values ?? loaderData.values}
     />

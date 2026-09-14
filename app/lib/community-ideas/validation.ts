@@ -1,3 +1,4 @@
+import { cityExists, neighborhoodExists } from "~/lib/locations/location-taxonomy";
 import { categories } from "~/lib/organizations/fixtures";
 import { organizationTypes } from "~/lib/organizations/types";
 
@@ -16,6 +17,7 @@ import type {
   CommunityIdeaParticipationType,
   CommunityIdeaStatus,
 } from "./types";
+import type { LocationCityOption } from "~/lib/locations/location-taxonomy";
 import type { CategoryKey, OrganizationType } from "~/lib/organizations/types";
 
 export type CommunityIdeaFormErrors = Partial<
@@ -59,7 +61,10 @@ export function isCommunityIdeaType(value: string): value is OrganizationType {
   return organizationTypes.includes(value as OrganizationType);
 }
 
-export function parseCommunityIdeaForm(formData: FormData): {
+export function parseCommunityIdeaForm(
+  formData: FormData,
+  locationOptions: LocationCityOption[],
+): {
   errors: CommunityIdeaFormErrors;
   values: CommunityIdeaFormValues;
 } {
@@ -93,8 +98,12 @@ export function parseCommunityIdeaForm(formData: FormData): {
     errors.description = "Describe the idea with at least 40 characters.";
   }
 
-  if (!city) {
-    errors.city = "Add a city or municipality.";
+  if (!city || !cityExists(city, locationOptions)) {
+    errors.city = "Choose a city or municipality.";
+  }
+
+  if (neighborhood && !neighborhoodExists(city, neighborhood, locationOptions)) {
+    errors.neighborhood = "Choose a neighborhood from the selected city.";
   }
 
   if (participationNeeds.length === 0) {

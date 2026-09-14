@@ -1,6 +1,7 @@
 import { redirect } from "react-router";
 
 import { localizePath } from "~/lib/i18n";
+import { listLocationCityOptions } from "~/lib/locations/location-taxonomy.server";
 import { notifyCommunityIdeaCreated } from "~/lib/notifications/admin-notifications.server";
 import { categories } from "~/lib/organizations/fixtures";
 import { slugify } from "~/lib/utils/slugify";
@@ -369,7 +370,8 @@ export async function createCommunityIdea({
   supabase: SupabaseClient;
   user: User;
 }) {
-  const parsed = parseCommunityIdeaForm(formData);
+  const locationOptions = await listLocationCityOptions(supabase);
+  const parsed = parseCommunityIdeaForm(formData, locationOptions);
 
   if (Object.keys(parsed.errors).length > 0) {
     return { errors: parsed.errors, values: parsed.values };
@@ -454,7 +456,8 @@ export async function updateCommunityIdea({
   locale: SupportedLocale;
   supabase: SupabaseClient;
 }) {
-  const parsed = parseCommunityIdeaForm(formData);
+  const locationOptions = await listLocationCityOptions(supabase);
+  const parsed = parseCommunityIdeaForm(formData, locationOptions);
 
   if (Object.keys(parsed.errors).length > 0) {
     return { errors: parsed.errors, values: parsed.values };

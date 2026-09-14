@@ -898,6 +898,9 @@ const pt = {
   "Describe the idea with at least 40 characters.":
     "Descreve a ideia com pelo menos 40 caracteres.",
   "Add a city or municipality.": "Adiciona uma cidade ou município.",
+  "Choose a city or municipality.": "Escolhe uma cidade ou município.",
+  "Choose a neighborhood from the selected city.":
+    "Escolhe um bairro da cidade selecionada.",
   "Choose at least one kind of help.": "Escolhe pelo menos um tipo de ajuda.",
   "Confirm you are at least 18 before posting publicly.":
     "Confirma que tens pelo menos 18 anos antes de publicar.",
