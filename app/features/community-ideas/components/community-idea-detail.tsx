@@ -108,7 +108,7 @@ export function CommunityIdeaDetail({
           </div>
 
           <aside className={styles.sidePanel}>
-            <JoinIdeaPanel idea={idea} isAuthenticated={isAuthenticated} />
+            <JoinIdeaPanel idea={idea} isAuthenticated={isAuthenticated} isOwner={isOwner} />
             <section className={styles.panel}>
               <h2>{t("Joined members")}</h2>
               {idea.members.length === 0 ? (
