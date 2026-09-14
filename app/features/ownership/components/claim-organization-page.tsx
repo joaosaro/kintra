@@ -4,6 +4,7 @@ import { Form } from "react-router";
 import { SiteHeader } from "~/components/site-header";
 import { Alert } from "~/components/ui/alert";
 import { Button, ButtonLink } from "~/components/ui/button";
+import { LegalLinks } from "~/features/legal/components/legal-links";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
 import * as styles from "./ownership-page.css";
@@ -71,6 +72,7 @@ export function ClaimOrganizationPage({
             <strong>{t("How can Kintrae verify your relationship?")}</strong>
             <textarea className={styles.textarea} name="verificationNote" required />
           </label>
+          <LegalLinks pages={["privacy", "terms", "legal-notice"]} />
           <div className={styles.actions}>
             <Button type="submit" variant="primary">
               {isChallenge ? t("Submit challenge") : t("Submit claim")}

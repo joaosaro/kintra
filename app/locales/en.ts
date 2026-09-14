@@ -1,5 +1,13 @@
 const en = {
   About: "About",
+  "Contact Kintrae through About": "Contact Kintrae through About",
+  "Please review before continuing": "Please review before continuing",
+  "Privacy notice": "Privacy notice",
+  "Terms of use": "Terms of use",
+  "Legal identity": "Legal identity",
+  "Data rights": "Data rights",
+  "Storage and cookies": "Storage and cookies",
+  "Report content": "Report content",
   "About - Kintrae": "About - Kintrae",
   "About Kintrae's purpose and values.": "About Kintrae's purpose and values.",
   "What is it?": "What is it?",
