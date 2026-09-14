@@ -1025,6 +1025,8 @@ const pt = {
   "Optional intro": "Introdução opcional",
   "Share what you can help with.": "Partilha como podes ajudar.",
   "Edit idea": "Editar ideia",
+  "Delete idea": "Eliminar ideia",
+  "Delete this idea? This cannot be undone.": "Eliminar esta ideia? Esta ação não pode ser desfeita.",
   "Updates and interaction": "Atualizações e interação",
   "No organizer updates yet.": "Ainda não há atualizações de organização.",
   "Post organizer update": "Publicar atualização de organização",

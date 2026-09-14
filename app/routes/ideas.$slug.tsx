@@ -6,6 +6,7 @@ import { requireUser } from "~/lib/auth/require-user.server";
 import {
   addCommunityIdeaReply,
   addCommunityIdeaUpdate,
+  deleteCommunityIdea,
   getCommunityIdeaDetail,
   joinCommunityIdea,
   leaveCommunityIdea,
@@ -77,6 +78,10 @@ export async function action({ params, request }: Route.ActionArgs) {
 
   if (intent === "leave") {
     return leaveCommunityIdea({ headers, idea, locale, supabase, userId: user.id });
+  }
+
+  if (intent === "delete" && idea.createdBy === user.id) {
+    return deleteCommunityIdea({ headers, idea, locale, supabase, userId: user.id });
   }
 
   if (intent === "add-update" && idea.createdBy === user.id) {
