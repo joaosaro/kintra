@@ -885,6 +885,9 @@ const en = {
   "Describe the idea with at least 40 characters.":
     "Describe the idea with at least 40 characters.",
   "Add a city or municipality.": "Add a city or municipality.",
+  "Choose a city or municipality.": "Choose a city or municipality.",
+  "Choose a neighborhood from the selected city.":
+    "Choose a neighborhood from the selected city.",
   "Choose at least one kind of help.": "Choose at least one kind of help.",
   "Confirm you are at least 18 before posting publicly.":
     "Confirm you are at least 18 before posting publicly.",

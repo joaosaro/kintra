@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Form } from "react-router";
 
@@ -20,6 +21,7 @@ import * as styles from "./community-ideas.css";
 
 import type { CommunityIdeaFormValues } from "~/lib/community-ideas/types";
 import type { CommunityIdeaFormErrors } from "~/lib/community-ideas/validation";
+import type { LocationCityOption } from "~/lib/locations/location-taxonomy";
 import type en from "~/locales/en";
 
 type TKey = keyof typeof en;
@@ -38,16 +40,24 @@ const defaultValues: CommunityIdeaFormValues = {
 
 export function CommunityIdeaForm({
   errors,
+  locationOptions,
   mode,
   values,
 }: {
   errors?: CommunityIdeaFormErrors;
+  locationOptions: LocationCityOption[];
   mode: "create" | "edit";
   values?: CommunityIdeaFormValues;
 }) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   const formValues = values ?? defaultValues;
+  const [selectedCity, setSelectedCity] = useState(formValues.city);
+  const [selectedNeighborhood, setSelectedNeighborhood] = useState(formValues.neighborhood);
+  const selectedCityOption = locationOptions.find((option) => option.key === selectedCity);
+  const neighborhoodOptions = selectedCityOption?.neighborhoods ?? [];
+  const selectedNeighborhoodIsValid =
+    !selectedNeighborhood || neighborhoodOptions.includes(selectedNeighborhood);
 
   return (
     <div className={styles.page}>
@@ -127,18 +137,44 @@ export function CommunityIdeaForm({
 
           <div className={styles.field}>
             <label htmlFor="city">{t("City")}</label>
-            <input id="city" name="city" defaultValue={formValues.city} maxLength={120} />
+            <select
+              id="city"
+              name="city"
+              value={selectedCity}
+              onChange={(event) => {
+                setSelectedCity(event.target.value);
+                setSelectedNeighborhood("");
+              }}
+            >
+              <option value="">{t("Not specified")}</option>
+              {locationOptions.map((city) => (
+                <option key={city.key} value={city.key}>
+                  {city.label}
+                </option>
+              ))}
+            </select>
             {errors?.city ? <p className={styles.error}>{t(errors.city as TKey)}</p> : null}
           </div>
 
           <div className={styles.field}>
             <label htmlFor="neighborhood">{t("Neighborhood")}</label>
-            <input
+            <select
               id="neighborhood"
               name="neighborhood"
-              defaultValue={formValues.neighborhood}
-              maxLength={120}
-            />
+              value={selectedNeighborhoodIsValid ? selectedNeighborhood : ""}
+              onChange={(event) => setSelectedNeighborhood(event.target.value)}
+              disabled={!selectedCity || neighborhoodOptions.length === 0}
+            >
+              <option value="">{t("City-wide")}</option>
+              {neighborhoodOptions.map((neighborhood) => (
+                <option key={neighborhood} value={neighborhood}>
+                  {neighborhood}
+                </option>
+              ))}
+            </select>
+            {errors?.neighborhood ? (
+              <p className={styles.error}>{t(errors.neighborhood as TKey)}</p>
+            ) : null}
           </div>
 
           <div className={styles.field}>
