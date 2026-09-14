@@ -899,6 +899,8 @@ const pt = {
     "Descreve a ideia com pelo menos 40 caracteres.",
   "Add a city or municipality.": "Adiciona uma cidade ou município.",
   "Choose at least one kind of help.": "Escolhe pelo menos um tipo de ajuda.",
+  "Confirm you are at least 18 before posting publicly.":
+    "Confirma que tens pelo menos 18 anos antes de publicar.",
   "Could not start this community idea. Please try again.":
     "Não foi possível iniciar esta ideia comunitária. Tenta novamente.",
   "Could not create a unique idea link. Please try again.":
@@ -995,6 +997,10 @@ const pt = {
   "Organizer visibility": "Visibilidade de organizador",
   Public: "Público",
   "Members only": "Só membros",
+  "I confirm I am at least 18 and will not post for someone under 18.":
+    "Confirmo que tenho pelo menos 18 anos e que não vou publicar por alguém menor de 18 anos.",
+  "Kintrae does not collect government ID for this check by default.":
+    "A Kintrae não recolhe documento de identificação para esta verificação por defeito.",
   "Submit idea for review": "Submeter ideia para revisão",
   "Publish idea": "Publicar ideia",
   "Save idea": "Guardar ideia",

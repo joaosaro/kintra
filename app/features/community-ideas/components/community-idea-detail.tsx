@@ -21,11 +21,18 @@ type TKey = keyof typeof en;
 type Props = {
   idea: CommunityIdeaDetailType;
   isAuthenticated: boolean;
+  postingError: string | null;
   privilegedAccess: boolean;
   userId: string | null;
 };
 
-export function CommunityIdeaDetail({ idea, isAuthenticated, privilegedAccess, userId }: Props) {
+export function CommunityIdeaDetail({
+  idea,
+  isAuthenticated,
+  postingError,
+  privilegedAccess,
+  userId,
+}: Props) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   const location = [idea.neighborhood, idea.city].filter(Boolean).join(", ");
@@ -53,6 +60,8 @@ export function CommunityIdeaDetail({ idea, isAuthenticated, privilegedAccess, u
             ) : null}
           </div>
         </header>
+
+        {postingError ? <p className={styles.dangerNotice}>{t(postingError as TKey)}</p> : null}
 
         <div className={styles.detailLayout}>
           <div>
