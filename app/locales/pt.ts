@@ -2,6 +2,14 @@ import type en from "./en";
 
 const pt = {
   About: "Sobre",
+  "Contact Kintrae through About": "Contacta a Kintrae através da página Sobre",
+  "Please review before continuing": "Consulta antes de continuar",
+  "Privacy notice": "Aviso de privacidade",
+  "Terms of use": "Termos de utilização",
+  "Legal identity": "Identidade legal",
+  "Data rights": "Direitos sobre os dados",
+  "Storage and cookies": "Armazenamento e cookies",
+  "Report content": "Denunciar conteúdo",
   "About - Kintrae": "Sobre - Kintrae",
   "About Kintrae's purpose and values.": "Sobre a missão e valores do Kintrae.",
   "What is it?": "O que é?",

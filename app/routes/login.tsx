@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { data, Link, redirect } from "react-router";
 
+import { LegalLinks } from "~/features/legal/components/legal-links";
 import { getSafeReturnPath } from "~/lib/auth/redirects";
 import { normalizeLocale, translate } from "~/lib/i18n";
 import { useLocalizedPath } from "~/lib/i18n-react";
@@ -90,6 +91,7 @@ export default function Login({ loaderData }: Route.ComponentProps) {
           <p className={styles.privacy}>
             {t("Kintrae receives your name, email, and profile photo from Google.")}
           </p>
+          <LegalLinks pages={["privacy", "legal-notice"]} />
           <Link className={styles.back} to={localizedPath("/")}>
             {t("Back to map")}
           </Link>

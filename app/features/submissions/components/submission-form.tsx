@@ -6,6 +6,7 @@ import { Form, Link } from "react-router";
 import { SiteHeader } from "~/components/site-header";
 import { Alert } from "~/components/ui/alert";
 import { Button } from "~/components/ui/button";
+import { LegalLinks } from "~/features/legal/components/legal-links";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
 import { SubmissionAboutSection } from "./submission-about-section";
@@ -107,6 +108,7 @@ export function SubmissionForm({
             values={values}
           />
           <SubmissionPhotosSection isAuthenticated={isAuthenticated} photos={photos} />
+          <LegalLinks pages={["privacy", "terms", "cookies", "reporting"]} />
 
           <div className={styles.actions}>
             <Button type="submit" variant="primary">

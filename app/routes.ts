@@ -8,6 +8,7 @@ export default [
       index("routes/home.tsx"),
       route("about", "routes/about.tsx"),
       route("faq", "routes/faq.tsx"),
+      route("legal/:page", "routes/legal.$page.tsx"),
       route("ideas", "routes/ideas.tsx"),
       route("ideas/new", "routes/ideas.new.tsx"),
       route("ideas/:slug", "routes/ideas.$slug.tsx"),

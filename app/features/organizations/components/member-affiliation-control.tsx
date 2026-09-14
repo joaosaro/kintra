@@ -3,6 +3,7 @@ import { useFetcher } from "react-router";
 
 import { Icon } from "~/components/icons";
 import { Button } from "~/components/ui/button";
+import { LegalLinks } from "~/features/legal/components/legal-links";
 
 import * as styles from "./organization-profile.css";
 
@@ -137,6 +138,7 @@ export function MemberAffiliationControl({ affiliation }: MemberAffiliationContr
             </label>
           </fieldset>
           <p>{t("A small public nod, not official proof or management access.")}</p>
+          <LegalLinks pages={["privacy", "terms", "data-rights"]} />
           <div className={styles.affiliationFormActions}>
             <Button type="submit" variant="primary">
               {optimisticAffiliation ? t("Update my connection") : t("Add me here")}

@@ -3,6 +3,7 @@ import { Form } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
 import { Button, ButtonLink } from "~/components/ui/button";
+import { LegalLinks } from "~/features/legal/components/legal-links";
 import {
   communityIdeaOrganizerVisibilities,
   communityIdeaParticipationTypes,
@@ -175,6 +176,7 @@ export function CommunityIdeaForm({
             </select>
           </div>
 
+          <LegalLinks pages={["privacy", "terms", "reporting"]} />
           <Button type="submit" variant="primary">
             {mode === "create" ? t("Publish idea") : t("Save idea")}
           </Button>
