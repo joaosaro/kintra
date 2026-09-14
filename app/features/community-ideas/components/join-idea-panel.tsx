@@ -19,9 +19,11 @@ type TKey = keyof typeof en;
 export function JoinIdeaPanel({
   idea,
   isAuthenticated,
+  isOwner,
 }: {
   idea: CommunityIdeaDetail;
   isAuthenticated: boolean;
+  isOwner: boolean;
 }) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
@@ -34,6 +36,17 @@ export function JoinIdeaPanel({
         <ButtonLink variant="primary" to={localizedPath(`/login?next=/ideas/${idea.slug}`)}>
           {t("Sign in")}
         </ButtonLink>
+      </section>
+    );
+  }
+
+  if (isOwner) {
+    return (
+      <section className={styles.panel}>
+        <h2>{t("You are the organizer")}</h2>
+        <p>
+          {t("Participation")}: {t("Organize")}
+        </p>
       </section>
     );
   }

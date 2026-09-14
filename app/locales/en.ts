@@ -1012,6 +1012,7 @@ const en = {
   "Edit idea": "Edit idea",
   "Delete idea": "Delete idea",
   "Delete this idea? This cannot be undone.": "Delete this idea? This cannot be undone.",
+  "You are the organizer": "You are the organizer",
   "Updates and interaction": "Updates and interaction",
   "No organizer updates yet.": "No organizer updates yet.",
   "Post organizer update": "Post organizer update",

@@ -388,10 +388,28 @@ export async function createCommunityIdea({
     const { data, error } = await supabase
       .from("community_ideas")
       .insert(payload)
-      .select("slug")
+      .select("id, slug")
       .single();
 
     if (!error && data) {
+      const { error: organizerError } = await supabase.from("community_idea_members").insert({
+        display_name: displayName,
+        idea_id: String(data.id),
+        participation_type: "organize",
+        public_posting_age_confirmed_at: new Date().toISOString(),
+        user_id: user.id,
+        visibility: "private",
+      });
+
+      if (organizerError) {
+        await supabase.from("community_ideas").delete().eq("id", String(data.id));
+
+        return {
+          errors: { form: "Could not start this community idea. Please try again." },
+          values: parsed.values,
+        };
+      }
+
       await notifyCommunityIdeaCreated({
         category: parsed.values.category,
         city: parsed.values.city,
@@ -556,6 +574,10 @@ export async function leaveCommunityIdea({
   supabase: SupabaseClient;
   userId: string;
 }) {
+  if (idea.createdBy === userId) {
+    throw new Response("Forbidden", { headers, status: 403 });
+  }
+
   await supabase
     .from("community_idea_members")
     .delete()

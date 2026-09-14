@@ -1027,6 +1027,7 @@ const pt = {
   "Edit idea": "Editar ideia",
   "Delete idea": "Eliminar ideia",
   "Delete this idea? This cannot be undone.": "Eliminar esta ideia? Esta ação não pode ser desfeita.",
+  "You are the organizer": "És a pessoa organizadora",
   "Updates and interaction": "Atualizações e interação",
   "No organizer updates yet.": "Ainda não há atualizações de organização.",
   "Post organizer update": "Publicar atualização de organização",
