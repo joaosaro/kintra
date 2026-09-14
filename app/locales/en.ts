@@ -886,6 +886,8 @@ const en = {
     "Describe the idea with at least 40 characters.",
   "Add a city or municipality.": "Add a city or municipality.",
   "Choose at least one kind of help.": "Choose at least one kind of help.",
+  "Confirm you are at least 18 before posting publicly.":
+    "Confirm you are at least 18 before posting publicly.",
   "Could not start this community idea. Please try again.":
     "Could not start this community idea. Please try again.",
   "Could not create a unique idea link. Please try again.":
@@ -980,6 +982,10 @@ const en = {
   "Organizer visibility": "Organizer visibility",
   Public: "Public",
   "Members only": "Members only",
+  "I confirm I am at least 18 and will not post for someone under 18.":
+    "I confirm I am at least 18 and will not post for someone under 18.",
+  "Kintrae does not collect government ID for this check by default.":
+    "Kintrae does not collect government ID for this check by default.",
   "Submit idea for review": "Submit idea for review",
   "Publish idea": "Publish idea",
   "Save idea": "Save idea",

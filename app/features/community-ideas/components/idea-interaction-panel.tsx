@@ -46,6 +46,13 @@ export function IdeaInteractionPanel({
             <label htmlFor="updateBody">{t("Post organizer update")}</label>
             <textarea id="updateBody" name="body" maxLength={1600} />
           </div>
+          <label className={styles.checkbox}>
+            <input name="ageConfirmation" type="checkbox" value="yes" required />
+            {t("I confirm I am at least 18 and will not post for someone under 18.")}
+          </label>
+          <p className={styles.hint}>
+            {t("Kintrae does not collect government ID for this check by default.")}
+          </p>
           <Button type="submit">{t("Post update")}</Button>
         </Form>
       ) : null}
@@ -76,6 +83,13 @@ export function IdeaInteractionPanel({
             <label htmlFor="replyBody">{t("Reply")}</label>
             <textarea id="replyBody" name="body" maxLength={1200} />
           </div>
+          <label className={styles.checkbox}>
+            <input name="ageConfirmation" type="checkbox" value="yes" required />
+            {t("I confirm I am at least 18 and will not post for someone under 18.")}
+          </label>
+          <p className={styles.hint}>
+            {t("Kintrae does not collect government ID for this check by default.")}
+          </p>
           <Button type="submit">{t("Post reply")}</Button>
         </Form>
       ) : null}

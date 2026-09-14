@@ -88,6 +88,13 @@ export function JoinIdeaPanel({
             placeholder={t("Share what you can help with.")}
           />
         </div>
+        <label className={styles.checkbox}>
+          <input name="ageConfirmation" type="checkbox" value="yes" required />
+          {t("I confirm I am at least 18 and will not post for someone under 18.")}
+        </label>
+        <p className={styles.hint}>
+          {t("Kintrae does not collect government ID for this check by default.")}
+        </p>
         <Button type="submit" variant="primary">
           {t("Join this idea")}
         </Button>

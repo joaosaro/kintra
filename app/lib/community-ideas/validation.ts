@@ -18,8 +18,16 @@ import type {
 } from "./types";
 import type { CategoryKey, OrganizationType } from "~/lib/organizations/types";
 
-export type CommunityIdeaFormErrors = Partial<Record<keyof CommunityIdeaFormValues | "form", string>>;
-export type CommunityIdeaJoinErrors = Partial<Record<keyof CommunityIdeaJoinValues | "form", string>>;
+export type CommunityIdeaFormErrors = Partial<
+  Record<keyof CommunityIdeaFormValues | "ageConfirmation" | "form", string>
+>;
+export type CommunityIdeaJoinErrors = Partial<
+  Record<keyof CommunityIdeaJoinValues | "ageConfirmation" | "form", string>
+>;
+
+export function hasCommunityIdeaAgeConfirmation(formData: FormData) {
+  return formData.get("ageConfirmation") === "yes";
+}
 
 export function isCommunityIdeaStatus(value: string): value is CommunityIdeaStatus {
   return communityIdeaStatuses.includes(value as CommunityIdeaStatus);
@@ -93,6 +101,10 @@ export function parseCommunityIdeaForm(formData: FormData): {
     errors.participationNeeds = "Choose at least one kind of help.";
   }
 
+  if (!hasCommunityIdeaAgeConfirmation(formData)) {
+    errors.ageConfirmation = "Confirm you are at least 18 before posting publicly.";
+  }
+
   return {
     errors,
     values: {
@@ -120,9 +132,14 @@ export function parseCommunityIdeaJoinForm(formData: FormData): {
     ? participationValue
     : "attend";
   const visibility = isCommunityIdeaMemberVisibility(visibilityValue) ? visibilityValue : "members";
+  const errors: CommunityIdeaJoinErrors = {};
+
+  if (!hasCommunityIdeaAgeConfirmation(formData)) {
+    errors.ageConfirmation = "Confirm you are at least 18 before posting publicly.";
+  }
 
   return {
-    errors: {},
+    errors,
     values: { introNote, participationType, visibility },
   };
 }

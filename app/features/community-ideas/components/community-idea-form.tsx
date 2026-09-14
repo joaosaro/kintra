@@ -176,6 +176,17 @@ export function CommunityIdeaForm({
             </select>
           </div>
 
+          <label className={styles.checkbox}>
+            <input name="ageConfirmation" type="checkbox" value="yes" required />
+            {t("I confirm I am at least 18 and will not post for someone under 18.")}
+          </label>
+          <p className={styles.hint}>
+            {t("Kintrae does not collect government ID for this check by default.")}
+          </p>
+          {errors?.ageConfirmation ? (
+            <p className={styles.error}>{t(errors.ageConfirmation as TKey)}</p>
+          ) : null}
+
           <LegalLinks pages={["privacy", "terms", "reporting"]} />
           <Button type="submit" variant="primary">
             {mode === "create" ? t("Publish idea") : t("Save idea")}

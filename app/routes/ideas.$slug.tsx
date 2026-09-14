@@ -25,6 +25,7 @@ export function meta({ loaderData }: Route.MetaArgs) {
 export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
   const slug = params.slug;
+  const searchParams = new URL(request.url).searchParams;
   const { headers, supabase } = createSupabaseServerClient(request);
   const {
     data: { user },
@@ -43,6 +44,10 @@ export async function loader({ params, request }: Route.LoaderArgs) {
       idea,
       isAuthenticated: Boolean(user),
       locale,
+      postingError:
+        searchParams.get("error") === "age-confirmation-required"
+          ? "Confirm you are at least 18 before posting publicly."
+          : null,
       privilegedAccess,
       userId: user?.id ?? null,
     },
@@ -76,7 +81,7 @@ export async function action({ params, request }: Route.ActionArgs) {
 
   if (intent === "add-update" && idea.createdBy === user.id) {
     return addCommunityIdeaUpdate({
-      body: String(formData.get("body") ?? ""),
+      formData,
       headers,
       idea,
       locale,
@@ -87,7 +92,7 @@ export async function action({ params, request }: Route.ActionArgs) {
 
   if (intent === "add-reply" && (idea.viewerMembership || idea.createdBy === user.id)) {
     return addCommunityIdeaReply({
-      body: String(formData.get("body") ?? ""),
+      formData,
       headers,
       idea,
       locale,
@@ -104,6 +109,7 @@ export default function IdeaDetail({ loaderData }: Route.ComponentProps) {
     <CommunityIdeaDetail
       idea={loaderData.idea}
       isAuthenticated={loaderData.isAuthenticated}
+      postingError={loaderData.postingError}
       privilegedAccess={loaderData.privilegedAccess}
       userId={loaderData.userId}
     />

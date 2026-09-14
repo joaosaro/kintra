@@ -64,6 +64,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
             "Account details such as name, email address, profile image, locale, and authentication records.",
             "Contribution details such as organization information, contact details, source links, location choices, supporting notes, ownership claims, and uploaded media.",
             "Community participation details such as ideas, replies, memberships, and personal affiliations. Affiliation visibility is private by default.",
+            "A proportionate age confirmation for public posting. Kintrae does not collect government ID for this check by default.",
             "Messages sent to the team and operational records needed to secure, moderate, troubleshoot, and improve the service.",
             "Public or third-party sources used to verify directory records, including public organization websites and contact pages.",
           ],
@@ -119,6 +120,13 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           title: "Your content",
           paragraphs: [
             "Only submit information you are allowed to share. Do not upload images, names, logos, or documents without the necessary rights and permissions. Do not include private details, identity documents, passwords, medical information, or sensitive information about another person. You remain responsible for the accuracy and lawfulness of what you submit.",
+          ],
+        },
+        {
+          id: "age",
+          title: "Minimum age for public posting",
+          paragraphs: [
+            "Kintrae currently uses an adult-only model for public participation. You must be at least 18 to publish a community idea, join an idea with visible participation, post an organizer update, or reply publicly. Do not post on behalf of someone under 18. Kintrae uses a checkbox confirmation by default and does not ask for government ID unless a specific safety or legal review shows a stronger check is necessary.",
           ],
         },
         {
@@ -310,6 +318,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
             "Dados de conta, como nome, email, imagem de perfil, idioma e registos de autenticação.",
             "Dados de contribuições, como informação sobre organizações, contactos, fontes, escolhas de localização, notas, pedidos de representação e conteúdos multimédia.",
             "Dados de participação comunitária, como ideias, respostas, membros e afiliações pessoais. A visibilidade das afiliações é privada por defeito.",
+            "Uma confirmação proporcional de idade para publicação pública. A Kintrae não recolhe documento de identificação para esta verificação por defeito.",
             "Mensagens enviadas à equipa e registos operacionais necessários para segurança, moderação, suporte e melhoria do serviço.",
             "Fontes públicas ou de terceiros usadas para verificar registos do diretório, incluindo sites e páginas de contacto de organizações.",
           ],
@@ -364,6 +373,13 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           title: "Os teus conteúdos",
           paragraphs: [
             "Envia apenas informação que podes partilhar. Não carregues imagens, nomes, logótipos ou documentos sem os direitos e permissões necessários. Não incluas dados privados, documentos de identificação, palavras-passe, informação médica ou dados sensíveis de outra pessoa. És responsável pela exatidão e legalidade do que submetes.",
+          ],
+        },
+        {
+          id: "age",
+          title: "Idade mínima para publicação pública",
+          paragraphs: [
+            "A Kintrae usa atualmente um modelo apenas para adultos na participação pública. Tens de ter pelo menos 18 anos para publicar uma ideia comunitária, juntar-te a uma ideia com participação visível, publicar uma atualização de organização ou responder publicamente. Não publiques em nome de alguém menor de 18 anos. Por defeito, a Kintrae usa uma confirmação por caixa de seleção e não pede documento de identificação, salvo se uma revisão específica de segurança ou legal mostrar que é necessária uma verificação mais forte.",
           ],
         },
         {

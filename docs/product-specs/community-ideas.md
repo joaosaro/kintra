@@ -36,6 +36,8 @@ require sign-in.
 A signed-in member can:
 
 - Start a community idea.
+- Confirm they are at least 18 before publishing public idea content or visible
+  participation.
 - Choose whether the idea is for a **space** or an **initiative**.
 - Join an approved idea.
 - Choose how they can participate: attend, organize, volunteer, offer space, or
@@ -93,6 +95,9 @@ stateDiagram-v2
 ## Product Boundaries
 
 - Ideas require sign-in to start or join.
+- Ideas require an 18+ public-posting confirmation for creation, joining,
+  organizer updates, and replies; Kintrae does not collect government ID for
+  this check by default.
 - Ideas use the same space versus initiative distinction as the public
   directory.
 - Public publication does not require curator approval.
