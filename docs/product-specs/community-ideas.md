@@ -56,8 +56,8 @@ owner. Seeded or imported ideas without a human owner are owned by Kintrae.
 
 ## Organizer Journey
 
-The member who starts an idea becomes its organizer. They can edit the idea
-while it is pending review and post organizer updates after it is approved.
+The member who starts an idea becomes its organizer. They can edit or delete
+the idea and post organizer updates after it is approved.
 
 Organizer updates are for practical progress, such as next steps, meeting
 plans, open needs, or a launch decision. They are not intended to become an

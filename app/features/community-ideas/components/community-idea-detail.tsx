@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
+import { Form } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
-import { ButtonLink } from "~/components/ui/button";
+import { Button, ButtonLink } from "~/components/ui/button";
 import {
   getCommunityIdeaParticipationLabel,
   getCommunityIdeaStatusLabel,
@@ -57,6 +58,21 @@ export function CommunityIdeaDetail({
               <ButtonLink variant="primary" to={localizedPath(`/ideas/${idea.slug}/edit`)}>
                 {t("Edit idea")}
               </ButtonLink>
+            ) : null}
+            {isOwner ? (
+              <Form
+                method="post"
+                onSubmit={(event) => {
+                  if (!window.confirm(t("Delete this idea? This cannot be undone."))) {
+                    event.preventDefault();
+                  }
+                }}
+              >
+                <input name="intent" type="hidden" value="delete" />
+                <Button type="submit" variant="danger">
+                  {t("Delete idea")}
+                </Button>
+              </Form>
             ) : null}
           </div>
         </header>

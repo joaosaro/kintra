@@ -1010,6 +1010,8 @@ const en = {
   "Optional intro": "Optional intro",
   "Share what you can help with.": "Share what you can help with.",
   "Edit idea": "Edit idea",
+  "Delete idea": "Delete idea",
+  "Delete this idea? This cannot be undone.": "Delete this idea? This cannot be undone.",
   "Updates and interaction": "Updates and interaction",
   "No organizer updates yet.": "No organizer updates yet.",
   "Post organizer update": "Post organizer update",

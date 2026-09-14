@@ -565,6 +565,32 @@ export async function leaveCommunityIdea({
   throw redirect(getIdeaPath(locale, idea.slug, { notice: "left" }), { headers });
 }
 
+export async function deleteCommunityIdea({
+  headers,
+  idea,
+  locale,
+  supabase,
+  userId,
+}: {
+  headers: Headers;
+  idea: CommunityIdeaDetail;
+  locale: SupportedLocale;
+  supabase: SupabaseClient;
+  userId: string;
+}) {
+  if (idea.createdBy !== userId) {
+    throw new Response("Forbidden", { headers, status: 403 });
+  }
+
+  const { error } = await supabase.from("community_ideas").delete().eq("id", idea.id);
+
+  if (error) {
+    throw error;
+  }
+
+  throw redirect(localizePath(locale, "/ideas"), { headers });
+}
+
 export async function addCommunityIdeaUpdate({
   formData,
   headers,
