@@ -39,7 +39,8 @@ The contributor supplies the information needed for a curator to evaluate and
 shape the record: name, description, city, neighborhood, category data, legal
 form, entity type, website, contact email, address, coordinates, location
 visibility, entrance criteria, submitter relationship, source URL, supporting
-note, optional logo, and up to two optional photos with manual ordering.
+note, optional logo, and up to two optional photos with manual ordering. An
+exact map location requires coordinates; its textual address may be omitted.
 
 ## Media Behavior
 
@@ -60,6 +61,10 @@ image to WebP, and discards source metadata including EXIF GPS. The attestation
 is versioned and retained with the contribution record. Curators use the legal
 notice workflow for disputed copyright, portrait, child-safety, or sensitive
 media and may withhold or remove media during assessment.
+
+If a logo upload fails, the retry flow must require the contributor to select
+the logo again or explicitly choose to continue without it. A failed upload must
+not be silently treated as though the contributor removed the logo.
 
 ## Product Boundaries
 

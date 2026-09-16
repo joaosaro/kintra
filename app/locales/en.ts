@@ -1,5 +1,13 @@
 const en = {
   About: "About",
+  "Contact Kintrae through About": "Contact Kintrae through About",
+  "Please review before continuing": "Please review before continuing",
+  "Privacy notice": "Privacy notice",
+  "Terms of use": "Terms of use",
+  "Legal identity": "Legal identity",
+  "Data rights": "Data rights",
+  "Storage and cookies": "Storage and cookies",
+  "Report content": "Report content",
   "About - Kintrae": "About - Kintrae",
   "About Kintrae's purpose and values.": "About Kintrae's purpose and values.",
   "What is it?": "What is it?",
@@ -134,6 +142,8 @@ const en = {
   "Choose whether this stays private or helps others discover the community around this organization.":
     "Choose whether this stays private or helps others discover the community around this organization.",
   "Could not add this image.": "Could not add this image.",
+  "Choose the logo again or explicitly continue without it.":
+    "Choose the logo again or explicitly continue without it.",
   "Could not add these images.": "Could not add these images.",
   Category: "Category",
   "Choose a category": "Choose a category",
@@ -178,6 +188,8 @@ const en = {
   "Contact and context": "Contact and context",
   Contact: "Contact",
   "Contact email": "Contact email",
+  "I represent this community and want to claim its profile":
+    "I represent this community and want to claim its profile",
   Coordinates: "Coordinates",
   Curator: "Curator",
   "Community venue interior": "Community venue interior",
@@ -223,8 +235,7 @@ const en = {
   "Entity type": "Entity type",
   Error: "Error",
   "Exact address": "Exact address",
-  "Exact locations require an address and coordinates.":
-    "Exact locations require an address and coordinates.",
+  "Exact locations require coordinates.": "Exact locations require coordinates.",
   "Entrance criteria": "Entrance criteria",
   "Entrance criteria (English)": "Entrance criteria (English)",
   "Entrance criteria (Portuguese)": "Entrance criteria (Portuguese)",
@@ -311,6 +322,10 @@ const en = {
   Location: "Location",
   "Location visibility": "Location visibility",
   Logo: "Logo",
+  "The previous upload failed. Choose the logo again before submitting.":
+    "The previous upload failed. Choose the logo again before submitting.",
+  "Keep the current logo": "Keep the current logo",
+  "Continue without a logo": "Continue without a logo",
   "Political alignment disclosure": "Political alignment disclosure",
   "Public position": "Public position",
   "Public position unknown": "Public position unknown",
@@ -538,6 +553,8 @@ const en = {
   "Reference point": "Reference point",
   "Supporting note": "Supporting note",
   "Sources and supporting notes": "Sources and supporting notes",
+  "Your request will be reviewed after the community is approved. Ownership is not assigned automatically.":
+    "Your request will be reviewed after the community is approved. Ownership is not assigned automatically.",
   "Submitter relationship": "Submitter relationship",
   "This image is too large.": "This image is too large.",
   "Added {{count}} photos": "Added {{count}} photos",
@@ -868,7 +885,12 @@ const en = {
   "Describe the idea with at least 40 characters.":
     "Describe the idea with at least 40 characters.",
   "Add a city or municipality.": "Add a city or municipality.",
+  "Choose a city or municipality.": "Choose a city or municipality.",
+  "Choose a neighborhood from the selected city.":
+    "Choose a neighborhood from the selected city.",
   "Choose at least one kind of help.": "Choose at least one kind of help.",
+  "Confirm you are at least 18 before posting publicly.":
+    "Confirm you are at least 18 before posting publicly.",
   "Could not start this community idea. Please try again.":
     "Could not start this community idea. Please try again.",
   "Could not create a unique idea link. Please try again.":
@@ -878,6 +900,8 @@ const en = {
   "Community Ideas": "Community Ideas",
   Communities: "Communities",
   Ideas: "Ideas",
+  "Groups and spaces that already exist": "Groups and spaces that already exist",
+  "Proposals looking for people": "Proposals looking for people",
   Results: "Results",
   "Active initiatives near you": "Active initiatives near you",
   "Search by name, interest, activity, or place": "Search by name, interest, activity, or place",
@@ -961,6 +985,10 @@ const en = {
   "Organizer visibility": "Organizer visibility",
   Public: "Public",
   "Members only": "Members only",
+  "I confirm I am at least 18 and will not post for someone under 18.":
+    "I confirm I am at least 18 and will not post for someone under 18.",
+  "Kintrae does not collect government ID for this check by default.":
+    "Kintrae does not collect government ID for this check by default.",
   "Submit idea for review": "Submit idea for review",
   "Publish idea": "Publish idea",
   "Save idea": "Save idea",
@@ -982,6 +1010,9 @@ const en = {
   "Optional intro": "Optional intro",
   "Share what you can help with.": "Share what you can help with.",
   "Edit idea": "Edit idea",
+  "Delete idea": "Delete idea",
+  "Delete this idea? This cannot be undone.": "Delete this idea? This cannot be undone.",
+  "You are the organizer": "You are the organizer",
   "Updates and interaction": "Updates and interaction",
   "No organizer updates yet.": "No organizer updates yet.",
   "Post organizer update": "Post organizer update",

@@ -38,9 +38,11 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     getSubmissionPhotos(supabase, submission.id, true),
   ]);
 
-  const errorMessage = new URL(request.url).searchParams.get("error");
+  const searchParams = new URL(request.url).searchParams;
+  const errorMessage = searchParams.get("error");
+  const retryLogoUpload = searchParams.get("retryLogo") === "1";
 
-  return data({ errorMessage, locale, logo, photos, submission }, { headers });
+  return data({ errorMessage, locale, logo, photos, retryLogoUpload, submission }, { headers });
 }
 
 export async function action({ params, request }: Route.ActionArgs) {
@@ -85,6 +87,7 @@ export default function EditSubmission({ actionData, loaderData }: Route.Compone
       }}
       logo={loaderData.logo}
       photos={loaderData.photos}
+      retryLogoUpload={loaderData.retryLogoUpload}
       values={actionData?.values ?? loaderData.submission}
     />
   );

@@ -1,3 +1,4 @@
+import { cityExists, neighborhoodExists } from "~/lib/locations/location-taxonomy";
 import { categories } from "~/lib/organizations/fixtures";
 import { organizationTypes } from "~/lib/organizations/types";
 
@@ -16,10 +17,19 @@ import type {
   CommunityIdeaParticipationType,
   CommunityIdeaStatus,
 } from "./types";
+import type { LocationCityOption } from "~/lib/locations/location-taxonomy";
 import type { CategoryKey, OrganizationType } from "~/lib/organizations/types";
 
-export type CommunityIdeaFormErrors = Partial<Record<keyof CommunityIdeaFormValues | "form", string>>;
-export type CommunityIdeaJoinErrors = Partial<Record<keyof CommunityIdeaJoinValues | "form", string>>;
+export type CommunityIdeaFormErrors = Partial<
+  Record<keyof CommunityIdeaFormValues | "ageConfirmation" | "form", string>
+>;
+export type CommunityIdeaJoinErrors = Partial<
+  Record<keyof CommunityIdeaJoinValues | "ageConfirmation" | "form", string>
+>;
+
+export function hasCommunityIdeaAgeConfirmation(formData: FormData) {
+  return formData.get("ageConfirmation") === "yes";
+}
 
 export function isCommunityIdeaStatus(value: string): value is CommunityIdeaStatus {
   return communityIdeaStatuses.includes(value as CommunityIdeaStatus);
@@ -51,7 +61,10 @@ export function isCommunityIdeaType(value: string): value is OrganizationType {
   return organizationTypes.includes(value as OrganizationType);
 }
 
-export function parseCommunityIdeaForm(formData: FormData): {
+export function parseCommunityIdeaForm(
+  formData: FormData,
+  locationOptions: LocationCityOption[],
+): {
   errors: CommunityIdeaFormErrors;
   values: CommunityIdeaFormValues;
 } {
@@ -85,12 +98,20 @@ export function parseCommunityIdeaForm(formData: FormData): {
     errors.description = "Describe the idea with at least 40 characters.";
   }
 
-  if (!city) {
-    errors.city = "Add a city or municipality.";
+  if (!city || !cityExists(city, locationOptions)) {
+    errors.city = "Choose a city or municipality.";
+  }
+
+  if (neighborhood && !neighborhoodExists(city, neighborhood, locationOptions)) {
+    errors.neighborhood = "Choose a neighborhood from the selected city.";
   }
 
   if (participationNeeds.length === 0) {
     errors.participationNeeds = "Choose at least one kind of help.";
+  }
+
+  if (!hasCommunityIdeaAgeConfirmation(formData)) {
+    errors.ageConfirmation = "Confirm you are at least 18 before posting publicly.";
   }
 
   return {
@@ -120,9 +141,14 @@ export function parseCommunityIdeaJoinForm(formData: FormData): {
     ? participationValue
     : "attend";
   const visibility = isCommunityIdeaMemberVisibility(visibilityValue) ? visibilityValue : "members";
+  const errors: CommunityIdeaJoinErrors = {};
+
+  if (!hasCommunityIdeaAgeConfirmation(formData)) {
+    errors.ageConfirmation = "Confirm you are at least 18 before posting publicly.";
+  }
 
   return {
-    errors: {},
+    errors,
     values: { introNote, participationType, visibility },
   };
 }

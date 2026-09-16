@@ -155,9 +155,13 @@ participation or a community idea.
 - Do not present discovery and contribution as three equivalent cards.
   Discovery is already represented by the list and map, while adding a record
   and starting an idea are actions with different contexts.
-- Use a compact **Communities / Ideas** destination switch above the page
-  heading. Communities remains the map-first home; Ideas links to the separate
-  public ideas directory and shows the same switch with Ideas active.
+- Use a compact **Communities / Ideas** destination chooser above the page
+  heading. Each destination pairs a distinct icon with a short definition:
+  communities are groups and spaces that already exist; ideas are proposals
+  looking for people. Communities remains the map-first home; Ideas links to
+  the separate public ideas directory and shows the same chooser with Ideas
+  active. The active destination uses its own tinted surface and stronger
+  border instead of relying on text weight alone.
 - Beside the community results heading, show the compact contextual action
   **Add community**. It links to `/:language/submissions/new`.
 - The Ideas page owns its contextual **Start a community idea** action.
@@ -166,7 +170,8 @@ participation or a community idea.
 
 English:
 
-- Destination switch: "Communities" / "Ideas"
+- Destination chooser: "Communities — Groups and spaces that already exist" /
+  "Ideas — Proposals looking for people"
 - Trust line: "Kintrae uses reviewed public records so you can check where each
   community is and how to participate."
 - Contribution prompt: "Something missing or incorrect?" / "Add or correct a
@@ -174,7 +179,8 @@ English:
 
 Portuguese:
 
-- Destination switch: "Comunidades" / "Ideias"
+- Destination chooser: "Comunidades — Grupos e espaços que já existem" /
+  "Ideias — Propostas à procura de pessoas"
 - Trust line: "A Kintrae usa registos públicos revistos para poderes confirmar
   onde fica cada comunidade e como participar."
 - Contribution prompt: "Falta alguma coisa ou há algo incorreto?" / "Adicionar

@@ -1,8 +1,11 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 
 const hasSupabaseEnvironment =
   !!process.env.VITE_SUPABASE_URL && !!process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const publicSmokeTest = hasSupabaseEnvironment ? test : test.skip;
+const supabaseUrl = process.env.VITE_SUPABASE_URL;
+const supabasePublishableKey = process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+const discoveryOnboardingStorageKey = "kintrae:discovery-intro:v1";
 
 async function expectLoginGate(page: Page, path: string) {
   await page.goto(path);
@@ -10,6 +13,66 @@ async function expectLoginGate(page: Page, path: string) {
   await expect(page).toHaveURL(new RegExp(`/en/login\\?next=${encodeURIComponent(path)}`));
   await expect(page.getByRole("heading", { name: "Sign in to Kintrae" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Continue with Google" })).toBeVisible();
+}
+
+async function skipDiscoveryOnboarding(page: Page) {
+  await page.addInitScript((storageKey) => {
+    window.localStorage.setItem(storageKey, "dismissed");
+  }, discoveryOnboardingStorageKey);
+}
+
+function collectUnexpectedPageFailures(page: Page) {
+  const failures: string[] = [];
+
+  page.on("pageerror", (error) => {
+    failures.push(`Page error: ${error.message}`);
+  });
+
+  page.on("response", (response) => {
+    if (response.status() >= 500) {
+      failures.push(`${response.status()} ${response.url()}`);
+    }
+  });
+
+  return failures;
+}
+
+async function expectPublicDirectoryRestRead(request: APIRequestContext) {
+  const response = await request.get(`${supabaseUrl}/rest/v1/public_directory_entries`, {
+    headers: {
+      apikey: supabasePublishableKey ?? "",
+      Authorization: `Bearer ${supabasePublishableKey ?? ""}`,
+    },
+    params: {
+      limit: "1",
+      select: "id,slug,address,latitude,longitude,logo_object_path,source_url",
+    },
+  });
+
+  expect(response.status(), await response.text()).toBe(200);
+}
+
+async function expectPublicDirectoryRestRejectsUserFields(request: APIRequestContext) {
+  const response = await request.get(`${supabaseUrl}/rest/v1/public_directory_entries`, {
+    headers: {
+      apikey: supabasePublishableKey ?? "",
+      Authorization: `Bearer ${supabasePublishableKey ?? ""}`,
+    },
+    params: {
+      limit: "1",
+      select: "owner_user_id,submitter_id,supporting_note",
+    },
+  });
+
+  expect(response.status()).toBeGreaterThanOrEqual(400);
+}
+
+function firstNonUmbrellaProfileLink(page: Page) {
+  return page
+    .locator("article")
+    .filter({ has: page.getByRole("link", { name: /^Save / }) })
+    .first()
+    .getByRole("link", { name: /View (community|profile)/ });
 }
 
 test.describe("public localized pages", () => {
@@ -72,13 +135,14 @@ test.describe("public localized pages", () => {
   publicSmokeTest(
     "renders localized discovery and handles empty search results",
     async ({ page }) => {
+      await skipDiscoveryOnboarding(page);
       await page.goto("/en");
 
       await expect(page).toHaveTitle(/Kintrae - Local communities and initiatives/);
       await expect(page.getByRole("link", { name: "Kintrae home" })).toBeVisible();
       await expect(page.getByRole("search", { name: "Discover organizations" })).toBeVisible();
       await expect(page.getByRole("complementary", { name: "Organization results" })).toBeVisible();
-      await expect(page.getByText(/\d+ results?/)).toBeVisible();
+      await expect(page.getByText(/\d+ communities?/)).toBeVisible();
 
       await page.getByRole("button", { name: /Category/ }).click();
       await expect(page.getByRole("listbox")).toBeVisible();
@@ -86,11 +150,13 @@ test.describe("public localized pages", () => {
       await expect(page.getByRole("listbox")).toBeHidden();
 
       const searchbox = page.getByRole("searchbox", { name: "Search organizations" });
-      await searchbox.fill("unlikely-public-smoke-search-result");
-      await expect(searchbox).toHaveValue("unlikely-public-smoke-search-result");
+      await searchbox.click();
+      await searchbox.pressSequentially("unlikely-public-smoke-search-result");
 
-      await expect(page.getByText("No organizations found here yet.")).toBeVisible();
-      await expect(page.getByRole("link", { name: "Add your organization" })).toHaveAttribute(
+      await expect(
+        page.getByText("No results match these filters. Try a broader place or interest."),
+      ).toBeVisible();
+      await expect(page.getByRole("link", { name: "Add community" })).toHaveAttribute(
         "href",
         "/en/submissions/new",
       );
@@ -98,13 +164,14 @@ test.describe("public localized pages", () => {
   );
 
   publicSmokeTest("opens the first available public organization profile", async ({ page }) => {
+    await skipDiscoveryOnboarding(page);
     await page.goto("/en");
 
-    const profileLinks = page.getByRole("link", { name: "View profile" });
-    const profileLinkCount = await profileLinks.count();
+    const profileLink = firstNonUmbrellaProfileLink(page);
+    const profileLinkCount = await profileLink.count();
     test.skip(profileLinkCount === 0, "No approved public organizations are available.");
 
-    await profileLinks.first().click();
+    await profileLink.click();
 
     await expect(page).toHaveURL(/\/en\/organizations\/[^/]+$/);
     await expect(page.getByRole("link", { name: "Back to results" })).toBeVisible();
@@ -117,6 +184,48 @@ test.describe("public localized pages", () => {
       /\/en\/login\?next=%2Fen%2Forganizations%2F[^/]+$/,
     );
   });
+
+  publicSmokeTest(
+    "keeps anonymous discovery and profile pages out of the server error boundary",
+    async ({ page }) => {
+      const failures = collectUnexpectedPageFailures(page);
+
+      await skipDiscoveryOnboarding(page);
+      await page.goto("/en");
+
+      await expect(page.getByRole("search", { name: "Discover organizations" })).toBeVisible();
+      await expect(page.getByRole("complementary", { name: "Organization results" })).toBeVisible();
+      await expect(page.getByRole("heading", { name: /Error|Oops!/ })).toHaveCount(0);
+      await expect(
+        page.getByText(/Unexpected Server Error|Unable to load organizations/i),
+      ).toHaveCount(0);
+
+      const profileLink = firstNonUmbrellaProfileLink(page);
+      const profileLinkCount = await profileLink.count();
+      test.skip(profileLinkCount === 0, "No approved public organizations are available.");
+
+      await profileLink.click();
+
+      await expect(page).toHaveURL(/\/en\/organizations\/[^/]+$/);
+      await expect(page.getByRole("heading", { name: /Error|Oops!/ })).toHaveCount(0);
+      await expect(
+        page.getByText(/Unexpected Server Error|Unable to load organization/i),
+      ).toHaveCount(0);
+      await expect(page.getByRole("navigation", { name: "Profile sections" })).toBeVisible();
+
+      expect(failures).toEqual([]);
+    },
+  );
+});
+
+test.describe("public Supabase data boundary", () => {
+  publicSmokeTest(
+    "allows anonymous reads of public directory data without exposing user-linked fields",
+    async ({ request }) => {
+      await expectPublicDirectoryRestRead(request);
+      await expectPublicDirectoryRestRejectsUserFields(request);
+    },
+  );
 });
 
 test.describe("public auth boundaries", () => {

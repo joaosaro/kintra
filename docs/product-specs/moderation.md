@@ -64,6 +64,30 @@ apply interim restrictions only where proportionate, protect reporter identity,
 and escalate authority orders, child-safety risk, and unresolved legal questions
 under the versioned moderation SOP.
 
+## Minors Safety Model
+
+Kintrae currently uses an adult-only model for public participation.
+Members must confirm that they are at least 18 before publishing a community
+idea, joining an idea with visible participation, posting an organizer update, or
+replying publicly. The product must not collect government ID by default for this
+check; stronger verification requires a specific safety or legal review.
+
+Moderation should treat the following as fast-escalation safety cases:
+
+- content that appears to identify, locate, target, groom, exploit, shame, or
+  pressure a child or minor
+- public posts that appear to be made by or on behalf of someone under 18
+- requests to move a young person into private contact channels
+- images, names, schedules, school details, home-location hints, or small-group
+  participation details that could expose a young person
+- reports from guardians, schools, youth workers, trusted organizations, or the
+  young person themselves
+
+The DPIA must test child-risk scenarios before public ideas are considered
+launch-ready, including underage self-posting, false age confirmation, small-count
+reidentification, doxxing or stalking, hostile organization contact, pressure to
+join offline activities, and moderator access to reports involving children.
+
 ## Product Boundaries
 
 - Moderation is role-gated.

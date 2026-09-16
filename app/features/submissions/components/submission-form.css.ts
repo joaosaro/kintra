@@ -182,6 +182,43 @@ export const sourceFieldset = style({
   background: "rgba(62, 124, 56, 0.03)",
   margin: "8px 0",
 });
+
+export const claimFieldset = style({
+  display: "grid",
+  gap: 10,
+  margin: 0,
+  padding: 16,
+  border: `1px solid ${vars.color.lineStrong}`,
+  borderRadius: vars.radius.control,
+  background: "rgba(62, 124, 56, 0.03)",
+});
+
+globalStyle(`${claimFieldset} label`, {
+  display: "grid",
+  gridTemplateColumns: "auto minmax(0, 1fr)",
+  alignItems: "start",
+  gap: 12,
+  fontWeight: 650,
+});
+
+globalStyle(`${claimFieldset} input`, {
+  width: 18,
+  height: 18,
+  marginTop: 2,
+});
+
+globalStyle(`${claimFieldset} span`, {
+  display: "grid",
+  gap: 5,
+});
+
+globalStyle(`${claimFieldset} small`, {
+  color: vars.color.muted,
+  fontSize: 14,
+  fontWeight: 450,
+  lineHeight: 1.5,
+});
+
 globalStyle(`${sourceFieldset} legend`, {
   marginBottom: 6,
   padding: "0 8px",

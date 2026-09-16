@@ -10,6 +10,7 @@ export default [
       route("faq", "routes/faq.tsx"),
       route("legal", "routes/legal.tsx"),
       route("legal/report", "routes/legal.report.tsx"),
+      route("legal/:page", "routes/legal.$page.tsx"),
       route("ideas", "routes/ideas.tsx"),
       route("ideas/new", "routes/ideas.new.tsx"),
       route("ideas/:slug", "routes/ideas.$slug.tsx"),

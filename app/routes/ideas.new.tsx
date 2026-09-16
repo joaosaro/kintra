@@ -4,6 +4,7 @@ import { CommunityIdeaForm } from "~/features/community-ideas/components/communi
 import { requireUser } from "~/lib/auth/require-user.server";
 import { createCommunityIdea } from "~/lib/community-ideas/community-ideas.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
+import { listLocationCityOptions } from "~/lib/locations/location-taxonomy.server";
 
 import type { Route } from "./+types/ideas.new";
 
@@ -15,9 +16,10 @@ export function meta({ loaderData }: Route.MetaArgs) {
 
 export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
-  const { headers } = await requireUser(request, localizePath(locale, "/ideas/new"));
+  const { headers, supabase } = await requireUser(request, localizePath(locale, "/ideas/new"));
+  const locationOptions = await listLocationCityOptions(supabase);
 
-  return data({ locale }, { headers });
+  return data({ locale, locationOptions }, { headers });
 }
 
 export async function action({ params, request }: Route.ActionArgs) {
@@ -37,6 +39,13 @@ export async function action({ params, request }: Route.ActionArgs) {
   return data(result, { headers, status: 400 });
 }
 
-export default function NewIdea({ actionData }: Route.ComponentProps) {
-  return <CommunityIdeaForm errors={actionData?.errors} mode="create" values={actionData?.values} />;
+export default function NewIdea({ actionData, loaderData }: Route.ComponentProps) {
+  return (
+    <CommunityIdeaForm
+      errors={actionData?.errors}
+      locationOptions={loaderData.locationOptions}
+      mode="create"
+      values={actionData?.values}
+    />
+  );
 }

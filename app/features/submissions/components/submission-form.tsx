@@ -6,6 +6,7 @@ import { Form, Link } from "react-router";
 import { SiteHeader } from "~/components/site-header";
 import { Alert } from "~/components/ui/alert";
 import { Button } from "~/components/ui/button";
+import { LegalLinks } from "~/features/legal/components/legal-links";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
 import { MediaRightsConfirmation } from "./media-rights-confirmation";
@@ -50,6 +51,7 @@ type SubmissionFormProps = {
   isAuthenticated?: boolean;
   logo?: SubmissionLogo | null;
   photos?: SubmissionPhoto[];
+  retryLogoUpload?: boolean;
   submitted?: boolean;
   values?: SubmissionFormValues;
 };
@@ -59,6 +61,7 @@ export function SubmissionForm({
   isAuthenticated = true,
   logo = null,
   photos = [],
+  retryLogoUpload = false,
   submitted = false,
   values = emptyValues,
 }: SubmissionFormProps) {
@@ -91,6 +94,7 @@ export function SubmissionForm({
             errors={errors}
             isAuthenticated={isAuthenticated}
             logo={logo}
+            retryLogoUpload={retryLogoUpload}
             values={values}
           />
           <SubmissionLocationSection
@@ -99,9 +103,14 @@ export function SubmissionForm({
             selectedCity={selectedCity}
             values={values}
           />
-          <SubmissionContactSection errors={errors} values={values} />
+          <SubmissionContactSection
+            errors={errors}
+            isAuthenticated={isAuthenticated}
+            values={values}
+          />
           <SubmissionPhotosSection isAuthenticated={isAuthenticated} photos={photos} />
           <MediaRightsConfirmation error={errors.mediaRights} isAuthenticated={isAuthenticated} />
+          <LegalLinks pages={["privacy", "terms", "cookies", "reporting"]} />
 
           <div className={styles.actions}>
             <Button type="submit" variant="primary">

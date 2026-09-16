@@ -2,6 +2,14 @@ import type en from "./en";
 
 const pt = {
   About: "Sobre",
+  "Contact Kintrae through About": "Contacta a Kintrae através da página Sobre",
+  "Please review before continuing": "Consulta antes de continuar",
+  "Privacy notice": "Aviso de privacidade",
+  "Terms of use": "Termos de utilização",
+  "Legal identity": "Identidade legal",
+  "Data rights": "Direitos sobre os dados",
+  "Storage and cookies": "Armazenamento e cookies",
+  "Report content": "Denunciar conteúdo",
   "About - Kintrae": "Sobre - Kintrae",
   "About Kintrae's purpose and values.": "Sobre a missão e valores do Kintrae.",
   "What is it?": "O que é?",
@@ -138,6 +146,8 @@ const pt = {
   "Choose whether this stays private or helps others discover the community around this organization.":
     "Escolhe se isto fica privado ou ajuda outras pessoas a descobrir a comunidade à volta desta organização.",
   "Could not add this image.": "Não foi possível adicionar esta imagem.",
+  "Choose the logo again or explicitly continue without it.":
+    "Selecione novamente o logótipo ou escolha explicitamente continuar sem ele.",
   "Could not add these images.": "Não foi possível adicionar estas imagens.",
   Category: "Categoria",
   "Choose a category": "Escolhe uma categoria",
@@ -182,6 +192,8 @@ const pt = {
   "Contact and context": "Contacto e contexto",
   Contact: "Contacto",
   "Contact email": "Email de contacto",
+  "I represent this community and want to claim its profile":
+    "Represento esta comunidade e quero reivindicar o seu perfil",
   Coordinates: "Coordenadas",
   Curator: "Curador",
   "Community venue interior": "Interior de um espaço comunitário",
@@ -227,8 +239,7 @@ const pt = {
   "Entity type": "Tipo de entidade",
   Error: "Erro",
   "Exact address": "Morada exata",
-  "Exact locations require an address and coordinates.":
-    "Localizações exatas requerem morada e coordenadas.",
+  "Exact locations require coordinates.": "Localizações exatas requerem coordenadas.",
   "Entrance criteria": "Critérios de entrada",
   "Entrance criteria (English)": "Critérios de entrada (inglês)",
   "Entrance criteria (Portuguese)": "Critérios de entrada (português)",
@@ -315,6 +326,10 @@ const pt = {
   Location: "Localização",
   "Location visibility": "Visibilidade da localização",
   Logo: "Logótipo",
+  "The previous upload failed. Choose the logo again before submitting.":
+    "O envio anterior falhou. Selecione novamente o logótipo antes de submeter.",
+  "Keep the current logo": "Manter o logótipo atual",
+  "Continue without a logo": "Continuar sem logótipo",
   "Political alignment disclosure": "Divulgação de alinhamento político",
   "Public position": "Posição pública",
   "Public position unknown": "Posição pública desconhecida",
@@ -542,6 +557,8 @@ const pt = {
   "Reference point": "Ponto de referência",
   "Supporting note": "Nota de suporte",
   "Sources and supporting notes": "Fontes e notas de suporte",
+  "Your request will be reviewed after the community is approved. Ownership is not assigned automatically.":
+    "O teu pedido será analisado depois de a comunidade ser aprovada. A propriedade não é atribuída automaticamente.",
   "Submitter relationship": "Relação do autor da contribuição",
   "This image is too large.": "Esta imagem é demasiado grande.",
   "Added {{count}} photos": "{{count}} fotos adicionadas",
@@ -881,7 +898,12 @@ const pt = {
   "Describe the idea with at least 40 characters.":
     "Descreve a ideia com pelo menos 40 caracteres.",
   "Add a city or municipality.": "Adiciona uma cidade ou município.",
+  "Choose a city or municipality.": "Escolhe uma cidade ou município.",
+  "Choose a neighborhood from the selected city.":
+    "Escolhe um bairro da cidade selecionada.",
   "Choose at least one kind of help.": "Escolhe pelo menos um tipo de ajuda.",
+  "Confirm you are at least 18 before posting publicly.":
+    "Confirma que tens pelo menos 18 anos antes de publicar.",
   "Could not start this community idea. Please try again.":
     "Não foi possível iniciar esta ideia comunitária. Tenta novamente.",
   "Could not create a unique idea link. Please try again.":
@@ -891,6 +913,8 @@ const pt = {
   "Community Ideas": "Ideias Comunitárias",
   Communities: "Comunidades",
   Ideas: "Ideias",
+  "Groups and spaces that already exist": "Grupos e espaços que já existem",
+  "Proposals looking for people": "Propostas à procura de pessoas",
   Results: "Resultados",
   "Active initiatives near you": "Iniciativas ativas perto de ti",
   "Search by name, interest, activity, or place":
@@ -976,6 +1000,10 @@ const pt = {
   "Organizer visibility": "Visibilidade de organizador",
   Public: "Público",
   "Members only": "Só membros",
+  "I confirm I am at least 18 and will not post for someone under 18.":
+    "Confirmo que tenho pelo menos 18 anos e que não vou publicar por alguém menor de 18 anos.",
+  "Kintrae does not collect government ID for this check by default.":
+    "A Kintrae não recolhe documento de identificação para esta verificação por defeito.",
   "Submit idea for review": "Submeter ideia para revisão",
   "Publish idea": "Publicar ideia",
   "Save idea": "Guardar ideia",
@@ -997,6 +1025,9 @@ const pt = {
   "Optional intro": "Introdução opcional",
   "Share what you can help with.": "Partilha como podes ajudar.",
   "Edit idea": "Editar ideia",
+  "Delete idea": "Eliminar ideia",
+  "Delete this idea? This cannot be undone.": "Eliminar esta ideia? Esta ação não pode ser desfeita.",
+  "You are the organizer": "És a pessoa organizadora",
   "Updates and interaction": "Atualizações e interação",
   "No organizer updates yet.": "Ainda não há atualizações de organização.",
   "Post organizer update": "Publicar atualização de organização",

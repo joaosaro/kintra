@@ -19,9 +19,11 @@ type TKey = keyof typeof en;
 export function JoinIdeaPanel({
   idea,
   isAuthenticated,
+  isOwner,
 }: {
   idea: CommunityIdeaDetail;
   isAuthenticated: boolean;
+  isOwner: boolean;
 }) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
@@ -34,6 +36,17 @@ export function JoinIdeaPanel({
         <ButtonLink variant="primary" to={localizedPath(`/login?next=/ideas/${idea.slug}`)}>
           {t("Sign in")}
         </ButtonLink>
+      </section>
+    );
+  }
+
+  if (isOwner) {
+    return (
+      <section className={styles.panel}>
+        <h2>{t("You are the organizer")}</h2>
+        <p>
+          {t("Participation")}: {t("Organize")}
+        </p>
       </section>
     );
   }
@@ -88,6 +101,13 @@ export function JoinIdeaPanel({
             placeholder={t("Share what you can help with.")}
           />
         </div>
+        <label className={styles.checkbox}>
+          <input name="ageConfirmation" type="checkbox" value="yes" required />
+          {t("I confirm I am at least 18 and will not post for someone under 18.")}
+        </label>
+        <p className={styles.hint}>
+          {t("Kintrae does not collect government ID for this check by default.")}
+        </p>
         <Button type="submit" variant="primary">
           {t("Join this idea")}
         </Button>

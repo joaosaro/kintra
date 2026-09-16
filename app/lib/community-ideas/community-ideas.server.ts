@@ -1,11 +1,13 @@
 import { redirect } from "react-router";
 
 import { localizePath } from "~/lib/i18n";
+import { listLocationCityOptions } from "~/lib/locations/location-taxonomy.server";
 import { notifyCommunityIdeaCreated } from "~/lib/notifications/admin-notifications.server";
 import { categories } from "~/lib/organizations/fixtures";
 import { slugify } from "~/lib/utils/slugify";
 
 import {
+  hasCommunityIdeaAgeConfirmation,
   isCommunityIdeaParticipationType,
   isCommunityIdeaStatus,
   isCommunityIdeaType,
@@ -406,7 +408,8 @@ export async function createCommunityIdea({
   supabase: SupabaseClient;
   user: User;
 }) {
-  const parsed = parseCommunityIdeaForm(formData);
+  const locationOptions = await listLocationCityOptions(supabase);
+  const parsed = parseCommunityIdeaForm(formData, locationOptions);
 
   if (Object.keys(parsed.errors).length > 0) {
     return { errors: parsed.errors, values: parsed.values };
@@ -423,10 +426,28 @@ export async function createCommunityIdea({
     const { data, error } = await supabase
       .from("community_ideas")
       .insert(payload)
-      .select("slug")
+      .select("id, slug")
       .single();
 
     if (!error && data) {
+      const { error: organizerError } = await supabase.from("community_idea_members").insert({
+        display_name: displayName,
+        idea_id: String(data.id),
+        participation_type: "organize",
+        public_posting_age_confirmed_at: new Date().toISOString(),
+        user_id: user.id,
+        visibility: "private",
+      });
+
+      if (organizerError) {
+        await supabase.from("community_ideas").delete().eq("id", String(data.id));
+
+        return {
+          errors: { form: "Could not start this community idea. Please try again." },
+          values: parsed.values,
+        };
+      }
+
       await notifyCommunityIdeaCreated({
         category: parsed.values.category,
         city: parsed.values.city,
@@ -470,6 +491,7 @@ function toIdeaPayload(
     neighborhood: values.neighborhood || null,
     organizer_visibility: values.organizerVisibility,
     participation_needs: values.participationNeeds,
+    public_posting_age_confirmed_at: new Date().toISOString(),
     slug: context.slug,
     status: "open",
     summary: values.summary,
@@ -490,7 +512,8 @@ export async function updateCommunityIdea({
   locale: SupportedLocale;
   supabase: SupabaseClient;
 }) {
-  const parsed = parseCommunityIdeaForm(formData);
+  const locationOptions = await listLocationCityOptions(supabase);
+  const parsed = parseCommunityIdeaForm(formData, locationOptions);
 
   if (Object.keys(parsed.errors).length > 0) {
     return { errors: parsed.errors, values: parsed.values };
@@ -506,6 +529,7 @@ export async function updateCommunityIdea({
       neighborhood: parsed.values.neighborhood || null,
       organizer_visibility: parsed.values.organizerVisibility,
       participation_needs: parsed.values.participationNeeds,
+      public_posting_age_confirmed_at: new Date().toISOString(),
       summary: parsed.values.summary,
       title: parsed.values.title,
     })
@@ -537,6 +561,13 @@ export async function joinCommunityIdea({
   user: User;
 }) {
   const parsed = parseCommunityIdeaJoinForm(formData);
+
+  if (Object.keys(parsed.errors).length > 0) {
+    throw redirect(getIdeaPath(locale, idea.slug, { error: "age-confirmation-required" }), {
+      headers,
+    });
+  }
+
   const payload = toJoinPayload(parsed.values, {
     displayName: getDisplayName(user),
     ideaId: idea.id,
@@ -562,6 +593,7 @@ function toJoinPayload(
     idea_id: context.ideaId,
     intro_note: values.introNote || null,
     participation_type: values.participationType,
+    public_posting_age_confirmed_at: new Date().toISOString(),
     user_id: context.userId,
     visibility: values.visibility,
   };
@@ -580,6 +612,10 @@ export async function leaveCommunityIdea({
   supabase: SupabaseClient;
   userId: string;
 }) {
+  if (idea.createdBy === userId) {
+    throw new Response("Forbidden", { headers, status: 403 });
+  }
+
   await supabase
     .from("community_idea_members")
     .delete()
@@ -589,21 +625,54 @@ export async function leaveCommunityIdea({
   throw redirect(getIdeaPath(locale, idea.slug, { notice: "left" }), { headers });
 }
 
+export async function deleteCommunityIdea({
+  headers,
+  idea,
+  locale,
+  supabase,
+  userId,
+}: {
+  headers: Headers;
+  idea: CommunityIdeaDetail;
+  locale: SupportedLocale;
+  supabase: SupabaseClient;
+  userId: string;
+}) {
+  if (idea.createdBy !== userId) {
+    throw new Response("Forbidden", { headers, status: 403 });
+  }
+
+  const { error } = await supabase.from("community_ideas").delete().eq("id", idea.id);
+
+  if (error) {
+    throw error;
+  }
+
+  throw redirect(localizePath(locale, "/ideas"), { headers });
+}
+
 export async function addCommunityIdeaUpdate({
-  body,
+  formData,
   headers,
   idea,
   locale,
   supabase,
   user,
 }: {
-  body: string;
+  formData: FormData;
   headers: Headers;
   idea: CommunityIdeaDetail;
   locale: SupportedLocale;
   supabase: SupabaseClient;
   user: User;
 }) {
+  if (!hasCommunityIdeaAgeConfirmation(formData)) {
+    throw redirect(getIdeaPath(locale, idea.slug, { error: "age-confirmation-required" }), {
+      headers,
+    });
+  }
+
+  const body = String(formData.get("body") ?? "");
   const trimmed = body.trim().slice(0, 1600);
 
   if (trimmed.length >= 5) {
@@ -612,6 +681,7 @@ export async function addCommunityIdeaUpdate({
       author_id: user.id,
       body: trimmed,
       idea_id: idea.id,
+      public_posting_age_confirmed_at: new Date().toISOString(),
     });
   }
 
@@ -619,20 +689,27 @@ export async function addCommunityIdeaUpdate({
 }
 
 export async function addCommunityIdeaReply({
-  body,
+  formData,
   headers,
   idea,
   locale,
   supabase,
   user,
 }: {
-  body: string;
+  formData: FormData;
   headers: Headers;
   idea: CommunityIdeaDetail;
   locale: SupportedLocale;
   supabase: SupabaseClient;
   user: User;
 }) {
+  if (!hasCommunityIdeaAgeConfirmation(formData)) {
+    throw redirect(getIdeaPath(locale, idea.slug, { error: "age-confirmation-required" }), {
+      headers,
+    });
+  }
+
+  const body = String(formData.get("body") ?? "");
   const trimmed = body.trim().slice(0, 1200);
 
   if (trimmed.length >= 5) {
@@ -641,6 +718,7 @@ export async function addCommunityIdeaReply({
       author_id: user.id,
       body: trimmed,
       idea_id: idea.id,
+      public_posting_age_confirmed_at: new Date().toISOString(),
     });
   }
 

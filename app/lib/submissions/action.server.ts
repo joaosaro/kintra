@@ -63,6 +63,7 @@ export async function handleSubmissionAction({
   }
 
   const orderedPhotos = getOrderedPhotoUpload(formData);
+  const logoFile = getLogoFile(formData);
 
   if (orderedPhotos.error || !orderedPhotos.data) {
     return data(
@@ -74,8 +75,17 @@ export async function handleSubmissionAction({
     );
   }
 
-  const logoFile = getLogoFile(formData);
   const hasNewMedia = Boolean(logoFile) || orderedPhotos.data.filesByToken.size > 0;
+
+  if (formData.get("retryLogoUpload") === "1" && !logoFile) {
+    return data(
+      {
+        errors: { form: "Choose the logo again or explicitly continue without it." },
+        values,
+      },
+      { headers, status: 400 },
+    );
+  }
 
   if (hasNewMedia && formData.get("mediaRightsAccepted") !== "1") {
     return data(
@@ -103,7 +113,6 @@ export async function handleSubmissionAction({
   if (hasNewMedia) {
     await recordMediaRightsAttestation(supabase, user.id, submission.id);
   }
-
   if (logoFile) {
     const logoErrors = await uploadOrganizationLogo(
       supabase,
@@ -114,7 +123,10 @@ export async function handleSubmissionAction({
     );
 
     if (logoErrors.length > 0) {
-      const search = new URLSearchParams({ error: logoErrors[0] });
+      const search = new URLSearchParams({
+        error: logoErrors[0],
+        retryLogo: "1",
+      });
 
       return redirect(`${localizePath(locale, `/submissions/${submission.id}/edit`)}?${search}`, {
         headers,

@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Form } from "react-router";
 
 import { Button } from "~/components/ui/button";
+import { LegalLinks } from "~/features/legal/components/legal-links";
 import { teamJoinInterests } from "~/lib/team/team-join";
 
 import { joinInterestLabels, type TKey } from "./about-content";
@@ -39,6 +40,7 @@ export function JoinTeamTab() {
               "Sign in, choose any areas you are open to helping with, and an admin will follow up.",
             )}
           </p>
+          <LegalLinks pages={["privacy", "data-rights"]} />
           <Form className={styles.joinForm} method="post">
             <input name="intent" type="hidden" value="join-request" />
             <fieldset className={styles.checkboxGroup}>
@@ -73,6 +75,7 @@ export function JoinTeamTab() {
               "Use this form if you prefer a direct note. It sends an email without exposing the contact address.",
             )}
           </p>
+          <LegalLinks pages={["privacy", "data-rights"]} />
           <Form className={styles.joinForm} method="post">
             <input name="intent" type="hidden" value="email-contact" />
             <label className={styles.honeypot} aria-hidden="true">

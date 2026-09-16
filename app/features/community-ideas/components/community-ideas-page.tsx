@@ -6,6 +6,8 @@ import { Icon } from "~/components/icons";
 import { PrimaryJourneyNav } from "~/components/primary-journey-nav";
 import { SiteHeader } from "~/components/site-header";
 import { Button, ButtonLink, IconButton } from "~/components/ui/button";
+import { DiscoveryOnboarding } from "~/features/discovery/components/discovery-onboarding";
+import { useDiscoveryOnboarding } from "~/features/discovery/hooks/use-discovery-onboarding";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { categories } from "~/lib/organizations/fixtures";
 import { useHydrated, useIsMobileViewport } from "~/lib/utils/use-hydrated";
@@ -51,6 +53,7 @@ export function CommunityIdeasPage({
   const localizedPath = useLocalizedPath();
   const hydrated = useHydrated();
   const isMobile = useIsMobileViewport();
+  const onboarding = useDiscoveryOnboarding(false);
   const [view, setView] = useState<"list" | "map">("list");
   const [query, setQuery] = useState(initialFilters.query);
   const [category, setCategory] = useState<CategoryKey | "all">(initialFilters.category);
@@ -122,7 +125,17 @@ export function CommunityIdeasPage({
           aria-label={t("Idea results")}
         >
           <div className={styles.discoveryTop}>
-            <PrimaryJourneyNav active="ideas" />
+            <div className={styles.introTopRow}>
+              <PrimaryJourneyNav active="ideas" />
+              <Button
+                leadingIcon={<Icon name="spark" />}
+                onClick={onboarding.open}
+                size="sm"
+                variant="quiet"
+              >
+                {t("How it works")}
+              </Button>
+            </div>
             <div className={styles.compactHeader}>
               <h1>{t("Ideas people are building nearby")}</h1>
               <p>{t("Join practical proposals gathering people, skills, spaces, and momentum.")}</p>
@@ -343,6 +356,8 @@ export function CommunityIdeasPage({
           </div>
         </div>
       ) : null}
+
+      {onboarding.isOpen ? <DiscoveryOnboarding onDismiss={onboarding.dismiss} /> : null}
     </div>
   );
 }
