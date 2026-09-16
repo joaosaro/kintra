@@ -1025,6 +1025,25 @@ const pt = {
     "Novas ideias comunitárias aparecem aqui antes de ficarem públicas.",
   Approve: "Aprovar",
   Reject: "Rejeitar",
+  "If I upload media, I confirm that I may share it, that identifiable people consented, and that no child appears without guardian consent. I grant Kintrae a non-exclusive licence to review, adapt, publish, attribute, and remove accepted media.":
+    "Se enviar média, confirmo que a posso partilhar, que as pessoas identificáveis consentiram e que nenhuma criança aparece sem consentimento do representante legal. Concedo à Kintrae uma licença não exclusiva para rever, adaptar, publicar, atribuir e remover média aceite.",
+  "Required when adding a logo or photo.": "Obrigatório ao adicionar um logótipo ou fotografia.",
+  "Read the media and takedown terms": "Ler os termos de média e remoção",
+  "Confirm the media rights and consent statement before uploading.":
+    "Confirma a declaração de direitos de média e consentimento antes do envio.",
+  "Factual basis": "Base factual",
+  "Policy or legal ground": "Regra ou fundamento jurídico",
+  "Outcome summary": "Resumo do resultado",
+  "Restriction scope": "Âmbito da restrição",
+  "Restriction duration": "Duração da restrição",
+  "Redress information": "Informação sobre recurso",
+  "Optional when approving": "Opcional ao aprovar",
+  "Automated means materially contributed to this decision":
+    "Meios automatizados contribuíram materialmente para esta decisão",
+  "Moderation decision": "Decisão de moderação",
+  Automation: "Automação",
+  Used: "Utilizada",
+  "Not used": "Não utilizada",
 } satisfies Record<keyof typeof en, string>;
 
 export default pt;

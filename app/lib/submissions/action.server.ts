@@ -6,6 +6,7 @@ import { notifyOrganizationSubmission } from "~/lib/notifications/admin-notifica
 import { getLogoFile, getOrderedPhotoUpload } from "./files";
 import {
   getSubmissionPhotos,
+  recordMediaRightsAttestation,
   reconcileSubmissionPhotos,
   removeOrganizationLogo,
   uploadOrganizationLogo,
@@ -73,6 +74,21 @@ export async function handleSubmissionAction({
     );
   }
 
+  const logoFile = getLogoFile(formData);
+  const hasNewMedia = Boolean(logoFile) || orderedPhotos.data.filesByToken.size > 0;
+
+  if (hasNewMedia && formData.get("mediaRightsAccepted") !== "1") {
+    return data(
+      {
+        errors: {
+          mediaRights: "Confirm the media rights and consent statement before uploading.",
+        },
+        values,
+      },
+      { headers, status: 400 },
+    );
+  }
+
   const submission = id
     ? await updateSubmission(supabase, user.id, id, values)
     : await createSubmission(supabase, user.id, values);
@@ -84,7 +100,9 @@ export async function handleSubmissionAction({
     });
   }
 
-  const logoFile = getLogoFile(formData);
+  if (hasNewMedia) {
+    await recordMediaRightsAttestation(supabase, user.id, submission.id);
+  }
 
   if (logoFile) {
     const logoErrors = await uploadOrganizationLogo(

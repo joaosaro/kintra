@@ -244,6 +244,24 @@ launched idea into a formal submitted community or initiative.
 `space` and `initiative`. It is used for filtering and for later conversion
 paths, but it does not write to the concrete directory tables by itself.
 
+Compliance workflow tables are deliberately separate from public content:
+
+- `media_rights_attestations` records the versioned contributor warranty,
+  portrait consent, and child-image confirmation before new media is processed.
+- `legal_notices` accepts anonymous/authenticated inserts but permits reads and
+  decisions only to curators/admins. It stores precise notice facts and the
+  complete reasoned outcome.
+- `legal_notice_events` is an append-only curator audit trail for notice status
+  changes and decisions.
+- `content_moderation_decisions` is an append-only statement-of-reasons record;
+  the affected user and privileged moderators can read it.
+
+Image bytes are decoded with Sharp on the server. The decoded format must match
+the declared MIME type; accepted JPEG/PNG/WebP inputs are auto-rotated and
+re-encoded to WebP. Metadata is not copied, which removes EXIF/IPTC/XMP and GPS
+before storage. Browser MIME and filename extensions are never trusted as file
+signatures.
+
 Umbrella organizations are not saved, affiliated with, or claimed as
 initiatives. Visitors save or mark personal affiliations with concrete local
 spaces or initiatives, and representatives claim those concrete records unless

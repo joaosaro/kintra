@@ -68,6 +68,42 @@ export function CommunityIdeaDetail({ idea, isAuthenticated, privilegedAccess, u
               <p>{idea.description}</p>
             </section>
 
+            {idea.moderationDecision && (isOwner || privilegedAccess) ? (
+              <section className={styles.section}>
+                <h2>{t("Moderation decision")}</h2>
+                <p>{idea.moderationDecision.outcomeSummary}</p>
+                <p>
+                  <strong>{t("Factual basis")}:</strong> {idea.moderationDecision.factualBasis}
+                </p>
+                <p>
+                  <strong>{t("Policy or legal ground")}:</strong>{" "}
+                  {idea.moderationDecision.policyOrLegalGround}
+                </p>
+                {idea.moderationDecision.restrictionScope ? (
+                  <p>
+                    <strong>{t("Restriction scope")}:</strong>{" "}
+                    {idea.moderationDecision.restrictionScope}
+                  </p>
+                ) : null}
+                {idea.moderationDecision.restrictionDuration ? (
+                  <p>
+                    <strong>{t("Restriction duration")}:</strong>{" "}
+                    {idea.moderationDecision.restrictionDuration}
+                  </p>
+                ) : null}
+                <p>
+                  <strong>{t("Automation")}</strong>:{" "}
+                  {idea.moderationDecision.automationUsed ? t("Used") : t("Not used")}
+                </p>
+                {idea.moderationDecision.redressInformation ? (
+                  <p>
+                    <strong>{t("Redress information")}:</strong>{" "}
+                    {idea.moderationDecision.redressInformation}
+                  </p>
+                ) : null}
+              </section>
+            ) : null}
+
             <section className={styles.section}>
               <h2>{t("What this idea needs")}</h2>
               <div className={styles.needs}>

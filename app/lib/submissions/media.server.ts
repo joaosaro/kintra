@@ -1,3 +1,4 @@
+import { processImageUpload } from "./image-processing.server";
 import { validateLogoFile, validatePhotoFiles } from "./validation";
 
 import type { OrderedPhotoUploadData } from "./files";
@@ -216,14 +217,18 @@ export async function uploadSubmissionPhotos(
 
   for (const [index, file] of files.entries()) {
     const photoId = crypto.randomUUID();
-    const extension =
-      file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
-    const objectPath = `${userId}/${organizationId}/${photoId}.${extension}`;
-    const fileBytes = await file.arrayBuffer();
+    let processed;
+
+    try {
+      processed = await processImageUpload(file);
+    } catch (error) {
+      return [error instanceof Error ? error.message : `Could not read ${file.name}.`];
+    }
+    const objectPath = `${userId}/${organizationId}/${photoId}.${processed.extension}`;
     const { error: uploadError } = await supabase.storage
       .from("submission-photos")
-      .upload(objectPath, fileBytes, {
-        contentType: file.type,
+      .upload(objectPath, processed.bytes, {
+        contentType: processed.mimeType,
         upsert: false,
       });
 
@@ -232,9 +237,9 @@ export async function uploadSubmissionPhotos(
     }
 
     const { error: metadataError } = await supabase.from(target.table).insert({
-      byte_size: file.size,
+      byte_size: processed.bytes.byteLength,
       id: photoId,
-      mime_type: file.type,
+      mime_type: processed.mimeType,
       object_path: objectPath,
       original_name: file.name,
       sort_order: availableSortOrders[index],
@@ -250,10 +255,6 @@ export async function uploadSubmissionPhotos(
   }
 
   return [];
-}
-
-function photoExtension(mimeType: string) {
-  return mimeType === "image/png" ? "png" : mimeType === "image/webp" ? "webp" : "jpg";
 }
 
 function photoMetadata(
@@ -329,9 +330,18 @@ export async function reconcileSubmissionPhotos(
       return ["The selected photo files do not match."];
     }
     const id = crypto.randomUUID();
-    const objectPath = `${userId}/${organizationId}/${id}.${photoExtension(file.type)}`;
-    const { error } = await storage.upload(objectPath, await file.arrayBuffer(), {
-      contentType: file.type,
+    let processed;
+
+    try {
+      processed = await processImageUpload(file);
+    } catch (error) {
+      await storage.remove([...newPhotos.values()].map((photo) => photo.objectPath));
+
+      return [error instanceof Error ? error.message : `Could not read ${file.name}.`];
+    }
+    const objectPath = `${userId}/${organizationId}/${id}.${processed.extension}`;
+    const { error } = await storage.upload(objectPath, processed.bytes, {
+      contentType: processed.mimeType,
       upsert: false,
     });
 
@@ -341,9 +351,9 @@ export async function reconcileSubmissionPhotos(
       return [`Could not upload ${file.name}.`];
     }
     newPhotos.set(entry.token, {
-      byteSize: file.size,
+      byteSize: processed.bytes.byteLength,
       id,
-      mimeType: file.type,
+      mimeType: processed.mimeType,
       objectPath,
       originalName: file.name,
       sortOrder: 0,
@@ -368,10 +378,7 @@ export async function reconcileSubmissionPhotos(
   };
 
   if (existingPhotos.length > 0) {
-    const { error } = await supabase
-      .from(target.table)
-      .delete()
-      .eq(target.column, organizationId);
+    const { error } = await supabase.from(target.table).delete().eq(target.column, organizationId);
 
     if (error) {
       await cleanupUploads();
@@ -436,12 +443,17 @@ export async function uploadOrganizationLogo(
     return errors;
   }
 
-  const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
-  const objectPath = `${userId}/${organizationId}/logo/${crypto.randomUUID()}.${extension}`;
-  const fileBytes = await file.arrayBuffer();
+  let processed;
+
+  try {
+    processed = await processImageUpload(file);
+  } catch (error) {
+    return [error instanceof Error ? error.message : `Could not read ${file.name}.`];
+  }
+  const objectPath = `${userId}/${organizationId}/logo/${crypto.randomUUID()}.${processed.extension}`;
   const storage = supabase.storage.from("submission-photos");
-  const { error: uploadError } = await storage.upload(objectPath, fileBytes, {
-    contentType: file.type,
+  const { error: uploadError } = await storage.upload(objectPath, processed.bytes, {
+    contentType: processed.mimeType,
     upsert: false,
   });
 
@@ -450,8 +462,8 @@ export async function uploadOrganizationLogo(
   }
 
   const { error: metadataError } = await supabase.rpc("set_organization_logo", {
-    _logo_byte_size: file.size,
-    _logo_mime_type: file.type,
+    _logo_byte_size: processed.bytes.byteLength,
+    _logo_mime_type: processed.mimeType,
     _logo_object_path: objectPath,
     _logo_original_name: file.name,
     org_id: organizationId,
@@ -539,5 +551,24 @@ export async function removeSubmissionPhotos(
 
   if (deleteError) {
     throw new Error("Unable to remove photos.");
+  }
+}
+
+export async function recordMediaRightsAttestation(
+  supabase: SupabaseClient,
+  contributorId: string,
+  entryId: string,
+) {
+  const { error } = await supabase.from("media_rights_attestations").insert({
+    confirms_no_child_without_guardian_consent: true,
+    confirms_portrait_consent: true,
+    contributor_id: contributorId,
+    entry_id: entryId,
+    terms_version: "2026-09-16",
+    warrants_rights: true,
+  });
+
+  if (error) {
+    throw new Error("Unable to record the media rights confirmation.");
   }
 }

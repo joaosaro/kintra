@@ -33,6 +33,29 @@ export const description = style({
   lineHeight: 1.65,
 });
 export const form = style({ display: "grid", gap: 0 });
+export const rightsConfirmation = style({
+  display: "grid",
+  gap: 10,
+  padding: "22px 24px",
+  border: `1px solid ${vars.color.lineStrong}`,
+  borderRadius: vars.radius.control,
+  background: "rgba(62, 124, 56, 0.04)",
+});
+globalStyle(`${rightsConfirmation} label`, {
+  display: "flex",
+  gap: 12,
+  alignItems: "flex-start",
+  lineHeight: 1.55,
+  fontWeight: 600,
+});
+globalStyle(`${rightsConfirmation} input`, { marginTop: 5, flex: "0 0 auto" });
+globalStyle(`${rightsConfirmation} p`, {
+  margin: 0,
+  color: vars.color.muted,
+  fontSize: 14,
+  lineHeight: 1.5,
+});
+export const rightsError = style({ color: "#8f341f !important" });
 export const formError = style({
   padding: 16,
   border: "1px solid #b94f34",

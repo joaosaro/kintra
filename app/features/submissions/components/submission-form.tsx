@@ -8,6 +8,7 @@ import { Alert } from "~/components/ui/alert";
 import { Button } from "~/components/ui/button";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
+import { MediaRightsConfirmation } from "./media-rights-confirmation";
 import { SubmissionAboutSection } from "./submission-about-section";
 import { SubmissionContactSection } from "./submission-contact-section";
 import { SubmissionEntityTypeSection } from "./submission-entity-type-section";
@@ -100,6 +101,7 @@ export function SubmissionForm({
           />
           <SubmissionContactSection errors={errors} values={values} />
           <SubmissionPhotosSection isAuthenticated={isAuthenticated} photos={photos} />
+          <MediaRightsConfirmation error={errors.mediaRights} isAuthenticated={isAuthenticated} />
 
           <div className={styles.actions}>
             <Button type="submit" variant="primary">

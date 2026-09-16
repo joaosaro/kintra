@@ -18,7 +18,10 @@ export function meta({ loaderData }: Route.MetaArgs) {
 
 export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
-  const { headers, supabase } = await requireCurator(request, localizePath(locale, "/review/ideas"));
+  const { headers, supabase } = await requireCurator(
+    request,
+    localizePath(locale, "/review/ideas"),
+  );
   const ideas = await listPendingCommunityIdeas(supabase);
 
   return data({ ideas, locale }, { headers });
@@ -26,7 +29,10 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 
 export async function action({ params, request }: Route.ActionArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
-  const { headers, supabase } = await requireCurator(request, localizePath(locale, "/review/ideas"));
+  const { headers, supabase, user } = await requireCurator(
+    request,
+    localizePath(locale, "/review/ideas"),
+  );
   const formData = await request.formData();
   const ideaId = String(formData.get("ideaId") ?? "");
   const ideas = await listPendingCommunityIdeas(supabase);
@@ -36,7 +42,7 @@ export async function action({ params, request }: Route.ActionArgs) {
     throw new Response("Not found", { headers, status: 404 });
   }
 
-  return reviewCommunityIdea({ formData, headers, idea, locale, supabase });
+  return reviewCommunityIdea({ formData, headers, idea, locale, reviewer: user, supabase });
 }
 
 export default function ReviewIdeas({ loaderData }: Route.ComponentProps) {
