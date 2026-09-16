@@ -8,10 +8,15 @@ import type { SubmissionPhoto } from "~/lib/submissions/types";
 
 type SubmissionPhotosSectionProps = {
   isAuthenticated: boolean;
+  onNewPhotosChange: (hasNewPhotos: boolean) => void;
   photos: SubmissionPhoto[];
 };
 
-export function SubmissionPhotosSection({ isAuthenticated, photos }: SubmissionPhotosSectionProps) {
+export function SubmissionPhotosSection({
+  isAuthenticated,
+  onNewPhotosChange,
+  photos,
+}: SubmissionPhotosSectionProps) {
   const { t } = useTranslation();
 
   return (
@@ -27,7 +32,9 @@ export function SubmissionPhotosSection({ isAuthenticated, photos }: SubmissionP
           </p>
         </div>
       </div>
-      {isAuthenticated ? <PhotoDropzone existingPhotos={photos} /> : null}
+      {isAuthenticated ? (
+        <PhotoDropzone existingPhotos={photos} onNewMediaChange={onNewPhotosChange} />
+      ) : null}
     </section>
   );
 }

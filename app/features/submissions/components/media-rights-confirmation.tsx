@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
@@ -14,26 +15,50 @@ type Props = {
 export function MediaRightsConfirmation({ error, isAuthenticated }: Props) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (error) {
+      sectionRef.current?.focus();
+    }
+  }, [error]);
 
   if (!isAuthenticated) {
     return null;
   }
 
   return (
-    <section className={styles.rightsConfirmation}>
+    <section
+      aria-labelledby="media-rights-heading"
+      className={styles.rightsConfirmation}
+      ref={sectionRef}
+      tabIndex={-1}
+    >
+      <h2 id="media-rights-heading">{t("Before you submit images")}</h2>
       <label>
-        <input name="mediaRightsAccepted" type="checkbox" value="1" />
+        <input
+          aria-describedby={error ? "media-rights-help media-rights-error" : "media-rights-help"}
+          name="mediaRightsAccepted"
+          type="checkbox"
+          value="1"
+        />
         <span>
           {t(
-            "If I upload media, I confirm that I may share it, that identifiable people consented, and that no child appears without guardian consent. I grant Kintrae a non-exclusive licence to review, adapt, publish, attribute, and remove accepted media.",
+            "I have the rights or permission to share these images and let Kintrae use them in the directory. Anyone clearly identifiable agreed to publication; for a child, I have permission from a parent or legal guardian.",
           )}
         </span>
       </label>
-      <p>
-        {t("Required when adding a logo or photo.")}{" "}
-        <Link to={localizedPath("/legal")}>{t("Read the media and takedown terms")}</Link>
+      <p id="media-rights-help">
+        {t(
+          "Kintrae may adapt accepted images to fit the directory, publish them or remove them later.",
+        )}{" "}
+        <Link to={localizedPath("/legal")}>{t("How Kintrae uses images")}</Link>
       </p>
-      {error ? <p className={styles.rightsError}>{t(error as TKey)}</p> : null}
+      {error ? (
+        <p className={styles.rightsError} id="media-rights-error" role="alert">
+          {t(error as TKey)}
+        </p>
+      ) : null}
     </section>
   );
 }

@@ -35,18 +35,22 @@ export const description = style({
 export const form = style({ display: "grid", gap: 0 });
 export const rightsConfirmation = style({
   display: "grid",
-  gap: 10,
-  padding: "22px 24px",
-  border: `1px solid ${vars.color.lineStrong}`,
+  gap: 12,
+  padding: "20px 22px",
+  border: `1px solid ${vars.color.line}`,
   borderRadius: vars.radius.control,
-  background: "rgba(62, 124, 56, 0.04)",
+  background: "rgba(62, 124, 56, 0.025)",
+  selectors: {
+    "&:focus": { outline: `2px solid ${vars.color.positive}`, outlineOffset: 3 },
+  },
 });
+globalStyle(`${rightsConfirmation} h2`, { margin: 0, fontSize: 18 });
 globalStyle(`${rightsConfirmation} label`, {
   display: "flex",
   gap: 12,
   alignItems: "flex-start",
   lineHeight: 1.55,
-  fontWeight: 600,
+  fontWeight: 500,
 });
 globalStyle(`${rightsConfirmation} input`, { marginTop: 5, flex: "0 0 auto" });
 globalStyle(`${rightsConfirmation} p`, {
@@ -56,6 +60,12 @@ globalStyle(`${rightsConfirmation} p`, {
   lineHeight: 1.5,
 });
 export const rightsError = style({ color: "#8f341f !important" });
+export const privacyNote = style({
+  margin: "22px 0 0",
+  color: vars.color.muted,
+  fontSize: 14,
+  lineHeight: 1.55,
+});
 export const formError = style({
   padding: 16,
   border: "1px solid #b94f34",

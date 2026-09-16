@@ -15,6 +15,7 @@ import type { SubmissionLogo } from "~/lib/submissions/types";
 type SubmissionAboutSectionProps = SubmissionFormSectionProps & {
   isAuthenticated: boolean;
   logo: SubmissionLogo | null;
+  onNewLogoChange: (hasNewLogo: boolean) => void;
   retryLogoUpload: boolean;
 };
 
@@ -22,6 +23,7 @@ export function SubmissionAboutSection({
   errors,
   isAuthenticated,
   logo,
+  onNewLogoChange,
   retryLogoUpload,
   values,
 }: SubmissionAboutSectionProps) {
@@ -48,6 +50,7 @@ export function SubmissionAboutSection({
           {isAuthenticated ? (
             <LogoDropzone
               existingLogo={logo}
+              onNewMediaChange={onNewLogoChange}
               organizationName={values.name}
               retryUpload={retryLogoUpload}
             />
