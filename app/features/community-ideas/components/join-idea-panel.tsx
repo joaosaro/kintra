@@ -2,10 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Form } from "react-router";
 
 import { Button, ButtonLink } from "~/components/ui/button";
-import {
-  communityIdeaMemberVisibilities,
-  communityIdeaParticipationTypes,
-} from "~/lib/community-ideas/types";
+import { communityIdeaParticipationTypes } from "~/lib/community-ideas/types";
 import { getCommunityIdeaParticipationLabel } from "~/lib/community-ideas/validation";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
@@ -82,16 +79,7 @@ export function JoinIdeaPanel({
             ))}
           </select>
         </div>
-        <div className={styles.field}>
-          <label htmlFor="visibility">{t("Visibility")}</label>
-          <select id="visibility" name="visibility">
-            {communityIdeaMemberVisibilities.map((visibility) => (
-              <option key={visibility} value={visibility}>
-                {t(visibility === "public" ? "Public" : "Members only")}
-              </option>
-            ))}
-          </select>
-        </div>
+        <p className={styles.hint}>{t("Your participation is private and visible only to you.")}</p>
         <div className={styles.field}>
           <label htmlFor="introNote">{t("Optional intro")}</label>
           <textarea

@@ -43,12 +43,13 @@ A signed-in member can:
 - Choose how they can participate: attend, organize, volunteer, offer space, or
   offer skills.
 - Add an optional intro note.
-- Choose membership visibility.
+- Keep joined participation private.
 - Reply to ideas they joined.
 - Track started and joined ideas from their profile.
 
-Membership visibility is controlled by the member. Private participation should
-not become a public popularity or identity signal.
+Joined participation is private and visible only to the member. Names, intro
+notes, relationship types, and participation counts are not published. Future
+audience controls require versioned explicit consent and small-count safeguards.
 
 Idea organizer visibility is not private. An idea can show organizer context to
 joined members only or publicly, but the idea itself must keep a responsible
@@ -102,7 +103,7 @@ stateDiagram-v2
   directory.
 - Public publication does not require curator approval.
 - Interaction is structured around participation and updates.
-- Member visibility is user-controlled.
+- Joined participation is private and excluded from public member counts.
 - Ideas should not expose sensitive exact locations by default.
 - Ideas should not rank by public popularity.
 - Ideas should not replace organization profiles, submissions, or ownership

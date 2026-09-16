@@ -13,16 +13,48 @@ import type { Route } from "./+types/legal.report";
 
 const copy = {
   en: {
+    back: "Legal information",
+    email: "Your email",
+    emailHint: "We use this only to follow up on this report.",
+    explanation: "What is allegedly illegal or rights-infringing?",
+    goodFaith: "I’ve shared what I know honestly and accurately.",
+    ground: "Law or right involved",
+    groundHint: "Optional. Name it if you know it; a legal citation is not required.",
+    kinds: {
+      copyright: "Copyright",
+      illegal_content: "Illegal content",
+      image_rights: "Image or portrait rights",
+    },
     title: "Report content or media",
-    lead: "No account is required. Give enough detail for a precise assessment.",
-    sent: "Your notice was received. Keep this reference:",
+    lead: "No account is required. Identify the exact item and explain the concern in your own words; you do not need legal expertise.",
+    name: "Your name",
+    optional: "Optional",
+    reportType: "Report type",
+    sent: "Your notice was received. We will assess it and contact you if we need more information. Keep this reference:",
     submit: "Submit notice",
+    url: "Exact URL",
   },
   pt: {
+    back: "Informação jurídica",
+    email: "O teu email",
+    emailHint: "Usamos este email apenas para acompanhar esta denúncia.",
+    explanation: "O que consideras ilegal ou lesivo de direitos?",
+    goodFaith: "Partilhei de boa-fé a informação que conheço e considero correta.",
+    ground: "Lei ou direito em causa",
+    groundHint: "Opcional. Indica-o se souberes; não é necessária uma citação jurídica.",
+    kinds: {
+      copyright: "Direitos de autor",
+      illegal_content: "Conteúdo ilegal",
+      image_rights: "Direitos de imagem ou retrato",
+    },
     title: "Denunciar conteúdo ou média",
-    lead: "Não precisas de conta. Inclui detalhe suficiente para uma avaliação precisa.",
-    sent: "A denúncia foi recebida. Guarda esta referência:",
+    lead: "Não precisas de conta. Identifica o item exato e explica a preocupação pelas tuas palavras; não precisas de conhecimentos jurídicos.",
+    name: "O teu nome",
+    optional: "Opcional",
+    reportType: "Tipo de denúncia",
+    sent: "A denúncia foi recebida. Vamos avaliá-la e contactar-te se precisarmos de mais informação. Guarda esta referência:",
     submit: "Enviar denúncia",
+    url: "URL exato",
   },
 } as const;
 
@@ -30,9 +62,10 @@ export function loader({ params }: Route.LoaderArgs) {
   return { locale: normalizeLocale(params.language) ?? "pt" };
 }
 
-export async function action({ request }: Route.ActionArgs) {
+export async function action({ params, request }: Route.ActionArgs) {
+  const locale = normalizeLocale(params.language) ?? "pt";
   const { headers, supabase } = createSupabaseServerClient(request);
-  const result = await submitLegalNotice({ formData: await request.formData(), supabase });
+  const result = await submitLegalNotice({ formData: await request.formData(), locale, supabase });
 
   return data(result, { headers, status: "errors" in result ? 400 : 201 });
 }
@@ -65,14 +98,14 @@ export default function LegalReport({ actionData, loaderData }: Route.ComponentP
               </label>
             </div>
             <div className={styles.fields}>
-              <Field label="Report type" required error={errors.kind}>
+              <Field label={content.reportType} required error={errors.kind}>
                 <Select name="kind" defaultValue={values?.kind ?? "illegal_content"}>
-                  <option value="illegal_content">Illegal content</option>
-                  <option value="copyright">Copyright</option>
-                  <option value="image_rights">Image or portrait rights</option>
+                  <option value="illegal_content">{content.kinds.illegal_content}</option>
+                  <option value="copyright">{content.kinds.copyright}</option>
+                  <option value="image_rights">{content.kinds.image_rights}</option>
                 </Select>
               </Field>
-              <Field label="Exact URL" required error={errors.contentUrl}>
+              <Field label={content.url} required error={errors.contentUrl}>
                 <TextInput
                   name="contentUrl"
                   type="url"
@@ -80,11 +113,7 @@ export default function LegalReport({ actionData, loaderData }: Route.ComponentP
                   required
                 />
               </Field>
-              <Field
-                label="What is allegedly illegal or rights-infringing?"
-                required
-                error={errors.explanation}
-              >
+              <Field label={content.explanation} required error={errors.explanation}>
                 <TextArea
                   name="explanation"
                   minLength={20}
@@ -93,24 +122,26 @@ export default function LegalReport({ actionData, loaderData }: Route.ComponentP
                   required
                 />
               </Field>
-              <Field
-                label="Legal ground (if known)"
-                hint="Optional. Name the law or right if you know it."
-              >
+              <Field label={content.ground} hint={content.groundHint}>
                 <TextArea
                   name="allegedLegalGround"
                   maxLength={2000}
                   defaultValue={values?.allegedLegalGround}
                 />
               </Field>
-              <Field label="Your name" hint="Optional">
+              <Field label={content.name} hint={content.optional}>
                 <TextInput
                   name="reporterName"
                   maxLength={200}
                   defaultValue={values?.reporterName}
                 />
               </Field>
-              <Field label="Your email" required error={errors.reporterEmail}>
+              <Field
+                label={content.email}
+                hint={content.emailHint}
+                required
+                error={errors.reporterEmail}
+              >
                 <TextInput
                   name="reporterEmail"
                   type="email"
@@ -121,10 +152,7 @@ export default function LegalReport({ actionData, loaderData }: Route.ComponentP
               </Field>
               <label className={styles.checkbox}>
                 <input name="goodFaithConfirmed" type="checkbox" value="1" required />
-                <span>
-                  I confirm that this notice is complete, accurate to the best of my knowledge, and
-                  submitted in good faith.
-                </span>
+                <span>{content.goodFaith}</span>
               </label>
               {errors.goodFaith || errors.form ? (
                 <p className={styles.error}>{errors.goodFaith ?? errors.form}</p>
@@ -134,7 +162,7 @@ export default function LegalReport({ actionData, loaderData }: Route.ComponentP
               <Button type="submit" variant="primary">
                 {content.submit}
               </Button>
-              <Link to={localizePath(loaderData.locale, "/legal")}>Legal information</Link>
+              <Link to={localizePath(loaderData.locale, "/legal")}>{content.back}</Link>
             </div>
           </Form>
         )}

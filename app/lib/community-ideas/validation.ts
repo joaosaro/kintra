@@ -68,13 +68,23 @@ export function parseCommunityIdeaForm(
   errors: CommunityIdeaFormErrors;
   values: CommunityIdeaFormValues;
 } {
-  const title = String(formData.get("title") ?? "").trim().slice(0, 120);
-  const summary = String(formData.get("summary") ?? "").trim().slice(0, 240);
-  const description = String(formData.get("description") ?? "").trim().slice(0, 4000);
+  const title = String(formData.get("title") ?? "")
+    .trim()
+    .slice(0, 120);
+  const summary = String(formData.get("summary") ?? "")
+    .trim()
+    .slice(0, 240);
+  const description = String(formData.get("description") ?? "")
+    .trim()
+    .slice(0, 4000);
   const ideaTypeValue = String(formData.get("ideaType") ?? "initiative");
   const categoryValue = String(formData.get("category") ?? "");
-  const city = String(formData.get("city") ?? "").trim().slice(0, 120);
-  const neighborhood = String(formData.get("neighborhood") ?? "").trim().slice(0, 120);
+  const city = String(formData.get("city") ?? "")
+    .trim()
+    .slice(0, 120);
+  const neighborhood = String(formData.get("neighborhood") ?? "")
+    .trim()
+    .slice(0, 120);
   const visibilityValue = String(formData.get("organizerVisibility") ?? "members");
   const participationNeeds = [...new Set(formData.getAll("participationNeeds").map(String))].filter(
     isCommunityIdeaParticipationType,
@@ -135,12 +145,12 @@ export function parseCommunityIdeaJoinForm(formData: FormData): {
   values: CommunityIdeaJoinValues;
 } {
   const participationValue = String(formData.get("participationType") ?? "attend");
-  const visibilityValue = String(formData.get("visibility") ?? "members");
-  const introNote = String(formData.get("introNote") ?? "").trim().slice(0, 600);
+  const introNote = String(formData.get("introNote") ?? "")
+    .trim()
+    .slice(0, 600);
   const participationType = isCommunityIdeaParticipationType(participationValue)
     ? participationValue
     : "attend";
-  const visibility = isCommunityIdeaMemberVisibility(visibilityValue) ? visibilityValue : "members";
   const errors: CommunityIdeaJoinErrors = {};
 
   if (!hasCommunityIdeaAgeConfirmation(formData)) {
@@ -149,7 +159,7 @@ export function parseCommunityIdeaJoinForm(formData: FormData): {
 
   return {
     errors,
-    values: { introNote, participationType, visibility },
+    values: { introNote, participationType, visibility: "private" },
   };
 }
 

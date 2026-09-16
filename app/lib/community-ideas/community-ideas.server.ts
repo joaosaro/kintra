@@ -90,7 +90,7 @@ function getIdeaType(value: unknown): OrganizationType {
 }
 
 function getMemberVisibility(value: unknown): CommunityIdeaMemberVisibility {
-  return value === "public" || value === "members" ? value : "members";
+  return value === "private" ? value : "private";
 }
 
 function getOrganizerVisibility(value: unknown): CommunityIdeaOrganizerVisibility {

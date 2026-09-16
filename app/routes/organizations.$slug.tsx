@@ -38,11 +38,11 @@ export async function loader({ params, request }: Route.LoaderArgs) {
       ? await getMemberAffiliation(supabase, user.id, organization.id)
       : null;
   const isOwner = user?.id === organization.ownerUserId;
-  const canSeeAllAffiliations = user !== null && (curatorAccess || isOwner);
+  const canSeeAllAffiliations = false;
   const publicAffiliationStats =
     user && organization.organizationType !== "umbrella_organization"
       ? await getPublicMemberAffiliationStats(supabase, organization.id, {
-          includePrivate: canSeeAllAffiliations,
+          includePrivate: false,
           ownerUserId: organization.ownerUserId,
         })
       : { members: [], relationships: [], total: 0 };

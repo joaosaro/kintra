@@ -81,7 +81,6 @@ using (private.has_role('curator'::public.app_role));
 
 create policy "data_rights_request_events_insert_curator"
 on public.data_rights_request_events for insert to authenticated
-using (private.has_role('curator'::public.app_role))
 with check (private.has_role('curator'::public.app_role) and actor_id = (select auth.uid()));
 
 comment on table public.data_rights_requests is

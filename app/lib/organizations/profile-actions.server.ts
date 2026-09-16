@@ -70,13 +70,7 @@ export async function handleOrganizationProfileAction({
       return { kind: "bad_request" };
     }
 
-    const affiliation = await setMemberAffiliation(
-      supabase,
-      userId,
-      organization.id,
-      relationship,
-      String(formData.get("visibility") ?? ""),
-    );
+    const affiliation = await setMemberAffiliation(supabase, userId, organization.id, relationship);
 
     return { kind: "affiliation", affiliation };
   }

@@ -46,12 +46,11 @@ function getOptimisticAffiliation(
 
   if (intent === "set-affiliation") {
     const relationship = String(fetcher.formData?.get("relationship") ?? "");
-    const visibility = String(fetcher.formData?.get("visibility") ?? "");
 
     if (relationshipOptions.includes(relationship as MemberAffiliationRelationship)) {
       return {
         relationship: relationship as MemberAffiliationRelationship,
-        visibility: visibility === "private" ? "private" : ("organization_page" as const),
+        visibility: "private" as const,
       };
     }
   }
@@ -66,7 +65,6 @@ export function MemberAffiliationControl({ affiliation }: MemberAffiliationContr
   const fetcher = useFetcher<ActionData>();
   const optimisticAffiliation = getOptimisticAffiliation(fetcher, affiliation);
   const selectedRelationship = optimisticAffiliation?.relationship ?? "interested";
-  const selectedVisibility = optimisticAffiliation?.visibility ?? "organization_page";
   const label = optimisticAffiliation
     ? t(selectedLabels[optimisticAffiliation.relationship])
     : t("Know this place?");
@@ -81,9 +79,7 @@ export function MemberAffiliationControl({ affiliation }: MemberAffiliationContr
         {optimisticAffiliation ? <span>{t("Connected")}</span> : null}
       </div>
       <p className={styles.connectionComposerIntro}>
-        {t(
-          "Add yourself here if this is part of your world. Show up for others, or keep it just for you.",
-        )}
+        {t("Keep a private note of how you connect with this organization.")}
       </p>
       <details className={styles.connectionComposerDisclosure}>
         <summary>
@@ -108,36 +104,7 @@ export function MemberAffiliationControl({ affiliation }: MemberAffiliationContr
               ))}
             </div>
           </fieldset>
-          <fieldset className={styles.visibilityChoiceGroup}>
-            <legend>{t("Visibility")}</legend>
-            <label>
-              <input
-                type="radio"
-                name="visibility"
-                value="private"
-                aria-label={t("Private")}
-                defaultChecked={selectedVisibility === "private"}
-              />
-              <span>
-                <strong>{t("Private")}</strong>
-                <small>{t("Hidden from public visitors")}</small>
-              </span>
-            </label>
-            <label>
-              <input
-                type="radio"
-                name="visibility"
-                value="organization_page"
-                aria-label={t("Show on this organization")}
-                defaultChecked={selectedVisibility === "organization_page"}
-              />
-              <span>
-                <strong>{t("Show on this organization")}</strong>
-                <small>{t("Let others spot a familiar face")}</small>
-              </span>
-            </label>
-          </fieldset>
-          <p>{t("A small public nod, not official proof or management access.")}</p>
+          <p>{t("This connection is private and visible only to you.")}</p>
           <LegalLinks pages={["privacy", "terms", "data-rights"]} />
           <div className={styles.affiliationFormActions}>
             <Button type="submit" variant="primary">

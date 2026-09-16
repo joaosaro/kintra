@@ -20,7 +20,10 @@ export function ModerationDisclosureSections({ submission }: { submission: Edita
         <h2 className={styles.sectionTitle}>{t("Political alignment disclosure")}</h2>
         <div className={styles.fields}>
           <Field label={t("Political alignment disclosure")} hint={t("Optional")}>
-            <Select name="publicPositionStatus" defaultValue={submission.publicPositionStatus ?? ""}>
+            <Select
+              name="publicPositionStatus"
+              defaultValue={submission.publicPositionStatus ?? ""}
+            >
               <option value="">{t("Not specified")}</option>
               {publicPositionStatuses.map((value) => (
                 <option key={value} value={value}>
@@ -35,7 +38,7 @@ export function ModerationDisclosureSections({ submission }: { submission: Edita
               rows={4}
               defaultValue={submission.publicPositionText ?? ""}
               placeholder={t(
-                "Explain the reasoning for this classification. Include public evidence, dates, and links where available. If the alignment is inferred, make clear it is not an official position.",
+                "Record only a position the organization has stated publicly. Include the source, date, and link. Do not infer an alignment from its activities, members, or audience.",
               )}
             />
           </Field>
@@ -63,7 +66,7 @@ export function ModerationDisclosureSections({ submission }: { submission: Edita
               rows={4}
               defaultValue={submission.religiousAffiliationText ?? ""}
               placeholder={t(
-                "Explain the reasoning for this religious affiliation classification. Include public evidence, dates, and links where available. If the affiliation is inferred, make clear it is not an official position.",
+                "Record only an affiliation the organization has stated publicly. Include the source, date, and link. Do not infer an affiliation from its activities, members, or audience.",
               )}
             />
           </Field>

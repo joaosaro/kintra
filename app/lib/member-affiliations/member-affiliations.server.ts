@@ -94,7 +94,7 @@ async function getEntryType(
   organizationId: string,
 ): Promise<EntryType | null> {
   const { data, error } = await supabase
-    .from("directory_entries")
+    .from("public_directory_entries")
     .select("id, entry_type")
     .eq("id", organizationId)
     .eq("status", "approved")
@@ -191,13 +191,11 @@ export async function setMemberAffiliation(
   userId: string,
   organizationId: string,
   relationship: string,
-  visibility: string,
 ): Promise<MemberAffiliation> {
   if (!isAffiliationRelationship(relationship)) {
     throw new Error("Invalid member affiliation relationship.");
   }
 
-  const normalizedVisibility = affiliationVisibilityFromValue(visibility, "organization_page");
   const entryType = await getEntryType(supabase, organizationId);
 
   if (!entryType) {
@@ -211,7 +209,7 @@ export async function setMemberAffiliation(
         user_id: userId,
         [idColumnForEntryType(entryType)]: organizationId,
         relationship,
-        visibility: normalizedVisibility,
+        visibility: "private",
       },
       {
         onConflict: `user_id,${idColumnForEntryType(entryType)}`,
