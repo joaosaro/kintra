@@ -4,6 +4,17 @@ const pt = {
   About: "Sobre",
   "Contact Kintrae through About": "Contacta a Kintrae através da página Sobre",
   "Please review before continuing": "Consulta antes de continuar",
+  "Related information": "Informação relacionada",
+  "This connection is private and visible only to you.":
+    "Esta ligação é privada e visível apenas para ti.",
+  "Keep a private note of how you connect with this organization.":
+    "Guarda uma nota privada sobre a tua ligação a esta organização.",
+  "Your participation is private and visible only to you.":
+    "A tua participação é privada e visível apenas para ti.",
+  "Record only a position the organization has stated publicly. Include the source, date, and link. Do not infer an alignment from its activities, members, or audience.":
+    "Regista apenas uma posição que a organização tenha declarado publicamente. Inclui a fonte, data e ligação. Não deduzas um alinhamento a partir das suas atividades, membros ou público.",
+  "Record only an affiliation the organization has stated publicly. Include the source, date, and link. Do not infer an affiliation from its activities, members, or audience.":
+    "Regista apenas uma afiliação que a organização tenha declarado publicamente. Inclui a fonte, data e ligação. Não deduzas uma afiliação a partir das suas atividades, membros ou público.",
   "Privacy notice": "Aviso de privacidade",
   "Terms of use": "Termos de utilização",
   "Legal identity": "Identidade legal",
@@ -899,8 +910,7 @@ const pt = {
     "Descreve a ideia com pelo menos 40 caracteres.",
   "Add a city or municipality.": "Adiciona uma cidade ou município.",
   "Choose a city or municipality.": "Escolhe uma cidade ou município.",
-  "Choose a neighborhood from the selected city.":
-    "Escolhe um bairro da cidade selecionada.",
+  "Choose a neighborhood from the selected city.": "Escolhe um bairro da cidade selecionada.",
   "Choose at least one kind of help.": "Escolhe pelo menos um tipo de ajuda.",
   "Confirm you are at least 18 before posting publicly.":
     "Confirma que tens pelo menos 18 anos antes de publicar.",
@@ -1026,7 +1036,8 @@ const pt = {
   "Share what you can help with.": "Partilha como podes ajudar.",
   "Edit idea": "Editar ideia",
   "Delete idea": "Eliminar ideia",
-  "Delete this idea? This cannot be undone.": "Eliminar esta ideia? Esta ação não pode ser desfeita.",
+  "Delete this idea? This cannot be undone.":
+    "Eliminar esta ideia? Esta ação não pode ser desfeita.",
   "You are the organizer": "És a pessoa organizadora",
   "Updates and interaction": "Atualizações e interação",
   "No organizer updates yet.": "Ainda não há atualizações de organização.",

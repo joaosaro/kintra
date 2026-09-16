@@ -33,11 +33,32 @@ function text(formData: FormData, name: string) {
   return String(formData.get(name) ?? "").trim();
 }
 
+const submissionErrors = {
+  en: {
+    email: "Enter a valid email address.",
+    explanation: "Explain the issue in at least 20 characters.",
+    form: "The report could not be submitted.",
+    goodFaith: "Confirm that the report is complete and made in good faith.",
+    kind: "Choose a report type.",
+    url: "Enter the exact http:// or https:// URL.",
+  },
+  pt: {
+    email: "Indica um endereço de email válido.",
+    explanation: "Explica o problema com pelo menos 20 caracteres.",
+    form: "Não foi possível enviar a denúncia.",
+    goodFaith: "Confirma que a denúncia está completa e é feita de boa-fé.",
+    kind: "Escolhe o tipo de denúncia.",
+    url: "Indica o URL exato, começando por http:// ou https://.",
+  },
+} as const;
+
 export async function submitLegalNotice({
   formData,
+  locale,
   supabase,
 }: {
   formData: FormData;
+  locale: SupportedLocale;
   supabase: SupabaseClient;
 }) {
   const kind = text(formData, "kind");
@@ -47,29 +68,30 @@ export async function submitLegalNotice({
   const reporterName = text(formData, "reporterName");
   const reporterEmail = text(formData, "reporterEmail");
   const errors: Record<string, string> = {};
+  const messages = submissionErrors[locale];
 
   if (!legalNoticeKinds.includes(kind as LegalNoticeKind)) {
-    errors.kind = "Choose a report type.";
+    errors.kind = messages.kind;
   }
 
   if (!isHttpUrl(contentUrl)) {
-    errors.contentUrl = "Enter the exact http:// or https:// URL.";
+    errors.contentUrl = messages.url;
   }
 
   if (explanation.length < 20) {
-    errors.explanation = "Explain the issue in at least 20 characters.";
+    errors.explanation = messages.explanation;
   }
 
   if (!isEmail(reporterEmail)) {
-    errors.reporterEmail = "Enter a valid email address.";
+    errors.reporterEmail = messages.email;
   }
 
   if (formData.get("goodFaithConfirmed") !== "1") {
-    errors.goodFaith = "Confirm that the report is complete and made in good faith.";
+    errors.goodFaith = messages.goodFaith;
   }
 
   if (text(formData, "website")) {
-    errors.form = "The report could not be submitted.";
+    errors.form = messages.form;
   }
 
   const values = {

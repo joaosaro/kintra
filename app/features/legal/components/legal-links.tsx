@@ -23,7 +23,8 @@ export function LegalLinks({ pages }: { pages: LegalPageId[] }) {
 
   return (
     <p className={styles.contextual}>
-      {t("Please review before continuing")}{" "}
+      {t("Related information")}
+      {": "}
       {pages.map((page, index) => (
         <span key={page}>
           {index > 0 ? ", " : null}

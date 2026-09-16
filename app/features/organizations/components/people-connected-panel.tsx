@@ -54,6 +54,32 @@ export function PeopleConnectedPanel({
   const claimPath = localizedPath(`/organizations/${organization.slug}/claim`);
   const claimLoginPath = `${localizedPath("/login")}?next=${encodeURIComponent(claimPath)}`;
 
+  if (!hasConnections && canClaimOwnership) {
+    return (
+      <section className={styles.connectedPanel}>
+        <div className={styles.connectedOwnership}>
+          <span className={styles.connectedOwnershipBadge}>{t("Kintrae managed")}</span>
+          <p className={styles.connectedOwnershipText}>
+            {isAuthenticated
+              ? t(
+                  "No verified owner yet. If you represent this organization, claim the profile or invite the right owner to claim it.",
+                )
+              : t(
+                  "No verified owner yet. Sign in to claim this profile or invite the right owner to claim it.",
+                )}
+          </p>
+          <ButtonLink to={isAuthenticated ? claimPath : claimLoginPath} size="sm">
+            {isAuthenticated ? t("Claim this profile") : t("Sign in to claim")}
+          </ButtonLink>
+        </div>
+      </section>
+    );
+  }
+
+  if (!hasConnections) {
+    return null;
+  }
+
   return (
     <section className={styles.connectedPanel} aria-labelledby="people-connected-title">
       <div className={styles.connectedLead}>
@@ -81,23 +107,6 @@ export function PeopleConnectedPanel({
         </div>
       </div>
       <div className={styles.connectedBody}>
-        {canClaimOwnership ? (
-          <div className={styles.connectedOwnership}>
-            <span className={styles.connectedOwnershipBadge}>{t("Kintrae managed")}</span>
-            <p className={styles.connectedOwnershipText}>
-              {isAuthenticated
-                ? t(
-                    "No verified owner yet. If you represent this organization, claim the profile or invite the right owner to claim it.",
-                  )
-                : t(
-                    "No verified owner yet. Sign in to claim this profile or invite the right owner to claim it.",
-                  )}
-            </p>
-            <ButtonLink to={isAuthenticated ? claimPath : claimLoginPath} size="sm">
-              {isAuthenticated ? t("Claim this profile") : t("Sign in to claim")}
-            </ButtonLink>
-          </div>
-        ) : null}
         {hasConnections ? (
           <div className={styles.connectedChips} aria-label={t("Public connection types")}>
             {stats.relationships.slice(0, 4).map((item) => (
@@ -106,15 +115,7 @@ export function PeopleConnectedPanel({
               </span>
             ))}
           </div>
-        ) : (
-          <p>
-            {canSeeAllAffiliations
-              ? t("Organization owners and staff can see private and public connections.")
-              : t(
-                  "Visible connections help signed-in members see the community around this organization.",
-                )}
-          </p>
-        )}
+        ) : null}
         {visibleMembers.length > 0 ? (
           <div className={styles.connectedMembers} aria-label={t("Visible member profiles")}>
             {visibleMembers.map((member) => (

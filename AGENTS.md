@@ -19,6 +19,14 @@ Primary references:
 - React Router and vanilla-extract principles: `docs/ai/react-router-vanilla-extract-principles.md`
 - Delivery checklist: `docs/ai/delivery-checklist.md`
 
+Specialist roles:
+
+- Legal product advisor: `.agents/legal-product-advisor.md`
+- UX copywriter: `.agents/ux-copywriter.md`
+
+For user-facing legal or privacy work, use both roles and have the UX copywriter
+review the legal product advisor's proposal before finalizing it.
+
 ## Commands
 
 Run only the commands needed for the change.
