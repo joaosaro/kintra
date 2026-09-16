@@ -3,6 +3,7 @@ import { Form } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
 import { Button, ButtonLink } from "~/components/ui/button";
+import { Field, TextArea, TextInput } from "~/components/ui/field";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
 import * as styles from "./community-ideas.css";
@@ -42,19 +43,40 @@ export function IdeaReviewQueue({ ideas }: { ideas: CommunityIdeaSummary[] }) {
                   <ButtonLink to={localizedPath(`/ideas/${idea.slug}`)}>
                     {t("View idea")}
                   </ButtonLink>
-                  <Form method="post">
-                    <input type="hidden" name="ideaId" value={idea.id} />
+                </div>
+                <Form method="post" className={styles.reviewDecisionForm}>
+                  <input type="hidden" name="ideaId" value={idea.id} />
+                  <Field label={t("Factual basis")} required>
+                    <TextArea name="factualBasis" minLength={10} required />
+                  </Field>
+                  <Field label={t("Policy or legal ground")} required>
+                    <TextInput name="policyOrLegalGround" required />
+                  </Field>
+                  <Field label={t("Outcome summary")} required>
+                    <TextArea name="outcomeSummary" minLength={10} required />
+                  </Field>
+                  <Field label={t("Restriction scope")} hint={t("Optional when approving")}>
+                    <TextInput name="restrictionScope" />
+                  </Field>
+                  <Field label={t("Restriction duration")} hint={t("Optional when approving")}>
+                    <TextInput name="restrictionDuration" />
+                  </Field>
+                  <Field label={t("Redress information")}>
+                    <TextArea name="redressInformation" />
+                  </Field>
+                  <label className={styles.checkboxRow}>
+                    <input type="checkbox" name="automationUsed" value="1" />
+                    <span>{t("Automated means materially contributed to this decision")}</span>
+                  </label>
+                  <div className={styles.actions}>
                     <Button name="intent" value="approve" type="submit" variant="primary">
                       {t("Approve")}
                     </Button>
-                  </Form>
-                  <Form method="post">
-                    <input type="hidden" name="ideaId" value={idea.id} />
                     <Button name="intent" value="reject" type="submit">
                       {t("Reject")}
                     </Button>
-                  </Form>
-                </div>
+                  </div>
+                </Form>
               </article>
             ))}
           </div>

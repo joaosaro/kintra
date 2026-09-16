@@ -6,6 +6,7 @@ import { notifyOrganizationSubmission } from "~/lib/notifications/admin-notifica
 import { getLogoFile, getOrderedPhotoUpload } from "./files";
 import {
   getSubmissionPhotos,
+  recordMediaRightsAttestation,
   reconcileSubmissionPhotos,
   removeOrganizationLogo,
   uploadOrganizationLogo,
@@ -74,10 +75,24 @@ export async function handleSubmissionAction({
     );
   }
 
+  const hasNewMedia = Boolean(logoFile) || orderedPhotos.data.filesByToken.size > 0;
+
   if (formData.get("retryLogoUpload") === "1" && !logoFile) {
     return data(
       {
         errors: { form: "Choose the logo again or explicitly continue without it." },
+        values,
+      },
+      { headers, status: 400 },
+    );
+  }
+
+  if (hasNewMedia && formData.get("mediaRightsAccepted") !== "1") {
+    return data(
+      {
+        errors: {
+          mediaRights: "Confirm the media rights and consent statement before uploading.",
+        },
         values,
       },
       { headers, status: 400 },
@@ -95,6 +110,9 @@ export async function handleSubmissionAction({
     });
   }
 
+  if (hasNewMedia) {
+    await recordMediaRightsAttestation(supabase, user.id, submission.id);
+  }
   if (logoFile) {
     const logoErrors = await uploadOrganizationLogo(
       supabase,

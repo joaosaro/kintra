@@ -8,6 +8,7 @@ import { getSubmissionLogo, getSubmissionPhotos } from "~/lib/submissions/media.
 import { getSubmission } from "~/lib/submissions/submissions.server";
 
 import type { Route } from "./+types/submissions.$id.edit";
+import type { SubmissionErrors } from "~/lib/submissions/validation";
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
@@ -76,11 +77,13 @@ export async function action({ params, request }: Route.ActionArgs) {
 }
 
 export default function EditSubmission({ actionData, loaderData }: Route.ComponentProps) {
+  const actionErrors = actionData?.errors as SubmissionErrors | undefined;
+
   return (
     <SubmissionForm
       errors={{
-        ...(actionData?.errors ?? {}),
-        form: actionData?.errors?.form ?? loaderData.errorMessage ?? undefined,
+        ...(actionErrors ?? {}),
+        form: actionErrors?.form ?? loaderData.errorMessage ?? undefined,
       }}
       logo={loaderData.logo}
       photos={loaderData.photos}

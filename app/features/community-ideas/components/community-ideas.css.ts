@@ -686,6 +686,14 @@ globalStyle(`${field} input, ${field} select, ${field} textarea`, {
   padding: "12px",
 });
 globalStyle(`${field} textarea`, { minHeight: 132, resize: "vertical" });
+export const reviewDecisionForm = style({
+  display: "grid",
+  gap: 16,
+  marginTop: 12,
+  paddingTop: 20,
+  borderTop: `1px solid ${vars.color.line}`,
+});
+export const checkboxRow = style({ display: "flex", gap: 10, alignItems: "flex-start" });
 export const hint = style({ margin: 0, color: vars.color.muted, fontSize: 14, lineHeight: 1.45 });
 export const error = style({ margin: 0, color: vars.color.danger, fontSize: 14, fontWeight: 700 });
 export const checkGrid = style({

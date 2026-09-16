@@ -53,6 +53,15 @@ able to remove or reorder submitted photos while the submission remains pending.
 Approved media can become part of the public organization profile; rejected or
 unapproved media should not appear publicly.
 
+Before new media is accepted, the contributor confirms that they may share and
+license it, that identifiable people agreed to publication, and that no child
+appears without guardian consent. The server verifies the decoded image format,
+rejects a mismatch with the declared MIME type, auto-rotates and re-encodes the
+image to WebP, and discards source metadata including EXIF GPS. The attestation
+is versioned and retained with the contribution record. Curators use the legal
+notice workflow for disputed copyright, portrait, child-safety, or sensitive
+media and may withhold or remove media during assessment.
+
 If a logo upload fails, the retry flow must require the contributor to select
 the logo again or explicitly choose to continue without it. A failed upload must
 not be silently treated as though the contributor removed the logo.

@@ -22,6 +22,7 @@ import type {
   CommunityIdeaJoinValues,
   CommunityIdeaMember,
   CommunityIdeaMemberVisibility,
+  CommunityIdeaModerationDecision,
   CommunityIdeaOrganizerVisibility,
   CommunityIdeaParticipationType,
   CommunityIdeaReply,
@@ -144,6 +145,20 @@ function mapReply(row: DatabaseRow): CommunityIdeaReply {
     body: String(row.body ?? ""),
     createdAt: String(row.created_at),
     id: String(row.id),
+  };
+}
+
+function mapModerationDecision(row: DatabaseRow): CommunityIdeaModerationDecision {
+  return {
+    automationUsed: row.automation_used === true,
+    createdAt: String(row.created_at),
+    factualBasis: String(row.factual_basis),
+    outcome: row.outcome === "restricted" ? "restricted" : "approved",
+    outcomeSummary: String(row.outcome_summary),
+    policyOrLegalGround: String(row.policy_or_legal_ground),
+    redressInformation: row.redress_information ? String(row.redress_information) : null,
+    restrictionDuration: row.restriction_duration ? String(row.restriction_duration) : null,
+    restrictionScope: row.restriction_scope ? String(row.restriction_scope) : null,
   };
 }
 
@@ -284,7 +299,10 @@ export async function listPendingCommunityIdeas(supabase: SupabaseClient) {
     throw error;
   }
 
-  return (data ?? []).map((row) => mapIdeaSummary(row as DatabaseRow));
+  return (data ?? []).map((row) => ({
+    ...mapIdeaSummary(row as DatabaseRow),
+    createdBy: String((row as DatabaseRow).created_by),
+  }));
 }
 
 export async function getCommunityIdeaDetail(
@@ -312,35 +330,52 @@ export async function getCommunityIdeaDetail(
 
   const idea = mapIdeaSummary(data as DatabaseRow);
   const detailBase = data as DatabaseRow;
-  const [{ data: members }, { data: updates }, { data: replies }, membershipResult] =
-    await Promise.all([
-      supabase
-        .from("community_idea_members")
-        .select("id, display_name, participation_type, intro_note, visibility, created_at")
-        .eq("idea_id", idea.id)
-        .in("visibility", ["members", "public"])
-        .order("created_at", { ascending: true }),
-      supabase
-        .from("community_idea_updates")
-        .select("id, body, author_display_name, created_at")
-        .eq("idea_id", idea.id)
-        .eq("is_hidden", false)
-        .order("created_at", { ascending: false }),
-      supabase
-        .from("community_idea_replies")
-        .select("id, body, author_display_name, created_at")
-        .eq("idea_id", idea.id)
-        .eq("is_hidden", false)
-        .order("created_at", { ascending: true }),
-      userId
-        ? supabase
-            .from("community_idea_members")
-            .select("id, display_name, participation_type, intro_note, visibility, created_at")
-            .eq("idea_id", idea.id)
-            .eq("user_id", userId)
-            .maybeSingle()
-        : Promise.resolve({ data: null }),
-    ]);
+  const [
+    { data: members },
+    { data: updates },
+    { data: replies },
+    membershipResult,
+    moderationDecisionResult,
+  ] = await Promise.all([
+    supabase
+      .from("community_idea_members")
+      .select("id, display_name, participation_type, intro_note, visibility, created_at")
+      .eq("idea_id", idea.id)
+      .in("visibility", ["members", "public"])
+      .order("created_at", { ascending: true }),
+    supabase
+      .from("community_idea_updates")
+      .select("id, body, author_display_name, created_at")
+      .eq("idea_id", idea.id)
+      .eq("is_hidden", false)
+      .order("created_at", { ascending: false }),
+    supabase
+      .from("community_idea_replies")
+      .select("id, body, author_display_name, created_at")
+      .eq("idea_id", idea.id)
+      .eq("is_hidden", false)
+      .order("created_at", { ascending: true }),
+    userId
+      ? supabase
+          .from("community_idea_members")
+          .select("id, display_name, participation_type, intro_note, visibility, created_at")
+          .eq("idea_id", idea.id)
+          .eq("user_id", userId)
+          .maybeSingle()
+      : Promise.resolve({ data: null }),
+    userId
+      ? supabase
+          .from("content_moderation_decisions")
+          .select(
+            "outcome, factual_basis, policy_or_legal_ground, restriction_scope, restriction_duration, automation_used, redress_information, outcome_summary, created_at",
+          )
+          .eq("content_type", "community_idea")
+          .eq("content_id", idea.id)
+          .order("created_at", { ascending: false })
+          .limit(1)
+          .maybeSingle()
+      : Promise.resolve({ data: null }),
+  ]);
 
   return {
     ...idea,
@@ -348,6 +383,9 @@ export async function getCommunityIdeaDetail(
     creatorDisplayName: String(detailBase.creator_display_name ?? "Organizer"),
     description: String(detailBase.description ?? ""),
     members: (members ?? []).map((row) => mapMember(row as DatabaseRow)),
+    moderationDecision: moderationDecisionResult.data
+      ? mapModerationDecision(moderationDecisionResult.data as DatabaseRow)
+      : null,
     organizerVisibility: getOrganizerVisibility(detailBase.organizer_visibility),
     replies: (replies ?? []).map((row) => mapReply(row as DatabaseRow)),
     updates: (updates ?? []).map((row) => mapUpdate(row as DatabaseRow)),
@@ -693,21 +731,57 @@ export async function reviewCommunityIdea({
   idea,
   locale,
   supabase,
+  reviewer,
 }: {
   formData: FormData;
   headers: Headers;
-  idea: CommunityIdeaSummary;
+  idea: CommunityIdeaSummary & { createdBy: string };
   locale: SupportedLocale;
   supabase: SupabaseClient;
+  reviewer: User;
 }) {
   const intent = String(formData.get("intent") ?? "");
   const nextStatus = intent === "approve" ? "open" : intent === "reject" ? "rejected" : null;
 
   if (nextStatus) {
-    await supabase
+    const factualBasis = String(formData.get("factualBasis") ?? "").trim();
+    const policyOrLegalGround = String(formData.get("policyOrLegalGround") ?? "").trim();
+    const outcomeSummary = String(formData.get("outcomeSummary") ?? "").trim();
+
+    if (factualBasis.length < 10 || policyOrLegalGround.length < 3 || outcomeSummary.length < 10) {
+      throw new Response("A reasoned moderation decision is required.", {
+        headers,
+        status: 400,
+      });
+    }
+
+    const { error: decisionError } = await supabase.from("content_moderation_decisions").insert({
+      affected_user_id: idea.createdBy,
+      automation_used: formData.get("automationUsed") === "1",
+      content_id: idea.id,
+      content_type: "community_idea",
+      factual_basis: factualBasis,
+      outcome: nextStatus === "rejected" ? "restricted" : "approved",
+      outcome_summary: outcomeSummary,
+      policy_or_legal_ground: policyOrLegalGround,
+      redress_information: String(formData.get("redressInformation") ?? "").trim() || null,
+      restriction_duration: String(formData.get("restrictionDuration") ?? "").trim() || null,
+      restriction_scope: String(formData.get("restrictionScope") ?? "").trim() || null,
+      reviewer_id: reviewer.id,
+    });
+
+    if (decisionError) {
+      throw new Error("Unable to record the moderation decision.");
+    }
+
+    const { error: updateError } = await supabase
       .from("community_ideas")
       .update({ reviewed_at: new Date().toISOString(), status: nextStatus })
       .eq("id", idea.id);
+
+    if (updateError) {
+      throw new Error("Unable to update the community idea.");
+    }
   }
 
   throw redirect(localizePath(locale, "/review/ideas"), { headers });

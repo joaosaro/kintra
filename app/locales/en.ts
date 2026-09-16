@@ -1040,6 +1040,25 @@ const en = {
     "New community ideas will appear here before they become public.",
   Approve: "Approve",
   Reject: "Reject",
+  "If I upload media, I confirm that I may share it, that identifiable people consented, and that no child appears without guardian consent. I grant Kintrae a non-exclusive licence to review, adapt, publish, attribute, and remove accepted media.":
+    "If I upload media, I confirm that I may share it, that identifiable people consented, and that no child appears without guardian consent. I grant Kintrae a non-exclusive licence to review, adapt, publish, attribute, and remove accepted media.",
+  "Required when adding a logo or photo.": "Required when adding a logo or photo.",
+  "Read the media and takedown terms": "Read the media and takedown terms",
+  "Confirm the media rights and consent statement before uploading.":
+    "Confirm the media rights and consent statement before uploading.",
+  "Factual basis": "Factual basis",
+  "Policy or legal ground": "Policy or legal ground",
+  "Outcome summary": "Outcome summary",
+  "Restriction scope": "Restriction scope",
+  "Restriction duration": "Restriction duration",
+  "Redress information": "Redress information",
+  "Optional when approving": "Optional when approving",
+  "Automated means materially contributed to this decision":
+    "Automated means materially contributed to this decision",
+  "Moderation decision": "Moderation decision",
+  Automation: "Automation",
+  Used: "Used",
+  "Not used": "Not used",
 } as const;
 
 export default en;

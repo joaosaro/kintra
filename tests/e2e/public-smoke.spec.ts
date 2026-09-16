@@ -110,6 +110,29 @@ test.describe("public localized pages", () => {
   });
 
   publicSmokeTest(
+    "renders bilingual legal information and anonymous notice intake",
+    async ({ page }) => {
+      await page.goto("/en/legal");
+
+      await expect(
+        page.getByRole("heading", { name: "Content, media and legal contacts" }),
+      ).toBeVisible();
+      await expect(page.getByRole("link", { name: "Submit a legal notice" })).toHaveAttribute(
+        "href",
+        "/en/legal/report",
+      );
+
+      await page.goto("/pt/legal/report");
+
+      await expect(
+        page.getByRole("heading", { name: "Denunciar conteúdo ou média" }),
+      ).toBeVisible();
+      await expect(page.getByLabel("Exact URL")).toBeVisible();
+      await expect(page.getByRole("button", { name: "Enviar denúncia" })).toBeVisible();
+    },
+  );
+
+  publicSmokeTest(
     "renders localized discovery and handles empty search results",
     async ({ page }) => {
       await skipDiscoveryOnboarding(page);

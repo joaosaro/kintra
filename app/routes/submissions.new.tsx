@@ -6,6 +6,7 @@ import { handleSubmissionAction } from "~/lib/submissions/action.server";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/submissions.new";
+import type { SubmissionErrors } from "~/lib/submissions/validation";
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
@@ -63,7 +64,7 @@ export async function action({ params, request }: Route.ActionArgs) {
 export default function NewSubmission({ actionData, loaderData }: Route.ComponentProps) {
   return (
     <SubmissionForm
-      errors={actionData?.errors}
+      errors={actionData?.errors as SubmissionErrors | undefined}
       isAuthenticated={loaderData.isAuthenticated}
       submitted={loaderData.submitted}
       values={actionData?.values}

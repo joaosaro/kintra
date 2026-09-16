@@ -21,7 +21,7 @@ export const MAX_ORGANIZATION_LOGO_BYTES = 100 * 1024;
 export const ORGANIZATION_LOGO_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 
 export type SubmissionErrors = Partial<
-  Record<keyof SubmissionFormValues | "evidence" | "location" | "form", string>
+  Record<keyof SubmissionFormValues | "evidence" | "location" | "mediaRights" | "form", string>
 >;
 
 type RawSubmissionForm = Record<

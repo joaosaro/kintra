@@ -76,6 +76,19 @@ export type CommunityIdeaDetail = CommunityIdeaSummary & {
   members: CommunityIdeaMember[];
   updates: CommunityIdeaUpdate[];
   replies: CommunityIdeaReply[];
+  moderationDecision: CommunityIdeaModerationDecision | null;
+};
+
+export type CommunityIdeaModerationDecision = {
+  automationUsed: boolean;
+  createdAt: string;
+  factualBasis: string;
+  outcome: "approved" | "restricted";
+  outcomeSummary: string;
+  policyOrLegalGround: string;
+  redressInformation: string | null;
+  restrictionDuration: string | null;
+  restrictionScope: string | null;
 };
 
 export type CommunityIdeaFormValues = {
