@@ -208,6 +208,9 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
             "Enough context for Kintrae to locate the data without sending unnecessary sensitive information.",
             "A safe way to ask follow-up questions if identity verification is needed.",
           ],
+          paragraphs: [
+            "You can submit the public intake form directly: use the data-rights request form. Do not send identity documents in the first message; a curator will explain a proportionate verification step if needed.",
+          ],
         },
         {
           id: "process",
@@ -598,6 +601,13 @@ export function LegalPage({ locale, page }: { locale: "en" | "pt"; page: LegalPa
                 ) : null}
               </section>
             ))}
+            {page === "data-rights" ? (
+              <p className={styles.paragraph}>
+                <Link className={styles.inlineLink} to={localizedPath("/legal/data-rights/request")}>
+                  {locale === "pt" ? "Abrir formulário de direitos sobre os dados" : "Open the data-rights request form"}
+                </Link>
+              </p>
+            ) : null}
             <p className={styles.paragraph}>
               <Link className={styles.inlineLink} to={localizedPath("/about")}>
                 {t("Contact Kintrae through About")}
