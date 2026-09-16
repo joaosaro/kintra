@@ -91,7 +91,7 @@ export async function handleSubmissionAction({
     return data(
       {
         errors: {
-          mediaRights: "Confirm the media rights and consent statement before uploading.",
+          mediaRights: "Confirm that you have permission to share the images you added.",
         },
         values,
       },
@@ -113,6 +113,7 @@ export async function handleSubmissionAction({
   if (hasNewMedia) {
     await recordMediaRightsAttestation(supabase, user.id, submission.id);
   }
+
   if (logoFile) {
     const logoErrors = await uploadOrganizationLogo(
       supabase,

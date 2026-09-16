@@ -1,12 +1,11 @@
 import "maplibre-gl/dist/maplibre-gl.css";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Form, Link } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
 import { Alert } from "~/components/ui/alert";
 import { Button } from "~/components/ui/button";
-import { LegalLinks } from "~/features/legal/components/legal-links";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
 import { MediaRightsConfirmation } from "./media-rights-confirmation";
@@ -68,6 +67,15 @@ export function SubmissionForm({
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   const [selectedCity, setSelectedCity] = useState(values.city);
+  const [hasNewLogo, setHasNewLogo] = useState(false);
+  const [hasNewPhotos, setHasNewPhotos] = useState(false);
+  const handleNewLogoChange = useCallback((hasNewLogo: boolean) => setHasNewLogo(hasNewLogo), []);
+  const handleNewPhotosChange = useCallback(
+    (hasNewPhotos: boolean) => setHasNewPhotos(hasNewPhotos),
+    [],
+  );
+  const showMediaRights =
+    isAuthenticated && (hasNewLogo || hasNewPhotos || Boolean(errors.mediaRights));
 
   return (
     <div className={styles.page}>
@@ -94,6 +102,7 @@ export function SubmissionForm({
             errors={errors}
             isAuthenticated={isAuthenticated}
             logo={logo}
+            onNewLogoChange={handleNewLogoChange}
             retryLogoUpload={retryLogoUpload}
             values={values}
           />
@@ -108,9 +117,20 @@ export function SubmissionForm({
             isAuthenticated={isAuthenticated}
             values={values}
           />
-          <SubmissionPhotosSection isAuthenticated={isAuthenticated} photos={photos} />
-          <MediaRightsConfirmation error={errors.mediaRights} isAuthenticated={isAuthenticated} />
-          <LegalLinks pages={["privacy", "terms", "cookies", "reporting"]} />
+          <SubmissionPhotosSection
+            isAuthenticated={isAuthenticated}
+            onNewPhotosChange={handleNewPhotosChange}
+            photos={photos}
+          />
+          {showMediaRights ? (
+            <MediaRightsConfirmation error={errors.mediaRights} isAuthenticated={isAuthenticated} />
+          ) : null}
+          <p className={styles.privacyNote}>
+            {t("Nothing is published automatically. Kintrae reviews each contribution first.")}{" "}
+            <Link to={localizedPath("/legal/privacy")}>
+              {t("Read how Kintrae handles your data.")}
+            </Link>
+          </p>
 
           <div className={styles.actions}>
             <Button type="submit" variant="primary">

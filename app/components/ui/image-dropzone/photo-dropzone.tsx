@@ -14,7 +14,12 @@ import { usePhotoDropzoneItems } from "./use-photo-dropzone-items";
 
 import type { SubmissionPhoto } from "~/lib/submissions/types";
 
-export function PhotoDropzone({ existingPhotos }: { existingPhotos: SubmissionPhoto[] }) {
+type Props = {
+  existingPhotos: SubmissionPhoto[];
+  onNewMediaChange?: (hasNewMedia: boolean) => void;
+};
+
+export function PhotoDropzone({ existingPhotos, onNewMediaChange }: Props) {
   const { t } = useTranslation();
   const {
     announcement,
@@ -31,6 +36,11 @@ export function PhotoDropzone({ existingPhotos }: { existingPhotos: SubmissionPh
     sensors,
     tokens,
   } = usePhotoDropzoneItems(existingPhotos);
+
+  useEffect(() => {
+    onNewMediaChange?.(newItems.length > 0);
+  }, [newItems.length, onNewMediaChange]);
+
   const { getInputProps, getRootProps, inputRef, isDragAccept, isDragReject } = useDropzone({
     accept: imageAccept,
     maxSize: MAX_SUBMISSION_PHOTO_BYTES,
@@ -63,7 +73,11 @@ export function PhotoDropzone({ existingPhotos }: { existingPhotos: SubmissionPh
       <input type="hidden" name="photoOrder" value={JSON.stringify(order)} readOnly />
       <input type="hidden" name="photoTokens" value={JSON.stringify(tokens)} readOnly />
       {items.length > 0 && (
-        <DndContext collisionDetection={collisionDetection} onDragEnd={handleDragEnd} sensors={sensors}>
+        <DndContext
+          collisionDetection={collisionDetection}
+          onDragEnd={handleDragEnd}
+          sensors={sensors}
+        >
           <SortableContext items={items.map(itemKey)}>
             <div className={styles.gallery}>
               {items.map((item) => (

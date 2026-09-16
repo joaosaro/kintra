@@ -1073,6 +1073,17 @@ const pt = {
   "Read the media and takedown terms": "Ler os termos de média e remoção",
   "Confirm the media rights and consent statement before uploading.":
     "Confirma a declaração de direitos de média e consentimento antes do envio.",
+  "Before you submit images": "Antes de enviares imagens",
+  "I have the rights or permission to share these images and let Kintrae use them in the directory. Anyone clearly identifiable agreed to publication; for a child, I have permission from a parent or legal guardian.":
+    "Tenho os direitos ou a autorização necessários para partilhar estas imagens e permitir que a Kintrae as use no diretório. Qualquer pessoa claramente identificável concordou com a publicação; no caso de uma criança, tenho autorização do pai, da mãe ou do representante legal.",
+  "Kintrae may adapt accepted images to fit the directory, publish them or remove them later.":
+    "A Kintrae pode adaptar as imagens aceites ao diretório, publicá-las ou removê-las mais tarde.",
+  "How Kintrae uses images": "Como a Kintrae usa imagens",
+  "Confirm that you have permission to share the images you added.":
+    "Confirma que tens autorização para partilhar as imagens que adicionaste.",
+  "Nothing is published automatically. Kintrae reviews each contribution first.":
+    "Nada é publicado automaticamente. A Kintrae revê primeiro cada contribuição.",
+  "Read how Kintrae handles your data.": "Consulta como a Kintrae trata os teus dados.",
   "Factual basis": "Base factual",
   "Policy or legal ground": "Regra ou fundamento jurídico",
   "Outcome summary": "Resumo do resultado",

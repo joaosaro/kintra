@@ -13,12 +13,14 @@ import type { SubmissionLogo } from "~/lib/submissions/types";
 
 type LogoDropzoneProps = {
   existingLogo?: SubmissionLogo | null;
+  onNewMediaChange?: (hasNewMedia: boolean) => void;
   organizationName: string;
   retryUpload?: boolean;
 };
 
 export function LogoDropzone({
   existingLogo = null,
+  onNewMediaChange,
   organizationName,
   retryUpload = false,
 }: LogoDropzoneProps) {
@@ -54,6 +56,7 @@ export function LogoDropzone({
     onDropAccepted: ([accepted]) => {
       clearLocalFile();
       setFile(accepted);
+      onNewMediaChange?.(true);
       setPreviewUrl(URL.createObjectURL(accepted));
       setRemoveExisting(Boolean(existingLogo));
       setRetryDismissed(false);
@@ -118,6 +121,7 @@ export function LogoDropzone({
           onClick={(event) => {
             event.stopPropagation();
             clearLocalFile();
+            onNewMediaChange?.(false);
             if (inputRef.current) {
               inputRef.current.value = "";
             }

@@ -1056,6 +1056,17 @@ const en = {
   "Read the media and takedown terms": "Read the media and takedown terms",
   "Confirm the media rights and consent statement before uploading.":
     "Confirm the media rights and consent statement before uploading.",
+  "Before you submit images": "Before you submit images",
+  "I have the rights or permission to share these images and let Kintrae use them in the directory. Anyone clearly identifiable agreed to publication; for a child, I have permission from a parent or legal guardian.":
+    "I have the rights or permission to share these images and let Kintrae use them in the directory. Anyone clearly identifiable agreed to publication; for a child, I have permission from a parent or legal guardian.",
+  "Kintrae may adapt accepted images to fit the directory, publish them or remove them later.":
+    "Kintrae may adapt accepted images to fit the directory, publish them or remove them later.",
+  "How Kintrae uses images": "How Kintrae uses images",
+  "Confirm that you have permission to share the images you added.":
+    "Confirm that you have permission to share the images you added.",
+  "Nothing is published automatically. Kintrae reviews each contribution first.":
+    "Nothing is published automatically. Kintrae reviews each contribution first.",
+  "Read how Kintrae handles your data.": "Read how Kintrae handles your data.",
   "Factual basis": "Factual basis",
   "Policy or legal ground": "Policy or legal ground",
   "Outcome summary": "Outcome summary",
