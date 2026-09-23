@@ -3,22 +3,10 @@ import { Link } from "react-router";
 
 import { useLocalizedPath } from "~/lib/i18n-react";
 
+import { legalLinkLabels } from "./legal-page-labels";
 import * as styles from "./legal-page.css";
 
 import type { LegalPageId } from "./legal-page";
-import type en from "~/locales/en";
-
-const labels: Record<LegalPageId, keyof typeof en> = {
-  privacy: "Privacy notice",
-  terms: "Terms of use",
-  "legal-notice": "Legal identity",
-  "data-rights": "Data rights",
-  cookies: "Storage and cookies",
-  reporting: "Report content",
-  accessibility: "Accessibility",
-  outreach: "Outreach",
-  "editorial-standards": "Editorial standards",
-};
 
 export function LegalLinks({ pages }: { pages: LegalPageId[] }) {
   const { t } = useTranslation();
@@ -32,7 +20,7 @@ export function LegalLinks({ pages }: { pages: LegalPageId[] }) {
         <span key={page}>
           {index > 0 ? ", " : null}
           <Link className={styles.contextualLink} to={localizedPath(`/legal/${page}`)}>
-            {t(labels[page])}
+            {t(legalLinkLabels[page])}
           </Link>
         </span>
       ))}

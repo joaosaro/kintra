@@ -127,7 +127,7 @@ test.describe("public localized pages", () => {
       await expect(
         page.getByRole("heading", { name: "Denunciar conteúdo ou média" }),
       ).toBeVisible();
-      await expect(page.getByLabel("Exact URL")).toBeVisible();
+      await expect(page.getByLabel("URL exato")).toBeVisible();
       await expect(page.getByRole("button", { name: "Enviar denúncia" })).toBeVisible();
     },
   );

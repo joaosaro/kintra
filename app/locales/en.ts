@@ -3,6 +3,8 @@ const en = {
   "Contact Kintrae through About": "Contact Kintrae through About",
   "Please review before continuing": "Please review before continuing",
   "Related information": "Related information",
+  "Kintrae policies": "Kintrae policies",
+  "Policy links": "Policy links",
   "This connection is private and visible only to you.":
     "This connection is private and visible only to you.",
   "Keep a private note of how you connect with this organization.":
@@ -11,8 +13,12 @@ const en = {
     "Your participation is private and visible only to you.",
   "Record only a position the organization has stated publicly. Include the source, date, and link. Do not infer an alignment from its activities, members, or audience.":
     "Record only a position the organization has stated publicly. Include the source, date, and link. Do not infer an alignment from its activities, members, or audience.",
+  "Record only a position the organization has stated publicly. Include the source, source date, reviewer, public wording, next review date, and link. Do not infer an alignment from its activities, members, or audience.":
+    "Record only a position the organization has stated publicly. Include the source, source date, reviewer, public wording, next review date, and link. Do not infer an alignment from its activities, members, or audience.",
   "Record only an affiliation the organization has stated publicly. Include the source, date, and link. Do not infer an affiliation from its activities, members, or audience.":
     "Record only an affiliation the organization has stated publicly. Include the source, date, and link. Do not infer an affiliation from its activities, members, or audience.",
+  "Record only an affiliation the organization has stated publicly. Include the source, source date, reviewer, public wording, next review date, and link. Do not infer an affiliation from its activities, members, or audience.":
+    "Record only an affiliation the organization has stated publicly. Include the source, source date, reviewer, public wording, next review date, and link. Do not infer an affiliation from its activities, members, or audience.",
   "Privacy notice": "Privacy notice",
   "Terms of use": "Terms of use",
   "Legal identity": "Legal identity",
