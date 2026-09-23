@@ -32,6 +32,10 @@ export type DataRightsRequest = {
   dueAt: string;
   createdAt: string;
   identityVerifiedAt: string | null;
+  identityMethod: string | null;
   decisionReason: string | null;
   responseSummary: string | null;
+  decidedAt: string | null;
+  ownerId: string | null;
+  updatedAt: string;
 };

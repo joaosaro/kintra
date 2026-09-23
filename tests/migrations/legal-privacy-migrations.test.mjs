@@ -15,6 +15,10 @@ const restoredPublicDatasetMigrationPath = new URL(
   "../../supabase/migrations/20260909205703_restore_public_directory_dataset.sql",
   import.meta.url,
 );
+const complianceOperationsMigrationPath = new URL(
+  "../../supabase/migrations/20260923145119_compliance_operations_hardening.sql",
+  import.meta.url,
+);
 
 function normalizeSql(sql) {
   return sql.replace(/\s+/g, " ").trim();
@@ -165,4 +169,48 @@ test("affiliation migration removes public, owner, and profile side-channel poli
     /with check \(user_id = \(select auth\.uid\(\)\) and visibility = 'private'\)/i,
   );
   assert.match(normalizedSql, /revoke select on table public\.community_idea_members from anon/i);
+});
+
+test("compliance migration keeps anonymous abuse counters private", async () => {
+  const sql = normalizeSql(await readFile(complianceOperationsMigrationPath, "utf8"));
+
+  assert.match(sql, /create table private\.anonymous_form_rate_limits/i);
+  assert.match(
+    sql,
+    /revoke all on table private\.anonymous_form_rate_limits from public, anon, authenticated/i,
+  );
+  assert.match(sql, /request_fingerprint !~ '\^\[a-f0-9\]\{64\}\$'/i);
+  assert.doesNotMatch(sql, /ip_address|remote_address/i);
+  assert.match(
+    sql,
+    /revoke all on function public\.consume_anonymous_form_rate_limit\(text, text\) from public/i,
+  );
+});
+
+test("compliance migration records rights events and applies legal holds", async () => {
+  const sql = normalizeSql(await readFile(complianceOperationsMigrationPath, "utf8"));
+
+  assert.match(sql, /create trigger data_rights_requests_record_received/i);
+  assert.match(sql, /create trigger data_rights_requests_record_update/i);
+  assert.match(sql, /add column legal_hold boolean not null default false/i);
+  assert.match(sql, /where legal_hold is false and decided_at is not null/i);
+});
+
+test("compliance migration schedules narrow retention deletion", async () => {
+  const sql = normalizeSql(await readFile(complianceOperationsMigrationPath, "utf8"));
+
+  assert.match(sql, /create or replace function private\.enforce_retention/i);
+  assert.match(sql, /create table private\.retention_runs/i);
+  assert.match(sql, /select cron\.schedule\( 'kintrae-retention-daily'/i);
+
+  for (const tableName of [
+    "anonymous_form_rate_limits",
+    "team_join_requests",
+    "spaces_claims",
+    "initiatives_claims",
+    "data_rights_requests",
+    "legal_notices",
+  ]) {
+    assert.match(sql, new RegExp(`delete from (?:private|public)\\.${tableName}`, "i"));
+  }
 });

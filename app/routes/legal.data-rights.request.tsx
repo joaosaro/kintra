@@ -21,6 +21,7 @@ export async function action({ params, request }: Route.ActionArgs) {
   const result = await submitDataRightsRequest({
     formData: await request.formData(),
     locale,
+    request,
     supabase,
   });
 

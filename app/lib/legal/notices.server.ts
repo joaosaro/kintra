@@ -1,6 +1,7 @@
 import { redirect } from "react-router";
 
 import { localizePath, type SupportedLocale } from "~/lib/i18n";
+import { consumeAnonymousFormRateLimit } from "~/lib/security/anonymous-form-rate-limit.server";
 
 import { notifyLegalNoticeOutcome } from "./notice-notifications.server";
 import {
@@ -40,6 +41,7 @@ const submissionErrors = {
     form: "The report could not be submitted.",
     goodFaith: "Confirm that the report is complete and made in good faith.",
     kind: "Choose a report type.",
+    rateLimit: "Too many reports were sent recently. Wait an hour and try again.",
     url: "Enter the exact http:// or https:// URL.",
   },
   pt: {
@@ -48,6 +50,8 @@ const submissionErrors = {
     form: "Não foi possível enviar a denúncia.",
     goodFaith: "Confirma que a denúncia está completa e é feita de boa-fé.",
     kind: "Escolhe o tipo de denúncia.",
+    rateLimit:
+      "Foram enviadas demasiadas denúncias recentemente. Aguarda uma hora e tenta novamente.",
     url: "Indica o URL exato, começando por http:// ou https://.",
   },
 } as const;
@@ -55,10 +59,12 @@ const submissionErrors = {
 export async function submitLegalNotice({
   formData,
   locale,
+  request,
   supabase,
 }: {
   formData: FormData;
   locale: SupportedLocale;
+  request: Request;
   supabase: SupabaseClient;
 }) {
   const kind = text(formData, "kind");
@@ -105,6 +111,16 @@ export async function submitLegalNotice({
 
   if (Object.keys(errors).length > 0) {
     return { errors, values };
+  }
+
+  const rateLimitAllowed = await consumeAnonymousFormRateLimit({
+    formKey: "legal_notice",
+    request,
+    supabase,
+  });
+
+  if (!rateLimitAllowed) {
+    return { errors: { form: messages.rateLimit }, values };
   }
 
   const id = crypto.randomUUID();

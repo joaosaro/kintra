@@ -196,8 +196,8 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
       description:
         "A practical route for access, correction, deletion, restriction, portability, objection, and consent withdrawal.",
       notice:
-        "The direct rights-request email and identity-verification workflow still require controller confirmation. Until then, send a general request through the About page and avoid including identity documents in the first message.",
-      version: "Version 0.1 · 10 September 2026 · Workflow draft for legal review",
+        "Use the data-rights request form to open a tracked case. Do not include identity documents: if verification is needed, Kintrae will explain a proportionate next step.",
+      version: "Version 0.2 · 23 September 2026 · Controller identity pending",
       sections: [
         {
           id: "request",
@@ -216,7 +216,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "process",
           title: "How requests should be handled",
           paragraphs: [
-            "Kintrae should acknowledge requests, verify identity proportionately, search relevant systems and processors, respond within the applicable legal deadline, and explain any restriction or refusal. Requests to withdraw consent should be as easy as the original disclosure. The final workflow must define escalation, logging, retention, and third-party data handling.",
+            "Kintrae records receipt, a one-month target, case ownership, proportionate identity verification, case notes, and a reasoned outcome. Requests cover the relevant systems and processors, with third-party data protected where necessary. Requests to withdraw consent should be as easy as the original disclosure.",
           ],
         },
         {
@@ -234,28 +234,31 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
       description:
         "A short notice about authentication, language preference, and external requests.",
       notice:
-        "The final cookie and consent configuration must be reviewed against the production hosting and analytics setup. The current repository does not evidence an analytics tracker or advertising cookie.",
-      version: "Version 0.1 · 10 September 2026 · Review before production",
+        "Kintrae does not currently use analytics, advertising, or cross-site tracking. A release check blocks known trackers until a separate consent and vendor assessment is completed.",
+      version: "Version 0.2 · 23 September 2026",
       sections: [
         {
           id: "essential",
           title: "Essential storage",
-          paragraphs: [
-            "Kintrae uses an HTTP-only locale cookie to remember the selected language. Supabase authentication also uses cookies needed to maintain a signed-in session and refresh it securely. These are required for requested features and should not be used for advertising or cross-site tracking.",
+          bullets: [
+            "kintrae_locale — Kintrae; remembers your language for one year; strictly necessary for the language choice you request.",
+            "sb-<project>-auth-token (sometimes split into numbered cookies) — Supabase; maintains and refreshes a signed-in session for up to 400 days, or until sign-out; strictly necessary when you choose to sign in.",
+            "kintra.discovery.locationFilter.v2 — Kintrae local storage; remembers your last discovery area until you clear browser data; a user-requested preference and not used for tracking.",
+            "kintrae:discovery-intro:v1 — Kintrae local storage; remembers that you dismissed the discovery introduction until you clear browser data; a user-requested interface preference.",
           ],
         },
         {
           id: "external",
           title: "External requests",
           paragraphs: [
-            "Map tiles, address search, boundary lookup, authentication, and email workflows may involve external providers. Their servers may receive technical request data such as an IP address, browser information, referrer, or query text. The provider list and links to their notices must be finalized before launch.",
+            "Map tiles use OpenFreeMap and Cloudflare; address suggestions use Photon; boundary lookup uses OpenStreetMap Nominatim; sign-in and data hosting use Supabase and, when selected, Google OAuth. Their servers may receive an IP address, browser details, referrer, or the location query needed to answer the request. Do not enter a confidential address in location search.",
           ],
         },
         {
           id: "choices",
           title: "Your choices",
           paragraphs: [
-            "You can clear browser storage or block non-essential requests through browser controls. Blocking essential session storage may prevent sign-in or other requested features from working.",
+            "You can clear the two saved preferences in your browser without losing your account or public access. Blocking authentication cookies prevents sign-in. Because Kintrae currently uses no optional tracking storage, it does not show a cookie-consent banner.",
           ],
         },
       ],
@@ -266,8 +269,8 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
       description:
         "Use this route to flag content that may be unlawful, unsafe, inaccurate, or harmful.",
       notice:
-        "A dedicated unauthenticated notice-and-action form is still required for launch. Until it is available, use the About page contact route and include the exact URL, the reason for the report, and a safe reply address where follow-up is needed.",
-      version: "Version 0.1 · 10 September 2026 · Reporting workflow draft",
+        "Use the notice-and-action form to report a specific item. No account is required; include the exact URL, your reason, and a safe reply address for follow-up.",
+      version: "Version 0.2 · 23 September 2026",
       sections: [
         {
           id: "report",
@@ -452,8 +455,8 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
       description:
         "Um caminho prático para acesso, correção, eliminação, limitação, portabilidade, oposição e retirada de consentimento.",
       notice:
-        "O email direto e o processo de verificação de identidade ainda requerem confirmação do responsável. Até lá, envia um pedido geral através da página Sobre e não incluas documentos de identificação na primeira mensagem.",
-      version: "Versão 0.1 · 10 de setembro de 2026 · Fluxo para revisão jurídica",
+        "Usa o formulário de direitos sobre os dados para abrir um processo acompanhado. Não incluas documentos de identificação: se for necessário verificar a identidade, a Kintrae explicará um passo proporcional.",
+      version: "Versão 0.2 · 23 de setembro de 2026 · Identidade do responsável pendente",
       sections: [
         {
           id: "request",
@@ -469,7 +472,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "process",
           title: "Como os pedidos devem ser tratados",
           paragraphs: [
-            "A Kintrae deve acusar a receção, verificar a identidade de forma proporcional, procurar os sistemas e prestadores relevantes, responder dentro do prazo legal aplicável e explicar qualquer limitação ou recusa. Retirar o consentimento deve ser tão fácil como o dar.",
+            "A Kintrae regista a receção, o prazo indicativo de um mês, o responsável pelo processo, a verificação proporcional da identidade, as notas e uma decisão fundamentada. O pedido abrange os sistemas e prestadores relevantes, protegendo dados de terceiros quando necessário. Retirar o consentimento deve ser tão fácil como o dar.",
           ],
         },
         {
@@ -486,28 +489,31 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
       title: "O que o navegador guarda",
       description: "Um aviso breve sobre autenticação, idioma e pedidos externos.",
       notice:
-        "A configuração final de cookies e consentimento deve ser revista face ao alojamento e à análise de produção. O repositório atual não evidencia rastreadores de análise nem cookies publicitários.",
-      version: "Versão 0.1 · 10 de setembro de 2026 · Rever antes da produção",
+        "A Kintrae não utiliza atualmente análise de utilização, publicidade nem rastreamento entre sites. Uma verificação de lançamento bloqueia rastreadores conhecidos até existir uma avaliação própria de consentimento e prestadores.",
+      version: "Versão 0.2 · 23 de setembro de 2026",
       sections: [
         {
           id: "essential",
           title: "Armazenamento essencial",
-          paragraphs: [
-            "A Kintrae utiliza um cookie HTTP-only para recordar o idioma escolhido. A autenticação Supabase também utiliza cookies necessários para manter e renovar a sessão. Estes cookies são necessários para funcionalidades pedidas e não devem ser usados para publicidade ou rastreamento entre sites.",
+          bullets: [
+            "kintrae_locale — Kintrae; recorda o idioma durante um ano; estritamente necessário para respeitar a escolha de idioma.",
+            "sb-<project>-auth-token (por vezes dividido em cookies numerados) — Supabase; mantém e renova a sessão iniciada por até 400 dias, ou até terminares a sessão; estritamente necessário quando escolhes iniciar sessão.",
+            "kintra.discovery.locationFilter.v2 — armazenamento local da Kintrae; recorda a última área de pesquisa até limpares os dados do navegador; preferência pedida por ti, não usada para rastreamento.",
+            "kintrae:discovery-intro:v1 — armazenamento local da Kintrae; recorda que fechaste a introdução à pesquisa até limpares os dados do navegador; preferência de interface pedida por ti.",
           ],
         },
         {
           id: "external",
           title: "Pedidos externos",
           paragraphs: [
-            "Mapas, pesquisa de moradas, limites geográficos, autenticação e emails podem envolver prestadores externos. Os seus servidores podem receber dados técnicos como IP, navegador, referenciador ou texto pesquisado. A lista final e os respetivos avisos devem ser fechados antes do lançamento.",
+            "Os mapas usam OpenFreeMap e Cloudflare; as sugestões de morada usam Photon; os limites geográficos usam OpenStreetMap Nominatim; o início de sessão e o alojamento de dados usam Supabase e, quando escolhido, Google OAuth. Estes serviços podem receber o IP, dados do navegador, referenciador ou a pesquisa de localização necessária para responder. Não introduzas uma morada confidencial na pesquisa.",
           ],
         },
         {
           id: "choices",
           title: "As tuas escolhas",
           paragraphs: [
-            "Podes limpar o armazenamento ou bloquear pedidos não essenciais através do navegador. Bloquear o armazenamento essencial pode impedir o início de sessão ou outras funcionalidades.",
+            "Podes limpar as duas preferências guardadas no navegador sem perder a conta nem o acesso público. Bloquear os cookies de autenticação impede o início de sessão. Como a Kintrae não usa armazenamento opcional de rastreamento, não apresenta um banner de consentimento de cookies.",
           ],
         },
       ],
@@ -518,8 +524,8 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
       description:
         "Sinaliza conteúdos que possam ser ilegais, perigosos, inexatos ou prejudiciais.",
       notice:
-        "Ainda é necessário um formulário de denúncia não autenticado para o lançamento. Até estar disponível, usa o contacto da página Sobre e inclui o URL exato, o motivo e um endereço seguro para resposta quando necessário.",
-      version: "Versão 0.1 · 10 de setembro de 2026 · Fluxo de denúncia para revisão",
+        "Usa o formulário de denúncia e ação para comunicar um item específico. Não precisas de conta; inclui o URL exato, o motivo e um endereço seguro para resposta.",
+      version: "Versão 0.2 · 23 de setembro de 2026",
       sections: [
         {
           id: "report",
@@ -603,8 +609,22 @@ export function LegalPage({ locale, page }: { locale: "en" | "pt"; page: LegalPa
             ))}
             {page === "data-rights" ? (
               <p className={styles.paragraph}>
-                <Link className={styles.inlineLink} to={localizedPath("/legal/data-rights/request")}>
-                  {locale === "pt" ? "Abrir formulário de direitos sobre os dados" : "Open the data-rights request form"}
+                <Link
+                  className={styles.inlineLink}
+                  to={localizedPath("/legal/data-rights/request")}
+                >
+                  {locale === "pt"
+                    ? "Abrir formulário de direitos sobre os dados"
+                    : "Open the data-rights request form"}
+                </Link>
+              </p>
+            ) : null}
+            {page === "reporting" ? (
+              <p className={styles.paragraph}>
+                <Link className={styles.inlineLink} to={localizedPath("/legal/report")}>
+                  {locale === "pt"
+                    ? "Abrir formulário de denúncia e ação"
+                    : "Open the notice-and-action form"}
                 </Link>
               </p>
             ) : null}
