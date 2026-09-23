@@ -1,3 +1,5 @@
+import { waitForUpstreamRateLimit } from "~/lib/geocoding/upstream-rate-limit.server";
+
 type Geometry = { coordinates: unknown; type: "Polygon" | "MultiPolygon" };
 
 function isGeometry(value: unknown): value is Geometry {
@@ -28,6 +30,8 @@ export async function action({ request }: { request: Request }) {
     polygon_geojson: "1",
     q: query,
   }).toString();
+  await waitForUpstreamRateLimit("nominatim", 1000);
+
   const response = await fetch(upstream, {
     headers: { "User-Agent": "Kintrae/1.0 (geocoding proxy; contact@kintrae.pt)" },
     signal: AbortSignal.timeout(5000),
