@@ -16,6 +16,7 @@ const footerPages: LegalPageId[] = [
   "cookies",
   "reporting",
   "accessibility",
+  "outreach",
   "editorial-standards",
 ];
 

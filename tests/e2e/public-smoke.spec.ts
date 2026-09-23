@@ -6,6 +6,62 @@ const publicSmokeTest = hasSupabaseEnvironment ? test : test.skip;
 const supabaseUrl = process.env.VITE_SUPABASE_URL;
 const supabasePublishableKey = process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const discoveryOnboardingStorageKey = "kintrae:discovery-intro:v1";
+const englishPolicyPages = [
+  {
+    footerLabel: "Privacy notice",
+    heading: "How Kintrae handles personal data",
+    navLabel: "Privacy",
+    path: "/en/legal/privacy",
+  },
+  {
+    footerLabel: "Terms of use",
+    heading: "Use Kintrae with care",
+    navLabel: "Terms",
+    path: "/en/legal/terms",
+  },
+  {
+    footerLabel: "Legal identity",
+    heading: "Who operates Kintrae",
+    navLabel: "Legal identity",
+    path: "/en/legal/legal-notice",
+  },
+  {
+    footerLabel: "Data rights",
+    heading: "Ask about your data",
+    navLabel: "Data rights",
+    path: "/en/legal/data-rights",
+  },
+  {
+    footerLabel: "Storage and cookies",
+    heading: "What the browser stores",
+    navLabel: "Storage and cookies",
+    path: "/en/legal/cookies",
+  },
+  {
+    footerLabel: "Report content",
+    heading: "Report a legal or safety concern",
+    navLabel: "Report content",
+    path: "/en/legal/reporting",
+  },
+  {
+    footerLabel: "Accessibility",
+    heading: "Accessibility scope and feedback",
+    navLabel: "Accessibility",
+    path: "/en/legal/accessibility",
+  },
+  {
+    footerLabel: "Outreach",
+    heading: "Community outreach email rules",
+    navLabel: "Outreach",
+    path: "/en/legal/outreach",
+  },
+  {
+    footerLabel: "Editorial standards",
+    heading: "Sensitive classification standards",
+    navLabel: "Editorial standards",
+    path: "/en/legal/editorial-standards",
+  },
+] as const;
 
 async function expectLoginGate(page: Page, path: string) {
   await page.goto(path);
@@ -131,6 +187,58 @@ test.describe("public localized pages", () => {
       await expect(page.getByRole("button", { name: "Enviar denúncia" })).toBeVisible();
     },
   );
+
+  publicSmokeTest(
+    "keeps every public legal policy page reachable from the global footer and legal navigation",
+    async ({ page }) => {
+      await page.goto("/en/about");
+
+      const footer = page.getByRole("contentinfo", { name: "Kintrae policies" });
+
+      for (const legalPage of englishPolicyPages) {
+        await expect(footer.getByRole("link", { name: legalPage.footerLabel })).toHaveAttribute(
+          "href",
+          legalPage.path,
+        );
+      }
+
+      for (const legalPage of englishPolicyPages) {
+        await page.goto(legalPage.path);
+
+        await expect(page).toHaveTitle(new RegExp(`${legalPage.footerLabel} - Kintrae`));
+        await expect(page.getByRole("heading", { name: legalPage.heading })).toBeVisible();
+        await expect(
+          page
+            .getByRole("navigation", { name: "Legal documents" })
+            .getByRole("link", { name: legalPage.navLabel }),
+        ).toHaveAttribute("aria-current", "page");
+      }
+    },
+  );
+
+  publicSmokeTest("renders public legal intake forms without account gates", async ({ page }) => {
+    await page.goto("/en/legal/data-rights");
+
+    await expect(
+      page.getByRole("link", { name: "Open the data-rights request form" }),
+    ).toHaveAttribute("href", "/en/legal/data-rights/request");
+
+    await page.goto("/en/legal/data-rights/request");
+
+    await expect(page.getByRole("heading", { name: "Make a data-rights request" })).toBeVisible();
+    await expect(
+      page.getByText("Please do not attach or send identity documents now."),
+    ).toBeVisible();
+    await expect(page.getByLabel("Right requested")).toBeVisible();
+    await expect(page.getByLabel("Email where we can contact you")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Submit request" })).toBeVisible();
+
+    await page.goto("/pt/legal/reporting");
+
+    await expect(
+      page.getByRole("link", { name: "Abrir formulário de denúncia e ação" }),
+    ).toHaveAttribute("href", "/pt/legal/report");
+  });
 
   publicSmokeTest(
     "renders localized discovery and handles empty search results",

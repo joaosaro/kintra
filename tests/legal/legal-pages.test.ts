@@ -59,6 +59,7 @@ test("localized layout links the baseline policy pages from every surface", asyn
     "cookies",
     "reporting",
     "accessibility",
+    "outreach",
     "editorial-standards",
   ]) {
     assert.match(footer, new RegExp(`"${page}"`));
