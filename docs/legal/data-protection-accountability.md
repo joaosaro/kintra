@@ -1,8 +1,8 @@
 # Data Protection Accountability Record
 
-Status: working operational record for counsel and controller approval  
-Version: 2026-09-16  
-Review date: 2026-12-16, and before any material new processing  
+Status: implemented engineering baseline; counsel and controller approval open
+Version: 2026-09-23
+Review date: 2026-12-16, and before any material new processing
 Owner: Kintrae controller representative (legal identity must be completed before launch)
 
 This record combines the Article 30 ROPA, data map, controller/processor map,
@@ -11,6 +11,10 @@ schedule, and vendor/transfer register. It is an engineering accountability
 record, not a Portuguese legal opinion. Portuguese counsel must approve the
 Article 9 and DSA conclusions. If a DPIA owner accepts residual high risk, the
 launch is blocked pending assessment of prior CNPD consultation.
+
+Operational detail is maintained in the [browser storage register](./browser-storage-register.md),
+[data-rights workflow](./data-rights-operations.md), and
+[security and breach response playbook](./security-and-breach-response.md).
 
 ## System data map and roles
 

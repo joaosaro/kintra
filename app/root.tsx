@@ -4,6 +4,7 @@ import { RootApp } from "~/components/root/root-app";
 import { RootErrorBoundary } from "~/components/root/root-error-boundary";
 import { RootLayout } from "~/components/root/root-layout";
 import { loadRootAuthState } from "~/lib/auth/session.server";
+import { applySecurityHeaders } from "~/lib/security/security-headers.server";
 
 import type { Route } from "./+types/root";
 import "./styles/global.css";
@@ -25,6 +26,10 @@ export const links: Route.LinksFunction = () => [
 
 export const Layout = RootLayout;
 export const ErrorBoundary = RootErrorBoundary;
+
+export function headers({ loaderHeaders }: Route.HeadersArgs) {
+  return applySecurityHeaders(new Headers(loaderHeaders));
+}
 
 export async function loader({ request }: Route.LoaderArgs) {
   const {

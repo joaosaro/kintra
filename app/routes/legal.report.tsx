@@ -65,7 +65,12 @@ export function loader({ params }: Route.LoaderArgs) {
 export async function action({ params, request }: Route.ActionArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
   const { headers, supabase } = createSupabaseServerClient(request);
-  const result = await submitLegalNotice({ formData: await request.formData(), locale, supabase });
+  const result = await submitLegalNotice({
+    formData: await request.formData(),
+    locale,
+    request,
+    supabase,
+  });
 
   return data(result, { headers, status: "errors" in result ? 400 : 201 });
 }

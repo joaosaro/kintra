@@ -1,0 +1,39 @@
+# Browser Storage Register
+
+Status: implemented inventory
+Version: 2026-09-23
+Owner: engineering and privacy
+Review: before every production release that changes browser storage or third-party scripts
+
+Kintrae currently uses only storage needed to provide authentication or remember
+a choice made by the visitor. It does not use analytics, advertising, device
+fingerprinting, or cross-site tracking. A consent banner would therefore add
+friction without recording a meaningful optional choice.
+
+| Name                                          | Provider and mechanism    | Purpose                                                           | Duration                                                  | Classification                                           |
+| --------------------------------------------- | ------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------------------- |
+| `kintrae_locale`                              | Kintrae, HTTP-only cookie | Remember the selected language                                    | 1 year                                                    | Strictly necessary for the requested language preference |
+| `sb-<project>-auth-token` and numbered chunks | Supabase, cookies         | Maintain and refresh a signed-in session                          | Up to 400 days, refreshed during use; removed on sign-out | Strictly necessary when the visitor requests sign-in     |
+| `kintra.discovery.locationFilter.v2`          | Kintrae, local storage    | Restore the last selected discovery region, city, or neighborhood | Until browser data is cleared or the key changes          | User-requested preference                                |
+| `kintrae:discovery-intro:v1`                  | Kintrae, local storage    | Remember that the discovery introduction was dismissed            | Until browser data is cleared or the key changes          | User-requested preference                                |
+
+The two local-storage records contain no account identifier and are not sent to
+Kintrae. The location preference is a named public area, not precise device
+location. Kintrae does not request browser geolocation permission.
+
+## External Requests
+
+OpenFreeMap/Cloudflare receives map requests; Photon receives typed address
+queries; OpenStreetMap Nominatim receives boundary queries; Supabase receives
+authentication, database, and storage requests; Google receives OAuth requests
+only when that sign-in method is selected. These requests may expose ordinary
+network metadata. Sensitive or confidential addresses must not be entered into
+geocoding fields.
+
+## Release Gate
+
+`npm run compliance:check` checks dependencies and application source for known
+analytics and cross-site tracking services. It runs automatically before the
+production build. Adding optional analytics or tracking requires a documented
+purpose, lawful basis, vendor/transfer review, retention period, consent design
+where required, and an update to this register before the gate is changed.
