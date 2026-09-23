@@ -2,6 +2,8 @@ import { createSupabaseAdminClient } from "~/lib/supabase.server";
 
 import type { User } from "@supabase/supabase-js";
 
+type SupabaseAdminClient = ReturnType<typeof createSupabaseAdminClient>;
+
 type ExportQuery = {
   name: string;
   table: string;
@@ -77,8 +79,10 @@ const exportQueries: readonly ExportQuery[] = [
   },
 ];
 
-export async function exportAccountData(user: User) {
-  const admin = createSupabaseAdminClient();
+export async function exportAccountData(
+  user: User,
+  admin: SupabaseAdminClient = createSupabaseAdminClient(),
+) {
   const results = await Promise.all(
     exportQueries.map(async (query) => {
       const { data, error } = await admin
@@ -109,8 +113,7 @@ export async function exportAccountData(user: User) {
   };
 }
 
-async function getDeletionMedia(userId: string) {
-  const admin = createSupabaseAdminClient();
+async function getDeletionMedia(admin: SupabaseAdminClient, userId: string) {
   const [spacePhotos, initiativePhotos, spaces, initiatives] = await Promise.all([
     admin.from("spaces_photos").select("object_path").eq("submitter_id", userId),
     admin.from("initiatives_photos").select("object_path").eq("submitter_id", userId),
@@ -136,8 +139,11 @@ async function getDeletionMedia(userId: string) {
   );
 }
 
-export async function deleteMemberAccount(userId: string, accessToken: string) {
-  const admin = createSupabaseAdminClient();
+export async function deleteMemberAccount(
+  userId: string,
+  accessToken: string,
+  admin: SupabaseAdminClient = createSupabaseAdminClient(),
+) {
   const [roleResult, auditResult, moderationResult] = await Promise.all([
     admin.from("user_roles").select("role").eq("user_id", userId).single(),
     admin
@@ -162,7 +168,7 @@ export async function deleteMemberAccount(userId: string, accessToken: string) {
     throw new Error("assisted_deletion_required");
   }
 
-  const mediaPaths = await getDeletionMedia(userId);
+  const mediaPaths = await getDeletionMedia(admin, userId);
 
   const clearedLogo = {
     logo_byte_size: null,
