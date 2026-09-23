@@ -1,6 +1,6 @@
 # Accessibility Scope And Feedback
 
-Status: implemented baseline; manual checks before public launch
+Status: implemented baseline; verification record started
 Version: 2026-09-23
 Owner: product and accessibility reviewer
 Review: before any paid, transactional, or materially redesigned service
@@ -45,3 +45,6 @@ browser or assistive-technology details. Do not require disability disclosure.
 
 Feedback should be triaged like a product bug. Safety, reporting, data-rights,
 and account barriers are higher priority than cosmetic issues.
+
+The current verification record is
+`docs/legal/accessibility-verification-2026-09-23.md`.

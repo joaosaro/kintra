@@ -38,7 +38,7 @@ export function ModerationDisclosureSections({ submission }: { submission: Edita
               rows={4}
               defaultValue={submission.publicPositionText ?? ""}
               placeholder={t(
-                "Record only a position the organization has stated publicly. Include the source, date, and link. Do not infer an alignment from its activities, members, or audience.",
+                "Record only a position the organization has stated publicly. Include the source, source date, reviewer, public wording, next review date, and link. Do not infer an alignment from its activities, members, or audience.",
               )}
             />
           </Field>
@@ -66,7 +66,7 @@ export function ModerationDisclosureSections({ submission }: { submission: Edita
               rows={4}
               defaultValue={submission.religiousAffiliationText ?? ""}
               placeholder={t(
-                "Record only an affiliation the organization has stated publicly. Include the source, date, and link. Do not infer an affiliation from its activities, members, or audience.",
+                "Record only an affiliation the organization has stated publicly. Include the source, source date, reviewer, public wording, next review date, and link. Do not infer an affiliation from its activities, members, or audience.",
               )}
             />
           </Field>

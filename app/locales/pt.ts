@@ -5,6 +5,8 @@ const pt = {
   "Contact Kintrae through About": "Contacta a Kintrae através da página Sobre",
   "Please review before continuing": "Consulta antes de continuar",
   "Related information": "Informação relacionada",
+  "Kintrae policies": "Políticas da Kintrae",
+  "Policy links": "Ligações de políticas",
   "This connection is private and visible only to you.":
     "Esta ligação é privada e visível apenas para ti.",
   "Keep a private note of how you connect with this organization.":
@@ -13,8 +15,12 @@ const pt = {
     "A tua participação é privada e visível apenas para ti.",
   "Record only a position the organization has stated publicly. Include the source, date, and link. Do not infer an alignment from its activities, members, or audience.":
     "Regista apenas uma posição que a organização tenha declarado publicamente. Inclui a fonte, data e ligação. Não deduzas um alinhamento a partir das suas atividades, membros ou público.",
+  "Record only a position the organization has stated publicly. Include the source, source date, reviewer, public wording, next review date, and link. Do not infer an alignment from its activities, members, or audience.":
+    "Regista apenas uma posição que a organização tenha declarado publicamente. Inclui a fonte, data da fonte, revisor, formulação pública, próxima data de revisão e ligação. Não deduzas um alinhamento a partir das suas atividades, membros ou público.",
   "Record only an affiliation the organization has stated publicly. Include the source, date, and link. Do not infer an affiliation from its activities, members, or audience.":
     "Regista apenas uma afiliação que a organização tenha declarado publicamente. Inclui a fonte, data e ligação. Não deduzas uma afiliação a partir das suas atividades, membros ou público.",
+  "Record only an affiliation the organization has stated publicly. Include the source, source date, reviewer, public wording, next review date, and link. Do not infer an affiliation from its activities, members, or audience.":
+    "Regista apenas uma afiliação que a organização tenha declarado publicamente. Inclui a fonte, data da fonte, revisor, formulação pública, próxima data de revisão e ligação. Não deduzas uma afiliação a partir das suas atividades, membros ou público.",
   "Privacy notice": "Aviso de privacidade",
   "Terms of use": "Termos de utilização",
   "Legal identity": "Identidade legal",

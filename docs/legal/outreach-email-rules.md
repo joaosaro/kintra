@@ -41,5 +41,8 @@ normalized address or domain when appropriate, reason, date, and source. Do not
 keep the full message thread longer than needed unless there is a legal or
 safety reason.
 
+Use `docs/outreach/suppression-register.template.csv` as the private register
+shape. The template row must not be treated as a real suppression record.
+
 Unresponsive outreach leads are deleted or reviewed after six months. Outreach
 history and suppression records follow the retention register.
