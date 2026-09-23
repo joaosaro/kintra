@@ -19,6 +19,10 @@ const complianceOperationsMigrationPath = new URL(
   "../../supabase/migrations/20260923145119_compliance_operations_hardening.sql",
   import.meta.url,
 );
+const hardenedRateLimitMigrationPath = new URL(
+  "../../supabase/migrations/20260923155514_harden_anonymous_rate_limit_rpc.sql",
+  import.meta.url,
+);
 
 function normalizeSql(sql) {
   return sql.replace(/\s+/g, " ").trim();
@@ -213,4 +217,21 @@ test("compliance migration schedules narrow retention deletion", async () => {
   ]) {
     assert.match(sql, new RegExp(`delete from (?:private|public)\\.${tableName}`, "i"));
   }
+});
+
+test("rate-limit hardening keeps the exposed wrapper security invoker", async () => {
+  const sql = normalizeSql(await readFile(hardenedRateLimitMigrationPath, "utf8"));
+
+  assert.match(
+    sql,
+    /create or replace function private\.consume_anonymous_form_rate_limit[\s\S]+security definer/i,
+  );
+  assert.match(
+    sql,
+    /create or replace function public\.consume_anonymous_form_rate_limit[\s\S]+security invoker/i,
+  );
+  assert.match(
+    sql,
+    /revoke all on function public\.consume_anonymous_form_rate_limit\(text, text\) from public/i,
+  );
 });
