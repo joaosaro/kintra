@@ -9,7 +9,7 @@
     "start": "react-router-serve ./build/server/index.js",
     "storybook": "storybook dev -p 6006 --disable-telemetry",
     "storybook:build": "storybook build --disable-telemetry",
-    "test": "node --test tests/migrations/*.test.mjs && vite-node --config tests/vite.config.ts tests/submissions/validation.test.ts && vite-node --config tests/vite.config.ts tests/security/security-headers.test.ts && vite-node --config tests/vite.config.ts tests/security/upstream-rate-limit.test.ts && vite-node --config tests/vite.config.ts tests/legal/account-data.test.ts && vite-node --config tests/vite.config.ts tests/legal/retention-policy.test.ts",
+    "test": "node --test tests/migrations/*.test.mjs && vite-node --config tests/vite.config.ts tests/submissions/validation.test.ts && vite-node --config tests/vite.config.ts tests/security/security-headers.test.ts && vite-node --config tests/vite.config.ts tests/security/upstream-rate-limit.test.ts && vite-node --config tests/vite.config.ts tests/legal/account-data.test.ts && vite-node --config tests/vite.config.ts tests/legal/legal-pages.test.ts && vite-node --config tests/vite.config.ts tests/legal/retention-policy.test.ts",
     "e2e": "playwright test",
     "e2e:ui": "playwright test --ui",
     "e2e:debug": "playwright test --debug",

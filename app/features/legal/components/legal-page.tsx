@@ -12,7 +12,10 @@ export type LegalPageId =
   | "legal-notice"
   | "data-rights"
   | "cookies"
-  | "reporting";
+  | "reporting"
+  | "accessibility"
+  | "outreach"
+  | "editorial-standards";
 
 type LegalSection = {
   id: string;
@@ -37,6 +40,12 @@ const navItems: Array<{ id: LegalPageId; label: Record<"en" | "pt", string> }> =
   { id: "data-rights", label: { en: "Data rights", pt: "Direitos sobre os dados" } },
   { id: "cookies", label: { en: "Storage and cookies", pt: "Armazenamento e cookies" } },
   { id: "reporting", label: { en: "Report content", pt: "Denunciar conteúdo" } },
+  { id: "accessibility", label: { en: "Accessibility", pt: "Acessibilidade" } },
+  { id: "outreach", label: { en: "Outreach", pt: "Contacto comunitário" } },
+  {
+    id: "editorial-standards",
+    label: { en: "Editorial standards", pt: "Critérios editoriais" },
+  },
 ];
 
 const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
@@ -299,6 +308,118 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
         },
       ],
     },
+    accessibility: {
+      eyebrow: "Accessibility",
+      title: "Accessibility scope and feedback",
+      description:
+        "How Kintrae treats accessibility for the current free civic directory and when the scope should be reviewed.",
+      notice:
+        "Kintrae should be usable by keyboard and screen-reader users even where Portuguese accessibility-law scope is still being confirmed. Use the About contact form to report an access barrier.",
+      version: "Version 0.1 · 23 September 2026",
+      sections: [
+        {
+          id: "scope",
+          title: "Current scope",
+          paragraphs: [
+            "Kintrae is currently a free civic directory without ticketing, paid membership, donations as a consumer transaction, or another online transaction flow. The current product assessment is that Decree-Law 82/2022 should be reassessed before any such service is added.",
+          ],
+        },
+        {
+          id: "practice",
+          title: "Product standard",
+          bullets: [
+            "Core journeys should work with keyboard navigation and visible focus.",
+            "Forms, moderation flows, reporting, and data-rights routes should use meaningful labels and recoverable errors.",
+            "Map-based discovery should keep list and text alternatives available for people who cannot use the map comfortably.",
+            "Motion should respect reduced-motion preferences where animation is not essential.",
+            "Manual accessibility checks should be recorded before public launch and after material changes.",
+          ],
+        },
+        {
+          id: "feedback",
+          title: "Feedback path",
+          paragraphs: [
+            "If a page, form, map interaction, or document is difficult to use, contact Kintrae through the About page. Include the page URL, what you were trying to do, the barrier you found, and any assistive technology or browser details you are comfortable sharing.",
+          ],
+        },
+      ],
+    },
+    outreach: {
+      eyebrow: "Outreach",
+      title: "Community outreach email rules",
+      description:
+        "How Kintrae should contact organizations respectfully while building and correcting the directory.",
+      notice:
+        "Outreach should be one-to-one, source-based, and easy to stop. Natural-person marketing must not be sent without the required prior consent.",
+      version: "Version 0.1 · 23 September 2026",
+      sections: [
+        {
+          id: "classification",
+          title: "Before sending",
+          bullets: [
+            "Record the source of the contact address and whether it appears to belong to an organization, role address, or natural person.",
+            "Classify the message as civic research, service communication, or marketing before sending.",
+            "Use public general or role addresses where possible. Treat named or personal addresses with extra care.",
+            "Do not send natural-person marketing unless the required prior consent has been recorded.",
+          ],
+        },
+        {
+          id: "message",
+          title: "Message rules",
+          bullets: [
+            "Identify Kintrae and why the person or organization is being contacted.",
+            "Send individually or with recipient addresses hidden from each other.",
+            "Include a working stop-contact route in every outreach message.",
+            "Avoid sensitive inferences, hidden-location details, or unnecessary personal data in email bodies.",
+          ],
+        },
+        {
+          id: "objections",
+          title: "Objections and retention",
+          paragraphs: [
+            "Objections should be honored promptly. Keep only the minimal suppression record needed to avoid re-contact. Unresponsive outreach leads should be deleted or reviewed after the retention period in the retention schedule.",
+          ],
+        },
+      ],
+    },
+    "editorial-standards": {
+      eyebrow: "Editorial standards",
+      title: "Sensitive classification standards",
+      description:
+        "Rules for political, religious, and other reputation-sensitive labels in the public directory.",
+      notice:
+        "Kintrae should avoid sensitive labels unless there is a clear public source, a useful directory purpose, and a correction path.",
+      version: "Version 0.1 · 23 September 2026",
+      sections: [
+        {
+          id: "evidence",
+          title: "Evidence required",
+          bullets: [
+            "Prefer a primary source from the organization. If none exists, use two reliable public sources before adding a sensitive label.",
+            "Record the source, date checked, reviewer, wording, and next review date in moderation notes.",
+            "Do not infer a political or religious label from audience, members, location, funders, or general civic activity alone.",
+            "Use “not assessed” or no label when evidence is weak or the label would not help public discovery.",
+          ],
+        },
+        {
+          id: "wording",
+          title: "Public wording",
+          bullets: [
+            "Use neutral wording that distinguishes verified facts from uncertainty.",
+            "Do not use labels as endorsements, warnings, rankings, or personality judgments.",
+            "Avoid left/right or partisan labels unless the organization uses them itself or the public record is clear.",
+            "Do not publish internal sensitivity notes or private moderation reasoning.",
+          ],
+        },
+        {
+          id: "correction",
+          title: "Correction and disputes",
+          paragraphs: [
+            "Organizations and affected people can use the About contact route or legal notice route to ask for correction. Plausibly harmful disputed labels should be hidden or softened while a curator reviews the evidence. Small-count and re-identification risks should be checked before publishing named lists or membership signals around sensitive organizations.",
+          ],
+        },
+      ],
+    },
   },
   pt: {
     privacy: {
@@ -550,6 +671,118 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           title: "Perigo imediato",
           paragraphs: [
             "A Kintrae não é um serviço de emergência. Se alguém estiver em perigo imediato, contacta primeiro o serviço de emergência ou proteção adequado e denuncia o conteúdo à Kintrae quando for seguro.",
+          ],
+        },
+      ],
+    },
+    accessibility: {
+      eyebrow: "Acessibilidade",
+      title: "Âmbito de acessibilidade e feedback",
+      description:
+        "Como a Kintrae trata a acessibilidade no diretório cívico gratuito atual e quando o âmbito deve ser revisto.",
+      notice:
+        "A Kintrae deve ser utilizável por teclado e leitores de ecrã mesmo enquanto o enquadramento jurídico português é confirmado. Usa o contacto da página Sobre para comunicar uma barreira de acesso.",
+      version: "Versão 0.1 · 23 de setembro de 2026",
+      sections: [
+        {
+          id: "scope",
+          title: "Âmbito atual",
+          paragraphs: [
+            "A Kintrae é atualmente um diretório cívico gratuito, sem bilheteira, quotas pagas, donativos como transação de consumo ou outro fluxo transacional online. A avaliação atual é que o Decreto-Lei 82/2022 deve ser reavaliado antes de acrescentar algum desses serviços.",
+          ],
+        },
+        {
+          id: "practice",
+          title: "Padrão de produto",
+          bullets: [
+            "Os percursos principais devem funcionar com navegação por teclado e foco visível.",
+            "Formulários, moderação, denúncias e pedidos de direitos sobre os dados devem ter rótulos claros e erros recuperáveis.",
+            "A descoberta por mapa deve manter alternativas em lista e texto para quem não consegue usar o mapa confortavelmente.",
+            "O movimento deve respeitar preferências de movimento reduzido quando a animação não é essencial.",
+            "Verificações manuais de acessibilidade devem ser registadas antes do lançamento público e depois de alterações materiais.",
+          ],
+        },
+        {
+          id: "feedback",
+          title: "Canal de feedback",
+          paragraphs: [
+            "Se uma página, formulário, interação de mapa ou documento for difícil de usar, contacta a Kintrae através da página Sobre. Inclui o URL, o que tentavas fazer, a barreira encontrada e, se quiseres, detalhes sobre tecnologia de apoio ou navegador.",
+          ],
+        },
+      ],
+    },
+    outreach: {
+      eyebrow: "Contacto comunitário",
+      title: "Regras para emails de contacto comunitário",
+      description:
+        "Como a Kintrae deve contactar organizações de forma respeitosa ao construir e corrigir o diretório.",
+      notice:
+        "O contacto deve ser individual, baseado numa fonte e fácil de parar. Marketing dirigido a pessoas singulares não deve ser enviado sem o consentimento prévio exigido.",
+      version: "Versão 0.1 · 23 de setembro de 2026",
+      sections: [
+        {
+          id: "classification",
+          title: "Antes de enviar",
+          bullets: [
+            "Regista a fonte do endereço e se parece pertencer a uma organização, função ou pessoa singular.",
+            "Classifica a mensagem como investigação cívica, comunicação de serviço ou marketing antes do envio.",
+            "Usa endereços gerais ou funcionais públicos sempre que possível. Trata endereços nominativos ou pessoais com cuidado adicional.",
+            "Não envies marketing a pessoas singulares sem registo do consentimento prévio exigido.",
+          ],
+        },
+        {
+          id: "message",
+          title: "Regras da mensagem",
+          bullets: [
+            "Identifica a Kintrae e o motivo do contacto.",
+            "Envia individualmente ou com os endereços dos destinatários ocultos entre si.",
+            "Inclui em cada mensagem uma forma funcional de parar contactos futuros.",
+            "Evita inferências sensíveis, detalhes de localização oculta ou dados pessoais desnecessários no corpo do email.",
+          ],
+        },
+        {
+          id: "objections",
+          title: "Oposição e conservação",
+          paragraphs: [
+            "As oposições devem ser respeitadas prontamente. Guarda apenas o registo mínimo necessário para evitar novo contacto. Contactos sem resposta devem ser eliminados ou revistos após o prazo definido no calendário de conservação.",
+          ],
+        },
+      ],
+    },
+    "editorial-standards": {
+      eyebrow: "Critérios editoriais",
+      title: "Critérios para classificações sensíveis",
+      description:
+        "Regras para referências políticas, religiosas e outras etiquetas sensíveis de reputação no diretório público.",
+      notice:
+        "A Kintrae deve evitar etiquetas sensíveis salvo quando exista uma fonte pública clara, uma finalidade útil para o diretório e um caminho de correção.",
+      version: "Versão 0.1 · 23 de setembro de 2026",
+      sections: [
+        {
+          id: "evidence",
+          title: "Prova necessária",
+          bullets: [
+            "Prefere uma fonte primária da organização. Se não existir, usa duas fontes públicas fiáveis antes de adicionar uma etiqueta sensível.",
+            "Regista a fonte, data de consulta, revisor, formulação e próxima data de revisão nas notas de moderação.",
+            "Não deduzas uma etiqueta política ou religiosa a partir do público, membros, localização, financiadores ou atividade cívica geral.",
+            "Usa “não avaliado” ou nenhuma etiqueta quando a prova é fraca ou a etiqueta não ajuda a descoberta pública.",
+          ],
+        },
+        {
+          id: "wording",
+          title: "Formulação pública",
+          bullets: [
+            "Usa linguagem neutra que distingue factos verificados de incerteza.",
+            "Não uses etiquetas como recomendações, avisos, rankings ou juízos sobre personalidade.",
+            "Evita etiquetas esquerda/direita ou partidárias salvo se a própria organização as usar ou se o registo público for claro.",
+            "Não publiques notas internas de sensibilidade nem raciocínio privado de moderação.",
+          ],
+        },
+        {
+          id: "correction",
+          title: "Correção e disputas",
+          paragraphs: [
+            "Organizações e pessoas afetadas podem usar o contacto da página Sobre ou a rota de denúncia legal para pedir correção. Etiquetas disputadas que possam causar dano devem ser ocultadas ou suavizadas enquanto um curador revê a prova. Riscos de contagem pequena e reidentificação devem ser verificados antes de publicar listas nominativas ou sinais de participação em organizações sensíveis.",
           ],
         },
       ],
