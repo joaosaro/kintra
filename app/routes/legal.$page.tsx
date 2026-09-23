@@ -11,6 +11,9 @@ const legalPages = new Set<LegalPageId>([
   "data-rights",
   "cookies",
   "reporting",
+  "accessibility",
+  "outreach",
+  "editorial-standards",
 ]);
 
 const titles: Record<LegalPageId, keyof typeof en> = {
@@ -20,6 +23,9 @@ const titles: Record<LegalPageId, keyof typeof en> = {
   "data-rights": "Data rights",
   cookies: "Storage and cookies",
   reporting: "Report content",
+  accessibility: "Accessibility",
+  outreach: "Outreach",
+  "editorial-standards": "Editorial standards",
 };
 
 export function meta({ params, loaderData }: Route.MetaArgs) {

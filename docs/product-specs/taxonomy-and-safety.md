@@ -117,6 +117,14 @@ Product rules:
 - Submission authors do not set it.
 - Public profiles show the disclosure only when one has been provided and may
   include neutral explanatory text.
+- Curators must use a primary source or two reliable public sources before
+  publishing a sensitive public-position label.
+- Curators must record the source, source date, reviewer, public wording, and
+  next review date in moderation notes.
+- Do not infer political alignment from the organization's audience, members,
+  geography, funders, partners, or general civic activity alone.
+- Disputed labels that may cause harm should be hidden or softened while the
+  evidence is reviewed.
 
 ## Religious Affiliation Disclosure
 
@@ -139,6 +147,14 @@ Product rules:
 - Submission authors do not set it.
 - Public profiles show the disclosure only when one has been provided and may
   include neutral explanatory text.
+- Curators must use a primary source or two reliable public sources before
+  publishing a religious-affiliation label.
+- Curators must record the source, source date, reviewer, public wording, and
+  next review date in moderation notes.
+- Do not infer religious affiliation from the organization's activities,
+  members, audience, funders, or neighborhood alone.
+- Disputed labels that may cause harm should be hidden or softened while the
+  evidence is reviewed.
 
 ## Trust and Safety Rules
 
@@ -165,3 +181,7 @@ Product rules:
 - Keep public position text in neutral editorial language
 - Exclude political parties, electoral campaign structures, and candidate
   platforms from Kintrae's scope
+- Prefer no public label over a label that is weakly sourced or not useful for
+  discovery
+- Provide a correction path through the About contact route or legal notice
+  route
