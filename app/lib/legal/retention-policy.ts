@@ -110,9 +110,9 @@ export const retentionRules: readonly RetentionRule[] = [
     trigger: "account deletion",
     owner: "privacy",
     action: "delete",
-    automated: false,
+    automated: true,
     method:
-      "Delete or anonymize through the approved account-deletion workflow; do not remove public-interest content without review.",
+      "The self-service member workflow revokes sessions, removes private linked data and Storage objects, and anonymizes retained directory facts. Privileged accounts require review.",
   },
   {
     category: "suppression records",

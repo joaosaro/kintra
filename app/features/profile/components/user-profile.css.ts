@@ -109,6 +109,57 @@ export const emptyState = style({
   borderTop: `1px solid ${vars.color.line}`,
 });
 
+export const accountSection = style({
+  maxWidth: 720,
+  margin: "56px 0",
+  paddingTop: 28,
+  borderTop: `1px solid ${vars.color.lineStrong}`,
+});
+
+export const dangerSection = style({
+  maxWidth: 720,
+  margin: "56px 0",
+  padding: "28px 0",
+  borderTop: `1px solid ${vars.color.danger}`,
+  borderBottom: `1px solid ${vars.color.line}`,
+});
+
+globalStyle(`${accountSection} h2, ${dangerSection} h2`, {
+  margin: "0 0 10px",
+  fontSize: 28,
+  fontWeight: 560,
+});
+
+globalStyle(`${accountSection} p, ${dangerSection} > p`, {
+  maxWidth: 620,
+  margin: "0 0 20px",
+  color: vars.color.muted,
+  lineHeight: 1.6,
+});
+
+export const deleteForm = style({
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  gap: 14,
+});
+
+export const confirmation = style({
+  display: "flex",
+  flexBasis: "100%",
+  alignItems: "flex-start",
+  gap: 10,
+  marginBottom: 8,
+  lineHeight: 1.5,
+});
+
+export const error = style({
+  padding: 14,
+  color: vars.color.danger,
+  background: vars.color.dangerSoft,
+  fontWeight: 650,
+});
+
 export const affiliationList = style({
   display: "grid",
   borderTop: `1px solid ${vars.color.lineStrong}`,

@@ -48,3 +48,6 @@ result, gaps, actions, owners, and completion evidence. Before launch, operation
 must attach a dated breach tabletop, backup-restore test, privileged-access
 review, and provider log-retention confirmation. Repository code cannot supply
 that operational evidence by itself.
+
+The 2026-09-23 technical review is recorded in
+[`operational-review-2026-09-23.md`](./operational-review-2026-09-23.md).
