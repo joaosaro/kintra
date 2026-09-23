@@ -22,9 +22,7 @@ export function formatSuggestion(feature: PhotonFeature): string {
 
   if (properties.street) {
     parts.push(
-      properties.housenumber
-        ? `${properties.street} ${properties.housenumber}`
-        : properties.street,
+      properties.housenumber ? `${properties.street} ${properties.housenumber}` : properties.street,
     );
   }
 
@@ -74,9 +72,11 @@ export function useAddressAutocomplete({
 
     timerRef.current = setTimeout(async () => {
       try {
-        const response = await fetch(
-          `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=5`,
-        );
+        const response = await fetch("/api/geocode/address", {
+          body: JSON.stringify({ query }),
+          headers: { "Content-Type": "application/json" },
+          method: "POST",
+        });
         const data = await response.json();
         setSuggestions(data.features ?? []);
         setOpen(true);

@@ -1,8 +1,4 @@
-const staticConnectSources = [
-  "https://nominatim.openstreetmap.org",
-  "https://photon.komoot.io",
-  "https://tiles.openfreemap.org",
-];
+const staticConnectSources = ["https://tiles.openfreemap.org"];
 
 function getSupabaseConnectSources() {
   const value = import.meta.env.VITE_SUPABASE_URL;
@@ -28,13 +24,13 @@ export function buildContentSecurityPolicy() {
     "default-src 'self'",
     "base-uri 'self'",
     `connect-src ${connectSources.join(" ")}`,
-    "font-src 'self' data: https://fonts.gstatic.com",
+    "font-src 'self' data:",
     "form-action 'self'",
     "frame-ancestors 'none'",
     "img-src 'self' data: blob: https:",
     "object-src 'none'",
     "script-src 'self' 'unsafe-inline'",
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "style-src 'self' 'unsafe-inline'",
     "worker-src 'self' blob:",
   ].join("; ");
 }

@@ -18,14 +18,7 @@ type BoundaryFeatureCollection = {
   features: BoundaryFeature[];
 };
 
-type NominatimResult = {
-  geojson?: GeoJsonGeometry;
-  lat?: string;
-  lon?: string;
-};
-
 const boundaryCache = new Map<string, BoundaryFeatureCollection | null>();
-const NOMINATIM_BASE_URL = "https://nominatim.openstreetmap.org/search";
 
 function isPolygonGeometry(value: unknown): value is GeoJsonGeometry {
   if (!value || typeof value !== "object") {
@@ -56,33 +49,27 @@ function featureCollectionFromGeometry(geometry: GeoJsonGeometry): BoundaryFeatu
 }
 
 async function fetchBoundaryForQuery(query: string, signal: AbortSignal) {
-  const params = new URLSearchParams({
-    format: "jsonv2",
-    limit: "5",
-    polygon_geojson: "1",
-    q: query,
+  const response = await fetch("/api/geocode/boundary", {
+    body: JSON.stringify({ query }),
+    headers: { "Content-Type": "application/json" },
+    method: "POST",
+    signal,
   });
-  const response = await fetch(`${NOMINATIM_BASE_URL}?${params.toString()}`, { signal });
 
   if (!response.ok) {
     throw new Error("Boundary lookup failed");
   }
 
-  const results = (await response.json()) as NominatimResult[];
-  const match = results.find((item) => isPolygonGeometry(item.geojson));
+  const result = (await response.json()) as { geometry?: unknown };
 
-  if (!match?.geojson) {
+  if (!isPolygonGeometry(result.geometry)) {
     return null;
   }
 
-  return featureCollectionFromGeometry(match.geojson);
+  return featureCollectionFromGeometry(result.geometry);
 }
 
-export function useInitiativeBoundary({
-  queries,
-}: {
-  queries: string[];
-}) {
+export function useInitiativeBoundary({ queries }: { queries: string[] }) {
   const [boundary, setBoundary] = useState<BoundaryFeatureCollection | null>(null);
   const queryKey = queries.join("|");
 

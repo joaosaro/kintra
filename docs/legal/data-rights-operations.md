@@ -44,6 +44,22 @@ data will be re-subjected to the deletion record. Processor searches and
 deletions must be recorded in the case. These statements must be aligned with
 the signed vendor terms before launch.
 
-Account deletion and portable export automation remain blocked until the
-controller approves how public contributions, directory provenance, Auth,
-Storage objects, and third-party content should be handled.
+## Self-service account controls
+
+Authenticated members can download a JSON export from the profile area. The
+export includes Auth account attributes and records linked to the account across
+profiles, submissions, claims, affiliations, saved entries, ideas, team
+requests, legal notices, rights requests, media attestations, and moderation
+decisions affecting the member.
+
+Members can also delete their account after an explicit confirmation. The
+workflow revokes all refresh tokens, removes Auth and private linked records,
+removes submitted Storage objects, and leaves published directory facts
+unlinked from the former account. Idea content owned by the member is deleted
+under the database cascade rules. Administrator, curator, and former privileged
+accounts with audit evidence are routed to the assisted rights workflow so that
+legal holds and immutable accountability records can be reviewed first.
+
+The controller must approve this published-contribution policy before launch.
+Processor-side copies remain subject to the backup and retention terms in the
+vendor register.

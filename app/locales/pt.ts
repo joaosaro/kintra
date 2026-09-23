@@ -794,6 +794,10 @@ const pt = {
   "Optional short name (e.g. CAIS, LxFactory)": "Nome curto opcional (ex.: CAIS, LxFactory)",
   "You may also like": "Também podes gostar",
   "Your account": "A tua conta",
+  "Account data": "Dados da conta",
+  "Download your data or permanently delete your account.":
+    "Transfere os teus dados ou elimina permanentemente a tua conta.",
+  "Manage account data": "Gerir dados da conta",
   "Your account information is read-only for now.":
     "As informações da tua conta são apenas de leitura por agora.",
   "Your contributions": "As tuas contribuições",

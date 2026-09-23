@@ -24,6 +24,12 @@ requested route.
 
 ## Signed-In Member Journey
 
+Members can download a machine-readable JSON copy of account-linked records and
+can permanently delete an ordinary member account after explicit confirmation.
+Published directory facts may remain after the account link and submitted media
+are removed. Privileged accounts and accounts tied to immutable audit evidence
+must use the assisted data-rights workflow.
+
 A signed-in member can save or unsave the organization from the profile and see
 that saved state reflected across profile and discovery UI. Saving is personal
 bookmarking only; it does not create public signals, collections, rankings, or

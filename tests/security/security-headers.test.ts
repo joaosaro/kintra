@@ -16,13 +16,13 @@ test("security headers prevent framing and restrict browser capabilities", () =>
   assert.match(headers.get("Permissions-Policy") ?? "", /geolocation=\(\)/);
 });
 
-test("content security policy covers the app's required external services", () => {
+test("content security policy limits browser connections to required services", () => {
   const policy = buildContentSecurityPolicy();
 
   assert.match(policy, /default-src 'self'/);
   assert.match(policy, /frame-ancestors 'none'/);
   assert.match(policy, /object-src 'none'/);
   assert.match(policy, /https:\/\/tiles\.openfreemap\.org/);
-  assert.match(policy, /https:\/\/nominatim\.openstreetmap\.org/);
-  assert.match(policy, /https:\/\/photon\.komoot\.io/);
+  assert.doesNotMatch(policy, /fonts\.googleapis|fonts\.gstatic/);
+  assert.doesNotMatch(policy, /nominatim\.openstreetmap\.org|photon\.komoot\.io/);
 });

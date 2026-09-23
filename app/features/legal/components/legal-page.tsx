@@ -251,7 +251,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "external",
           title: "External requests",
           paragraphs: [
-            "Map tiles use OpenFreeMap and Cloudflare; address suggestions use Photon; boundary lookup uses OpenStreetMap Nominatim; sign-in and data hosting use Supabase and, when selected, Google OAuth. Their servers may receive an IP address, browser details, referrer, or the location query needed to answer the request. Do not enter a confidential address in location search.",
+            "Map tiles use OpenFreeMap and Cloudflare. Address and boundary searches pass through Kintrae to Photon or OpenStreetMap Nominatim, which receive the search text but not your browser's network address. Sign-in and data hosting use Supabase and, when selected, Google OAuth. Do not enter a confidential address in location search.",
           ],
         },
         {
@@ -506,7 +506,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "external",
           title: "Pedidos externos",
           paragraphs: [
-            "Os mapas usam OpenFreeMap e Cloudflare; as sugestões de morada usam Photon; os limites geográficos usam OpenStreetMap Nominatim; o início de sessão e o alojamento de dados usam Supabase e, quando escolhido, Google OAuth. Estes serviços podem receber o IP, dados do navegador, referenciador ou a pesquisa de localização necessária para responder. Não introduzas uma morada confidencial na pesquisa.",
+            "Os mapas usam OpenFreeMap e Cloudflare. As pesquisas de morada e limites geográficos passam pela Kintrae para o Photon ou OpenStreetMap Nominatim, que recebem o texto pesquisado mas não o endereço de rede do teu navegador. O início de sessão e o alojamento de dados usam Supabase e, quando escolhido, Google OAuth. Não introduzas uma morada confidencial na pesquisa.",
           ],
         },
         {

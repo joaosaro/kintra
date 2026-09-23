@@ -1,0 +1,201 @@
+import { createSupabaseAdminClient } from "~/lib/supabase.server";
+
+import type { User } from "@supabase/supabase-js";
+
+type ExportQuery = {
+  name: string;
+  table: string;
+  select: string;
+  column: string;
+};
+
+const exportQueries: readonly ExportQuery[] = [
+  { name: "profile", table: "profiles", select: "*", column: "id" },
+  { name: "role", table: "user_roles", select: "role, created_at, updated_at", column: "user_id" },
+  { name: "spaces_submitted", table: "spaces", select: "*", column: "submitter_id" },
+  { name: "initiatives_submitted", table: "initiatives", select: "*", column: "submitter_id" },
+  {
+    name: "space_claims",
+    table: "spaces_claims",
+    select:
+      "id, space_id, status, relationship, role_title, organization_email, verification_note, created_at, updated_at, reviewed_at",
+    column: "claimant_user_id",
+  },
+  {
+    name: "initiative_claims",
+    table: "initiatives_claims",
+    select:
+      "id, initiative_id, status, relationship, role_title, organization_email, verification_note, created_at, updated_at, reviewed_at",
+    column: "claimant_user_id",
+  },
+  {
+    name: "space_affiliations",
+    table: "spaces_member_affiliations",
+    select: "*",
+    column: "user_id",
+  },
+  {
+    name: "initiative_affiliations",
+    table: "initiatives_member_affiliations",
+    select: "*",
+    column: "user_id",
+  },
+  { name: "saved_spaces", table: "spaces_saved", select: "*", column: "user_id" },
+  { name: "saved_initiatives", table: "initiatives_saved", select: "*", column: "user_id" },
+  { name: "ideas_created", table: "community_ideas", select: "*", column: "created_by" },
+  { name: "idea_memberships", table: "community_idea_members", select: "*", column: "user_id" },
+  { name: "idea_replies", table: "community_idea_replies", select: "*", column: "author_id" },
+  { name: "idea_updates", table: "community_idea_updates", select: "*", column: "author_id" },
+  { name: "idea_reports", table: "community_idea_reports", select: "*", column: "reporter_id" },
+  { name: "team_requests", table: "team_join_requests", select: "*", column: "user_id" },
+  {
+    name: "legal_notices",
+    table: "legal_notices",
+    select:
+      "id, kind, content_url, explanation, alleged_legal_ground, status, created_at, updated_at, decided_at",
+    column: "reporter_user_id",
+  },
+  {
+    name: "data_rights_requests",
+    table: "data_rights_requests",
+    select:
+      "id, request_type, status, description, due_at, identity_method, identity_verified_at, decision_reason, response_summary, decided_at, created_at, updated_at",
+    column: "requester_user_id",
+  },
+  {
+    name: "media_rights_attestations",
+    table: "media_rights_attestations",
+    select: "*",
+    column: "contributor_id",
+  },
+  {
+    name: "moderation_decisions",
+    table: "content_moderation_decisions",
+    select:
+      "id, content_type, content_id, outcome, factual_basis, policy_or_legal_ground, restriction_scope, restriction_duration, automation_used, redress_information, outcome_summary, created_at",
+    column: "affected_user_id",
+  },
+];
+
+export async function exportAccountData(user: User) {
+  const admin = createSupabaseAdminClient();
+  const results = await Promise.all(
+    exportQueries.map(async (query) => {
+      const { data, error } = await admin
+        .from(query.table)
+        .select(query.select)
+        .eq(query.column, user.id);
+
+      if (error) {
+        throw new Error(`Unable to export ${query.name}.`);
+      }
+
+      return [query.name, data ?? []] as const;
+    }),
+  );
+
+  return {
+    exported_at: new Date().toISOString(),
+    account: {
+      id: user.id,
+      email: user.email ?? null,
+      created_at: user.created_at,
+      last_sign_in_at: user.last_sign_in_at ?? null,
+      app_metadata: user.app_metadata,
+      identities: user.identities ?? [],
+      user_metadata: user.user_metadata,
+    },
+    records: Object.fromEntries(results),
+  };
+}
+
+async function getDeletionMedia(userId: string) {
+  const admin = createSupabaseAdminClient();
+  const [spacePhotos, initiativePhotos, spaces, initiatives] = await Promise.all([
+    admin.from("spaces_photos").select("object_path").eq("submitter_id", userId),
+    admin.from("initiatives_photos").select("object_path").eq("submitter_id", userId),
+    admin.from("spaces").select("logo_object_path").eq("submitter_id", userId),
+    admin.from("initiatives").select("logo_object_path").eq("submitter_id", userId),
+  ]);
+
+  for (const result of [spacePhotos, initiativePhotos, spaces, initiatives]) {
+    if (result.error) {
+      throw result.error;
+    }
+  }
+
+  return Array.from(
+    new Set(
+      [
+        ...(spacePhotos.data ?? []).map((row) => row.object_path),
+        ...(initiativePhotos.data ?? []).map((row) => row.object_path),
+        ...(spaces.data ?? []).map((row) => row.logo_object_path),
+        ...(initiatives.data ?? []).map((row) => row.logo_object_path),
+      ].filter((path): path is string => Boolean(path)),
+    ),
+  );
+}
+
+export async function deleteMemberAccount(userId: string, accessToken: string) {
+  const admin = createSupabaseAdminClient();
+  const [roleResult, auditResult, moderationResult] = await Promise.all([
+    admin.from("user_roles").select("role").eq("user_id", userId).single(),
+    admin
+      .from("role_change_audit")
+      .select("id", { count: "exact", head: true })
+      .eq("changed_by_user_id", userId),
+    admin
+      .from("content_moderation_decisions")
+      .select("id", { count: "exact", head: true })
+      .eq("reviewer_id", userId),
+  ]);
+
+  if (roleResult.error || auditResult.error || moderationResult.error) {
+    throw new Error("Unable to verify account deletion eligibility.");
+  }
+
+  if (
+    roleResult.data.role !== "member" ||
+    (auditResult.count ?? 0) > 0 ||
+    (moderationResult.count ?? 0) > 0
+  ) {
+    throw new Error("assisted_deletion_required");
+  }
+
+  const mediaPaths = await getDeletionMedia(userId);
+
+  const clearedLogo = {
+    logo_byte_size: null,
+    logo_mime_type: null,
+    logo_object_path: null,
+    logo_original_name: null,
+  };
+  const [spacesResult, initiativesResult] = await Promise.all([
+    admin.from("spaces").update(clearedLogo).eq("submitter_id", userId),
+    admin.from("initiatives").update(clearedLogo).eq("submitter_id", userId),
+  ]);
+
+  if (spacesResult.error || initiativesResult.error) {
+    throw new Error("Unable to anonymize contributed media.");
+  }
+
+  if (mediaPaths.length > 0) {
+    const { error } = await admin.storage.from("submission-photos").remove(mediaPaths);
+
+    if (error) {
+      throw new Error("Unable to remove account media.");
+    }
+  }
+
+  const { error: signOutError } = await admin.auth.admin.signOut(accessToken, "global");
+
+  if (signOutError) {
+    throw signOutError;
+  }
+
+  const { error: deleteError } = await admin.auth.admin.deleteUser(userId);
+
+  if (deleteError) {
+    throw deleteError;
+  }
+}

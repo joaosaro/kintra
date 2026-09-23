@@ -23,6 +23,10 @@ const hardenedRateLimitMigrationPath = new URL(
   "../../supabase/migrations/20260923155514_harden_anonymous_rate_limit_rpc.sql",
   import.meta.url,
 );
+const hardenedLegacyBoundariesMigrationPath = new URL(
+  "../../supabase/migrations/20260923173000_harden_legacy_public_boundaries.sql",
+  import.meta.url,
+);
 
 function normalizeSql(sql) {
   return sql.replace(/\s+/g, " ").trim();
@@ -217,6 +221,25 @@ test("compliance migration schedules narrow retention deletion", async () => {
   ]) {
     assert.match(sql, new RegExp(`delete from (?:private|public)\\.${tableName}`, "i"));
   }
+});
+
+test("legacy boundary hardening revokes anonymous privileged RPC access", async () => {
+  const sql = normalizeSql(await readFile(hardenedLegacyBoundariesMigrationPath, "utf8"));
+
+  for (const signature of [
+    "approve_organization\\(uuid\\)",
+    "reject_organization\\(uuid\\)",
+    "relinquish_organization_ownership\\(uuid\\)",
+    "review_organization_claim\\(uuid, text, text\\)",
+  ]) {
+    assert.match(
+      sql,
+      new RegExp(`revoke execute on function public\\.${signature} from public, anon`, "i"),
+    );
+  }
+
+  assert.doesNotMatch(sql, /grant select .* to anon/i);
+  assert.doesNotMatch(sql, /security_invoker/i);
 });
 
 test("rate-limit hardening keeps the exposed wrapper security invoker", async () => {

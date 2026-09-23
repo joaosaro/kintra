@@ -783,6 +783,10 @@ const en = {
   "Optional short name (e.g. CAIS, LxFactory)": "Optional short name (e.g. CAIS, LxFactory)",
   "You may also like": "You may also like",
   "Your account": "Your account",
+  "Account data": "Account data",
+  "Download your data or permanently delete your account.":
+    "Download your data or permanently delete your account.",
+  "Manage account data": "Manage account data",
   "Your account information is read-only for now.":
     "Your account information is read-only for now.",
   "Your contributions": "Your contributions",

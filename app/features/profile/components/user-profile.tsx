@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import { SiteHeader } from "~/components/site-header";
 
+import { AccountDataActions } from "./account-data-actions";
 import { MemberAffiliationsList } from "./member-affiliations-list";
 import * as styles from "./user-profile.css";
 
@@ -55,6 +56,7 @@ export function UserProfile({ affiliations, profile }: UserProfileProps) {
           </div>
         </dl>
         <MemberAffiliationsList affiliations={affiliations} />
+        <AccountDataActions />
       </main>
     </div>
   );

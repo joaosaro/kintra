@@ -21,6 +21,8 @@ export default [
       route("organizations/:slug/claim", "routes/organizations.$slug.claim.tsx"),
       route("organizations/:slug/edit", "routes/organizations.$slug.edit.tsx"),
       route("profile", "routes/profile.tsx"),
+      route("profile/account", "routes/profile.account.tsx"),
+      route("profile/data-export", "routes/profile.data-export.ts"),
       route("profile/ideas", "routes/profile.ideas.tsx"),
       route("profile/organizations", "routes/profile.organizations.tsx"),
       route("admin/team", "routes/admin.team.tsx"),
@@ -80,4 +82,6 @@ export default [
   route("auth/google", "routes/auth.google.ts"),
   route("auth/callback", "routes/auth.callback.ts"),
   route("logout", "routes/logout.ts"),
+  route("api/geocode/address", "routes/geocode.address.ts"),
+  route("api/geocode/boundary", "routes/geocode.boundary.ts"),
 ] satisfies RouteConfig;
