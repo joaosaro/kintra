@@ -42,6 +42,15 @@ export const popover = style({
   },
 });
 
+export const popoverClosed = style({
+  display: "none",
+  selectors: {
+    [`${filterChipWrap}:focus-within &`]: {
+      display: "block",
+    },
+  },
+});
+
 export const popoverSearch = style({
   display: "block",
   width: "100%",

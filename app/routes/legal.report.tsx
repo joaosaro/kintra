@@ -32,6 +32,7 @@ const copy = {
     reportType: "Report type",
     sent: "Your notice was received. We will assess it and contact you if we need more information. Keep this reference:",
     submit: "Submit notice",
+    topic: "Notice and action",
     url: "Exact URL",
   },
   pt: {
@@ -54,6 +55,7 @@ const copy = {
     reportType: "Tipo de denúncia",
     sent: "A denúncia foi recebida. Vamos avaliá-la e contactar-te se precisarmos de mais informação. Guarda esta referência:",
     submit: "Enviar denúncia",
+    topic: "Denúncia e ação",
     url: "URL exato",
   },
 } as const;
@@ -86,7 +88,7 @@ export default function LegalReport({ actionData, loaderData }: Route.ComponentP
       <SiteHeader />
       <main className={styles.main}>
         <header className={styles.intro}>
-          <p className={styles.eyebrow}>Notice and action</p>
+          <p className={styles.eyebrow}>{content.topic}</p>
           <h1 className={styles.title}>{content.title}</h1>
           <p className={styles.lead}>{content.lead}</p>
         </header>

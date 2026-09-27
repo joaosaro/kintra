@@ -135,7 +135,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "age",
           title: "Minimum age for public posting",
           paragraphs: [
-            "Kintrae currently uses an adult-only model for public participation. You must be at least 18 to publish a community idea, join an idea with visible participation, post an organizer update, or reply publicly. Do not post on behalf of someone under 18. Kintrae uses a checkbox confirmation by default and does not ask for government ID unless a specific safety or legal review shows a stronger check is necessary.",
+            "Kintrae currently uses an adult-only model for public participation. You must be at least 18 to publish a community idea, join an idea, post an organizer update, or reply publicly. Do not post on behalf of someone under 18. Kintrae uses a checkbox confirmation by default and does not ask for government ID unless a specific safety or legal review shows a stronger check is necessary.",
           ],
         },
         {
@@ -506,7 +506,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "age",
           title: "Idade mínima para publicação pública",
           paragraphs: [
-            "A Kintrae usa atualmente um modelo apenas para adultos na participação pública. Tens de ter pelo menos 18 anos para publicar uma ideia comunitária, juntar-te a uma ideia com participação visível, publicar uma atualização de organização ou responder publicamente. Não publiques em nome de alguém menor de 18 anos. Por defeito, a Kintrae usa uma confirmação por caixa de seleção e não pede documento de identificação, salvo se uma revisão específica de segurança ou legal mostrar que é necessária uma verificação mais forte.",
+            "A Kintrae usa atualmente um modelo apenas para adultos na participação pública. Tens de ter pelo menos 18 anos para publicar uma ideia comunitária, juntar-te a uma ideia, publicar uma atualização de organização ou responder publicamente. Não publiques em nome de alguém menor de 18 anos. Por defeito, a Kintrae usa uma confirmação por caixa de seleção e não pede documento de identificação, salvo se uma revisão específica de segurança ou legal mostrar que é necessária uma verificação mais forte.",
           ],
         },
         {

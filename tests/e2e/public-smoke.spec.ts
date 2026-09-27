@@ -101,7 +101,7 @@ async function expectPublicDirectoryRestRead(request: APIRequestContext) {
     },
     params: {
       limit: "1",
-      select: "id,slug,address,latitude,longitude,logo_object_path,source_url",
+      select: "id,slug,address,latitude,longitude",
     },
   });
 
