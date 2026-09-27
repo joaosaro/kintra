@@ -57,39 +57,43 @@ export function CategoryFilterChip({
         </Button>
       )}
       {open ? (
-        <>
-          <button
-            aria-label={t("Close")}
-            className={styles.popoverBackdrop}
-            onClick={close}
-            type="button"
+        <button
+          aria-label={t("Close")}
+          className={styles.popoverBackdrop}
+          onClick={close}
+          type="button"
+        />
+      ) : null}
+      {!selectedCat ? (
+        <div
+          className={[styles.popover, open ? "" : styles.popoverClosed].filter(Boolean).join(" ")}
+          ref={popoverRef}
+          role="listbox"
+        >
+          <input
+            ref={searchInputRef}
+            type="search"
+            className={styles.popoverSearch}
+            placeholder={t("Search categories...")}
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
           />
-          <div className={styles.popover} ref={popoverRef} role="listbox">
-            <input
-              ref={searchInputRef}
-              type="search"
-              className={styles.popoverSearch}
-              placeholder={t("Search categories...")}
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-            <div className={styles.popoverList}>
-              {filtered.map((item) => (
-                <button
-                  key={item.key}
-                  type="button"
-                  className={styles.popoverOption}
-                  onClick={() => {
-                    onCategoryChange(item.key);
-                    close();
-                  }}
-                >
-                  {t(item.label)}
-                </button>
-              ))}
-            </div>
+          <div className={styles.popoverList}>
+            {filtered.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                className={styles.popoverOption}
+                onClick={() => {
+                  onCategoryChange(item.key);
+                  close();
+                }}
+              >
+                {t(item.label)}
+              </button>
+            ))}
           </div>
-        </>
+        </div>
       ) : null}
     </div>
   );

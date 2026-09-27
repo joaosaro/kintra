@@ -30,8 +30,7 @@ const compatibleSummaryFields = `
   religious_affiliation_status,
   location_visibility,
   latitude,
-  longitude,
-  logo_object_path
+  longitude
 `;
 
 const summaryFields = `
@@ -64,8 +63,7 @@ const legacySummaryFields = `
   description,
   updated_at,
   latitude,
-  longitude,
-  logo_object_path
+  longitude
 `;
 
 const detailFields = `
@@ -87,7 +85,6 @@ const detailFields = `
   public_position_text,
   religious_affiliation_status,
   religious_affiliation_text,
-  logo_object_path,
   activities,
   support_options,
   recommendations
@@ -110,7 +107,6 @@ const compatibleDetailFields = `
   quote,
   public_position_status,
   public_position_text,
-  logo_object_path,
   activities,
   support_options,
   recommendations
@@ -131,7 +127,6 @@ const legacyDetailFields = `
   quote,
   public_position_status,
   public_position_text,
-  logo_object_path,
   activities,
   support_options,
   recommendations
@@ -185,6 +180,7 @@ function isMissingOrganizationColumns(error: unknown) {
     message.includes("organization_legal_form") ||
     message.includes("entrance_criteria") ||
     message.includes("location_visibility") ||
+    message.includes("logo_object_path") ||
     message.includes("public_position_status") ||
     message.includes("religious_affiliation_status") ||
     message.includes("religious_affiliation_text") ||
@@ -412,7 +408,6 @@ async function attachUmbrellaRows(supabase: SupabaseClient, rows: DatabaseRow[])
         primary_category,
         categories,
         description,
-        logo_object_path,
         is_umbrella,
         umbrella_aliases
       `,
