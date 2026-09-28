@@ -235,6 +235,10 @@ media metadata are also split by entry kind:
 - `spaces_photos`
 - `initiatives_photos`
 
+Authenticated organization viewers can read all member-affiliation rows and
+their connected member profiles. Anonymous viewers do not receive affiliation
+records; the application may show aggregate counts and blurred placeholders.
+
 Submission media remains in the private `submission-photos` bucket. Storage and
 photo-metadata policies allow contributors to manage media only on their own
 pending submissions, while curators may manage media on pending or approved
