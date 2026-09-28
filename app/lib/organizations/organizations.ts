@@ -67,6 +67,7 @@ const legacySummaryFields = `
 `;
 
 const detailFields = `
+  has_verified_owner,
   ${summaryFields},
   id,
   acronym,
@@ -274,7 +275,7 @@ function mapSummary(row: DatabaseRow): OrganizationSummary {
   };
 }
 
-function mapDetail(
+export function mapOrganizationDetail(
   row: DatabaseRow,
   {
     heroImageUrl = null,
@@ -288,7 +289,7 @@ function mapDetail(
     heroImageUrls,
     logoUrl,
     id: String(row.id),
-    ownerUserId: null,
+    hasVerifiedOwner: row.has_verified_owner === true,
     acronym: String(row.acronym ?? ""),
     entranceCriteria: row.entrance_criteria ? String(row.entrance_criteria) : null,
     organizationLegalForm:
@@ -697,7 +698,7 @@ export async function getOrganizationBySlug(
       : Promise.resolve(null),
   ]);
 
-  const organization = mapDetail(row, {
+  const organization = mapOrganizationDetail(row, {
     heroImageUrl: heroImageUrls[0] ?? null,
     heroImageUrls,
     logoUrl,

@@ -7,7 +7,7 @@ import type { OrganizationDetail } from "./types";
 export const organizationTestFixtures: OrganizationDetail[] = [
   {
     id: "00000000-0000-0000-0000-000000000001",
-    ownerUserId: null,
+    hasVerifiedOwner: false,
     isUmbrella: false,
     umbrella: null,
     childSpaces: [],
@@ -114,7 +114,7 @@ export const organizationTestFixtures: OrganizationDetail[] = [
   },
   {
     id: "00000000-0000-0000-0000-000000000002",
-    ownerUserId: null,
+    hasVerifiedOwner: false,
     isUmbrella: false,
     umbrella: null,
     childSpaces: [],
@@ -152,7 +152,7 @@ export const organizationTestFixtures: OrganizationDetail[] = [
   },
   {
     id: "00000000-0000-0000-0000-000000000003",
-    ownerUserId: null,
+    hasVerifiedOwner: false,
     isUmbrella: false,
     umbrella: null,
     childSpaces: [],

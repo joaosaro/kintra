@@ -44,7 +44,7 @@ export function ProfileHero({
         <div>
           <div className={styles.titleRow}>
             <h1 className={styles.title}>{organization.name}</h1>
-            {organization.ownerUserId ? (
+            {organization.hasVerifiedOwner ? (
               <Button aria-label={t("Verified owner")} type="button" variant="quiet">
                 <span aria-hidden="true">✓</span>
                 {t("Owner")}

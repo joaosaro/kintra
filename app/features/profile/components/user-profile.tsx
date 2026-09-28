@@ -3,13 +3,16 @@ import { useTranslation } from "react-i18next";
 import { SiteHeader } from "~/components/site-header";
 
 import { AccountDataActions } from "./account-data-actions";
+import { ManagedOrganizationsList } from "./managed-organizations-list";
 import { MemberAffiliationsList } from "./member-affiliations-list";
 import * as styles from "./user-profile.css";
 
 import type { AppRole } from "~/lib/auth/user";
 import type { MemberAffiliatedOrganization } from "~/lib/member-affiliations/member-affiliations.server";
+import type { ManagedOrganization } from "~/lib/ownership/types";
 
 type UserProfileProps = {
+  organizations: ManagedOrganization[];
   affiliations: MemberAffiliatedOrganization[];
   profile: {
     email: string;
@@ -18,7 +21,7 @@ type UserProfileProps = {
   };
 };
 
-export function UserProfile({ affiliations, profile }: UserProfileProps) {
+export function UserProfile({ affiliations, organizations, profile }: UserProfileProps) {
   const { t } = useTranslation();
 
   return (
@@ -55,6 +58,7 @@ export function UserProfile({ affiliations, profile }: UserProfileProps) {
             </dd>
           </div>
         </dl>
+        <ManagedOrganizationsList organizations={organizations} />
         <MemberAffiliationsList affiliations={affiliations} />
         <AccountDataActions />
       </main>

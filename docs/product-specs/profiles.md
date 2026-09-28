@@ -59,6 +59,11 @@ available, and verification notes. Once a curator accepts the claim, the
 representative can manage the organization from their profile area and the
 profile shows representative-managed status.
 
+The account profile lists the approved spaces and initiatives the signed-in
+member manages, with links to view and edit them. The dedicated My organizations
+page also shows their ownership claims. These lists are personal, even for
+curators and administrators.
+
 ## Curator Journey
 
 Curators see edit entry points for public organizations. They can update

@@ -119,7 +119,7 @@ export type OrganizationUmbrellaSummary = {
 };
 
 export type OrganizationDetail = OrganizationSummary & {
-  ownerUserId: string | null;
+  hasVerifiedOwner: boolean;
   heroImageUrl: string | null;
   heroImageUrls: string[];
   entranceCriteria: string | null;

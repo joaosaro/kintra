@@ -9,6 +9,7 @@ import {
 } from "~/lib/member-affiliations/member-affiliations.server";
 import { getOrganizationBySlug } from "~/lib/organizations/organizations";
 import { handleOrganizationProfileAction } from "~/lib/organizations/profile-actions.server";
+import { isOrganizationOwner } from "~/lib/ownership/ownership.server";
 import { isOrganizationSaved } from "~/lib/saved/saved.server";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
@@ -37,13 +38,12 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     user && organization.organizationType !== "umbrella_organization"
       ? await getMemberAffiliation(supabase, user.id, organization.id)
       : null;
-  const isOwner = user?.id === organization.ownerUserId;
+  const isOwner = user ? await isOrganizationOwner(supabase, user.id, organization.id) : false;
   const canSeeAllAffiliations = false;
   const publicAffiliationStats =
     user && organization.organizationType !== "umbrella_organization"
       ? await getPublicMemberAffiliationStats(supabase, organization.id, {
           includePrivate: false,
-          ownerUserId: organization.ownerUserId,
         })
       : { members: [], relationships: [], total: 0 };
 

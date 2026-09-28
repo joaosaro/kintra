@@ -4,6 +4,7 @@ import { UserProfile } from "~/features/profile/components/user-profile";
 import { getAuthenticatedProfile } from "~/lib/auth/session.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
 import { listMemberAffiliations } from "~/lib/member-affiliations/member-affiliations.server";
+import { listManagedOrganizations } from "~/lib/ownership/ownership.server";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/profile";
@@ -37,11 +38,13 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 
   let affiliations;
   let profile;
+  let organizations;
 
   try {
-    [affiliations, profile] = await Promise.all([
+    [affiliations, profile, organizations] = await Promise.all([
       listMemberAffiliations(supabase, user.id),
       getAuthenticatedProfile(supabase, user.id),
+      listManagedOrganizations(supabase, user.id),
     ]);
   } catch {
     throw new Response("Unable to load profile", { headers, status: 500 });
@@ -50,6 +53,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   return data(
     {
       affiliations,
+      organizations,
       locale: normalizeLocale(params.language) ?? "pt",
       profile: {
         email: user.email ?? "",
@@ -62,5 +66,11 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 }
 
 export default function Profile({ loaderData }: Route.ComponentProps) {
-  return <UserProfile affiliations={loaderData.affiliations} profile={loaderData.profile} />;
+  return (
+    <UserProfile
+      affiliations={loaderData.affiliations}
+      organizations={loaderData.organizations}
+      profile={loaderData.profile}
+    />
+  );
 }

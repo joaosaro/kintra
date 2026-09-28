@@ -311,6 +311,26 @@ export async function createOrganizationClaim(
   }
 }
 
+export async function isOrganizationOwner(
+  supabase: SupabaseClient,
+  userId: string,
+  organizationId: string,
+): Promise<boolean> {
+  const { data, error } = await supabase
+    .from("directory_entries")
+    .select("id")
+    .eq("id", organizationId)
+    .eq("owner_user_id", userId)
+    .eq("status", "approved")
+    .maybeSingle();
+
+  if (error) {
+    throw new Error("Unable to check organization ownership.", { cause: error });
+  }
+
+  return data !== null;
+}
+
 export async function listManagedOrganizations(supabase: SupabaseClient, userId: string) {
   const { data, error } = await supabase
     .from("directory_entries")

@@ -30,7 +30,7 @@ export function ProfileActionsPanel({
     ? pendingSaveIntent === "save"
     : (saveFetcher.data?.isSaved ?? isSaved);
   const canChallengeOwnership =
-    Boolean(organization.ownerUserId) && !isOwner && !organization.isUmbrella;
+    Boolean(organization.hasVerifiedOwner) && !isOwner && !organization.isUmbrella;
 
   return (
     <section className={styles.profileActionsPanel} aria-label={t("Profile sidebar")}>
