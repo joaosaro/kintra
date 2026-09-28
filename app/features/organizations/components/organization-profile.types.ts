@@ -50,7 +50,6 @@ export type UmbrellaSpacesPanelProps = {
 };
 
 export type OrganizationProfileProps = {
-  canSeeAllAffiliations?: boolean;
   isAuthenticated?: boolean;
   isCurator?: boolean;
   isOwner?: boolean;

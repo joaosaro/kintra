@@ -39,7 +39,6 @@ export async function loader({ params, request }: Route.LoaderArgs) {
       ? await getMemberAffiliation(supabase, user.id, organization.id)
       : null;
   const isOwner = user ? await isOrganizationOwner(supabase, user.id, organization.id) : false;
-  const canSeeAllAffiliations = false;
   const publicAffiliationStats =
     organization.organizationType !== "umbrella_organization"
       ? await getPublicMemberAffiliationStats(supabase, organization.id, {
@@ -51,7 +50,6 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     {
       isCurator: curatorAccess,
       isSaved: savedState,
-      canSeeAllAffiliations,
       isAuthenticated: user !== null,
       isOwner,
       locale,
@@ -121,7 +119,6 @@ export default function OrganizationRoute({ loaderData }: Route.ComponentProps) 
   return (
     <OrganizationProfile
       isAuthenticated={loaderData.isAuthenticated}
-      canSeeAllAffiliations={loaderData.canSeeAllAffiliations}
       isCurator={loaderData.isCurator}
       isOwner={loaderData.isOwner}
       isSaved={loaderData.isSaved}

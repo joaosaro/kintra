@@ -32,10 +32,9 @@ saving:
 - **I'm a member / volunteer / supporter** means "this is part of my community
   identity."
 
-After selecting a relationship, the connection is private and visible only to
-the member. Public or organization-page disclosure is disabled until Kintrae has
-versioned, explicit, granular consent controls and a documented rule for
-sensitive organizations and small-group re-identification.
+After selecting a relationship, the connection appears on the organization
+page. Anonymous visitors see member details blurred; signed-in visitors see the
+member list and relationship counts.
 
 Members can change the relationship type or remove the affiliation at any time.
 
@@ -51,10 +50,10 @@ identity. The top profile action area should help a visitor answer:
 
 For signed-in members, a profile may show a secondary personal action such as
 "I'm connected here" or "Add to my profile." The action should open relationship
-choices and explain that the connection is private.
+choices and explain that the connection appears on the organization page.
 
-Public visitors should not see organization connection visibility, connection
-counts, private affiliations, or personal affiliation controls.
+Public visitors see connection counts and blurred member details. Signed-in
+visitors see the member details.
 
 Signed-in organization profiles may show public connection totals and member
 profiles for affiliations explicitly marked for organization-page visibility.
@@ -63,10 +62,8 @@ details are visually blurred until they sign in.
 
 ## Public Display Rules
 
-Private affiliations must never appear in anonymous or signed-in organization views,
-counts, member lists, public APIs, metadata, search indexes, or representative
-dashboards. Curator access is restricted at the database layer and is for a
-specific support or moderation need, not routine profile browsing.
+Connections appear in anonymous and signed-in organization views. Anonymous
+member details remain blurred; signed-in visitors can see the member list.
 
 ## Member Profile Journey
 
@@ -108,15 +105,12 @@ them as member-controlled data.
 
 Required rules:
 
-- Default and constrain new affiliations to private.
+- Show new affiliations on the organization page by default.
 - Let members remove affiliations without curator approval.
-- Do not expose affiliation records in public discovery, organization pages,
-  representative views, public APIs, metadata, or search indexes.
-- Limit Kintrae curator access to specific moderation or support needs and keep
-  it unavailable to ordinary profile browsing.
-- Do not show names of affiliated members to anonymous visitors.
+- Show affiliation records on organization pages, with member details blurred
+  for anonymous visitors.
 - Do not use affiliation counts for public ranking or recommendation.
-- Do not let organizations see private member affiliation lists.
+- Let signed-in visitors see the member list.
 - Keep sensitive organization categories eligible for stricter visibility rules
   or curator-level aggregate suppression.
 
@@ -125,13 +119,13 @@ Required rules:
 The first implementation should include:
 
 - signed-in member can add one relationship label to an organization
-- relationship is private and visible only to the member
+- relationship is visible on the organization page
 - signed-in member can edit or remove the relationship
 - organization profile shows the member's own current relationship state
-- organization profiles and representative views do not show connection totals
-  or connected member names
+- organization profiles show connection totals and connected member names to
+  signed-in visitors
 - member account/profile area lists the member's own affiliations
-- no anonymous member lists on organization profiles
+- anonymous member details are blurred on organization profiles
 - no notifications, invitations, endorsements, or comments
 
 ## Future Scope
@@ -150,6 +144,5 @@ Future iterations may add:
 - Affiliation is not verification.
 - Affiliation is not ownership.
 - Affiliation is not a public popularity signal.
-- Private affiliations must remain private across all public surfaces.
-- Kintrae should support belonging without exposing a person's civic graph by
-  default.
+- Anonymous member details remain blurred across public surfaces.
+- Kintrae should support belonging while making community connections visible.

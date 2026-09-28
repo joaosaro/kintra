@@ -13,7 +13,6 @@ import type {
 import type { OrganizationDetail } from "~/lib/organizations/types";
 
 export type PeopleConnectedPanelProps = {
-  canSeeAllAffiliations: boolean;
   isAuthenticated: boolean;
   memberAffiliation: MemberAffiliation | null;
   organization: OrganizationDetail;
@@ -36,7 +35,6 @@ function initialsFromName(name: string) {
 }
 
 export function PeopleConnectedPanel({
-  canSeeAllAffiliations,
   isAuthenticated,
   memberAffiliation,
   organization,
@@ -137,9 +135,6 @@ export function PeopleConnectedPanel({
                   {member.displayName}
                   {member.connectionRole === "owner" ? (
                     <small className={styles.connectedOwnerLabel}>{t("Owner")}</small>
-                  ) : null}
-                  {canSeeAllAffiliations && member.visibility === "private" ? (
-                    <small>{t("Private")}</small>
                   ) : null}
                 </span>
               </span>

@@ -209,7 +209,7 @@ export async function setMemberAffiliation(
         user_id: userId,
         [idColumnForEntryType(entryType)]: organizationId,
         relationship,
-        visibility: "private",
+        visibility: "organization_page",
       },
       {
         onConflict: `user_id,${idColumnForEntryType(entryType)}`,
@@ -351,10 +351,6 @@ export async function getPublicMemberAffiliationStats(
     .from(tableForEntryType(entryType))
     .select("relationship, user_id, visibility")
     .eq(idColumnForEntryType(entryType), organizationId);
-
-  if (!options.includePrivate) {
-    query = query.eq("visibility", "organization_page");
-  }
 
   const { data, error } = await query;
 
