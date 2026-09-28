@@ -45,6 +45,7 @@ export function PeopleConnectedPanel({
   const isVisibleHere = memberAffiliation?.visibility === "organization_page";
   const hasConnections = stats.total > 0;
   const visibleMembers = stats.members.slice(0, 5);
+  const anonymousMemberRoles = ["Member", "Supporter", "Interested"];
   const leadMembers = visibleMembers.slice(0, 4);
   const fallbackAvatarCount = Math.max(Math.min(stats.total, 4) - leadMembers.length, 0);
   const hiddenMemberCount = Math.max(stats.total - visibleMembers.length, 0);
@@ -85,12 +86,14 @@ export function PeopleConnectedPanel({
           className={`${styles.connectedAvatars} ${!isAuthenticated ? styles.connectedMemberBlurred : ""}`}
           aria-hidden="true"
         >
-          {leadMembers.map((member) => (
-            <span key={member.userId}>
-              {member.avatarUrl ? (
+          {(isAuthenticated ? leadMembers : anonymousMemberRoles).map((member) => (
+            <span key={typeof member === "string" ? member : member.userId}>
+              {typeof member !== "string" && member.avatarUrl ? (
                 <img src={member.avatarUrl} alt="" referrerPolicy="no-referrer" />
-              ) : (
+              ) : typeof member !== "string" ? (
                 initialsFromName(member.displayName)
+              ) : (
+                "••"
               )}
             </span>
           ))}
@@ -117,29 +120,35 @@ export function PeopleConnectedPanel({
             ))}
           </div>
         ) : null}
-        {visibleMembers.length > 0 ? (
+        {hasConnections ? (
           <div className={styles.connectedMembers} aria-label={t("Visible member profiles")}>
-            {visibleMembers.map((member) => (
-              <span
-                className={!isAuthenticated ? styles.connectedMemberBlurred : undefined}
-                key={member.userId}
-              >
-                <strong aria-hidden="true">
-                  {member.avatarUrl ? (
-                    <img src={member.avatarUrl} alt="" referrerPolicy="no-referrer" />
-                  ) : (
-                    initialsFromName(member.displayName)
-                  )}
-                </strong>
-                <span>
-                  {member.displayName}
-                  {member.connectionRole === "owner" ? (
-                    <small className={styles.connectedOwnerLabel}>{t("Owner")}</small>
-                  ) : null}
+            {(isAuthenticated ? visibleMembers : anonymousMemberRoles).map((member) => {
+              const authenticatedMember = isAuthenticated ? member : null;
+
+              return (
+                <span
+                  className={!isAuthenticated ? styles.connectedMemberBlurred : undefined}
+                  key={typeof member === "string" ? member : member.userId}
+                >
+                  <strong aria-hidden="true">
+                    {authenticatedMember?.avatarUrl ? (
+                      <img src={authenticatedMember.avatarUrl} alt="" referrerPolicy="no-referrer" />
+                    ) : authenticatedMember ? (
+                      initialsFromName(authenticatedMember.displayName)
+                    ) : (
+                      "••"
+                    )}
+                  </strong>
+                  <span>
+                    {authenticatedMember ? authenticatedMember.displayName : t(String(member))}
+                    {authenticatedMember?.connectionRole === "owner" ? (
+                      <small className={styles.connectedOwnerLabel}>{t("Owner")}</small>
+                    ) : null}
+                  </span>
                 </span>
-              </span>
-            ))}
-            {hiddenMemberCount > 0 ? (
+              );
+            })}
+            {isAuthenticated && hiddenMemberCount > 0 ? (
               <em>{t("+{{count}} more", { count: hiddenMemberCount })}</em>
             ) : null}
           </div>
