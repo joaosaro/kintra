@@ -70,6 +70,30 @@ type SupabaseQueryError = {
   message?: string;
 };
 
+export function summarizeAffiliationConnections(
+  rows: Array<{ relationship: MemberAffiliationRelationship; userId: string }>,
+  ownerUserId: string | null,
+) {
+  const counts = new Map<MemberAffiliationRelationship, number>();
+
+  for (const row of rows) {
+    counts.set(row.relationship, (counts.get(row.relationship) ?? 0) + 1);
+  }
+
+  if (ownerUserId && !rows.some((row) => row.userId === ownerUserId)) {
+    counts.set("member", (counts.get("member") ?? 0) + 1);
+  }
+
+  const ownerIsAdditionalConnection = Boolean(
+    ownerUserId && !rows.some((row) => row.userId === ownerUserId),
+  );
+
+  return {
+    total: rows.length + (ownerIsAdditionalConnection ? 1 : 0),
+    relationships: counts,
+  };
+}
+
 function isAffiliationRelationship(value: string): value is MemberAffiliationRelationship {
   return memberAffiliationRelationships.includes(value as MemberAffiliationRelationship);
 }
@@ -131,10 +155,7 @@ function mapAffiliatedOrganizationRow(
         : null,
   });
 
-  const relationshipCounts = new Map(counts);
-  if (ownerUserId && !rows.some((row) => row.userId === ownerUserId)) {
-    relationshipCounts.set("member", (relationshipCounts.get("member") ?? 0) + 1);
-  }
+  const summary = summarizeAffiliationConnections(rows, ownerUserId);
 
   return {
     id: row.id,
@@ -352,7 +373,7 @@ export async function getPublicMemberAffiliationStats(
     return { members: [], relationships: [], total: 0 };
   }
 
-  let query = supabase
+  const query = supabase
     .from(tableForEntryType(entryType))
     .select("relationship, user_id, visibility")
     .eq(idColumnForEntryType(entryType), organizationId);
@@ -450,9 +471,9 @@ export async function getPublicMemberAffiliationStats(
 
   return {
     members: members.slice(0, 8),
-    relationships: [...relationshipCounts.entries()]
+    relationships: [...summary.relationships.entries()]
       .map(([relationship, count]) => ({ count, relationship }))
       .sort((first, second) => second.count - first.count),
-    total: Math.max(rows.length, ownerUserId ? 1 : 0),
+    total: summary.total,
   };
 }
