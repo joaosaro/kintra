@@ -70,6 +70,30 @@ type SupabaseQueryError = {
   message?: string;
 };
 
+export function summarizeAffiliationConnections(
+  rows: Array<{ relationship: MemberAffiliationRelationship; userId: string }>,
+  ownerUserId: string | null,
+) {
+  const counts = new Map<MemberAffiliationRelationship, number>();
+
+  for (const row of rows) {
+    counts.set(row.relationship, (counts.get(row.relationship) ?? 0) + 1);
+  }
+
+  if (ownerUserId && !rows.some((row) => row.userId === ownerUserId)) {
+    counts.set("member", (counts.get("member") ?? 0) + 1);
+  }
+
+  const ownerIsAdditionalConnection = Boolean(
+    ownerUserId && !rows.some((row) => row.userId === ownerUserId),
+  );
+
+  return {
+    total: rows.length + (ownerIsAdditionalConnection ? 1 : 0),
+    relationships: counts,
+  };
+}
+
 function isAffiliationRelationship(value: string): value is MemberAffiliationRelationship {
   return memberAffiliationRelationships.includes(value as MemberAffiliationRelationship);
 }
@@ -130,6 +154,8 @@ function mapAffiliatedOrganizationRow(
         ? row.location_visibility
         : null,
   });
+
+  const summary = summarizeAffiliationConnections(rows, ownerUserId);
 
   return {
     id: row.id,
@@ -341,22 +367,25 @@ export async function getPublicMemberAffiliationStats(
   organizationId: string,
   options: { includePrivate?: boolean; ownerUserId?: string | null } = {},
 ): Promise<PublicMemberAffiliationStats> {
-  const entryType = await getEntryType(supabase, organizationId);
+  const [spacesResult, initiativesResult] = await Promise.all([
+    supabase
+      .from("spaces_member_affiliations")
+      .select("relationship, user_id, visibility")
+      .eq("space_id", organizationId),
+    supabase
+      .from("initiatives_member_affiliations")
+      .select("relationship, user_id, visibility")
+      .eq("initiative_id", organizationId),
+  ]);
 
-  if (!entryType) {
+  if (
+    (spacesResult.error && initiativesResult.error) ||
+    (!spacesResult.data && !initiativesResult.data)
+  ) {
     return { members: [], relationships: [], total: 0 };
   }
 
-  let query = supabase
-    .from(tableForEntryType(entryType))
-    .select("relationship, user_id, visibility")
-    .eq(idColumnForEntryType(entryType), organizationId);
-
-  const { data, error } = await query;
-
-  if (error || !data) {
-    return { members: [], relationships: [], total: 0 };
-  }
+  const data = [...(spacesResult.data ?? []), ...(initiativesResult.data ?? [])];
 
   const counts = new Map<MemberAffiliationRelationship, number>();
   const rows = data
@@ -445,9 +474,9 @@ export async function getPublicMemberAffiliationStats(
 
   return {
     members: members.slice(0, 8),
-    relationships: [...counts.entries()]
+    relationships: [...summary.relationships.entries()]
       .map(([relationship, count]) => ({ count, relationship }))
       .sort((first, second) => second.count - first.count),
-    total: rows.length,
+    total: summary.total,
   };
 }

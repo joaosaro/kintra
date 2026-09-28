@@ -331,6 +331,22 @@ export async function isOrganizationOwner(
   return data !== null;
 }
 
+export async function getOrganizationOwnerUserId(organizationId: string): Promise<string | null> {
+  const admin = createSupabaseAdminClient();
+  const { data, error } = await admin
+    .from("directory_entries")
+    .select("owner_user_id")
+    .eq("id", organizationId)
+    .eq("status", "approved")
+    .maybeSingle();
+
+  if (error) {
+    return null;
+  }
+
+  return typeof data?.owner_user_id === "string" ? data.owner_user_id : null;
+}
+
 export async function listManagedOrganizations(supabase: SupabaseClient, userId: string) {
   const { data, error } = await supabase
     .from("directory_entries")

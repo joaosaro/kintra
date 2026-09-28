@@ -43,7 +43,7 @@ export function PeopleConnectedPanel({
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   const isVisibleHere = memberAffiliation?.visibility === "organization_page";
-  const hasConnections = stats.total > 0;
+  const hasConnections = stats.total > 0 || stats.members.some((member) => member.connectionRole === "owner");
   const visibleMembers = stats.members.slice(0, 5);
   const anonymousMemberRoles = ["Member", "Supporter", "Interested"];
   const leadMembers = visibleMembers.slice(0, 4);
