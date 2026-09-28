@@ -43,6 +43,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     organization.organizationType !== "umbrella_organization"
       ? await getPublicMemberAffiliationStats(supabase, organization.id, {
           includePrivate: false,
+          ownerUserId: organization.ownerUserId,
         })
       : { members: [], relationships: [], total: 0 };
 

@@ -131,6 +131,11 @@ function mapAffiliatedOrganizationRow(
         : null,
   });
 
+  const relationshipCounts = new Map(counts);
+  if (ownerUserId && !rows.some((row) => row.userId === ownerUserId)) {
+    relationshipCounts.set("member", (relationshipCounts.get("member") ?? 0) + 1);
+  }
+
   return {
     id: row.id,
     slug: row.slug,
@@ -445,9 +450,9 @@ export async function getPublicMemberAffiliationStats(
 
   return {
     members: members.slice(0, 8),
-    relationships: [...counts.entries()]
+    relationships: [...relationshipCounts.entries()]
       .map(([relationship, count]) => ({ count, relationship }))
       .sort((first, second) => second.count - first.count),
-    total: rows.length,
+    total: Math.max(rows.length, ownerUserId ? 1 : 0),
   };
 }
