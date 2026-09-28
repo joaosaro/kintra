@@ -9,10 +9,7 @@ import {
 } from "~/lib/member-affiliations/member-affiliations.server";
 import { getOrganizationBySlug } from "~/lib/organizations/organizations";
 import { handleOrganizationProfileAction } from "~/lib/organizations/profile-actions.server";
-import {
-  getOrganizationOwnerUserId,
-  isOrganizationOwner,
-} from "~/lib/ownership/ownership.server";
+import { getOrganizationOwnerUserId, isOrganizationOwner } from "~/lib/ownership/ownership.server";
 import { isOrganizationSaved } from "~/lib/saved/saved.server";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
@@ -42,6 +39,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
       ? await getMemberAffiliation(supabase, user.id, organization.id)
       : null;
   let ownerUserId: string | null = null;
+
   try {
     ownerUserId = await getOrganizationOwnerUserId(organization.id);
   } catch {
