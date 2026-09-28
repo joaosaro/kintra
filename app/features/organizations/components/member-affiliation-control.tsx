@@ -50,7 +50,7 @@ function getOptimisticAffiliation(
     if (relationshipOptions.includes(relationship as MemberAffiliationRelationship)) {
       return {
         relationship: relationship as MemberAffiliationRelationship,
-        visibility: "private" as const,
+        visibility: "organization_page" as const,
       };
     }
   }
@@ -78,9 +78,9 @@ export function MemberAffiliationControl({ affiliation }: MemberAffiliationContr
         </div>
         {optimisticAffiliation ? <span>{t("Connected")}</span> : null}
       </div>
-      <p className={styles.connectionComposerIntro}>
-        {t("Keep a private note of how you connect with this organization.")}
-      </p>
+        <p className={styles.connectionComposerIntro}>
+          {t("Your connection appears on this organization’s member list.")}
+        </p>
       <details className={styles.connectionComposerDisclosure}>
         <summary>
           <span>{optimisticAffiliation ? t("Edit") : t("Add connection")}</span>
@@ -104,7 +104,7 @@ export function MemberAffiliationControl({ affiliation }: MemberAffiliationContr
               ))}
             </div>
           </fieldset>
-          <p>{t("This connection is private and visible only to you.")}</p>
+          <p>{t("This connection appears on the organization member list.")}</p>
           <LegalLinks pages={["privacy", "terms", "data-rights"]} />
           <div className={styles.affiliationFormActions}>
             <Button type="submit" variant="primary">

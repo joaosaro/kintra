@@ -23,7 +23,6 @@ import { SupportSection } from "./support-section";
 import type { OrganizationProfileProps } from "./organization-profile.types";
 
 export function OrganizationProfile({
-  canSeeAllAffiliations = false,
   isAuthenticated = false,
   isCurator = false,
   isOwner = false,
@@ -92,7 +91,6 @@ export function OrganizationProfile({
                 shareStatus={shareStatus}
               />
               <PeopleConnectedPanel
-                canSeeAllAffiliations={canSeeAllAffiliations}
                 isAuthenticated={isAuthenticated}
                 memberAffiliation={memberAffiliation}
                 organization={organization}
