@@ -216,6 +216,13 @@ Shared columns:
 Future feature-specific fields should prefer the dedicated concrete table
 instead of adding more nullable shared columns to both entry kinds.
 
+Public profile ownership uses `public_directory_entries.has_verified_owner`, a
+boolean derived from an assigned owner for approved spaces and initiatives
+(always false for umbrella organizations). Public profile payloads do not expose
+owner account IDs. Viewer ownership is checked separately through the
+request-scoped client and RLS, filtered by the authenticated user and entry ID.
+The account profile and My organizations page use the same owner-filtered list.
+
 Saved records, member-declared affiliations, ownership claims, and uploaded
 media metadata are also split by entry kind:
 

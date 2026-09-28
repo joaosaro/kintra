@@ -9,6 +9,11 @@
 
 ## Policy
 
+Run `npm test` for the existing Node test suite. Its Vite entry point discovers
+all `tests/**/*.test.ts` and `tests/**/*.test.mjs` files automatically, so new
+tests do not require changes to `package.json`. Playwright `*.spec.ts` files
+remain separate and run with `npm run e2e`.
+
 Do not add automated tests unless the subject is a function that is completely
 agnostic to UI, or the test is a narrow Playwright smoke test covered by the
 exception below.

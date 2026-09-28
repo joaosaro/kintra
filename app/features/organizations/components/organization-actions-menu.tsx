@@ -24,9 +24,9 @@ export function OrganizationActionsMenu({
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   const canEditProfile = isCurator || isOwner;
-  const canClaim = !organization.ownerUserId && !organization.isUmbrella;
+  const canClaim = !organization.hasVerifiedOwner && !organization.isUmbrella;
   const canChallengeOwnership =
-    Boolean(organization.ownerUserId) && !isOwner && !organization.isUmbrella;
+    Boolean(organization.hasVerifiedOwner) && !isOwner && !organization.isUmbrella;
 
   if (!isAuthenticated) {
     return null;

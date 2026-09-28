@@ -50,7 +50,7 @@ export function PeopleConnectedPanel({
   const leadMembers = visibleMembers.slice(0, 4);
   const fallbackAvatarCount = Math.max(Math.min(stats.total, 4) - leadMembers.length, 0);
   const hiddenMemberCount = Math.max(stats.total - visibleMembers.length, 0);
-  const canClaimOwnership = !organization.ownerUserId && !organization.isUmbrella;
+  const canClaimOwnership = !organization.hasVerifiedOwner && !organization.isUmbrella;
   const claimPath = localizedPath(`/organizations/${organization.slug}/claim`);
   const claimLoginPath = `${localizedPath("/login")}?next=${encodeURIComponent(claimPath)}`;
 
