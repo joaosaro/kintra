@@ -76,13 +76,13 @@ export function OwnershipReviewPage({ claims }: { claims: OrganizationClaim[] })
                     <textarea className={styles.textarea} name="reviewNote" />
                   </label>
                   <div className={styles.actions}>
-                    <Button name="decision" value="approved" variant="primary">
+                    <Button name="decision" type="submit" value="approved" variant="primary">
                       {t("Approve ownership")}
                     </Button>
-                    <Button name="decision" value="needs_information">
+                    <Button name="decision" type="submit" value="needs_information">
                       {t("Request more information")}
                     </Button>
-                    <Button name="decision" value="rejected" variant="danger">
+                    <Button name="decision" type="submit" value="rejected" variant="danger">
                       {t("Reject claim")}
                     </Button>
                     <ButtonLink to={localizedPath(`/organizations/${claim.organizationSlug}`)}>
