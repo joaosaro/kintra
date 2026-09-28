@@ -367,22 +367,25 @@ export async function getPublicMemberAffiliationStats(
   organizationId: string,
   options: { includePrivate?: boolean; ownerUserId?: string | null } = {},
 ): Promise<PublicMemberAffiliationStats> {
-  const entryType = await getEntryType(supabase, organizationId);
+  const [spacesResult, initiativesResult] = await Promise.all([
+    supabase
+      .from("spaces_member_affiliations")
+      .select("relationship, user_id, visibility")
+      .eq("space_id", organizationId),
+    supabase
+      .from("initiatives_member_affiliations")
+      .select("relationship, user_id, visibility")
+      .eq("initiative_id", organizationId),
+  ]);
 
-  if (!entryType) {
+  if (
+    (spacesResult.error && initiativesResult.error) ||
+    (!spacesResult.data && !initiativesResult.data)
+  ) {
     return { members: [], relationships: [], total: 0 };
   }
 
-  const query = supabase
-    .from(tableForEntryType(entryType))
-    .select("relationship, user_id, visibility")
-    .eq(idColumnForEntryType(entryType), organizationId);
-
-  const { data, error } = await query;
-
-  if (error || !data) {
-    return { members: [], relationships: [], total: 0 };
-  }
+  const data = [...(spacesResult.data ?? []), ...(initiativesResult.data ?? [])];
 
   const counts = new Map<MemberAffiliationRelationship, number>();
   const rows = data
