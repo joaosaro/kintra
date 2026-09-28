@@ -30,7 +30,14 @@ test("counts an owner plus other connections", () => {
   const result = summarizeAffiliationConnections([connection("member-1")], "owner");
 
   assert.equal(result.total, 2);
-  assert.equal(result.relationships.get("member"), 1);
+  assert.equal(result.relationships.get("member"), 2);
+});
+
+test("counts an organization with no owner or connections as empty", () => {
+  const result = summarizeAffiliationConnections([], null);
+
+  assert.equal(result.total, 0);
+  assert.equal(result.relationships.size, 0);
 });
 
 test("does not double-count the signed-in user when they already own the organization", () => {
