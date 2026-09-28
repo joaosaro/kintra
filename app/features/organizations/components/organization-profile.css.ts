@@ -936,6 +936,11 @@ globalStyle(`${connectedMembers} strong img`, {
   objectFit: "cover",
 });
 
+export const connectedMemberBlurred = style({
+  filter: "blur(5px)",
+  userSelect: "none",
+});
+
 globalStyle(`${connectedMembers} small`, {
   display: "inline-block",
   marginLeft: 5,

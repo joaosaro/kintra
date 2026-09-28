@@ -56,14 +56,14 @@ choices and explain that the connection is private.
 Public visitors should not see organization connection visibility, connection
 counts, private affiliations, or personal affiliation controls.
 
-Organization profiles do not show affiliation counts or names in the current
-MVP. A future "People connected here" module requires the consent and
-small-count safeguards described above.
+Signed-in organization profiles may show public connection totals and member
+profiles for affiliations explicitly marked for organization-page visibility.
+Anonymous visitors may see that the community has connected members, but member
+details are visually blurred until they sign in.
 
 ## Public Display Rules
 
-The MVP does not publish organization-page connection signals. Private
-affiliations must never appear in anonymous or signed-in organization views,
+Private affiliations must never appear in anonymous or signed-in organization views,
 counts, member lists, public APIs, metadata, search indexes, or representative
 dashboards. Curator access is restricted at the database layer and is for a
 specific support or moderation need, not routine profile browsing.
