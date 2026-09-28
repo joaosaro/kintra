@@ -155,8 +155,6 @@ function mapAffiliatedOrganizationRow(
         : null,
   });
 
-  const summary = summarizeAffiliationConnections(rows, ownerUserId);
-
   return {
     id: row.id,
     slug: row.slug,
@@ -387,7 +385,6 @@ export async function getPublicMemberAffiliationStats(
 
   const data = [...(spacesResult.data ?? []), ...(initiativesResult.data ?? [])];
 
-  const counts = new Map<MemberAffiliationRelationship, number>();
   const rows = data
     .map((row) => {
       const relationship = String(row.relationship ?? "");
@@ -412,11 +409,8 @@ export async function getPublicMemberAffiliationStats(
       } => row !== null && row.userId.length > 0,
     );
 
-  for (const row of rows) {
-    counts.set(row.relationship, (counts.get(row.relationship) ?? 0) + 1);
-  }
-
   const ownerUserId = options.ownerUserId ?? null;
+  const summary = summarizeAffiliationConnections(rows, ownerUserId);
   const profileIds = [
     ...new Set([...rows.map((row) => row.userId), ...(ownerUserId ? [ownerUserId] : [])]),
   ].slice(0, 12);
