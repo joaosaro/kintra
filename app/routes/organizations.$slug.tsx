@@ -41,7 +41,12 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     user && organization.organizationType !== "umbrella_organization"
       ? await getMemberAffiliation(supabase, user.id, organization.id)
       : null;
-  const ownerUserId = await getOrganizationOwnerUserId(organization.id);
+  let ownerUserId: string | null = null;
+  try {
+    ownerUserId = await getOrganizationOwnerUserId(organization.id);
+  } catch {
+    ownerUserId = null;
+  }
   const isOwner = user ? await isOrganizationOwner(supabase, user.id, organization.id) : false;
   const publicAffiliationStats =
     organization.organizationType !== "umbrella_organization"
