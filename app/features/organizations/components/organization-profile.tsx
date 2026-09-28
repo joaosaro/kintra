@@ -57,11 +57,7 @@ export function OrganizationProfile({
             {t("Back to results")}
           </Link>
         </div>
-        <ProfileHero
-          areaLabel={areaLabel}
-          isUmbrella={isUmbrella}
-          organization={organization}
-        />
+        <ProfileHero areaLabel={areaLabel} isUmbrella={isUmbrella} organization={organization} />
         {!isUmbrella ? (
           <div className={styles.profileContent}>
             <ProfileTabs
@@ -95,15 +91,15 @@ export function OrganizationProfile({
                 organization={organization}
                 shareStatus={shareStatus}
               />
+              <PeopleConnectedPanel
+                canSeeAllAffiliations={canSeeAllAffiliations}
+                isAuthenticated={isAuthenticated}
+                memberAffiliation={memberAffiliation}
+                organization={organization}
+                stats={publicAffiliationStats}
+              />
               {isAuthenticated ? (
                 <>
-                  <PeopleConnectedPanel
-                    canSeeAllAffiliations={canSeeAllAffiliations}
-                    isAuthenticated={isAuthenticated}
-                    memberAffiliation={memberAffiliation}
-                    organization={organization}
-                    stats={publicAffiliationStats}
-                  />
                   <MemberAffiliationControl affiliation={memberAffiliation} />
                 </>
               ) : null}

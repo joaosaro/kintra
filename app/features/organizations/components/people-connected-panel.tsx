@@ -83,7 +83,10 @@ export function PeopleConnectedPanel({
   return (
     <section className={styles.connectedPanel} aria-labelledby="people-connected-title">
       <div className={styles.connectedLead}>
-        <div className={styles.connectedAvatars} aria-hidden="true">
+        <div
+          className={`${styles.connectedAvatars} ${!isAuthenticated ? styles.connectedMemberBlurred : ""}`}
+          aria-hidden="true"
+        >
           {leadMembers.map((member) => (
             <span key={member.userId}>
               {member.avatarUrl ? (
@@ -119,7 +122,10 @@ export function PeopleConnectedPanel({
         {visibleMembers.length > 0 ? (
           <div className={styles.connectedMembers} aria-label={t("Visible member profiles")}>
             {visibleMembers.map((member) => (
-              <span key={member.userId}>
+              <span
+                className={!isAuthenticated ? styles.connectedMemberBlurred : undefined}
+                key={member.userId}
+              >
                 <strong aria-hidden="true">
                   {member.avatarUrl ? (
                     <img src={member.avatarUrl} alt="" referrerPolicy="no-referrer" />
