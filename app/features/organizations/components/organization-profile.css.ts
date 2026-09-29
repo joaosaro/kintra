@@ -178,13 +178,6 @@ export const title = style({
   letterSpacing: "-.055em",
 });
 
-export const titleRow = style({
-  display: "flex",
-  flexWrap: "wrap",
-  alignItems: "center",
-  gap: 10,
-});
-
 export const meta = style({
   display: "flex",
   flexWrap: "wrap",

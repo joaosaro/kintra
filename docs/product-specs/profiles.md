@@ -78,9 +78,11 @@ and ordinary contributor surfaces.
 
 The public profile should give visitors enough context to understand the
 organization without needing to inspect an internal record. The top area
-combines identity, location, claim status, save/share actions, optional personal
+combines identity, location, save/share actions, optional personal
 affiliation state for signed-in members, category context, media or fallback
-media, practical information, and navigation to profile sections.
+media, practical information, and navigation to profile sections. Ownership and
+management information belongs in the sidebar, without a duplicate chip beside
+the profile title.
 
 ## Engagement Actions
 
