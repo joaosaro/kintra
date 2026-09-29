@@ -32,7 +32,7 @@ export function MemberAffiliationsList({ affiliations }: MemberAffiliationsListP
       <div className={styles.sectionHeader}>
         <p className={styles.eyebrow}>{t("My connections")}</p>
         <h2 id="member-affiliations-title">{t("Organization connections")}</h2>
-        <p>{t("You control whether each connection is visible on the organization page.")}</p>
+        <p>{t("Your name, photo and connection are visible to anyone signed in to Kintrae.")}</p>
       </div>
       {affiliations.length === 0 ? (
         <p className={styles.emptyState}>{t("No organization connections yet.")}</p>
@@ -43,9 +43,7 @@ export function MemberAffiliationsList({ affiliations }: MemberAffiliationsListP
               <div>
                 <p className={styles.affiliationMeta}>
                   {t(relationshipLabels[affiliation.relationship])} /{" "}
-                  {affiliation.visibility === "organization_page"
-                    ? t("Shown on organization")
-                    : t("Private")}
+                  {t("Visible to signed-in users")}
                 </p>
                 <h3>{affiliation.name}</h3>
                 <p className={styles.affiliationLocation}>

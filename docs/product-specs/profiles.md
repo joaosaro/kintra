@@ -37,10 +37,11 @@ recommendations.
 
 A signed-in member can also mark a personal relationship with the organization,
 such as member, supporter, or interested. This is
-separate from saving. The relationship defaults to visible on the organization
-page for signed-in members to encourage participation signals, can be switched
-to private, and can be edited or removed by the member. Anonymous visitors do
-not see organization connection visibility.
+separate from saving. Every signed-in visitor can see all connections, including
+approved owners, on space and initiative pages, even without a connection to that
+organization. Members can edit or remove their own affiliation. Signed-out
+visitors see synthetic blurred avatars and names with a sign-in link; their
+page data contains no connected identities.
 
 The profile should make the difference clear:
 
@@ -133,7 +134,8 @@ curator-managed, and not set by ordinary contributors.
   Kintrae into a social platform.
 - Member affiliations support belonging but are not proof of membership or
   representative status.
-- Public organization pages should not show member lists in the MVP.
+- Organization pages show the full connection list to all signed-in users.
+- Signed-out pages show a blurred illustrative preview without real identities.
 - Representative-managed status should be visible when a profile has an
   approved organization owner.
 - Curator-only controls and safety fields should not appear to public visitors

@@ -341,7 +341,7 @@ export async function getOrganizationOwnerUserId(organizationId: string): Promis
     .maybeSingle();
 
   if (error) {
-    return null;
+    throw new Error("Unable to load organization ownership.", { cause: error });
   }
 
   return typeof data?.owner_user_id === "string" ? data.owner_user_id : null;

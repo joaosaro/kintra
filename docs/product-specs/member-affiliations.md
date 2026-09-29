@@ -52,18 +52,25 @@ For signed-in members, a profile may show a secondary personal action such as
 "I'm connected here" or "Add to my profile." The action should open relationship
 choices and explain that the connection appears on the organization page.
 
-Public visitors see connection counts and blurred member details. Signed-in
-visitors see the member details.
+Public visitors see a synthetic blurred preview. Signed-in visitors see the
+actual connection count and full list.
 
-Signed-in organization profiles may show public connection totals and member
-profiles for affiliations explicitly marked for organization-page visibility.
-Anonymous visitors may see that the community has connected members, but member
-details are visually blurred until they sign in.
+All signed-in visitors see the full list of connections for spaces and initiatives,
+including the approved owner. No existing connection, ownership, or curator role
+is required. A person who is both owner and affiliate appears once, with an Owner
+label. Pending and rejected ownership claims are excluded.
 
-## Public Display Rules
+## Display Rules
 
-Connections appear in anonymous and signed-in organization views. Anonymous
-member details remain blurred; signed-in visitors can see the member list.
+All affiliation records are visible to authenticated visitors, including legacy
+rows whose stored visibility is `private`. There is no private connection setting
+in this flow. The composer explains that names, photos, and connections are
+visible to anyone signed in to Kintrae; members may remove their connection.
+
+Signed-out visitors always see an illustrative blurred avatar/name preview with a
+sign-in link. It is synthetic, hidden from assistive technology, and does not
+indicate an actual count. Real names, avatar URLs, user IDs, and relationship
+records are absent from anonymous HTML and loader data.
 
 ## Member Profile Journey
 
@@ -81,8 +88,7 @@ profile may say "Member of Associação X" only as a user-declared relationship,
 not as verified organizational data.
 
 If public member profiles are not enabled, visible-on-profile settings should
-remain unavailable or clearly disabled. Private affiliations can still support a
-signed-in member's personal dashboard.
+remain unavailable or clearly disabled. The signed-in dashboard lists the member's own connections.
 
 ## Representative and Ownership Boundary
 
@@ -111,8 +117,7 @@ Required rules:
   for anonymous visitors.
 - Do not use affiliation counts for public ranking or recommendation.
 - Let signed-in visitors see the member list.
-- Keep sensitive organization categories eligible for stricter visibility rules
-  or curator-level aggregate suppression.
+- Apply the same authenticated audience rule across spaces and initiatives.
 
 ## MVP Scope
 

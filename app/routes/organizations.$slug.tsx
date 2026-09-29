@@ -5,11 +5,11 @@ import { isCurator } from "~/lib/auth/require-curator.server";
 import { normalizeLocale, translate } from "~/lib/i18n";
 import {
   getMemberAffiliation,
-  getPublicMemberAffiliationStats,
+  getOrganizationConnections,
 } from "~/lib/member-affiliations/member-affiliations.server";
 import { getOrganizationBySlug } from "~/lib/organizations/organizations";
 import { handleOrganizationProfileAction } from "~/lib/organizations/profile-actions.server";
-import { getOrganizationOwnerUserId, isOrganizationOwner } from "~/lib/ownership/ownership.server";
+import { isOrganizationOwner } from "~/lib/ownership/ownership.server";
 import { isOrganizationSaved } from "~/lib/saved/saved.server";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
@@ -38,20 +38,10 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     user && organization.organizationType !== "umbrella_organization"
       ? await getMemberAffiliation(supabase, user.id, organization.id)
       : null;
-  let ownerUserId: string | null = null;
-
-  try {
-    ownerUserId = await getOrganizationOwnerUserId(organization.id);
-  } catch {
-    ownerUserId = null;
-  }
   const isOwner = user ? await isOrganizationOwner(supabase, user.id, organization.id) : false;
   const publicAffiliationStats =
-    organization.organizationType !== "umbrella_organization"
-      ? await getPublicMemberAffiliationStats(supabase, organization.id, {
-          includePrivate: false,
-          ownerUserId,
-        })
+    user && organization.organizationType !== "umbrella_organization"
+      ? await getOrganizationConnections(supabase, organization.id)
       : { members: [], relationships: [], total: 0 };
 
   return data(

@@ -1,6 +1,14 @@
 import type en from "./en";
 
 const pt = {
+  "Your name, photo and connection are visible to anyone signed in to Kintrae.":
+    "O teu nome, fotografia e ligação são visíveis a qualquer pessoa com sessão iniciada no Kintrae.",
+  "Sign in to see who is connected here":
+    "Inicia sessão para ver quem está ligado a esta organização",
+  "Connection types": "Tipos de ligação",
+  "Kintrae member": "Membro da Kintrae",
+  "Visible to signed-in users": "Visível para pessoas com sessão iniciada",
+
   About: "Sobre",
   "Contact Kintrae through About": "Contacta a Kintrae através da página Sobre",
   "Please review before continuing": "Consulta antes de continuar",

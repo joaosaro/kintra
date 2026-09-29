@@ -72,7 +72,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           bullets: [
             "Account details such as name, email address, profile image, locale, and authentication records.",
             "Contribution details such as organization information, contact details, source links, location choices, supporting notes, ownership claims, and uploaded media.",
-            "Community participation details such as ideas, replies, memberships, and personal affiliations. Affiliation visibility is private by default.",
+            "Community participation details such as ideas, replies, memberships, and personal affiliations. Organization connections, including approved owners, are visible to anyone signed in to Kintrae. Signed-out visitors see only a blurred preview without personal details.",
             "A proportionate age confirmation for public posting. Kintrae does not collect government ID for this check by default.",
             "Messages sent to the team and operational records needed to secure, moderate, troubleshoot, and improve the service.",
             "Public or third-party sources used to verify directory records, including public organization websites and contact pages.",
@@ -444,7 +444,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           bullets: [
             "Dados de conta, como nome, email, imagem de perfil, idioma e registos de autenticação.",
             "Dados de contribuições, como informação sobre organizações, contactos, fontes, escolhas de localização, notas, pedidos de representação e conteúdos multimédia.",
-            "Dados de participação comunitária, como ideias, respostas, membros e afiliações pessoais. A visibilidade das afiliações é privada por defeito.",
+            "Dados de participação comunitária, como ideias, respostas, membros e afiliações pessoais. As ligações a organizações, incluindo representantes aprovados, são visíveis a qualquer pessoa com sessão iniciada no Kintrae. Quem não tem sessão iniciada vê apenas uma pré-visualização desfocada, sem dados pessoais.",
             "Uma confirmação proporcional de idade para publicação pública. A Kintrae não recolhe documento de identificação para esta verificação por defeito.",
             "Mensagens enviadas à equipa e registos operacionais necessários para segurança, moderação, suporte e melhoria do serviço.",
             "Fontes públicas ou de terceiros usadas para verificar registos do diretório, incluindo sites e páginas de contacto de organizações.",
