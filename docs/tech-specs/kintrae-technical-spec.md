@@ -287,17 +287,20 @@ a future product path explicitly adds umbrella-level ownership.
 Member affiliation rows use `relationship` values of `member`, `supporter`, or
 `interested`. Their `visibility` is either
 `organization_page` or `private`; new rows default to `organization_page`.
-Anonymous public organization pages must not read or show affiliation
-visibility. Authenticated organization pages may read relationship counts from
-rows visible on the organization page, but private rows and raw member lists
-must remain protected from ordinary members. Verified organization owners may
-select affiliation rows for their own concrete space or initiative, including
-private rows, through owner-scoped RLS policies. Admins and curators may select
-all affiliation rows through role-scoped RLS policies. Profile display names
-for connected users require matching profile RLS policies: ordinary
-authenticated users may read profiles attached to `organization_page`
-affiliations, while owners and admins/curators may read profiles attached to
-their privileged affiliation view.
+All authenticated viewers can read the full organization connection list,
+regardless of their own relationship, including legacy `private` rows. The
+organization connection helper validates the request user and approved entry
+before reading identities. Affiliation queries use the request client and RLS,
+paginated without a roster cap. Approved ownership is resolved server-side; a
+narrow service-role profile read supplies only the owner's display name and avatar
+when they have no separate affiliation. Owners are included once and labeled.
+Pending/rejected claims do not appear. No wider directory or claim fields are
+returned. Auth-sensitive responses remain private and uncached.
+
+Anonymous requests skip all connection and owner-identity reads and return an
+empty connection payload. The UI always displays synthetic blurred avatar/name
+placeholders and an accessible localized sign-in link. No actual identities or
+counts are implied by this preview.
 
 `public_position_status`, `public_position_text`,
 `religious_affiliation_status`, and `religious_affiliation_text` are

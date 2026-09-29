@@ -78,9 +78,9 @@ export function MemberAffiliationControl({ affiliation }: MemberAffiliationContr
         </div>
         {optimisticAffiliation ? <span>{t("Connected")}</span> : null}
       </div>
-        <p className={styles.connectionComposerIntro}>
-          {t("Your connection appears on this organization’s member list.")}
-        </p>
+      <p className={styles.connectionComposerIntro}>
+        {t("Your name, photo and connection are visible to anyone signed in to Kintrae.")}
+      </p>
       <details className={styles.connectionComposerDisclosure}>
         <summary>
           <span>{optimisticAffiliation ? t("Edit") : t("Add connection")}</span>
@@ -104,7 +104,6 @@ export function MemberAffiliationControl({ affiliation }: MemberAffiliationContr
               ))}
             </div>
           </fieldset>
-          <p>{t("This connection appears on the organization member list.")}</p>
           <LegalLinks pages={["privacy", "terms", "data-rights"]} />
           <div className={styles.affiliationFormActions}>
             <Button type="submit" variant="primary">

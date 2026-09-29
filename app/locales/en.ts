@@ -1,4 +1,11 @@
 const en = {
+  "Your name, photo and connection are visible to anyone signed in to Kintrae.":
+    "Your name, photo and connection are visible to anyone signed in to Kintrae.",
+  "Sign in to see who is connected here": "Sign in to see who is connected here",
+  "Connection types": "Connection types",
+  "Kintrae member": "Kintrae member",
+  "Visible to signed-in users": "Visible to signed-in users",
+
   About: "About",
   "Contact Kintrae through About": "Contact Kintrae through About",
   "Please review before continuing": "Please review before continuing",

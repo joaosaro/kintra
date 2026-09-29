@@ -1,4 +1,6 @@
 import { projectPublicLocation } from "~/lib/organizations/location-privacy";
+import { getOrganizationOwnerUserId } from "~/lib/ownership/ownership.server";
+import { createSupabaseAdminClient } from "~/lib/supabase.server";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CategoryKey, OrganizationSummary } from "~/lib/organizations/types";
@@ -360,106 +362,120 @@ export async function listMemberAffiliations(
     .sort((first, second) => second.updatedAt.localeCompare(first.updatedAt));
 }
 
-export async function getPublicMemberAffiliationStats(
+// Identity data is returned only after validating the request client's user.
+export async function getOrganizationConnections(
   supabase: SupabaseClient,
   organizationId: string,
-  options: { includePrivate?: boolean; ownerUserId?: string | null } = {},
 ): Promise<PublicMemberAffiliationStats> {
-  const [spacesResult, initiativesResult] = await Promise.all([
-    supabase
-      .from("spaces_member_affiliations")
-      .select("relationship, user_id, visibility")
-      .eq("space_id", organizationId),
-    supabase
-      .from("initiatives_member_affiliations")
-      .select("relationship, user_id, visibility")
-      .eq("initiative_id", organizationId),
-  ]);
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
 
-  if (
-    (spacesResult.error && initiativesResult.error) ||
-    (!spacesResult.data && !initiativesResult.data)
-  ) {
+  if (authError || !user) {
     return { members: [], relationships: [], total: 0 };
   }
 
-  const data = [...(spacesResult.data ?? []), ...(initiativesResult.data ?? [])];
+  const entryType = await getEntryType(supabase, organizationId);
 
-  const rows = data
-    .map((row) => {
-      const relationship = String(row.relationship ?? "");
+  if (!entryType) {
+    return { members: [], relationships: [], total: 0 };
+  }
 
-      if (!isAffiliationRelationship(relationship)) {
-        return null;
+  const rows: Array<{
+    relationship: MemberAffiliationRelationship;
+    userId: string;
+    visibility: MemberAffiliationVisibility;
+  }> = [];
+  const pageSize = 500;
+
+  for (let offset = 0; ; offset += pageSize) {
+    const { data, error } = await supabase
+      .from(tableForEntryType(entryType))
+      .select("relationship, user_id, visibility")
+      .eq(idColumnForEntryType(entryType), organizationId)
+      .order("user_id")
+      .range(offset, offset + pageSize - 1);
+
+    if (error) {
+      throw new Error("Unable to load organization connections.", { cause: error });
+    }
+
+    for (const row of data ?? []) {
+      if (isAffiliationRelationship(row.relationship)) {
+        rows.push({
+          relationship: row.relationship,
+          userId: String(row.user_id),
+          visibility: affiliationVisibilityFromValue(row.visibility),
+        });
       }
+    }
 
-      return {
-        relationship,
-        userId: String(row.user_id ?? ""),
-        visibility: affiliationVisibilityFromValue(row.visibility),
-      };
-    })
-    .filter(
-      (
-        row,
-      ): row is {
-        relationship: MemberAffiliationRelationship;
-        userId: string;
-        visibility: MemberAffiliationVisibility;
-      } => row !== null && row.userId.length > 0,
-    );
-
-  const ownerUserId = options.ownerUserId ?? null;
-  const summary = summarizeAffiliationConnections(rows, ownerUserId);
-  const profileIds = [
-    ...new Set([...rows.map((row) => row.userId), ...(ownerUserId ? [ownerUserId] : [])]),
-  ].slice(0, 12);
-  const profilesById = new Map<string, { avatarUrl: string | null; displayName: string }>();
-
-  if (profileIds.length > 0) {
-    const { data: profiles } = await supabase
-      .from("profiles")
-      .select("id, avatar_url, display_name")
-      .in("id", profileIds);
-
-    for (const profile of profiles ?? []) {
-      const id = String(profile.id ?? "");
-      const avatarUrl = String(profile.avatar_url ?? "").trim() || null;
-      const displayName = String(profile.display_name ?? "").trim();
-
-      if (id && displayName) {
-        profilesById.set(id, { avatarUrl, displayName });
-      }
+    if (!data || data.length < pageSize) {
+      break;
     }
   }
 
-  const members = rows
-    .filter((row) => profilesById.has(row.userId))
-    .slice(0, 8)
-    .map((row) => {
-      const profile = profilesById.get(row.userId);
+  // Ownership is separate from self-declared affiliations. Resolve only the
+  // approved entry's owner, and project only the identity fields needed here.
+  const ownerUserId = await getOrganizationOwnerUserId(organizationId);
+  const summary = summarizeAffiliationConnections(rows, ownerUserId);
+  const profileIds = [...new Set(rows.map((row) => row.userId))];
+  const profilesById = new Map<string, { avatarUrl: string | null; displayName: string }>();
 
-      return {
-        avatarUrl: profile?.avatarUrl ?? null,
-        connectionRole: row.userId === ownerUserId ? ("owner" as const) : undefined,
-        displayName: profile?.displayName ?? "",
-        relationship: row.relationship,
-        userId: row.userId,
-        visibility: row.visibility,
-      };
-    });
+  for (let offset = 0; offset < profileIds.length; offset += pageSize) {
+    const { data: profiles, error } = await supabase
+      .from("profiles")
+      .select("id, avatar_url, display_name")
+      .in("id", profileIds.slice(offset, offset + pageSize));
 
-  if (
-    ownerUserId &&
-    profilesById.has(ownerUserId) &&
-    !members.some((row) => row.userId === ownerUserId)
-  ) {
-    const profile = profilesById.get(ownerUserId);
+    if (error) {
+      throw new Error("Unable to load connected profiles.", { cause: error });
+    }
 
+    for (const profile of profiles ?? []) {
+      profilesById.set(String(profile.id), {
+        avatarUrl: String(profile.avatar_url ?? "").trim() || null,
+        displayName: String(profile.display_name ?? "").trim(),
+      });
+    }
+  }
+
+  if (ownerUserId) {
+    // RLS for affiliation profiles does not cover owners without an affiliation.
+    // This narrow server-only read follows the auth and approved-entry checks.
+    const { data: owner, error } = await createSupabaseAdminClient()
+      .from("profiles")
+      .select("avatar_url, display_name")
+      .eq("id", ownerUserId)
+      .maybeSingle();
+
+    if (error) {
+      throw new Error("Unable to load organization owner.", { cause: error });
+    }
+
+    if (owner) {
+      profilesById.set(ownerUserId, {
+        avatarUrl: String(owner.avatar_url ?? "").trim() || null,
+        displayName: String(owner.display_name ?? "").trim(),
+      });
+    }
+  }
+
+  const members: PublicMemberAffiliationStats["members"] = rows.map((row) => ({
+    avatarUrl: profilesById.get(row.userId)?.avatarUrl ?? null,
+    connectionRole: row.userId === ownerUserId ? "owner" : undefined,
+    displayName: profilesById.get(row.userId)?.displayName ?? "",
+    relationship: row.relationship,
+    userId: row.userId,
+    visibility: row.visibility,
+  }));
+
+  if (ownerUserId && !members.some((row) => row.userId === ownerUserId)) {
     members.unshift({
-      avatarUrl: profile?.avatarUrl ?? null,
+      avatarUrl: profilesById.get(ownerUserId)?.avatarUrl ?? null,
       connectionRole: "owner",
-      displayName: profile?.displayName ?? "",
+      displayName: profilesById.get(ownerUserId)?.displayName ?? "",
       relationship: "member",
       userId: ownerUserId,
       visibility: "organization_page",
@@ -467,7 +483,7 @@ export async function getPublicMemberAffiliationStats(
   }
 
   return {
-    members: members.slice(0, 8),
+    members,
     relationships: [...summary.relationships.entries()]
       .map(([relationship, count]) => ({ count, relationship }))
       .sort((first, second) => second.count - first.count),
