@@ -2,7 +2,6 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { Icon } from "~/components/icons";
-import { Button } from "~/components/ui/button";
 import { CategoryMark } from "~/components/ui/category-mark";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { getCategory } from "~/lib/organizations/fixtures";
@@ -12,11 +11,7 @@ import { UmbrellaSpacesPanel } from "./umbrella-spaces-panel";
 
 import type { ProfileHeroProps } from "./organization-profile.types";
 
-export function ProfileHero({
-  areaLabel,
-  isUmbrella,
-  organization,
-}: ProfileHeroProps) {
+export function ProfileHero({ areaLabel, isUmbrella, organization }: ProfileHeroProps) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   const category = getCategory(organization.primaryCategory);
@@ -42,23 +37,7 @@ export function ProfileHero({
           </div>
         )}
         <div>
-          <div className={styles.titleRow}>
-            <h1 className={styles.title}>{organization.name}</h1>
-            {organization.hasVerifiedOwner ? (
-              <Button aria-label={t("Verified owner")} type="button" variant="quiet">
-                <span aria-hidden="true">✓</span>
-                {t("Owner")}
-              </Button>
-            ) : isUmbrella ? (
-              <Button
-                aria-label={t("Umbrella profile managed by Kintrae")}
-                type="button"
-                variant="quiet"
-              >
-                <span>{t("Kintrae managed")}</span>
-              </Button>
-            ) : null}
-          </div>
+          <h1 className={styles.title}>{organization.name}</h1>
           <p className={styles.meta}>
             <Icon name={isInitiative ? "world" : "map-pin"} />
             {areaLabel}
