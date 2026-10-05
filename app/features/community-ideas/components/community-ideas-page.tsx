@@ -167,11 +167,11 @@ export function CommunityIdeasPage({
                 role="group"
               >
                 <IconButton
-                  aria-label={t("Popular nearby")}
+                  aria-label={t("Most popular")}
                   aria-pressed={sort === "nearby"}
                   onClick={() => setSort("nearby")}
                   size="sm"
-                  title={t("Popular nearby")}
+                  title={t("Most popular")}
                   variant={sort === "nearby" ? "primary" : "secondary"}
                 >
                   <Icon name="map-pin" />

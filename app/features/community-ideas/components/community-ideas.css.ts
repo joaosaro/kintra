@@ -178,7 +178,24 @@ export const ideaList = style({
   },
 });
 export const ideaMapPaneWrap = style({ minWidth: 0, minHeight: 0 });
+
 export const mapPane = style({ position: "relative", width: "100%", height: "100%" });
+
+export const mapDisclaimer = style({
+  position: "absolute",
+  top: 8,
+  left: "50%",
+  transform: "translateX(-50%)",
+  zIndex: 10,
+  padding: "3px 10px",
+  borderRadius: vars.radius.round,
+  background: "rgba(255,255,255,0.88)",
+  fontSize: 11,
+  color: vars.color.muted,
+  pointerEvents: "none",
+  whiteSpace: "nowrap",
+});
+
 export const ideaMapSelection = style({
   position: "absolute",
   right: 18,

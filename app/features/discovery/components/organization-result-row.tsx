@@ -128,10 +128,10 @@ export function OrganizationResultRow({
             </p>
           ) : null}
         </div>
-        <p className={rowStyles.description}>{organization.description}</p>
-        <p className={rowStyles.activitySignal}>
-          <span aria-hidden="true" />
-          {t("Reviewed profile")}
+        {organization.description && organization.description !== "-" ? (
+          <p className={rowStyles.description}>{organization.description}</p>
+        ) : null}
+        <p className={rowStyles.categoryLine}>
           <span className={rowStyles.category} style={{ color: color.text }}>
             {organization.categories.join(" / ")}
           </span>

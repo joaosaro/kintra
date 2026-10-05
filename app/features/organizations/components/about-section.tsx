@@ -23,7 +23,9 @@ export function AboutSection({
       <div className={styles.sectionHeader}>
         <h2 className={styles.heading}>{t("About")}</h2>
       </div>
-      <p className={styles.body}>{organization.description} </p>
+      {organization.description && organization.description !== "-" ? (
+        <p className={styles.body}>{organization.description}</p>
+      ) : null}
       <div className={styles.tags}>
         {organization.tags.map((tag) => (
           <span key={tag}>{tag}</span>
@@ -53,7 +55,11 @@ export function AboutSection({
             </Info>
           ) : null}
           <Info icon="world" title={t("Website")}>
-            <a href={organization.websiteUrl}>{organization.websiteUrl.replace("https://", "")}</a>
+            <a
+              href={organization.websiteUrl}
+            >
+              {organization.websiteUrl.replace("https://", "")}
+            </a>
           </Info>
           <Info icon="mail" title={t("Email")}>
             {organization.email}
