@@ -30,7 +30,8 @@ const compatibleSummaryFields = `
   religious_affiliation_status,
   location_visibility,
   latitude,
-  longitude
+  longitude,
+  logo_object_path
 `;
 
 const summaryFields = `
@@ -410,7 +411,8 @@ async function attachUmbrellaRows(supabase: SupabaseClient, rows: DatabaseRow[])
         categories,
         description,
         is_umbrella,
-        umbrella_aliases
+        umbrella_aliases,
+        logo_object_path
       `,
     )
     .in("id", umbrellaIds)
