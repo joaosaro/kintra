@@ -5,6 +5,9 @@
 -- generate time-limited signed URLs (createSignedUrls). It is not user data.
 -- The other excluded fields (logo_original_name, logo_mime_type,
 -- logo_byte_size, source_url) stay out of the anonymous projection.
+--
+-- Builds on the September 28 restore_public_ownership_status migration which
+-- added has_verified_owner; that column is preserved here.
 
 create or replace view public.public_directory_entries
 with (security_barrier = true)
@@ -58,6 +61,7 @@ select
   umbrella_sort_order,
   umbrella_aliases,
   updated_at,
+  owner_user_id is not null as has_verified_owner,
   logo_object_path
 from public.spaces
 where status = 'approved'
@@ -111,6 +115,7 @@ select
   umbrella_sort_order,
   umbrella_aliases,
   updated_at,
+  owner_user_id is not null as has_verified_owner,
   logo_object_path
 from public.initiatives
 where status = 'approved'
@@ -164,12 +169,10 @@ select
   0 as umbrella_sort_order,
   umbrella_aliases,
   updated_at,
+  false as has_verified_owner,
   logo_object_path
 from public.umbrella_organizations
 where status = 'approved';
-
-revoke all on table public.public_directory_entries from public, anon, authenticated;
-grant select on table public.public_directory_entries to anon, authenticated;
 
 comment on view public.public_directory_entries is
   'Approved public directory projection. Hidden locations are projected in SQL; source fields and private upload metadata (original name, MIME type, byte size) are omitted from anonymous REST. logo_object_path is included for server-side signed URL generation.';
