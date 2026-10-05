@@ -68,16 +68,25 @@ export function DiscoveryFiltersBar({
               : t("Search by name, interest, activity, or place")
           }
           value={query}
-          onChange={(event) => filterActions.setQuery(event.target.value)}
+          onChange={(event) => {
+            filterActions.setQuery(event.target.value);
+          }}
         />
       </form>
       <div className={styles.filters}>
         <LocationFilterChip
           locationFilter={locationFilter}
           allOrganizations={allOrganizations}
-          onLocationChange={filterActions.setLocationFilter}
+          onLocationChange={(value) => {
+            filterActions.setLocationFilter(value);
+          }}
         />
-        <CategoryFilterChip category={category} onCategoryChange={filterActions.setCategory} />
+        <CategoryFilterChip
+          category={category}
+          onCategoryChange={(value) => {
+            filterActions.setCategory(value);
+          }}
+        />
         <MoreFiltersChip
           organizationLegalForm={organizationLegalForm}
           onOrganizationLegalFormChange={filterActions.setOrganizationLegalForm}

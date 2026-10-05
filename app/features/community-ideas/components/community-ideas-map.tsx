@@ -69,6 +69,7 @@ export function CommunityIdeasMap({ ideas, onSelect, selectedSlug, shouldMountMa
 
   return (
     <div className={styles.mapPane}>
+      <p className={styles.mapDisclaimer}>{t("Idea locations are approximate")}</p>
       <DiscoveryMap
         autoFitBounds
         compact
