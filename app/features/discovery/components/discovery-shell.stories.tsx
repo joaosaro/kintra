@@ -2,14 +2,13 @@ import "~/lib/i18n";
 
 import { createMemoryRouter, RouterProvider } from "react-router";
 
+import { vars } from "~/styles/theme.css";
+
 import { DiscoveryShell } from "./discovery-shell";
-import {
-  mockDiscoveryPayload,
-  mockFilters,
-  mockOrganizations,
-} from "../fixtures/mock-organizations";
+import { mockDiscoveryPayload, mockFilters, mockOrganizations } from "../fixtures/mock-organizations";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { CSSProperties } from "react";
 import type { DiscoveryPayload } from "~/lib/discovery/types";
 
 function shellRouter(
@@ -25,12 +24,7 @@ function shellRouter(
       {
         id: "root",
         path: "/:locale?",
-        loader: () => ({
-          pendingOwnershipClaimCount: null,
-          pendingReviewCount: null,
-          pendingTeamJoinRequestCount: null,
-          user: null,
-        }),
+        loader: () => ({ pendingOwnershipClaimCount: null, pendingReviewCount: null, user: null }),
         element: (
           <DiscoveryShell
             discovery={discovery}
@@ -119,4 +113,54 @@ export const InitiativeMode: Story = {
 
     return <RouterProvider router={shellRouter(initiativePayload)} />;
   },
+};
+
+/**
+ * Sober Cobalt skin — a muted navy + restrained steel-blue, desaturated
+ * throughout. Applied by overriding the design-system CSS custom properties ON
+ * THIS STORY ONLY (theme.css.ts is untouched). This previews how the real
+ * layout would look under the palette before committing to it.
+ */
+const soberCobalt = {
+  ink: "#1C2A42",
+  muted: "#6B7589",
+  paper: "#F3F5F8",
+  white: "#FBFCFD",
+  soft: "#E8ECF2",
+  line: "rgba(28,42,66,0.12)",
+  lineStrong: "rgba(28,42,66,0.18)",
+  accent: "#3C5E92",
+  accentStrong: "#2C476E",
+  accentSoft: "#E6EBF3",
+  overlap: "#17233A",
+};
+
+// "var(--x)" -> "--x", so we can set the real token values inline for the subtree.
+const cssVarName = (ref: string) => ref.slice(4, -1);
+
+const cobaltSkin: Record<string, string> = {
+  [cssVarName(vars.color.ink)]: soberCobalt.ink,
+  [cssVarName(vars.color.muted)]: soberCobalt.muted,
+  [cssVarName(vars.color.paper)]: soberCobalt.paper,
+  [cssVarName(vars.color.white)]: soberCobalt.white,
+  [cssVarName(vars.color.soft)]: soberCobalt.soft,
+  [cssVarName(vars.color.line)]: soberCobalt.line,
+  [cssVarName(vars.color.lineStrong)]: soberCobalt.lineStrong,
+  [cssVarName(vars.color.accent)]: soberCobalt.accent,
+  [cssVarName(vars.color.accentStrong)]: soberCobalt.accentStrong,
+  [cssVarName(vars.color.accentSoft)]: soberCobalt.accentSoft,
+  [cssVarName(vars.color.overlap)]: soberCobalt.overlap,
+  background: soberCobalt.paper,
+  minHeight: "100vh",
+};
+
+export const CobaltSober: Story = {
+  parameters: {
+    backgrounds: { default: "cobalt", values: [{ name: "cobalt", value: soberCobalt.paper }] },
+  },
+  render: () => (
+    <div style={cobaltSkin as CSSProperties}>
+      <RouterProvider router={shellRouter(mockDiscoveryPayload)} />
+    </div>
+  ),
 };
