@@ -322,23 +322,28 @@ async function fetchLogoObjectPaths(
 ): Promise<Map<string, string>> {
   if (ids.length === 0) return new Map();
 
-  const [spacesResult, initiativesResult, umbrellaResult] = await Promise.all([
-    admin.from("spaces").select("id, logo_object_path").in("id", ids),
-    admin.from("initiatives").select("id, logo_object_path").in("id", ids),
-    admin.from("umbrella_organizations").select("id, logo_object_path").in("id", ids),
-  ]);
+  try {
+    const [spacesResult, initiativesResult, umbrellaResult] = await Promise.all([
+      admin.from("spaces").select("id, logo_object_path").in("id", ids),
+      admin.from("initiatives").select("id, logo_object_path").in("id", ids),
+      admin.from("umbrella_organizations").select("id, logo_object_path").in("id", ids),
+    ]);
 
-  const map = new Map<string, string>();
-  for (const row of [
-    ...(spacesResult.data ?? []),
-    ...(initiativesResult.data ?? []),
-    ...(umbrellaResult.data ?? []),
-  ] as DatabaseRow[]) {
-    if (row.logo_object_path) {
-      map.set(String(row.id), String(row.logo_object_path));
+    const map = new Map<string, string>();
+    for (const row of [
+      ...(spacesResult.data ?? []),
+      ...(initiativesResult.data ?? []),
+      ...(umbrellaResult.data ?? []),
+    ] as DatabaseRow[]) {
+      if (row.logo_object_path) {
+        map.set(String(row.id), String(row.logo_object_path));
+      }
     }
+    return map;
+  } catch (error) {
+    // If admin client fails (missing service role key), return empty map and continue without logos
+    return new Map();
   }
-  return map;
 }
 
 async function signSummaryLogos(
