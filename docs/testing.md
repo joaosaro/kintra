@@ -1,0 +1,173 @@
+# Testing and Security Guidelines
+
+## Environment Variables
+
+### Local Development Setup
+
+Copy `.env.example` to `.env` and fill in Supabase credentials:
+
+```bash
+cp .env.example .env
+```
+
+For local-only overrides that should not be committed, create `.env.local`:
+
+```bash
+# .env.local — ignored by git, never committed
+VITE_SUPABASE_URL=https://your-local-project.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=your_local_publishable_key
+```
+
+Files are loaded in this order (later overrides earlier):
+1. `.env` — shared template (committed to git, use placeholder values only)
+2. `.env.local` — local overrides (git-ignored, your real development keys)
+
+### Environment Variable Types
+
+**Public/Browser Variables** (`VITE_*` prefix)
+- Safe to include in browser bundles
+- Supabase publishable key
+- Used by E2E tests and browser auth
+- Example: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`
+
+**Server-Only Variables** (no `VITE_*` prefix)
+- Never included in browser code
+- Supabase service role key
+- API keys (Resend, etc.)
+- Rate limit secrets
+- Example: `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `ANONYMOUS_FORM_RATE_LIMIT_SECRET`
+
+**Never commit real secrets to git.** Use `.env.local` for development credentials and GitHub Actions secrets for CI/CD.
+
+## E2E Testing (Playwright)
+
+### Setup
+
+Install Playwright's browser binary once:
+
+```bash
+npx playwright install chromium
+```
+
+### Running Tests
+
+With auto-started dev server (requires Supabase env vars):
+
+```bash
+npm run e2e
+```
+
+Against an already-running app:
+
+```bash
+PLAYWRIGHT_BASE_URL=http://127.0.0.1:5173 npm run e2e
+```
+
+### Test Database and Data
+
+E2E tests use the configured Supabase instance (no local Docker setup or seeding).
+
+**Key constraints:**
+- Tests must not mutate database records
+- Tests must not create Supabase Auth users
+- Tests must not send emails or external notifications
+- Tests skip if `VITE_SUPABASE_URL` or `VITE_SUPABASE_PUBLISHABLE_KEY` are missing
+
+**Why:** This keeps the E2E suite lightweight, fast, and safe to run against production-like instances without risking data corruption.
+
+### Service Role Key Usage
+
+The Supabase service role key (`SUPABASE_SERVICE_ROLE_KEY`) is:
+- **Used by:** Server-side code only (never in E2E tests or browser code)
+- **Purpose:** Administrative operations like deleting Supabase Auth users
+- **Policy:** Only use in server routes/actions with appropriate authorization gates
+- **Never:** Expose to client-side code or E2E tests
+
+E2E tests use only the **public publishable key**, which is protected by Supabase Row Level Security (RLS) policies. This ensures tests can verify the app's public data access without admin privileges.
+
+### Test Isolation
+
+Since E2E tests read from a shared Supabase instance:
+- Tests are designed to be **idempotent** (safe to run multiple times)
+- Tests **skip** if required data is unavailable (e.g., no approved organizations)
+- Tests **assert on public data only** (no moderation-specific or private fields)
+- Tests **verify boundaries** (e.g., that private data is properly hidden from anonymous requests)
+
+See `docs/tech-specs/kintrae-testing-strategy.md` for the full testing policy.
+
+## Unit Testing
+
+Unit tests cover pure functions with no side effects:
+
+```bash
+npm test
+```
+
+### Eligible Functions
+
+- Explicit inputs and outputs
+- No React, hooks, or rendering
+- No browser/DOM APIs
+- No routes, loaders, or actions
+- No database or network access
+- No framework or application mocking
+
+### Ineligible for Testing
+
+- Components or UI behavior
+- Hooks
+- Routes, loaders, or actions
+- Server handlers or database behavior
+- Snapshots or presentation details
+
+See `tests/**/*.test.ts` for examples.
+
+## Key Rotation
+
+Rotate Supabase keys periodically in the Supabase dashboard:
+
+1. **Publishable Key**: Rotate if compromised; non-critical to rotate frequently
+2. **Service Role Key**: Rotate after any suspected exposure; critical for admin access
+3. **Resend API Key**: Rotate if exposed; required only for team email notifications
+4. **Rate Limit Secret**: Rotate if exposed; protect like a signing key
+
+After rotation:
+1. Update `.env.local` for local development
+2. Update GitHub Actions secrets for CI/CD
+3. Restart any running dev servers
+4. Re-run tests to verify new credentials work
+
+## Optional: Separate Test Database
+
+For projects with many E2E tests or sensitive data, use a separate Supabase project for testing:
+
+1. Create a new Supabase project (e.g., `yourproject-test`)
+2. Copy production schema and seed minimal test data
+3. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` to the test project
+4. E2E tests now run in isolation without risk to production data
+
+This is optional for lightweight test suites but recommended for large projects with strict data governance.
+
+## CI/CD Testing
+
+The GitHub Actions workflow (`.github/workflows/e2e-optional.yml`) runs E2E tests when:
+- PR touches app code, tests, or configuration
+- Supabase credentials are configured in repository secrets
+- Tests are marked as "optional" and do not block merging
+
+To enable E2E in CI:
+1. Add `VITE_SUPABASE_URL` to GitHub repository secrets
+2. Add `VITE_SUPABASE_PUBLISHABLE_KEY` to GitHub repository secrets
+3. Add `SUPABASE_SERVICE_ROLE_KEY` to GitHub repository secrets (for future admin operations)
+
+Secrets are never logged and test reports are uploaded as artifacts for manual review.
+
+## Best Practices Summary
+
+1. **Secrets:** Never commit real API keys or credentials to git
+2. **Local Overrides:** Use `.env.local` for development-only settings
+3. **E2E Tests:** Keep lightweight; no database mutations; read-only public data
+4. **Service Role Key:** Server-side admin operations only; never in E2E tests
+5. **Key Rotation:** Rotate periodically, especially after any exposure
+6. **Test Database:** Optional but recommended for data-intensive projects
+7. **Isolation:** Run tests against a test project when possible to avoid data corruption

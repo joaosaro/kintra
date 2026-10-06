@@ -3,8 +3,16 @@ import { resolve } from "node:path";
 
 import { defineConfig, devices } from "@playwright/test";
 
-function loadDotEnvFile() {
-  const path = resolve(process.cwd(), ".env");
+// Load environment variables from .env and .env.local files.
+// This enables E2E tests to use Supabase credentials without requiring them
+// to be manually exported. Variables are loaded in order (later overrides earlier),
+// so .env.local can override .env values for local development.
+//
+// Security: Only public variables (VITE_*) and publishable keys are used in E2E tests.
+// The service role key is never used or exposed by E2E tests; it remains server-only.
+// See docs/testing.md for environment variable security guidelines.
+function loadDotEnvFile(filename: string) {
+  const path = resolve(process.cwd(), filename);
 
   if (!existsSync(path)) {
     return;
@@ -21,7 +29,9 @@ function loadDotEnvFile() {
   }
 }
 
-loadDotEnvFile();
+// Load .env first, then .env.local (which can override .env values).
+loadDotEnvFile(".env");
+loadDotEnvFile(".env.local");
 
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:5173";
 const hasSupabaseEnvironment =
