@@ -30,8 +30,7 @@ const compatibleSummaryFields = `
   religious_affiliation_status,
   location_visibility,
   latitude,
-  longitude,
-  logo_object_path
+  longitude
 `;
 
 const summaryFields = `
@@ -182,7 +181,6 @@ function isMissingOrganizationColumns(error: unknown) {
     message.includes("organization_legal_form") ||
     message.includes("entrance_criteria") ||
     message.includes("location_visibility") ||
-    message.includes("logo_object_path") ||
     message.includes("public_position_status") ||
     message.includes("religious_affiliation_status") ||
     message.includes("religious_affiliation_text") ||
@@ -318,49 +316,65 @@ export function mapOrganizationDetail(
   };
 }
 
+async function fetchLogoObjectPaths(
+  admin: SupabaseClient,
+  ids: string[],
+): Promise<Map<string, string>> {
+  if (ids.length === 0) return new Map();
+
+  try {
+    const [spacesResult, initiativesResult, umbrellaResult] = await Promise.all([
+      admin.from("spaces").select("id, logo_object_path").in("id", ids),
+      admin.from("initiatives").select("id, logo_object_path").in("id", ids),
+      admin.from("umbrella_organizations").select("id, logo_object_path").in("id", ids),
+    ]);
+
+    const map = new Map<string, string>();
+    for (const row of [
+      ...(spacesResult.data ?? []),
+      ...(initiativesResult.data ?? []),
+      ...(umbrellaResult.data ?? []),
+    ] as DatabaseRow[]) {
+      if (row.logo_object_path) {
+        map.set(String(row.id), String(row.logo_object_path));
+      }
+    }
+    return map;
+  } catch (error) {
+    // If admin client fails (missing service role key), return empty map and continue without logos
+    return new Map();
+  }
+}
+
 async function signSummaryLogos(
   supabase: SupabaseClient,
-  rows: DatabaseRow[],
   organizations: OrganizationSummary[],
+  logoPaths: Map<string, string>,
 ) {
-  const logoRows = rows
-    .flatMap((row, index) => {
-      const umbrellaRow =
-        typeof row.umbrella === "object" && row.umbrella !== null
-          ? Array.isArray(row.umbrella)
-            ? row.umbrella[0]
-            : row.umbrella
-          : null;
+  const logoEntries = organizations
+    .flatMap((org, index) => {
+      const entries: Array<{
+        index: number;
+        kind: "organization" | "umbrella";
+        objectPath: string;
+      }> = [];
+      const orgPath = logoPaths.get(org.id);
+      if (orgPath) entries.push({ index, kind: "organization", objectPath: orgPath });
+      if (org.umbrella) {
+        const umbrellaPath = logoPaths.get(org.umbrella.id);
+        if (umbrellaPath) entries.push({ index, kind: "umbrella", objectPath: umbrellaPath });
+      }
+      return entries;
+    });
 
-      return [
-        {
-          index,
-          kind: "organization" as const,
-          objectPath: row.logo_object_path ? String(row.logo_object_path) : null,
-        },
-        {
-          index,
-          kind: "umbrella" as const,
-          objectPath:
-            umbrellaRow && (umbrellaRow as DatabaseRow).logo_object_path
-              ? String((umbrellaRow as DatabaseRow).logo_object_path)
-              : null,
-        },
-      ];
-    })
-    .filter(
-      (entry): entry is { index: number; kind: "organization" | "umbrella"; objectPath: string } =>
-        entry.objectPath !== null,
-    );
-
-  if (logoRows.length === 0) {
+  if (logoEntries.length === 0) {
     return organizations;
   }
 
   const { data: signed, error: signedError } = await supabase.storage
     .from("submission-photos")
     .createSignedUrls(
-      logoRows.map((entry) => entry.objectPath),
+      logoEntries.map((entry) => entry.objectPath),
       60 * 15,
     );
 
@@ -368,14 +382,13 @@ async function signSummaryLogos(
     return organizations;
   }
 
-  for (const [signedIndex, entry] of logoRows.entries()) {
+  for (const [signedIndex, entry] of logoEntries.entries()) {
     if (entry.kind === "organization") {
       organizations[entry.index].logoUrl = signed[signedIndex]?.signedUrl ?? null;
       continue;
     }
 
     const umbrella = organizations[entry.index].umbrella;
-
     if (umbrella) {
       umbrella.logoUrl = signed[signedIndex]?.signedUrl ?? null;
     }
@@ -411,8 +424,7 @@ async function attachUmbrellaRows(supabase: SupabaseClient, rows: DatabaseRow[])
         categories,
         description,
         is_umbrella,
-        umbrella_aliases,
-        logo_object_path
+        umbrella_aliases
       `,
     )
     .in("id", umbrellaIds)
@@ -448,6 +460,7 @@ async function attachUmbrellaRows(supabase: SupabaseClient, rows: DatabaseRow[])
 export async function listOrganizations(
   supabase: SupabaseClient,
   filters: OrganizationFilters = {},
+  admin?: SupabaseClient,
 ): Promise<OrganizationSummary[]> {
   let query = supabase
     .from(publicDirectoryEntriesTable)
@@ -592,7 +605,16 @@ export async function listOrganizations(
   const rows = data ?? [];
   const organizations = rows.map(mapSummary);
 
-  return signSummaryLogos(supabase, rows, organizations);
+  if (!admin) return organizations;
+
+  const allIds = [
+    ...new Set([
+      ...organizations.map((o) => o.id),
+      ...organizations.flatMap((o) => (o.umbrella ? [o.umbrella.id] : [])),
+    ]),
+  ];
+  const logoPaths = await fetchLogoObjectPaths(admin, allIds);
+  return signSummaryLogos(supabase, organizations, logoPaths);
 }
 
 async function getOrganizationHeroImageUrls(supabase: SupabaseClient, organizationId: string) {
@@ -640,6 +662,7 @@ async function getOrganizationHeroImageUrls(supabase: SupabaseClient, organizati
 export async function getOrganizationBySlug(
   supabase: SupabaseClient,
   slug: string,
+  admin?: SupabaseClient,
 ): Promise<OrganizationDetail | null> {
   let data: DatabaseRow | null = null;
   let error: { message: string } | null = null;
@@ -686,19 +709,23 @@ export async function getOrganizationBySlug(
   }
 
   const row = data;
-  const objectPath = row.logo_object_path ? String(row.logo_object_path) : null;
   const organizationId = String(row.id);
-  const [heroImageUrls, logoUrl] = await Promise.all([
+  const [heroImageUrls, logoPaths] = await Promise.all([
     getOrganizationHeroImageUrls(supabase, organizationId),
-    objectPath
-      ? supabase.storage
-          .from("submission-photos")
-          .createSignedUrl(objectPath, 60 * 15)
-          .then(({ data: signed, error: signedError }) =>
-            signedError || !signed?.signedUrl ? null : signed.signedUrl,
-          )
-      : Promise.resolve(null),
+    admin
+      ? fetchLogoObjectPaths(admin, [organizationId])
+      : Promise.resolve(new Map<string, string>()),
   ]);
+
+  const objectPath = logoPaths.get(organizationId) ?? null;
+  const logoUrl = objectPath
+    ? await supabase.storage
+        .from("submission-photos")
+        .createSignedUrl(objectPath, 60 * 15)
+        .then(({ data: signed, error: signedError }) =>
+          signedError || !signed?.signedUrl ? null : signed.signedUrl,
+        )
+    : null;
 
   const organization = mapOrganizationDetail(row, {
     heroImageUrl: heroImageUrls[0] ?? null,
@@ -723,7 +750,15 @@ export async function getOrganizationBySlug(
   }
 
   const childRows = (childData ?? []) as DatabaseRow[];
-  organization.childSpaces = await signSummaryLogos(supabase, childRows, childRows.map(mapSummary));
+  const childOrgs = childRows.map(mapSummary);
+
+  if (admin && childOrgs.length > 0) {
+    const childIds = childOrgs.map((o) => o.id);
+    const childLogoPaths = await fetchLogoObjectPaths(admin, childIds);
+    organization.childSpaces = await signSummaryLogos(supabase, childOrgs, childLogoPaths);
+  } else {
+    organization.childSpaces = childOrgs;
+  }
 
   return organization;
 }

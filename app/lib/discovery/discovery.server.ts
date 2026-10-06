@@ -126,8 +126,9 @@ function organizationMatchesFilters(organization: OrganizationSummary, filters: 
 export async function loadDiscovery(
   supabase: SupabaseClient,
   filters: DiscoveryFilters,
+  admin?: SupabaseClient,
 ): Promise<DiscoveryPayload> {
-  const organizations = await listOrganizations(supabase);
+  const organizations = await listOrganizations(supabase, {}, admin);
   const filteredOrganizations = organizations.filter((organization) =>
     organizationMatchesFilters(organization, filters),
   );

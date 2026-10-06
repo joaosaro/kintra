@@ -5,7 +5,7 @@ import { loadDiscovery } from "~/lib/discovery/discovery.server";
 import { defaultLocationFilter } from "~/lib/discovery/location-filtering";
 import { normalizeLocale, translate } from "~/lib/i18n";
 import { listSavedOrganizationSlugs } from "~/lib/saved/saved.server";
-import { createSupabaseServerClient } from "~/lib/supabase.server";
+import { createSupabaseAdminClient, createSupabaseServerClient } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/organizations";
 import type { DiscoveryFilters } from "~/lib/discovery/types";
@@ -44,7 +44,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
       data: { user },
     },
     discovery,
-  ] = await Promise.all([supabase.auth.getUser(), loadDiscovery(supabase, defaultDiscoveryFilters)]);
+  ] = await Promise.all([supabase.auth.getUser(), loadDiscovery(supabase, defaultDiscoveryFilters, createSupabaseAdminClient())]);
   const savedSlugs = user ? await listSavedOrganizationSlugs(supabase, user.id) : [];
 
   return data(

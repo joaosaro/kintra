@@ -1,5 +1,13 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 
+// E2E Security: This test suite uses only the Supabase publishable key (VITE_SUPABASE_PUBLISHABLE_KEY),
+// which is safe for browser/client use and protected by Row Level Security (RLS) policies.
+// The service role key (SUPABASE_SERVICE_ROLE_KEY) is never used in E2E tests because:
+// 1. Tests must not mutate database records
+// 2. Tests must not use admin privileges
+// 3. The publishable key is sufficient to verify public data access boundaries
+//
+// See docs/testing.md for security guidelines and the testing policy.
 const hasSupabaseEnvironment =
   !!process.env.VITE_SUPABASE_URL && !!process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const publicSmokeTest = hasSupabaseEnvironment ? test : test.skip;

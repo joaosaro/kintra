@@ -13,7 +13,7 @@ import {
   umbrellaStructureFilters,
 } from "~/lib/organizations/types";
 import { listSavedOrganizationSlugs } from "~/lib/saved/saved.server";
-import { createSupabaseServerClient } from "~/lib/supabase.server";
+import { createSupabaseAdminClient, createSupabaseServerClient } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/home";
 import type { DiscoveryFilters } from "~/lib/discovery/types";
@@ -154,7 +154,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
       data: { user },
     },
     discovery,
-  ] = await Promise.all([supabase.auth.getUser(), loadDiscovery(supabase, filters)]);
+  ] = await Promise.all([supabase.auth.getUser(), loadDiscovery(supabase, filters, createSupabaseAdminClient())]);
   const savedSlugs = user ? await listSavedOrganizationSlugs(supabase, user.id) : [];
 
   return data(

@@ -11,7 +11,7 @@ import { getOrganizationBySlug } from "~/lib/organizations/organizations";
 import { handleOrganizationProfileAction } from "~/lib/organizations/profile-actions.server";
 import { isOrganizationOwner } from "~/lib/ownership/ownership.server";
 import { isOrganizationSaved } from "~/lib/saved/saved.server";
-import { createSupabaseServerClient } from "~/lib/supabase.server";
+import { createSupabaseAdminClient, createSupabaseServerClient } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/organizations.$slug";
 
@@ -19,7 +19,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
   const { headers, supabase } = createSupabaseServerClient(request);
   const [organization, curatorAccess] = await Promise.all([
-    getOrganizationBySlug(supabase, params.slug),
+    getOrganizationBySlug(supabase, params.slug, createSupabaseAdminClient()),
     isCurator(supabase),
   ]);
 

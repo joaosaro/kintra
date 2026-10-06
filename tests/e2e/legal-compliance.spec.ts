@@ -1,5 +1,11 @@
 import { expect, test, type APIRequestContext } from "@playwright/test";
 
+// E2E Security: This test suite uses only the Supabase publishable key (VITE_SUPABASE_PUBLISHABLE_KEY)
+// to verify that privacy and compliance rules are correctly enforced at the data access layer.
+// The service role key (SUPABASE_SERVICE_ROLE_KEY) is never used in E2E tests.
+// Tests verify that data access control works without requiring admin privileges.
+//
+// See docs/testing.md for security guidelines and the testing policy.
 const hasSupabaseEnvironment =
   !!process.env.VITE_SUPABASE_URL && !!process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const legalComplianceTest = hasSupabaseEnvironment ? test : test.skip;
