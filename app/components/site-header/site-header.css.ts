@@ -14,7 +14,7 @@ export const header = style({
   gap: 32,
   padding: "0 36px",
   borderBottom: `1px solid ${vars.color.line}`,
-  background: "rgba(255,253,250,.94)",
+  background: `color-mix(in srgb, ${vars.color.paper} 92%, transparent)`,
   backdropFilter: "blur(18px)",
   "@media": {
     "screen and (max-width: 900px)": {

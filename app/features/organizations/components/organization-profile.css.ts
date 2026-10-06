@@ -65,7 +65,7 @@ export const actionsMenuTrigger = style({
       borderColor: vars.color.ink,
     },
     "&:focus-visible": {
-      outline: `2px solid ${vars.color.positive}`,
+      outline: `2px solid ${vars.color.accent}`,
       outlineOffset: 2,
     },
   },
@@ -167,7 +167,7 @@ globalStyle(`${logoFallback} > span`, {
 
 export const category = style({
   margin: "0 0 10px",
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontWeight: 750,
 });
 
@@ -227,9 +227,9 @@ export const categoryList = style({
 
 globalStyle(`${categoryList} span`, {
   padding: "7px 11px",
-  border: "1px solid rgba(62,124,56,.22)",
+  border: `1px solid color-mix(in srgb, ${vars.color.accent} 22%, transparent)`,
   borderRadius: 999,
-  color: "#4d7a45",
+  color: vars.color.accentStrong,
 });
 
 export const childSpacesPanel = style({
@@ -405,8 +405,8 @@ globalStyle(`${affiliationControl} summary::-webkit-details-marker`, {
 });
 
 export const affiliationActive = style({
-  background: `${vars.color.positive} !important`,
-  borderColor: `${vars.color.positive} !important`,
+  background: `${vars.color.accent} !important`,
+  borderColor: `${vars.color.accent} !important`,
   color: "white",
 });
 
@@ -496,9 +496,9 @@ globalStyle(`${affiliationChoiceGrid} input`, {
 });
 
 globalStyle(`${affiliationChoiceGrid} label:has(input:checked)`, {
-  borderColor: vars.color.positive,
+  borderColor: vars.color.accent,
   background: vars.color.soft,
-  color: vars.color.positive,
+  color: vars.color.accent,
 });
 
 export const visibilityChoiceGroup = style({
@@ -532,13 +532,13 @@ globalStyle(`${visibilityChoiceGroup} label`, {
 });
 
 globalStyle(`${visibilityChoiceGroup} label:has(input:checked)`, {
-  borderColor: vars.color.positive,
+  borderColor: vars.color.accent,
   background: vars.color.soft,
 });
 
 globalStyle(`${visibilityChoiceGroup} input`, {
   marginTop: 3,
-  accentColor: vars.color.positive,
+  accentColor: vars.color.accent,
 });
 
 globalStyle(`${visibilityChoiceGroup} strong`, {
@@ -587,7 +587,7 @@ export const connectionComposerHeader = style({
 
 globalStyle(`${connectionComposerHeader} p`, {
   margin: "0 0 5px",
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 12,
   fontWeight: 800,
   letterSpacing: ".1em",
@@ -607,7 +607,7 @@ globalStyle(`${connectionComposerHeader} > span`, {
   alignItems: "center",
   padding: "0 11px",
   borderRadius: vars.radius.round,
-  background: vars.color.positive,
+  background: vars.color.accent,
   color: "white",
   fontSize: 12,
   fontWeight: 800,
@@ -791,7 +791,7 @@ globalStyle(`${connectedAvatars} span`, {
   marginLeft: -8,
   border: `2px solid ${vars.color.paper}`,
   borderRadius: vars.radius.round,
-  background: vars.color.positive,
+  background: vars.color.accent,
   color: "white",
   fontSize: 10,
   fontWeight: 800,
@@ -810,7 +810,7 @@ globalStyle(`${connectedAvatars} img`, {
 
 export const connectedKicker = style({
   margin: "0 0 6px",
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 12,
   fontWeight: 800,
   letterSpacing: ".1em",
@@ -884,7 +884,7 @@ globalStyle(`${connectedBody} > p`, {
 
 export const connectedStatus = style({
   fontWeight: "750 !important",
-  color: `${vars.color.positive} !important`,
+  color: `${vars.color.accent} !important`,
 });
 
 export const connectedMembers = style({
@@ -943,7 +943,7 @@ globalStyle(`${connectedMembers} small`, {
 });
 
 export const connectedOwnerLabel = style({
-  color: `${vars.color.positive} !important`,
+  color: `${vars.color.accent} !important`,
 });
 
 globalStyle(`${connectedMembers} em`, {
@@ -965,7 +965,7 @@ export const tabs = style({
   marginTop: 0,
   padding: "14px 0 0",
   borderBottom: `1px solid ${vars.color.line}`,
-  background: "rgba(255, 253, 250, .94)",
+  background: `color-mix(in srgb, ${vars.color.paper} 94%, transparent)`,
   backdropFilter: "blur(12px)",
   scrollbarWidth: "none",
   "@media": {
@@ -1002,7 +1002,7 @@ globalStyle(`${tabs} a::before`, {
   width: "100%",
   height: 3,
   borderRadius: vars.radius.round,
-  background: vars.color.positive,
+  background: vars.color.accent,
   opacity: 0,
   transform: "scaleX(.45)",
   transition: "opacity 180ms ease, transform 180ms ease",
@@ -1013,7 +1013,7 @@ globalStyle(`${tabs} a:hover`, {
 });
 
 globalStyle(`${tabs} a[aria-current="location"]`, {
-  color: vars.color.positive,
+  color: vars.color.accent,
 });
 
 globalStyle(`${tabs} a[aria-current="location"]::before`, {
@@ -1071,9 +1071,9 @@ export const tags = style({
 
 globalStyle(`${tags} span`, {
   padding: "7px 11px",
-  border: "1px solid rgba(62,124,56,.22)",
+  border: `1px solid color-mix(in srgb, ${vars.color.accent} 22%, transparent)`,
   borderRadius: 999,
-  color: "#4d7a45",
+  color: vars.color.accentStrong,
 });
 
 export const info = style({
@@ -1120,7 +1120,7 @@ globalStyle(`${mapAddress} svg`, {
   height: 18,
   flex: "0 0 auto",
   marginTop: 3,
-  color: vars.color.positive,
+  color: vars.color.accent,
 });
 
 globalStyle(`${mapAddress} p`, {
@@ -1149,7 +1149,7 @@ export const areaPanel = style({
   padding: 22,
   border: `1px solid ${vars.color.line}`,
   borderRadius: 8,
-  background: "linear-gradient(135deg, rgba(169,207,221,.16), rgba(255,253,250,.96)), #fffdfa",
+  background: vars.color.soft,
   "@media": {
     "screen and (max-width: 760px)": {
       gridTemplateColumns: "1fr",
@@ -1179,8 +1179,8 @@ export const areaIcon = style({
   placeItems: "center",
   marginBottom: 14,
   borderRadius: vars.radius.round,
-  background: vars.color.positiveSoft,
-  color: vars.color.positive,
+  background: vars.color.accentSoft,
+  color: vars.color.accent,
 });
 
 globalStyle(`${areaIcon} svg`, {

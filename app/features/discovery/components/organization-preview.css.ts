@@ -19,7 +19,7 @@ export const preview = style({
   padding: 8,
   border: `1px solid ${vars.color.line}`,
   borderRadius: vars.radius.control,
-  background: "rgba(255,253,250,.96)",
+  background: `color-mix(in srgb, ${vars.color.white} 96%, transparent)`,
   boxShadow: vars.shadow.floating,
   animation: `${enter} 260ms ease both`,
   "@media": {

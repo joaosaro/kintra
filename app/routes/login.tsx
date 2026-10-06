@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { data, Link, redirect } from "react-router";
 
+import { Wordmark } from "~/components/brand";
 import { LegalLinks } from "~/features/legal/components/legal-links";
 import { getSafeReturnPath } from "~/lib/auth/redirects";
 import { normalizeLocale, translate } from "~/lib/i18n";
@@ -67,7 +68,7 @@ export default function Login({ loaderData }: Route.ComponentProps) {
     <main className={styles.page}>
       <section className={styles.card} aria-labelledby="login-title">
         <Link className={styles.logo} to={localizedPath("/")} aria-label={t("Kintrae home")}>
-          <img src="/logo.svg" alt="Kintrae" className={styles.logoImage} />
+          <Wordmark size={34} />
         </Link>
         <div className={styles.content}>
           <p className={styles.eyebrow}>{t("Your local network")}</p>

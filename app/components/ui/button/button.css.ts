@@ -44,8 +44,8 @@ export const variants = styleVariants({
     background: vars.color.ink,
     color: vars.color.white,
     selectors: {
-      "&:not(:disabled):not([aria-disabled='true']):hover": { background: vars.color.positive },
-      "&:not(:disabled):not([aria-disabled='true']):active": { background: "#32672d" },
+      "&:not(:disabled):not([aria-disabled='true']):hover": { background: vars.color.accent },
+      "&:not(:disabled):not([aria-disabled='true']):active": { background: vars.color.accentStrong },
     },
   },
   secondary: {
@@ -59,7 +59,7 @@ export const variants = styleVariants({
       },
       "&:not(:disabled):not([aria-disabled='true']):active": {
         borderColor: vars.color.ink,
-        background: "#ebe7dd",
+        background: vars.color.soft,
       },
     },
   },
@@ -72,7 +72,7 @@ export const variants = styleVariants({
         color: vars.color.ink,
       },
       "&:not(:disabled):not([aria-disabled='true']):active": {
-        background: "#ebe7dd",
+        background: vars.color.soft,
         color: vars.color.ink,
       },
     },

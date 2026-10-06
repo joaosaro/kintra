@@ -1,3 +1,7 @@
+import "@fontsource/jost/latin-500.css";
+import "@fontsource/jost/latin-600.css";
+import "@fontsource/jost/latin-700.css";
+
 import { data } from "react-router";
 
 import { RootApp } from "~/components/root/root-app";

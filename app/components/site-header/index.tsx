@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useRouteLoaderData } from "react-router";
 
+import { Wordmark } from "~/components/brand";
 import { Button } from "~/components/ui/button";
 import { useDismissablePopover } from "~/components/ui/popover/use-dismissable-popover";
 import { localizePath, unlocalizePath } from "~/lib/i18n";
@@ -130,7 +131,7 @@ export function SiteHeader() {
       <header className={styles.header}>
         <div className={styles.brand}>
           <Link className={styles.logo} to={localizedPath("/")} aria-label={t("Kintrae home")}>
-            <img src="/logo.svg" alt="Kintrae" className={styles.logoImage} />
+            <Wordmark size={26} />
           </Link>
         </div>
 

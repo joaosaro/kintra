@@ -2,12 +2,12 @@ import "~/lib/i18n";
 
 import { createMemoryRouter, RouterProvider } from "react-router";
 
+import { DiscoveryShell } from "./discovery-shell";
 import {
   mockDiscoveryPayload,
   mockFilters,
   mockOrganizations,
 } from "../fixtures/mock-organizations";
-import { DiscoveryShell } from "./discovery-shell";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { DiscoveryPayload } from "~/lib/discovery/types";

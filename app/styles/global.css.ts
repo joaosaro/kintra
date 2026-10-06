@@ -1,5 +1,6 @@
 import { globalStyle } from "@vanilla-extract/css";
-import "./theme.css";
+
+import { vars } from "./theme.css";
 
 globalStyle("*", {
   boxSizing: "border-box",
@@ -8,16 +9,15 @@ globalStyle("*", {
 globalStyle("html", {
   colorScheme: "light",
   fontFamily: 'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-  background: "#fffdfa",
+  background: vars.color.paper,
 });
 
 globalStyle("body", {
   minWidth: "320px",
   minHeight: "100vh",
   margin: 0,
-  color: "#111827",
-  background:
-    "radial-gradient(circle at 16% 0%, rgba(196, 223, 181, 0.22), transparent 32rem), linear-gradient(180deg, #fffdfa 0%, #f8f6f1 100%)",
+  color: vars.color.ink,
+  background: vars.color.paper,
 });
 
 globalStyle("button, input, textarea, select", {
@@ -27,7 +27,7 @@ globalStyle("button, input, textarea, select", {
 globalStyle("a", { color: "inherit", textDecoration: "none" });
 globalStyle("button", { cursor: "pointer" });
 globalStyle(":focus-visible", {
-  outline: "3px solid rgba(45, 127, 147, 0.48)",
+  outline: `3px solid color-mix(in srgb, ${vars.color.accent} 55%, transparent)`,
   outlineOffset: "3px",
 });
 
