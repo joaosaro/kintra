@@ -1,6 +1,6 @@
 # PRD: Discovery Search Scaling (10k Entries on Free Tiers)
 
-Status: In progress (Phases 1–5 shipped, Phase 6 in review)
+Status: In progress (Phases 1–6 shipped, Phase 7 in review)
 Owner: João Saro
 Last updated: 2026-10-07
 
@@ -203,13 +203,13 @@ Each phase is planned as one PR, in order. Check off tasks as they land.
       predicates from reaching the GIN indexes. The RPC reads the base tables
       instead (see below), and the view is unchanged.
 - [x] Create `public.directory_meta (id boolean primary key default true,
-    version bigint not null)`. Seed it, enable RLS with a public `select`
+version bigint not null)`. Seed it, enable RLS with a public `select`
       policy, and grant `select` only to `anon` and `authenticated`.
 - [x] Add statement-level `security definer` triggers that bump
       `directory_meta.version` on the 3 tables. This includes umbrella edits,
       which change members' context.
 - [x] Create the RPC `public.search_directory(tsq text, raw text,
-    max_results int default 2000)`, returning
+max_results int default 2000)`, returning
       `(id uuid, rank real, via_umbrella boolean)` and granted to `anon` and
       `authenticated`. It is `security definer` over the base tables, filters
       `status = 'approved'` explicitly, and returns only ids and ranks.
@@ -314,7 +314,7 @@ type, and Phase 4 only changes where the data comes from.
       (`discovery-filtering.ts`). When given with a query, it replaces
       client-side text matching.
 - [x] Add `app/lib/discovery/pagination.ts`: `paginateResults(results, page,
-    pageSize = 24)` (cumulative "Show more" pages, returning the card ids
+pageSize = 24)` (cumulative "Show more" pages, returning the card ids
       each row needs), `getResultCardId`, and `parseDiscoveryPage`.
 - [x] Unit tests (`tests/discovery/discovery-composition.test.ts`): index to
       summaries, card merge, umbrella grouping, rank ordering, server-matched
@@ -461,15 +461,44 @@ only affects hand-made or corrupted cookies.
 
 ### Phase 7: Load and capacity validation
 
-- [ ] Write a seed script that generates about 10k realistic entries in a local
-      Supabase or a branch (not production).
-- [ ] Measure and record in §8:
-  - gzipped index size
-  - anonymous HTML size
-  - RPC p95
-  - search latency observed in the browser
-- [ ] After a week in production, check Vercel Usage and the Supabase usage
-      dashboard against the budgets in §1, and record the results.
+- [x] In-memory simulation, no database needed. A synthetic directory of 10k
+      entries built from the 261 real index entries, with 3 in 4 copies
+      independent so the list is long:
+
+  | Measure                                         | Result                     | Budget / note                             |
+  | ----------------------------------------------- | -------------------------- | ----------------------------------------- |
+  | Index size (raw / gzip / brotli)                | 6.2 MB / 733 KB / 378 KB   | 600 KB: over with gzip, under with brotli |
+  | `indexEntriesToSummaries`                       | 1.1 ms                     | Laptop                                    |
+  | `composeDiscoveryView` (default / category)     | 9.2 ms / 6.6 ms            | Laptop; expect 4–5× on slow phones        |
+  | Instant text match while search is pending      | 56 ms                      | Laptop                                    |
+  | With 2,000 server hits                          | 43 ms                      | Laptop                                    |
+  | Default view                                    | 9,148 matching, 6,958 rows | "Show more" gets exercised                |
+  | Server-rendered first page rows, **before** fix | 2 MB raw / 118 KB gzip     | ❌ group rows carried every member        |
+  | Server-rendered first page rows, **after** fix  | 14 KB raw / 1.6 KB gzip    | ✅                                        |
+
+- [x] Fix: `withoutGroupMembers` drops umbrella group member lists from
+      server-rendered rows. They're only used for map focus, which waits for
+      the client index; that index rebuilds full groups.
+- [x] Add scratch-database scripts in `scripts/discovery-capacity/`:
+  - `seed-10k.sql` clones approved entries to about 10k. It refuses to run
+    unless `private.kintrae_scratch_database` exists.
+  - `checks.sql` holds read-only sizes, `EXPLAIN`s and RPC timings.
+  - `cleanup.sql` removes the seeded entries.
+- [ ] Create a scratch Supabase project with the production schema. Use the
+      Phase 6 restore drill, or apply the backup's `schema.sql`. Create the
+      marker table, then run `seed-10k.sql` and `checks.sql`. Record the
+      results in §8.
+- [ ] Point a local dev server (or a preview) at the scratch project and check
+      in the browser: "Show more", typing speed, map pins at 10k, and the index
+      size served with brotli.
+- [ ] After a week in production, compare Vercel Usage and the Supabase usage
+      dashboard with the budgets in §1, and record the results.
+
+Possible follow-ups, if the scratch checks warrant them:
+
+- A compact tuple encoding for the index (raw size about −60%).
+- Pre-normalized search text per entry, to make instant text matching on
+  phones cheaper.
 
 ### Phase 8 (later): Logo delivery
 
@@ -497,14 +526,14 @@ only affects hand-made or corrupted cookies.
 
 Fill in during Phases 1, 5 and 7.
 
-| Metric                             | Baseline (238 entries) | Target   | Measured at 10k |
-| ---------------------------------- | ---------------------- | -------- | --------------- |
-| Anonymous HTML (gzip)              | 236 KB                 | ≤ 60 KB  |                 |
-| Index (gzip)                       | n/a                    | ≤ 600 KB |                 |
-| Search RPC p95                     | n/a                    | ≤ 50 ms  |                 |
-| Server response `/pt` (cache miss) | 380–450 ms             | ≤ 400 ms |                 |
-| Supabase egress / month            | n/a                    | ≤ 3 GB   |                 |
-| Vercel transfer / month            | n/a                    | ≤ 15 GB  |                 |
+| Metric                             | Baseline (238 entries) | Target   | Measured at 10k                         |
+| ---------------------------------- | ---------------------- | -------- | --------------------------------------- |
+| Anonymous HTML (gzip)              | 236 KB                 | ≤ 60 KB  |                                         |
+| Index (gzip)                       | n/a                    | ≤ 600 KB | 733 KB gzip / 378 KB brotli (simulated) |
+| Search RPC p95                     | n/a                    | ≤ 50 ms  |                                         |
+| Server response `/pt` (cache miss) | 380–450 ms             | ≤ 400 ms |                                         |
+| Supabase egress / month            | n/a                    | ≤ 3 GB   |                                         |
+| Vercel transfer / month            | n/a                    | ≤ 15 GB  |                                         |
 
 ## 9. Backup Restore
 

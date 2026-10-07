@@ -37,3 +37,13 @@ export function paginateResults(
     total: results.length,
   };
 }
+
+/**
+ * Drops umbrella group member lists from server-rendered rows. A group row
+ * only needs its members for map focus, which waits for the client index (it
+ * rebuilds full groups); sending them would put every member of a large
+ * umbrella (about 1,500 at 10k entries) into the HTML.
+ */
+export function withoutGroupMembers(item: DiscoveryResultItem): DiscoveryResultItem {
+  return item.type === "umbrella_group" ? { ...item, organizations: [] } : item;
+}
