@@ -220,6 +220,11 @@ Each phase is planned as one PR, in order. Check off tasks as they land.
       (`20261007130000_narrow_directory_umbrella_expansion.sql`).
 - [x] Add the "escoteiro(s)" and "escotismo" spellings (used by AEP) to the
       scout-family terms.
+- [x] Restrict `search_directory` execution to `service_role`
+      (`20261007140000_restrict_search_directory_to_service_role.sql`). This
+      stops clients bypassing the CDN through `/rest/v1/rpc` and clears the
+      Advisor warnings about anon and authenticated executing a SECURITY
+      DEFINER function.
 - [x] Add pure `app/lib/discovery/search-query.ts` with
       `buildDirectoryTsQuery(query)`, and export `scoutFamilyTerms` and
       `isFamilyToken` from `search-intent.ts`.
@@ -229,8 +234,13 @@ Each phase is planned as one PR, in order. Check off tasks as they land.
 - [x] Apply the migration to the Supabase project `20261007120000` was applied via the SQL editor on 2026-10-07. Apply
       `20261007130000` the same way. Do not use `db push` until the migration
       history is repaired.
-- [ ] Run Supabase Security and Performance Advisors and confirm no new
-      warnings.
+- [x] Run Supabase Security and Performance Advisors (2026-10-07). The only
+      new findings were the `search_directory` SECURITY DEFINER warnings, now
+      resolved. These findings predate this work and are out of scope:
+      - the `public_directory_entries` security-definer view, which is the
+        intentional KIN-25 boundary
+      - the curator RPC warnings
+      - leaked-password protection
 - [ ] Verify against real data (§6 Phase 1 acceptance).
 
 **Acceptance:**
@@ -246,7 +256,8 @@ Each phase is planned as one PR, in order. Check off tasks as they land.
       `getDirectoryVersion(supabase)` and `loadDiscoveryIndex(supabase)`.
       Reuse the row mapping from `app/lib/organizations/organizations.ts`.
 - [ ] Add `app/lib/discovery/discovery-search.server.ts` with
-      `searchDirectory(supabase, query)`.
+      `searchDirectory(admin, query)`. It must use the service-role client
+      (`createSupabaseAdminClient`), because the RPC is not executable by anon.
 - [ ] Add `app/lib/discovery/discovery-cards.server.ts` with
       `loadDiscoveryCards(supabase, admin, ids)`: at most 24 ids, reusing the
       summary mapping and `signSummaryLogos`.
