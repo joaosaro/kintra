@@ -28,8 +28,9 @@ const resources = {
   pt: { translation: pt },
 } as const;
 
-export function normalizeLocale(value: string | null | undefined): SupportedLocale | null {
-  if (!value) {
+export function normalizeLocale(value: unknown): SupportedLocale | null {
+  // Cookie parsing can yield non-strings for malformed values (e.g. a raw "pt").
+  if (typeof value !== "string" || !value) {
     return null;
   }
   const [base] = value.trim().toLowerCase().split(/[-_]/);

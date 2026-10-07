@@ -1,6 +1,6 @@
 # PRD: Discovery Search Scaling (10k Entries on Free Tiers)
 
-Status: In progress (Phases 1–7 shipped, Phase 8 in review; Phase 7 scratch-database checks pending)
+Status: In progress (Phases 1–8 shipped; Phase 6 backup secrets and Phase 7 scratch-database checks pending)
 Owner: João Saro
 Last updated: 2026-10-07
 
@@ -428,8 +428,16 @@ view.
   - With an `sb-` cookie the response is `private, no-store`.
   - `api/saved/slugs` is private.
   - The public smoke e2e suite passes.
-- [ ] On the Vercel preview, confirm that a second anonymous request to `/pt`
-      shows `x-vercel-cache: HIT`, and that a signed-in request is never a HIT.
+- [x] ~~Confirm anonymous `/pt` is a CDN HIT.~~ **It isn't, and can't be
+      on Vercel.** Vercel's CDN no longer caches responses that vary by
+      `Cookie`: it reports `MISS` with `vary_key_denied:cookie`. Dropping
+      `Vary: Cookie` would serve the cached anonymous page to signed-in users,
+      because the root loader puts the user in every document. So discovery
+      HTML stays uncached. That is safe: nothing is shared. The cost is covered
+      in §8 "Production verification". The headers stay in place because they
+      are correct and harmless, and would work on a CDN that honors
+      `Vary: Cookie`. Making the HTML cacheable would require deferring user
+      state out of the root loader for discovery routes (§10).
 - [ ] Signed in on the preview, check that saved state appears on cards and
       updates after saving.
 
@@ -566,6 +574,32 @@ Fill in during Phases 1, 5 and 7.
 | Supabase egress / month            | n/a                    | ≤ 3 GB   |                                         |
 | Vercel transfer / month            | n/a                    | ≤ 15 GB  |                                         |
 
+### Production verification (2026-10-07, `kintrae.vercel.app`, 261 entries)
+
+| Check                                         | Result                                                          |
+| --------------------------------------------- | --------------------------------------------------------------- |
+| `/api/discovery/index?v=` second request      | `HIT`, brotli                                                   |
+| `/api/discovery/search?v=&q=` second request  | `HIT`, brotli                                                   |
+| `/api/discovery/cards?v=&ids=` second request | `HIT`                                                           |
+| `/api/logos/:id?k=` second request            | `HIT`, `image/webp`                                             |
+| `/pt` document                                | `MISS` every time (`Vary: Cookie` is not cacheable on Vercel)   |
+| `/pt` total time (uncached, from Lisbon)      | about 1.35 s with functions in `iad1` and the DB in `eu-west-1` |
+
+Fix: `vercel.json` pins functions to `dub1`, next to the Supabase region
+(`eu-west-1`). Remeasure after deploying.
+
+Revised budget with uncached discovery HTML (about 30k document requests per
+month at 10k entries):
+
+- Vercel: about 30k function invocations, roughly 1 CPU-hour of SSR, and
+  about 1–2 GB of HTML transfer.
+- The loader's index read goes through the CDN-cached route and is memoized
+  per warm instance. Worst case, every request misses the memo: about 12–22 GB
+  of internal transfer, still under 100 GB.
+- Supabase: the version row plus about 24 card rows per request, roughly
+  1 GB/month. Index reads only happen on CDN misses, once per directory
+  version per region.
+
 ## 9. Backup Restore
 
 Nightly logical backups run in `.github/workflows/db-backup.yml`. They cover
@@ -631,6 +665,12 @@ Restore drills:
 |      |          |        |        |
 
 ## 10. Open Questions
+
+- Cacheable discovery HTML on Vercel would need the root loader to skip user
+  state on discovery routes. The header would then load the session
+  client-side, for example from an `/api/session` route that also refreshes
+  auth cookies. That touches auth, so it should be its own change, and only if
+  measured cost or latency calls for it.
 
 - Should the location filter move from `localStorage` into the URL, for
   shareable filtered links? This is not required for this work.
