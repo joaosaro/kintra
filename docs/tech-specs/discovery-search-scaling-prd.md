@@ -586,7 +586,8 @@ Fill in during Phases 1, 5 and 7.
 | `/pt` total time (uncached, from Lisbon)      | about 1.35 s with functions in `iad1` and the DB in `eu-west-1` |
 
 Fix: `vercel.json` pins functions to `dub1`, next to the Supabase region
-(`eu-west-1`). Remeasure after deploying.
+(`eu-west-1`). On the PR preview, `x-vercel-id` shows `dub1`, and the uncached
+`/pt` drops to **0.42–0.56 s** warm (2.8 s on a cold start).
 
 Revised budget with uncached discovery HTML (about 30k document requests per
 month at 10k entries):
