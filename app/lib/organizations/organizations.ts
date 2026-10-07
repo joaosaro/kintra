@@ -531,10 +531,6 @@ export async function listOrganizations(
     const noJoinResult = await noJoinQuery.order("name");
     data = (noJoinResult.data ?? null) as DatabaseRow[] | null;
     error = noJoinResult.error;
-
-    if (!error && data) {
-      data = await attachUmbrellaRows(supabase, data);
-    }
   }
 
   if (error && isMissingUmbrellaColumns(error)) {
@@ -602,7 +598,9 @@ export async function listOrganizations(
     throw new Error(`Unable to load organizations: ${error.message}`);
   }
 
-  const rows = data ?? [];
+  // summaryFields has no umbrella join, so parent umbrellas are always attached
+  // here; without them the "Structure" filter can never match.
+  const rows = data ? await attachUmbrellaRows(supabase, data) : [];
   const organizations = rows.map(mapSummary);
 
   if (!admin) return organizations;

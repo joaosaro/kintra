@@ -25,3 +25,27 @@ export const Small: Story = {
     size: "small",
   },
 };
+
+export const Underline: Story = {
+  args: {
+    variant: "underline",
+    tabs: [
+      { id: "legal-form", label: "Legal form", content: <p>Association, cooperative…</p> },
+      {
+        id: "structure",
+        label: "Structure",
+        indicator: true,
+        content: <p>Single or multi-space.</p>,
+      },
+      { id: "political", label: "Political statement", content: <p>Stated alignment.</p> },
+      { id: "religious", label: "Religious affiliation", content: <p>Faith-based or not.</p> },
+    ],
+  },
+};
+
+export const UnderlineSmall: Story = {
+  args: {
+    ...Underline.args,
+    size: "small",
+  },
+};

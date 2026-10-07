@@ -19,7 +19,7 @@ export const filtersPopover = style({
 export const portaledPopover = style({
   position: "fixed",
   display: "grid",
-  gridTemplateRows: "auto auto minmax(0, 1fr) auto",
+  gridTemplateRows: "auto minmax(0, 1fr) auto",
   "@media": {
     "screen and (max-width: 620px)": {
       position: "fixed",
@@ -27,7 +27,7 @@ export const portaledPopover = style({
       left: 12,
       right: 12,
       bottom: "calc(12px + env(safe-area-inset-bottom))",
-      gridTemplateRows: "auto auto minmax(0, 1fr) auto",
+      gridTemplateRows: "auto minmax(0, 1fr) auto",
     },
   },
 });
@@ -59,32 +59,21 @@ globalStyle(`${filtersPopoverHeader} p`, {
   lineHeight: 1.45,
 });
 
+export const filtersPopoverTabs = style({
+  gridTemplateRows: "auto minmax(0, 1fr)",
+  minHeight: 0,
+});
+
+globalStyle(`${filtersPopoverTabs} > [role="tablist"]`, {
+  paddingInline: 18,
+});
+
 export const filtersPopoverBody = style({
-  display: "grid",
-  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-  alignContent: "start",
-  gap: 16,
+  minHeight: 0,
   padding: "18px 18px 24px",
   overflowY: "auto",
   overscrollBehavior: "contain",
   WebkitOverflowScrolling: "touch",
-  "@media": {
-    "screen and (max-width: 620px)": {
-      gridTemplateColumns: "1fr",
-    },
-  },
-});
-
-export const filtersPopoverNav = style({
-  position: "sticky",
-  top: 0,
-  zIndex: 1,
-  display: "flex",
-  flexWrap: "wrap",
-  gap: 8,
-  padding: "12px 18px",
-  borderBottom: `1px solid ${vars.color.line}`,
-  background: vars.color.white,
 });
 
 export const filtersPopoverFooter = style({
