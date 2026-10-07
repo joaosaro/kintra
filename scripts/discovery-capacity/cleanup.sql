@@ -13,6 +13,7 @@ $$;
 
 delete from public.spaces where slug like 'seed-%';
 delete from public.initiatives where slug like 'seed-%';
+delete from public.umbrella_organizations where slug like 'seed-%';
 
 commit;
 

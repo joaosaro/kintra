@@ -322,15 +322,28 @@ export function composeDiscoveryResults({
     });
   }
 
+  // Scores normalize text, so compute them once per item rather than in every
+  // comparison (the sort compares ~n log n pairs).
+  const sortKeys = new Map(
+    results.map((item) => [
+      item,
+      {
+        bucket: getRankBucket(item, intent),
+        score: getResultScore(item, normalizedQuery, searchRanks),
+      },
+    ]),
+  );
+
   results.sort((a, b) => {
-    const rankDelta = getRankBucket(a, intent) - getRankBucket(b, intent);
+    const keyA = sortKeys.get(a)!;
+    const keyB = sortKeys.get(b)!;
+    const rankDelta = keyA.bucket - keyB.bucket;
 
     if (rankDelta !== 0) {
       return rankDelta;
     }
 
-    const scoreDelta = getResultScore(b, normalizedQuery, searchRanks) -
-      getResultScore(a, normalizedQuery, searchRanks);
+    const scoreDelta = keyB.score - keyA.score;
 
     if (scoreDelta !== 0) {
       return scoreDelta;

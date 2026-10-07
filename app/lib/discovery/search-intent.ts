@@ -107,7 +107,11 @@ export function normalizedDiscoveryText(value: string) {
 }
 
 export function matchesDiscoveryQuery(text: string, query: string) {
-  const searchText = normalizeSearchText(text);
+  return matchesNormalizedDiscoveryQuery(normalizeSearchText(text), query);
+}
+
+/** Like `matchesDiscoveryQuery`, for text already passed through `normalizedDiscoveryText`. */
+export function matchesNormalizedDiscoveryQuery(searchText: string, query: string) {
   const normalizedQuery = normalizeSearchText(query);
 
   if (!normalizedQuery) {

@@ -1,5 +1,5 @@
 import { organizationMatchesLocationFilter } from "./location-filtering";
-import { matchesDiscoveryQuery } from "./search-intent";
+import { matchesNormalizedDiscoveryQuery, normalizedDiscoveryText } from "./search-intent";
 
 import type {
   DiscoveryOrganizationLegalFormFilter,
@@ -99,29 +99,45 @@ function organizationMatchesReligiousAffiliation(
   return organization.religiousAffiliationStatus === religiousAffiliationStatus;
 }
 
+// Summaries are stable while filters change, so normalize their text once.
+const normalizedSearchTextCache = new WeakMap<OrganizationSummary, string>();
+
+function getNormalizedSearchText(organization: OrganizationSummary) {
+  const cached = normalizedSearchTextCache.get(organization);
+
+  if (cached !== undefined) {
+    return cached;
+  }
+
+  const umbrella = organization.umbrella;
+  const text = normalizedDiscoveryText(
+    [
+      organization.name,
+      organization.acronym,
+      organization.neighborhood,
+      organization.description,
+      organization.city,
+      ...organization.categories,
+      umbrella?.name,
+      umbrella?.acronym,
+      umbrella?.description,
+      ...(umbrella?.aliases ?? []),
+    ]
+      .filter(Boolean)
+      .join(" "),
+  );
+
+  normalizedSearchTextCache.set(organization, text);
+
+  return text;
+}
+
 function organizationMatchesQuery(organization: OrganizationSummary, normalizedQuery: string) {
   if (!normalizedQuery) {
     return true;
   }
 
-  const umbrella = organization.umbrella;
-  const text = [
-    organization.name,
-    organization.acronym,
-    organization.neighborhood,
-    organization.description,
-    organization.city,
-    ...organization.categories,
-    umbrella?.name,
-    umbrella?.acronym,
-    umbrella?.description,
-    ...(umbrella?.aliases ?? []),
-  ]
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
-
-  return matchesDiscoveryQuery(text, normalizedQuery);
+  return matchesNormalizedDiscoveryQuery(getNormalizedSearchText(organization), normalizedQuery);
 }
 
 export function organizationMatchesFilters({

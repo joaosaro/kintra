@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import { useLocation, useNavigation } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
@@ -147,12 +147,20 @@ export function DiscoveryShell({
   const search = useDirectorySearch(query, version, loadsIndex);
 
   // Until the index loads, the server-rendered page is shown as is.
+  // Recomposing 10k entries can take a few hundred ms on slow phones; deferring
+  // keeps typing and chip toggles responsive while the list catches up.
+  const deferredFilters = useDeferredValue(filters);
+  const deferredSearchMatches = useDeferredValue(search.matches);
   const discoveryView = useMemo(
     () =>
       organizations
-        ? composeDiscoveryView({ filters, organizations, search: search.matches })
+        ? composeDiscoveryView({
+            filters: deferredFilters,
+            organizations,
+            search: deferredSearchMatches,
+          })
         : null,
-    [filters, organizations, search.matches],
+    [deferredFilters, deferredSearchMatches, organizations],
   );
   const sorted = useMemo(() => discoveryView?.organizations ?? [], [discoveryView]);
 

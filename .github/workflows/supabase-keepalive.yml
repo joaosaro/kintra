@@ -1,0 +1,33 @@
+name: Supabase keep-alive
+
+# Supabase Free projects pause after 7 days without activity. A tiny daily read
+# of public data through the Data API keeps the project active. No secrets
+# beyond the public URL and publishable key; no data leaves the database.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+    steps:
+      - name: Read the directory version
+        shell: bash
+        run: |
+          if [[ -z "${VITE_SUPABASE_URL}" || -z "${VITE_SUPABASE_PUBLISHABLE_KEY}" ]]; then
+            echo "::error::Set the VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY repository secrets."
+            exit 1
+          fi
+
+          curl --fail --silent --show-error --max-time 30 \
+            "${VITE_SUPABASE_URL}/rest/v1/directory_meta?select=version" \
+            -H "apikey: ${VITE_SUPABASE_PUBLISHABLE_KEY}"
