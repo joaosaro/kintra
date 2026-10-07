@@ -1,6 +1,6 @@
 # PRD: Discovery Search Scaling (10k Entries on Free Tiers)
 
-Status: In progress (Phases 1–6 shipped, Phase 7 in review)
+Status: In progress (Phases 1–7 shipped, Phase 8 in review; Phase 7 scratch-database checks pending)
 Owner: João Saro
 Last updated: 2026-10-07
 
@@ -394,8 +394,8 @@ view.
 **Notes:**
 
 - `InitiativeDiscoveryPane` is unused and unchanged.
-- Signed logo URLs in the card cache expire after 15 minutes. A long-lived tab
-  can show broken logos until it reloads. Phase 8 (public logos) removes this.
+- Signed logo URLs in the card cache expired after 15 minutes. Resolved in
+  Phase 8.
 
 ### Phase 5: Home loader, caching and personal data
 
@@ -500,14 +500,45 @@ Possible follow-ups, if the scratch checks warrant them:
 - Pre-normalized search text per entry, to make instant text matching on
   phones cheaper.
 
-### Phase 8 (later): Logo delivery
+### Phase 8: Logo delivery
 
-- [ ] Copy approved logos to a public bucket path when moderation approves
-      them. Pending uploads stay private.
-- [ ] Generate 96px WebP thumbnails with metadata stripped.
-- [ ] Serve them with long-lived cache headers, and replace signed URLs in
-      cards.
-- [ ] Switch `api/discovery/cards` to the immutable cache.
+Change from the plan: approved logos are **not** copied to a public bucket.
+Copying would need sync logic in every approve, reject, upload, remove and
+unpublish path. Instead, an app route serves thumbnails of approved logos only,
+behind stable, cacheable URLs. Uploads were already re-encoded to WebP with
+metadata stripped (`image-processing.server.ts`).
+
+- [x] Add `app/lib/organizations/logo-url.ts`: `getPublicLogoUrl(id, path)`
+      returns `/api/logos/:id?k=<key>`. The key is a 64-bit FNV hash of the
+      object path: it changes when the logo changes and reveals nothing about
+      the path, such as the uploader's id.
+- [x] Add the route `api/logos/:id` (`public-logos.server.ts`):
+  - It checks the entry is **approved** (service role, all three tables) and
+    has a logo. Otherwise it returns 404, cached 60 s.
+  - A stale key gets a 302 to the current one.
+  - It renders a 192 px WebP thumbnail (`fit: inside`, no enlargement) with
+    sharp.
+  - Cache: `public, max-age=31536000, s-maxage=86400,
+stale-while-revalidate=604800`. Browsers keep it a year; the CDN rechecks
+    daily, so an unpublished entry's logo stops being served within a day.
+- [x] Summaries (discovery cards, lists, umbrella child spaces) use these URLs
+      instead of 15-minute signed URLs (`attachPublicLogoUrls`).
+- [x] `api/discovery/cards` is now immutable per directory version. Logo
+      changes bump the version through the entry update.
+- [x] Unit tests for logo keys and URLs (71 tests).
+- [x] Local check:
+  - A valid logo returns a 192×192 WebP of about 5 KB.
+  - A stale key returns 302.
+  - Unknown and malformed ids return 404.
+  - **An unapproved entry with a logo returns 404.**
+  - In the browser, 15 list logos render from `/api/logos/`, with no signed
+    storage URLs.
+  - The public smoke e2e suite passes.
+- [ ] On the Vercel preview, confirm a second request for a logo is
+      `x-vercel-cache: HIT`.
+
+Not changed: the profile page hero logo and photos (`getOrganizationBySlug`)
+still use full-size signed URLs.
 
 ## 7. Risks and Mitigations
 
@@ -516,7 +547,7 @@ Possible follow-ups, if the scratch checks warrant them:
 | A Vercel Hobby hard cap causes an outage after a traffic spike or bot | CDN caching of all public data; watch the Usage page; upgrade path is Pro at ~$20/mo     |
 | Vercel Hobby terms are for non-commercial use only                    | Confirm the project qualifies, or apply for Vercel's open-source/nonprofit program       |
 | Index grows past its budget                                           | Switch to compact tuple encoding; above ~30k entries, move to viewport-based map loading |
-| Signed logo URLs expire while cards are cached                        | Card cache stays at 30 min until Phase 8                                                 |
+| Signed logo URLs expire while cards are cached                        | Resolved in Phase 8: stable keyed logo URLs, immutable cards                             |
 | Stale version URLs pollute the cache                                  | Routes 302 to the current version                                                        |
 | Ranking regressions in scout and umbrella search                      | Fixed sample-query comparison in the Phase 3 acceptance                                  |
 | Supabase project pauses after 7 idle days                             | Not expected at 100 visitors/day; a scheduled backup job also touches the DB nightly     |

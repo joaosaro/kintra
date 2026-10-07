@@ -575,9 +575,10 @@ structured filters, server-side text search, and paged card details.
     returns only ids and ranks, and is executable only by `service_role`.
   - Query strings are built by `buildDirectoryTsQuery`, which only lets
     `[a-z0-9]` through.
-- **Cards** (`/api/discovery/cards`): up to 24 `OrganizationSummary` records
-  with signed logos. They are cached for 10 minutes because signed URLs live
-  15 minutes.
+- **Cards** (`/api/discovery/cards`): up to 24 `OrganizationSummary` records,
+  immutable per version. Logos point to `/api/logos/:id?k=<key>`, which serves
+  192 px WebP thumbnails of **approved** entries only (otherwise 404). Browsers
+  cache them for a year; the CDN rechecks daily.
 - **Composition.** `composeDiscoveryView` is the single filter, sort and
   compose pipeline used by both the server (first page) and the client
   (instant filtering). Server search ranks boost ordering but never outrank a
