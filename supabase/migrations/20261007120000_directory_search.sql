@@ -197,6 +197,11 @@ for each statement execute function private.bump_directory_version();
 
 -- Search RPC -----------------------------------------------------------------
 
+-- Load pg_trgm in this session so `set pg_trgm.word_similarity_threshold`
+-- below refers to a defined, user-settable parameter. Otherwise roles without
+-- superuser rights get "permission denied to set parameter".
+select extensions.similarity('', '');
+
 -- tsq: a to_tsquery('simple') string built by app/lib/discovery/search-query.ts.
 -- raw: the visitor's text, used only for trigram name similarity (typos).
 -- Members of a matching umbrella are returned with via_umbrella = true and a
