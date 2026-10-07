@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/icons";
+import { IconButton } from "~/components/ui/button";
 
 import { CategoryFilterChip } from "./category-filter-chip";
 import * as styles from "./discovery-hero.css";
@@ -16,6 +17,7 @@ type DiscoveryHeroProps = {
   filters: DiscoveryFilters;
   filterActions: DiscoveryFilterActions;
   allOrganizations: OrganizationSummary[];
+  onOpenGuide?: () => void;
 };
 
 /**
@@ -24,17 +26,30 @@ type DiscoveryHeroProps = {
  * front, type/category/more as quiet secondary options. The list below is just
  * results.
  */
-export function DiscoveryHero({ filters, filterActions, allOrganizations }: DiscoveryHeroProps) {
+export function DiscoveryHero({
+  filters,
+  filterActions,
+  allOrganizations,
+  onOpenGuide,
+}: DiscoveryHeroProps) {
   const { t } = useTranslation();
 
   return (
     <section className={styles.hero}>
-      <h1 className={styles.title}>{t("Communities and initiatives near you")}</h1>
-      <p className={styles.subtitle}>
-        {t(
-          "Associations, cooperatives, collectives and community spaces — reviewed and on the map.",
-        )}
-      </p>
+      <div className={styles.titleRow}>
+        <h1 className={styles.title}>{t("Communities and initiatives near you")}</h1>
+        {onOpenGuide ? (
+          <IconButton
+            aria-label={t("How it works")}
+            onClick={onOpenGuide}
+            size="sm"
+            title={t("How it works")}
+            variant="quiet"
+          >
+            <Icon name="spark" />
+          </IconButton>
+        ) : null}
+      </div>
 
       <form
         className={styles.searchBar}

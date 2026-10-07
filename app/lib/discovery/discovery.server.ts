@@ -133,6 +133,7 @@ export async function loadDiscovery(
     organizationMatchesFilters(organization, filters),
   );
   const { intent, results } = composeDiscoveryResults({
+    groupAllUmbrellas: filters.umbrellaStructure === "part_of_umbrella",
     locationFilter: filters.locationFilter,
     organizations: filteredOrganizations,
     query: filters.query,

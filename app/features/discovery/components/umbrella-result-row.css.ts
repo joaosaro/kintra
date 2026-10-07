@@ -1,4 +1,4 @@
-import { globalStyle, style } from "@vanilla-extract/css";
+import { style } from "@vanilla-extract/css";
 
 import { vars } from "~/styles/theme.css";
 
@@ -26,45 +26,3 @@ export const umbrellaRow = style([
     },
   },
 ]);
-
-export const umbrellaChildren = style({
-  display: "grid",
-  gap: 6,
-  marginTop: 12,
-});
-
-globalStyle(`${umbrellaChildren} button`, {
-  display: "flex",
-  minWidth: 0,
-  alignItems: "center",
-  justifyContent: "space-between",
-  gap: 10,
-  padding: "8px 10px",
-  border: `1px solid ${vars.color.line}`,
-  borderRadius: 7,
-  background: "rgba(255,255,255,.78)",
-  color: vars.color.ink,
-  font: "inherit",
-  textAlign: "left",
-  cursor: "pointer",
-  pointerEvents: "auto",
-});
-
-globalStyle(`${umbrellaChildren} span`, {
-  minWidth: 0,
-  overflow: "hidden",
-  fontSize: 13,
-  fontWeight: 750,
-  textOverflow: "ellipsis",
-  whiteSpace: "nowrap",
-});
-
-globalStyle(`${umbrellaChildren} small`, {
-  flex: "0 1 auto",
-  minWidth: 0,
-  overflow: "hidden",
-  color: vars.color.muted,
-  fontSize: 12,
-  textOverflow: "ellipsis",
-  whiteSpace: "nowrap",
-});

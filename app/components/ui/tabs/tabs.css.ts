@@ -69,3 +69,64 @@ export const panel = style({
     },
   },
 });
+
+// Underline variant — content-section tabs (e.g. inside a popover): a quiet
+// row on a hairline, the active tab marked by an ink rule instead of a pill.
+export const rootUnderline = style({ gap: 0 });
+
+export const listUnderline = style({
+  display: "flex",
+  width: "100%",
+  gap: vars.space.md,
+  padding: 0,
+  border: 0,
+  borderBottom: `1px solid ${vars.color.line}`,
+  borderRadius: 0,
+  background: "transparent",
+  scrollbarWidth: "none",
+});
+
+export const triggerUnderline = style({
+  position: "relative",
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 6,
+  minHeight: 44,
+  padding: "0 2px",
+  borderRadius: 0,
+  selectors: {
+    [`&.${triggerSmall}`]: {
+      minHeight: 36,
+      padding: "0 2px",
+    },
+    "&::after": {
+      content: '""',
+      position: "absolute",
+      right: 0,
+      bottom: -1,
+      left: 0,
+      height: 2,
+      borderRadius: 2,
+      background: "transparent",
+      transition: "background 140ms ease",
+    },
+    '&[data-state="active"]': {
+      background: "transparent",
+      boxShadow: "none",
+    },
+    '&[data-state="active"]::after': {
+      background: vars.color.ink,
+    },
+    "&:focus-visible": {
+      outlineOffset: -2,
+    },
+  },
+});
+
+export const indicator = style({
+  width: 6,
+  height: 6,
+  flex: "0 0 auto",
+  borderRadius: vars.radius.round,
+  background: vars.color.accent,
+});

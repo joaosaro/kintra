@@ -2,7 +2,6 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { Icon } from "~/components/icons";
-import { Button } from "~/components/ui/button";
 import { CategoryMark } from "~/components/ui/category-mark";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { getCategory } from "~/lib/organizations/fixtures";
@@ -58,20 +57,6 @@ export function UmbrellaResultRow({ item, selection }: UmbrellaResultRowProps) {
             {item.matchedAreas.join(" / ")}
           </span>
         </p>
-        <div className={styles.umbrellaChildren}>
-          {item.organizations.map((organization) => (
-            <Button
-              key={organization.slug}
-              type="button"
-              onClick={() => selection.onSelect(organization.slug)}
-            >
-              <span>{organization.name}</span>
-              <small>
-                {[organization.neighborhood, organization.city].filter(Boolean).join(", ")}
-              </small>
-            </Button>
-          ))}
-        </div>
         <div className={rowStyles.rowActions}>
           <button
             className={rowStyles.mapActionButton}

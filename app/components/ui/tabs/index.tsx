@@ -8,6 +8,8 @@ type TabItem = {
   id: string;
   label: ReactNode;
   content: ReactNode;
+  /** Shows an accent dot after the label, e.g. when the tab holds an active filter. */
+  indicator?: boolean;
 };
 
 export type TabsProps = {
@@ -15,8 +17,10 @@ export type TabsProps = {
   defaultValue?: string;
   label: string;
   className?: string;
+  panelClassName?: string;
   keepMounted?: boolean;
   size?: "default" | "small";
+  variant?: "segmented" | "underline";
 };
 
 function classNames(...names: Array<string | undefined>) {
@@ -28,32 +32,47 @@ export function Tabs({
   defaultValue,
   label,
   className,
+  panelClassName,
   keepMounted = false,
   size = "default",
+  variant = "segmented",
 }: TabsProps) {
   const initialTab = tabs.some((tab) => tab.id === defaultValue) ? defaultValue : tabs[0]?.id;
   const isSmall = size === "small";
+  const isUnderline = variant === "underline";
 
   return (
-    <RadixTabs.Root className={classNames(styles.root, className)} defaultValue={initialTab}>
+    <RadixTabs.Root
+      className={classNames(styles.root, isUnderline ? styles.rootUnderline : undefined, className)}
+      defaultValue={initialTab}
+    >
       <RadixTabs.List
         aria-label={label}
-        className={classNames(styles.list, isSmall ? styles.listSmall : undefined)}
+        className={classNames(
+          styles.list,
+          isSmall ? styles.listSmall : undefined,
+          isUnderline ? styles.listUnderline : undefined,
+        )}
       >
         {tabs.map((tab) => (
           <RadixTabs.Trigger
-            className={classNames(styles.trigger, isSmall ? styles.triggerSmall : undefined)}
+            className={classNames(
+              styles.trigger,
+              isSmall ? styles.triggerSmall : undefined,
+              isUnderline ? styles.triggerUnderline : undefined,
+            )}
             key={tab.id}
             value={tab.id}
           >
             {tab.label}
+            {tab.indicator ? <span aria-hidden="true" className={styles.indicator} /> : null}
           </RadixTabs.Trigger>
         ))}
       </RadixTabs.List>
       {tabs.map((tab) => {
         return (
           <RadixTabs.Content
-            className={styles.panel}
+            className={classNames(styles.panel, panelClassName)}
             forceMount={keepMounted || undefined}
             key={tab.id}
             value={tab.id}

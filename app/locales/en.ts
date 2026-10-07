@@ -1108,8 +1108,6 @@ const en = {
   "Zoom out": "Zoom out",
   "Expand list": "Expand list",
   "Show search": "Show search",
-  "Associations, cooperatives, collectives and community spaces — reviewed and on the map.":
-    "Associations, cooperatives, collectives and community spaces — reviewed and on the map.",
   "Search communities": "Search communities",
   "Search by name or interest": "Search by name or interest",
 } as const;
