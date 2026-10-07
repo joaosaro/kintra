@@ -1,3 +1,5 @@
+import { getPublicLogoUrl } from "./logo-url";
+
 import type {
   CategoryKey,
   DirectoryEntryType,
@@ -346,51 +348,25 @@ async function fetchLogoObjectPaths(
   }
 }
 
-async function signSummaryLogos(
-  supabase: SupabaseClient,
+/**
+ * Points summary logos at the public, cacheable thumbnail route instead of
+ * short-lived signed URLs, so cards can be cached and never show expired logos.
+ */
+function attachPublicLogoUrls(
   organizations: OrganizationSummary[],
   logoPaths: Map<string, string>,
 ) {
-  const logoEntries = organizations
-    .flatMap((org, index) => {
-      const entries: Array<{
-        index: number;
-        kind: "organization" | "umbrella";
-        objectPath: string;
-      }> = [];
-      const orgPath = logoPaths.get(org.id);
-      if (orgPath) entries.push({ index, kind: "organization", objectPath: orgPath });
-      if (org.umbrella) {
-        const umbrellaPath = logoPaths.get(org.umbrella.id);
-        if (umbrellaPath) entries.push({ index, kind: "umbrella", objectPath: umbrellaPath });
-      }
-      return entries;
-    });
+  for (const organization of organizations) {
+    const logoPath = logoPaths.get(organization.id);
 
-  if (logoEntries.length === 0) {
-    return organizations;
-  }
+    organization.logoUrl = logoPath ? getPublicLogoUrl(organization.id, logoPath) : null;
 
-  const { data: signed, error: signedError } = await supabase.storage
-    .from("submission-photos")
-    .createSignedUrls(
-      logoEntries.map((entry) => entry.objectPath),
-      60 * 15,
-    );
+    if (organization.umbrella) {
+      const umbrellaLogoPath = logoPaths.get(organization.umbrella.id);
 
-  if (signedError || !signed) {
-    return organizations;
-  }
-
-  for (const [signedIndex, entry] of logoEntries.entries()) {
-    if (entry.kind === "organization") {
-      organizations[entry.index].logoUrl = signed[signedIndex]?.signedUrl ?? null;
-      continue;
-    }
-
-    const umbrella = organizations[entry.index].umbrella;
-    if (umbrella) {
-      umbrella.logoUrl = signed[signedIndex]?.signedUrl ?? null;
+      organization.umbrella.logoUrl = umbrellaLogoPath
+        ? getPublicLogoUrl(organization.umbrella.id, umbrellaLogoPath)
+        : null;
     }
   }
 
@@ -612,7 +588,7 @@ export async function listOrganizations(
     ]),
   ];
   const logoPaths = await fetchLogoObjectPaths(admin, allIds);
-  return signSummaryLogos(supabase, organizations, logoPaths);
+  return attachPublicLogoUrls(organizations, logoPaths);
 }
 
 /**
@@ -654,7 +630,7 @@ export async function listOrganizationSummariesByIds(
   ];
   const logoPaths = await fetchLogoObjectPaths(admin, logoIds);
 
-  return signSummaryLogos(supabase, organizations, logoPaths);
+  return attachPublicLogoUrls(organizations, logoPaths);
 }
 
 async function getOrganizationHeroImageUrls(supabase: SupabaseClient, organizationId: string) {
@@ -795,7 +771,7 @@ export async function getOrganizationBySlug(
   if (admin && childOrgs.length > 0) {
     const childIds = childOrgs.map((o) => o.id);
     const childLogoPaths = await fetchLogoObjectPaths(admin, childIds);
-    organization.childSpaces = await signSummaryLogos(supabase, childOrgs, childLogoPaths);
+    organization.childSpaces = attachPublicLogoUrls(childOrgs, childLogoPaths);
   } else {
     organization.childSpaces = childOrgs;
   }

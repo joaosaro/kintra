@@ -1,7 +1,7 @@
 import {
   badRequest,
-  cardsCacheControl,
   requireCurrentDirectoryVersion,
+  versionedCacheControl,
 } from "~/lib/discovery/discovery-api.server";
 import { maxCardIds, parseCardIds } from "~/lib/discovery/discovery-request";
 import { listOrganizationSummariesByIds } from "~/lib/organizations/organizations";
@@ -23,5 +23,5 @@ export async function loader({ request }: { request: Request }) {
 
   const cards = await listOrganizationSummariesByIds(supabase, ids, createSupabaseAdminClient());
 
-  return Response.json({ version, cards }, { headers: { "Cache-Control": cardsCacheControl } });
+  return Response.json({ version, cards }, { headers: { "Cache-Control": versionedCacheControl } });
 }

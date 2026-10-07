@@ -6,9 +6,6 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 /** Versioned URLs never change content, so browsers and the CDN keep them. */
 export const versionedCacheControl = "public, max-age=31536000, s-maxage=31536000, immutable";
 
-/** Card logos are signed for 15 minutes, so cards stay in the CDN for 10. */
-export const cardsCacheControl = "public, max-age=0, s-maxage=600";
-
 const versionRedirectCacheControl = "public, max-age=0, s-maxage=5";
 
 export function redirectToDirectoryVersion(url: URL, version: number) {
