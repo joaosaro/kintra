@@ -85,6 +85,23 @@ idea.
 Idea stages are presented in public language rather than moderation language:
 new, gathering interest, active, and completed.
 
+### Listing Order
+
+Without a search, community results are ordered by a listing score computed in
+`public_directory_entries` (`listing_score`). Each tier outweighs all lower
+tiers combined:
+
+1. Verified owner (16).
+2. "How to join" filled in: support options or quote (8).
+3. Updated in the last 30 days (4).
+4. Description, public location, and contact details (1 each).
+
+Ties fall back to the name. An umbrella group ranks by its best member. With a
+search, relevance decides the order and the listing score only breaks ties, so
+a complete profile never outranks a better match. The score is cached with the
+versioned discovery index, so the recency points refresh on the next directory
+change.
+
 ### Responsive And State Behavior
 
 - Desktop always renders the result list and map side by side.

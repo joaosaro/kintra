@@ -123,7 +123,17 @@ function getSpaceUmbrellaScore(organization: OrganizationSummary, normalizedQuer
 function sortSpaces(a: OrganizationSummary, b: OrganizationSummary) {
   const sortDelta = (a.umbrella?.sortOrder ?? 0) - (b.umbrella?.sortOrder ?? 0);
 
-  return sortDelta || a.name.localeCompare(b.name);
+  return sortDelta || (b.listingScore ?? 0) - (a.listingScore ?? 0) || a.name.localeCompare(b.name);
+}
+
+// Browse priority from the public view: verified owner, how to join, recent
+// update, then profile completeness. A group ranks by its best member.
+function getListingScore(item: DiscoveryResultItem) {
+  if (item.type === "umbrella_group") {
+    return Math.max(0, ...item.organizations.map((organization) => organization.listingScore ?? 0));
+  }
+
+  return item.organization.listingScore ?? 0;
 }
 
 function getItemName(item: DiscoveryResultItem) {
@@ -176,8 +186,9 @@ function getResultScore(
   normalizedQuery: string,
   searchRanks: SearchRanks | undefined,
 ) {
+  // Without a query, the listing score decides the order (see the sort below).
   if (!normalizedQuery) {
-    return item.type === "umbrella_group" ? item.matchingCount : 0;
+    return 0;
   }
 
   if (item.type === "umbrella_group") {
@@ -330,6 +341,7 @@ export function composeDiscoveryResults({
       {
         bucket: getRankBucket(item, intent),
         score: getResultScore(item, normalizedQuery, searchRanks),
+        listing: getListingScore(item),
       },
     ]),
   );
@@ -347,6 +359,13 @@ export function composeDiscoveryResults({
 
     if (scoreDelta !== 0) {
       return scoreDelta;
+    }
+
+    // Relevance first; the listing score only orders equally relevant results.
+    const listingDelta = keyB.listing - keyA.listing;
+
+    if (listingDelta !== 0) {
+      return listingDelta;
     }
 
     if (a.type === "umbrella_group" && b.type === "umbrella_group") {

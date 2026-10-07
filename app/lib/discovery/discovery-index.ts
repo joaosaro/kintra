@@ -29,7 +29,8 @@ export const discoveryIndexFields = `
   umbrella_sort_order,
   organization_legal_form,
   public_position_status,
-  religious_affiliation_status
+  religious_affiliation_status,
+  listing_score
 `;
 
 function entryTypeFromRow(value: unknown): DirectoryEntryType {
@@ -72,5 +73,6 @@ export function mapDiscoveryIndexEntry(row: IndexRow): DiscoveryIndexEntry {
     publicPositionStatus: (row.public_position_status as PublicPositionStatus | null) ?? null,
     religiousAffiliationStatus:
       (row.religious_affiliation_status as ReligiousAffiliationStatus | null) ?? null,
+    listingScore: row.listing_score == null ? 0 : Number(row.listing_score),
   };
 }

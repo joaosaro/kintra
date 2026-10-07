@@ -102,6 +102,8 @@ export type OrganizationSummary = {
   umbrella: OrganizationUmbrellaSummary | null;
   publicPositionStatus: PublicPositionStatus | null;
   religiousAffiliationStatus: ReligiousAffiliationStatus | null;
+  /** Discovery browse priority; only set on summaries built from the index. */
+  listingScore?: number;
 };
 
 export type OrganizationUmbrellaSummary = {

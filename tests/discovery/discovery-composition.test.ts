@@ -40,6 +40,7 @@ function entry(overrides: Partial<DiscoveryIndexEntry> & Pick<DiscoveryIndexEntr
     organizationLegalForm: null,
     publicPositionStatus: null,
     religiousAffiliationStatus: null,
+    listingScore: 0,
     ...overrides,
   } satisfies DiscoveryIndexEntry;
 }
@@ -269,4 +270,57 @@ test("server-rendered rows drop umbrella group members but keep counts", () => {
   assert.equal(group.type === "umbrella_group" && group.organizations.length, 0);
   assert.equal(group.type === "umbrella_group" && group.matchingCount, 3);
   assert.equal(orphanRow, results[1]);
+});
+
+test("browse order puts owners first, then how to join, then recency and completeness", () => {
+  // Scores from the public view: owner 16, how to join 8, recent 4, extras 1 each.
+  const { results } = composeDiscoveryResults({
+    organizations: indexEntriesToSummaries([
+      entry({ id: "complete", name: "Associação Completa", listingScore: 8 + 4 + 3 }),
+      entry({ id: "owned", name: "Zona Gerida", listingScore: 16 }),
+      entry({ id: "join", name: "Junta-te", listingScore: 8 }),
+      entry({ id: "recent", name: "Recente", listingScore: 4 + 3 }),
+      entry({ id: "empty", name: "Baldio", listingScore: 0 }),
+    ]),
+    query: "",
+  });
+
+  assert.deepEqual(names(results), [
+    "Zona Gerida",
+    "Associação Completa",
+    "Junta-te",
+    "Recente",
+    "Baldio",
+  ]);
+});
+
+test("a group ranks by its best member", () => {
+  const { results } = composeDiscoveryResults({
+    organizations: indexEntriesToSummaries([
+      umbrella,
+      ...members.map((member) =>
+        member.id === "cne-651" ? { ...member, listingScore: 16 } : member,
+      ),
+      entry({ id: "join", name: "Associação Aberta", listingScore: 8 }),
+    ]),
+    query: "",
+  });
+
+  assert.deepEqual(names(results), ["group:CNE — Corpo Nacional de Escuta", "Associação Aberta"]);
+});
+
+test("listing score never outranks a better search match", () => {
+  const { results } = composeDiscoveryResults({
+    organizations: indexEntriesToSummaries([
+      entry({ id: "owned", name: "Bairro Gerido", listingScore: 31 }),
+      entry({ id: "match", name: "Hortas de Lisboa", listingScore: 0 }),
+    ]),
+    query: "hortas",
+    searchRanks: new Map([
+      ["owned", 0.1],
+      ["match", 0.1],
+    ]),
+  });
+
+  assert.equal(names(results)[0], "Hortas de Lisboa");
 });

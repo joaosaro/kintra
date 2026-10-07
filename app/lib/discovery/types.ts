@@ -101,6 +101,8 @@ export type DiscoveryIndexEntry = {
   organizationLegalForm: OrganizationLegalForm | null;
   publicPositionStatus: PublicPositionStatus | null;
   religiousAffiliationStatus: ReligiousAffiliationStatus | null;
+  /** Browse priority from the public view (owner, how to join, recency, completeness). */
+  listingScore: number;
 };
 
 export type DiscoveryIndex = {
