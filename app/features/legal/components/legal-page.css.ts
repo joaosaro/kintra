@@ -22,7 +22,7 @@ export const intro = style({
 
 export const eyebrow = style({
   margin: 0,
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 13,
   fontWeight: vars.font.strong,
   letterSpacing: ".14em",
@@ -92,7 +92,7 @@ export const navigationLink = style({
 
 export const navigationLinkActive = style({
   background: vars.color.soft,
-  color: vars.color.positive,
+  color: vars.color.accent,
 });
 
 export const content = style({

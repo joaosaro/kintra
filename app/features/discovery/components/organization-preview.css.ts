@@ -48,7 +48,7 @@ export const media = style({
   overflow: "hidden",
   borderRadius: 6,
   border: `1px solid ${vars.color.line}`,
-  background: "#fff",
+  background: vars.color.white,
   "@media": { "screen and (max-width: 720px)": { minHeight: 110 } },
 });
 globalStyle(`${media} img`, {
@@ -68,7 +68,7 @@ export const mediaFallback = style([
 globalStyle(`${mediaFallback} > span`, {
   width: 64,
   height: 64,
-  background: "rgba(255, 255, 255, 0.35)",
+  background: `color-mix(in srgb, ${vars.color.white} 35%, transparent)`,
 });
 globalStyle(`${mediaFallback} svg`, {
   width: 34,
@@ -86,7 +86,7 @@ export const meta = style({
 });
 globalStyle(`${meta} svg`, { width: 17 });
 export const status = style({});
-globalStyle(`${status} strong`, { color: vars.color.positive });
+globalStyle(`${status} strong`, { color: vars.color.accent });
 export const actions = style({
   display: "flex",
   gap: 8,

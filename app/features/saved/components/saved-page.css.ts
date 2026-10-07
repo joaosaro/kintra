@@ -10,7 +10,7 @@ export const main = style({
 });
 export const eyebrow = style({
   margin: "0 0 14px",
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 13,
   fontWeight: 750,
   letterSpacing: ".12em",
@@ -50,7 +50,7 @@ export const itemLink = style({
 });
 export const itemCategory = style({
   margin: "0 0 4px",
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 12,
   fontWeight: 750,
   letterSpacing: ".1em",

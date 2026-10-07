@@ -50,7 +50,7 @@ const thumbBase = {
 export const thumbLogo = style({
   ...thumbBase,
   border: `1px solid ${vars.color.line}`,
-  background: "#fff",
+  background: vars.color.white,
 });
 
 globalStyle(`${thumbLogo} img`, {

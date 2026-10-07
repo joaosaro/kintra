@@ -7,7 +7,7 @@ export const page = style({
   display: "grid",
   placeItems: "center",
   padding: 24,
-  background: "radial-gradient(circle at 12% 18%, rgba(196,223,181,.7), transparent 32%), #f7f3ec",
+  background: `radial-gradient(circle at 12% 18%, ${vars.color.accentSoft}, transparent 32%), ${vars.color.soft}`,
 });
 
 export const card = style({
@@ -15,8 +15,8 @@ export const card = style({
   overflow: "hidden",
   border: `1px solid ${vars.color.line}`,
   borderRadius: 28,
-  background: "rgba(255, 253, 250, .96)",
-  boxShadow: "0 28px 80px rgba(35, 45, 38, .14)",
+  background: `color-mix(in srgb, ${vars.color.paper} 96%, transparent)`,
+  boxShadow: "0 28px 80px rgba(24, 24, 24, .14)",
 });
 
 export const logo = style({
@@ -45,7 +45,7 @@ export const content = style({
 
 export const eyebrow = style({
   margin: 0,
-  color: "#3e7c38",
+  color: vars.color.accent,
   fontSize: 13,
   fontWeight: 750,
   letterSpacing: ".1em",
@@ -70,10 +70,10 @@ export const description = style({
 export const error = style({
   margin: 0,
   padding: 14,
-  border: "1px solid #e6b8b8",
+  border: `1px solid color-mix(in srgb, ${vars.color.danger} 30%, transparent)`,
   borderRadius: 12,
-  background: "#fff1f1",
-  color: "#8b2525",
+  background: vars.color.dangerSoft,
+  color: vars.color.danger,
   lineHeight: 1.45,
 });
 
@@ -86,14 +86,14 @@ export const google = style({
   marginTop: 6,
   border: `1px solid ${vars.color.lineStrong}`,
   borderRadius: 999,
-  background: "#fff",
+  background: vars.color.white,
   color: vars.color.ink,
   fontWeight: 750,
-  boxShadow: "0 8px 22px rgba(17, 24, 39, .08)",
+  boxShadow: "0 8px 22px rgba(24, 24, 24, .08)",
   selectors: {
     "&:hover": {
       transform: "translateY(-1px)",
-      boxShadow: "0 12px 26px rgba(17, 24, 39, .12)",
+      boxShadow: "0 12px 26px rgba(24, 24, 24, .12)",
     },
   },
 });
@@ -105,7 +105,7 @@ export const googleMark = style({
   placeItems: "center",
   borderRadius: "50%",
   background: "conic-gradient(from -45deg, #4285f4 0 25%, #34a853 0 50%, #fbbc05 0 75%, #ea4335 0)",
-  color: "#fff",
+  color: vars.color.white,
   fontWeight: 850,
 });
 

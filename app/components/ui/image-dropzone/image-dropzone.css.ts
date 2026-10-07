@@ -28,18 +28,18 @@ export const dropzone = style({
   padding: 14,
   border: `1.5px dashed ${vars.color.lineStrong}`,
   borderRadius: vars.radius.control,
-  background: "#fbfaf6",
+  background: vars.color.paper,
   color: vars.color.muted,
   textAlign: "center",
   cursor: "pointer",
   transition: "border-color 140ms ease, background 140ms ease, color 140ms ease",
   selectors: {
     "&:hover": {
-      borderColor: vars.color.positive,
+      borderColor: vars.color.accent,
       color: vars.color.ink,
     },
     "&:focus-within": {
-      outline: `3px solid color-mix(in srgb, ${vars.color.positive} 24%, transparent)`,
+      outline: `3px solid color-mix(in srgb, ${vars.color.accent} 24%, transparent)`,
       outlineOffset: 2,
     },
   },
@@ -55,14 +55,14 @@ export const compactDropzone = style([
 ]);
 
 export const active = style({
-  borderColor: vars.color.positive,
-  background: "#f2f7ed",
+  borderColor: vars.color.accent,
+  background: vars.color.accentSoft,
   color: vars.color.ink,
 });
 
 export const rejected = style({
-  borderColor: "#a33c24",
-  background: "#fff7f4",
+  borderColor: vars.color.danger,
+  background: vars.color.dangerSoft,
 });
 
 export const disabled = style({
@@ -128,7 +128,7 @@ export const overlayAction = style({
   padding: "5px 9px",
   border: `1px solid ${vars.color.lineStrong}`,
   borderRadius: 6,
-  background: "rgba(255,255,255,.94)",
+  background: `color-mix(in srgb, ${vars.color.white} 94%, transparent)`,
   color: vars.color.ink,
   font: "inherit",
   fontSize: 12,
@@ -138,7 +138,7 @@ export const overlayAction = style({
 
 export const error = style({
   margin: 0,
-  color: "#a33c24",
+  color: vars.color.danger,
   fontSize: 13,
   fontWeight: 650,
 });
@@ -161,20 +161,20 @@ export const photoCard = style({
   overflow: "hidden",
   border: `1px solid ${vars.color.line}`,
   borderRadius: vars.radius.control,
-  background: "#fff",
+  background: vars.color.white,
   transition: "box-shadow 140ms ease, transform 140ms ease",
 });
 
 export const dragging = style({
   zIndex: 2,
-  boxShadow: "0 12px 30px rgba(33,45,29,.18)",
+  boxShadow: "0 12px 30px rgba(24, 24, 24, .18)",
 });
 
 export const photoImage = style({
   width: "100%",
   aspectRatio: "4 / 3",
   objectFit: "cover",
-  background: "#f1efe7",
+  background: vars.color.soft,
 });
 
 export const photoActions = style({

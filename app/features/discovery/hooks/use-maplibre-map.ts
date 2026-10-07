@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { getCategory } from "~/lib/organizations/fixtures";
+import { palette } from "~/styles/theme.css";
 
 import type { BoundaryFeatureCollection } from "./use-initiative-boundary";
 import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
@@ -206,10 +207,10 @@ function referencePointsToFeatureCollection(
         coordinates: point.coordinates,
       },
       properties: {
-        haloColor: "#5a9a52",
+        haloColor: palette.accent,
         haloOpacity: 0.22,
         haloSize: point.certainty === "approximate" ? 22 : 10,
-        coreColor: "#3e7c38",
+        coreColor: palette.accent,
         coreOpacity: 0.46,
         coreSize: point.certainty === "approximate" ? 6.5 : 7,
       },
@@ -232,10 +233,10 @@ function addOrganizationLayers(map: MapLibreMap, data: OrganizationFeatureCollec
     source: ORGANIZATIONS_SOURCE_ID,
     filter: ["has", "point_count"],
     paint: {
-      "circle-color": "#1f5139",
+      "circle-color": palette.ink,
       "circle-opacity": 0.92,
       "circle-radius": ["step", ["get", "point_count"], 18, 8, 22, 20, 28],
-      "circle-stroke-color": "#f6f5ef",
+      "circle-stroke-color": palette.paper,
       "circle-stroke-width": 2,
     },
   });
@@ -251,7 +252,7 @@ function addOrganizationLayers(map: MapLibreMap, data: OrganizationFeatureCollec
       "text-size": 12,
     },
     paint: {
-      "text-color": "#f6f5ef",
+      "text-color": palette.paper,
     },
   });
 
@@ -290,7 +291,7 @@ function addInitiativeBoundaryLayers(
     type: "fill",
     source: INITIATIVE_BOUNDARY_SOURCE_ID,
     paint: {
-      "fill-color": "#d6ecce",
+      "fill-color": palette.accent,
       "fill-opacity": 0.18,
     },
   });
@@ -300,7 +301,7 @@ function addInitiativeBoundaryLayers(
     type: "line",
     source: INITIATIVE_BOUNDARY_SOURCE_ID,
     paint: {
-      "line-color": "#7ea56e",
+      "line-color": palette.accent,
       "line-opacity": 0.5,
       "line-width": 2,
     },

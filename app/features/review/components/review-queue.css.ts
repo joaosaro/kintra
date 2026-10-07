@@ -18,7 +18,7 @@ export const header = style({
 });
 export const eyebrow = style({
   margin: "0 0 12px",
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 13,
   fontWeight: 750,
   letterSpacing: ".12em",

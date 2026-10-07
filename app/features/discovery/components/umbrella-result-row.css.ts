@@ -8,7 +8,7 @@ export const umbrellaRow = style([
   row,
   {
     gridTemplateColumns: "auto minmax(0,1fr)",
-    background: "rgba(45,111,130,.055)",
+    background: `color-mix(in srgb, ${vars.color.accent} 5%, transparent)`,
     selectors: {
       "&::before": {
         content: "",

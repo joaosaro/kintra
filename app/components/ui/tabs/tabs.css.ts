@@ -40,13 +40,13 @@ export const trigger = style({
       color: vars.color.ink,
     },
     "&:focus-visible": {
-      outline: `2px solid ${vars.color.positive}`,
+      outline: `2px solid ${vars.color.accent}`,
       outlineOffset: 2,
     },
     '&[data-state="active"]': {
       background: vars.color.white,
       color: vars.color.ink,
-      boxShadow: "0 1px 3px rgba(17, 24, 39, 0.08)",
+      boxShadow: "0 1px 3px rgba(24, 24, 24, 0.08)",
     },
   },
 });
@@ -64,7 +64,7 @@ export const panel = style({
       display: "none",
     },
     "&:focus-visible": {
-      outline: `2px solid ${vars.color.positive}`,
+      outline: `2px solid ${vars.color.accent}`,
       outlineOffset: 4,
     },
   },

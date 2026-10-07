@@ -27,7 +27,7 @@ globalStyle(`${search} input`, {
   minHeight: 46,
   border: `1px solid ${vars.color.lineStrong}`,
   borderRadius: 8,
-  background: "white",
+  background: vars.color.white,
   padding: "0 14px 0 42px",
   boxSizing: "border-box",
 });

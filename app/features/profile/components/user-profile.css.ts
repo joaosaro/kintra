@@ -21,7 +21,7 @@ export const intro = style({
 
 export const eyebrow = style({
   margin: "0 0 14px",
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 13,
   fontWeight: 750,
   letterSpacing: ".12em",
@@ -188,7 +188,7 @@ globalStyle(`${affiliationItem} h3`, {
 
 export const affiliationMeta = style({
   margin: "0 0 6px",
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 12,
   fontWeight: 750,
   letterSpacing: ".08em",

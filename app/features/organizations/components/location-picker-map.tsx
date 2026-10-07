@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 
+import { palette } from "~/styles/theme.css";
+
 import type { Map as MapLibreMap, Marker as MapLibreMarker } from "maplibre-gl";
 
 const LISBON: [number, number] = [-9.1393, 38.7223];
 const MAP_STYLE = "https://tiles.openfreemap.org/styles/liberty";
-const MARKER_COLOR = "#3e7c38";
+const MARKER_COLOR = palette.accent;
 
 export function LocationPickerMap({
   className,

@@ -11,7 +11,7 @@ export const main = style({
 export const intro = style({ display: "grid", gap: 16, marginBottom: 44, maxWidth: 760 });
 export const eyebrow = style({
   margin: 0,
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 13,
   fontWeight: 750,
   letterSpacing: ".12em",
@@ -33,7 +33,7 @@ export const card = style({
   padding: "24px clamp(20px, 4vw, 34px)",
   border: `1px solid ${vars.color.line}`,
   borderRadius: 24,
-  background: "#fff",
+  background: vars.color.white,
 });
 globalStyle(`${card} h2, ${card} h3`, { margin: 0, color: vars.color.ink });
 globalStyle(`${card} p, ${card} li`, { color: vars.color.ink, lineHeight: 1.65 });
@@ -49,11 +49,11 @@ export const checkbox = style({
   lineHeight: 1.55,
 });
 export const hiddenField = style({ position: "absolute", left: "-10000px" });
-export const error = style({ margin: 0, color: "#8f341f", fontSize: 14 });
+export const error = style({ margin: 0, color: vars.color.danger, fontSize: 14 });
 export const success = style({
   padding: 20,
   borderRadius: 18,
-  background: "rgba(62, 124, 56, 0.1)",
+  background: `color-mix(in srgb, ${vars.color.accent} 10%, transparent)`,
   color: vars.color.ink,
   lineHeight: 1.6,
 });

@@ -24,7 +24,7 @@ export const initiativeHeader = style({
 
 globalStyle(`${initiativeHeader} p`, {
   margin: "0 0 8px",
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 13,
   fontWeight: 750,
   lineHeight: 1.4,
@@ -56,7 +56,7 @@ export const initiativeBlock = style({
   padding: 18,
   border: `1px solid ${vars.color.line}`,
   borderRadius: 8,
-  background: "rgba(255,255,255,.72)",
+  background: `color-mix(in srgb, ${vars.color.white} 72%, transparent)`,
 });
 
 export const initiativeBlockIcon = style({
@@ -66,8 +66,8 @@ export const initiativeBlockIcon = style({
   placeItems: "center",
   marginBottom: 12,
   borderRadius: vars.radius.round,
-  background: vars.color.positiveSoft,
-  color: vars.color.positive,
+  background: vars.color.accentSoft,
+  color: vars.color.accent,
 });
 
 globalStyle(`${initiativeBlockIcon} svg`, {
@@ -106,7 +106,7 @@ export const featuredInitiative = style({
   border: `1px solid ${vars.color.lineStrong}`,
   borderRadius: 8,
   background: vars.color.white,
-  boxShadow: "0 18px 42px rgba(45, 38, 24, .08)",
+  boxShadow: vars.shadow.floating,
 });
 
 export const initiativeMapCard = style({
@@ -116,8 +116,8 @@ export const initiativeMapCard = style({
   padding: 18,
   border: `1px solid ${vars.color.lineStrong}`,
   borderRadius: 12,
-  background: "rgba(255,255,255,.82)",
-  boxShadow: "0 18px 42px rgba(45, 38, 24, .08)",
+  background: `color-mix(in srgb, ${vars.color.white} 82%, transparent)`,
+  boxShadow: vars.shadow.floating,
 });
 
 export const initiativeMapHeader = style({
@@ -179,7 +179,7 @@ export const initiativeMapFrame = style({
 
 export const featuredEyebrow = style({
   margin: 0,
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 12,
   fontWeight: 800,
   letterSpacing: ".04em",
@@ -195,7 +195,7 @@ globalStyle(`${featuredInitiative} h3`, {
 
 globalStyle(`${featuredInitiative} p`, {
   margin: 0,
-  color: "#30363d",
+  color: vars.color.ink,
   lineHeight: 1.6,
 });
 
@@ -234,7 +234,7 @@ globalStyle(`${initiativeRail} button`, {
   padding: "10px 12px",
   border: `1px solid ${vars.color.line}`,
   borderRadius: 8,
-  background: "rgba(255,255,255,.72)",
+  background: `color-mix(in srgb, ${vars.color.white} 72%, transparent)`,
   color: vars.color.ink,
   font: "inherit",
   textAlign: "left",
@@ -242,8 +242,8 @@ globalStyle(`${initiativeRail} button`, {
 });
 
 globalStyle(`${initiativeRail} button[aria-pressed="true"]`, {
-  borderColor: vars.color.positive,
-  background: vars.color.positiveSoft,
+  borderColor: vars.color.accent,
+  background: vars.color.accentSoft,
 });
 
 globalStyle(`${initiativeRail} strong`, {

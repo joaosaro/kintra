@@ -11,7 +11,7 @@ export const main = style({
 export const header = style({ display: "grid", gap: 12, marginBottom: 32 });
 export const eyebrow = style({
   margin: 0,
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 13,
   fontWeight: 750,
   letterSpacing: ".12em",

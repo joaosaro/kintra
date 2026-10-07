@@ -22,7 +22,7 @@ export const row = style({
 });
 
 export const rowSelected = style({
-  background: vars.color.positiveSoft,
+  background: vars.color.accentSoft,
   selectors: {
     "&::before": {
       content: "",
@@ -30,7 +30,7 @@ export const rowSelected = style({
       inset: "12px auto 12px 0",
       width: 3,
       borderRadius: vars.radius.round,
-      background: vars.color.positive,
+      background: vars.color.accent,
     },
   },
 });
@@ -50,7 +50,7 @@ const rowVisual = {
 export const rowLogo = style({
   ...rowVisual,
   border: `1px solid ${vars.color.line}`,
-  background: "#fff",
+  background: vars.color.white,
   "@media": { "screen and (max-width: 620px)": { width: 56, height: 56 } },
 });
 
@@ -80,9 +80,9 @@ export const select = style({
   fontSize: 0,
   cursor: "pointer",
   selectors: {
-    "&:hover": { background: "rgba(62, 124, 56, 0.045)" },
+    "&:hover": { background: `color-mix(in srgb, ${vars.color.accent} 4.5%, transparent)` },
     "&:focus-visible": {
-      outline: `2px solid ${vars.color.positive}`,
+      outline: `2px solid ${vars.color.accent}`,
       outlineOffset: -3,
     },
   },
@@ -156,7 +156,7 @@ export const activitySignal = style({
   display: "flex",
   alignItems: "center",
   gap: 6,
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 11,
   fontWeight: 700,
 });
@@ -166,7 +166,7 @@ globalStyle(`${activitySignal} > span:first-child`, {
   height: 6,
   flex: "0 0 6px",
   borderRadius: "50%",
-  background: vars.color.positive,
+  background: vars.color.accent,
 });
 
 globalStyle(`${activitySignal} > span:last-child`, {
@@ -223,7 +223,7 @@ export const mapAction = style({
   display: "inline-flex",
   alignItems: "center",
   gap: 5,
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 12,
   fontWeight: 700,
 });

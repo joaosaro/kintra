@@ -4,8 +4,7 @@ import { vars } from "~/styles/theme.css";
 
 export const page = style({
   minHeight: "100vh",
-  background:
-    "radial-gradient(circle at top left, rgba(62, 124, 56, 0.12), transparent 30%), linear-gradient(180deg, #f7f3ea 0%, #fcfbf7 100%)",
+  background: `radial-gradient(circle at top left, ${vars.color.accentSoft}, transparent 30%), linear-gradient(180deg, ${vars.color.soft} 0%, ${vars.color.paper} 100%)`,
 });
 
 export const main = style({
@@ -22,7 +21,7 @@ export const intro = style({
 
 export const eyebrow = style({
   margin: 0,
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 13,
   fontWeight: 750,
   letterSpacing: ".14em",
@@ -51,7 +50,7 @@ export const betaNote = style({
   maxWidth: 720,
   padding: "14px 16px",
   borderRadius: 16,
-  background: "rgba(62, 124, 56, 0.08)",
+  background: `color-mix(in srgb, ${vars.color.accent} 8%, transparent)`,
   border: `1px solid ${vars.color.line}`,
   color: vars.color.ink,
   fontSize: 14,
@@ -64,7 +63,7 @@ export const list = style({
 });
 
 export const item = style({
-  background: "rgba(255,255,255,0.72)",
+  background: `color-mix(in srgb, ${vars.color.white} 72%, transparent)`,
   border: `1px solid ${vars.color.line}`,
   borderRadius: 28,
   padding: "24px clamp(20px, 3vw, 30px)",
