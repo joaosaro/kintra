@@ -262,6 +262,9 @@ References:
 
 ## Priority 1: Capacity and Performance Work
 
+The execution plan for §1–§4 and the search part of §7 is in
+[`discovery-search-scaling-prd.md`](./discovery-search-scaling-prd.md).
+
 ### 1. Bound public list queries
 
 The public directory query returns every approved entry and has no pagination

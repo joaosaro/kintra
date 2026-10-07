@@ -5,17 +5,23 @@ const broadFamilyTerms = [
   "escuteiro",
   "escuteiros",
   "escutismo",
+  "escoteiro",
+  "escoteiros",
+  "escotismo",
   "scout",
   "scouts",
   "scouting",
 ];
 
-const scoutFamilyTerms = [
+export const scoutFamilyTerms = [
   "cne",
   "aep",
   "escuteiro",
   "escuteiros",
   "escutismo",
+  "escoteiro",
+  "escoteiros",
+  "escotismo",
   "scout",
   "scouts",
   "scouting",
@@ -43,7 +49,7 @@ function queryMatchesAnyTerm(normalizedQuery: string, terms: string[]) {
   return terms.some((term) => term && (normalizedQuery === term || term.includes(normalizedQuery)));
 }
 
-function isFamilyToken(token: string) {
+export function isFamilyToken(token: string) {
   return scoutFamilyTerms.some((term) => token.includes(term));
 }
 

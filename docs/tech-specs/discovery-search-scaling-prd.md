@@ -1,0 +1,440 @@
+# PRD: Discovery Search Scaling (10k Entries on Free Tiers)
+
+Status: In progress (Phase 1 applied)
+Owner: João Saro
+Last updated: 2026-10-07
+
+Related:
+
+- `docs/product-specs/discovery.md`
+- `docs/tech-specs/production-readiness-20k-monthly-visits.md` (Priority 1, §1–§4 and §7)
+- `docs/tech-specs/kintrae-technical-spec.md`
+- `docs/tech-specs/kintrae-testing-strategy.md`
+
+## 1. Problem
+
+Discovery currently ships the entire directory to every visitor:
+
+- `app/routes/home.tsx` calls `loadDiscovery`
+  (`app/lib/discovery/discovery.server.ts`). That fetches every approved row
+  from `public_directory_entries`, signs every logo, filters in JavaScript, and
+  returns the full `organizations` array as well as the composed `results`.
+- The client (`discovery-shell.tsx`) re-filters the full array on every filter
+  change.
+- Responses use `private, no-store` and `Vary: Cookie`, so nothing is cached.
+
+With 238 entries a request to `/en` already produces 733 KB of HTML (236 KB
+gzipped). Both payload and egress grow with the size of the whole directory,
+not with what the visitor sees.
+
+**Target load:** 10,000 directory entries and about 100 visitors per day (about
+3k visits and about 30k page or filter requests per month), staying on the
+**Supabase Free** and **Vercel Hobby** plans.
+
+| Resource | Free limit | Current design at 10k | Target after this work |
+|---|---|---|---|
+| Supabase DB egress | 5 GB/mo | ~450 GB | ≤ 3 GB |
+| Supabase cached (Storage) egress | 5 GB/mo | logos via per-request signed URLs | ≤ 4 GB (after Phase 8) |
+| Supabase DB size | 500 MB | ~30 MB | ~100 MB with search indexes |
+| Vercel data transfer | 100 GB/mo | ~300 GB | ≤ 15 GB |
+| Vercel Active CPU | 4 h/mo | high (serializing 10k rows) | ≤ 1 h |
+| Vercel invocations | 1M/mo | ~30k | ~60k |
+
+Vercel Hobby limits are hard caps: going over one disables the feature until
+the limit resets. Supabase Free has no usable backups.
+
+## 2. Goals
+
+1. Discovery works at 10k entries and stays within the free-tier budgets above.
+2. Category, location, type, legal form, umbrella, public position and
+   religious affiliation filters stay **instant**, with no network round trip.
+3. Text search becomes indexed, accent-insensitive, prefix-aware and
+   typo-tolerant, and is ranked in Postgres.
+4. The result list is paginated (24 per page) and still works without
+   JavaScript and for search engines.
+5. Anonymous discovery traffic is served mostly from the Vercel CDN.
+6. The directory database is backed up daily at no cost.
+
+## 3. Non-goals
+
+- An external search engine (Elasticsearch, Meilisearch, Typesense, Algolia).
+  Postgres full-text search plus `pg_trgm` covers this scale. Revisit only if
+  measurements show quality or latency gaps.
+- Viewport (bounding-box) map loading or vector tiles. These are only needed
+  well beyond 10k entries.
+- Redesigning the discovery UI. Visual changes are limited to a "Show more"
+  control and loading skeletons for cards.
+- Changing profile, saved, admin or review pages beyond what shared types
+  require.
+- Logo delivery changes. Those are a separate later phase (Phase 8).
+
+## 4. Solution Overview
+
+The design is a hybrid: a client-side index for the instant structured
+filters, plus server-side text search and card details.
+
+```
+                        ┌──────────── Vercel CDN (cached by version) ───────────┐
+Browser ── HTML (SSR) ──┤ /:lang            anonymous: s-maxage=60, swr=600     │
+        ── index ───────┤ /api/discovery/index?v=N    immutable                 │
+        ── search ──────┤ /api/discovery/search?q=&v=N immutable                │
+        ── cards ───────┤ /api/discovery/cards?ids=&v=N s-maxage=1800 (logos)   │
+        ── saved ───────┤ /api/saved/slugs  private, no-store (auth only)       │
+                        └──────────────────────────┬────────────────────────────┘
+                                                   │ cache miss only
+                                             Supabase Postgres
+                         directory_meta.version · search_directory() RPC · GIN indexes
+```
+
+### 4.1 Versioned, cache-forever data
+
+- `public.directory_meta` holds a single row with `version bigint`. Triggers on
+  `spaces`, `initiatives` and `umbrella_organizations` bump it on any insert,
+  update or delete. That covers approvals, rejections, edits and removals.
+- Every public data URL includes `v=<version>`. When the data changes, the
+  version changes, so cached responses never need to be invalidated.
+- Public data routes use a **cookie-less, per-request** anon Supabase client.
+  They never set cookies, because Vercel does not cache responses with
+  `Set-Cookie`.
+- Supabase is read about once per directory change per CDN region. Every other
+  request reads only the version row.
+
+### 4.2 Discovery index (client-side filtering)
+
+`DiscoveryIndex = { version, entries: DiscoveryIndexEntry[], umbrellas: DiscoveryIndexUmbrella[] }`
+
+- `DiscoveryIndexEntry` holds only what filtering, composition and the map need:
+  `id, slug, name, acronym, organizationType, primaryCategory, categories,
+  city, neighborhood, location, isUmbrella, umbrellaId, organizationLegalForm,
+  publicPositionStatus, religiousAffiliationStatus`.
+- `DiscoveryIndexUmbrella`: `id, slug, name, acronym, aliases, primaryCategory,
+  categories, relationshipLabel, sortOrder`.
+- Coordinates come from `public_directory_entries`, which already applies
+  `location_visibility` and coordinate projection. Hidden locations stay hidden.
+- Size budget: ≤ 600 KB gzipped at 10k entries.
+
+### 4.3 Text search (Postgres)
+
+- `search_vector tsvector` on each base table, maintained by a trigger. The
+  RPC reads the base tables because the public view's `security_barrier` would
+  block index use. It uses the `simple` config over unaccented, lowercased
+  text, with weights:
+  - A: name, acronym, umbrella aliases
+  - B: categories, neighborhood, city
+  - C: description
+- `search_name text` (unaccented `name + acronym`) with a trigram index, for
+  typo tolerance.
+- The `search_directory(tsq, raw, max_results)` RPC returns ranked
+  `(id, rank, via_umbrella)`. Members of a matching umbrella are included with
+  a lower rank.
+- The query string is built in TypeScript by a pure function that whitelists
+  tokens to `[a-z0-9]+`, adds the `:*` prefix and expands scout-family terms.
+  This replaces the current string-interpolated `ilike` PostgREST filter.
+
+### 4.4 Cards and pagination
+
+- Results are composed on the client from the index, then paginated 24 at a
+  time. An umbrella group counts as one result item.
+- Card details (description, logo and so on) for the visible items are fetched
+  in batches of up to 24 ids and cached in memory by id.
+- "Show more" is a real `<Link to="?page=N+1">`. JavaScript intercepts it and
+  extends the list in place. Without JavaScript, the server renders that page.
+
+### 4.5 Server rendering and personal data
+
+- The home loader returns `{ version, firstPage, total, filters }`, not the full
+  index.
+- The loader fetches the index and search results through the CDN URLs, so a
+  cache hit costs no Supabase egress.
+- `savedSlugs` moves to a private `api/saved/slugs` route that is called only
+  for signed-in users, so anonymous HTML holds no personal data and can be
+  cached.
+- The duplicate `auth.getUser()` call in the home loader is removed. The loader
+  reuses the root loader's user.
+
+## 5. Requirements
+
+### Functional
+
+- **F1.** All existing filters behave as today, including the location filter
+  saved in `localStorage` and umbrella grouping.
+- **F2.** Text search matches name, acronym, categories, neighborhood, city and
+  description, plus umbrella name, acronym and aliases.
+- **F3.** Text search ignores accents and case, matches word prefixes ("assoc"
+  finds "Associação") and tolerates small typos in names.
+- **F4.** Scout-family queries ("escuteiros", "CNE", "AEP", "scouts") keep their
+  current grouping and ranking behavior (`search-intent.ts`).
+- **F5.** The list shows 24 results, then "Show more". The map shows all
+  matching pins.
+- **F6.** `?page=N` renders on the server and is crawlable.
+- **F7.** Saved state, map focus, onboarding and the landing hero keep working.
+
+### Non-functional
+
+- **N1.** Anonymous home HTML is ≤ 60 KB gzipped.
+- **N2.** Search RPC p95 is ≤ 50 ms at 10k rows (Bitmap Index Scan on GIN).
+- **N3.** The search response appears ≤ 400 ms after the user stops typing
+  (250 ms debounce plus the request).
+- **N4.** Public data responses never include `Set-Cookie` or per-user data.
+- **N5.** Signed-in responses keep `private, no-store`.
+- **N6.** No new styling system or test tooling. Unit tests cover pure
+  functions only (`docs/tech-specs/kintrae-testing-strategy.md`).
+
+## 6. Task Breakdown
+
+Each phase is planned as one PR, in order. Check off tasks as they land.
+
+### Phase 1: Database search foundation
+
+- [x] Create `supabase/migrations/20261007120000_directory_search.sql`.
+- [x] Enable the `unaccent` and `pg_trgm` extensions in the `extensions` schema.
+- [x] Add the immutable wrapper `private.immutable_unaccent(text)`.
+- [x] Add `search_vector tsvector` and `search_name text` to `spaces`,
+      `initiatives` and `umbrella_organizations`.
+- [x] Add the trigger function `private.set_directory_search_fields()` with the
+      weighting from §4.3. Attach it `before insert or update` of the searched
+      columns on all 3 tables.
+- [x] Backfill existing rows, with the `*_set_updated_at` triggers disabled so
+      `updated_at` is not touched.
+- [x] Add `GIN (search_vector)` and `GIN (search_name gin_trgm_ops)` indexes on
+      all 3 tables.
+- [x] ~~Recreate `public_directory_entries` with the search columns.~~ Not
+      needed: the view is `security_barrier`, which stops `@@` and trigram
+      predicates from reaching the GIN indexes. The RPC reads the base tables
+      instead (see below), and the view is unchanged.
+- [x] Create `public.directory_meta (id boolean primary key default true,
+      version bigint not null)`. Seed it, enable RLS with a public `select`
+      policy, and grant `select` only to `anon` and `authenticated`.
+- [x] Add statement-level `security definer` triggers that bump
+      `directory_meta.version` on the 3 tables. This includes umbrella edits,
+      which change members' context.
+- [x] Create the RPC `public.search_directory(tsq text, raw text,
+      max_results int default 2000)`, returning
+      `(id uuid, rank real, via_umbrella boolean)` and granted to `anon` and
+      `authenticated`. It is `security definer` over the base tables, filters
+      `status = 'approved'` explicitly, and returns only ids and ranks.
+      Trigram matching uses `<%` with `word_similarity_threshold = 0.4`, for
+      queries of 3 or more characters. `max_results` is clamped to 1–2000.
+- [x] Narrow umbrella expansion so members are added only when the umbrella's
+      name, acronym or aliases match, not its description
+      (`20261007130000_narrow_directory_umbrella_expansion.sql`).
+- [x] Add the "escoteiro(s)" and "escotismo" spellings (used by AEP) to the
+      scout-family terms.
+- [x] Restrict `search_directory` execution to `service_role`
+      (`20261007140000_restrict_search_directory_to_service_role.sql`). This
+      stops clients bypassing the CDN through `/rest/v1/rpc` and clears the
+      Advisor warnings about anon and authenticated executing a SECURITY
+      DEFINER function.
+- [x] Add pure `app/lib/discovery/search-query.ts` with
+      `buildDirectoryTsQuery(query)`, and export `scoutFamilyTerms` and
+      `isFamilyToken` from `search-intent.ts`.
+- [x] Unit tests (`tests/discovery/search-query.test.ts`) for
+      `buildDirectoryTsQuery`: accents, punctuation and operator characters,
+      empty input, scout expansion, deduplication and the token cap.
+- [x] Apply the migration to the Supabase project `20261007120000` was applied via the SQL editor on 2026-10-07. Apply
+      `20261007130000` the same way. Do not use `db push` until the migration
+      history is repaired.
+- [x] Run Supabase Security and Performance Advisors (2026-10-07). The only
+      new findings were the `search_directory` SECURITY DEFINER warnings, now
+      resolved. These findings predate this work and are out of scope:
+      - the `public_directory_entries` security-definer view, which is the
+        intentional KIN-25 boundary
+      - the curator RPC warnings
+      - leaked-password protection
+- [ ] Verify against real data (§6 Phase 1 acceptance).
+
+**Acceptance:**
+- `EXPLAIN (ANALYZE, BUFFERS)` on the RPC with 10k seeded rows uses the GIN
+  indexes and runs in ≤ 50 ms.
+- An approval or status change bumps the version.
+
+### Phase 2: Public data API routes
+
+- [ ] Add `createSupabasePublicClient()` to `app/lib/supabase.server.ts`. It is
+      created per request, uses the anon key and has no cookie adapter.
+- [ ] Add `app/lib/discovery/discovery-index.server.ts` with
+      `getDirectoryVersion(supabase)` and `loadDiscoveryIndex(supabase)`.
+      Reuse the row mapping from `app/lib/organizations/organizations.ts`.
+- [ ] Add `app/lib/discovery/discovery-search.server.ts` with
+      `searchDirectory(admin, query)`. It must use the service-role client
+      (`createSupabaseAdminClient`), because the RPC is not executable by anon.
+- [ ] Add `app/lib/discovery/discovery-cards.server.ts` with
+      `loadDiscoveryCards(supabase, admin, ids)`: at most 24 ids, reusing the
+      summary mapping and `signSummaryLogos`.
+- [ ] Add types `DiscoveryIndex`, `DiscoveryIndexEntry`,
+      `DiscoveryIndexUmbrella` and `DiscoverySearchHit` to
+      `app/lib/discovery/types.ts`.
+- [ ] Add the route `api/discovery/index`. Cache:
+      `public, s-maxage=31536000, immutable`.
+- [ ] Add the route `api/discovery/search`. It caps `q` at 100 characters and
+      uses the same immutable cache.
+- [ ] Add the route `api/discovery/cards`. It validates UUIDs, allows at most
+      24 ids and uses `public, s-maxage=1800`.
+- [ ] Each route redirects (302) a missing or stale `v` to the current version.
+- [ ] Register the routes in `app/routes.ts` next to `api/geocode/*`.
+- [ ] Unit test for index row mapping. It must confirm that hidden-location
+      rows have `location: null`.
+
+**Acceptance:**
+- On a Vercel preview, a second `curl -sI` of each route shows
+  `x-vercel-cache: HIT`, with no `Set-Cookie` and no `Vary: Cookie`.
+
+### Phase 3: Shared pure logic
+
+- [ ] Generalize `composeDiscoveryResults` (`result-composition.ts`) to
+      `DiscoveryIndexEntry`, resolving umbrella context from
+      `index.umbrellas` by `umbrellaId`.
+- [ ] Replace the `description` terms in `getSpaceDirectScore`,
+      `getSpaceUmbrellaScore` and `getResultScore` with an optional
+      `searchRanks: Map<string, number>` boost.
+- [ ] Generalize `classifyDiscoverySearchIntent` (`search-intent.ts`) to index
+      entries and umbrellas.
+- [ ] Change `organizationMatchesFilters` (`discovery-filtering.ts`) to take
+      `DiscoveryIndexEntry` and `matchingIds: Set<string> | null` in place of
+      `normalizedQuery`.
+- [ ] Update `organizationMatchesLocationFilter` (`location-filtering.ts`) to
+      accept index entries. This is a type-only change.
+- [ ] Add `paginateResults(results, page, pageSize = 24)`. It returns the
+      visible items and the ids needing cards, capping the member cards loaded
+      per umbrella group.
+- [ ] Unit tests: pagination slicing and umbrella group card ids, and ranking
+      with `searchRanks`, including scout queries.
+
+**Acceptance:**
+- Composition results for the current dataset match today's order for a fixed
+  set of sample queries: "", "escuteiros", "CNE alvalade", "horta",
+  "associação".
+
+### Phase 4: Client discovery
+
+- [ ] Add the hook `use-discovery-index.ts`. It fetches
+      `api/discovery/index?v=` after hydration and exposes `index | null`.
+- [ ] Add the hook `use-directory-search.ts`. It debounces by 250 ms, aborts
+      stale requests, keeps previous results while loading, and returns
+      `{ matchingIds, searchRanks, isSearching }`.
+- [ ] Add the hook `use-discovery-cards.ts`. It keeps an in-memory card cache
+      by id and fetches missing ids in batches of 24.
+- [ ] Update `discovery-shell.tsx`:
+  - [ ] Render the SSR `firstPage` until the index loads.
+  - [ ] Then run filtering, sorting and composition over `index.entries`.
+- [ ] Add "Show more" to `results-panel.tsx`, using `<Link to="?page=N+1">`
+      intercepted on the client, with loading copy in `app/locales/en.ts` and
+      `app/locales/pt.ts`.
+- [ ] Add card skeleton rows to `discovery-results-list.tsx` and
+      `umbrella-result-row.tsx` (vanilla-extract, theme tokens).
+- [ ] Move the map (`discovery-map-pane.tsx`, `discovery-map.tsx`,
+      `use-maplibre-map.ts`) to `DiscoveryIndexEntry`.
+- [ ] Make `organization-map-popup.tsx` and `organization-preview.tsx` read
+      their description and logo from `use-discovery-cards`.
+- [ ] Update `initiative-discovery-pane.tsx` and the stories
+      (`discovery-shell.stories.tsx`, `landing-concept.stories.tsx`) to the new
+      props.
+- [ ] Remove the now-unused full `organizations` payload and dead helpers from
+      `discovery-filtering.ts`.
+
+**Acceptance:**
+- Filters respond without network requests once the index has loaded.
+- Search, show more, the map, preview, umbrella groups and the onboarding
+  guide all work.
+- No hydration warnings.
+
+### Phase 5: Home loader, caching and personal data
+
+- [ ] Rewrite the `home.tsx` loader:
+  - [ ] Parse filters and `page`.
+  - [ ] Read the version.
+  - [ ] Fetch the index (and search results when `q` is set) through the CDN
+        URLs.
+  - [ ] Compose the results and paginate.
+  - [ ] Load the cards for the page.
+  - [ ] Return `{ version, firstPage, total, filters, page }`.
+- [ ] Delete `loadDiscovery` and the JavaScript filter helpers from
+      `discovery.server.ts`, or reduce them to the new orchestration.
+- [ ] Remove the `.or("name.ilike.%…%")` search branches from
+      `listOrganizations` (`app/lib/organizations/organizations.ts`), and check
+      for other callers.
+- [ ] Add the route `api/saved/slugs` (private, no-store), reusing
+      `listSavedOrganizationSlugs`.
+- [ ] Fetch saved slugs on the client only when signed in.
+- [ ] Reuse the root loader's user for `isAuthenticated`, and remove the second
+      `auth.getUser()` in the home loader.
+- [ ] Anonymous requests (no `sb-` auth cookie) send
+      `Cache-Control: public, s-maxage=60, stale-while-revalidate=600`.
+      Signed-in requests keep `applyAuthSensitiveHeaders`.
+- [ ] Update `tests/security/security-headers.test.ts` if header expectations
+      change.
+
+**Acceptance:**
+- Anonymous `/pt` HTML is ≤ 60 KB gzipped.
+- A second anonymous request is a CDN HIT.
+- Signed-in HTML is `private, no-store` and shows the user's saved state.
+
+### Phase 6: Operations and documentation
+
+- [ ] Add `.github/workflows/db-backup.yml`: a nightly `pg_dump` using the
+      `SUPABASE_DB_URL` secret, uploaded as a GitHub Actions artifact with
+      30-day retention.
+- [ ] Document the restore steps in this file (§9).
+- [ ] Update `production-readiness-20k-monthly-visits.md` §1–§4 and §7 to point
+      at this work.
+- [ ] Add a "Discovery data and caching" section to `kintrae-technical-spec.md`
+      covering the version, the routes, cache rules and the privacy guarantees.
+- [ ] Update `docs/ai/repository-map.md` with the new modules.
+
+### Phase 7: Load and capacity validation
+
+- [ ] Write a seed script that generates about 10k realistic entries in a local
+      Supabase or a branch (not production).
+- [ ] Measure and record in §8:
+  - gzipped index size
+  - anonymous HTML size
+  - RPC p95
+  - search latency observed in the browser
+- [ ] After a week in production, check Vercel Usage and the Supabase usage
+      dashboard against the budgets in §1, and record the results.
+
+### Phase 8 (later): Logo delivery
+
+- [ ] Copy approved logos to a public bucket path when moderation approves
+      them. Pending uploads stay private.
+- [ ] Generate 96px WebP thumbnails with metadata stripped.
+- [ ] Serve them with long-lived cache headers, and replace signed URLs in
+      cards.
+- [ ] Switch `api/discovery/cards` to the immutable cache.
+
+## 7. Risks and Mitigations
+
+| Risk | Mitigation |
+|---|---|
+| A Vercel Hobby hard cap causes an outage after a traffic spike or bot | CDN caching of all public data; watch the Usage page; upgrade path is Pro at ~$20/mo |
+| Vercel Hobby terms are for non-commercial use only | Confirm the project qualifies, or apply for Vercel's open-source/nonprofit program |
+| Index grows past its budget | Switch to compact tuple encoding; above ~30k entries, move to viewport-based map loading |
+| Signed logo URLs expire while cards are cached | Card cache stays at 30 min until Phase 8 |
+| Stale version URLs pollute the cache | Routes 302 to the current version |
+| Ranking regressions in scout and umbrella search | Fixed sample-query comparison in the Phase 3 acceptance |
+| Supabase project pauses after 7 idle days | Not expected at 100 visitors/day; a scheduled backup job also touches the DB nightly |
+| Data loss on the Free plan | Nightly `pg_dump` workflow (Phase 6) |
+
+## 8. Measurements
+
+Fill in during Phases 1, 5 and 7.
+
+| Metric | Baseline (238 entries) | Target | Measured at 10k |
+|---|---|---|---|
+| Anonymous HTML (gzip) | 236 KB | ≤ 60 KB | |
+| Index (gzip) | n/a | ≤ 600 KB | |
+| Search RPC p95 | n/a | ≤ 50 ms | |
+| Server response `/pt` (cache miss) | 380–450 ms | ≤ 400 ms | |
+| Supabase egress / month | n/a | ≤ 3 GB | |
+| Vercel transfer / month | n/a | ≤ 15 GB | |
+
+## 9. Backup Restore
+
+To be written in Phase 6.
+
+## 10. Open Questions
+
+- Should the location filter move from `localStorage` into the URL, for
+  shareable filtered links? This is not required for this work.
+- Should search also match profile fields such as `tags` and `activities`? That
+  would add weight-C terms to the trigger.
