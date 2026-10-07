@@ -99,7 +99,10 @@ function getSpaceDirectScore(organization: OrganizationSummary, normalizedQuery:
 
 function getSpaceUmbrellaScore(organization: OrganizationSummary, normalizedQuery: string) {
   if (organization.isUmbrella) {
-    return getBestTermScore([organization.name, organization.acronym, organization.description], normalizedQuery);
+    return getBestTermScore(
+      [organization.name, organization.acronym, organization.description],
+      normalizedQuery,
+    );
   }
 
   if (!organization.umbrella) {
@@ -187,10 +190,13 @@ function getResultScore(item: DiscoveryResultItem, normalizedQuery: string) {
 }
 
 export function composeDiscoveryResults({
+  groupAllUmbrellas = false,
   locationFilter,
   organizations,
   query,
 }: {
+  /** Always collapse members under their umbrella (e.g. the "Multi-space" filter). */
+  groupAllUmbrellas?: boolean;
   locationFilter?: LocationFilter;
   organizations: OrganizationSummary[];
   query: string;
@@ -229,10 +235,11 @@ export function composeDiscoveryResults({
       queryMatchesUmbrella(organization, normalizedQuery),
     );
     const shouldGroup =
-      intent !== "local" &&
-      (sortedSiblings.length >= 3 ||
-        intent === "broad_family" ||
-        (intent === "umbrella" && isExplicitUmbrellaMatch));
+      groupAllUmbrellas ||
+      (intent !== "local" &&
+        (sortedSiblings.length >= 3 ||
+          intent === "broad_family" ||
+          (intent === "umbrella" && isExplicitUmbrellaMatch)));
 
     if (!shouldGroup) {
       continue;

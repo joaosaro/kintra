@@ -167,8 +167,14 @@ export function DiscoveryShell({
   }, [filtered]);
 
   const { results } = useMemo(
-    () => composeDiscoveryResults({ locationFilter, organizations: sorted, query }),
-    [locationFilter, query, sorted],
+    () =>
+      composeDiscoveryResults({
+        groupAllUmbrellas: umbrellaStructure === "part_of_umbrella",
+        locationFilter,
+        organizations: sorted,
+        query,
+      }),
+    [locationFilter, query, sorted, umbrellaStructure],
   );
   const normalizedQuery = query.trim().toLowerCase();
   const isInitiativeMode = organizationType === "initiative";
