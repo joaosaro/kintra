@@ -1,6 +1,6 @@
 # PRD: Discovery Search Scaling (10k Entries on Free Tiers)
 
-Status: In progress (Phase 1 applied)
+Status: In progress (Phase 1 shipped, Phase 2 in review)
 Owner: João Saro
 Last updated: 2026-10-07
 
@@ -250,30 +250,46 @@ Each phase is planned as one PR, in order. Check off tasks as they land.
 
 ### Phase 2: Public data API routes
 
-- [ ] Add `createSupabasePublicClient()` to `app/lib/supabase.server.ts`. It is
-      created per request, uses the anon key and has no cookie adapter.
-- [ ] Add `app/lib/discovery/discovery-index.server.ts` with
-      `getDirectoryVersion(supabase)` and `loadDiscoveryIndex(supabase)`.
-      Reuse the row mapping from `app/lib/organizations/organizations.ts`.
-- [ ] Add `app/lib/discovery/discovery-search.server.ts` with
-      `searchDirectory(admin, query)`. It must use the service-role client
-      (`createSupabaseAdminClient`), because the RPC is not executable by anon.
-- [ ] Add `app/lib/discovery/discovery-cards.server.ts` with
-      `loadDiscoveryCards(supabase, admin, ids)`: at most 24 ids, reusing the
-      summary mapping and `signSummaryLogos`.
-- [ ] Add types `DiscoveryIndex`, `DiscoveryIndexEntry`,
-      `DiscoveryIndexUmbrella` and `DiscoverySearchHit` to
-      `app/lib/discovery/types.ts`.
-- [ ] Add the route `api/discovery/index`. Cache:
-      `public, s-maxage=31536000, immutable`.
-- [ ] Add the route `api/discovery/search`. It caps `q` at 100 characters and
-      uses the same immutable cache.
-- [ ] Add the route `api/discovery/cards`. It validates UUIDs, allows at most
-      24 ids and uses `public, s-maxage=1800`.
-- [ ] Each route redirects (302) a missing or stale `v` to the current version.
-- [ ] Register the routes in `app/routes.ts` next to `api/geocode/*`.
-- [ ] Unit test for index row mapping. It must confirm that hidden-location
-      rows have `location: null`.
+- [x] Add `createSupabasePublicClient()` to `app/lib/supabase.server.ts`. It is
+      created per request, uses the publishable key and has no cookie adapter.
+- [x] Add `app/lib/discovery/discovery-index.ts` (pure) with
+      `discoveryIndexFields` and `mapDiscoveryIndexEntry`, and
+      `app/lib/discovery/discovery-index.server.ts` with `getDirectoryVersion`
+      and `loadDiscoveryIndexEntries`.
+- [x] Add `app/lib/discovery/discovery-search.server.ts` with
+      `searchDirectory(admin, query)`. It uses the service-role client because
+      the RPC is not executable by anon.
+- [x] Add `listOrganizationSummariesByIds(supabase, ids, admin)` to
+      `app/lib/organizations/organizations.ts`. It keeps the order of the
+      requested ids, skips unapproved ids, attaches umbrellas and signs logos.
+- [x] Add types `DiscoveryIndex`, `DiscoveryIndexEntry` and
+      `DiscoverySearchHit`. Change from the plan: there is no separate
+      umbrellas list. Umbrellas are entries with `isUmbrella`, every entry
+      carries its `aliases`, and the per-member umbrella label and sort order
+      live on the member entry.
+- [x] Add the pure request helpers in `app/lib/discovery/discovery-request.ts`
+      (version, query and id parsing), and the shared cache and redirect
+      helpers in `app/lib/discovery/discovery-api.server.ts`.
+- [x] Add the route `api/discovery/index`:
+      `public, max-age=31536000, s-maxage=31536000, immutable`. If the
+      directory changes while the index is loading, it redirects instead of
+      caching mixed data.
+- [x] Add the route `api/discovery/search`. Queries are capped at 100
+      characters (400 when longer) and use the same immutable cache.
+- [x] Add the route `api/discovery/cards`. It validates UUIDs and allows at
+      most 24 ids. Cache: `public, max-age=0, s-maxage=600`, because signed
+      logo URLs expire after 15 minutes.
+- [x] Each route redirects (302, `s-maxage=5`) a missing or stale `v` to the
+      current version.
+- [x] Register the routes in `app/routes.ts`.
+- [x] Unit tests for index row mapping, including hidden locations and no
+      leaked profile fields, and for request parsing.
+- [x] Local check against production data: 261 entries; the index is 165 KB
+      raw and 17.8 KB gzipped (about 680 KB gzipped estimated at 10k); search
+      and cards return the expected results; logos are signed.
+- [ ] Add `SUPABASE_SERVICE_ROLE_KEY` to the Vercel Preview environment. Until
+      then, preview deployments fail on the home page and on the search and
+      cards routes.
 
 **Acceptance:**
 - On a Vercel preview, a second `curl -sI` of each route shows

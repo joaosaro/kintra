@@ -1,5 +1,6 @@
 import type {
   CategoryKey,
+  DirectoryEntryType,
   LocationFilter,
   OrganizationLegalForm,
   PublicPositionStatus,
@@ -57,4 +58,41 @@ export type DiscoveryPayload = {
   organizations: OrganizationSummary[];
   results: DiscoveryResultItem[];
   focus: DiscoveryMapFocus;
+};
+
+/**
+ * Compact, public projection of one approved directory entry: only what
+ * filtering, result composition, and the map need. Card details (description,
+ * logo) are fetched separately for the visible page.
+ */
+export type DiscoveryIndexEntry = {
+  id: string;
+  slug: string;
+  name: string;
+  acronym: string;
+  organizationType: DirectoryEntryType;
+  primaryCategory: CategoryKey;
+  categories: string[];
+  city: string;
+  neighborhood: string;
+  location: { latitude: number; longitude: number } | null;
+  isUmbrella: boolean;
+  aliases: string[];
+  umbrellaId: string | null;
+  umbrellaRelationshipLabel: string | null;
+  umbrellaSortOrder: number;
+  organizationLegalForm: OrganizationLegalForm | null;
+  publicPositionStatus: PublicPositionStatus | null;
+  religiousAffiliationStatus: ReligiousAffiliationStatus | null;
+};
+
+export type DiscoveryIndex = {
+  version: number;
+  entries: DiscoveryIndexEntry[];
+};
+
+export type DiscoverySearchHit = {
+  id: string;
+  rank: number;
+  viaUmbrella: boolean;
 };

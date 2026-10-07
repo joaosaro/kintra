@@ -615,6 +615,48 @@ export async function listOrganizations(
   return signSummaryLogos(supabase, organizations, logoPaths);
 }
 
+/**
+ * Approved summaries for the given ids, in the same order. Ids that are not
+ * approved or do not exist are skipped. Logos are signed when `admin` is given.
+ */
+export async function listOrganizationSummariesByIds(
+  supabase: SupabaseClient,
+  ids: string[],
+  admin?: SupabaseClient,
+): Promise<OrganizationSummary[]> {
+  if (ids.length === 0) {
+    return [];
+  }
+
+  const { data, error } = await supabase
+    .from(publicDirectoryEntriesTable)
+    .select(summaryFields)
+    .in("id", ids)
+    .eq("status", "approved");
+
+  if (error) {
+    throw new Error(`Unable to load organizations: ${error.message}`);
+  }
+
+  const rows = await attachUmbrellaRows(supabase, (data ?? []) as DatabaseRow[]);
+  const summariesById = new Map(rows.map((row) => [String(row.id), mapSummary(row)] as const));
+  const organizations = ids.flatMap((id) => summariesById.get(id) ?? []);
+
+  if (!admin) {
+    return organizations;
+  }
+
+  const logoIds = [
+    ...new Set([
+      ...organizations.map((o) => o.id),
+      ...organizations.flatMap((o) => (o.umbrella ? [o.umbrella.id] : [])),
+    ]),
+  ];
+  const logoPaths = await fetchLogoObjectPaths(admin, logoIds);
+
+  return signSummaryLogos(supabase, organizations, logoPaths);
+}
+
 async function getOrganizationHeroImageUrls(supabase: SupabaseClient, organizationId: string) {
   const entryTable = await findEntryTable(supabase, organizationId);
 
