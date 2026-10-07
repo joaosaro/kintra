@@ -1,6 +1,6 @@
 # PRD: Discovery Search Scaling (10k Entries on Free Tiers)
 
-Status: In progress (Phases 1–4 shipped, Phase 5 in review)
+Status: In progress (Phases 1–5 shipped, Phase 6 in review)
 Owner: João Saro
 Last updated: 2026-10-07
 
@@ -31,14 +31,14 @@ not with what the visitor sees.
 3k visits and about 30k page or filter requests per month), staying on the
 **Supabase Free** and **Vercel Hobby** plans.
 
-| Resource | Free limit | Current design at 10k | Target after this work |
-|---|---|---|---|
-| Supabase DB egress | 5 GB/mo | ~450 GB | ≤ 3 GB |
-| Supabase cached (Storage) egress | 5 GB/mo | logos via per-request signed URLs | ≤ 4 GB (after Phase 8) |
-| Supabase DB size | 500 MB | ~30 MB | ~100 MB with search indexes |
-| Vercel data transfer | 100 GB/mo | ~300 GB | ≤ 15 GB |
-| Vercel Active CPU | 4 h/mo | high (serializing 10k rows) | ≤ 1 h |
-| Vercel invocations | 1M/mo | ~30k | ~60k |
+| Resource                         | Free limit | Current design at 10k             | Target after this work      |
+| -------------------------------- | ---------- | --------------------------------- | --------------------------- |
+| Supabase DB egress               | 5 GB/mo    | ~450 GB                           | ≤ 3 GB                      |
+| Supabase cached (Storage) egress | 5 GB/mo    | logos via per-request signed URLs | ≤ 4 GB (after Phase 8)      |
+| Supabase DB size                 | 500 MB     | ~30 MB                            | ~100 MB with search indexes |
+| Vercel data transfer             | 100 GB/mo  | ~300 GB                           | ≤ 15 GB                     |
+| Vercel Active CPU                | 4 h/mo     | high (serializing 10k rows)       | ≤ 1 h                       |
+| Vercel invocations               | 1M/mo      | ~30k                              | ~60k                        |
 
 Vercel Hobby limits are hard caps: going over one disables the feature until
 the limit resets. Supabase Free has no usable backups.
@@ -105,10 +105,10 @@ Browser ── HTML (SSR) ──┤ /:lang            anonymous: s-maxage=60, sw
 
 - `DiscoveryIndexEntry` holds only what filtering, composition and the map need:
   `id, slug, name, acronym, organizationType, primaryCategory, categories,
-  city, neighborhood, location, isUmbrella, umbrellaId, organizationLegalForm,
-  publicPositionStatus, religiousAffiliationStatus`.
+city, neighborhood, location, isUmbrella, umbrellaId, organizationLegalForm,
+publicPositionStatus, religiousAffiliationStatus`.
 - `DiscoveryIndexUmbrella`: `id, slug, name, acronym, aliases, primaryCategory,
-  categories, relationshipLabel, sortOrder`.
+categories, relationshipLabel, sortOrder`.
 - Coordinates come from `public_directory_entries`, which already applies
   `location_visibility` and coordinate projection. Hidden locations stay hidden.
 - Size budget: ≤ 600 KB gzipped at 10k entries.
@@ -203,13 +203,13 @@ Each phase is planned as one PR, in order. Check off tasks as they land.
       predicates from reaching the GIN indexes. The RPC reads the base tables
       instead (see below), and the view is unchanged.
 - [x] Create `public.directory_meta (id boolean primary key default true,
-      version bigint not null)`. Seed it, enable RLS with a public `select`
+    version bigint not null)`. Seed it, enable RLS with a public `select`
       policy, and grant `select` only to `anon` and `authenticated`.
 - [x] Add statement-level `security definer` triggers that bump
       `directory_meta.version` on the 3 tables. This includes umbrella edits,
       which change members' context.
 - [x] Create the RPC `public.search_directory(tsq text, raw text,
-      max_results int default 2000)`, returning
+    max_results int default 2000)`, returning
       `(id uuid, rank real, via_umbrella boolean)` and granted to `anon` and
       `authenticated`. It is `security definer` over the base tables, filters
       `status = 'approved'` explicitly, and returns only ids and ranks.
@@ -236,14 +236,12 @@ Each phase is planned as one PR, in order. Check off tasks as they land.
       history is repaired.
 - [x] Run Supabase Security and Performance Advisors (2026-10-07). The only
       new findings were the `search_directory` SECURITY DEFINER warnings, now
-      resolved. These findings predate this work and are out of scope:
-      - the `public_directory_entries` security-definer view, which is the
-        intentional KIN-25 boundary
-      - the curator RPC warnings
-      - leaked-password protection
+      resolved. These findings predate this work and are out of scope: - the `public_directory_entries` security-definer view, which is the
+      intentional KIN-25 boundary - the curator RPC warnings - leaked-password protection
 - [ ] Verify against real data (§6 Phase 1 acceptance).
 
 **Acceptance:**
+
 - `EXPLAIN (ANALYZE, BUFFERS)` on the RPC with 10k seeded rows uses the GIN
   indexes and runs in ≤ 50 ms.
 - An approval or status change bumps the version.
@@ -292,6 +290,7 @@ Each phase is planned as one PR, in order. Check off tasks as they land.
       cards routes.
 
 **Acceptance:**
+
 - On a Vercel preview, a second `curl -sI` of each route shows
   `x-vercel-cache: HIT`, with no `Set-Cookie` and no `Vary: Cookie`.
 
@@ -315,7 +314,7 @@ type, and Phase 4 only changes where the data comes from.
       (`discovery-filtering.ts`). When given with a query, it replaces
       client-side text matching.
 - [x] Add `app/lib/discovery/pagination.ts`: `paginateResults(results, page,
-      pageSize = 24)` (cumulative "Show more" pages, returning the card ids
+    pageSize = 24)` (cumulative "Show more" pages, returning the card ids
       each row needs), `getResultCardId`, and `parseDiscoveryPage`.
 - [x] Unit tests (`tests/discovery/discovery-composition.test.ts`): index to
       summaries, card merge, umbrella grouping, rank ordering, server-matched
@@ -393,6 +392,7 @@ view.
       the CNE and AEP groups collapse. This needs a seeded dataset (Phase 7).
 
 **Notes:**
+
 - `InitiativeDiscoveryPane` is unused and unchanged.
 - Signed logo URLs in the card cache expire after 15 minutes. A long-lived tab
   can show broken logos until it reloads. Phase 8 (public logos) removes this.
@@ -440,15 +440,24 @@ only affects hand-made or corrupted cookies.
 
 ### Phase 6: Operations and documentation
 
-- [ ] Add `.github/workflows/db-backup.yml`: a nightly `pg_dump` using the
-      `SUPABASE_DB_URL` secret, uploaded as a GitHub Actions artifact with
-      30-day retention.
-- [ ] Document the restore steps in this file (§9).
-- [ ] Update `production-readiness-20k-monthly-visits.md` §1–§4 and §7 to point
+- [x] Add `.github/workflows/db-backup.yml`:
+  - Runs nightly at 03:17 UTC and on manual dispatch.
+  - Uses `supabase db dump` for roles, schema and data (`--use-copy`).
+  - Encrypts the tar.gz with AES-256 (`gpg --symmetric`), because the dump
+    contains personal data.
+  - Uploads it as a GitHub Actions artifact kept for 30 days.
+  - Fails loudly when its secrets are missing.
+- [ ] Add the repository secrets `SUPABASE_DB_URL` (Session pooler connection
+      string) and `BACKUP_PASSPHRASE` (§9). Keep a copy of the passphrase
+      outside GitHub.
+- [ ] Run the workflow once manually and confirm the artifact appears.
+- [ ] Do a restore drill into a scratch Supabase project (§9) and record the
+      date here.
+- [x] Document the setup and restore steps (§9).
+- [x] Update `production-readiness-20k-monthly-visits.md` §1–§5 and §7 to point
       at this work.
-- [ ] Add a "Discovery data and caching" section to `kintrae-technical-spec.md`
-      covering the version, the routes, cache rules and the privacy guarantees.
-- [ ] Update `docs/ai/repository-map.md` with the new modules.
+- [x] Add a "Discovery data and caching" section to `kintrae-technical-spec.md`.
+- [x] Update `docs/ai/repository-map.md` with the discovery modules.
 
 ### Phase 7: Load and capacity validation
 
@@ -473,33 +482,93 @@ only affects hand-made or corrupted cookies.
 
 ## 7. Risks and Mitigations
 
-| Risk | Mitigation |
-|---|---|
-| A Vercel Hobby hard cap causes an outage after a traffic spike or bot | CDN caching of all public data; watch the Usage page; upgrade path is Pro at ~$20/mo |
-| Vercel Hobby terms are for non-commercial use only | Confirm the project qualifies, or apply for Vercel's open-source/nonprofit program |
-| Index grows past its budget | Switch to compact tuple encoding; above ~30k entries, move to viewport-based map loading |
-| Signed logo URLs expire while cards are cached | Card cache stays at 30 min until Phase 8 |
-| Stale version URLs pollute the cache | Routes 302 to the current version |
-| Ranking regressions in scout and umbrella search | Fixed sample-query comparison in the Phase 3 acceptance |
-| Supabase project pauses after 7 idle days | Not expected at 100 visitors/day; a scheduled backup job also touches the DB nightly |
-| Data loss on the Free plan | Nightly `pg_dump` workflow (Phase 6) |
+| Risk                                                                  | Mitigation                                                                               |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| A Vercel Hobby hard cap causes an outage after a traffic spike or bot | CDN caching of all public data; watch the Usage page; upgrade path is Pro at ~$20/mo     |
+| Vercel Hobby terms are for non-commercial use only                    | Confirm the project qualifies, or apply for Vercel's open-source/nonprofit program       |
+| Index grows past its budget                                           | Switch to compact tuple encoding; above ~30k entries, move to viewport-based map loading |
+| Signed logo URLs expire while cards are cached                        | Card cache stays at 30 min until Phase 8                                                 |
+| Stale version URLs pollute the cache                                  | Routes 302 to the current version                                                        |
+| Ranking regressions in scout and umbrella search                      | Fixed sample-query comparison in the Phase 3 acceptance                                  |
+| Supabase project pauses after 7 idle days                             | Not expected at 100 visitors/day; a scheduled backup job also touches the DB nightly     |
+| Data loss on the Free plan                                            | Nightly `pg_dump` workflow (Phase 6)                                                     |
 
 ## 8. Measurements
 
 Fill in during Phases 1, 5 and 7.
 
-| Metric | Baseline (238 entries) | Target | Measured at 10k |
-|---|---|---|---|
-| Anonymous HTML (gzip) | 236 KB | ≤ 60 KB | |
-| Index (gzip) | n/a | ≤ 600 KB | |
-| Search RPC p95 | n/a | ≤ 50 ms | |
-| Server response `/pt` (cache miss) | 380–450 ms | ≤ 400 ms | |
-| Supabase egress / month | n/a | ≤ 3 GB | |
-| Vercel transfer / month | n/a | ≤ 15 GB | |
+| Metric                             | Baseline (238 entries) | Target   | Measured at 10k |
+| ---------------------------------- | ---------------------- | -------- | --------------- |
+| Anonymous HTML (gzip)              | 236 KB                 | ≤ 60 KB  |                 |
+| Index (gzip)                       | n/a                    | ≤ 600 KB |                 |
+| Search RPC p95                     | n/a                    | ≤ 50 ms  |                 |
+| Server response `/pt` (cache miss) | 380–450 ms             | ≤ 400 ms |                 |
+| Supabase egress / month            | n/a                    | ≤ 3 GB   |                 |
+| Vercel transfer / month            | n/a                    | ≤ 15 GB  |                 |
 
 ## 9. Backup Restore
 
-To be written in Phase 6.
+Nightly logical backups run in `.github/workflows/db-backup.yml`. They cover
+database roles, schema and data. **They don't include Storage objects** (logos
+and photos), only their database rows; those need a separate strategy (see
+`production-readiness-20k-monthly-visits.md` §5).
+
+### Setup (one time)
+
+1. In Supabase, go to **Connect**, then **Session pooler**, and copy the
+   connection string with the database password. Use the session pooler
+   rather than the direct connection, because GitHub runners only have IPv4.
+   Percent-encode special characters in the password.
+2. Generate a passphrase, for example `openssl rand -base64 32`. Store it in
+   your password manager.
+3. Add both as repository secrets:
+   ```
+   gh secret set SUPABASE_DB_URL
+   gh secret set BACKUP_PASSPHRASE
+   ```
+4. Run it once: `gh workflow run db-backup.yml`. Then check the run's
+   artifacts.
+
+Artifacts are kept for 30 days, within the private repository's free artifact
+storage (about 3 MB each today). The nightly connection also stops the Free
+project from pausing after 7 idle days.
+
+### Restore
+
+Restore into a **new or scratch** Supabase project, never over production
+without a fresh backup.
+
+```bash
+gh run download <run-id> -n kintrae-db-<timestamp>
+mkdir restore
+gpg --decrypt kintrae-db-<timestamp>.tar.gz.gpg | tar -xzf - -C restore
+
+psql \
+  --single-transaction \
+  --variable ON_ERROR_STOP=1 \
+  --file restore/roles.sql \
+  --file restore/schema.sql \
+  --command 'SET session_replication_role = replica' \
+  --file restore/data.sql \
+  --dbname "$TARGET_DB_URL"
+```
+
+After restoring:
+
+- Check the row counts of `spaces`, `initiatives`, `umbrella_organizations`,
+  `profiles` and `user_roles` against production.
+- Check whether `auth.users` was restored. If it wasn't, accounts must be
+  recreated or migrated separately. Record what you find in the drill notes.
+- Check that `select version from public.directory_meta` returns a row, and
+  that `search_directory` returns results through the service role.
+- Point a preview deployment at the restored project and run
+  `npm run e2e`.
+
+Restore drills:
+
+| Date | Operator | Target | Result |
+| ---- | -------- | ------ | ------ |
+|      |          |        |        |
 
 ## 10. Open Questions
 

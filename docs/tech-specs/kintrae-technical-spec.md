@@ -542,19 +542,52 @@ geospatial querying; these responsibilities must remain separate.
 
 ## Search and Filtering
 
-Initial filtering dimensions:
+Filtering dimensions: region, city and neighborhood, free-text query,
+category, organization type, legal form, umbrella structure, public position,
+and religious affiliation.
 
-- City
-- Map viewport
-- Free-text query
-- Category
-- Organization type
-- Neighborhood
-- Activity status
+Search must return only approved public records. Full design, capacity budget
+and rollout: `docs/tech-specs/discovery-search-scaling-prd.md`.
 
-Search must return only records visible under the caller's RLS policies.
-Database-backed search should be preferred over filtering a large client-side
-dataset.
+### Discovery Data and Caching
+
+Discovery is built to stay within the Supabase Free and Vercel Hobby plans at
+about 10k entries. It is a hybrid: a cached client-side index for instant
+structured filters, server-side text search, and paged card details.
+
+- **Directory version.** `public.directory_meta.version` is bumped by
+  statement triggers on `spaces`, `initiatives`, and
+  `umbrella_organizations`. Every public discovery data URL carries `?v=` and
+  is immutable for that version. A missing or stale `v` redirects (302, 5 s
+  cache) to the current one.
+- **Index** (`/api/discovery/index`): a compact projection of every approved
+  entry from `public_directory_entries` (`DiscoveryIndexEntry`). It has no
+  description, contact details or logos. Coordinates are already projected by
+  the view. It is cached by browsers and the CDN.
+- **Text search** (`/api/discovery/search`, `public.search_directory`):
+  - Postgres full-text search over trigger-maintained `search_vector` columns
+    (`simple` config, unaccented, weighted). Trigram name similarity is a
+    fallback for typos only when full-text matching finds nothing.
+  - Members of an umbrella are included when the umbrella's name, acronym or
+    aliases match.
+  - The RPC is `security definer` over the base tables, because the view's
+    `security_barrier` blocks index use. It filters `status = 'approved'`,
+    returns only ids and ranks, and is executable only by `service_role`.
+  - Query strings are built by `buildDirectoryTsQuery`, which only lets
+    `[a-z0-9]` through.
+- **Cards** (`/api/discovery/cards`): up to 24 `OrganizationSummary` records
+  with signed logos. They are cached for 10 minutes because signed URLs live
+  15 minutes.
+- **Composition.** `composeDiscoveryView` is the single filter, sort and
+  compose pipeline used by both the server (first page) and the client
+  (instant filtering). Server search ranks boost ordering but never outrank a
+  name match.
+- **Pages.** Loaders render only the requested cumulative page (24 rows, an
+  umbrella group counts as one). They read the index through the CDN-cached
+  route and fall back to the database. The client loads the index after
+  hydration. "Show more" is a real `?page=N+1` link.
+- **Public clients.** Public data routes use `createSupabasePublicClient()`: a
+  per-request, cookie-less client, so responses never carry `Set-Cookie`.
 
 ## Server Rendering and Data Loading
 
@@ -565,6 +598,12 @@ dataset.
 - Loader responses that refresh auth cookies must propagate all response
   headers produced by the Supabase server client.
 - Authentication-sensitive responses must not be publicly cached.
+- Discovery documents (`home`, `organizations`) contain no personal data.
+  Signed-in state comes from the root loader, and saved slugs from the private
+  `/api/saved/slugs` route. Requests without an `sb-` auth cookie get
+  `public, max-age=0, s-maxage=60, stale-while-revalidate=600` with
+  `Vary: Cookie` (`app/lib/discovery/discovery-http.ts`). Any response that
+  sets a cookie, or any signed-in request, stays `private, no-store`.
 - Public metadata should include useful titles and descriptions.
 
 ## Styling

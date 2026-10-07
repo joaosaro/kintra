@@ -29,7 +29,13 @@ file names alone.
 
 Important route families:
 
-- Discovery: localized home route.
+- Discovery: localized home and organizations routes, plus the public data
+  routes `api/discovery/{index,search,cards}` and the private
+  `api/saved/slugs`. Server logic lives in `app/lib/discovery/` (index, search,
+  shared `composeDiscoveryView`, pagination, HTTP caching rules). Client hooks
+  live in `app/features/discovery/hooks/` (`use-discovery-index`,
+  `use-directory-search`, `use-discovery-cards`, `use-saved-slugs`). See
+  `docs/tech-specs/discovery-search-scaling-prd.md`.
 - Organizations: public profiles, edit, and claim flows.
 - Submissions: authenticated contribution workflow.
 - Review: curator review workflows.
