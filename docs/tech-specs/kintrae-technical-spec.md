@@ -605,6 +605,10 @@ structured filters, server-side text search, and paged card details.
   `public, max-age=0, s-maxage=60, stale-while-revalidate=600` with
   `Vary: Cookie` (`app/lib/discovery/discovery-http.ts`). Any response that
   sets a cookie, or any signed-in request, stays `private, no-store`.
+  **On Vercel the discovery HTML is never cached anyway**: Vercel's CDN does not
+  cache responses that vary by `Cookie`. Caching comes from the versioned data
+  routes and logos, and the functions run in `dub1` next to the database
+  (`vercel.json`).
 - Public metadata should include useful titles and descriptions.
 
 ## Styling
