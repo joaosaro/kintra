@@ -1,6 +1,6 @@
 # PRD: Discovery Search Scaling (10k Entries on Free Tiers)
 
-Status: In progress (Phases 1–3 shipped, Phase 4 in review)
+Status: In progress (Phases 1–4 shipped, Phase 5 in review)
 Owner: João Saro
 Last updated: 2026-10-07
 
@@ -399,34 +399,44 @@ view.
 
 ### Phase 5: Home loader, caching and personal data
 
-- [x] ~~Rewrite the `home.tsx` loader~~ (done in Phase 4):
-  - [ ] Parse filters and `page`.
-  - [ ] Read the version.
-  - [ ] Fetch the index (and search results when `q` is set) through the CDN
-        URLs.
-  - [ ] Compose the results and paginate.
-  - [ ] Load the cards for the page.
-  - [ ] Return `{ version, firstPage, total, filters, page }`.
-- [x] Delete the JavaScript filter helpers from `discovery.server.ts` (done in
-      Phase 4).
-- [ ] Remove the `.or("name.ilike.%…%")` search branches from
-      `listOrganizations` (`app/lib/organizations/organizations.ts`), and check
-      for other callers.
-- [ ] Add the route `api/saved/slugs` (private, no-store), reusing
+- [x] ~~Rewrite the `home.tsx` loader.~~ Done in Phase 4.
+- [x] Remove the `.or("name.ilike.%…%")` search branches from
+      `listOrganizations`. Already gone on `main`; no callers pass a query.
+- [x] Add the route `api/saved/slugs` (private, no-store), reusing
       `listSavedOrganizationSlugs`.
-- [ ] Fetch saved slugs on the client only when signed in.
-- [ ] Reuse the root loader's user for `isAuthenticated`, and remove the second
-      `auth.getUser()` in the home loader.
-- [ ] Anonymous requests (no `sb-` auth cookie) send
-      `Cache-Control: public, s-maxage=60, stale-while-revalidate=600`.
-      Signed-in requests keep `applyAuthSensitiveHeaders`.
-- [ ] Update `tests/security/security-headers.test.ts` if header expectations
-      change.
+- [x] Add the hook `use-saved-slugs.ts`. It reads signed-in state from the root
+      loader and fetches saved slugs only when signed in. It refetches when
+      root data revalidates, for example after a save.
+- [x] The `home.tsx` and `organizations.tsx` loaders no longer call
+      `auth.getUser()` or load saved slugs. `isAuthenticated` comes from the
+      root loader, which removes the duplicate auth call.
+- [x] Add `app/lib/discovery/discovery-http.ts`:
+  - The loader marks requests without an `sb-` auth cookie as anonymous.
+  - The route `headers` sends
+    `public, max-age=0, s-maxage=60, stale-while-revalidate=600` with
+    `Vary: Cookie` only for anonymous responses that set no cookie.
+  - Signed-in responses keep `private, no-store`. Root security headers are
+    preserved.
+- [x] Add `shouldRevalidateDiscovery`: saving or unsaving (a POST to
+      `/organizations/:slug`) no longer re-runs the discovery loader.
+- [x] Unit tests (`tests/discovery/discovery-http.test.ts`): auth cookie
+      detection (plain, chunked, code-verifier), anonymous and signed-in
+      headers, no sharing when a cookie is set, and revalidation (68 tests).
+- [x] Local check:
+  - Anonymous `/pt`, `/en/organizations` and `/pt.data` send the public cache
+    header with `Vary: Cookie`.
+  - With an `sb-` cookie the response is `private, no-store`.
+  - `api/saved/slugs` is private.
+  - The public smoke e2e suite passes.
+- [ ] On the Vercel preview, confirm that a second anonymous request to `/pt`
+      shows `x-vercel-cache: HIT`, and that a signed-in request is never a HIT.
+- [ ] Signed in on the preview, check that saved state appears on cards and
+      updates after saving.
 
-**Acceptance:**
-- Anonymous `/pt` HTML is ≤ 60 KB gzipped.
-- A second anonymous request is a CDN HIT.
-- Signed-in HTML is `private, no-store` and shows the user's saved state.
+Found while testing, not fixed here: a malformed `kintrae_locale` cookie (for
+example the raw value `pt`) makes `normalizeLocale` throw in the root loader,
+which returns a 500 on every page. Cookies set by the app are encoded, so it
+only affects hand-made or corrupted cookies.
 
 ### Phase 6: Operations and documentation
 

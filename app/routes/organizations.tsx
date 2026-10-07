@@ -1,12 +1,16 @@
 import { data } from "react-router";
 
 import { DiscoveryShell } from "~/features/discovery/components/discovery-shell";
+import { useSavedSlugs } from "~/features/discovery/hooks/use-saved-slugs";
+import {
+  getDiscoveryDocumentHeaders,
+  getDiscoveryLoaderHeaders,
+  shouldRevalidateDiscovery,
+} from "~/lib/discovery/discovery-http";
 import { loadDiscovery } from "~/lib/discovery/discovery.server";
 import { defaultLocationFilter } from "~/lib/discovery/location-filtering";
 import { parseDiscoveryPage } from "~/lib/discovery/pagination";
 import { normalizeLocale, translate } from "~/lib/i18n";
-import { listSavedOrganizationSlugs } from "~/lib/saved/saved.server";
-import { createSupabaseServerClient } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/organizations";
 import type { DiscoveryFilters } from "~/lib/discovery/types";
@@ -37,38 +41,25 @@ export function meta({ loaderData }: Route.MetaArgs) {
   ];
 }
 
+export const headers = getDiscoveryDocumentHeaders;
+export const shouldRevalidate = shouldRevalidateDiscovery;
+
 export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
-  const { headers, supabase } = createSupabaseServerClient(request);
   const page = parseDiscoveryPage(new URL(request.url).searchParams.get("page"));
-  const [
-    {
-      data: { user },
-    },
-    discovery,
-  ] = await Promise.all([
-    supabase.auth.getUser(),
-    loadDiscovery(request, defaultDiscoveryFilters, page),
-  ]);
-  const savedSlugs = user ? await listSavedOrganizationSlugs(supabase, user.id) : [];
+  const discovery = await loadDiscovery(request, defaultDiscoveryFilters, page);
 
-  return data(
-    {
-      locale,
-      discovery,
-      isAuthenticated: !!user,
-      savedSlugs,
-    },
-    { headers },
-  );
+  return data({ locale, discovery }, { headers: getDiscoveryLoaderHeaders(request) });
 }
 
 export default function Organizations({ loaderData }: Route.ComponentProps) {
+  const { isAuthenticated, savedSlugs } = useSavedSlugs();
+
   return (
     <DiscoveryShell
       discovery={loaderData.discovery}
-      isAuthenticated={loaderData.isAuthenticated}
-      savedSlugs={loaderData.savedSlugs}
+      isAuthenticated={isAuthenticated}
+      savedSlugs={savedSlugs}
     />
   );
 }

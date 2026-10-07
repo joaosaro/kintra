@@ -1,6 +1,12 @@
 import { data } from "react-router";
 
 import { DiscoveryShell } from "~/features/discovery/components/discovery-shell";
+import { useSavedSlugs } from "~/features/discovery/hooks/use-saved-slugs";
+import {
+  getDiscoveryDocumentHeaders,
+  getDiscoveryLoaderHeaders,
+  shouldRevalidateDiscovery,
+} from "~/lib/discovery/discovery-http";
 import { loadDiscovery } from "~/lib/discovery/discovery.server";
 import { defaultLocationFilter } from "~/lib/discovery/location-filtering";
 import { parseDiscoveryPage } from "~/lib/discovery/pagination";
@@ -13,8 +19,6 @@ import {
   religiousAffiliationStatuses,
   umbrellaStructureFilters,
 } from "~/lib/organizations/types";
-import { listSavedOrganizationSlugs } from "~/lib/saved/saved.server";
-import { createSupabaseServerClient } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/home";
 import type { DiscoveryFilters } from "~/lib/discovery/types";
@@ -146,38 +150,30 @@ export function meta({ loaderData }: Route.MetaArgs) {
   ];
 }
 
+export const headers = getDiscoveryDocumentHeaders;
+export const shouldRevalidate = shouldRevalidateDiscovery;
+
+// Signed-in state comes from the root loader and saved slugs from a private
+// route, so this loader holds no personal data and anonymous HTML is cacheable.
 export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
-  const { headers, supabase } = createSupabaseServerClient(request);
   const filters = parseDiscoveryFilters(request);
   const page = parseDiscoveryPage(new URL(request.url).searchParams.get("page"));
-  const [
-    {
-      data: { user },
-    },
-    discovery,
-  ] = await Promise.all([supabase.auth.getUser(), loadDiscovery(request, filters, page)]);
-  const savedSlugs = user ? await listSavedOrganizationSlugs(supabase, user.id) : [];
+  const discovery = await loadDiscovery(request, filters, page);
 
-  return data(
-    {
-      locale,
-      discovery,
-      isAuthenticated: !!user,
-      savedSlugs,
-    },
-    { headers },
-  );
+  return data({ locale, discovery }, { headers: getDiscoveryLoaderHeaders(request) });
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
+  const { isAuthenticated, savedSlugs } = useSavedSlugs();
+
   return (
     <DiscoveryShell
       discovery={loaderData.discovery}
       enableFirstRunGuide
       enableLandingHero
-      isAuthenticated={loaderData.isAuthenticated}
-      savedSlugs={loaderData.savedSlugs}
+      isAuthenticated={isAuthenticated}
+      savedSlugs={savedSlugs}
     />
   );
 }

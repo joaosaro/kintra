@@ -87,4 +87,5 @@ export default [
   route("api/discovery/index", "routes/api.discovery.index.ts"),
   route("api/discovery/search", "routes/api.discovery.search.ts"),
   route("api/discovery/cards", "routes/api.discovery.cards.ts"),
+  route("api/saved/slugs", "routes/api.saved.slugs.ts"),
 ] satisfies RouteConfig;
