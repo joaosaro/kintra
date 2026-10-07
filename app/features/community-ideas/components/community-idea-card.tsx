@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/icons";
-import { Button, ButtonLink } from "~/components/ui/button";
+import { ButtonLink } from "~/components/ui/button";
 import { useLocale, useLocalizedPath } from "~/lib/i18n-react";
 
 import { CommunityIdeaCategoryIllustration } from "./community-idea-category-illustration";
@@ -11,8 +11,6 @@ import type { CommunityIdeaSummary } from "~/lib/community-ideas/types";
 
 type Props = {
   idea: CommunityIdeaSummary;
-  isSelected?: boolean;
-  onMapSelect?: (slug: string) => void;
 };
 
 function getStage(idea: CommunityIdeaSummary) {
@@ -31,14 +29,14 @@ function getStage(idea: CommunityIdeaSummary) {
   return "New" as const;
 }
 
-export function CommunityIdeaCard({ idea, isSelected = false, onMapSelect }: Props) {
+export function CommunityIdeaCard({ idea }: Props) {
   const { t } = useTranslation();
   const locale = useLocale();
   const localizedPath = useLocalizedPath();
   const location = [idea.neighborhood, idea.city].filter(Boolean).join(", ");
 
   return (
-    <article className={[styles.card, isSelected ? styles.cardSelected : ""].join(" ")}>
+    <article className={styles.card}>
       <div className={styles.cardTop}>
         <div className={styles.cardMeta}>
           <span className={styles.stagePill}>{t(getStage(idea))}</span>
@@ -66,17 +64,6 @@ export function CommunityIdeaCard({ idea, isSelected = false, onMapSelect }: Pro
         <ButtonLink to={localizedPath("/ideas/" + idea.slug)} variant="primary">
           {t("Open idea")}
         </ButtonLink>
-        {onMapSelect ? (
-          <Button
-            leadingIcon={<Icon name="map-pin" />}
-            onClick={() => onMapSelect(idea.slug)}
-            size="sm"
-            type="button"
-            variant="quiet"
-          >
-            {t("Locate")}
-          </Button>
-        ) : null}
         <span className={styles.updatedMeta}>
           {t("Updated")}{" "}
           {new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(

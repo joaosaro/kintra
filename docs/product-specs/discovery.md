@@ -63,12 +63,15 @@ stops being the primary public entry point.
 
 The landing and Ideas directory now share one consistent hierarchy:
 
-1. **Communities / Ideas** is the primary destination switch.
-2. Search accepts a name, interest, activity, or place.
-3. **Popular nearby / Recently active / More filters** provides compact
-   refinement. Community type, place, and category remain subordinate filters.
-4. Desktop presents results and the map together. Mobile presents
-   **List / Map** as a one-tap view change.
+1. **Communities / Ideas** is the primary destination switch. It lives in the
+   site header (desktop links, mobile drawer) so the landing hero stays
+   search-only and does not grow.
+2. Each destination has the same hero: a title and one search bar holding the
+   query, the place, and quiet type/category (and, for Ideas, stage) options.
+   The chosen place is remembered and shared between both destinations.
+3. Communities: desktop presents results and the map together; mobile presents
+   **List / Map** as a one-tap view change. Ideas is a card list only (no map),
+   scoped by the chosen place.
 5. Real records begin directly below the controls. Contribution is a compact,
    contextual action beside the results heading.
 
@@ -172,12 +175,12 @@ participation or a community idea.
 - Do not present discovery and contribution as three equivalent cards.
   Discovery is already represented by the list and map, while adding a record
   and starting an idea are actions with different contexts.
-- Use a compact **Communities / Ideas** destination chooser above the page
-  heading. Each destination pairs a distinct icon with a short definition:
+- On pages without the landing hero (non-landing discovery), use a compact
+  **Communities / Ideas** destination chooser above the page heading. With the
+  landing hero, the header's **Communities / Ideas** links carry the switch. Each destination pairs a distinct icon with a short definition:
   communities are groups and spaces that already exist; ideas are proposals
   looking for people. Communities remains the map-first home; Ideas links to
-  the separate public ideas directory and shows the same chooser with Ideas
-  active. The active destination uses its own tinted surface and stronger
+  the separate public ideas directory. The active destination uses its own tinted surface and stronger
   border instead of relying on text weight alone.
 - Beside the community results heading, show the compact contextual action
   **Add community**. It links to `/:language/submissions/new`.

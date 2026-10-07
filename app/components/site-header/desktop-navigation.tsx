@@ -33,24 +33,20 @@ export function DesktopNavigation({
 
   return (
     <nav className={styles.desktopNav} aria-label={t("Main navigation")}>
-      {!navState.discoveryCurrent ? (
-        <>
-          <Link
-            className={styles.secondary}
-            to={localizedPath("/")}
-            aria-current={navState.mapCurrent ? "page" : undefined}
-          >
-            {t("Map")}
-          </Link>
-          <Link
-            className={styles.secondary}
-            to={paths.ideasPath}
-            aria-current={navState.ideasCurrent ? "page" : undefined}
-          >
-            {t("Ideas")}
-          </Link>
-        </>
-      ) : null}
+      <Link
+        className={styles.secondary}
+        to={localizedPath("/")}
+        aria-current={navState.mapCurrent ? "page" : undefined}
+      >
+        {t("Communities")}
+      </Link>
+      <Link
+        className={styles.secondary}
+        to={paths.ideasPath}
+        aria-current={navState.ideasCurrent ? "page" : undefined}
+      >
+        {t("Ideas")}
+      </Link>
       <Link
         className={styles.secondary}
         to={localizedPath("/about")}

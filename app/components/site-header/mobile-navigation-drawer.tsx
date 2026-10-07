@@ -67,7 +67,7 @@ export function MobileNavigationDrawer({
             aria-current={navState.mapCurrent ? "page" : undefined}
             onClick={onClose}
           >
-            {t("Map")}
+            {t("Communities")}
           </Link>
           <Link
             to={paths.ideasPath}

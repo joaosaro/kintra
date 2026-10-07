@@ -1129,6 +1129,11 @@ const pt = {
   "Show search": "Mostrar pesquisa",
   "Search communities": "Procurar comunidades",
   "Search by name or interest": "Procurar por nome ou interesse",
+  "Most supporters": "Mais apoiantes",
+  "{{count}} idea in {{location}}": "{{count}} ideia em {{location}}",
+  "{{count}} ideas in {{location}}": "{{count}} ideias em {{location}}",
+  "No ideas in {{location}} yet": "Ainda não há ideias em {{location}}",
+  "See all of Lisbon area": "Ver toda a área de Lisboa",
 } satisfies Record<keyof typeof en, string>;
 
 export default pt;
