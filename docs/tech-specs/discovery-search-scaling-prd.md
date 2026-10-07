@@ -1,6 +1,6 @@
 # PRD: Discovery Search Scaling (10k Entries on Free Tiers)
 
-Status: In progress (Phases 1–8 shipped; Phase 6 backup secrets and Phase 7 scratch-database checks pending)
+Status: In progress (Phases 1–8 shipped; 10k validated locally; one-week usage review pending)
 Owner: João Saro
 Last updated: 2026-10-07
 
@@ -448,24 +448,18 @@ only affects hand-made or corrupted cookies.
 
 ### Phase 6: Operations and documentation
 
-- [x] Add `.github/workflows/db-backup.yml`:
-  - Runs nightly at 03:17 UTC and on manual dispatch.
-  - Uses `supabase db dump` for roles, schema and data (`--use-copy`).
-  - Encrypts the tar.gz with AES-256 (`gpg --symmetric`), because the dump
-    contains personal data.
-  - Uploads it as a GitHub Actions artifact kept for 30 days.
-  - Fails loudly when its secrets are missing.
-- [ ] Add the repository secrets `SUPABASE_DB_URL` (Session pooler connection
-      string) and `BACKUP_PASSPHRASE` (§9). Keep a copy of the passphrase
-      outside GitHub.
-- [ ] Run the workflow once manually and confirm the artifact appears.
-- [ ] Do a restore drill into a scratch Supabase project (§9) and record the
-      date here.
-- [x] Document the setup and restore steps (§9).
+- [x] ~~Nightly encrypted database backup~~ (`db-backup.yml`). Built and run
+      once successfully on 2026-10-07. **Dropped by the owner**: the
+      passphrase wasn't kept, so the backup couldn't be decrypted, and backups
+      are out of scope for now. The workflow was removed.
+- [x] Replace it with `.github/workflows/supabase-keepalive.yml`: a daily
+      read of `directory_meta` through the Data API with the publishable key.
+      It keeps the Free project from pausing after 7 idle days, uses no
+      database password, and exports no data.
 - [x] Update `production-readiness-20k-monthly-visits.md` §1–§5 and §7 to point
       at this work.
 - [x] Add a "Discovery data and caching" section to `kintrae-technical-spec.md`.
-- [x] Update `docs/ai/repository-map.md` with the discovery modules.
+- [x] Update `docs/ai/repository-map.md`.
 
 ### Phase 7: Load and capacity validation
 
@@ -492,15 +486,64 @@ only affects hand-made or corrupted cookies.
     unless `private.kintrae_scratch_database` exists.
   - `checks.sql` holds read-only sizes, `EXPLAIN`s and RPC timings.
   - `cleanup.sql` removes the seeded entries.
-- [ ] Create a scratch Supabase project with the production schema. Use the
-      Phase 6 restore drill, or apply the backup's `schema.sql`. Create the
-      marker table, then run `seed-10k.sql` and `checks.sql`. Record the
-      results in §8.
-- [ ] Point a local dev server (or a preview) at the scratch project and check
-      in the browser: "Show more", typing speed, map pins at 10k, and the index
-      size served with brotli.
+- [x] ~~Scratch Supabase project.~~ Done on a **local Supabase (Docker)**
+      instead, loaded from the new baseline migration (see "Migration
+      baseline" below). `seed-10k.sql` now generates **fully synthetic** data:
+      3 umbrellas, 9,000 spaces and 1,000 initiatives across real Lisbon-area
+      places, with no users and no copies of production rows. It runs in about
+      1.3 s.
+- [x] `checks.sql` at 10,003 entries:
+
+  | Check                                                            | Result                                 |
+  | ---------------------------------------------------------------- | -------------------------------------- |
+  | `search_directory`: associacao / cne alvalade / escutero / horta | 17.6 / 8.8 / 5.1 / 7.8 ms              |
+  | Typo path                                                        | Bitmap Index Scan on the trigram index |
+  | "associacao" (37 % of rows match)                                | Seq Scan 1.9 ms (planner is correct)   |
+  | Index query (CDN miss)                                           | 10.8 ms                                |
+  | Database size                                                    | 32 MB (search indexes about 8 MB)      |
+
+- [x] **Bug found and fixed:** Supabase's Data API caps responses at 1,000 rows
+      (`max_rows`). At 10k the index route returned only 1,000 entries, and
+      search was capped the same way. Fixed with `fetchAllPages`
+      (`app/lib/discovery/fetch-all-pages.ts`), which reads stable,
+      ordered ranges until the end. The index now returns all 10,003 entries.
+- [x] Browser checks at 10k (dev server against the local database):
+  - The index arrives about 1.1 s after navigation: 5 MB raw, 533 KB gzip.
+  - "Show more" goes 24 → 48 → 72 rows, extended in place, and the header
+    shows 10,003.
+  - No page errors.
+- [x] Typing performance: sort keys are now computed once per item instead of
+      in every comparison, normalized search text is cached per summary, and
+      recomposition is deferred with `useDeferredValue`. Composition at 10k
+      takes 4–35 ms per keystroke on a laptop. On a phone viewport with a
+      4× slower CPU (dev build), the list updates 190–260 ms after typical
+      keystrokes. Worst cases are about 560 ms for a single letter matching
+      half the directory, and about 730 ms when server results arrive. The
+      desktop map pane adds more redraw time per keystroke.
 - [ ] After a week in production, compare Vercel Usage and the Supabase usage
       dashboard with the budgets in §1, and record the results.
+
+### Migration baseline (2026-10-07)
+
+The local migration files and the production history had drifted apart: about
+100 local versions were unrecorded, and about 30 recorded versions had no file.
+
+- `supabase/migrations/20261007160000_baseline.sql` is the production schema
+  from `supabase db dump --linked`, plus:
+  - what the dump skips: the `submission-photos` bucket, 4 storage policies,
+    the `on_auth_user_created` trigger and the retention cron job;
+  - reference data: the `directory_meta` row and 93 `location_taxonomy` rows;
+  - a default-privilege guard, so fresh databases get production's exact
+    grants instead of Supabase's broad defaults.
+- Verified on a fresh local database: tables, views, functions, policies,
+  triggers, indexes, cron, buckets, and **every object's privileges** match
+  production. The only difference is two private tables shown as `default`
+  instead of an explicit owner-only grant, which means the same thing.
+- The old files moved to `supabase/archive/migrations/`; `tests/migrations/`
+  reads them there.
+- `supabase/config.toml` was added, so `supabase start` works in the repo.
+- [ ] Repair the production history: mark the old versions as reverted and the
+      baseline as applied. This changes only the history table.
 
 Possible follow-ups, if the scratch checks warrant them:
 
@@ -603,67 +646,12 @@ month at 10k entries):
 
 ## 9. Backup Restore
 
-Nightly logical backups run in `.github/workflows/db-backup.yml`. They cover
-database roles, schema and data. **They don't include Storage objects** (logos
-and photos), only their database rows; those need a separate strategy (see
-`production-readiness-20k-monthly-visits.md` §5).
-
-### Setup (one time)
-
-1. In Supabase, go to **Connect**, then **Session pooler**, and copy the
-   connection string with the database password. Use the session pooler
-   rather than the direct connection, because GitHub runners only have IPv4.
-   Percent-encode special characters in the password.
-2. Generate a passphrase, for example `openssl rand -base64 32`. Store it in
-   your password manager.
-3. Add both as repository secrets:
-   ```
-   gh secret set SUPABASE_DB_URL
-   gh secret set BACKUP_PASSPHRASE
-   ```
-4. Run it once: `gh workflow run db-backup.yml`. Then check the run's
-   artifacts.
-
-Artifacts are kept for 30 days, within the private repository's free artifact
-storage (about 3 MB each today). The nightly connection also stops the Free
-project from pausing after 7 idle days.
-
-### Restore
-
-Restore into a **new or scratch** Supabase project, never over production
-without a fresh backup.
-
-```bash
-gh run download <run-id> -n kintrae-db-<timestamp>
-mkdir restore
-gpg --decrypt kintrae-db-<timestamp>.tar.gz.gpg | tar -xzf - -C restore
-
-psql \
-  --single-transaction \
-  --variable ON_ERROR_STOP=1 \
-  --file restore/roles.sql \
-  --file restore/schema.sql \
-  --command 'SET session_replication_role = replica' \
-  --file restore/data.sql \
-  --dbname "$TARGET_DB_URL"
-```
-
-After restoring:
-
-- Check the row counts of `spaces`, `initiatives`, `umbrella_organizations`,
-  `profiles` and `user_roles` against production.
-- Check whether `auth.users` was restored. If it wasn't, accounts must be
-  recreated or migrated separately. Record what you find in the drill notes.
-- Check that `select version from public.directory_meta` returns a row, and
-  that `search_directory` returns results through the service role.
-- Point a preview deployment at the restored project and run
-  `npm run e2e`.
-
-Restore drills:
-
-| Date | Operator | Target | Result |
-| ---- | -------- | ------ | ------ |
-|      |          |        |        |
+Out of scope for now (2026-10-07). The automated encrypted backup was removed
+(see Phase 6). Database backups, a restore drill and Storage object backups
+remain open in `production-readiness-20k-monthly-visits.md` §5. To restore the
+schema into a fresh database, apply `supabase/migrations/` (the baseline
+recreates the schema, grants, storage policies, cron job and reference data,
+but not content).
 
 ## 10. Open Questions
 

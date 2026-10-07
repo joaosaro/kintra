@@ -185,7 +185,7 @@ targets should be adjusted after observing real traffic.
 
 ### 5. Establish backup and recovery procedures
 
-> Status (2026-10-07): partly done. There is a nightly encrypted logical backup to GitHub Actions artifacts (`.github/workflows/db-backup.yml`), with setup and restore steps in the [discovery search PRD](./discovery-search-scaling-prd.md) §9. Still open: a restore drill, an RPO/RTO, and Storage object backups.
+> Status (2026-10-07): open. An encrypted nightly backup was built and then removed by the owner; backups are out of scope for now. A daily keep-alive workflow prevents Free-plan pausing. The migration baseline can recreate the schema, but not content.
 
 The production plan must define a recovery point objective, recovery time
 objective, and responsible operator.
