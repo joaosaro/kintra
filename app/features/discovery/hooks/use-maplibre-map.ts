@@ -657,7 +657,9 @@ export function useMapLibreMap({
       mapRef.current.flyTo({
         center: [organization.location.longitude, organization.location.latitude],
         zoom: Math.max(mapZoom ?? 13, 15),
-        offset: focusOffset,
+        // Only pass offset when set: MapLibre merges options over its defaults,
+        // so an explicit `undefined` replaces [0, 0] and its `.x` read throws.
+        ...(focusOffset ? { offset: focusOffset } : {}),
         duration: 500,
       });
       previousFocusRef.current = focus;
