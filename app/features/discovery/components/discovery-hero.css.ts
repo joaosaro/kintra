@@ -9,6 +9,13 @@ export const hero = style({
   background: vars.color.paper,
 });
 
+export const titleRow = style({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: 6,
+});
+
 export const title = style({
   fontFamily: vars.font.brand,
   fontWeight: 700,
@@ -18,13 +25,6 @@ export const title = style({
   margin: 0,
 });
 
-export const subtitle = style({
-  fontSize: 15.5,
-  lineHeight: 1.5,
-  color: vars.color.muted,
-  maxWidth: 620,
-  margin: "10px auto 0",
-});
 
 export const searchBar = style({
   display: "flex",

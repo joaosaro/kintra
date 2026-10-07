@@ -265,6 +265,7 @@ export function DiscoveryShell({
           <div className={styles.heroSlotInner}>
             <DiscoveryHero
               allOrganizations={organizations}
+              onOpenGuide={enableFirstRunGuide ? onboarding.open : undefined}
               filters={filters}
               filterActions={{
                 ...filterActions,
