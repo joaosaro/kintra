@@ -1,6 +1,6 @@
 # PRD: Discovery Search Scaling (10k Entries on Free Tiers)
 
-Status: In progress (Phase 1 shipped, Phase 2 in review)
+Status: In progress (Phases 1–2 shipped, Phase 3 in review)
 Owner: João Saro
 Last updated: 2026-10-07
 
@@ -297,29 +297,44 @@ Each phase is planned as one PR, in order. Check off tasks as they land.
 
 ### Phase 3: Shared pure logic
 
-- [ ] Generalize `composeDiscoveryResults` (`result-composition.ts`) to
-      `DiscoveryIndexEntry`, resolving umbrella context from
-      `index.umbrellas` by `umbrellaId`.
-- [ ] Replace the `description` terms in `getSpaceDirectScore`,
-      `getSpaceUmbrellaScore` and `getResultScore` with an optional
-      `searchRanks: Map<string, number>` boost.
-- [ ] Generalize `classifyDiscoverySearchIntent` (`search-intent.ts`) to index
-      entries and umbrellas.
-- [ ] Change `organizationMatchesFilters` (`discovery-filtering.ts`) to take
-      `DiscoveryIndexEntry` and `matchingIds: Set<string> | null` in place of
-      `normalizedQuery`.
-- [ ] Update `organizationMatchesLocationFilter` (`location-filtering.ts`) to
-      accept index entries. This is a type-only change.
-- [ ] Add `paginateResults(results, page, pageSize = 24)`. It returns the
-      visible items and the ids needing cards, capping the member cards loaded
-      per umbrella group.
-- [ ] Unit tests: pagination slicing and umbrella group card ids, and ranking
-      with `searchRanks`, including scout queries.
+Change from the plan: composition and filtering were **not** rewritten for
+`DiscoveryIndexEntry`. Index entries are converted to the existing
+`OrganizationSummary` shape, with an empty description and no logo until the
+entry's card loads. Composition, filtering and the UI therefore keep a single
+type, and Phase 4 only changes where the data comes from.
 
-**Acceptance:**
-- Composition results for the current dataset match today's order for a fixed
-  set of sample queries: "", "escuteiros", "CNE alvalade", "horta",
-  "associação".
+- [x] Add `app/lib/discovery/index-summaries.ts`:
+  - `indexEntriesToSummaries(entries)` resolves umbrella context from umbrella
+    entries in the index. Members of an umbrella that is not in the index are
+    treated as independent.
+  - `mergeDiscoveryCard(summary, card)` fills in description and logos.
+- [x] Add an optional `searchRanks` to `composeDiscoveryResults`. Server ranks
+      add a boost of at most 60, which stays below a name match (70+), so
+      description-only matches rank after name, acronym and place matches.
+- [x] Add an optional `matchingIds` to `organizationMatchesFilters`
+      (`discovery-filtering.ts`). When given with a query, it replaces
+      client-side text matching.
+- [x] Add `app/lib/discovery/pagination.ts`: `paginateResults(results, page,
+      pageSize = 24)` (cumulative "Show more" pages, returning the card ids
+      each row needs), `getResultCardId`, and `parseDiscoveryPage`.
+- [x] Unit tests (`tests/discovery/discovery-composition.test.ts`): index to
+      summaries, card merge, umbrella grouping, rank ordering, server-matched
+      filtering, pagination and page parsing.
+- [x] Acceptance comparison on production data (old path with full summaries
+      and client text matching, against the new path with index summaries and
+      server matches and ranks):
+  - `""`, `escuteiros`, `horta`, `alvalade`: identical.
+  - `cultura`: same results; name matches now come before description-only
+    matches.
+  - `associação`: the `[CNE×151]` group is gone, which is intended (Phase 1's
+    narrowed umbrella expansion).
+  - `CNE alvalade`: added unrelated "… Alvalade" entries through trigram
+    matching. Fixed with
+    `20261007150000_directory_search_typo_fallback.sql`: typo matching now
+    runs only when full-text search finds nothing. A read-only dry run
+    returns 2 results for `cne alvalade`, as before, and 171 for the typo
+    `escutero`.
+- [ ] Apply `20261007150000_directory_search_typo_fallback.sql` to production.
 
 ### Phase 4: Client discovery
 

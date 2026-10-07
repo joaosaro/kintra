@@ -154,13 +154,40 @@ function getRankBucket(item: DiscoveryResultItem, intent: DiscoverySearchIntent)
   return 1;
 }
 
-function getResultScore(item: DiscoveryResultItem, normalizedQuery: string) {
+type SearchRanks = ReadonlyMap<string, number>;
+
+// Server search ranks (ts_rank_cd + trigram similarity, roughly 0–10) add a
+// boost that stays below a name match (70+), so matches found only in a
+// description rank after name, acronym, and place matches.
+const maxSearchRankBoost = 60;
+
+function getSearchRankBoost(ids: string[], searchRanks: SearchRanks | undefined) {
+  if (!searchRanks) {
+    return 0;
+  }
+
+  const bestRank = Math.max(0, ...ids.map((id) => searchRanks.get(id) ?? 0));
+
+  return Math.min(maxSearchRankBoost, Math.round(bestRank * 10));
+}
+
+function getResultScore(
+  item: DiscoveryResultItem,
+  normalizedQuery: string,
+  searchRanks: SearchRanks | undefined,
+) {
   if (!normalizedQuery) {
     return item.type === "umbrella_group" ? item.matchingCount : 0;
   }
 
   if (item.type === "umbrella_group") {
+    const rankBoost = getSearchRankBoost(
+      [item.umbrella.id, ...item.organizations.map((organization) => organization.id)],
+      searchRanks,
+    );
+
     return (
+      rankBoost +
       getBestTermScore(
         [
           item.umbrella.name,
@@ -174,7 +201,9 @@ function getResultScore(item: DiscoveryResultItem, normalizedQuery: string) {
     );
   }
 
-  const directScore = getSpaceDirectScore(item.organization, normalizedQuery);
+  const directScore =
+    getSpaceDirectScore(item.organization, normalizedQuery) +
+    getSearchRankBoost([item.organization.id], searchRanks);
   const umbrellaScore = getSpaceUmbrellaScore(item.organization, normalizedQuery);
   const umbrellaBoost = item.organization.isUmbrella ? 25 : 0;
 
@@ -194,12 +223,15 @@ export function composeDiscoveryResults({
   locationFilter,
   organizations,
   query,
+  searchRanks,
 }: {
   /** Always collapse members under their umbrella (e.g. the "Multi-space" filter). */
   groupAllUmbrellas?: boolean;
   locationFilter?: LocationFilter;
   organizations: OrganizationSummary[];
   query: string;
+  /** Ranks from the `search_directory` RPC, by entry id. */
+  searchRanks?: SearchRanks;
 }) {
   const normalizedQuery = normalizedDiscoveryText(query);
   const scopedOrganizations = locationFilter
@@ -297,7 +329,8 @@ export function composeDiscoveryResults({
       return rankDelta;
     }
 
-    const scoreDelta = getResultScore(b, normalizedQuery) - getResultScore(a, normalizedQuery);
+    const scoreDelta = getResultScore(b, normalizedQuery, searchRanks) -
+      getResultScore(a, normalizedQuery, searchRanks);
 
     if (scoreDelta !== 0) {
       return scoreDelta;
