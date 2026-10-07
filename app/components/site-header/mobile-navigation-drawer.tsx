@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Form, Link } from "react-router";
 
+import { Wordmark } from "~/components/brand";
 import { Icon } from "~/components/icons";
 import { Button, ButtonLink } from "~/components/ui/button";
 import { UserAvatar } from "~/components/ui/user-avatar";
@@ -54,7 +55,7 @@ export function MobileNavigationDrawer({
         aria-label={t("Mobile navigation")}
       >
         <div className={styles.drawerHeader}>
-          <img src="/logo.svg" alt="Kintrae" className={styles.drawerLogoImage} />
+          <Wordmark size={24} />
           <Button type="button" aria-label={t("Close menu")} onClick={onClose}>
             {t("Close")}
           </Button>

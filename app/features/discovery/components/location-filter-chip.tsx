@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "~/components/ui/button";
+import { Icon } from "~/components/icons";
 import { useDismissablePopover } from "~/components/ui/popover/use-dismissable-popover";
 import { getLocationLabel } from "~/lib/organizations/location-labels";
 
+import { FilterChipTrigger } from "./filter-chip-trigger";
 import * as styles from "./filter-chip.css";
 import { buildMatchingGroups, buildNeighborhoodsByCity } from "./location-filter-options";
 
@@ -14,10 +15,12 @@ export function LocationFilterChip({
   locationFilter,
   allOrganizations,
   onLocationChange,
+  inline = false,
 }: {
   locationFilter: LocationFilter;
   allOrganizations: OrganizationSummary[];
   onLocationChange: (value: LocationFilter) => void;
+  inline?: boolean;
 }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -65,16 +68,17 @@ export function LocationFilterChip({
 
   return (
     <div className={styles.filterChipWrap}>
-      <Button
+      <FilterChipTrigger
         ref={triggerRef}
-        type="button"
-        size="sm"
-        variant={isNeighborhood ? "primary" : "secondary"}
+        active={isNeighborhood}
+        icon={inline ? <Icon name="map-pin" /> : undefined}
+        inline={inline}
         onClick={handleChipClick}
+        prominent
       >
         {label}
         {getChipSuffix()}
-      </Button>
+      </FilterChipTrigger>
       {open ? (
         <>
           <button

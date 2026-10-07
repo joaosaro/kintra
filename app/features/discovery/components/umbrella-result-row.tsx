@@ -58,7 +58,6 @@ export function UmbrellaResultRow({ item, selection }: UmbrellaResultRowProps) {
             {item.matchedAreas.join(" / ")}
           </span>
         </p>
-        <p className={styles.umbrellaDescription}>{item.umbrella.description}</p>
         <div className={styles.umbrellaChildren}>
           {item.organizations.map((organization) => (
             <Button

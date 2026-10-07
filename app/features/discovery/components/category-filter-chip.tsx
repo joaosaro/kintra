@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "~/components/ui/button";
 import { useDismissablePopover } from "~/components/ui/popover/use-dismissable-popover";
 import { categories } from "~/lib/organizations/fixtures";
 
+import { FilterChipTrigger } from "./filter-chip-trigger";
 import * as styles from "./filter-chip.css";
 
 import type { CategoryKey } from "~/lib/organizations/types";
@@ -12,9 +12,11 @@ import type { CategoryKey } from "~/lib/organizations/types";
 export function CategoryFilterChip({
   category,
   onCategoryChange,
+  inline = false,
 }: {
   category: CategoryKey | "all";
   onCategoryChange: (value: CategoryKey | "all") => void;
+  inline?: boolean;
 }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -42,19 +44,18 @@ export function CategoryFilterChip({
   return (
     <div className={styles.filterChipWrap}>
       {selectedCat ? (
-        <Button
+        <FilterChipTrigger
           ref={triggerRef}
-          type="button"
-          size="sm"
-          variant="primary"
+          active
+          inline={inline}
           onClick={() => onCategoryChange("all")}
         >
           {t(selectedCat.label)} ×
-        </Button>
+        </FilterChipTrigger>
       ) : (
-        <Button ref={triggerRef} type="button" size="sm" onClick={() => setOpen((v) => !v)}>
+        <FilterChipTrigger ref={triggerRef} inline={inline} onClick={() => setOpen((v) => !v)}>
           {t("Category")} ▾
-        </Button>
+        </FilterChipTrigger>
       )}
       {open ? (
         <button

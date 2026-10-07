@@ -5,7 +5,7 @@ import { vars } from "~/styles/theme.css";
 export const panel = style({
   minWidth: 0,
   borderRight: `1px solid ${vars.color.line}`,
-  background: "rgba(255,253,250,.94)",
+  background: `color-mix(in srgb, ${vars.color.paper} 94%, transparent)`,
   height: "100%",
   overflowY: "auto",
   "@media": {

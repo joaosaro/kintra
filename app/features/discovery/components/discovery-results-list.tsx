@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import * as styles from "./discovery-results-list.css";
 import { EmptyResults } from "./empty-results";
-import { OrganizationResultRow } from "./organization-result-row";
+import { OrganizationCard } from "./organization-card";
 import { UmbrellaResultRow } from "./umbrella-result-row";
 
 import type { DiscoverySelection, DiscoveryViewer } from "./results-panel.types";
@@ -65,7 +65,7 @@ export function DiscoveryResultsList({
             selection={selection}
           />
         ) : (
-          <OrganizationResultRow
+          <OrganizationCard
             isInitiativeMode={isInitiativeMode}
             item={item}
             key={item.organization.slug}

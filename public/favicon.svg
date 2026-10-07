@@ -1,20 +1,11 @@
-<svg viewBox="34 4 232 226" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="kintrae">
+  <!-- Common ground: two overlapping communities. See app/components/brand. -->
   <defs>
-    <style>
-      .teal { fill: #004E54; }
-      .mint { fill: #78BBA2; }
-      .coral { fill: #F0715A; }
-      .gold { fill: #DDA43A; }
-    </style>
+    <clipPath id="cg"><circle cx="23" cy="31" r="16.5"/></clipPath>
   </defs>
-  <path class="mint" d="M75.8 91.8A94 94 0 0 1 166.5 34.5L161.8 63.2A64.8 64.8 0 0 0 100.2 102.7L75.8 91.8Z"/>
-  <path class="coral" d="M199.7 102.7A64.8 64.8 0 0 0 138.1 63.2L133.4 34.5A94 94 0 0 1 224.1 91.8L199.7 102.7Z" transform="translate(-5 0)"/>
-  <path class="gold" d="M76.2 159.3A94.2 94.2 0 0 1 55.7 107.9L84.2 113.5A65 65 0 0 0 98.3 147.9L76.2 159.3Z"/>
-  <path class="coral" d="M201.6 147.9A65 65 0 0 0 215.7 113.5L244.2 107.9A94.2 94.2 0 0 1 223.7 159.3L201.6 147.9Z" transform="translate(-8 0)"/>
-  <circle class="teal" cx="150" cy="26" r="22"/>
-  <circle class="mint" cx="54" cy="112" r="20"/>
-  <circle class="coral" cx="246" cy="112" r="20"/>
-  <circle class="gold" cx="150" cy="210" r="20"/>
-  <path class="teal" d="M150 58C117.4 58 91 84.2 91 116.5C91 158.7 139.5 202.6 146.1 208.3C148.4 210.3 151.6 210.3 153.9 208.3C160.5 202.6 209 158.7 209 116.5C209 84.2 182.6 58 150 58Z"/>
-  <circle fill="#F8F4EC" cx="150" cy="116" r="28"/>
+  <g transform="translate(32 32) scale(1.16) translate(-30.5 -31)">
+    <circle cx="23" cy="31" r="16.5" fill="#181818"/>
+    <circle cx="43" cy="35" r="11.5" fill="#F0533C"/>
+    <circle cx="43" cy="35" r="11.5" fill="#5A241A" clip-path="url(#cg)"/>
+  </g>
 </svg>

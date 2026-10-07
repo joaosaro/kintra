@@ -4,12 +4,16 @@ export type IconName =
   | "bookmark"
   | "chevron-down"
   | "clock"
+  | "collapse"
+  | "expand"
   | "external"
   | "grid"
   | "mail"
   | "map-pin"
+  | "minus"
   | "more-horizontal"
   | "phone"
+  | "plus"
   | "search"
   | "share"
   | "spark"
@@ -53,6 +57,22 @@ export function Icon({ name, className }: { name: IconName; className?: string }
         <path d="M12 7v5l3.5 2" />
       </>
     ),
+    collapse: (
+      <>
+        <path d="M4 14h6v6" />
+        <path d="M20 10h-6V4" />
+        <path d="m14 10 6-6" />
+        <path d="m4 20 6-6" />
+      </>
+    ),
+    expand: (
+      <>
+        <path d="M14 4h6v6" />
+        <path d="M10 20H4v-6" />
+        <path d="m20 4-6 6" />
+        <path d="m4 20 6-6" />
+      </>
+    ),
     external: (
       <>
         <path d="M14 4h6v6" />
@@ -90,6 +110,7 @@ export function Icon({ name, className }: { name: IconName; className?: string }
         <circle cx="12" cy="10" r="2.5" />
       </>
     ),
+    minus: <path d="M5 12h14" />,
     "more-horizontal": (
       <>
         <circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none" />
@@ -99,6 +120,12 @@ export function Icon({ name, className }: { name: IconName; className?: string }
     ),
     phone: (
       <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.7 19.7 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.7 19.7 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" />
+    ),
+    plus: (
+      <>
+        <path d="M12 5v14" />
+        <path d="M5 12h14" />
+      </>
     ),
     search: (
       <>

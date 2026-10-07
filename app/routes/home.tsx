@@ -173,6 +173,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
     <DiscoveryShell
       discovery={loaderData.discovery}
       enableFirstRunGuide
+      enableLandingHero
       isAuthenticated={loaderData.isAuthenticated}
       savedSlugs={loaderData.savedSlugs}
     />

@@ -113,7 +113,7 @@ export const calloutMap = style({
   width: 48,
   height: 48,
   borderRadius: 8,
-  background: "linear-gradient(135deg, rgba(62,124,56,.13), rgba(45,111,130,.12)), #fffdfa",
+  background: vars.color.accentSoft,
   overflow: "hidden",
 });
 

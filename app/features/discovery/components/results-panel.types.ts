@@ -14,11 +14,11 @@ export type ResultsPanelProps = {
   };
   filters: DiscoveryFilters;
   filterActions: DiscoveryFilterActions;
+  /** Drop the intro and filters when a landing hero already owns them. */
+  hideControls?: boolean;
   isLoading: boolean;
   onMobileViewToggle: () => void;
   onOpenGuide?: () => void;
-  onSortChange: (sort: "nearby" | "recent") => void;
-  sort: "nearby" | "recent";
   view: "list" | "map";
   selection: {
     focus: DiscoveryMapFocus;

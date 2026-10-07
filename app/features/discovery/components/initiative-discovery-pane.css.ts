@@ -8,7 +8,7 @@ export const initiativePane = style({
   overflowY: "auto",
   padding: 28,
   boxSizing: "border-box",
-  background: "linear-gradient(180deg, rgba(244,205,103,.18), rgba(255,253,250,.92) 38%), #fffdfa",
+  background: vars.color.soft,
   "@media": {
     "screen and (max-width: 900px)": {
       minHeight: 0,

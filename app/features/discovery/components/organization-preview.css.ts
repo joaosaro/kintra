@@ -19,7 +19,7 @@ export const preview = style({
   padding: 8,
   border: `1px solid ${vars.color.line}`,
   borderRadius: vars.radius.control,
-  background: "rgba(255,253,250,.96)",
+  background: `color-mix(in srgb, ${vars.color.white} 96%, transparent)`,
   boxShadow: vars.shadow.floating,
   animation: `${enter} 260ms ease both`,
   "@media": {
@@ -94,3 +94,39 @@ export const actions = style({
   "@media": { "screen and (max-width: 620px)": { flexDirection: "column" } },
 });
 globalStyle(`${actions} svg`, { width: 16, height: 16 });
+
+/** Compact card anchored to the selected map dot (see OrganizationMapPopup). */
+export const popupCard = style({
+  position: "relative",
+  display: "grid",
+  width: 280,
+  maxWidth: "calc(100vw - 48px)",
+  overflow: "hidden",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 14,
+  background: vars.color.white,
+  boxShadow: vars.shadow.floating,
+  animation: `${enter} 200ms ease both`,
+});
+globalStyle(`${popupCard} ${media}`, {
+  minHeight: 112,
+  height: 112,
+  border: 0,
+  borderRadius: 0,
+  borderBottom: `1px solid ${vars.color.line}`,
+});
+globalStyle(`${popupCard} ${media} img`, { maxHeight: 112 });
+globalStyle(`${popupCard} ${copy}`, { padding: "10px 14px 14px" });
+globalStyle(`${popupCard} ${copy} h2`, { fontSize: 16, margin: "2px 0 4px" });
+globalStyle(`${popupCard} ${copy} > p`, { fontSize: 12.5, margin: "3px 0" });
+globalStyle(`${popupCard} ${actions}`, { flexDirection: "row", marginTop: 10 });
+
+/** Strips MapLibre's default popup chrome — the card draws its own. */
+export const popupShell = style({ zIndex: zIndex.mapPopup });
+globalStyle(`${popupShell} .maplibregl-popup-content`, {
+  padding: 0,
+  background: "transparent",
+  boxShadow: "none",
+  borderRadius: 0,
+});
+globalStyle(`${popupShell} .maplibregl-popup-tip`, { display: "none" });

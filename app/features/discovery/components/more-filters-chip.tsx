@@ -2,15 +2,18 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "~/components/ui/button";
 import { usePortaledPopover } from "~/components/ui/popover/use-portaled-popover";
 
+import { FilterChipTrigger } from "./filter-chip-trigger";
 import * as chipStyles from "./filter-chip.css";
 import { MoreFiltersPopover } from "./more-filters-popover";
 
 import type { MoreFiltersActions, MoreFiltersValues } from "./more-filters.types";
 
-type MoreFiltersChipProps = MoreFiltersValues & MoreFiltersActions;
+type MoreFiltersChipProps = MoreFiltersValues &
+  MoreFiltersActions & {
+    inline?: boolean;
+  };
 
 export function MoreFiltersChip({
   organizationLegalForm,
@@ -21,6 +24,7 @@ export function MoreFiltersChip({
   onUmbrellaStructureChange,
   onPublicPositionStatusChange,
   onReligiousAffiliationStatusChange,
+  inline = false,
 }: MoreFiltersChipProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -31,6 +35,10 @@ export function MoreFiltersChip({
     dialogRef,
     onClose: closePopover,
     open,
+    // Inline (hero search bar): anchor below the search form instead of
+    // overlaying the results sidebar, which doesn't contain the trigger.
+    panelSelector: inline ? "form" : undefined,
+    placement: inline ? "below" : undefined,
     triggerRef,
   });
   const values = {
@@ -65,18 +73,17 @@ export function MoreFiltersChip({
 
   return (
     <div className={chipStyles.filterChipWrap}>
-      <Button
+      <FilterChipTrigger
         ref={triggerRef}
-        type="button"
-        size="sm"
-        variant={activeCount > 0 ? "primary" : "secondary"}
+        active={activeCount > 0}
+        inline={inline}
         onClick={() => setOpen((value) => !value)}
       >
         {activeCount > 0
           ? t("More filters ({{count}})", { count: activeCount })
           : t("More filters")}
         {" ▾"}
-      </Button>
+      </FilterChipTrigger>
       {portalReady && open
         ? createPortal(
             <MoreFiltersPopover

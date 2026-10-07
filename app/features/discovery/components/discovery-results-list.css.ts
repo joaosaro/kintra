@@ -3,9 +3,12 @@ import { globalStyle, style } from "@vanilla-extract/css";
 import { vars } from "~/styles/theme.css";
 
 export const list = style({
-  padding: "0 28px 80px",
+  display: "flex",
+  flexDirection: "column",
+  gap: 12,
+  padding: "4px 20px 80px",
   "@media": {
-    "screen and (max-width: 620px)": { padding: "0 16px" },
+    "screen and (max-width: 620px)": { padding: "4px 14px 80px" },
   },
 });
 

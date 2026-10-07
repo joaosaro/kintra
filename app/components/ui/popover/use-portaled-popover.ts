@@ -20,6 +20,7 @@ export function usePortaledPopover({
   onClose,
   open,
   panelSelector = "aside",
+  placement = "inside",
   triggerRef,
 }: {
   dialogRef: RefObject<HTMLElement | null>;
@@ -30,6 +31,11 @@ export function usePortaledPopover({
   onClose: () => void;
   open: boolean;
   panelSelector?: string;
+  /**
+   * "inside" overlays the anchoring panel (results sidebar); "below" drops the
+   * popover under it, matching its left edge (e.g. a hero search bar).
+   */
+  placement?: "inside" | "below";
   triggerRef: RefObject<HTMLElement | null>;
 }) {
   const portalReady = useHydrated();
@@ -61,9 +67,16 @@ export function usePortaledPopover({
         return;
       }
 
-      const top = Math.max(20, rect.top + 12);
-      const left = rect.left + 16;
-      const width = Math.min(maxWidth, Math.max(minWidth, rect.width - 32));
+      const isBelow = placement === "below";
+      const top = isBelow ? rect.bottom + 8 : Math.max(20, rect.top + 12);
+      const width = Math.min(
+        maxWidth,
+        Math.max(minWidth, isBelow ? rect.width : rect.width - 32),
+        window.innerWidth - 32,
+      );
+      const left = isBelow
+        ? Math.min(Math.max(16, rect.left), window.innerWidth - width - 16)
+        : rect.left + 16;
       const maxHeight = Math.max(minHeight, window.innerHeight - top - 20);
 
       setFrame({ top, left, width, maxHeight });
@@ -95,6 +108,7 @@ export function usePortaledPopover({
     onClose,
     open,
     panelSelector,
+    placement,
     triggerRef,
   ]);
 
