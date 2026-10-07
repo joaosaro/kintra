@@ -376,6 +376,7 @@ export function useMapLibreMap({
   mapCenter,
   mapZoom,
   autoFitBounds = true,
+  focusOffset,
 }: {
   initiativeBoundary?: BoundaryFeatureCollection | null;
   initiativeReferencePoints?: InitiativeReferencePoint[];
@@ -386,6 +387,8 @@ export function useMapLibreMap({
   mapCenter?: [number, number];
   mapZoom?: number;
   autoFitBounds?: boolean;
+  /** Pixel offset applied when flying to a single selected organization. */
+  focusOffset?: [number, number];
 }) {
   const mapElementRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
@@ -398,6 +401,7 @@ export function useMapLibreMap({
   const previousViewportRef = useRef<MapViewport | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isReady, setIsReady] = useState(false);
+  const [readyMap, setReadyMap] = useState<MapLibreMap | null>(null);
   const mapLongitude = mapCenter?.[0];
   const mapLatitude = mapCenter?.[1];
 
@@ -503,6 +507,7 @@ export function useMapLibreMap({
 
           if (!disposed) {
             setIsReady(true);
+            setReadyMap(map);
           }
         });
         map.once("error", () => {
@@ -524,6 +529,7 @@ export function useMapLibreMap({
       mapRef.current?.remove();
       mapRef.current = null;
       setIsReady(false);
+      setReadyMap(null);
     };
   }, [compact]);
 
@@ -582,10 +588,9 @@ export function useMapLibreMap({
       previousViewportRef.current = null;
     }
 
-    if (
-      focus.type === "space" &&
-      (previousFocus.type !== "space" || previousFocus.slug !== focus.slug)
-    ) {
+    // Remember the overview the visitor was looking at before their first
+    // selection, so closing it (even after hopping between cards) returns there.
+    if (focus.type !== "none" && previousFocus.type === "none") {
       const center = mapRef.current.getCenter();
 
       previousViewportRef.current = {
@@ -602,13 +607,6 @@ export function useMapLibreMap({
 
     const previousFocus = previousFocusRef.current;
     const organizationsChanged = previousOrganizationsRef.current !== organizations;
-
-    if (!autoFitBounds) {
-      previousFocusRef.current = focus;
-      previousOrganizationsRef.current = organizations;
-
-      return;
-    }
 
     const shouldRestorePreviousViewport =
       focus.type === "none" &&
@@ -638,6 +636,15 @@ export function useMapLibreMap({
       return;
     }
 
+    // autoFitBounds only governs fitting to the whole result set; an explicit
+    // selection (a space or an umbrella group) always moves the map.
+    if (!autoFitBounds && focus.type === "none") {
+      previousFocusRef.current = focus;
+      previousOrganizationsRef.current = organizations;
+
+      return;
+    }
+
     const locatedOrganizations = getFocusedLocatedOrganizations(organizations, focus);
 
     if (locatedOrganizations.length === 0) {
@@ -649,9 +656,12 @@ export function useMapLibreMap({
 
       mapRef.current.flyTo({
         center: [organization.location.longitude, organization.location.latitude],
-        zoom: Math.max(mapZoom ?? 13, 14),
+        zoom: Math.max(mapZoom ?? 13, 15),
+        offset: focusOffset,
         duration: 500,
       });
+      previousFocusRef.current = focus;
+      previousOrganizationsRef.current = organizations;
 
       return;
     }
@@ -672,7 +682,7 @@ export function useMapLibreMap({
     );
     previousFocusRef.current = focus;
     previousOrganizationsRef.current = organizations;
-  }, [autoFitBounds, compact, focus, isReady, mapZoom, organizations]);
+  }, [autoFitBounds, compact, focus, focusOffset, isReady, mapZoom, organizations]);
 
-  return { error, isReady, mapElementRef };
+  return { error, isReady, map: readyMap, mapElementRef };
 }

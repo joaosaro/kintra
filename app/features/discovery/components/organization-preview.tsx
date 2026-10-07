@@ -13,16 +13,20 @@ import type { OrganizationSummary } from "~/lib/organizations/types";
 export function OrganizationPreview({
   organization,
   onClose,
+  variant = "overlay",
 }: {
   organization: OrganizationSummary;
   onClose: () => void;
+  /** "popup" is the compact card anchored to the map dot. */
+  variant?: "overlay" | "popup";
 }) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   const category = getCategory(organization.primaryCategory);
+  const isPopup = variant === "popup";
 
   return (
-    <article className={styles.preview}>
+    <article className={isPopup ? styles.popupCard : styles.preview}>
       <div className={styles.closeSlot}>
         <IconButton type="button" aria-label={t("Close organization card")} onClick={onClose}>
           ×
@@ -51,8 +55,8 @@ export function OrganizationPreview({
           <Icon name="map-pin" />
           {organization.neighborhood}, {organization.city}
         </p>
-        <p>{organization.description}</p>
-        {organization.distanceLabel ? (
+        {isPopup ? null : <p>{organization.description}</p>}
+        {!isPopup && organization.distanceLabel ? (
           <p className={styles.status}>
             {t("{{distance}} from the city center", { distance: organization.distanceLabel })}
           </p>

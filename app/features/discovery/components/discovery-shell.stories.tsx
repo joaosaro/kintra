@@ -17,7 +17,13 @@ function shellRouter(
     isAuthenticated = false,
     savedSlugs = [],
     path = "/en",
-  }: { isAuthenticated?: boolean; savedSlugs?: string[]; path?: string } = {},
+    enableLandingHero = false,
+  }: {
+    isAuthenticated?: boolean;
+    savedSlugs?: string[];
+    path?: string;
+    enableLandingHero?: boolean;
+  } = {},
 ) {
   return createMemoryRouter(
     [
@@ -28,6 +34,7 @@ function shellRouter(
         element: (
           <DiscoveryShell
             discovery={discovery}
+            enableLandingHero={enableLandingHero}
             isAuthenticated={isAuthenticated}
             savedSlugs={savedSlugs}
           />
@@ -48,6 +55,13 @@ type Story = StoryObj;
 
 export const AnonymousUser: Story = {
   render: () => <RouterProvider router={shellRouter(mockDiscoveryPayload)} />,
+};
+
+/** Home landing: hero + search + category chips above the (wider) list + map. */
+export const LandingHome: Story = {
+  render: () => (
+    <RouterProvider router={shellRouter(mockDiscoveryPayload, { enableLandingHero: true })} />
+  ),
 };
 
 export const AuthenticatedUser: Story = {

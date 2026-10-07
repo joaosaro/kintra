@@ -1,4 +1,4 @@
-import { style } from "@vanilla-extract/css";
+import { globalStyle, style } from "@vanilla-extract/css";
 
 import { vars } from "~/styles/theme.css";
 import { zIndex } from "~/styles/z-index";
@@ -107,5 +107,59 @@ export const popoverOptionNeighborhood = style({
   color: vars.color.muted,
   selectors: {
     "&:hover": { color: vars.color.ink },
+  },
+});
+
+export const inlineTrigger = style({
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 6,
+  height: 32,
+  maxWidth: "100%",
+  padding: "0 10px",
+  border: 0,
+  borderRadius: vars.radius.round,
+  background: "transparent",
+  color: vars.color.muted,
+  font: "inherit",
+  fontSize: 13,
+  fontWeight: 500,
+  whiteSpace: "nowrap",
+  cursor: "pointer",
+  transition: "background 120ms ease, color 120ms ease",
+  selectors: {
+    "&:hover": { background: vars.color.soft, color: vars.color.ink },
+    "&:focus-visible": {
+      outline: `2px solid ${vars.color.accent}`,
+      outlineOffset: 1,
+    },
+  },
+});
+
+globalStyle(`${inlineTrigger} svg`, {
+  width: 16,
+  height: 16,
+  flex: "0 0 16px",
+});
+
+export const inlineTriggerLabel = style({
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+});
+
+export const inlineTriggerProminent = style({
+  color: vars.color.ink,
+  fontSize: 14,
+  fontWeight: 600,
+});
+
+globalStyle(`${inlineTriggerProminent} svg`, { color: vars.color.accent });
+
+export const inlineTriggerActive = style({
+  background: vars.color.accentSoft,
+  color: vars.color.accentStrong,
+  fontWeight: 650,
+  selectors: {
+    "&:hover": { background: vars.color.accentSoft, color: vars.color.accentStrong },
   },
 });

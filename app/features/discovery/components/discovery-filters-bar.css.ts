@@ -33,19 +33,48 @@ globalStyle(`${search} input`, {
 });
 
 export const modeSwitch = style({
-  display: "grid",
-  gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-  gap: 4,
-  margin: "0 28px 12px",
-  padding: 4,
-  border: `1px solid ${vars.color.line}`,
-  borderRadius: 8,
+  display: "inline-flex",
+  flexShrink: 0,
+  gap: 2,
+  height: vars.control.sm,
+  padding: 3,
+  boxSizing: "border-box",
+  borderRadius: vars.radius.round,
   background: vars.color.soft,
-  "@media": {
-    "screen and (max-width: 620px)": {
-      margin: "0 16px 12px",
+});
+
+export const modeOption = style({
+  border: "none",
+  borderRadius: vars.radius.round,
+  background: "transparent",
+  color: vars.color.muted,
+  fontSize: 13,
+  fontWeight: 500,
+  padding: "0 12px",
+  whiteSpace: "nowrap",
+  cursor: "pointer",
+  transition: "background 120ms ease, color 120ms ease, box-shadow 120ms ease",
+  selectors: {
+    "&:hover": { color: vars.color.ink },
+    '&[aria-pressed="true"]': {
+      background: vars.color.white,
+      color: vars.color.ink,
+      fontWeight: vars.font.label,
+      boxShadow: `0 1px 2px rgba(24, 24, 24, 0.08), 0 0 0 1px ${vars.color.line}`,
+    },
+    "&:focus-visible": {
+      outline: `2px solid ${vars.color.accent}`,
+      outlineOffset: 1,
     },
   },
+});
+
+export const divider = style({
+  flexShrink: 0,
+  width: 1,
+  height: 20,
+  background: vars.color.line,
+  margin: "0 2px",
 });
 
 export const filters = style({
@@ -63,11 +92,4 @@ export const filters = style({
       padding: "0 16px 12px",
     },
   },
-});
-
-export const sortControls = style({
-  display: "flex",
-  flexShrink: 0,
-  gap: 6,
-  marginLeft: "auto",
 });

@@ -1,9 +1,9 @@
 import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "~/components/ui/button";
 import { useDismissablePopover } from "~/components/ui/popover/use-dismissable-popover";
 
+import { FilterChipTrigger } from "./filter-chip-trigger";
 import * as styles from "./filter-chip.css";
 
 import type { OrganizationType } from "~/lib/organizations/types";
@@ -11,9 +11,11 @@ import type { OrganizationType } from "~/lib/organizations/types";
 export function OrganizationTypeFilterChip({
   organizationType,
   onOrganizationTypeChange,
+  inline = false,
 }: {
   organizationType: OrganizationType | "all";
   onOrganizationTypeChange: (value: OrganizationType | "all") => void;
+  inline?: boolean;
 }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -30,9 +32,14 @@ export function OrganizationTypeFilterChip({
 
   return (
     <div className={styles.filterChipWrap}>
-      <Button ref={triggerRef} type="button" size="sm" onClick={() => setOpen((value) => !value)}>
+      <FilterChipTrigger
+        ref={triggerRef}
+        active={organizationType !== "all"}
+        inline={inline}
+        onClick={() => setOpen((value) => !value)}
+      >
         {label} ▾
-      </Button>
+      </FilterChipTrigger>
       {open ? (
         <>
           <button

@@ -36,6 +36,7 @@ export const logo = style({
   flex: "0 0 auto",
   display: "flex",
   alignItems: "center",
+  gap: 9,
 });
 
 export const logoImage = style({

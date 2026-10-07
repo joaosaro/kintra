@@ -27,15 +27,6 @@ export const umbrellaRow = style([
   },
 ]);
 
-export const umbrellaDescription = style({
-  display: "-webkit-box",
-  overflow: "hidden",
-  color: vars.color.muted,
-  fontSize: 13,
-  WebkitBoxOrient: "vertical",
-  WebkitLineClamp: 2,
-});
-
 export const umbrellaChildren = style({
   display: "grid",
   gap: 6,

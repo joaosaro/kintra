@@ -15,6 +15,7 @@ import {
   organizationMatchesFilters,
   shouldShowMap,
 } from "./discovery-filtering";
+import { DiscoveryHero } from "./discovery-hero";
 import { DiscoveryMapPane } from "./discovery-map-pane";
 import { DiscoveryOnboarding } from "./discovery-onboarding";
 import * as styles from "./discovery-shell.css";
@@ -98,11 +99,13 @@ function getVisibleFocus(
 export function DiscoveryShell({
   discovery,
   enableFirstRunGuide = false,
+  enableLandingHero = false,
   isAuthenticated,
   savedSlugs,
 }: {
   discovery: DiscoveryPayload;
   enableFirstRunGuide?: boolean;
+  enableLandingHero?: boolean;
   isAuthenticated: boolean;
   savedSlugs: string[];
 }) {
@@ -111,7 +114,7 @@ export function DiscoveryShell({
   const isMobileViewport = useIsMobileViewport();
   const organizations = discovery.organizations;
   const [view, setView] = useState<"list" | "map">("list");
-  const [sort, setSort] = useState<"nearby" | "recent">("nearby");
+  const [listExpanded, setListExpanded] = useState(false);
   const onboarding = useDiscoveryOnboarding(enableFirstRunGuide);
   const { actions: filterActions, filters } = useDiscoveryFilters(discovery.filters);
   const [focus, setFocus] = useState<DiscoveryMapFocus>(discovery.focus);
@@ -155,19 +158,13 @@ export function DiscoveryShell({
   ]);
 
   const sorted = useMemo(() => {
-    if (sort === "recent") {
-      return [...filtered].sort((left, right) => {
-        return (right.updatedAt ?? "").localeCompare(left.updatedAt ?? "");
-      });
-    }
-
     return [...filtered].sort((left, right) => {
       const leftHasLocation = left.location ? 0 : 1;
       const rightHasLocation = right.location ? 0 : 1;
 
       return leftHasLocation - rightHasLocation || left.name.localeCompare(right.name);
     });
-  }, [filtered, sort]);
+  }, [filtered]);
 
   const { results } = useMemo(
     () => composeDiscoveryResults({ locationFilter, organizations: sorted, query }),
@@ -250,10 +247,35 @@ export function DiscoveryShell({
     setView("list");
   }
 
+  const pageClassName = enableLandingHero ? `${styles.page} ${styles.pageLanding}` : styles.page;
+  const shellClassName = enableLandingHero
+    ? `${styles.shell} ${styles.shellLanding}`
+    : styles.shell;
+
   return (
-    <main className={styles.page}>
+    <main className={pageClassName}>
       <SiteHeader />
-      <div className={styles.shell}>
+      {enableLandingHero ? (
+        <div
+          className={
+            listExpanded ? `${styles.heroSlot} ${styles.heroSlotCollapsed}` : styles.heroSlot
+          }
+          inert={listExpanded}
+        >
+          <div className={styles.heroSlotInner}>
+            <DiscoveryHero
+              allOrganizations={organizations}
+              filters={filters}
+              filterActions={{
+                ...filterActions,
+                setLocationFilter: handleLocationChange,
+                setOrganizationType: handleOrganizationTypeChange,
+              }}
+            />
+          </div>
+        </div>
+      ) : null}
+      <div className={shellClassName}>
         <div className={getPaneClassName(view === "map")}>
           <ResultsPanel
             resultSet={{
@@ -261,6 +283,7 @@ export function DiscoveryShell({
               organizations: sorted,
               results,
             }}
+            hideControls={enableLandingHero}
             isLoading={navigation.state !== "idle"}
             onMobileViewToggle={toggleMobileView}
             onOpenGuide={enableFirstRunGuide ? onboarding.open : undefined}
@@ -276,8 +299,6 @@ export function DiscoveryShell({
               onSelect: handleSelect,
             }}
             viewer={{ isAuthenticated, savedSlugs }}
-            sort={sort}
-            onSortChange={setSort}
             view={view}
           />
         </div>
@@ -287,7 +308,11 @@ export function DiscoveryShell({
             focus={visibleFocus}
             mapCenter={locationConfig.center}
             mapZoom={locationConfig.zoom}
+            expanded={listExpanded}
             onCloseSelection={() => setFocus({ type: "none" })}
+            onToggleExpanded={
+              enableLandingHero ? () => setListExpanded((value) => !value) : undefined
+            }
             onSelect={handleSelect}
             organizations={sorted}
             selectedOrganization={selected}

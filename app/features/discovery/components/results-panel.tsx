@@ -15,13 +15,12 @@ import type { ResultsPanelProps } from "./results-panel.types";
 export function ResultsPanel({
   filterActions,
   filters,
+  hideControls = false,
   isLoading,
   onMobileViewToggle,
   onOpenGuide,
-  onSortChange,
   resultSet,
   selection,
-  sort,
   view,
   viewer,
 }: ResultsPanelProps) {
@@ -41,19 +40,21 @@ export function ResultsPanel({
 
   return (
     <aside className={styles.panel} aria-label={t("Organization results")}>
-      <DiscoveryIntro
-        isInitiativeMode={isInitiativeMode}
-        onOpenGuide={onOpenGuide}
-        spacesHeading={spacesHeading}
-      />
-      <DiscoveryFiltersBar
-        allOrganizations={allOrganizations}
-        filterActions={filterActions}
-        filters={filters}
-        isInitiativeMode={isInitiativeMode}
-        onSortChange={onSortChange}
-        sort={sort}
-      />
+      {hideControls ? null : (
+        <>
+          <DiscoveryIntro
+            isInitiativeMode={isInitiativeMode}
+            onOpenGuide={onOpenGuide}
+            spacesHeading={spacesHeading}
+          />
+          <DiscoveryFiltersBar
+            allOrganizations={allOrganizations}
+            filterActions={filterActions}
+            filters={filters}
+            isInitiativeMode={isInitiativeMode}
+          />
+        </>
+      )}
       <div className={styles.resultsHeader}>
         <DiscoveryResultsMeta
           count={organizations.length}

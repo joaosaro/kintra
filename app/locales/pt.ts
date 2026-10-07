@@ -1120,6 +1120,16 @@ const pt = {
   Automation: "Automação",
   Used: "Utilizada",
   "Not used": "Não utilizada",
+  "Communities and initiatives near you": "Comunidades e iniciativas perto de si",
+  "Map zoom": "Zoom do mapa",
+  "Zoom in": "Aproximar",
+  "Zoom out": "Afastar",
+  "Expand list": "Expandir lista",
+  "Show search": "Mostrar pesquisa",
+  "Associations, cooperatives, collectives and community spaces — reviewed and on the map.":
+    "Associações, cooperativas, coletivos e espaços comunitários — revistos e no mapa.",
+  "Search communities": "Procurar comunidades",
+  "Search by name or interest": "Procurar por nome ou interesse",
 } satisfies Record<keyof typeof en, string>;
 
 export default pt;

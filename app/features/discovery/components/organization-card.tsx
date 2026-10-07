@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
@@ -7,8 +8,7 @@ import { useLocalizedPath } from "~/lib/i18n-react";
 import { getCategory } from "~/lib/organizations/fixtures";
 import { getCityLabel } from "~/lib/organizations/location-labels";
 
-import * as styles from "./organization-result-row.css";
-import * as rowStyles from "./result-row.css";
+import * as styles from "./organization-card.css";
 import { SaveButton } from "./save-button";
 
 import type { DiscoverySelection, DiscoveryViewer } from "./results-panel.types";
@@ -18,7 +18,7 @@ import type { OrganizationSummary } from "~/lib/organizations/types";
 
 type Translation = TFunction<"translation", undefined>;
 
-type OrganizationResultRowProps = {
+type OrganizationCardProps = {
   isInitiativeMode: boolean;
   item: Extract<DiscoveryResultItem, { type: "space" }>;
   selection: DiscoverySelection;
@@ -50,12 +50,12 @@ function getOrganizationAreaLabel({
   );
 }
 
-export function OrganizationResultRow({
+export function OrganizationCard({
   isInitiativeMode,
   item,
   selection,
   viewer,
-}: OrganizationResultRowProps) {
+}: OrganizationCardProps) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   const organization = item.organization;
@@ -73,22 +73,31 @@ export function OrganizationResultRow({
       : organization.organizationType === "initiative"
         ? t("Initiative")
         : t("Umbrella community");
+  const categoryLabel = organization.categories[0] ?? "";
+  const cardRef = useRef<HTMLElement>(null);
+
+  // Selecting a dot on the map brings its card into view in the list. "nearest"
+  // is a no-op when the card is already visible (e.g. it was clicked).
+  useEffect(() => {
+    if (isSelected) {
+      cardRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }, [isSelected]);
 
   return (
     <article
-      className={`${rowStyles.row} ${isSelected ? rowStyles.rowSelected : ""}`}
+      ref={cardRef}
+      className={`${styles.card} ${isSelected ? styles.cardSelected : ""}`}
       key={organization.slug}
     >
       {organization.location || isInitiativeMode ? (
         <button
-          className={rowStyles.select}
+          className={styles.select}
           type="button"
           aria-label={
             isInitiative
               ? t("Preview {{name}}", { name: organization.name })
-              : t("Show {{name}} on map", {
-                  name: organization.name,
-                })
+              : t("Show {{name}} on map", { name: organization.name })
           }
           aria-pressed={
             selection.focus.type === "space" && selection.focus.slug === organization.slug
@@ -96,13 +105,14 @@ export function OrganizationResultRow({
           onClick={() => selection.onSelect(organization.slug)}
         />
       ) : null}
+
       {organization.logoUrl ? (
-        <span className={rowStyles.rowLogo}>
+        <span className={styles.thumbLogo}>
           <img src={organization.logoUrl} alt={`${organization.name} logo`} />
         </span>
       ) : (
         <span
-          className={rowStyles.rowFallback}
+          className={styles.thumbFallback}
           data-testid="organization-category-fallback"
           aria-hidden="true"
           style={{ background: color.tone }}
@@ -110,46 +120,29 @@ export function OrganizationResultRow({
           <CategoryMark category={organization.primaryCategory} />
         </span>
       )}
-      <div className={rowStyles.copy}>
-        <div className={rowStyles.badges}>
-          <span className={rowStyles.typeBadge}>{typeLabel}</span>
+
+      <div className={styles.body}>
+        <div className={styles.meta}>
+          <span className={styles.typeBadge}>{typeLabel}</span>
           {areaLabel ? (
-            <span className={rowStyles.locationLine}>
+            <span className={styles.location}>
               <Icon name="map-pin" />
               {areaLabel}
             </span>
           ) : null}
         </div>
-        <div className={rowStyles.heading}>
-          <h2>{organization.name}</h2>
-          {organization.umbrella ? (
-            <p className={styles.umbrellaContext}>
-              {t("Part of {{name}}", { name: organization.umbrella.name })}
-            </p>
-          ) : null}
-        </div>
-        {organization.description && organization.description !== "-" ? (
-          <p className={rowStyles.description}>{organization.description}</p>
+
+        <h2 className={styles.title}>{organization.name}</h2>
+        {organization.umbrella ? (
+          <p className={styles.umbrella}>
+            {t("Part of {{name}}", { name: organization.umbrella.name })}
+          </p>
         ) : null}
-        <p className={rowStyles.categoryLine}>
-          <span className={rowStyles.category} style={{ color: color.text }}>
-            {organization.categories.join(" / ")}
-          </span>
-        </p>
-        <div className={rowStyles.rowActions}>
-          {isInitiative ? (
-            <span className={rowStyles.mapAction}>
-              <Icon name="world" />
-              {t("See area")}
-            </span>
-          ) : organization.location ? (
-            <span className={rowStyles.mapAction}>
-              <Icon name="map-pin" />
-              {t("Locate")}
-            </span>
-          ) : null}
+
+        <div className={styles.footer}>
+          {categoryLabel ? <span className={styles.tag}>{categoryLabel}</span> : null}
           <Link
-            className={rowStyles.profileLink}
+            className={styles.profileLink}
             to={localizedPath(`/organizations/${organization.slug}`)}
           >
             {t("View community")}
@@ -157,13 +150,16 @@ export function OrganizationResultRow({
           </Link>
         </div>
       </div>
+
       {canSave ? (
-        <SaveButton
-          slug={organization.slug}
-          name={organization.name}
-          isSaved={viewer.savedSlugs.includes(organization.slug)}
-          isAuthenticated={viewer.isAuthenticated}
-        />
+        <span className={styles.saveSlot}>
+          <SaveButton
+            slug={organization.slug}
+            name={organization.name}
+            isSaved={viewer.savedSlugs.includes(organization.slug)}
+            isAuthenticated={viewer.isAuthenticated}
+          />
+        </span>
       ) : null}
     </article>
   );
