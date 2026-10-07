@@ -3,9 +3,10 @@ import { data } from "react-router";
 import { DiscoveryShell } from "~/features/discovery/components/discovery-shell";
 import { loadDiscovery } from "~/lib/discovery/discovery.server";
 import { defaultLocationFilter } from "~/lib/discovery/location-filtering";
+import { parseDiscoveryPage } from "~/lib/discovery/pagination";
 import { normalizeLocale, translate } from "~/lib/i18n";
 import { listSavedOrganizationSlugs } from "~/lib/saved/saved.server";
-import { createSupabaseAdminClient, createSupabaseServerClient } from "~/lib/supabase.server";
+import { createSupabaseServerClient } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/organizations";
 import type { DiscoveryFilters } from "~/lib/discovery/types";
@@ -39,12 +40,16 @@ export function meta({ loaderData }: Route.MetaArgs) {
 export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
   const { headers, supabase } = createSupabaseServerClient(request);
+  const page = parseDiscoveryPage(new URL(request.url).searchParams.get("page"));
   const [
     {
       data: { user },
     },
     discovery,
-  ] = await Promise.all([supabase.auth.getUser(), loadDiscovery(supabase, defaultDiscoveryFilters, createSupabaseAdminClient())]);
+  ] = await Promise.all([
+    supabase.auth.getUser(),
+    loadDiscovery(request, defaultDiscoveryFilters, page),
+  ]);
   const savedSlugs = user ? await listSavedOrganizationSlugs(supabase, user.id) : [];
 
   return data(

@@ -1,149 +1,94 @@
-import { listOrganizations } from "~/lib/organizations/organizations";
+import { listOrganizationSummariesByIds } from "~/lib/organizations/organizations";
+import { createSupabaseAdminClient, createSupabasePublicClient } from "~/lib/supabase.server";
 
-import { organizationMatchesLocationFilter } from "./location-filtering";
-import { composeDiscoveryResults, getInitialDiscoveryFocus } from "./result-composition";
-import { matchesDiscoveryQuery } from "./search-intent";
+import { getDirectoryVersion, loadDiscoveryIndexEntries } from "./discovery-index.server";
+import { searchDirectory } from "./discovery-search.server";
+import { composeDiscoveryView, toSearchMatches } from "./discovery-view";
+import { indexEntriesToSummaries } from "./index-summaries";
+import { paginateResults } from "./pagination";
+import { isServerSearchable } from "./search-query";
 
-import type { DiscoveryFilters, DiscoveryPayload } from "./types";
+import type {
+  DiscoveryFilters,
+  DiscoveryIndex,
+  DiscoveryIndexEntry,
+  DiscoveryPayload,
+} from "./types";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { OrganizationSummary } from "~/lib/organizations/types";
 
-function organizationMatchesLegalForm(organization: OrganizationSummary, filter: DiscoveryFilters) {
-  if (filter.organizationLegalForm === "all") {
-    return true;
-  }
+const indexFetchTimeoutMs = 3000;
 
-  if (filter.organizationLegalForm === "not_specified") {
-    return organization.organizationLegalForm === null;
-  }
+// Warm function instances reuse the last index until the directory changes.
+let memoizedIndex: { version: number; entries: DiscoveryIndexEntry[] } | null = null;
 
-  return organization.organizationLegalForm === filter.organizationLegalForm;
-}
+async function fetchIndexThroughCdn(request: Request, version: number) {
+  try {
+    const response = await fetch(new URL(`/api/discovery/index?v=${version}`, request.url), {
+      signal: AbortSignal.timeout(indexFetchTimeoutMs),
+    });
 
-function organizationMatchesUmbrellaStructure(
-  organization: OrganizationSummary,
-  filters: DiscoveryFilters,
-) {
-  if (filters.umbrellaStructure === "all") {
-    return true;
-  }
-
-  if (filters.umbrellaStructure === "umbrella_only") {
-    return organization.isUmbrella || organization.organizationType === "umbrella_organization";
-  }
-
-  if (filters.umbrellaStructure === "part_of_umbrella") {
-    return organization.umbrella !== null;
-  }
-
-  return !organization.isUmbrella && organization.umbrella === null;
-}
-
-function organizationMatchesPublicPosition(
-  organization: OrganizationSummary,
-  filters: DiscoveryFilters,
-) {
-  if (filters.publicPositionStatus === "all") {
-    return true;
-  }
-
-  if (filters.publicPositionStatus === "undisclosed") {
-    return organization.publicPositionStatus === null;
-  }
-
-  return organization.publicPositionStatus === filters.publicPositionStatus;
-}
-
-function organizationMatchesReligiousAffiliation(
-  organization: OrganizationSummary,
-  filters: DiscoveryFilters,
-) {
-  if (filters.religiousAffiliationStatus === "all") {
-    return true;
-  }
-
-  if (filters.religiousAffiliationStatus === "undisclosed") {
-    return organization.religiousAffiliationStatus === null;
-  }
-
-  return organization.religiousAffiliationStatus === filters.religiousAffiliationStatus;
-}
-
-function organizationMatchesFilters(organization: OrganizationSummary, filters: DiscoveryFilters) {
-  if (!organizationMatchesLocationFilter(organization, filters.locationFilter)) {
-    return false;
-  }
-
-  if (filters.category !== "all" && organization.primaryCategory !== filters.category) {
-    return false;
-  }
-
-  if (!organizationMatchesLegalForm(organization, filters)) {
-    return false;
-  }
-
-  if (filters.organizationType !== "all" && organization.organizationType !== filters.organizationType) {
-    return false;
-  }
-
-  if (!organizationMatchesUmbrellaStructure(organization, filters)) {
-    return false;
-  }
-
-  if (!organizationMatchesPublicPosition(organization, filters)) {
-    return false;
-  }
-
-  if (!organizationMatchesReligiousAffiliation(organization, filters)) {
-    return false;
-  }
-
-  if (filters.query.trim()) {
-    const umbrella = organization.umbrella;
-    const searchText = [
-      organization.name,
-      organization.acronym,
-      organization.neighborhood,
-      organization.description,
-      organization.city,
-      ...organization.categories,
-      umbrella?.name,
-      umbrella?.acronym,
-      umbrella?.description,
-      ...(umbrella?.aliases ?? []),
-    ]
-      .filter(Boolean)
-      .join(" ");
-
-    if (!matchesDiscoveryQuery(searchText, filters.query)) {
-      return false;
+    if (!response.ok) {
+      return null;
     }
-  }
 
-  return true;
+    const index = (await response.json()) as DiscoveryIndex;
+
+    return index.version === version ? index.entries : null;
+  } catch {
+    return null;
+  }
 }
 
+/**
+ * The index comes from the CDN-cached index route, so a cache hit costs no
+ * database egress. Protected previews (Vercel Authentication) or a timeout
+ * fall back to reading the database directly.
+ */
+async function loadIndexEntries(request: Request, supabase: SupabaseClient, version: number) {
+  if (memoizedIndex?.version === version) {
+    return memoizedIndex.entries;
+  }
+
+  const entries =
+    (await fetchIndexThroughCdn(request, version)) ?? (await loadDiscoveryIndexEntries(supabase));
+  memoizedIndex = { version, entries };
+
+  return entries;
+}
+
+/** Server-renders the requested discovery page from the index plus its cards. */
 export async function loadDiscovery(
-  supabase: SupabaseClient,
+  request: Request,
   filters: DiscoveryFilters,
-  admin?: SupabaseClient,
+  page: number,
 ): Promise<DiscoveryPayload> {
-  const organizations = await listOrganizations(supabase, {}, admin);
-  const filteredOrganizations = organizations.filter((organization) =>
-    organizationMatchesFilters(organization, filters),
-  );
-  const { intent, results } = composeDiscoveryResults({
-    groupAllUmbrellas: filters.umbrellaStructure === "part_of_umbrella",
-    locationFilter: filters.locationFilter,
-    organizations: filteredOrganizations,
-    query: filters.query,
+  const supabase = createSupabasePublicClient();
+  const admin = createSupabaseAdminClient();
+  const version = await getDirectoryVersion(supabase);
+  const [entries, hits] = await Promise.all([
+    loadIndexEntries(request, supabase, version),
+    isServerSearchable(filters.query) ? searchDirectory(admin, filters.query) : null,
+  ]);
+  const organizations = indexEntriesToSummaries(entries);
+  const view = composeDiscoveryView({
+    filters,
+    organizations,
+    search: hits ? toSearchMatches(hits) : null,
   });
+  const { cardIds, hasMore, items } = paginateResults(view.results, page);
+  const cards = await listOrganizationSummariesByIds(supabase, cardIds, admin);
 
   return {
+    version,
     filters,
-    intent,
-    organizations,
-    results,
-    focus: getInitialDiscoveryFocus(results),
+    page,
+    focus: { type: "none" },
+    initialView: {
+      results: items,
+      cards,
+      hasMore,
+      organizationsCount: view.organizations.length,
+      directorySize: organizations.length,
+    },
   };
 }

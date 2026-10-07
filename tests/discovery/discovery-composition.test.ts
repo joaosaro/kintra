@@ -2,12 +2,18 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { organizationMatchesFilters } from "../../app/features/discovery/components/discovery-filtering";
+import { composeDiscoveryView, toSearchMatches } from "../../app/lib/discovery/discovery-view";
 import {
   indexEntriesToSummaries,
   mergeDiscoveryCard,
+  mergeResultItemCards,
 } from "../../app/lib/discovery/index-summaries";
 import { paginateResults, parseDiscoveryPage } from "../../app/lib/discovery/pagination";
 import { composeDiscoveryResults } from "../../app/lib/discovery/result-composition";
+import {
+  isServerSearchable,
+  normalizeSearchRequestQuery,
+} from "../../app/lib/discovery/search-query";
 
 import type { DiscoveryIndexEntry, DiscoveryResultItem } from "../../app/lib/discovery/types";
 import type { OrganizationSummary } from "../../app/lib/organizations/types";
@@ -203,4 +209,51 @@ test("parses page params defensively", () => {
   }
 
   assert.equal(parseDiscoveryPage("9999"), 200);
+});
+
+test("merges cards into result rows, using the umbrella's card for groups", () => {
+  const { results } = composeDiscoveryResults({ organizations: summaries, query: "" });
+  const cards = new Map([
+    ["cne", { ...byId.get("cne")!, description: "Escutismo católico", logoUrl: "cne.png" }],
+    ["orphan", { ...byId.get("orphan")!, description: "Sem federação", logoUrl: "orphan.png" }],
+  ]);
+  const [group, orphanRow, hortaRow] = results.map((item) => mergeResultItemCards(item, cards));
+
+  assert.equal(group.type === "umbrella_group" && group.umbrella.logoUrl, "cne.png");
+  assert.equal(group.type === "umbrella_group" && group.umbrella.description, "Escutismo católico");
+  assert.equal(orphanRow.type === "space" && orphanRow.organization.description, "Sem federação");
+  // Rows without a loaded card are unchanged.
+  assert.equal(hortaRow, results[2]);
+});
+
+test("composes the same view on server and client from filters and search", () => {
+  const filters = {
+    query: "",
+    category: "all",
+    organizationLegalForm: "all",
+    organizationType: "all",
+    umbrellaStructure: "all",
+    publicPositionStatus: "all",
+    religiousAffiliationStatus: "all",
+    locationFilter: { type: "city", city: "Lisbon" },
+  } as const;
+
+  const all = composeDiscoveryView({ filters, organizations: summaries, search: null });
+  assert.equal(all.organizations.length, summaries.length);
+  assert.equal(all.results.length, 3);
+
+  const searched = composeDiscoveryView({
+    filters: { ...filters, query: "monte" },
+    organizations: summaries,
+    search: toSearchMatches([{ id: "horta", rank: 1, viaUmbrella: false }]),
+  });
+  assert.deepEqual(names(searched.results), ["Horta do Monte"]);
+});
+
+test("sends only searchable queries to the server, normalized", () => {
+  assert.equal(isServerSearchable("a"), false);
+  assert.equal(isServerSearchable("ab"), true);
+  assert.equal(isServerSearchable("!!!"), true);
+  assert.equal(isServerSearchable("  "), false);
+  assert.equal(normalizeSearchRequestQuery("  Associação   CULTURAL "), "associacao cultural");
 });

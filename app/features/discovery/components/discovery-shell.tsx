@@ -1,8 +1,14 @@
 import { useMemo, useState } from "react";
-import { useNavigation } from "react-router";
+import { useLocation, useNavigation } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
-import { composeDiscoveryResults } from "~/lib/discovery/result-composition";
+import { composeDiscoveryView } from "~/lib/discovery/discovery-view";
+import {
+  indexEntriesToSummaries,
+  mergeDiscoveryCard,
+  mergeResultItemCards,
+} from "~/lib/discovery/index-summaries";
+import { getResultCardId, paginateResults } from "~/lib/discovery/pagination";
 import { useHydrated, useIsMobileViewport } from "~/lib/utils/use-hydrated";
 
 import {
@@ -12,7 +18,6 @@ import {
   getLocationConfig,
   getLocationScopeKey,
   getSelectedOrganization,
-  organizationMatchesFilters,
   shouldShowMap,
 } from "./discovery-filtering";
 import { DiscoveryHero } from "./discovery-hero";
@@ -21,7 +26,10 @@ import { DiscoveryOnboarding } from "./discovery-onboarding";
 import * as styles from "./discovery-shell.css";
 import { MobileViewToggle } from "./mobile-view-toggle";
 import { ResultsPanel } from "./results-panel";
+import { useDirectorySearch } from "../hooks/use-directory-search";
+import { useDiscoveryCards } from "../hooks/use-discovery-cards";
 import { useDiscoveryFilters } from "../hooks/use-discovery-filters";
+import { useDiscoveryIndex } from "../hooks/use-discovery-index";
 import { useDiscoveryOnboarding } from "../hooks/use-discovery-onboarding";
 
 import type { DiscoveryMapFocus, DiscoveryPayload } from "~/lib/discovery/types";
@@ -110,9 +118,17 @@ export function DiscoveryShell({
   savedSlugs: string[];
 }) {
   const hydrated = useHydrated();
+  const location = useLocation();
   const navigation = useNavigation();
   const isMobileViewport = useIsMobileViewport();
-  const organizations = discovery.organizations;
+  const { initialView, version } = discovery;
+  const preloadedOrganizations = discovery.organizations;
+  const loadsIndex = !preloadedOrganizations;
+  const indexEntries = useDiscoveryIndex(version, loadsIndex);
+  const organizations = useMemo(
+    () => preloadedOrganizations ?? (indexEntries ? indexEntriesToSummaries(indexEntries) : null),
+    [indexEntries, preloadedOrganizations],
+  );
   const [view, setView] = useState<"list" | "map">("list");
   const [listExpanded, setListExpanded] = useState(false);
   const onboarding = useDiscoveryOnboarding(enableFirstRunGuide);
@@ -128,59 +144,55 @@ export function DiscoveryShell({
     religiousAffiliationStatus,
     umbrellaStructure,
   } = filters;
+  const search = useDirectorySearch(query, version, loadsIndex);
 
-  const filtered = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
-
-    return organizations.filter((organization) => {
-      return organizationMatchesFilters({
-        category,
-        locationFilter,
-        normalizedQuery: normalized,
-        organization,
-        organizationLegalForm,
-        organizationType,
-        publicPositionStatus,
-        religiousAffiliationStatus,
-        umbrellaStructure,
-      });
-    });
-  }, [
-    category,
-    locationFilter,
-    organizationLegalForm,
-    organizationType,
-    organizations,
-    publicPositionStatus,
-    query,
-    religiousAffiliationStatus,
-    umbrellaStructure,
-  ]);
-
-  const sorted = useMemo(() => {
-    return [...filtered].sort((left, right) => {
-      const leftHasLocation = left.location ? 0 : 1;
-      const rightHasLocation = right.location ? 0 : 1;
-
-      return leftHasLocation - rightHasLocation || left.name.localeCompare(right.name);
-    });
-  }, [filtered]);
-
-  const { results } = useMemo(
+  // Until the index loads, the server-rendered page is shown as is.
+  const discoveryView = useMemo(
     () =>
-      composeDiscoveryResults({
-        groupAllUmbrellas: umbrellaStructure === "part_of_umbrella",
-        locationFilter,
-        organizations: sorted,
-        query,
-      }),
-    [locationFilter, query, sorted, umbrellaStructure],
+      organizations
+        ? composeDiscoveryView({ filters, organizations, search: search.matches })
+        : null,
+    [filters, organizations, search.matches],
+  );
+  const sorted = useMemo(() => discoveryView?.organizations ?? [], [discoveryView]);
+
+  // "Show more" pages reset whenever the filters change.
+  const filtersKey = JSON.stringify(filters);
+  const [pageState, setPageState] = useState({ filtersKey, pages: discovery.page });
+  const visiblePages = pageState.filtersKey === filtersKey ? pageState.pages : 1;
+  const resultsPage = useMemo(
+    () =>
+      discoveryView
+        ? paginateResults(discoveryView.results, visiblePages)
+        : {
+            items: initialView.results,
+            cardIds: initialView.results.map(getResultCardId),
+            hasMore: initialView.hasMore,
+          },
+    [discoveryView, initialView, visiblePages],
   );
   const normalizedQuery = query.trim().toLowerCase();
   const isInitiativeMode = organizationType === "initiative";
   const visibleFocus = getVisibleFocus(focus, sorted);
   const focusedSlug = visibleFocus.type === "space" ? visibleFocus.slug : null;
-  const selected = getSelectedOrganization(organizations, focusedSlug);
+  const selectedSummary = organizations
+    ? getSelectedOrganization(organizations, focusedSlug)
+    : null;
+  const cards = useDiscoveryCards({
+    enabled: loadsIndex,
+    ids: selectedSummary ? [...resultsPage.cardIds, selectedSummary.id] : resultsPage.cardIds,
+    initialCards: initialView.cards,
+    version,
+  });
+  const visibleResults = useMemo(
+    () => resultsPage.items.map((item) => mergeResultItemCards(item, cards)),
+    [cards, resultsPage.items],
+  );
+  const selected = selectedSummary
+    ? mergeDiscoveryCard(selectedSummary, cards.get(selectedSummary.id))
+    : null;
+  const nextPageParams = new URLSearchParams(location.search);
+  nextPageParams.set("page", String(visiblePages + 1));
   const locationConfig = getLocationConfig(locationFilter);
   const autoFitMapToResults = shouldAutoFitMapToResults({
     category,
@@ -218,7 +230,7 @@ export function DiscoveryShell({
   }
 
   function handleOrganizationTypeChange(next: OrganizationType | "all") {
-    const nextCandidates = getFilteredByOrganizationType(organizations, next);
+    const nextCandidates = getFilteredByOrganizationType(organizations ?? [], next);
 
     filterActions.setOrganizationType(next);
     if (next === "initiative") {
@@ -270,7 +282,7 @@ export function DiscoveryShell({
         >
           <div className={styles.heroSlotInner}>
             <DiscoveryHero
-              allOrganizations={organizations}
+              allOrganizations={organizations ?? []}
               onOpenGuide={enableFirstRunGuide ? onboarding.open : undefined}
               filters={filters}
               filterActions={{
@@ -286,9 +298,20 @@ export function DiscoveryShell({
         <div className={getPaneClassName(view === "map")}>
           <ResultsPanel
             resultSet={{
-              allOrganizations: organizations,
-              organizations: sorted,
-              results,
+              allOrganizations: organizations ?? [],
+              directorySize: organizations?.length ?? initialView.directorySize,
+              organizationsCount: discoveryView
+                ? discoveryView.organizations.length
+                : initialView.organizationsCount,
+              pagination: {
+                hasMore: resultsPage.hasMore,
+                nextPageHref: `${location.pathname}?${nextPageParams}`,
+                // Before the index loads, the link falls back to a server-rendered page.
+                onShowMore: discoveryView
+                  ? () => setPageState({ filtersKey, pages: visiblePages + 1 })
+                  : undefined,
+              },
+              results: visibleResults,
             }}
             hideControls={enableLandingHero}
             isLoading={navigation.state !== "idle"}

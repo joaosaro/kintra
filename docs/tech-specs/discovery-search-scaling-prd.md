@@ -1,6 +1,6 @@
 # PRD: Discovery Search Scaling (10k Entries on Free Tiers)
 
-Status: In progress (Phases 1–2 shipped, Phase 3 in review)
+Status: In progress (Phases 1–3 shipped, Phase 4 in review)
 Owner: João Saro
 Last updated: 2026-10-07
 
@@ -338,40 +338,68 @@ type, and Phase 4 only changes where the data comes from.
 
 ### Phase 4: Client discovery
 
-- [ ] Add the hook `use-discovery-index.ts`. It fetches
-      `api/discovery/index?v=` after hydration and exposes `index | null`.
-- [ ] Add the hook `use-directory-search.ts`. It debounces by 250 ms, aborts
-      stale requests, keeps previous results while loading, and returns
-      `{ matchingIds, searchRanks, isSearching }`.
-- [ ] Add the hook `use-discovery-cards.ts`. It keeps an in-memory card cache
-      by id and fetches missing ids in batches of 24.
-- [ ] Update `discovery-shell.tsx`:
-  - [ ] Render the SSR `firstPage` until the index loads.
-  - [ ] Then run filtering, sorting and composition over `index.entries`.
-- [ ] Add "Show more" to `results-panel.tsx`, using `<Link to="?page=N+1">`
-      intercepted on the client, with loading copy in `app/locales/en.ts` and
-      `app/locales/pt.ts`.
-- [ ] Add card skeleton rows to `discovery-results-list.tsx` and
-      `umbrella-result-row.tsx` (vanilla-extract, theme tokens).
-- [ ] Move the map (`discovery-map-pane.tsx`, `discovery-map.tsx`,
-      `use-maplibre-map.ts`) to `DiscoveryIndexEntry`.
-- [ ] Make `organization-map-popup.tsx` and `organization-preview.tsx` read
-      their description and logo from `use-discovery-cards`.
-- [ ] Update `initiative-discovery-pane.tsx` and the stories
-      (`discovery-shell.stories.tsx`, `landing-concept.stories.tsx`) to the new
-      props.
-- [ ] Remove the now-unused full `organizations` payload and dead helpers from
-      `discovery-filtering.ts`.
+This phase also took over the loader part of Phase 5: the server renders the
+first page from the index, because the client and the server must agree on the
+view.
 
-**Acceptance:**
-- Filters respond without network requests once the index has loaded.
-- Search, show more, the map, preview, umbrella groups and the onboarding
-  guide all work.
-- No hydration warnings.
+- [x] Move the filter predicates to `app/lib/discovery/filtering.ts`.
+      `discovery-filtering.ts` re-exports them.
+- [x] Add `composeDiscoveryView` (`app/lib/discovery/discovery-view.ts`): one
+      filter, sort and compose pipeline shared by the server (first page) and
+      the client (instant filtering).
+- [x] Rewrite `loadDiscovery(request, filters, page)` (`discovery.server.ts`):
+  - It reads the version.
+  - It gets the index from the CDN-cached route, memoized per warm instance.
+    It falls back to the database on previews with Vercel Authentication or on
+    a timeout.
+  - It runs server search when `q` is searchable, composes, paginates and loads
+    only that page's cards.
+  - It returns `{ version, filters, page, initialView, focus }`. The full
+    `organizations` array is gone.
+- [x] Update the `home.tsx` and `organizations.tsx` loaders to pass `request`
+      and `?page=`.
+- [x] Add the hook `use-discovery-index.ts`: fetches the versioned index after
+      hydration and shares it across mounts. On failure, the server-rendered
+      page stays.
+- [x] Add the hook `use-directory-search.ts`:
+  - Debounces by 250 ms, aborts stale requests and caches per query.
+  - Sends a normalized query, so equivalent queries share a CDN entry.
+  - Returns null while a query is pending. The view then uses instant
+    client-side name and place matching.
+- [x] Add the hook `use-discovery-cards.ts`: an id-keyed card cache seeded with
+      the server-rendered cards. It fetches missing ids in batches of 24 and
+      retries failed ids on a later render.
+- [x] Update `discovery-shell.tsx`:
+  - It shows the server-rendered page until the index loads.
+  - It then filters, sorts and composes over the index.
+  - "Show more" pages reset when the filters change.
+  - The selected organization's card is loaded for the preview.
+- [x] Add "Show more results" (`ButtonLink` to `?page=N+1`, intercepted on the
+      client; en and pt copy). `ResultsPanel` and `DiscoveryResultsList` now
+      take counts and pagination instead of the full arrays.
+- [x] Map and preview: pins come from the index summaries, and the preview gets
+      its description and logo from the card cache.
+- [x] Stories: `createMockDiscoveryPayload` preloads summaries, so stories
+      don't fetch.
+- [x] Unit tests for card merging into rows, the shared view, and server-search
+      eligibility (63 tests).
+- [x] Browser check on production data (local dev server):
+  - The index loads once.
+  - Each query sends one debounced search: "associacao" returns 10 rows,
+    "escutero" (typo) returns the CNE group, "cultura" 8, "alvalade" 3.
+  - Cards are fetched only for rows the server didn't render.
+  - No page errors. The public smoke e2e suite passes.
+- [ ] "Show more" in a browser. The current data has at most 20 rows, because
+      the CNE and AEP groups collapse. This needs a seeded dataset (Phase 7).
+
+**Notes:**
+- `InitiativeDiscoveryPane` is unused and unchanged.
+- Signed logo URLs in the card cache expire after 15 minutes. A long-lived tab
+  can show broken logos until it reloads. Phase 8 (public logos) removes this.
 
 ### Phase 5: Home loader, caching and personal data
 
-- [ ] Rewrite the `home.tsx` loader:
+- [x] ~~Rewrite the `home.tsx` loader~~ (done in Phase 4):
   - [ ] Parse filters and `page`.
   - [ ] Read the version.
   - [ ] Fetch the index (and search results when `q` is set) through the CDN
@@ -379,8 +407,8 @@ type, and Phase 4 only changes where the data comes from.
   - [ ] Compose the results and paginate.
   - [ ] Load the cards for the page.
   - [ ] Return `{ version, firstPage, total, filters, page }`.
-- [ ] Delete `loadDiscovery` and the JavaScript filter helpers from
-      `discovery.server.ts`, or reduce them to the new orchestration.
+- [x] Delete the JavaScript filter helpers from `discovery.server.ts` (done in
+      Phase 4).
 - [ ] Remove the `.or("name.ilike.%…%")` search branches from
       `listOrganizations` (`app/lib/organizations/organizations.ts`), and check
       for other callers.

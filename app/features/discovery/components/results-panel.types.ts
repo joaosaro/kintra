@@ -8,8 +8,13 @@ import type { OrganizationSummary } from "~/lib/organizations/types";
 
 export type ResultsPanelProps = {
   resultSet: {
+    /** Every directory entry, for filter options; empty until the index loads. */
     allOrganizations: OrganizationSummary[];
-    organizations: OrganizationSummary[];
+    directorySize: number;
+    /** Entries matching the filters, before umbrella grouping. */
+    organizationsCount: number;
+    pagination: DiscoveryPagination;
+    /** Visible result rows (the current "Show more" pages). */
     results: DiscoveryResultItem[];
   };
   filters: DiscoveryFilters;
@@ -29,6 +34,14 @@ export type ResultsPanelProps = {
     isAuthenticated: boolean;
     savedSlugs: string[];
   };
+};
+
+export type DiscoveryPagination = {
+  hasMore: boolean;
+  /** `?page=N+1`, so "Show more" also works without JavaScript. */
+  nextPageHref: string;
+  /** Extends the list in place; when absent the link navigates. */
+  onShowMore?: () => void;
 };
 
 export type DiscoverySelection = ResultsPanelProps["selection"];

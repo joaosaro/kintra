@@ -52,12 +52,29 @@ export type DiscoveryMapFocus =
   | { type: "space"; slug: string }
   | { type: "umbrella_group"; umbrellaId: string; childSlugs: string[] };
 
-export type DiscoveryPayload = {
-  filters: DiscoveryFilters;
-  intent: DiscoverySearchIntent;
-  organizations: OrganizationSummary[];
+/** Server-rendered first page, shown until the client has loaded the index. */
+export type DiscoveryInitialView = {
+  /** Result rows for the requested page(s); cards are merged on render. */
   results: DiscoveryResultItem[];
+  /** Cards for `results` (see `getResultCardId`). */
+  cards: OrganizationSummary[];
+  hasMore: boolean;
+  /** Entries matching the filters, before umbrella grouping. */
+  organizationsCount: number;
+  /** All approved entries in the directory. */
+  directorySize: number;
+};
+
+export type DiscoveryPayload = {
+  /** `directory_meta.version`; pins the index, search, and cards requests. */
+  version: number;
+  filters: DiscoveryFilters;
+  /** Cumulative "Show more" page requested by `?page=`. */
+  page: number;
+  initialView: DiscoveryInitialView;
   focus: DiscoveryMapFocus;
+  /** Full summaries when already available (stories); otherwise the client loads the index. */
+  organizations?: OrganizationSummary[];
 };
 
 /**

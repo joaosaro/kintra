@@ -5,7 +5,12 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import { vars } from "~/styles/theme.css";
 
 import { DiscoveryShell } from "./discovery-shell";
-import { mockDiscoveryPayload, mockFilters, mockOrganizations } from "../fixtures/mock-organizations";
+import {
+  createMockDiscoveryPayload,
+  mockDiscoveryPayload,
+  mockFilters,
+  mockOrganizations,
+} from "../fixtures/mock-organizations";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CSSProperties } from "react";
@@ -77,13 +82,7 @@ export const AuthenticatedUser: Story = {
 
 export const EmptyResults: Story = {
   render: () => {
-    const emptyPayload: DiscoveryPayload = {
-      filters: mockFilters,
-      intent: "generic",
-      organizations: [],
-      results: [],
-      focus: { type: "none" },
-    };
+    const emptyPayload = createMockDiscoveryPayload([], []);
 
     return <RouterProvider router={shellRouter(emptyPayload)} />;
   },
@@ -92,18 +91,16 @@ export const EmptyResults: Story = {
 export const WithActiveFilters: Story = {
   render: () => {
     const filtered = mockOrganizations.filter((o) => o.primaryCategory === "food");
-    const filteredPayload: DiscoveryPayload = {
-      filters: { ...mockFilters, category: "food" },
-      intent: "generic",
-      organizations: filtered,
-      results: filtered.map((org) => ({
+    const filteredPayload = createMockDiscoveryPayload(
+      filtered,
+      filtered.map((org) => ({
         type: "space" as const,
         organization: org,
         umbrellaContext: null,
         rankReason: "filter_match" as const,
       })),
-      focus: { type: "none" },
-    };
+      { ...mockFilters, category: "food" },
+    );
 
     return <RouterProvider router={shellRouter(filteredPayload)} />;
   },
@@ -112,18 +109,16 @@ export const WithActiveFilters: Story = {
 export const InitiativeMode: Story = {
   render: () => {
     const initiatives = mockOrganizations.filter((o) => o.organizationType === "initiative");
-    const initiativePayload: DiscoveryPayload = {
-      filters: { ...mockFilters, organizationType: "initiative" },
-      intent: "generic",
-      organizations: initiatives,
-      results: initiatives.map((org) => ({
+    const initiativePayload = createMockDiscoveryPayload(
+      initiatives,
+      initiatives.map((org) => ({
         type: "space" as const,
         organization: org,
         umbrellaContext: null,
         rankReason: "filter_match" as const,
       })),
-      focus: { type: "none" },
-    };
+      { ...mockFilters, organizationType: "initiative" },
+    );
 
     return <RouterProvider router={shellRouter(initiativePayload)} />;
   },

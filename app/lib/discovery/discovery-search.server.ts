@@ -1,10 +1,9 @@
-import { buildDirectoryTsQuery } from "./search-query";
+import { buildDirectoryTsQuery, isServerSearchable } from "./search-query";
 
 import type { DiscoverySearchHit } from "./types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 const maxSearchResults = 2000;
-const minTypoQueryLength = 3;
 
 /**
  * Ranked ids of approved entries matching `query`. `search_directory` is only
@@ -17,7 +16,7 @@ export async function searchDirectory(
   const raw = query.trim();
   const tsq = buildDirectoryTsQuery(raw);
 
-  if (!tsq && raw.length < minTypoQueryLength) {
+  if (!isServerSearchable(raw)) {
     return [];
   }
 
