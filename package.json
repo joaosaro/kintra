@@ -13,8 +13,6 @@
     "e2e": "playwright test",
     "e2e:ui": "playwright test --ui",
     "e2e:debug": "playwright test --debug",
-    "e2e:storybook": "playwright test --config playwright.storybook.config.ts",
-    "e2e:storybook:ui": "playwright test --config playwright.storybook.config.ts --ui",
     "typecheck": "react-router typegen && tsc",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
