@@ -8,7 +8,11 @@ import {
   mergeDiscoveryCard,
   mergeResultItemCards,
 } from "../../app/lib/discovery/index-summaries";
-import { paginateResults, parseDiscoveryPage } from "../../app/lib/discovery/pagination";
+import {
+  paginateResults,
+  parseDiscoveryPage,
+  withoutGroupMembers,
+} from "../../app/lib/discovery/pagination";
 import { composeDiscoveryResults } from "../../app/lib/discovery/result-composition";
 import {
   isServerSearchable,
@@ -256,4 +260,13 @@ test("sends only searchable queries to the server, normalized", () => {
   assert.equal(isServerSearchable("!!!"), true);
   assert.equal(isServerSearchable("  "), false);
   assert.equal(normalizeSearchRequestQuery("  Associação   CULTURAL "), "associacao cultural");
+});
+
+test("server-rendered rows drop umbrella group members but keep counts", () => {
+  const { results } = composeDiscoveryResults({ organizations: summaries, query: "" });
+  const [group, orphanRow] = results.map(withoutGroupMembers);
+
+  assert.equal(group.type === "umbrella_group" && group.organizations.length, 0);
+  assert.equal(group.type === "umbrella_group" && group.matchingCount, 3);
+  assert.equal(orphanRow, results[1]);
 });
