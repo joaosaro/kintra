@@ -9,7 +9,8 @@ import { FilterChipTrigger } from "./filter-chip-trigger";
 import * as styles from "./filter-chip.css";
 import { buildMatchingGroups, buildNeighborhoodsByCity } from "./location-filter-options";
 
-import type { LocationFilter, OrganizationSummary } from "~/lib/organizations/types";
+import type { LocatedRecord } from "~/lib/discovery/location-filtering";
+import type { LocationFilter } from "~/lib/organizations/types";
 
 export function LocationFilterChip({
   locationFilter,
@@ -18,7 +19,7 @@ export function LocationFilterChip({
   inline = false,
 }: {
   locationFilter: LocationFilter;
-  allOrganizations: OrganizationSummary[];
+  allOrganizations: LocatedRecord[];
   onLocationChange: (value: LocationFilter) => void;
   inline?: boolean;
 }) {

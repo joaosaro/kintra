@@ -1,7 +1,7 @@
 import { cities, locationRegions } from "~/lib/organizations/cities";
 
 import type { TFunction } from "i18next";
-import type { OrganizationSummary } from "~/lib/organizations/types";
+import type { LocatedRecord } from "~/lib/discovery/location-filtering";
 
 type Translation = TFunction<"translation", undefined>;
 type City = (typeof cities)[number];
@@ -17,7 +17,7 @@ export type MatchingRegion = {
   cities: MatchingCity[];
 };
 
-function cityHasOrganizationNeighborhood(organization: OrganizationSummary, cityKey: string) {
+function cityHasOrganizationNeighborhood(organization: LocatedRecord, cityKey: string) {
   if (organization.city !== cityKey) {
     return false;
   }
@@ -25,7 +25,7 @@ function cityHasOrganizationNeighborhood(organization: OrganizationSummary, city
   return Boolean(organization.neighborhood);
 }
 
-function getNeighborhoodsForCity(city: City, allOrganizations: OrganizationSummary[]) {
+function getNeighborhoodsForCity(city: City, allOrganizations: LocatedRecord[]) {
   if (city.neighborhoods.length > 0) {
     return [...city.neighborhoods];
   }
@@ -39,7 +39,7 @@ function getNeighborhoodsForCity(city: City, allOrganizations: OrganizationSumma
   ].sort();
 }
 
-export function buildNeighborhoodsByCity(allOrganizations: OrganizationSummary[]) {
+export function buildNeighborhoodsByCity(allOrganizations: LocatedRecord[]) {
   return cities.reduce<Record<string, string[]>>((acc, city) => {
     acc[city.key] = getNeighborhoodsForCity(city, allOrganizations);
 

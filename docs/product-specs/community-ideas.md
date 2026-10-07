@@ -24,8 +24,12 @@ around participation, location scope, safety, and moderation.
 
 ## Public Visitor Journey
 
-A public visitor can browse approved community ideas, search by title or place,
-filter by idea type, category, or status, and open idea detail pages.
+A public visitor can browse approved community ideas as a card list scoped to a
+place (region, city, or neighbourhood), search by title or place, filter by idea
+type, category, or stage, sort by supporters or recent activity, and open idea
+detail pages. Ideas have no map: they are placed only by city and neighbourhood,
+so no exact location is shown. The chosen place is shared with Communities
+discovery.
 
 Public visitors can understand what an idea is, where it is intended to happen,
 what help is needed, and how many members have joined. Joining and interaction

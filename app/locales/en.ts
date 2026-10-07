@@ -1111,6 +1111,11 @@ const en = {
   "Show search": "Show search",
   "Search communities": "Search communities",
   "Search by name or interest": "Search by name or interest",
+  "Most supporters": "Most supporters",
+  "{{count}} idea in {{location}}": "{{count}} idea in {{location}}",
+  "{{count}} ideas in {{location}}": "{{count}} ideas in {{location}}",
+  "No ideas in {{location}} yet": "No ideas in {{location}} yet",
+  "See all of Lisbon area": "See all of Lisbon area",
 } as const;
 
 export default en;
