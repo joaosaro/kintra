@@ -4,27 +4,27 @@ import { test } from "node:test";
 import { URL } from "node:url";
 
 const publicBoundaryMigrationPath = new URL(
-  "../../supabase/migrations/20260909193920_secure_public_directory_boundary.sql",
+  "../../supabase/archive/migrations/20260909193920_secure_public_directory_boundary.sql",
   import.meta.url,
 );
 const privateAffiliationsMigrationPath = new URL(
-  "../../supabase/migrations/20260909193921_default_sensitive_memberships_private.sql",
+  "../../supabase/archive/migrations/20260909193921_default_sensitive_memberships_private.sql",
   import.meta.url,
 );
 const restoredPublicDatasetMigrationPath = new URL(
-  "../../supabase/migrations/20260909205703_restore_public_directory_dataset.sql",
+  "../../supabase/archive/migrations/20260909205703_restore_public_directory_dataset.sql",
   import.meta.url,
 );
 const complianceOperationsMigrationPath = new URL(
-  "../../supabase/migrations/20260923145119_compliance_operations_hardening.sql",
+  "../../supabase/archive/migrations/20260923145119_compliance_operations_hardening.sql",
   import.meta.url,
 );
 const hardenedRateLimitMigrationPath = new URL(
-  "../../supabase/migrations/20260923155514_harden_anonymous_rate_limit_rpc.sql",
+  "../../supabase/archive/migrations/20260923155514_harden_anonymous_rate_limit_rpc.sql",
   import.meta.url,
 );
 const hardenedLegacyBoundariesMigrationPath = new URL(
-  "../../supabase/migrations/20260923173000_harden_legacy_public_boundaries.sql",
+  "../../supabase/archive/migrations/20260923173000_harden_legacy_public_boundaries.sql",
   import.meta.url,
 );
 

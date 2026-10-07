@@ -1,4 +1,5 @@
 import { discoveryIndexFields, mapDiscoveryIndexEntry } from "./discovery-index";
+import { fetchAllPages } from "./fetch-all-pages";
 
 import type { DiscoveryIndexEntry } from "./types";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -17,15 +18,21 @@ export async function getDirectoryVersion(supabase: SupabaseClient) {
 export async function loadDiscoveryIndexEntries(
   supabase: SupabaseClient,
 ): Promise<DiscoveryIndexEntry[]> {
-  const { data, error } = await supabase
-    .from("public_directory_entries")
-    .select(discoveryIndexFields)
-    .eq("status", "approved")
-    .order("name");
+  try {
+    const rows = await fetchAllPages<Record<string, unknown>>((from, to) =>
+      supabase
+        .from("public_directory_entries")
+        .select(discoveryIndexFields)
+        .eq("status", "approved")
+        .order("name")
+        .order("id")
+        .range(from, to),
+    );
 
-  if (error) {
-    throw new Error(`Unable to load discovery index: ${error.message}`);
+    return rows.map(mapDiscoveryIndexEntry);
+  } catch (error) {
+    throw new Error(
+      `Unable to load discovery index: ${error instanceof Error ? error.message : error}`,
+    );
   }
-
-  return ((data ?? []) as Record<string, unknown>[]).map(mapDiscoveryIndexEntry);
 }

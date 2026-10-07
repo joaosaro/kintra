@@ -1,3 +1,4 @@
+import { fetchAllPages } from "./fetch-all-pages";
 import { buildDirectoryTsQuery, isServerSearchable } from "./search-query";
 
 import type { DiscoverySearchHit } from "./types";
@@ -20,17 +21,22 @@ export async function searchDirectory(
     return [];
   }
 
-  const { data, error } = await admin.rpc("search_directory", {
-    tsq,
-    raw,
-    max_results: maxSearchResults,
-  });
+  let rows: { id: string; rank: number; via_umbrella: boolean }[];
 
-  if (error) {
-    throw new Error(`Unable to search directory: ${error.message}`);
+  try {
+    // The RPC already orders by rank and id, so ranges are stable.
+    rows = await fetchAllPages(
+      (from, to) =>
+        admin.rpc("search_directory", { tsq, raw, max_results: maxSearchResults }).range(from, to),
+      { limit: maxSearchResults },
+    );
+  } catch (error) {
+    throw new Error(
+      `Unable to search directory: ${error instanceof Error ? error.message : error}`,
+    );
   }
 
-  return ((data ?? []) as { id: string; rank: number; via_umbrella: boolean }[]).map((row) => ({
+  return rows.map((row) => ({
     id: String(row.id),
     rank: Number(row.rank),
     viaUmbrella: row.via_umbrella === true,

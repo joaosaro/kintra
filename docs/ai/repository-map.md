@@ -15,7 +15,7 @@ Use this as the fast orientation layer before editing code.
 - `app/components/ui/`: shared reusable UI primitives.
 - `app/styles/`: vanilla-extract global styles and design tokens.
 - `app/locales/`: typed translation resources.
-- `supabase/migrations/`: database schema, RLS, functions, and policies.
+- `supabase/migrations/`: database schema, RLS, functions, and policies. Starts from a baseline of the production schema (2026-10-07); earlier migrations are in `supabase/archive/migrations/`.
 - `docs/product-specs/`: product behavior and scope.
 - `docs/tech-specs/`: technical contracts and constraints.
 
