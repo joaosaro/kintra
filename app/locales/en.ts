@@ -952,6 +952,7 @@ const en = {
   "No results match these filters. Try a broader place or interest.":
     "No results match these filters. Try a broader place or interest.",
   "Loading local results…": "Loading local results…",
+  "Show more results": "Show more results",
   "Ideas people are building nearby": "Community ideas",
   "Idea locations are approximate": "Idea locations are approximate",
   "Join practical proposals gathering people, skills, spaces, and momentum.":

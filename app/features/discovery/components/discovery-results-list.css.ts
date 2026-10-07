@@ -28,3 +28,9 @@ globalStyle(`${loading} > span`, {
   backgroundSize: "200% 100%",
   animation: "pulse 1.4s ease-in-out infinite",
 });
+
+export const showMore = style({
+  display: "flex",
+  justifyContent: "center",
+  paddingTop: 8,
+});

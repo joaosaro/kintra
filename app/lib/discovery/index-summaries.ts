@@ -1,4 +1,4 @@
-import type { DiscoveryIndexEntry } from "./types";
+import type { DiscoveryIndexEntry, DiscoveryResultItem } from "./types";
 import type { OrganizationSummary, OrganizationUmbrellaSummary } from "~/lib/organizations/types";
 
 function toUmbrellaSummary(
@@ -78,5 +78,42 @@ export function mergeDiscoveryCard(
             logoUrl: card.umbrella.logoUrl,
           }
         : summary.umbrella,
+  };
+}
+
+/** Fills a result row with the loaded cards it needs (see `getResultCardId`). */
+export function mergeResultItemCards(
+  item: DiscoveryResultItem,
+  cards: ReadonlyMap<string, OrganizationSummary>,
+): DiscoveryResultItem {
+  if (item.type === "umbrella_group") {
+    const umbrellaCard = cards.get(item.umbrella.id);
+
+    if (!umbrellaCard) {
+      return item;
+    }
+
+    return {
+      ...item,
+      umbrella: {
+        ...item.umbrella,
+        description: umbrellaCard.description,
+        logoUrl: umbrellaCard.logoUrl,
+      },
+    };
+  }
+
+  const card = cards.get(item.organization.id);
+
+  if (!card) {
+    return item;
+  }
+
+  const organization = mergeDiscoveryCard(item.organization, card);
+
+  return {
+    ...item,
+    organization,
+    umbrellaContext: item.umbrellaContext ? organization.umbrella : null,
   };
 }

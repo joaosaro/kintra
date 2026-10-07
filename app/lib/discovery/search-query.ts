@@ -26,3 +26,18 @@ export function buildDirectoryTsQuery(query: string) {
     .map((token) => (isFamilyToken(token) ? scoutFamilyTsQuery : `${token}:*`))
     .join(" & ");
 }
+
+const minTypoQueryLength = 3;
+
+/**
+ * Whether a query goes to server search. Shorter, token-less input keeps the
+ * instant client-side name matching instead.
+ */
+export function isServerSearchable(query: string) {
+  return buildDirectoryTsQuery(query) !== "" || query.trim().length >= minTypoQueryLength;
+}
+
+/** Normalized form sent to the search route, so equivalent queries share a CDN cache entry. */
+export function normalizeSearchRequestQuery(query: string) {
+  return normalizedDiscoveryText(query).replace(/\s+/g, " ");
+}

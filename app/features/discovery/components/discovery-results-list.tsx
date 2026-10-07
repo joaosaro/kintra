@@ -1,31 +1,38 @@
 import { useTranslation } from "react-i18next";
 
+import { ButtonLink } from "~/components/ui/button";
+
 import * as styles from "./discovery-results-list.css";
 import { EmptyResults } from "./empty-results";
 import { OrganizationCard } from "./organization-card";
 import { UmbrellaResultRow } from "./umbrella-result-row";
 
-import type { DiscoverySelection, DiscoveryViewer } from "./results-panel.types";
+import type {
+  DiscoveryPagination,
+  DiscoverySelection,
+  DiscoveryViewer,
+} from "./results-panel.types";
 import type { DiscoveryResultItem } from "~/lib/discovery/types";
-import type { OrganizationSummary } from "~/lib/organizations/types";
 
 type DiscoveryResultsListProps = {
-  allOrganizationsCount: number;
+  directorySize: number;
   isLoading: boolean;
   isInitiativeMode: boolean;
   onClearFilters: () => void;
-  organizations: OrganizationSummary[];
+  pagination: DiscoveryPagination;
+  resultCount: number;
   results: DiscoveryResultItem[];
   selection: DiscoverySelection;
   viewer: DiscoveryViewer;
 };
 
 export function DiscoveryResultsList({
-  allOrganizationsCount,
+  directorySize,
   isLoading,
   isInitiativeMode,
   onClearFilters,
-  organizations,
+  pagination,
+  resultCount,
   results,
   selection,
   viewer,
@@ -43,11 +50,11 @@ export function DiscoveryResultsList({
     );
   }
 
-  if (organizations.length === 0) {
+  if (resultCount === 0) {
     return (
       <div className={styles.list}>
         <EmptyResults
-          hasDirectoryContent={allOrganizationsCount > 0}
+          hasDirectoryContent={directorySize > 0}
           isInitiativeMode={isInitiativeMode}
           onClearFilters={onClearFilters}
         />
@@ -74,6 +81,24 @@ export function DiscoveryResultsList({
           />
         ),
       )}
+      {pagination.hasMore ? (
+        <div className={styles.showMore}>
+          <ButtonLink
+            onClick={(event) => {
+              if (pagination.onShowMore) {
+                event.preventDefault();
+                pagination.onShowMore();
+              }
+            }}
+            preventScrollReset
+            replace
+            to={pagination.nextPageHref}
+            variant="secondary"
+          >
+            {t("Show more results")}
+          </ButtonLink>
+        </div>
+      ) : null}
     </div>
   );
 }

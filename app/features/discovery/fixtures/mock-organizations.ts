@@ -127,10 +127,26 @@ export const mockResults: DiscoveryResultItem[] = mockOrganizations.map((org) =>
   rankReason: "filter_match" as const,
 }));
 
-export const mockDiscoveryPayload: DiscoveryPayload = {
-  filters: mockFilters,
-  intent: "generic",
-  organizations: mockOrganizations,
-  results: mockResults,
-  focus: { type: "none" },
-};
+/** Story payload: preloaded summaries stand in for the index the client would fetch. */
+export function createMockDiscoveryPayload(
+  organizations: OrganizationSummary[],
+  results: DiscoveryResultItem[],
+  filters: DiscoveryFilters = mockFilters,
+): DiscoveryPayload {
+  return {
+    version: 0,
+    filters,
+    page: 1,
+    focus: { type: "none" },
+    organizations,
+    initialView: {
+      results,
+      cards: organizations,
+      hasMore: false,
+      organizationsCount: organizations.length,
+      directorySize: organizations.length,
+    },
+  };
+}
+
+export const mockDiscoveryPayload = createMockDiscoveryPayload(mockOrganizations, mockResults);

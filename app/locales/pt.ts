@@ -967,6 +967,7 @@ const pt = {
   "No results match these filters. Try a broader place or interest.":
     "Nenhum resultado corresponde a estes filtros. Experimenta alargar a zona ou o tema.",
   "Loading local results…": "A carregar resultados locais…",
+  "Show more results": "Mostrar mais resultados",
   "Ideas people are building nearby": "Ideias da comunidade",
   "Idea locations are approximate": "Localizações aproximadas",
   "Join practical proposals gathering people, skills, spaces, and momentum.":

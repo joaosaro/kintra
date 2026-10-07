@@ -25,7 +25,7 @@ export function ResultsPanel({
   viewer,
 }: ResultsPanelProps) {
   const { t } = useTranslation();
-  const { allOrganizations, organizations, results } = resultSet;
+  const { allOrganizations, directorySize, organizationsCount, pagination, results } = resultSet;
   const isInitiativeMode = filters.organizationType === "initiative";
   const { locationFilter } = filters;
   const locationLabel = getLocationLabel(locationFilter, t);
@@ -57,7 +57,7 @@ export function ResultsPanel({
       )}
       <div className={styles.resultsHeader}>
         <DiscoveryResultsMeta
-          count={organizations.length}
+          count={organizationsCount}
           isInitiativeMode={isInitiativeMode}
           trustLine={trustLine}
         />
@@ -67,11 +67,12 @@ export function ResultsPanel({
         </div>
       </div>
       <DiscoveryResultsList
-        allOrganizationsCount={allOrganizations.length}
+        directorySize={directorySize}
         isLoading={isLoading}
         isInitiativeMode={isInitiativeMode}
         onClearFilters={filterActions.reset}
-        organizations={organizations}
+        pagination={pagination}
+        resultCount={organizationsCount}
         results={results}
         selection={selection}
         viewer={viewer}
