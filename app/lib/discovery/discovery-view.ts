@@ -32,27 +32,20 @@ export function composeDiscoveryView({
   search: DiscoverySearchMatches | null;
 }) {
   const normalizedQuery = filters.query.trim().toLowerCase();
-  const matching = organizations
-    .filter((organization) =>
-      organizationMatchesFilters({
-        category: filters.category,
-        locationFilter: filters.locationFilter,
-        matchingIds: search?.matchingIds ?? null,
-        normalizedQuery,
-        organization,
-        organizationLegalForm: filters.organizationLegalForm,
-        organizationType: filters.organizationType,
-        publicPositionStatus: filters.publicPositionStatus,
-        religiousAffiliationStatus: filters.religiousAffiliationStatus,
-        umbrellaStructure: filters.umbrellaStructure,
-      }),
-    )
-    .sort((left, right) => {
-      const leftHasLocation = left.location ? 0 : 1;
-      const rightHasLocation = right.location ? 0 : 1;
-
-      return leftHasLocation - rightHasLocation || left.name.localeCompare(right.name);
-    });
+  const matching = organizations.filter((organization) =>
+    organizationMatchesFilters({
+      category: filters.category,
+      locationFilter: filters.locationFilter,
+      matchingIds: search?.matchingIds ?? null,
+      normalizedQuery,
+      organization,
+      organizationLegalForm: filters.organizationLegalForm,
+      organizationType: filters.organizationType,
+      publicPositionStatus: filters.publicPositionStatus,
+      religiousAffiliationStatus: filters.religiousAffiliationStatus,
+      umbrellaStructure: filters.umbrellaStructure,
+    }),
+  );
   const { results } = composeDiscoveryResults({
     groupAllUmbrellas: filters.umbrellaStructure === "part_of_umbrella",
     locationFilter: filters.locationFilter,

@@ -23,6 +23,7 @@ const memberRow = {
   organization_legal_form: null,
   public_position_status: null,
   religious_affiliation_status: "religious",
+  listing_score: 25,
   // Fields outside the index projection must not leak into entries.
   description: "Long profile text",
   contact_email: "private@example.org",
@@ -50,6 +51,7 @@ test("maps a member row to a compact index entry", () => {
     organizationLegalForm: null,
     publicPositionStatus: null,
     religiousAffiliationStatus: "religious",
+    listingScore: 25,
   });
 });
 

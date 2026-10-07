@@ -52,6 +52,8 @@ export function indexEntriesToSummaries(entries: DiscoveryIndexEntry[]): Organiz
       umbrella: umbrella ? toUmbrellaSummary(umbrella, entry) : null,
       publicPositionStatus: entry.publicPositionStatus,
       religiousAffiliationStatus: entry.religiousAffiliationStatus,
+      // Indexes cached before the score existed have no value; treat as unranked.
+      listingScore: entry.listingScore ?? 0,
     };
   });
 }
