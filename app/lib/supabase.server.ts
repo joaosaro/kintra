@@ -67,6 +67,24 @@ export function createSupabaseServerClient(request: Request) {
   return { headers, supabase };
 }
 
+/**
+ * Anonymous client for CDN-cacheable public data routes. It never reads or
+ * writes cookies, so responses carry no session state. Create one per request.
+ */
+export function createSupabasePublicClient() {
+  const { publishableKey, url } = getSupabaseEnvironment();
+
+  return createClient(url, publishableKey, {
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false,
+    },
+    realtime: {
+      transport: WebSocket as WebSocketLikeConstructor,
+    },
+  });
+}
+
 export function createSupabaseAdminClient() {
   const { url } = getSupabaseEnvironment();
   const serviceRoleKey =
