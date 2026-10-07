@@ -7,7 +7,7 @@ export const footer = style({
   gap: 10,
   padding: "24px clamp(18px, 4vw, 36px) 32px",
   borderTop: `1px solid ${vars.color.line}`,
-  background: "rgba(255,253,250,.94)",
+  background: `color-mix(in srgb, ${vars.color.paper} 94%, transparent)`,
   color: vars.color.muted,
 });
 
@@ -32,6 +32,6 @@ export const link = style({
   textDecoration: "underline",
   textUnderlineOffset: 4,
   selectors: {
-    "&:hover": { color: vars.color.positive },
+    "&:hover": { color: vars.color.accent },
   },
 });

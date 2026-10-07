@@ -23,7 +23,7 @@ export const popover = style({
   left: 0,
   zIndex: zIndex.popover,
   minWidth: 200,
-  background: "#fff",
+  background: vars.color.white,
   border: `1px solid ${vars.color.lineStrong}`,
   borderRadius: vars.radius.control,
   boxShadow: "0 4px 16px rgba(0,0,0,.10)",
@@ -37,7 +37,7 @@ export const popover = style({
       left: 12,
       maxHeight: "min(60svh, 420px)",
       borderRadius: 18,
-      boxShadow: "0 18px 48px rgba(17,24,39,.22)",
+      boxShadow: "0 18px 48px rgba(24, 24, 24,.22)",
     },
   },
 });
@@ -88,7 +88,7 @@ export const popoverOption = style({
   cursor: "pointer",
   color: vars.color.ink,
   selectors: {
-    "&:hover": { background: "#f5f5f3" },
+    "&:hover": { background: vars.color.soft },
   },
 });
 

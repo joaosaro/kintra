@@ -21,7 +21,7 @@ export const header = style({
 });
 export const eyebrow = style({
   margin: "0 0 12px",
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 13,
   fontWeight: 750,
   letterSpacing: ".12em",
@@ -51,7 +51,7 @@ export const row = style({
 });
 globalStyle(`${row} h2`, { margin: "7px 0", fontSize: 23 });
 globalStyle(`${row} p`, { margin: 0, color: vars.color.muted });
-export const status = style({ color: vars.color.positive, fontSize: 13, fontWeight: 750 });
+export const status = style({ color: vars.color.accent, fontSize: 13, fontWeight: 750 });
 export const rowActions = style({
   display: "flex",
   flexWrap: "wrap",
@@ -62,7 +62,7 @@ export const back = style({ display: "inline-flex", marginBottom: 34, color: var
 export const notice = style({
   margin: "0 0 28px",
   padding: "14px 16px",
-  borderLeft: `3px solid ${vars.color.positive}`,
+  borderLeft: `3px solid ${vars.color.accent}`,
   background: vars.color.soft,
 });
 export const detailHeader = style({

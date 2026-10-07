@@ -6,31 +6,37 @@ import { createGlobalTheme } from "@vanilla-extract/css";
  * these custom properties, never raw hex). Brand palette: near-white + ink with
  * a single coral accent ("common ground"). See app/components/brand.
  */
+export const palette = {
+  // Brand neutrals
+  ink: "#181818",
+  muted: "#6B6B6B",
+  paper: "#FDFDFC",
+  white: "#ffffff",
+  soft: "#F2F0EB",
+  line: "rgba(24, 24, 24, 0.12)",
+  lineStrong: "rgba(24, 24, 24, 0.18)",
+  // Brand accent — the single coral
+  accent: "#F0533C",
+  accentStrong: "#C23D2A",
+  accentSoft: "#FDECE8",
+  overlap: "#5A241A",
+  // Semantic states
+  positive: "#3e7c38",
+  positiveSoft: "#f0f7ef",
+  danger: "#a33c24",
+  dangerSoft: "#fff2ee",
+  warning: "#8a5a12",
+  warningSoft: "#fff7e6",
+  info: "#2d6f82",
+  infoSoft: "#edf8fb",
+} as const;
+
+/**
+ * Raw hex values from `palette` are for places that cannot read CSS custom
+ * properties (e.g. MapLibre paint properties). Styles should use `vars`.
+ */
 export const vars = createGlobalTheme(":root", {
-  color: {
-    // Brand neutrals
-    ink: "#181818",
-    muted: "#6B6B6B",
-    paper: "#FDFDFC",
-    white: "#ffffff",
-    soft: "#F2F0EB",
-    line: "rgba(24, 24, 24, 0.12)",
-    lineStrong: "rgba(24, 24, 24, 0.18)",
-    // Brand accent — the single coral
-    accent: "#F0533C",
-    accentStrong: "#C23D2A",
-    accentSoft: "#FDECE8",
-    overlap: "#5A241A",
-    // Semantic states
-    positive: "#3e7c38",
-    positiveSoft: "#f0f7ef",
-    danger: "#a33c24",
-    dangerSoft: "#fff2ee",
-    warning: "#8a5a12",
-    warningSoft: "#fff7e6",
-    info: "#2d6f82",
-    infoSoft: "#edf8fb",
-  },
+  color: palette,
   radius: { control: "8px", round: "999px" },
   shadow: { floating: "0 18px 50px rgba(24, 24, 24, 0.12)" },
   space: { xs: "4px", sm: "8px", md: "16px", lg: "24px", xl: "40px" },

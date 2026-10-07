@@ -39,7 +39,7 @@ export const link = styleVariants({
         "&:hover": {
           color: vars.color.ink,
           borderColor: vars.color.lineStrong,
-          boxShadow: "0 4px 14px rgba(17, 24, 39, 0.06)",
+          boxShadow: "0 4px 14px rgba(24, 24, 24, 0.06)",
         },
       },
     },
@@ -49,7 +49,7 @@ export const link = styleVariants({
     {
       color: vars.color.ink,
       borderColor: "currentColor",
-      boxShadow: "0 5px 18px rgba(17, 24, 39, 0.09)",
+      boxShadow: "0 5px 18px rgba(24, 24, 24, 0.09)",
     },
   ],
 });
@@ -58,8 +58,8 @@ export const tone = styleVariants({
   communities: {
     selectors: {
       "&[aria-current='page']": {
-        color: vars.color.positive,
-        background: vars.color.positiveSoft,
+        color: vars.color.accent,
+        background: vars.color.accentSoft,
       },
     },
   },
@@ -90,8 +90,8 @@ globalStyle(`${icon} svg`, {
 });
 
 globalStyle(`${tone.communities}[aria-current='page'] ${icon}`, {
-  background: "rgba(62, 124, 56, 0.13)",
-  color: vars.color.positive,
+  background: `color-mix(in srgb, ${vars.color.accent} 13%, transparent)`,
+  color: vars.color.accent,
 });
 
 globalStyle(`${tone.ideas}[aria-current='page'] ${icon}`, {

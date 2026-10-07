@@ -61,7 +61,7 @@ globalStyle(`${trustLine} svg`, {
   height: 15,
   flex: "0 0 15px",
   marginTop: 2,
-  color: vars.color.positive,
+  color: vars.color.accent,
 });
 
 const pinPulse = keyframes({
@@ -83,8 +83,8 @@ export const contributeCallout = style({
   padding: "12px 14px",
   border: `1px solid ${vars.color.line}`,
   borderRadius: vars.radius.control,
-  background: "#fff8e8",
-  boxShadow: "0 10px 26px rgba(17, 24, 39, 0.06)",
+  background: vars.color.soft,
+  boxShadow: "0 10px 26px rgba(24, 24, 24, 0.06)",
   "@media": {
     "screen and (max-width: 620px)": {
       gridTemplateColumns: "48px minmax(0, 1fr)",
@@ -132,8 +132,8 @@ const calloutPin = {
   width: 10,
   height: 10,
   borderRadius: vars.radius.round,
-  background: vars.color.positive,
-  boxShadow: "0 0 0 4px rgba(62,124,56,.12)",
+  background: vars.color.accent,
+  boxShadow: `0 0 0 4px color-mix(in srgb, ${vars.color.accent} 12%, transparent)`,
   animation: `${pinPulse} 1800ms ease-in-out infinite`,
 } as const;
 

@@ -18,7 +18,7 @@ export const header = style({
 
 export const eyebrow = style({
   margin: 0,
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 13,
   fontWeight: 750,
   letterSpacing: ".12em",
@@ -50,9 +50,9 @@ const ownershipBadgeBase = style({
 export const ownerBadge = style([
   ownershipBadgeBase,
   {
-    borderColor: "rgba(62,124,56,.28)",
-    background: "rgba(120,187,162,.16)",
-    color: vars.color.positive,
+    borderColor: `color-mix(in srgb, ${vars.color.accent} 28%, transparent)`,
+    background: vars.color.accentSoft,
+    color: vars.color.accent,
   },
 ]);
 
@@ -77,9 +77,9 @@ export const form = style({ display: "grid", gap: 0 });
 export const formError = style({
   padding: 14,
   marginTop: 20,
-  border: "1px solid #b94f34",
+  border: `1px solid ${vars.color.danger}`,
   borderRadius: 6,
-  color: "#8f341f",
+  color: vars.color.danger,
   fontSize: 14,
 });
 
@@ -144,7 +144,7 @@ globalStyle(
     borderRadius: 6,
     font: "inherit",
     fontSize: 15,
-    background: "#fff",
+    background: vars.color.white,
     boxSizing: "border-box",
   },
 );
@@ -171,7 +171,7 @@ export const hint = style({
 
 export const error = style({
   fontSize: 13,
-  color: "#b94f34",
+  color: vars.color.danger,
 });
 
 export const radioGroup = style({ display: "grid", gap: 8 });
@@ -199,8 +199,8 @@ export const chip = style({
   alignItems: "center",
   gap: 6,
   padding: "4px 10px 4px 12px",
-  background: "#f0f7ef",
-  border: `1px solid ${vars.color.positive}`,
+  background: vars.color.accentSoft,
+  border: `1px solid ${vars.color.accent}`,
   borderRadius: 20,
   fontSize: 14,
   fontWeight: 600,
@@ -233,7 +233,7 @@ export const comboboxInput = style({
   borderRadius: 6,
   font: "inherit",
   fontSize: 15,
-  background: "#fff",
+  background: vars.color.white,
   boxSizing: "border-box",
 });
 
@@ -246,7 +246,7 @@ export const comboboxDropdown = style({
   margin: 0,
   padding: "6px 0",
   listStyle: "none",
-  background: "#fff",
+  background: vars.color.white,
   border: `1px solid ${vars.color.line}`,
   borderRadius: 6,
   boxShadow: "0 4px 16px rgba(0,0,0,.10)",
@@ -265,7 +265,7 @@ export const comboboxOption = style({
   fontSize: 14,
   cursor: "pointer",
   color: vars.color.ink,
-  selectors: { "&:hover": { background: "#f5f5f3" } },
+  selectors: { "&:hover": { background: vars.color.soft } },
 });
 
 export const comboboxOptionCustom = style({
@@ -313,8 +313,8 @@ export const saveBtn = style({
   padding: "10px 22px",
   border: "none",
   borderRadius: 7,
-  background: vars.color.positive,
-  color: "#fff",
+  background: vars.color.accent,
+  color: vars.color.white,
   font: "inherit",
   fontWeight: 650,
   fontSize: 15,

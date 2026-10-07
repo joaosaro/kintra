@@ -31,13 +31,13 @@ export const dialog = style({
   borderRadius: 24,
   background: vars.color.paper,
   color: vars.color.ink,
-  boxShadow: "0 30px 90px rgba(17, 24, 39, .28)",
+  boxShadow: "0 30px 90px rgba(24, 24, 24, .28)",
   overflow: "hidden",
   zIndex: zIndex.onboarding,
   animation: `${riseIn} 260ms cubic-bezier(.2,.8,.2,1) both`,
   selectors: {
     "&::backdrop": {
-      background: "rgba(17, 24, 39, .58)",
+      background: `color-mix(in srgb, ${vars.color.ink} 58%, transparent)`,
       backdropFilter: "blur(5px)",
     },
   },
@@ -71,17 +71,14 @@ export const illustration = style({
   alignContent: "space-between",
   minWidth: 0,
   padding: "26px 28px 20px",
-  background:
-    "radial-gradient(circle at 14% 12%, rgba(255,255,255,.8), transparent 28%), linear-gradient(145deg, #d7ead8 0%, #b9dadd 54%, #e7d397 100%)",
+  background: `linear-gradient(145deg, ${vars.color.soft} 0%, ${vars.color.accentSoft} 100%)`,
   overflow: "hidden",
   selectors: {
     "&[data-step='1']": {
-      background:
-        "radial-gradient(circle at 86% 8%, rgba(255,255,255,.7), transparent 25%), linear-gradient(145deg, #dceff2 0%, #b8d9d6 50%, #d5e6be 100%)",
+      background: `linear-gradient(145deg, ${vars.color.accentSoft} 0%, ${vars.color.soft} 100%)`,
     },
     "&[data-step='2']": {
-      background:
-        "radial-gradient(circle at 18% 88%, rgba(255,255,255,.6), transparent 28%), linear-gradient(145deg, #eadba9 0%, #e3c488 50%, #bfd7c0 100%)",
+      background: `linear-gradient(145deg, ${vars.color.soft} 0%, color-mix(in srgb, ${vars.color.accent} 22%, ${vars.color.soft}) 100%)`,
     },
   },
   "@media": {
@@ -112,9 +109,9 @@ export const brandMark = style({
   alignItems: "center",
   gap: 8,
   padding: "7px 11px",
-  border: "1px solid rgba(17, 24, 39, .1)",
+  border: "1px solid rgba(24, 24, 24, .1)",
   borderRadius: vars.radius.round,
-  background: "rgba(255,253,250,.72)",
+  background: `color-mix(in srgb, ${vars.color.paper} 72%, transparent)`,
   backdropFilter: "blur(8px)",
   fontSize: 12,
   fontWeight: 750,
@@ -125,8 +122,8 @@ export const brandDot = style({
   width: 8,
   height: 8,
   borderRadius: vars.radius.round,
-  background: vars.color.positive,
-  boxShadow: "0 0 0 4px rgba(62,124,56,.13)",
+  background: vars.color.accent,
+  boxShadow: `0 0 0 4px color-mix(in srgb, ${vars.color.accent} 13%, transparent)`,
 });
 
 export const illustrationSvg = style({
@@ -135,7 +132,7 @@ export const illustrationSvg = style({
   display: "block",
   width: "100%",
   height: "auto",
-  filter: "drop-shadow(0 18px 24px rgba(17,24,39,.1))",
+  filter: "drop-shadow(0 18px 24px rgba(24, 24, 24,.1))",
   "@media": {
     "screen and (max-width: 700px)": {
       position: "absolute",
@@ -153,7 +150,7 @@ export const illustrationCaption = style({
   margin: 0,
   padding: "7px 10px",
   borderRadius: vars.radius.round,
-  background: "rgba(17,24,39,.78)",
+  background: `color-mix(in srgb, ${vars.color.ink} 78%, transparent)`,
   color: vars.color.white,
   fontSize: 11,
   fontWeight: 650,
@@ -200,7 +197,7 @@ const progressSegment = style({
   transition: "background 180ms ease",
 });
 
-export const progressActive = style([progressSegment, { background: vars.color.positive }]);
+export const progressActive = style([progressSegment, { background: vars.color.accent }]);
 export const progressInactive = style([progressSegment, { background: vars.color.lineStrong }]);
 
 export const copy = style({
@@ -217,7 +214,7 @@ export const copy = style({
 
 export const eyebrow = style({
   margin: "0 0 12px",
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 13,
   fontWeight: 750,
   letterSpacing: ".06em",
@@ -260,32 +257,36 @@ export const stepActions = style({
 
 export const mapRoad = style({
   fill: "none",
-  stroke: "#fffdfa",
+  stroke: vars.color.paper,
   strokeWidth: 14,
   strokeLinecap: "round",
 });
 
 export const mapRoadMinor = style({
   fill: "none",
-  stroke: "rgba(255,253,250,.72)",
+  stroke: `color-mix(in srgb, ${vars.color.paper} 72%, transparent)`,
   strokeWidth: 7,
   strokeLinecap: "round",
 });
 
-export const mapPinMuted = style({ fill: "#2d6f82", stroke: "#fff", strokeWidth: 5 });
+export const mapPinMuted = style({
+  fill: vars.color.ink,
+  stroke: vars.color.white,
+  strokeWidth: 5,
+});
 export const heroPin = style({
   transformOrigin: "184px 205px",
   animation: `${float} 1900ms ease-in-out infinite`,
   "@media": { "(prefers-reduced-motion: reduce)": { animation: "none" } },
 });
 export const floatingCard = style({
-  filter: "drop-shadow(0 14px 18px rgba(17,24,39,.16))",
+  filter: "drop-shadow(0 14px 18px rgba(24, 24, 24,.16))",
   animation: `${float} 2200ms ease-in-out infinite reverse`,
   "@media": { "(prefers-reduced-motion: reduce)": { animation: "none" } },
 });
 export const connectionLine = style({
   fill: "none",
-  stroke: "#3e7c38",
+  stroke: vars.color.accent,
   strokeWidth: 3,
   strokeDasharray: "6 7",
   strokeLinecap: "round",
@@ -312,7 +313,7 @@ export const profileCard = style({
   "@media": { "(prefers-reduced-motion: reduce)": { animation: "none" } },
 });
 export const ideaCard = style({
-  filter: "drop-shadow(0 15px 18px rgba(17,24,39,.18))",
+  filter: "drop-shadow(0 15px 18px rgba(24, 24, 24,.18))",
   animation: `${float} 2100ms ease-in-out infinite`,
   "@media": { "(prefers-reduced-motion: reduce)": { animation: "none" } },
 });
@@ -344,14 +345,14 @@ export const communityCluster = style({
 
 export const personBodyLight = style({
   fill: "none",
-  stroke: "#fffdfa",
+  stroke: vars.color.paper,
   strokeLinecap: "round",
   strokeWidth: 6,
 });
 
 export const personBodyDark = style({
   fill: "none",
-  stroke: "#111827",
+  stroke: vars.color.ink,
   strokeLinecap: "round",
   strokeWidth: 5,
 });

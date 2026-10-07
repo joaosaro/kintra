@@ -5,7 +5,7 @@ import { vars } from "~/styles/theme.css";
 export const trustLine = style({
   gridColumn: "1 / -1",
   margin: "2px 0 0",
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 11,
   fontWeight: 650,
   lineHeight: 1.3,

@@ -4,8 +4,7 @@ import { vars } from "~/styles/theme.css";
 
 export const page = style({
   minHeight: "100vh",
-  background:
-    "radial-gradient(circle at top left, rgba(62, 124, 56, 0.12), transparent 30%), linear-gradient(180deg, #f7f3ea 0%, #fcfbf7 100%)",
+  background: `radial-gradient(circle at top left, ${vars.color.accentSoft}, transparent 30%), linear-gradient(180deg, ${vars.color.soft} 0%, ${vars.color.paper} 100%)`,
 });
 
 export const main = style({
@@ -22,7 +21,7 @@ export const intro = style({
 
 export const eyebrow = style({
   margin: 0,
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 13,
   fontWeight: 750,
   letterSpacing: ".14em",
@@ -61,8 +60,8 @@ export const visualIntro = style({
   padding: "clamp(20px, 4vw, 36px)",
   border: `1px solid ${vars.color.line}`,
   borderRadius: 8,
-  background: "rgba(255, 255, 255, 0.74)",
-  boxShadow: "0 18px 45px rgba(17, 24, 39, 0.08)",
+  background: `color-mix(in srgb, ${vars.color.white} 74%, transparent)`,
+  boxShadow: "0 18px 45px rgba(24, 24, 24, 0.08)",
   "@media": {
     "(max-width: 760px)": {
       gridTemplateColumns: "1fr",
@@ -123,7 +122,7 @@ export const whatIntro = style({
   padding: "clamp(20px, 4vw, 30px)",
   border: `1px solid ${vars.color.line}`,
   borderRadius: 8,
-  background: "rgba(255, 255, 255, 0.72)",
+  background: `color-mix(in srgb, ${vars.color.white} 72%, transparent)`,
 });
 
 export const sectionTitle = style({
@@ -142,8 +141,7 @@ export const mapPreview = style({
   overflow: "hidden",
   border: `1px solid ${vars.color.lineStrong}`,
   borderRadius: 8,
-  background:
-    "linear-gradient(135deg, rgba(45, 111, 130, 0.15), transparent 34%), linear-gradient(160deg, #fffdfa 0%, #f0f7ef 58%, #edf8fb 100%)",
+  background: `linear-gradient(160deg, ${vars.color.paper} 0%, ${vars.color.soft} 58%, ${vars.color.accentSoft} 100%)`,
   "@media": {
     "(max-width: 760px)": {
       minHeight: 260,
@@ -167,15 +165,15 @@ export const previewToolbarItem = style({
   height: 34,
   border: `1px solid ${vars.color.line}`,
   borderRadius: vars.radius.control,
-  background: "rgba(255, 255, 255, 0.88)",
-  boxShadow: "0 8px 18px rgba(17, 24, 39, 0.08)",
+  background: `color-mix(in srgb, ${vars.color.white} 88%, transparent)`,
+  boxShadow: "0 8px 18px rgba(24, 24, 24, 0.08)",
 });
 
 export const previewMap = style({
   position: "absolute",
   inset: 0,
   backgroundImage:
-    "linear-gradient(rgba(17, 24, 39, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(17, 24, 39, 0.06) 1px, transparent 1px)",
+    "linear-gradient(rgba(24, 24, 24, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(24, 24, 24, 0.06) 1px, transparent 1px)",
   backgroundSize: "46px 46px",
 });
 
@@ -185,8 +183,8 @@ export const routeLine = style({
   top: "31%",
   width: "68%",
   height: "42%",
-  borderTop: "3px solid rgba(45, 111, 130, 0.38)",
-  borderRight: "3px solid rgba(45, 111, 130, 0.38)",
+  borderTop: `3px solid color-mix(in srgb, ${vars.color.accent} 38%, transparent)`,
+  borderRight: `3px solid color-mix(in srgb, ${vars.color.accent} 38%, transparent)`,
   borderRadius: "0 80px 0 0",
   transform: "rotate(-7deg)",
 });
@@ -197,8 +195,8 @@ export const pin = style({
   height: 24,
   borderRadius: "50% 50% 50% 4px",
   border: "3px solid rgba(255, 255, 255, 0.92)",
-  background: vars.color.positive,
-  boxShadow: "0 10px 22px rgba(17, 24, 39, 0.18)",
+  background: vars.color.accent,
+  boxShadow: "0 10px 22px rgba(24, 24, 24, 0.18)",
   transform: "rotate(-45deg)",
   selectors: {
     "&::after": {
@@ -241,7 +239,7 @@ export const previewCard = style({
   padding: 14,
   border: `1px solid ${vars.color.line}`,
   borderRadius: 8,
-  background: "rgba(255, 255, 255, 0.9)",
+  background: `color-mix(in srgb, ${vars.color.white} 90%, transparent)`,
   boxShadow: vars.shadow.floating,
 });
 
@@ -249,7 +247,7 @@ export const previewMark = style({
   width: 48,
   height: 48,
   borderRadius: 8,
-  background: "linear-gradient(135deg, rgba(62, 124, 56, 0.95), rgba(45, 111, 130, 0.9))",
+  background: `linear-gradient(135deg, ${vars.color.accent}, ${vars.color.accentStrong})`,
 });
 
 export const previewLines = style({
@@ -261,14 +259,14 @@ export const previewLineStrong = style({
   width: "76%",
   height: 10,
   borderRadius: vars.radius.round,
-  background: "rgba(17, 24, 39, 0.28)",
+  background: `color-mix(in srgb, ${vars.color.ink} 28%, transparent)`,
 });
 
 export const previewLineMuted = style({
   width: "52%",
   height: 10,
   borderRadius: vars.radius.round,
-  background: "rgba(17, 24, 39, 0.14)",
+  background: `color-mix(in srgb, ${vars.color.ink} 14%, transparent)`,
 });
 
 export const steps = style({
@@ -292,7 +290,7 @@ export const step = style({
   padding: 18,
   border: `1px solid ${vars.color.line}`,
   borderRadius: 8,
-  background: "rgba(255, 255, 255, 0.68)",
+  background: `color-mix(in srgb, ${vars.color.white} 68%, transparent)`,
 });
 
 export const stepNumber = style({
@@ -308,7 +306,7 @@ export const stepIcon = style({
   justifySelf: "end",
   width: 22,
   height: 22,
-  color: vars.color.positive,
+  color: vars.color.accent,
 });
 
 export const stepTitle = style({
@@ -361,7 +359,7 @@ export const joinRole = style({
   padding: 18,
   border: `1px solid ${vars.color.line}`,
   borderRadius: 8,
-  background: "rgba(255, 255, 255, 0.68)",
+  background: `color-mix(in srgb, ${vars.color.white} 68%, transparent)`,
 });
 
 globalStyle(`${joinRole} h3`, {
@@ -397,7 +395,7 @@ export const joinCard = style({
   padding: "clamp(20px, 4vw, 28px)",
   border: `1px solid ${vars.color.line}`,
   borderRadius: 8,
-  background: "rgba(255, 255, 255, 0.76)",
+  background: `color-mix(in srgb, ${vars.color.white} 76%, transparent)`,
 });
 
 globalStyle(`${joinCard} h3`, {
@@ -494,7 +492,7 @@ export const betaNote = style({
   maxWidth: 720,
   padding: "14px 16px",
   borderRadius: 16,
-  background: "rgba(62, 124, 56, 0.08)",
+  background: `color-mix(in srgb, ${vars.color.accent} 8%, transparent)`,
   border: `1px solid ${vars.color.line}`,
   color: vars.color.ink,
   fontSize: 14,
@@ -507,7 +505,7 @@ export const faqList = style({
 });
 
 export const faqItem = style({
-  background: "rgba(255,255,255,0.72)",
+  background: `color-mix(in srgb, ${vars.color.white} 72%, transparent)`,
   border: `1px solid ${vars.color.line}`,
   borderRadius: 8,
   padding: "24px clamp(20px, 3vw, 30px)",
@@ -592,8 +590,8 @@ export const teamCard = style({
   padding: "clamp(20px, 4vw, 28px)",
   border: `1px solid ${vars.color.line}`,
   borderRadius: 8,
-  background: "rgba(255, 255, 255, 0.74)",
-  boxShadow: "0 16px 34px rgba(17, 24, 39, 0.07)",
+  background: `color-mix(in srgb, ${vars.color.white} 74%, transparent)`,
+  boxShadow: "0 16px 34px rgba(24, 24, 24, 0.07)",
   "@media": {
     "(max-width: 560px)": {
       gridTemplateColumns: "1fr",
@@ -609,7 +607,7 @@ export const teamPhoto = style({
   border: `1px solid ${vars.color.lineStrong}`,
   objectFit: "cover",
   objectPosition: "50% 32%",
-  boxShadow: "0 12px 28px rgba(17, 24, 39, 0.14)",
+  boxShadow: "0 12px 28px rgba(24, 24, 24, 0.14)",
 });
 
 export const teamBio = style({
@@ -656,7 +654,7 @@ globalStyle(`${teamMetaList} li`, {
   padding: "7px 10px",
   border: `1px solid ${vars.color.line}`,
   borderRadius: vars.radius.control,
-  background: "rgba(252, 251, 247, 0.86)",
+  background: `color-mix(in srgb, ${vars.color.paper} 86%, transparent)`,
   color: vars.color.muted,
   fontSize: 13,
   fontWeight: vars.font.strong,
@@ -700,7 +698,7 @@ export const teamConnectionGroup = style({
 export const teamConnectionType = style({
   padding: "6px 9px",
   borderRadius: vars.radius.control,
-  background: "rgba(45, 111, 130, 0.09)",
+  background: `color-mix(in srgb, ${vars.color.accent} 9%, transparent)`,
   color: vars.color.info,
   fontSize: 12,
   fontWeight: 750,
@@ -736,7 +734,7 @@ globalStyle(`${teamConnectionGroup} a`, {
   fontSize: 14,
   fontWeight: 650,
   lineHeight: 1.35,
-  textDecorationColor: "rgba(17, 24, 39, 0.28)",
+  textDecorationColor: `color-mix(in srgb, ${vars.color.ink} 28%, transparent)`,
   textUnderlineOffset: 3,
 });
 
@@ -804,9 +802,8 @@ export const joinBanner = style({
   overflow: "hidden",
   border: `1px solid ${vars.color.lineStrong}`,
   borderRadius: 8,
-  background:
-    "linear-gradient(135deg, rgba(45, 111, 130, 0.13), transparent 42%), linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(240, 247, 239, 0.9))",
-  boxShadow: "0 18px 42px rgba(17, 24, 39, 0.08)",
+  background: `linear-gradient(160deg, color-mix(in srgb, ${vars.color.white} 88%, transparent), ${vars.color.accentSoft})`,
+  boxShadow: "0 18px 42px rgba(24, 24, 24, 0.08)",
   "@media": {
     "(max-width: 720px)": {
       gridTemplateColumns: "1fr",
@@ -854,10 +851,9 @@ export const joinBannerMap = style({
   inset: "8px 0 0 24px",
   border: `1px solid ${vars.color.line}`,
   borderRadius: 8,
-  background:
-    "linear-gradient(rgba(17, 24, 39, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(17, 24, 39, 0.055) 1px, transparent 1px), rgba(252, 251, 247, 0.82)",
+  background: `linear-gradient(rgba(24, 24, 24, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(24, 24, 24, 0.055) 1px, transparent 1px), color-mix(in srgb, ${vars.color.paper} 82%, transparent)`,
   backgroundSize: "30px 30px",
-  boxShadow: "0 14px 34px rgba(17, 24, 39, 0.1)",
+  boxShadow: "0 14px 34px rgba(24, 24, 24, 0.1)",
   transform: "rotate(1.5deg)",
 });
 
@@ -879,7 +875,7 @@ const joinBannerNode = style({
   height: 26,
   border: "4px solid rgba(255, 255, 255, 0.92)",
   borderRadius: vars.radius.round,
-  boxShadow: "0 8px 18px rgba(17, 24, 39, 0.16)",
+  boxShadow: "0 8px 18px rgba(24, 24, 24, 0.16)",
 });
 
 export const joinBannerNodeOne = style([
@@ -887,7 +883,7 @@ export const joinBannerNodeOne = style([
   {
     left: "12%",
     top: "22%",
-    background: vars.color.positive,
+    background: vars.color.accent,
   },
 ]);
 
@@ -924,7 +920,7 @@ const joinBannerPerson = style({
   border: `1px solid ${vars.color.lineStrong}`,
   borderRadius: "28px 28px 8px 8px",
   background: vars.color.white,
-  boxShadow: "0 12px 24px rgba(17, 24, 39, 0.12)",
+  boxShadow: "0 12px 24px rgba(24, 24, 24, 0.12)",
   selectors: {
     "&::before": {
       content: "",
@@ -944,7 +940,7 @@ export const joinBannerPersonOne = style([
   joinBannerPerson,
   {
     position: "relative",
-    color: vars.color.positive,
+    color: vars.color.accent,
   },
 ]);
 

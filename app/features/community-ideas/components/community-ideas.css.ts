@@ -39,7 +39,7 @@ export const resultsPane = style({
   height: "100%",
   overflowY: "auto",
   borderRight: "1px solid " + vars.color.line,
-  background: "rgba(255,253,250,.96)",
+  background: `color-mix(in srgb, ${vars.color.paper} 96%, transparent)`,
   "@media": {
     "screen and (max-width: 900px)": {
       height: "auto",
@@ -189,7 +189,7 @@ export const mapDisclaimer = style({
   zIndex: 10,
   padding: "3px 10px",
   borderRadius: vars.radius.round,
-  background: "rgba(255,255,255,0.88)",
+  background: `color-mix(in srgb, ${vars.color.white} 88%, transparent)`,
   fontSize: 11,
   color: vars.color.muted,
   pointerEvents: "none",
@@ -210,12 +210,12 @@ export const ideaMapSelection = style({
   padding: 14,
   border: "1px solid " + vars.color.lineStrong,
   borderRadius: 10,
-  background: "rgba(255,253,250,.96)",
+  background: `color-mix(in srgb, ${vars.color.paper} 96%, transparent)`,
   boxShadow: vars.shadow.floating,
 });
 globalStyle(`${ideaMapSelection} > div`, { display: "grid", gap: 3, minWidth: 0 });
 globalStyle(`${ideaMapSelection} span`, {
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 11,
   fontWeight: 750,
   textTransform: "uppercase",
@@ -254,7 +254,7 @@ export const filterBackdrop = style({
   inset: 0,
   width: "100%",
   border: 0,
-  background: "rgba(17,24,39,.35)",
+  background: `color-mix(in srgb, ${vars.color.ink} 35%, transparent)`,
 });
 export const filterSheet = style({
   position: "absolute",
@@ -360,7 +360,7 @@ export const header = style({
 });
 export const eyebrow = style({
   margin: "0 0 10px",
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 13,
   fontWeight: 750,
   letterSpacing: ".12em",
@@ -402,7 +402,7 @@ export const illustrationMap = style({
   border: `1px solid ${vars.color.lineStrong}`,
   borderRadius: 8,
   background: vars.color.white,
-  boxShadow: "0 12px 24px rgba(17, 24, 39, 0.08)",
+  boxShadow: "0 12px 24px rgba(24, 24, 24, 0.08)",
   overflow: "hidden",
 });
 globalStyle(`${illustrationMap} i:first-child`, {
@@ -411,7 +411,7 @@ globalStyle(`${illustrationMap} i:first-child`, {
   right: -18,
   width: 116,
   height: 42,
-  borderTop: `2px solid ${vars.color.positive}`,
+  borderTop: `2px solid ${vars.color.accent}`,
   borderRadius: "50%",
   transform: "rotate(-18deg)",
 });
@@ -449,13 +449,13 @@ const illustrationPersonBase = {
   border: `1px solid ${vars.color.lineStrong}`,
   borderRadius: "999px 999px 8px 8px",
   background: vars.color.white,
-  boxShadow: "0 10px 18px rgba(17, 24, 39, 0.1)",
+  boxShadow: "0 10px 18px rgba(24, 24, 24, 0.1)",
 } as const;
 export const illustrationPersonOne = style({
   ...illustrationPersonBase,
   left: 4,
   top: 46,
-  background: vars.color.positiveSoft,
+  background: vars.color.accentSoft,
 });
 export const illustrationPersonTwo = style({
   ...illustrationPersonBase,
@@ -517,8 +517,8 @@ export const card = style({
   overflow: "hidden",
 });
 export const cardSelected = style({
-  background: vars.color.positiveSoft,
-  boxShadow: "inset 3px 0 0 " + vars.color.positive,
+  background: vars.color.accentSoft,
+  boxShadow: "inset 3px 0 0 " + vars.color.accent,
 });
 export const cardTop = style({
   display: "contents",
@@ -558,8 +558,8 @@ export const categoryIllustrationPanel = style({
   display: "none",
   border: "1px solid color-mix(in srgb, var(--idea-category-fg) 30%, transparent)",
   borderRadius: 8,
-  background: "rgba(255, 255, 255, 0.74)",
-  boxShadow: "0 16px 28px rgba(17, 24, 39, 0.12)",
+  background: `color-mix(in srgb, ${vars.color.white} 74%, transparent)`,
+  boxShadow: "0 16px 28px rgba(24, 24, 24, 0.12)",
   overflow: "hidden",
 });
 globalStyle(`${categoryIllustrationPanel} i`, {
@@ -595,7 +595,7 @@ export const categoryIllustrationMark = style({
   placeItems: "center",
   borderRadius: 8,
   background: vars.color.white,
-  boxShadow: "0 8px 20px rgba(17, 24, 39, 0.10)",
+  boxShadow: "0 8px 20px rgba(24, 24, 24, 0.10)",
 });
 globalStyle(`${categoryIllustrationMark} > span`, {
   width: 54,
@@ -611,8 +611,8 @@ export const pill = style({
   minHeight: 28,
   padding: "0 10px",
   borderRadius: vars.radius.round,
-  background: vars.color.positiveSoft,
-  color: vars.color.positive,
+  background: vars.color.accentSoft,
+  color: vars.color.accent,
   fontSize: 13,
   fontWeight: 750,
 });
@@ -660,7 +660,7 @@ globalStyle(`${ideaSignals} strong`, {
   display: "inline-flex",
   alignItems: "center",
   gap: 5,
-  color: vars.color.positive,
+  color: vars.color.accent,
 });
 globalStyle(`${ideaSignals} svg`, { width: 14, height: 14 });
 export const actions = style({
@@ -682,7 +682,7 @@ export const empty = style({
   padding: "48px 28px",
   maxWidth: 560,
 });
-globalStyle(`${empty} > svg`, { width: 28, height: 28, color: vars.color.positive });
+globalStyle(`${empty} > svg`, { width: 28, height: 28, color: vars.color.accent });
 globalStyle(`${empty} h2`, { margin: 0, fontSize: 24 });
 globalStyle(`${empty} p`, { margin: 0, color: vars.color.muted, lineHeight: 1.6 });
 export const form = style({

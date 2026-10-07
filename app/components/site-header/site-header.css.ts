@@ -62,12 +62,12 @@ export const desktopNav = style({
 });
 
 export const secondary = style({
-  color: "#30363d",
+  color: vars.color.ink,
   fontSize: 14,
   fontWeight: 600,
   selectors: {
-    '&[aria-current="page"]': { color: vars.color.positive },
-    "&:hover": { color: vars.color.positive },
+    '&[aria-current="page"]': { color: vars.color.accent },
+    "&:hover": { color: vars.color.accent },
   },
 });
 
@@ -75,10 +75,10 @@ export const saved = style({
   display: "inline-flex",
   alignItems: "center",
   gap: 7,
-  color: "#30363d",
+  color: vars.color.ink,
   fontSize: 14,
   fontWeight: 600,
-  selectors: { "&:hover": { color: vars.color.positive } },
+  selectors: { "&:hover": { color: vars.color.accent } },
 });
 
 export const language = style({
@@ -100,7 +100,7 @@ globalStyle(`${language} a`, {
 
 globalStyle(`${language} a[aria-current="true"]`, {
   background: vars.color.ink,
-  color: "#fff",
+  color: vars.color.white,
 });
 
 export const icon = style({
@@ -128,7 +128,7 @@ export const avatarFallback = style({
   placeItems: "center",
   border: `1px solid ${vars.color.lineStrong}`,
   borderRadius: "50%",
-  background: "#fff",
+  background: vars.color.white,
   fontWeight: 750,
 });
 
@@ -180,7 +180,7 @@ export const accountLink = style({
     "&:hover": { background: vars.color.soft },
     '&[aria-current="page"]': {
       background: vars.color.soft,
-      color: vars.color.positive,
+      color: vars.color.accent,
     },
   },
 });
@@ -193,8 +193,8 @@ export const reviewPill = style({
   height: 18,
   padding: "0 5px",
   borderRadius: 99,
-  background: "#c0392b",
-  color: "#fff",
+  background: vars.color.accent,
+  color: vars.color.white,
   fontSize: 11,
   fontWeight: 750,
   lineHeight: 1,
@@ -249,7 +249,7 @@ export const backdrop = style({
   inset: 0,
   width: "100%",
   border: 0,
-  background: "rgba(17,24,39,.38)",
+  background: `color-mix(in srgb, ${vars.color.ink} 38%, transparent)`,
 });
 
 export const drawer = style({
@@ -262,7 +262,7 @@ export const drawer = style({
   flexDirection: "column",
   padding: "22px 22px 26px",
   background: vars.color.paper,
-  boxShadow: "-20px 0 50px rgba(17,24,39,.18)",
+  boxShadow: "-20px 0 50px rgba(24, 24, 24,.18)",
   overflowY: "auto",
 });
 
@@ -305,7 +305,7 @@ globalStyle(`${mobileNav} a`, {
 
 globalStyle(`${mobileNav} a[aria-current="page"]`, {
   background: vars.color.soft,
-  color: vars.color.positive,
+  color: vars.color.accent,
 });
 
 export const mobileAccount = style({
@@ -336,13 +336,13 @@ globalStyle(`${mobileAccount} > a:hover`, {
 });
 
 globalStyle(`${mobileAccount} > a:active`, {
-  background: "#ebe7dd",
+  background: vars.color.soft,
   transform: "translateY(1px)",
 });
 
 globalStyle(`${mobileAccount} > a[aria-current="page"]`, {
   background: vars.color.soft,
-  color: vars.color.positive,
+  color: vars.color.accent,
 });
 
 export const mobileIdentity = style({
@@ -394,5 +394,5 @@ globalStyle(`${mobileLanguage} > a`, {
 
 globalStyle(`${mobileLanguage} > a[aria-current="true"]`, {
   background: vars.color.ink,
-  color: "#fff",
+  color: vars.color.white,
 });

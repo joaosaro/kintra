@@ -21,7 +21,7 @@ export const intro = style({
 
 export const eyebrow = style({
   margin: 0,
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 13,
   fontWeight: 750,
   letterSpacing: ".12em",
@@ -54,7 +54,7 @@ export const card = style({
   border: `1px solid ${vars.color.line}`,
   borderRadius: 8,
   background: vars.color.white,
-  boxShadow: "0 18px 44px rgba(17, 24, 39, 0.06)",
+  boxShadow: "0 18px 44px rgba(24, 24, 24, 0.06)",
   overflow: "hidden",
 });
 

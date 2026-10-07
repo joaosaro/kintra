@@ -12,7 +12,7 @@ export const main = style({
 export const intro = style({ maxWidth: 760, marginBottom: 56 });
 export const eyebrow = style({
   margin: "0 0 14px",
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 13,
   fontWeight: 750,
   letterSpacing: ".12em",
@@ -39,9 +39,9 @@ export const rightsConfirmation = style({
   padding: "20px 22px",
   border: `1px solid ${vars.color.line}`,
   borderRadius: vars.radius.control,
-  background: "rgba(62, 124, 56, 0.025)",
+  background: `color-mix(in srgb, ${vars.color.accent} 2.5%, transparent)`,
   selectors: {
-    "&:focus": { outline: `2px solid ${vars.color.positive}`, outlineOffset: 3 },
+    "&:focus": { outline: `2px solid ${vars.color.accent}`, outlineOffset: 3 },
   },
 });
 globalStyle(`${rightsConfirmation} h2`, { margin: 0, fontSize: 18 });
@@ -59,7 +59,7 @@ globalStyle(`${rightsConfirmation} p`, {
   fontSize: 14,
   lineHeight: 1.5,
 });
-export const rightsError = style({ color: "#8f341f !important" });
+export const rightsError = style({ color: `${vars.color.danger} !important` });
 export const privacyNote = style({
   margin: "22px 0 0",
   color: vars.color.muted,
@@ -68,8 +68,8 @@ export const privacyNote = style({
 });
 export const formError = style({
   padding: 16,
-  border: "1px solid #b94f34",
-  color: "#8f341f",
+  border: `1px solid ${vars.color.danger}`,
+  color: vars.color.danger,
 });
 export const section = style({
   display: "grid",
@@ -91,7 +91,7 @@ export const sectionHeading = style({
   alignContent: "start",
 });
 globalStyle(`${sectionHeading} > span`, {
-  color: vars.color.positive,
+  color: vars.color.accent,
   fontSize: 13,
   fontWeight: 750,
 });
@@ -129,7 +129,7 @@ globalStyle(`${field} input, ${field} textarea, ${field} select`, {
   padding: "13px 14px",
   border: `1px solid ${vars.color.lineStrong}`,
   borderRadius: vars.radius.control,
-  background: "#fff",
+  background: vars.color.white,
   color: vars.color.ink,
   font: "inherit",
   fontWeight: 450,
@@ -164,7 +164,7 @@ globalStyle(`${entityTypeFieldset} legend`, {
   fontWeight: 650,
 });
 globalStyle(`${entityTypeFieldset} legend span`, {
-  color: vars.color.positive,
+  color: vars.color.accent,
 });
 export const entityTypeDescription = style({
   margin: 0,
@@ -189,7 +189,7 @@ export const sourceFieldset = style({
   padding: 20,
   border: `2px solid ${vars.color.lineStrong}`,
   borderRadius: vars.radius.control,
-  background: "rgba(62, 124, 56, 0.03)",
+  background: `color-mix(in srgb, ${vars.color.accent} 3%, transparent)`,
   margin: "8px 0",
 });
 
@@ -200,7 +200,7 @@ export const claimFieldset = style({
   padding: 16,
   border: `1px solid ${vars.color.lineStrong}`,
   borderRadius: vars.radius.control,
-  background: "rgba(62, 124, 56, 0.03)",
+  background: `color-mix(in srgb, ${vars.color.accent} 3%, transparent)`,
 });
 
 globalStyle(`${claimFieldset} label`, {
@@ -257,8 +257,8 @@ export const chip = style({
   alignItems: "center",
   gap: 6,
   padding: "5px 10px 5px 12px",
-  background: "#f0f7ef",
-  border: `1px solid ${vars.color.positive}`,
+  background: vars.color.accentSoft,
+  border: `1px solid ${vars.color.accent}`,
   borderRadius: vars.radius.round,
   fontSize: 14,
   fontWeight: 600,
@@ -290,7 +290,7 @@ export const comboboxInput = style({
   padding: "13px 14px",
   border: `1px solid ${vars.color.lineStrong}`,
   borderRadius: vars.radius.control,
-  background: "#fff",
+  background: vars.color.white,
   color: vars.color.ink,
   font: "inherit",
   fontWeight: 450,
@@ -305,7 +305,7 @@ export const comboboxDropdown = style({
   margin: 0,
   padding: "6px 0",
   listStyle: "none",
-  background: "#fff",
+  background: vars.color.white,
   border: `1px solid ${vars.color.lineStrong}`,
   borderRadius: vars.radius.control,
   boxShadow: "0 4px 16px rgba(0,0,0,.10)",
@@ -325,7 +325,7 @@ export const comboboxOption = style({
   cursor: "pointer",
   color: vars.color.ink,
   selectors: {
-    "&:hover": { background: "#f5f5f3" },
+    "&:hover": { background: vars.color.soft },
   },
 });
 
@@ -351,7 +351,7 @@ export const mapHint = style({
   color: vars.color.muted,
   fontSize: 13,
 });
-export const error = style({ color: "#a33c24", fontSize: 13, fontWeight: 600 });
+export const error = style({ color: vars.color.danger, fontSize: 13, fontWeight: 600 });
 export const actions = style({
   display: "flex",
   flexWrap: "wrap",
