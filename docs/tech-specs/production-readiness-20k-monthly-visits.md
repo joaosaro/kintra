@@ -185,6 +185,8 @@ targets should be adjusted after observing real traffic.
 
 ### 5. Establish backup and recovery procedures
 
+> Status (2026-10-07): partly done. There is a nightly encrypted logical backup to GitHub Actions artifacts (`.github/workflows/db-backup.yml`), with setup and restore steps in the [discovery search PRD](./discovery-search-scaling-prd.md) §9. Still open: a restore drill, an RPO/RTO, and Storage object backups.
+
 The production plan must define a recovery point objective, recovery time
 objective, and responsible operator.
 
@@ -267,6 +269,8 @@ The execution plan for §1–§4 and the search part of §7 is in
 
 ### 1. Bound public list queries
 
+> Status (2026-10-07): done for discovery. The page renders 24 rows at a time, filters and text search run server-side, and there's a compact index. See the [discovery search PRD](./discovery-search-scaling-prd.md). Other collections (members, updates, moderation, admin) are still unbounded.
+
 The public directory query returns every approved entry and has no pagination
 or hard result limit. The loader then filters much of that data in JavaScript.
 Community idea lists and idea detail collections are also unbounded.
@@ -284,6 +288,8 @@ Implement:
 - Database counts that do not require returning complete rows.
 
 ### 2. Reduce the discovery response
+
+> Status (2026-10-07): done. The discovery HTML carries only the requested page and its cards. The full directory moved to a compact, immutable, CDN-cached index route (about 18 KB gzipped for 261 entries).
 
 With 238 visible communities, a representative production-mode request to
 `/en` measured:
@@ -304,6 +310,8 @@ fields should not be sent for every map marker.
 
 ### 3. Cache anonymous public data
 
+> Status (2026-10-07): done for discovery. Anonymous discovery documents get `s-maxage=60, stale-while-revalidate=600` with `Vary: Cookie`, and the versioned data routes are immutable. Saved state moved to the private `/api/saved/slugs`.
+
 Every server client currently applies `private, no-store` and `Vary: Cookie`.
 That is correct for personalized and authentication-sensitive responses but
 prevents shared caching of the public directory.
@@ -319,6 +327,8 @@ Separate stable public data from personalized state:
 
 ### 4. Avoid redundant authentication work
 
+> Status (2026-10-07): done for discovery. The home and organizations loaders no longer call `auth.getUser()` and rely on the root loader.
+
 The root loader verifies the user for every request. The home loader then calls
 `auth.getUser()` again. Nested routes should reuse one request-scoped auth
 result through framework context or middleware so identity verification is not
@@ -328,6 +338,8 @@ This is not a capacity blocker at 20,000 visits, but it adds latency and
 Supabase requests to the most frequently visited route.
 
 ### 5. Improve public media delivery
+
+> Status (2026-10-07): planned as Phase 8 of the [discovery search PRD](./discovery-search-scaling-prd.md).
 
 Directory requests generate signed URLs for approved logos, and profile
 requests generate signed URLs for approved photos. Public, approved media
@@ -353,6 +365,8 @@ The lint warning in `use-maplibre-map.ts` should be resolved because missing
 effect dependencies can also cause stale map state.
 
 ### 7. Verify database behavior against production data
+
+> Status (2026-10-07): discovery search now runs in PostgreSQL (`search_directory`, GIN full-text and trigram indexes). `EXPLAIN` on about 10k seeded rows is still pending (PRD Phase 7).
 
 The migration history includes many relevant indexes and sound RLS patterns,
 but production performance cannot be established from migration files alone.
