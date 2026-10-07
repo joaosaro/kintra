@@ -331,6 +331,7 @@ function organizationMatchesQuery(organization: OrganizationSummary, normalizedQ
 export function organizationMatchesFilters({
   category,
   locationFilter,
+  matchingIds,
   normalizedQuery,
   organization,
   organizationLegalForm,
@@ -341,6 +342,12 @@ export function organizationMatchesFilters({
 }: {
   category: CategoryKey | "all";
   locationFilter: LocationFilter;
+  /**
+   * Ids matched by server search for the current query. When given, it
+   * replaces client-side text matching, which needs descriptions the index
+   * does not carry.
+   */
+  matchingIds?: ReadonlySet<string> | null;
   normalizedQuery: string;
   organization: OrganizationSummary;
   organizationLegalForm: DiscoveryOrganizationLegalFormFilter;
@@ -373,7 +380,10 @@ export function organizationMatchesFilters({
     return false;
   }
 
-  const matchesQuery = organizationMatchesQuery(organization, normalizedQuery);
+  const matchesQuery =
+    matchingIds && normalizedQuery
+      ? matchingIds.has(organization.id)
+      : organizationMatchesQuery(organization, normalizedQuery);
 
   if (!matchesQuery) {
     return false;

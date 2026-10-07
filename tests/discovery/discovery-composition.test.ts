@@ -1,0 +1,206 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+
+import { organizationMatchesFilters } from "../../app/features/discovery/components/discovery-filtering";
+import {
+  indexEntriesToSummaries,
+  mergeDiscoveryCard,
+} from "../../app/lib/discovery/index-summaries";
+import { paginateResults, parseDiscoveryPage } from "../../app/lib/discovery/pagination";
+import { composeDiscoveryResults } from "../../app/lib/discovery/result-composition";
+
+import type { DiscoveryIndexEntry, DiscoveryResultItem } from "../../app/lib/discovery/types";
+import type { OrganizationSummary } from "../../app/lib/organizations/types";
+
+function entry(overrides: Partial<DiscoveryIndexEntry> & Pick<DiscoveryIndexEntry, "id" | "name">) {
+  return {
+    slug: overrides.id,
+    acronym: "",
+    organizationType: "space",
+    primaryCategory: "education",
+    categories: ["education"],
+    city: "Lisbon",
+    neighborhood: "Arroios",
+    location: { latitude: 38.72, longitude: -9.13 },
+    isUmbrella: false,
+    aliases: [],
+    umbrellaId: null,
+    umbrellaRelationshipLabel: null,
+    umbrellaSortOrder: 0,
+    organizationLegalForm: null,
+    publicPositionStatus: null,
+    religiousAffiliationStatus: null,
+    ...overrides,
+  } satisfies DiscoveryIndexEntry;
+}
+
+const umbrella = entry({
+  id: "cne",
+  name: "CNE — Corpo Nacional de Escuta",
+  acronym: "CNE",
+  organizationType: "umbrella_organization",
+  isUmbrella: true,
+  aliases: ["Escuteiros"],
+  location: null,
+});
+const members = [263, 12, 651].map((number) =>
+  entry({
+    id: `cne-${number}`,
+    name: `Escuteiros CNE Agrupamento ${number}`,
+    umbrellaId: "cne",
+    umbrellaRelationshipLabel: "Agrupamento",
+    umbrellaSortOrder: number,
+  }),
+);
+const independent = entry({ id: "horta", name: "Horta do Monte", neighborhood: "Graça" });
+const orphan = entry({ id: "orphan", name: "Grupo sem federação", umbrellaId: "unapproved" });
+
+const summaries = indexEntriesToSummaries([umbrella, ...members, independent, orphan]);
+const byId = new Map(summaries.map((summary) => [summary.id, summary]));
+
+function names(results: DiscoveryResultItem[]) {
+  return results.map((item) =>
+    item.type === "umbrella_group" ? `group:${item.umbrella.name}` : item.organization.name,
+  );
+}
+
+test("builds summaries with umbrella context from the index", () => {
+  const member = byId.get("cne-263")!;
+
+  assert.equal(member.description, "");
+  assert.equal(member.logoUrl, null);
+  assert.equal(member.umbrella?.name, "CNE — Corpo Nacional de Escuta");
+  assert.deepEqual(member.umbrella?.aliases, ["Escuteiros"]);
+  assert.equal(member.umbrella?.relationshipLabel, "Agrupamento");
+  assert.equal(member.umbrella?.sortOrder, 263);
+  assert.equal(byId.get("horta")!.umbrella, null);
+});
+
+test("treats members of an umbrella missing from the index as independent", () => {
+  assert.equal(byId.get("orphan")!.umbrella, null);
+});
+
+test("merges a loaded card's description and logos", () => {
+  const card = {
+    ...byId.get("cne-263")!,
+    description: "Escutismo em Campolide",
+    logoUrl: "https://example.org/logo.png",
+    umbrella: { ...byId.get("cne-263")!.umbrella!, logoUrl: "https://example.org/cne.png" },
+  } satisfies OrganizationSummary;
+  const merged = mergeDiscoveryCard(byId.get("cne-263")!, card);
+
+  assert.equal(merged.description, "Escutismo em Campolide");
+  assert.equal(merged.logoUrl, "https://example.org/logo.png");
+  assert.equal(merged.umbrella?.logoUrl, "https://example.org/cne.png");
+  assert.equal(merged.umbrella?.sortOrder, 263);
+  assert.equal(mergeDiscoveryCard(byId.get("horta")!, undefined), byId.get("horta"));
+});
+
+test("groups umbrella members from index summaries as before", () => {
+  const { results } = composeDiscoveryResults({ organizations: summaries, query: "" });
+
+  assert.deepEqual(names(results), [
+    "group:CNE — Corpo Nacional de Escuta",
+    "Grupo sem federação",
+    "Horta do Monte",
+  ]);
+
+  const group = results[0];
+  assert.equal(group.type, "umbrella_group");
+  assert.deepEqual(
+    group.type === "umbrella_group" ? group.organizations.map((item) => item.id) : [],
+    ["cne-12", "cne-263", "cne-651"],
+  );
+});
+
+test("search ranks order description-only matches without outranking name matches", () => {
+  const descriptionMatches = [
+    entry({ id: "a", name: "Associação A" }),
+    entry({ id: "b", name: "Bairro B" }),
+    entry({ id: "c", name: "Coletivo C" }),
+  ];
+  const organizations = indexEntriesToSummaries(descriptionMatches);
+
+  // "hortas" only appears in B and C descriptions (server ranks); no names match.
+  const ranked = composeDiscoveryResults({
+    organizations,
+    query: "hortas",
+    searchRanks: new Map([
+      ["b", 0.4],
+      ["c", 2.5],
+    ]),
+  });
+  assert.deepEqual(names(ranked.results), ["Coletivo C", "Bairro B", "Associação A"]);
+
+  // A name match still wins over the strongest description match.
+  const withNameMatch = composeDiscoveryResults({
+    organizations: indexEntriesToSummaries([
+      ...descriptionMatches,
+      entry({ id: "d", name: "Hortas de Lisboa" }),
+    ]),
+    query: "hortas",
+    searchRanks: new Map([
+      ["c", 10],
+      ["d", 0.1],
+    ]),
+  });
+  assert.equal(names(withNameMatch.results)[0], "Hortas de Lisboa");
+});
+
+test("filters text by server matches when matching ids are given", () => {
+  const filters = {
+    category: "all",
+    locationFilter: { type: "city", city: "Lisbon" },
+    normalizedQuery: "hortas",
+    organizationLegalForm: "all",
+    organizationType: "all",
+    publicPositionStatus: "all",
+    religiousAffiliationStatus: "all",
+    umbrellaStructure: "all",
+  } as const;
+  const matchingIds = new Set(["horta"]);
+
+  assert.equal(
+    organizationMatchesFilters({ ...filters, matchingIds, organization: byId.get("horta")! }),
+    true,
+  );
+  assert.equal(
+    organizationMatchesFilters({ ...filters, matchingIds, organization: byId.get("cne-12")! }),
+    false,
+  );
+  // Without server matches, the client text matcher still applies.
+  assert.equal(organizationMatchesFilters({ ...filters, organization: byId.get("horta")! }), false);
+  // An empty query ignores matching ids.
+  assert.equal(
+    organizationMatchesFilters({
+      ...filters,
+      matchingIds,
+      normalizedQuery: "",
+      organization: byId.get("cne-12")!,
+    }),
+    true,
+  );
+});
+
+test("paginates cumulatively and asks for the cards each row needs", () => {
+  const { results } = composeDiscoveryResults({ organizations: summaries, query: "" });
+
+  assert.deepEqual(paginateResults(results, 1, 2), {
+    items: results.slice(0, 2),
+    cardIds: ["cne", "orphan"],
+    hasMore: true,
+    total: 3,
+  });
+  assert.equal(paginateResults(results, 2, 2).items.length, 3);
+  assert.equal(paginateResults(results, 2, 2).hasMore, false);
+});
+
+test("parses page params defensively", () => {
+  assert.equal(parseDiscoveryPage("3"), 3);
+
+  for (const value of [null, "", "0", "-2", "abc", "1.5"]) {
+    assert.equal(parseDiscoveryPage(value), 1, String(value));
+  }
+
+  assert.equal(parseDiscoveryPage("9999"), 200);
+});
