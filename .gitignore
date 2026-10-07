@@ -13,3 +13,5 @@
 # Docs
 /docs/superpowers/**
 /.superpowers/
+.vercel
+.env*.local
