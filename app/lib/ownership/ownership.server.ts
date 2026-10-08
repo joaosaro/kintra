@@ -1,3 +1,4 @@
+import { getProfileCompletion } from "~/lib/organizations/profile-completion";
 import { createSupabaseAdminClient } from "~/lib/supabase.server";
 
 import type { ManagedOrganization, OrganizationClaim } from "./types";
@@ -347,10 +348,25 @@ export async function getOrganizationOwnerUserId(organizationId: string): Promis
   return typeof data?.owner_user_id === "string" ? data.owner_user_id : null;
 }
 
+function nullableText(value: unknown) {
+  return typeof value === "string" ? value : null;
+}
+
+export async function countIncompleteManagedOrganizations(
+  supabase: SupabaseClient,
+  userId: string,
+) {
+  const organizations = await listManagedOrganizations(supabase, userId);
+
+  return organizations.filter((organization) => !organization.completion.keyItemsDone).length;
+}
+
 export async function listManagedOrganizations(supabase: SupabaseClient, userId: string) {
   const { data, error } = await supabase
     .from("directory_entries")
-    .select("id, name, slug, updated_at")
+    .select(
+      "id, name, slug, updated_at, description, entrance_criteria, city, primary_category, contact_email, website_url, logo_object_path",
+    )
     .eq("owner_user_id", userId)
     .eq("status", "approved")
     .order("name");
@@ -367,6 +383,16 @@ export async function listManagedOrganizations(supabase: SupabaseClient, userId:
 
   return ((data ?? []) as Row[]).map(
     (row): ManagedOrganization => ({
+      completion: getProfileCompletion({
+        category: nullableText(row.primary_category),
+        city: nullableText(row.city),
+        contactEmail: nullableText(row.contact_email),
+        description: nullableText(row.description),
+        entranceCriteria: nullableText(row.entrance_criteria),
+        canAddLogo: false,
+        hasLogo: Boolean(row.logo_object_path),
+        websiteUrl: nullableText(row.website_url),
+      }),
       id: String(row.id),
       name: String(row.name),
       slug: String(row.slug),

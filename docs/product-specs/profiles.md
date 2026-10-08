@@ -65,6 +65,35 @@ member manages, with links to view and edit them. The dedicated My organizations
 page also shows their ownership claims. These lists are personal, even for
 curators and administrators.
 
+### Profile Completion
+
+Owners see a checklist with a percentage so it is clear what matters. The description and how to join (entrance criteria)
+are the key items and weigh the most.
+
+| Item                          | Weight |
+| ----------------------------- | ------ |
+| Description (key)             | 30     |
+| How to join (key)             | 30     |
+| Logo                          | 10     |
+| Contact email or website      | 10     |
+| City                          | 10     |
+| Category (other is not valid) | 10     |
+
+- The logo item is left out, and the percentage rescaled, when the person
+  cannot upload a logo (for example owners, who cannot manage media).
+- On the organization edit page the checklist is a compact bar pinned to the
+  bottom of the screen. It shows the percentage and next step, and expands to the
+  full checklist with links to each field. It updates live as the form changes.
+- The add-community form has no checklist. It highlights the description and
+  entrance criteria with an "Important" tag, without making them required.
+- Each organization in My organizations and the account profile shows a compact
+  progress bar and its next step.
+- The account button shows a count of owned organizations whose key items are
+  not both done. The count clears once the description and how to join are
+  filled in, not only at 100%.
+- Scoring is a pure function in `app/lib/organizations/profile-completion.ts`.
+  It is separate from the discovery listing score.
+
 ## Curator Journey
 
 Curators see edit entry points for public organizations. They can update

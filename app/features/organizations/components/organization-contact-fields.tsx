@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import { Field, TextInput } from "~/components/ui/field";
 
+import { profileCompletionFieldIds } from "./profile-completion-field-ids";
 import { SourceFields } from "./source-fields";
 
 import type { OrganizationContactFieldsProps } from "./organization-contact-fields.types";
@@ -17,7 +18,12 @@ export function OrganizationContactFields({
   return (
     <>
       <Field label={t("Contact email")} hint={t("Optional")} error={errors.contactEmail}>
-        <TextInput name="contactEmail" type="email" defaultValue={values.contactEmail} />
+        <TextInput
+          id={profileCompletionFieldIds.contact}
+          name="contactEmail"
+          type="email"
+          defaultValue={values.contactEmail}
+        />
       </Field>
       <Field label={t("Website")} hint={t("Optional")} error={errors.websiteUrl}>
         <TextInput

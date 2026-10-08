@@ -19,6 +19,7 @@ export type HeaderNavState = {
 
 export type HeaderPendingCounts = {
   accountPendingCount: number;
+  incompleteOwnedProfileCount: number | null;
   pendingOwnershipClaimCount: number | null;
   pendingReviewCount: number | null;
   pendingTeamJoinRequestCount: number | null;

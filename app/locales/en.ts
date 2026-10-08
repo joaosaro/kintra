@@ -1149,6 +1149,20 @@ const en = {
   "{{count}} ideas in {{location}}": "{{count}} ideas in {{location}}",
   "No ideas in {{location}} yet": "No ideas in {{location}} yet",
   "See all of Lisbon area": "See all of Lisbon area",
+  "Profiles to complete": "Profiles to complete",
+  "Add an email or website": "Add an email or website",
+  "Add a description": "Add a description",
+  "Explain how to join": "Explain how to join",
+  "Add the city": "Add the city",
+  "Add a logo": "Add a logo",
+  "Your profile is complete": "Your profile is complete",
+  "Complete your profile": "Complete your profile",
+  Important: "Important",
+  "To do": "To do",
+  "Profile completion": "Profile completion",
+  "Next step": "Next step",
+  "Optional, but it adds more relevance to the profile.":
+    "Optional, but it adds more relevance to the profile.",
 } as const;
 
 export default en;

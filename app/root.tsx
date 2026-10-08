@@ -28,6 +28,7 @@ export function headers({ loaderHeaders }: Route.HeadersArgs) {
 export async function loader({ request }: Route.LoaderArgs) {
   const {
     headers,
+    incompleteOwnedProfileCount,
     locale,
     pendingOwnershipClaimCount,
     pendingReviewCount,
@@ -36,7 +37,14 @@ export async function loader({ request }: Route.LoaderArgs) {
   } = await loadRootAuthState(request);
 
   return data(
-    { locale, pendingOwnershipClaimCount, pendingReviewCount, pendingTeamJoinRequestCount, user },
+    {
+      incompleteOwnedProfileCount,
+      locale,
+      pendingOwnershipClaimCount,
+      pendingReviewCount,
+      pendingTeamJoinRequestCount,
+      user,
+    },
     { headers },
   );
 }

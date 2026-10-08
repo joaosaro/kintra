@@ -3,6 +3,7 @@ import { Form } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
 import { Button, ButtonLink } from "~/components/ui/button";
+import { ProfileCompletionBadge } from "~/features/organizations/components/profile-completion-badge";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
 import * as styles from "./ownership-page.css";
@@ -43,6 +44,7 @@ export function MyOrganizationsPage({
                     <h3 className={styles.cardTitle}>{organization.name}</h3>
                     <span className={styles.status}>{t("Owner")}</span>
                   </div>
+                  <ProfileCompletionBadge completion={organization.completion} />
                   <div className={styles.actions}>
                     <ButtonLink
                       variant="primary"

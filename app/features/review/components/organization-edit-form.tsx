@@ -7,6 +7,9 @@ import { SiteHeader } from "~/components/site-header";
 import { Alert } from "~/components/ui/alert";
 import { Button, ButtonLink } from "~/components/ui/button";
 import { OrganizationContactFields } from "~/features/organizations/components/organization-contact-fields";
+import { ProfileCompletionCard } from "~/features/organizations/components/profile-completion-card";
+import { profileCompletionFieldIds } from "~/features/organizations/components/profile-completion-field-ids";
+import { useLiveProfileCompletion } from "~/features/organizations/components/use-live-profile-completion";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
 import { ModerationDisclosureSections } from "./moderation-disclosure-sections";
@@ -51,6 +54,17 @@ export function OrganizationEditForm({
   const [slug, setSlug] = useState(submission.slug ?? "");
   const [selectedCity, setSelectedCity] = useState(submission.city ?? "Lisbon");
   const isSaving = navigation.state !== "idle" && navigation.formData !== undefined;
+  const { completion, formProps } = useLiveProfileCompletion(
+    {
+      category: submission.category,
+      city: submission.city,
+      contactEmail: submission.contactEmail,
+      description: submission.description,
+      entranceCriteria: submission.entranceCriteria,
+      websiteUrl: submission.websiteUrl,
+    },
+    { canAdd: canManageMedia, has: Boolean(logo) },
+  );
 
   return (
     <div className={styles.page}>
@@ -80,6 +94,7 @@ export function OrganizationEditForm({
           method="post"
           encType="multipart/form-data"
           className={styles.form}
+          {...formProps}
         >
           {canEditModeration ? (
             <PublicationSettingsSection
@@ -139,6 +154,8 @@ export function OrganizationEditForm({
             </Alert>
           ) : null}
         </Form>
+
+        <ProfileCompletionCard completion={completion} fieldIds={profileCompletionFieldIds} />
       </main>
     </div>
   );
