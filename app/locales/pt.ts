@@ -1173,6 +1173,7 @@ const pt = {
   "Explain how to join": "Explica como participar",
   "Add the city": "Adiciona a cidade",
   "Add a logo": "Adiciona um logótipo",
+  "Add two photos": "Adiciona duas fotografias",
   "Your profile is complete": "O perfil está completo",
   "Complete your profile": "Completa o perfil",
   Important: "Importante",

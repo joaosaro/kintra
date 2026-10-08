@@ -45,31 +45,35 @@ test("email or website satisfies contact, and a full profile is 100%", () => {
   assert.equal(getProfileCompletion({ websiteUrl: "https://example.org" }).percent, 10);
 
   const completion = getProfileCompletion({
-    category: "culture",
     city: "Lisboa",
     contactEmail: "hi@example.org",
     description: "About us",
     entranceCriteria: "Write to us",
     hasLogo: true,
+    photoCount: 2,
   });
 
   assert.equal(completion.percent, 100);
   assert.equal(completion.nextItem, null);
 });
 
-test("the placeholder category does not count", () => {
-  assert.equal(getProfileCompletion({ category: "other" }).percent, 0);
-  assert.equal(getProfileCompletion({ category: "culture" }).percent, 10);
+test("photos count once there are two, and category is not scored", () => {
+  assert.equal(getProfileCompletion({ photoCount: 1 }).percent, 0);
+  assert.equal(getProfileCompletion({ photoCount: 2 }).percent, 10);
+  assert.equal(
+    getProfileCompletion({}).items.some((item) => (item.id as string) === "category"),
+    false,
+  );
 });
 
 test("the logo item is left out, and percent is rescaled, when a logo cannot be added", () => {
   const completion = getProfileCompletion({
     canAddLogo: false,
-    category: "culture",
     city: "Lisboa",
     contactEmail: "hi@example.org",
     description: "About us",
     entranceCriteria: "Write to us",
+    photoCount: 2,
   });
 
   assert.equal(

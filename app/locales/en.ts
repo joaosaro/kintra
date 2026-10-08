@@ -1155,6 +1155,7 @@ const en = {
   "Explain how to join": "Explain how to join",
   "Add the city": "Add the city",
   "Add a logo": "Add a logo",
+  "Add two photos": "Add two photos",
   "Your profile is complete": "Your profile is complete",
   "Complete your profile": "Complete your profile",
   Important: "Important",

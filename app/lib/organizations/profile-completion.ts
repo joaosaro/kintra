@@ -4,17 +4,17 @@ export type ProfileCompletionItemId =
   | "logo"
   | "contact"
   | "location"
-  | "category";
+  | "photos";
 
 export type ProfileCompletionInput = {
   /** Set to false when the person filling the profile cannot upload a logo. */
   canAddLogo?: boolean;
-  category?: string | null;
   city?: string | null;
   contactEmail?: string | null;
   description?: string | null;
   entranceCriteria?: string | null;
   hasLogo?: boolean;
+  photoCount?: number;
   websiteUrl?: string | null;
 };
 
@@ -38,8 +38,11 @@ const itemDefinitions: Array<{ id: ProfileCompletionItemId; key: boolean; weight
   { id: "logo", key: false, weight: 10 },
   { id: "contact", key: false, weight: 10 },
   { id: "location", key: false, weight: 10 },
-  { id: "category", key: false, weight: 10 },
+  { id: "photos", key: false, weight: 10 },
 ];
+
+/** Photos needed to count the gallery as filled in. */
+const minPhotos = 2;
 
 function hasText(value: string | null | undefined) {
   return Boolean(value?.trim());
@@ -47,12 +50,12 @@ function hasText(value: string | null | undefined) {
 
 export function getProfileCompletion(input: ProfileCompletionInput): ProfileCompletion {
   const done: Record<ProfileCompletionItemId, boolean> = {
-    category: hasText(input.category) && input.category !== "other",
     contact: hasText(input.contactEmail) || hasText(input.websiteUrl),
     description: hasText(input.description),
     entranceCriteria: hasText(input.entranceCriteria),
     location: hasText(input.city),
     logo: input.hasLogo === true,
+    photos: (input.photoCount ?? 0) >= minPhotos,
   };
   const items = itemDefinitions
     .filter((definition) => definition.id !== "logo" || input.canAddLogo !== false)

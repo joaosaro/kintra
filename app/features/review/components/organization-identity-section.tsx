@@ -123,7 +123,7 @@ export function OrganizationIdentitySection({
           </Field>
         </div>
         <Field label={t("Categories")} error={errors.category}>
-          <div id={fieldIds.category}>
+          <div>
             <CategoryCombobox
               initialSelected={[
                 ...(submission.category ? [submission.category] : []),

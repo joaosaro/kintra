@@ -1,4 +1,5 @@
 import { getProfileCompletion } from "~/lib/organizations/profile-completion";
+import { listSubmissionPhotosByOrganization } from "~/lib/submissions/media.server";
 import { createSupabaseAdminClient } from "~/lib/supabase.server";
 
 import type { ManagedOrganization, OrganizationClaim } from "./types";
@@ -365,7 +366,7 @@ export async function listManagedOrganizations(supabase: SupabaseClient, userId:
   const { data, error } = await supabase
     .from("directory_entries")
     .select(
-      "id, name, slug, updated_at, description, entrance_criteria, city, primary_category, contact_email, website_url, logo_object_path",
+      "id, name, slug, updated_at, description, entrance_criteria, city, contact_email, website_url, logo_object_path",
     )
     .eq("owner_user_id", userId)
     .eq("status", "approved")
@@ -381,16 +382,22 @@ export async function listManagedOrganizations(supabase: SupabaseClient, userId:
     throw new Error("Unable to load managed organizations.");
   }
 
-  return ((data ?? []) as Row[]).map(
+  const rows = (data ?? []) as Row[];
+  const photosByOrganization = await listSubmissionPhotosByOrganization(
+    supabase,
+    rows.map((row) => String(row.id)),
+  );
+
+  return rows.map(
     (row): ManagedOrganization => ({
       completion: getProfileCompletion({
-        category: nullableText(row.primary_category),
         city: nullableText(row.city),
         contactEmail: nullableText(row.contact_email),
         description: nullableText(row.description),
         entranceCriteria: nullableText(row.entrance_criteria),
         canAddLogo: false,
         hasLogo: Boolean(row.logo_object_path),
+        photoCount: photosByOrganization[String(row.id)]?.length ?? 0,
         websiteUrl: nullableText(row.website_url),
       }),
       id: String(row.id),

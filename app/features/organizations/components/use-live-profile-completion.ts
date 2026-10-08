@@ -13,10 +13,8 @@ function readText(data: FormData, name: string) {
 
 function readForm(form: HTMLFormElement): ProfileCompletionInput {
   const data = new FormData(form);
-  const category = data.getAll("categories").find((value) => value !== "other");
 
   return {
-    category: typeof category === "string" ? category : null,
     city: readText(data, "city"),
     contactEmail: readText(data, "contactEmail"),
     description: readText(data, "description"),
@@ -27,17 +25,16 @@ function readForm(form: HTMLFormElement): ProfileCompletionInput {
 
 /**
  * Tracks profile completion while the user edits an uncontrolled form. Attach
- * `formProps` to the <Form>. Selections made in custom controls (like the
- * category combobox) render their hidden inputs after the click, so clicks
- * re-read the form on the next tick.
+ * `formProps` to the <Form>. Selections made in custom controls render their
+ * hidden inputs after the click, so clicks re-read the form on the next tick.
  */
 export function useLiveProfileCompletion(
   initial: ProfileCompletionInput,
-  logo: { canAdd: boolean; has: boolean },
+  media: { canAddLogo: boolean; hasLogo: boolean; photoCount: number },
 ) {
   const [input, setInput] = useState(initial);
   const refresh = useCallback((form: HTMLFormElement) => setInput(readForm(form)), []);
-  const completion = getProfileCompletion({ ...input, canAddLogo: logo.canAdd, hasLogo: logo.has });
+  const completion = getProfileCompletion({ ...input, ...media });
 
   return {
     completion,
