@@ -51,12 +51,21 @@ export function AccountMenu({ counts, navState, onNavigate, user }: AccountMenuP
         {t("My ideas")}
       </Link>
       <Link
-        className={styles.accountLink}
+        className={`${styles.accountLink} ${styles.menuLinkWithPill}`}
         to={localizedPath("/profile/organizations")}
         aria-current={navState.accountOrganizationsCurrent ? "page" : undefined}
         onClick={onNavigate}
       >
         {t("My organizations")}
+        {counts.incompleteOwnedProfileCount && counts.incompleteOwnedProfileCount > 0 ? (
+          <span
+            className={styles.reviewPill}
+            title={t("Profiles to complete")}
+            aria-label={t("Profiles to complete")}
+          >
+            {counts.incompleteOwnedProfileCount}
+          </span>
+        ) : null}
       </Link>
       {user.role === "admin" && (
         <>

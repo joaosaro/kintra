@@ -2,6 +2,8 @@ import { useTranslation } from "react-i18next";
 
 import { Field, Select, TextArea, TextInput } from "~/components/ui/field";
 import { LogoDropzone } from "~/components/ui/image-dropzone";
+import { ImportantBadge } from "~/features/organizations/components/important-badge";
+import { profileCompletionFieldIds as fieldIds } from "~/features/organizations/components/profile-completion-field-ids";
 import { organizationLegalForms, organizationTypes } from "~/lib/organizations/types";
 
 import { CategoryCombobox } from "./category-combobox";
@@ -40,14 +42,35 @@ export function OrganizationIdentitySection({
             <TextInput type="text" name="name" defaultValue={submission.name} required />
           </Field>
           {canManageMedia ? (
-            <LogoDropzone existingLogo={logo} organizationName={submission.name} />
+            <div id={fieldIds.logo}>
+              <LogoDropzone existingLogo={logo} organizationName={submission.name} />
+            </div>
           ) : null}
         </div>
-        <Field label={t("Description")} error={errors.description}>
-          <TextArea name="description" rows={5} defaultValue={submission.description} />
-        </Field>
-        <Field label={t("Entrance criteria")} hint={t("Optional")}>
+        <Field
+          label={
+            <>
+              {t("Description")} <ImportantBadge />
+            </>
+          }
+          error={errors.description}
+        >
           <TextArea
+            id={fieldIds.description}
+            name="description"
+            rows={5}
+            defaultValue={submission.description}
+          />
+        </Field>
+        <Field
+          label={
+            <>
+              {t("Entrance criteria")} <ImportantBadge />
+            </>
+          }
+        >
+          <TextArea
+            id={fieldIds.entranceCriteria}
             name="entranceCriteria"
             rows={4}
             defaultValue={submission.entranceCriteria ?? ""}
@@ -100,12 +123,14 @@ export function OrganizationIdentitySection({
           </Field>
         </div>
         <Field label={t("Categories")} error={errors.category}>
-          <CategoryCombobox
-            initialSelected={[
-              ...(submission.category ? [submission.category] : []),
-              ...submission.categories,
-            ]}
-          />
+          <div id={fieldIds.category}>
+            <CategoryCombobox
+              initialSelected={[
+                ...(submission.category ? [submission.category] : []),
+                ...submission.categories,
+              ]}
+            />
+          </div>
         </Field>
       </div>
     </section>

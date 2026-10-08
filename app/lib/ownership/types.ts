@@ -1,3 +1,5 @@
+import type { ProfileCompletion } from "~/lib/organizations/profile-completion";
+
 export type OrganizationClaimStatus =
   | "pending"
   | "needs_information"
@@ -6,6 +8,7 @@ export type OrganizationClaimStatus =
   | "withdrawn";
 
 export type ManagedOrganization = {
+  completion: ProfileCompletion;
   id: string;
   name: string;
   slug: string;

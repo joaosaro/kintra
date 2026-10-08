@@ -1,5 +1,8 @@
 import { resolveRequestLocale } from "~/lib/i18n";
-import { countPendingOrganizationClaims } from "~/lib/ownership/ownership.server";
+import {
+  countIncompleteManagedOrganizations,
+  countPendingOrganizationClaims,
+} from "~/lib/ownership/ownership.server";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 import { countNewTeamJoinRequests } from "~/lib/team/team-join.server";
 
@@ -31,6 +34,7 @@ async function getProfileLocale(supabase: SupabaseClient, userId: string) {
 
 export async function loadRootAuthState(request: Request): Promise<{
   headers: Headers;
+  incompleteOwnedProfileCount: number | null;
   locale: SupportedLocale;
   pendingOwnershipClaimCount: number | null;
   pendingReviewCount: number | null;
@@ -46,6 +50,7 @@ export async function loadRootAuthState(request: Request): Promise<{
   if (error || !user) {
     return {
       headers,
+      incompleteOwnedProfileCount: null,
       locale: await resolveRequestLocale(request),
       pendingOwnershipClaimCount: null,
       pendingReviewCount: null,
@@ -54,9 +59,14 @@ export async function loadRootAuthState(request: Request): Promise<{
     };
   }
 
-  const [role, profileLocale] = await Promise.all([
+  const [role, profileLocale, incompleteOwnedProfileCount] = await Promise.all([
     getUserRole(supabase, user.id),
     getProfileLocale(supabase, user.id),
+    countIncompleteManagedOrganizations(supabase, user.id).catch((error) => {
+      console.error("Unable to count incomplete owned profiles.", error);
+
+      return null;
+    }),
   ]);
   const locale = await resolveRequestLocale(request, {
     preferProfileLocale: true,
@@ -85,6 +95,7 @@ export async function loadRootAuthState(request: Request): Promise<{
 
   return {
     headers,
+    incompleteOwnedProfileCount,
     locale,
     pendingOwnershipClaimCount,
     pendingReviewCount,

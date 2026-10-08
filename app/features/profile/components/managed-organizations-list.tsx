@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { ButtonLink } from "~/components/ui/button";
+import { ProfileCompletionBadge } from "~/features/organizations/components/profile-completion-badge";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
 import * as styles from "./user-profile.css";
@@ -27,6 +28,7 @@ export function ManagedOrganizationsList({ organizations }: Props) {
           {organizations.map((organization) => (
             <div className={styles.affiliationItem} key={organization.id}>
               <h3>{organization.name}</h3>
+              <ProfileCompletionBadge completion={organization.completion} />
               <div className={styles.affiliationActions}>
                 <ButtonLink size="sm" to={localizedPath(`/organizations/${organization.slug}`)}>
                   {t("View profile")}

@@ -22,6 +22,7 @@ export function SiteHeader() {
   const location = useLocation();
   const rootData = useRouteLoaderData("root") as
     | {
+        incompleteOwnedProfileCount: number | null;
         user: AuthUser | null;
         pendingOwnershipClaimCount: number | null;
         pendingReviewCount: number | null;
@@ -29,10 +30,12 @@ export function SiteHeader() {
       }
     | undefined;
   const user = rootData?.user ?? null;
+  const incompleteOwnedProfileCount = rootData?.incompleteOwnedProfileCount ?? null;
   const pendingOwnershipClaimCount = rootData?.pendingOwnershipClaimCount ?? null;
   const pendingReviewCount = rootData?.pendingReviewCount ?? null;
   const pendingTeamJoinRequestCount = rootData?.pendingTeamJoinRequestCount ?? null;
   const accountPendingCount =
+    (incompleteOwnedProfileCount ?? 0) +
     (pendingOwnershipClaimCount ?? 0) +
     (pendingReviewCount ?? 0) +
     (pendingTeamJoinRequestCount ?? 0);
@@ -69,6 +72,7 @@ export function SiteHeader() {
   };
   const counts = {
     accountPendingCount,
+    incompleteOwnedProfileCount,
     pendingOwnershipClaimCount,
     pendingReviewCount,
     pendingTeamJoinRequestCount,

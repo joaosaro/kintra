@@ -1167,6 +1167,20 @@ const pt = {
   "{{count}} ideas in {{location}}": "{{count}} ideias em {{location}}",
   "No ideas in {{location}} yet": "Ainda não há ideias em {{location}}",
   "See all of Lisbon area": "Ver toda a área de Lisboa",
+  "Profiles to complete": "Perfis por completar",
+  "Add an email or website": "Adiciona um email ou website",
+  "Add a description": "Adiciona uma descrição",
+  "Explain how to join": "Explica como participar",
+  "Add the city": "Adiciona a cidade",
+  "Add a logo": "Adiciona um logótipo",
+  "Your profile is complete": "O perfil está completo",
+  "Complete your profile": "Completa o perfil",
+  Important: "Importante",
+  "To do": "Por fazer",
+  "Profile completion": "Perfil completo",
+  "Next step": "Próximo passo",
+  "Optional, but it adds more relevance to the profile.":
+    "Opcional, mas dá mais relevância ao perfil.",
 } satisfies Record<keyof typeof en, string>;
 
 export default pt;

@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { Field, Select } from "~/components/ui/field";
+import { profileCompletionFieldIds } from "~/features/organizations/components/profile-completion-field-ids";
 import { cities } from "~/lib/organizations/cities";
 
 import { AddressAutocomplete } from "./address-autocomplete";
@@ -30,6 +31,7 @@ export function OrganizationLocationSection({
       <div className={styles.fields}>
         <Field label={t("City")}>
           <Select
+            id={profileCompletionFieldIds.location}
             name="city"
             value={selectedCity}
             onChange={(event) => onCityChange(event.target.value)}

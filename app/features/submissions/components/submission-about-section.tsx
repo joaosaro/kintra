@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import { Field, Select, TextArea, TextInput } from "~/components/ui/field";
 import { LogoDropzone } from "~/components/ui/image-dropzone";
+import { ImportantBadge } from "~/features/organizations/components/important-badge";
 import { organizationLegalForms } from "~/lib/organizations/types";
 
 import { CategoryCombobox } from "./category-combobox";
@@ -57,12 +58,22 @@ export function SubmissionAboutSection({
           ) : null}
         </div>
         <Field
-          label={t("Description")}
+          label={
+            <>
+              {t("Description")} <ImportantBadge />
+            </>
+          }
           error={errors.description ? t(errors.description as TKey) : undefined}
         >
           <TextArea name="description" rows={6} defaultValue={values.description} />
         </Field>
-        <Field label={t("Entrance criteria")} hint={t("Optional")}>
+        <Field
+          label={
+            <>
+              {t("Entrance criteria")} <ImportantBadge />
+            </>
+          }
+        >
           <TextArea name="entranceCriteria" rows={4} defaultValue={values.entranceCriteria ?? ""} />
         </Field>
         <Field

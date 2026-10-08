@@ -5,6 +5,7 @@ export const zIndex = {
   popover: 700,
   formDropdown: 700,
   fab: 600,
+  stickyBar: 600,
   header: 1000,
   // Sits on the hero/list seam, so it must clear the header when the hero is collapsed.
   expandHandle: 1010,

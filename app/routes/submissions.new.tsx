@@ -8,6 +8,14 @@ import { createSupabaseServerClient } from "~/lib/supabase.server";
 import type { Route } from "./+types/submissions.new";
 import type { SubmissionErrors } from "~/lib/submissions/validation";
 
+function describeError(error: unknown): string {
+  if (error instanceof Error) {
+    return `[dev] ${error.message}${error.cause ? ` (${describeError(error.cause)})` : ""}`;
+  }
+
+  return `[dev] ${JSON.stringify(error)}`;
+}
+
 export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
 
@@ -49,10 +57,17 @@ export async function action({ params, request }: Route.ActionArgs) {
       throw error;
     }
 
+    console.error("Unable to submit contribution.", error);
+
     return data(
       {
         errors: {
-          form: translate(locale, "We could not submit your contribution. Please try again."),
+          form: [
+            translate(locale, "We could not submit your contribution. Please try again."),
+            import.meta.env.DEV ? describeError(error) : "",
+          ]
+            .filter(Boolean)
+            .join(" "),
         },
         values: undefined,
       },
