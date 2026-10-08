@@ -272,6 +272,11 @@ const en = {
   "Local communities and initiatives near {{location}}.":
     "Local communities and initiatives near {{location}}.",
   "Featured activities": "Featured activities",
+  "Regular activities or upcoming events, with days and times when you have them.":
+    "Regular activities or upcoming events, with days and times when you have them.",
+  "e.g. Saturdays 10:00 – Neighbourhood cleanup\nWednesdays 18:30 – Community dinner":
+    "e.g. Saturdays 10:00 – Neighbourhood cleanup\nWednesdays 18:30 – Community dinner",
+  "No activities shared on Kintrae yet.": "No activities shared on Kintrae yet.",
   FAQ: "FAQ",
   FAQs: "FAQs",
   "FAQ - Kintrae": "FAQ - Kintrae",

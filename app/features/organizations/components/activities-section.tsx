@@ -15,7 +15,7 @@ export function ActivitiesSection({ text }: EditableProfileSectionProps) {
       {text ? (
         <p className={styles.textBlock}>{text}</p>
       ) : (
-        <p className={styles.body}>No activities shared on Kintrae yet.</p>
+        <p className={styles.body}>{t("No activities shared on Kintrae yet.")}</p>
       )}
     </section>
   );
