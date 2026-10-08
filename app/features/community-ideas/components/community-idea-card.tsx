@@ -54,8 +54,8 @@ export function CommunityIdeaCard({ idea }: Props) {
       <div className={styles.ideaSignals}>
         <strong>
           <Icon name="users" />
-          {t(idea.supporterCount === 1 ? "{{count}} supporter" : "{{count}} supporters", {
-            count: idea.supporterCount,
+          {t(idea.memberCount === 1 ? "{{count}} supporter" : "{{count}} supporters", {
+            count: idea.memberCount,
           })}
         </strong>
         <span>{t("By {{name}}", { name: idea.creatorDisplayName })}</span>

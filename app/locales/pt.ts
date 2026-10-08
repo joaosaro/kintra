@@ -19,8 +19,6 @@ const pt = {
     "Esta ligação é privada e visível apenas para ti.",
   "Keep a private note of how you connect with this organization.":
     "Guarda uma nota privada sobre a tua ligação a esta organização.",
-  "Your participation is private and visible only to you.":
-    "A tua participação é privada e visível apenas para ti.",
   "Record only a position the organization has stated publicly. Include the source, date, and link. Do not infer an alignment from its activities, members, or audience.":
     "Regista apenas uma posição que a organização tenha declarado publicamente. Inclui a fonte, data e ligação. Não deduzas um alinhamento a partir das suas atividades, membros ou público.",
   "Record only a position the organization has stated publicly. Include the source, source date, reviewer, public wording, next review date, and link. Do not infer an alignment from its activities, members, or audience.":
@@ -1105,7 +1103,19 @@ const pt = {
   Reply: "Responder",
   "Post reply": "Publicar resposta",
   "Joined members": "Membros inscritos",
-  "No visible members yet.": "Ainda não há membros visíveis.",
+  "Other people who joined can see you here.":
+    "As outras pessoas que se juntaram podem ver-te aqui.",
+  "You are hidden from other people who joined.":
+    "Não estás visível para as outras pessoas que se juntaram.",
+  "Hide me from other joiners": "Esconder-me das outras pessoas",
+  "Show me to other joiners": "Mostrar-me às outras pessoas",
+  "Show my name, photo, and intro to other people who joined, so we can connect. It is never shown publicly.":
+    "Mostrar o meu nome, fotografia e introdução às outras pessoas que se juntaram, para nos podermos ligar. Nunca é mostrado publicamente.",
+  "No one has joined yet.": "Ainda ninguém se juntou.",
+  "Sign in and join to see who is here.": "Inicia sessão e junta-te para veres quem está aqui.",
+  "Join to see who is here.": "Junta-te para veres quem está aqui.",
+  "{{count}} person joined privately.": "{{count}} pessoa juntou-se em privado.",
+  "{{count}} people joined privately.": "{{count}} pessoas juntaram-se em privado.",
   "My ideas": "As minhas ideias",
   "My ideas - Kintrae": "As minhas ideias - Kintrae",
   "Track ideas you started and ideas you joined.":

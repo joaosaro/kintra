@@ -159,7 +159,11 @@ export function parseCommunityIdeaJoinForm(formData: FormData): {
 
   return {
     errors,
-    values: { introNote, participationType, visibility: "private" },
+    values: {
+      introNote,
+      participationType,
+      visibility: formData.get("showToMembers") === "yes" ? "members" : "private",
+    },
   };
 }
 

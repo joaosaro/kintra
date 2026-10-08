@@ -16,8 +16,6 @@ const en = {
     "This connection is private and visible only to you.",
   "Keep a private note of how you connect with this organization.":
     "Keep a private note of how you connect with this organization.",
-  "Your participation is private and visible only to you.":
-    "Your participation is private and visible only to you.",
   "Record only a position the organization has stated publicly. Include the source, date, and link. Do not infer an alignment from its activities, members, or audience.":
     "Record only a position the organization has stated publicly. Include the source, date, and link. Do not infer an alignment from its activities, members, or audience.",
   "Record only a position the organization has stated publicly. Include the source, source date, reviewer, public wording, next review date, and link. Do not infer an alignment from its activities, members, or audience.":
@@ -1088,7 +1086,17 @@ const en = {
   Reply: "Reply",
   "Post reply": "Post reply",
   "Joined members": "Joined members",
-  "No visible members yet.": "No visible members yet.",
+  "Other people who joined can see you here.": "Other people who joined can see you here.",
+  "You are hidden from other people who joined.": "You are hidden from other people who joined.",
+  "Hide me from other joiners": "Hide me from other joiners",
+  "Show me to other joiners": "Show me to other joiners",
+  "Show my name, photo, and intro to other people who joined, so we can connect. It is never shown publicly.":
+    "Show my name, photo, and intro to other people who joined, so we can connect. It is never shown publicly.",
+  "No one has joined yet.": "No one has joined yet.",
+  "Sign in and join to see who is here.": "Sign in and join to see who is here.",
+  "Join to see who is here.": "Join to see who is here.",
+  "{{count}} person joined privately.": "{{count}} person joined privately.",
+  "{{count}} people joined privately.": "{{count}} people joined privately.",
   "My ideas": "My ideas",
   "My ideas - Kintrae": "My ideas - Kintrae",
   "Track ideas you started and ideas you joined.": "Track ideas you started and ideas you joined.",

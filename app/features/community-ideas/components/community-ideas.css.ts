@@ -501,3 +501,56 @@ export const dangerNotice = style({
   borderLeft: `3px solid ${vars.color.danger}`,
   background: vars.color.dangerSoft,
 });
+
+export const memberRow = style({
+  display: "grid",
+  gridTemplateColumns: "36px minmax(0, 1fr)",
+  gap: 10,
+  alignItems: "start",
+});
+
+export const memberAvatar = style({
+  display: "grid",
+  width: 36,
+  height: 36,
+  placeItems: "center",
+  borderRadius: vars.radius.round,
+  background: vars.color.accent,
+  color: "white",
+  fontSize: 12,
+  fontWeight: 800,
+  overflow: "hidden",
+});
+
+globalStyle(`${memberAvatar} img`, {
+  width: "100%",
+  height: "100%",
+  objectFit: "cover",
+});
+
+export const hiddenAvatars = style({
+  display: "flex",
+  paddingLeft: 8,
+  filter: "blur(4px)",
+  userSelect: "none",
+});
+
+globalStyle(`${hiddenAvatars} span`, {
+  width: 32,
+  height: 32,
+  marginLeft: -8,
+  border: `2px solid ${vars.color.paper}`,
+  borderRadius: vars.radius.round,
+  background: vars.color.accent,
+});
+
+globalStyle(`${hiddenAvatars} span:nth-child(2n)`, {
+  background: vars.color.ink,
+});
+
+export const hiddenMembers = style({
+  display: "flex",
+  flexWrap: "wrap",
+  gap: 10,
+  alignItems: "center",
+});
