@@ -67,12 +67,10 @@ export async function loadOrganizationEditState({
     return { kind: "forbidden" } as const;
   }
 
-  const [logo, photos] = state.curatorAccess
-    ? await Promise.all([
-        getSubmissionLogo(supabase, state.submission.logo, true),
-        getSubmissionPhotos(supabase, state.submission.id, true),
-      ])
-    : [null, []];
+  const [logo, photos] = await Promise.all([
+    getSubmissionLogo(supabase, state.submission.logo, true),
+    getSubmissionPhotos(supabase, state.submission.id, true),
+  ]);
 
   return {
     kind: "ok" as const,
@@ -143,7 +141,7 @@ export async function saveOrganizationEditState({
     return { kind: "not_found" } as const;
   }
 
-  const logoFile = state.curatorAccess ? getLogoFile(formData) : null;
+  const logoFile = getLogoFile(formData);
 
   if (logoFile) {
     const logoErrors = await uploadOrganizationLogo(
@@ -161,17 +159,14 @@ export async function saveOrganizationEditState({
     await removeOrganizationLogo(supabase, updated.id, updated.logo);
   }
 
-  const photoErrors = state.curatorAccess
-    ? await getSubmissionPhotos(supabase, updated.id).then((existingPhotos) =>
-        reconcileSubmissionPhotos(
-          supabase,
-          user.id,
-          updated.id,
-          orderedPhotos.data,
-          existingPhotos,
-        ),
-      )
-    : [];
+  const existingPhotos = await getSubmissionPhotos(supabase, updated.id);
+  const photoErrors = await reconcileSubmissionPhotos(
+    supabase,
+    user.id,
+    updated.id,
+    orderedPhotos.data,
+    existingPhotos,
+  );
 
   if (photoErrors.length > 0) {
     return { error: photoErrors[0], kind: "redirect_back" as const };
