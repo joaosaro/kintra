@@ -6,6 +6,8 @@ export const page = style({
   minHeight: "100svh",
   background: vars.color.paper,
 });
+/** Keeps the line breaks people typed in textareas. */
+export const multiline = style({ whiteSpace: "pre-line" });
 export const refinementSortControls = style({
   display: "flex",
   flexShrink: 0,

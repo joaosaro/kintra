@@ -33,7 +33,7 @@ export function IdeaInteractionPanel({
                   new Date(update.createdAt),
                 )}
               </small>
-              <p>{update.body}</p>
+              <p className={styles.multiline}>{update.body}</p>
             </article>
           ))
         )}
@@ -70,7 +70,7 @@ export function IdeaInteractionPanel({
                   new Date(reply.createdAt),
                 )}
               </small>
-              <p>{reply.body}</p>
+              <p className={styles.multiline}>{reply.body}</p>
             </article>
           ))
         )}

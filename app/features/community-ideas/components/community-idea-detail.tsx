@@ -10,7 +10,6 @@ import {
 } from "~/lib/community-ideas/validation";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
-import { getSupporterCount } from "../idea-stage";
 import * as styles from "./community-ideas.css";
 import { IdeaInteractionPanel } from "./idea-interaction-panel";
 import { JoinIdeaPanel } from "./join-idea-panel";
@@ -51,7 +50,7 @@ export function CommunityIdeaDetail({
           <div>
             <p className={styles.eyebrow}>{t("Community Ideas")}</p>
             <h1>{idea.title}</h1>
-            <p>{idea.summary}</p>
+            <p className={styles.multiline}>{idea.summary}</p>
           </div>
           <div className={styles.actions}>
             <ButtonLink to={localizedPath("/ideas")}>{t("Back to ideas")}</ButtonLink>
@@ -89,9 +88,9 @@ export function CommunityIdeaDetail({
                 </span>
                 <span>{t(getCommunityIdeaTypeLabel(idea.ideaType) as TKey)}</span>
                 <span>{location}</span>
-                <span>{t("{{count}} joined", { count: getSupporterCount(idea) })}</span>
+                <span>{t("{{count}} joined", { count: idea.supporterCount })}</span>
               </div>
-              <p>{idea.description}</p>
+              <p className={styles.multiline}>{idea.description}</p>
             </section>
 
             {idea.moderationDecision && (isOwner || privilegedAccess) ? (
@@ -158,7 +157,9 @@ export function CommunityIdeaDetail({
                       <p>
                         {t(getCommunityIdeaParticipationLabel(member.participationType) as TKey)}
                       </p>
-                      {member.introNote ? <p>{member.introNote}</p> : null}
+                      {member.introNote ? (
+                        <p className={styles.multiline}>{member.introNote}</p>
+                      ) : null}
                     </article>
                   ))}
                 </div>

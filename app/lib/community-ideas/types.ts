@@ -38,6 +38,8 @@ export type CommunityIdeaSummary = {
   status: CommunityIdeaStatus;
   participationNeeds: CommunityIdeaParticipationType[];
   memberCount: number;
+  /** Members plus the organizer, unless the idea belongs to the placeholder community owner. */
+  supporterCount: number;
   updateCount: number;
   createdAt: string;
   creatorDisplayName: string;
