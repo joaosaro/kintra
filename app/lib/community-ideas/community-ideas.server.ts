@@ -97,7 +97,12 @@ function getOrganizerVisibility(value: unknown): CommunityIdeaOrganizerVisibilit
   return value === "public" || value === "members" ? value : "members";
 }
 
+const placeholderOwnerId = "00000000-0000-0000-0000-000000000101";
+
 function mapIdeaSummary(row: DatabaseRow): CommunityIdeaSummary {
+  const memberCount = Number(row.member_count ?? 0);
+  const hasOrganizer = Boolean(row.created_by) && row.created_by !== placeholderOwnerId;
+
   return {
     category: getCategory(row.category),
     city: String(row.city ?? ""),
@@ -105,12 +110,13 @@ function mapIdeaSummary(row: DatabaseRow): CommunityIdeaSummary {
     creatorDisplayName: String(row.creator_display_name ?? "Kintrae Community"),
     ideaType: getIdeaType(row.idea_type),
     id: String(row.id),
-    memberCount: Number(row.member_count ?? 0),
+    memberCount,
     neighborhood: String(row.neighborhood ?? ""),
     participationNeeds: getParticipationNeeds(row.participation_needs),
     slug: String(row.slug),
     status: getStatus(row.status),
     summary: String(row.summary ?? ""),
+    supporterCount: memberCount + (hasOrganizer ? 1 : 0),
     title: String(row.title ?? ""),
     updateCount: Number(row.update_count ?? 0),
     updatedAt: String(row.updated_at),
