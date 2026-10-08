@@ -39,6 +39,7 @@ export function OrganizationProfile({
   const activitiesText = activityText(organization);
   const helpText = supportText(organization);
   const isInitiative = organization.organizationType === "initiative";
+  const closingImage = organization.heroImageUrls[1];
   const cityLabel = getCityLabel(organization.city, t);
   const areaLabel = isInitiative
     ? organization.neighborhood
@@ -103,6 +104,9 @@ export function OrganizationProfile({
               ) : null}
             </aside>
           </div>
+        ) : null}
+        {closingImage ? (
+          <img className={styles.closingImage} src={closingImage} alt={organization.name} />
         ) : null}
       </div>
     </main>
