@@ -25,40 +25,44 @@ test.afterAll(async () => {
   await owner?.dispose();
 });
 
-test("owner can upload and remove logo and photos", async ({ context, page }) => {
-  await context.addCookies(owner.cookies);
+test(
+  "owner can upload and remove logo and photos",
+  { tag: "@local-supabase" },
+  async ({ context, page }) => {
+    await context.addCookies(owner.cookies);
 
-  const editPath = `/en/organizations/${owner.slug}/edit`;
+    const editPath = `/en/organizations/${owner.slug}/edit`;
 
-  await page.goto(editPath);
-  await expect(page.getByRole("heading", { name: "Photos" })).toBeVisible();
+    // The dropzones only react once the page has hydrated. On a cold dev server Vite can fail to load
+    // the client entry, leaving the page static, so each attempt reloads before choosing the files.
+    await expect(async () => {
+      await page.goto(editPath);
+      await expect(page.getByRole("heading", { name: "Photos" })).toBeVisible();
+      await page
+        .getByLabel("Logo", { exact: true })
+        .setInputFiles({ ...image, name: "owner-logo.png" });
+      await page
+        .getByLabel("Photos", { exact: true })
+        .setInputFiles({ ...image, name: "owner-photo.png" });
+      await expect(page.getByText("1 of 2 photos selected")).toBeVisible({ timeout: 2_000 });
+    }).toPass({ timeout: 30_000 });
+    await page.getByRole("button", { name: "Save changes" }).click();
 
-  // The dropzones only react once the page has hydrated, so retry until the UI registers the files.
-  await expect(async () => {
+    await expect(page).toHaveURL(new RegExp(`/en/organizations/${owner.slug}$`));
+
+    await page.goto(editPath);
+    await expect(page.getByRole("img", { name: /logo$/ })).toBeVisible();
+    await expect(page.getByText("1 of 2 photos selected")).toBeVisible();
+
+    await page.getByRole("button", { name: "Remove logo" }).click();
     await page
-      .getByLabel("Logo", { exact: true })
-      .setInputFiles({ ...image, name: "owner-logo.png" });
-    await page
-      .getByLabel("Photos", { exact: true })
-      .setInputFiles({ ...image, name: "owner-photo.png" });
-    await expect(page.getByText("1 of 2 photos selected")).toBeVisible({ timeout: 1_000 });
-  }).toPass({ timeout: 15_000 });
-  await page.getByRole("button", { name: "Save changes" }).click();
+      .getByRole("button", { name: /^Remove / })
+      .last()
+      .click();
+    await page.getByRole("button", { name: "Save changes" }).click();
+    await expect(page).toHaveURL(new RegExp(`/en/organizations/${owner.slug}$`));
 
-  await expect(page).toHaveURL(new RegExp(`/en/organizations/${owner.slug}$`));
-
-  await page.goto(editPath);
-  await expect(page.getByRole("img", { name: /logo$/ })).toBeVisible();
-  await expect(page.getByText("1 of 2 photos selected")).toBeVisible();
-
-  await page.getByRole("button", { name: "Remove logo" }).click();
-  await page
-    .getByRole("button", { name: /^Remove / })
-    .last()
-    .click();
-  await page.getByRole("button", { name: "Save changes" }).click();
-  await expect(page).toHaveURL(new RegExp(`/en/organizations/${owner.slug}$`));
-
-  await page.goto(editPath);
-  await expect(page.getByText("0 of 2 photos selected")).toBeVisible();
-});
+    await page.goto(editPath);
+    await expect(page.getByText("0 of 2 photos selected")).toBeVisible();
+  },
+);
