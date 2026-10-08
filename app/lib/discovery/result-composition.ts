@@ -123,11 +123,29 @@ function getSpaceUmbrellaScore(organization: OrganizationSummary, normalizedQuer
 function sortSpaces(a: OrganizationSummary, b: OrganizationSummary) {
   const sortDelta = (a.umbrella?.sortOrder ?? 0) - (b.umbrella?.sortOrder ?? 0);
 
-  return sortDelta || (b.listingScore ?? 0) - (a.listingScore ?? 0) || a.name.localeCompare(b.name);
+  return (
+    sortDelta ||
+    (b.listingScore ?? 0) - (a.listingScore ?? 0) ||
+    (b.connectionCount ?? 0) - (a.connectionCount ?? 0) ||
+    a.name.localeCompare(b.name)
+  );
+}
+
+/** People connected to a result; an umbrella group adds up its listed spaces. */
+export function getResultConnectionCount(item: DiscoveryResultItem) {
+  if (item.type === "umbrella_group") {
+    return item.organizations.reduce(
+      (total, organization) => total + (organization.connectionCount ?? 0),
+      0,
+    );
+  }
+
+  return item.organization.connectionCount ?? 0;
 }
 
 // Browse priority from the public view: verified owner, how to join, recent
-// update, then profile completeness. A group ranks by its best member.
+// update, connections (capped), then profile completeness. A group ranks by its
+// best member.
 function getListingScore(item: DiscoveryResultItem) {
   if (item.type === "umbrella_group") {
     return Math.max(0, ...item.organizations.map((organization) => organization.listingScore ?? 0));
@@ -170,10 +188,14 @@ type SearchRanks = ReadonlyMap<string, number>;
 // boost that stays below a name match (70+), so matches found only in a
 // description rank after name, acronym, and place matches.
 const maxSearchRankBoost = 60;
-// Kintrae listings are already the website, so they rank lower in the default
-// (no query) listing. Any search ranks them by relevance as usual.
+// Kintrae listings are already the website, so they rank last in the default
+// (no query) listing; the penalty exceeds the highest listing score. Any search
+// ranks them by relevance, but they still stay out of the top results (see
+// `keepSiteListingsOutOfTop`).
 const siteName = "kintrae";
-const siteNamePenalty = 100;
+const siteNamePenalty = 1000;
+const siteListingProtectedSlots = 3;
+const siteListingExactMatchMinLength = 3;
 
 function getSearchRankBoost(ids: string[], searchRanks: SearchRanks | undefined) {
   if (!searchRanks) {
@@ -185,15 +207,74 @@ function getSearchRankBoost(ids: string[], searchRanks: SearchRanks | undefined)
   return Math.min(maxSearchRankBoost, Math.round(bestRank * 10));
 }
 
-function getSiteNamePenalty(item: DiscoveryResultItem) {
-  const organizations = item.type === "umbrella_group" ? item.organizations : [item.organization];
-  const matchesSiteName = organizations.some((organization) =>
+function getItemOrganizations(item: DiscoveryResultItem) {
+  return item.type === "umbrella_group" ? item.organizations : [item.organization];
+}
+
+function isSiteListing(item: DiscoveryResultItem) {
+  return getItemOrganizations(item).some((organization) =>
     [organization.name, organization.acronym].some((value) =>
       normalizedDiscoveryText(value ?? "").includes(siteName),
     ),
   );
+}
 
-  return matchesSiteName ? siteNamePenalty : 0;
+function getSiteNamePenalty(item: DiscoveryResultItem) {
+  return isSiteListing(item) ? siteNamePenalty : 0;
+}
+
+// A search of at least three characters that is exactly the site name, or a
+// Kintrae listing's full name or acronym, may show that listing at the top.
+function isExactSiteListingMatch(item: DiscoveryResultItem, normalizedQuery: string) {
+  if (normalizedQuery.length < siteListingExactMatchMinLength) {
+    return false;
+  }
+
+  return (
+    normalizedQuery === siteName ||
+    getItemOrganizations(item).some((organization) =>
+      [organization.name, organization.acronym].some(
+        (value) => normalizedDiscoveryText(value ?? "") === normalizedQuery,
+      ),
+    )
+  );
+}
+
+/**
+ * Moves Kintrae listings below the first three community results, keeping
+ * their relative order. With fewer communities they follow the last one; an
+ * exact search for them leaves them where relevance put them.
+ */
+function keepSiteListingsOutOfTop(results: DiscoveryResultItem[], normalizedQuery: string) {
+  const ordered: DiscoveryResultItem[] = [];
+  let held: DiscoveryResultItem[] = [];
+  let communitiesPlaced = 0;
+
+  for (const item of results) {
+    const isSite = isSiteListing(item);
+
+    if (
+      isSite &&
+      communitiesPlaced < siteListingProtectedSlots &&
+      !isExactSiteListingMatch(item, normalizedQuery)
+    ) {
+      held.push(item);
+      continue;
+    }
+
+    ordered.push(item);
+
+    if (!isSite) {
+      communitiesPlaced += 1;
+
+      if (communitiesPlaced === siteListingProtectedSlots) {
+        ordered.push(...held);
+        held = [];
+      }
+    }
+  }
+
+  return [...ordered, ...held];
 }
 
 function getResultScore(
@@ -357,6 +438,7 @@ export function composeDiscoveryResults({
         bucket: getRankBucket(item, intent),
         score: getResultScore(item, normalizedQuery, searchRanks),
         listing: getListingScore(item) - (normalizedQuery ? 0 : getSiteNamePenalty(item)),
+        connections: getResultConnectionCount(item),
       },
     ]),
   );
@@ -383,6 +465,13 @@ export function composeDiscoveryResults({
       return listingDelta;
     }
 
+    // The listing score caps connections, so more people still breaks ties.
+    const connectionDelta = keyB.connections - keyA.connections;
+
+    if (connectionDelta !== 0) {
+      return connectionDelta;
+    }
+
     if (a.type === "umbrella_group" && b.type === "umbrella_group") {
       return b.matchingCount - a.matchingCount || getItemName(a).localeCompare(getItemName(b));
     }
@@ -390,7 +479,7 @@ export function composeDiscoveryResults({
     return getItemName(a).localeCompare(getItemName(b));
   });
 
-  return { intent, results };
+  return { intent, results: keepSiteListingsOutOfTop(results, normalizedQuery) };
 }
 
 export function getInitialDiscoveryFocus(results: DiscoveryResultItem[]): DiscoveryMapFocus {

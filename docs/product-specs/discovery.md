@@ -94,16 +94,33 @@ Without a search, community results are ordered by a listing score computed in
 `public_directory_entries` (`listing_score`). Each tier outweighs all lower
 tiers combined:
 
-1. Verified owner (16).
-2. "How to join" filled in: support options or quote (8).
-3. Updated in the last 30 days (4).
-4. Description, public location, and contact details (1 each).
+1. Verified owner (256).
+2. "How to join" filled in: support options or quote (128).
+3. Updated in the last 30 days (64).
+4. People connected: 4 per connection, counting up to 8 people (up to 32).
+5. Description, public location, and contact details (1 each).
 
-Ties fall back to the name. An umbrella group ranks by its best member. With a
+Ties fall back to the number of people connected (uncapped), then the name. An
+umbrella group ranks by its best member.
+
+Kintrae's own listings never take one of the first three places: they move
+below the third community result, or after the last one when there are fewer.
+The exception is a search of at least three characters that is exactly
+"Kintrae" or a Kintrae listing's full name or acronym. Without a search they
+rank last. With a
 search, relevance decides the order and the listing score only breaks ties, so
 a complete profile never outranks a better match. The score is cached with the
 versioned discovery index, so the recency points refresh on the next directory
-change.
+change. Adding, changing, or removing a connection is a directory change.
+
+### Connection Counts
+
+Each community and initiative in the result list shows a people icon with the
+number of people connected to it, for every visitor. An umbrella row shows the
+total of its listed local spaces. Nothing is shown when nobody is connected.
+The number is the same total as the profile's "People connected here" panel:
+every member affiliation plus the approved owner. Only the aggregate is public;
+who is connected stays behind sign-in (see `member-affiliations.md`).
 
 ### Responsive And State Behavior
 
