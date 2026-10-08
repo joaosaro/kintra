@@ -15,3 +15,5 @@
 /.superpowers/
 .vercel
 .env*.local
+/test-results-owner/
+/playwright-report-owner/

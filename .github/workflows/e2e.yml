@@ -1,25 +1,31 @@
-name: E2E (optional)
+name: E2E
 
 on:
   pull_request:
     paths:
       - "app/**"
       - "public/**"
+      - "scripts/e2e*.sh"
       - "supabase/**"
       - "tests/e2e/**"
       - "playwright.config.ts"
       - "package.json"
       - "package-lock.json"
-      - ".github/workflows/e2e-optional.yml"
+      - ".github/workflows/e2e.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: e2e-optional-${{ github.event.pull_request.number || github.ref }}
+  group: e2e-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+# One job, two passes:
+# - Public suite against the hosted project in repo secrets. Advisory: it reads live data that can
+#   change under it, so a failure is reported but does not block merging.
+# - Owner media test against a throwaway local Supabase stack. Blocking: it creates its own data
+#   and checks real permissions.
 jobs:
   e2e:
     runs-on: ubuntu-latest
@@ -39,7 +45,7 @@ jobs:
           node-version: 24
           cache: npm
 
-      - name: Detect E2E secrets
+      - name: Detect hosted E2E secrets
         id: secrets
         shell: bash
         run: |
@@ -50,27 +56,41 @@ jobs:
           fi
 
       - name: Install dependencies
-        if: steps.secrets.outputs.available == 'true'
         run: npm ci
 
       - name: Install Playwright browser
-        if: steps.secrets.outputs.available == 'true'
         run: npx playwright install --with-deps chromium
 
-      - name: Run E2E tests
-        id: e2e
+      - name: Run public E2E (advisory)
+        id: public
         if: steps.secrets.outputs.available == 'true'
         continue-on-error: true
-        run: npm run e2e
+        run: npx playwright test --grep-invert @local-supabase
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Start local Supabase
+        run: supabase start -x edge-runtime,imgproxy,pooler,studio
+
+      - name: Run owner media E2E
+        id: owner
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report-owner
+        run: scripts/e2e-local-supabase.sh --output test-results-owner
 
       - name: Upload Playwright artifacts
-        if: always() && steps.secrets.outputs.available == 'true'
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: playwright-artifacts
           path: |
             playwright-report
+            playwright-report-owner
             test-results
+            test-results-owner
           if-no-files-found: ignore
           retention-days: 7
 
@@ -82,11 +102,17 @@ jobs:
             echo "## E2E workflow"
             echo
             if [[ "${{ steps.secrets.outputs.available }}" != "true" ]]; then
-              echo "Skipped: required Supabase secrets are not configured for this run."
-            elif [[ "${{ steps.e2e.outcome }}" == "success" ]]; then
-              echo "Passed: Playwright E2E suite completed successfully."
+              echo "- Public suite: skipped, hosted Supabase secrets are not configured for this run."
+            elif [[ "${{ steps.public.outcome }}" == "success" ]]; then
+              echo "- Public suite: passed."
             else
-              echo "Advisory failure: Playwright E2E suite failed, but this workflow does not block merging."
-              echo "Inspect the uploaded \`playwright-artifacts\` artifact for traces, screenshots, and the HTML report."
+              echo "- Public suite: failed (advisory, does not block merging)."
             fi
+            if [[ "${{ steps.owner.outcome }}" == "success" ]]; then
+              echo "- Owner media test (local Supabase): passed."
+            else
+              echo "- Owner media test (local Supabase): ${{ steps.owner.outcome || 'not run' }}."
+            fi
+            echo
+            echo "Inspect the \`playwright-artifacts\` artifact for traces, screenshots, and HTML reports."
           } >> "$GITHUB_STEP_SUMMARY"
