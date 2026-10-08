@@ -1,6 +1,8 @@
 import { AboutPage } from "~/features/about/components/about-page";
 import { requireUser } from "~/lib/auth/require-user.server";
+import { toAuthUser } from "~/lib/auth/user";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
+import { getSupportFeedback, sendSupportEmail } from "~/lib/support/support.server";
 import { listPublicTeamMemberConnections } from "~/lib/team/current-team.server";
 import {
   createTeamJoinRequest,
@@ -10,12 +12,14 @@ import {
 
 import type { Route } from "./+types/about";
 
-type AboutTab = "what-is-it" | "join" | "faqs" | "manifesto";
+type AboutTab = "what-is-it" | "join" | "faqs" | "manifesto" | "support";
 
 const currentTeamMemberId = "fa857b2c-6e83-4388-96c7-b50f524ec169";
 
 function parseAboutTab(value: string | null): AboutTab {
-  return value === "join" || value === "faqs" || value === "manifesto" ? value : "what-is-it";
+  return value === "join" || value === "faqs" || value === "manifesto" || value === "support"
+    ? value
+    : "what-is-it";
 }
 
 export function meta({ loaderData }: Route.MetaArgs) {
@@ -36,7 +40,10 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const tab = searchParams.get("tab");
 
   return {
-    feedback: getTeamJoinFeedback(locale, searchParams),
+    feedback:
+      tab === "support"
+        ? getSupportFeedback(locale, searchParams)
+        : getTeamJoinFeedback(locale, searchParams),
     locale,
     tab: parseAboutTab(tab),
     teamConnections: await listPublicTeamMemberConnections(currentTeamMemberId),
@@ -49,6 +56,13 @@ export async function action({ params, request }: Route.ActionArgs) {
 
   if (formData.get("intent") === "email-contact") {
     return sendTeamJoinContactEmail({ formData, locale });
+  }
+
+  if (formData.get("intent") === "support-contact") {
+    const supportReturnPath = `${localizePath(locale, "/about")}?tab=support`;
+    const { headers, user } = await requireUser(request, supportReturnPath);
+
+    return sendSupportEmail({ formData, headers, locale, sender: toAuthUser(user) });
   }
 
   const returnPath = `${localizePath(locale, "/about")}?tab=join`;

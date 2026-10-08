@@ -786,6 +786,23 @@ const pt = {
   "Frequently Asked Questions": "Perguntas Frequentes",
   "How Kintrae decides what belongs on the map.": "Como a Kintrae decide o que pertence ao mapa.",
   Manifesto: "Manifesto",
+  Support: "Apoio",
+  "How can we help?": "Como podemos ajudar?",
+  "Found a bug, have an idea, or spotted something wrong on a listing? Tell us and we will get back to you.":
+    "Encontraste um erro, tens uma ideia ou viste algo errado numa ficha? Conta-nos e respondemos-te.",
+  "We will reply to {{email}}.": "Vamos responder para {{email}}.",
+  "Describe what happened or what you would like to see.":
+    "Descreve o que aconteceu ou o que gostarias de ver.",
+  "Sign in to contact support": "Inicia sessão para contactar o apoio",
+  "Support messages can only be sent by signed-in users.":
+    "Só utilizadores com sessão iniciada podem enviar mensagens de apoio.",
+  "Choose a category and write a message of at least 10 characters.":
+    "Escolhe uma categoria e escreve uma mensagem com pelo menos 10 caracteres.",
+  "Support category: Bug": "Erro",
+  "Support category: Suggestion": "Sugestão",
+  "Support category: Listing issue": "Problema com uma ficha",
+  "Support category: Account": "Conta",
+  "Support category: Other": "Outro",
   "About sections": "Secções sobre",
   "Open FAQ": "Abrir FAQ",
   "Official alignment": "Alinhamento oficial",

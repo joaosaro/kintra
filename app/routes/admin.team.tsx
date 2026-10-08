@@ -3,10 +3,7 @@ import { data, redirect } from "react-router";
 import { AdminTeamPage } from "~/features/admin/components/admin-team-page";
 import { requireAdmin } from "~/lib/auth/require-admin.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
-import {
-  listTeamJoinRequests,
-  updateTeamJoinRequestStatus,
-} from "~/lib/team/team-join.server";
+import { listTeamJoinRequests, updateTeamJoinRequestStatus } from "~/lib/team/team-join.server";
 
 import type { Route } from "./+types/admin.team";
 import type { SupportedLocale } from "~/lib/i18n";

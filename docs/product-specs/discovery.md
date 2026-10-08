@@ -72,7 +72,7 @@ The landing and Ideas directory now share one consistent hierarchy:
 3. Communities: desktop presents results and the map together; mobile presents
    **List / Map** as a one-tap view change. Ideas is a card list only (no map),
    scoped by the chosen place.
-5. Real records begin directly below the controls. Contribution is a compact,
+4. Real records begin directly below the controls. Contribution is a compact,
    contextual action beside the results heading.
 
 Only one contribution context is shown in discovery: **Add community** for

@@ -129,7 +129,9 @@ export function AdminUsersDirectoryTab({
                       <span className={styles.roleBadge}>{t(roleTranslationKey(user.role))}</span>
                     </td>
                     <td className={styles.tableCell}>
-                      <span className={styles.secondaryText}>{formatDate(locale, user.createdAt)}</span>
+                      <span className={styles.secondaryText}>
+                        {formatDate(locale, user.createdAt)}
+                      </span>
                     </td>
                     <td className={styles.tableCell}>
                       <span className={styles.secondaryText}>

@@ -19,14 +19,21 @@ const relationshipLabels = {
 } as const satisfies Record<TeamConnectionRelationship, string>;
 
 const visibleConnectionLimit = 3;
-const relationshipOrder: TeamConnectionRelationship[] = ["owner", "member", "supporter", "interested"];
+const relationshipOrder: TeamConnectionRelationship[] = [
+  "owner",
+  "member",
+  "supporter",
+  "interested",
+];
 
 export function CurrentTeamSection({ connections }: CurrentTeamSectionProps) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   const connectionGroups = relationshipOrder
     .map((relationship) => ({
-      connections: connections.filter((connection) => connection.relationships.includes(relationship)),
+      connections: connections.filter((connection) =>
+        connection.relationships.includes(relationship),
+      ),
       relationship,
     }))
     .filter((group) => group.connections.length > 0);
@@ -89,7 +96,11 @@ export function CurrentTeamSection({ connections }: CurrentTeamSectionProps) {
                       </ul>
                       {hiddenConnections.length > 0 ? (
                         <details className={styles.teamConnectionsPopover}>
-                          <summary aria-label={t("Show {{count}} more", { count: hiddenConnections.length })}>
+                          <summary
+                            aria-label={t("Show {{count}} more", {
+                              count: hiddenConnections.length,
+                            })}
+                          >
                             +{hiddenConnections.length}
                           </summary>
                           <div>

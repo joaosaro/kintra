@@ -8,30 +8,30 @@ This is an independent repository-based compliance assessment, not a formal lega
 
 ## Executive decision
 
-| **Decision area** | **Assessment** | **Recommended position** |
-| --- | --- | --- |
-| Overall | Material gaps | Do not launch sensitive member or public-posting features unchanged |
-| Public directory | Conditionally viable | Patch the public data boundary first; publish legal and privacy information |
-| Member affiliations | High risk | Default to private and use explicit, granular disclosure controls |
-| Community ideas | Hosting and moderation duties | Add notice-and-action, reasons, terms, age safeguards and incident playbooks |
-| Governance | Not evidenced | Complete ROPA, retention schedule, vendor review and DPIA before broad launch |
+| **Decision area**   | **Assessment**                | **Recommended position**                                                      |
+| ------------------- | ----------------------------- | ----------------------------------------------------------------------------- |
+| Overall             | Material gaps                 | Do not launch sensitive member or public-posting features unchanged           |
+| Public directory    | Conditionally viable          | Patch the public data boundary first; publish legal and privacy information   |
+| Member affiliations | High risk                     | Default to private and use explicit, granular disclosure controls             |
+| Community ideas     | Hosting and moderation duties | Add notice-and-action, reasons, terms, age safeguards and incident playbooks  |
+| Governance          | Not evidenced                 | Complete ROPA, retention schedule, vendor review and DPIA before broad launch |
 
 ## Priority findings
 
-| **Priority** | **Gap** | **Why it matters** | **Target** |
-| --- | --- | --- | --- |
-| P0 | Raw public database exposure | May bypass location masking and expose internal metadata | Immediate |
-| P0 | Sensitive affiliations disclosed by default | May reveal Article 9 beliefs or associations without valid explicit choice | Before use |
-| P1 | No privacy notice or controller identity | Core GDPR and Portuguese online-service transparency is not evidenced | Before launch |
-| P1 | No usable DSA notice-and-action path | Immediate public ideas make hosting rules likely relevant | Before public ideas |
-| P1 | No minors policy or age path | Public identity and local participation can create heightened child risk | Before public ideas |
-| P1 | DPIA and ROPA not evidenced | Sensitive affiliations and linked identity/location data require accountable assessment | Before use |
-| P2 | Retention and rights workflow absent | Deletion, objection, restriction and access cannot rely on ad hoc admin action | 30 days |
-| P2 | Processor and transfer diligence absent | Supabase, Google, Resend and map/geocoding vendors receive data or requests | 30 days |
-| P2 | Upload and editorial rights terms absent | Photos, names and classifications create IP, image and reputation risk | 30 days |
-| P2 | Security governance not evidenced | RLS alone does not satisfy risk-based security or breach response | 30–60 days |
-| P3 | Storage and outreach rules undocumented | Preference storage and outreach require proportionate disclosure and controls | 60 days |
-| P3 | Accessibility scope should be recorded | Likely good practice rather than a present EAA duty for this free directory | Roadmap |
+| **Priority** | **Gap**                                     | **Why it matters**                                                                      | **Target**          |
+| ------------ | ------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------- |
+| P0           | Raw public database exposure                | May bypass location masking and expose internal metadata                                | Immediate           |
+| P0           | Sensitive affiliations disclosed by default | May reveal Article 9 beliefs or associations without valid explicit choice              | Before use          |
+| P1           | No privacy notice or controller identity    | Core GDPR and Portuguese online-service transparency is not evidenced                   | Before launch       |
+| P1           | No usable DSA notice-and-action path        | Immediate public ideas make hosting rules likely relevant                               | Before public ideas |
+| P1           | No minors policy or age path                | Public identity and local participation can create heightened child risk                | Before public ideas |
+| P1           | DPIA and ROPA not evidenced                 | Sensitive affiliations and linked identity/location data require accountable assessment | Before use          |
+| P2           | Retention and rights workflow absent        | Deletion, objection, restriction and access cannot rely on ad hoc admin action          | 30 days             |
+| P2           | Processor and transfer diligence absent     | Supabase, Google, Resend and map/geocoding vendors receive data or requests             | 30 days             |
+| P2           | Upload and editorial rights terms absent    | Photos, names and classifications create IP, image and reputation risk                  | 30 days             |
+| P2           | Security governance not evidenced           | RLS alone does not satisfy risk-based security or breach response                       | 30–60 days          |
+| P3           | Storage and outreach rules undocumented     | Preference storage and outreach require proportionate disclosure and controls           | 60 days             |
+| P3           | Accessibility scope should be recorded      | Likely good practice rather than a present EAA duty for this free directory             | Roadmap             |
 
 ## Scope and method
 
@@ -75,7 +75,7 @@ These measures materially lower risk. They also show that the P0 findings are bo
 
 ### 1 Public data boundary can bypass location privacy
 
-Assessment  Critical if the deployed database matches the migrations. The application fetches raw latitude, longitude and address values and then masks them server-side. The database policies, however, permit anonymous selection of every approved space and initiative row, grant anonymous SELECT on the base tables, and expose a security-invoker union view containing raw coordinates, addresses, owner and submitter UUIDs, contact fields, source URLs, supporting notes and media metadata. A caller using the public Supabase endpoint and publishable key may therefore query fields the route code never returns.
+Assessment Critical if the deployed database matches the migrations. The application fetches raw latitude, longitude and address values and then masks them server-side. The database policies, however, permit anonymous selection of every approved space and initiative row, grant anonymous SELECT on the base tables, and expose a security-invoker union view containing raw coordinates, addresses, owner and submitter UUIDs, contact fields, source URLs, supporting notes and media metadata. A caller using the public Supabase endpoint and publishable key may therefore query fields the route code never returns.
 
 **Repository evidence:** `supabase/migrations/20260802220000_decouple_space_initiative_membership.sql:651–678, 772–830`; the broad directory view includes sensitive/internal columns at 782–828. `app/lib/organizations/organizations.ts:16–34, 244–250` fetches raw coordinates before app-side projection.
 
@@ -95,7 +95,7 @@ Required remediation:
 
 ### 2 Affiliation visibility is not privacy by default
 
-Assessment  High. An affiliation can disclose that an identified person is a member, supporter or interested participant in a civic, political, religious, migrant, health or support organization. Depending on the organization and context, that can directly reveal or strongly infer special-category data under GDPR Article 9. The schema defaults new affiliations to organization_page, allows every authenticated user to read those rows, and allows a verified organization owner to read even private affiliations.
+Assessment High. An affiliation can disclose that an identified person is a member, supporter or interested participant in a civic, political, religious, migrant, health or support organization. Depending on the organization and context, that can directly reveal or strongly infer special-category data under GDPR Article 9. The schema defaults new affiliations to organization_page, allows every authenticated user to read those rows, and allows a verified organization owner to read even private affiliations.
 
 **Repository evidence:** `supabase/migrations/20260823120000_member_affiliations.sql:1–24, 50–79, 89–118, 141–165`. `docs/product-specs/member-affiliations.md:35–43, 93–96` endorses broad defaults and access, while lines 151–152 separately say organizations should not see private lists without a future consent design.
 
@@ -115,7 +115,7 @@ Required remediation:
 
 ### 3 Transparency and legal identity are missing from the product surface
 
-Assessment  High. The route registry contains About and FAQ pages but no privacy, terms, legal notice, data-rights or content-reporting route. Collection surfaces for Google sign-in, organization contact data, claims, public ideas, affiliations, team contacts and media do not provide layered just-in-time information. The administrator also receives registration and submission emails through Resend.
+Assessment High. The route registry contains About and FAQ pages but no privacy, terms, legal notice, data-rights or content-reporting route. Collection surfaces for Google sign-in, organization contact data, claims, public ideas, affiliations, team contacts and media do not provide layered just-in-time information. The administrator also receives registration and submission emails through Resend.
 
 **Repository evidence:** `app/routes.ts:3–74`; `app/routes/auth.callback.ts`; `app/lib/notifications/admin-notifications.server.ts`; submission, idea, affiliation, claim and team-contact components.
 
@@ -125,7 +125,7 @@ Publish Portuguese and English privacy information and identify the real control
 
 ### 4 Community ideas likely trigger hosting and DSA duties
 
-Assessment  High but classification-dependent. Current migrations allow a signed-in member to publish a new idea immediately, and approved/open ideas, updates and replies are disseminated to the public. That is a strong factual match for a hosting service and potentially an online platform under the DSA. The repository has a reports table but no visible notice-and-action form, public point of contact, content terms, decision-reason workflow or reporter follow-up.
+Assessment High but classification-dependent. Current migrations allow a signed-in member to publish a new idea immediately, and approved/open ideas, updates and replies are disseminated to the public. That is a strong factual match for a hosting service and potentially an online platform under the DSA. The repository has a reports table but no visible notice-and-action form, public point of contact, content terms, decision-reason workflow or reporter follow-up.
 
 **Repository evidence:** `supabase/migrations/20260906152449_allow_open_user_community_ideas.sql:1–30` changes the default to open. `supabase/migrations/20260824090000_create_community_ideas.sql:73–82, 406–421` creates report storage, but no report route or component was found.
 
@@ -145,7 +145,7 @@ Required remediation:
 
 ### 5 Children and vulnerable people need a defined path
 
-Assessment  High for public ideas and affiliations. The service can expose a person’s name, neighborhood, community interests and participation intention, yet the repository shows no age rule, age assurance, youth-specific explanation, guardian path or high-risk safety escalation. Google authentication is not proof that the person is an adult.
+Assessment High for public ideas and affiliations. The service can expose a person’s name, neighborhood, community interests and participation intention, yet the repository shows no age rule, age assurance, youth-specific explanation, guardian path or high-risk safety escalation. Google authentication is not proof that the person is an adult.
 
 Portugal sets 13 as the minimum age at which a child may personally consent to processing for a directly offered information-society service; below 13, the legal representative must consent, preferably through secure authentication. This rule matters only where consent is the Article 6 basis, but child fairness, transparency, privacy by default and risk assessment apply regardless of the chosen lawful basis.<sup>[2]</sup><sup>[1]</sup>
 
@@ -159,13 +159,13 @@ A blanket collection of government IDs would itself be excessive unless a concre
 
 ### 6 Accountability records and DPIA are not evidenced
 
-Assessment  High. A records-of-processing inventory, data map, lawful-basis assessment, legitimate-interests assessment, retention schedule and DPIA were not found. CNPD states that Article 30 records normally apply even below 250 workers. Its mandatory DPIA list includes processing that relates Article 9 or highly personal data, indirect collection where Article 14 information is impracticable, and certain combinations involving location or new uses of technology. Kintrae links identity, affiliations, participation, organization sensitivity and location, so a documented DPIA screening is mandatory and a full DPIA is strongly indicated before enabling affiliations at scale.<sup>[3]</sup><sup>[4]</sup>
+Assessment High. A records-of-processing inventory, data map, lawful-basis assessment, legitimate-interests assessment, retention schedule and DPIA were not found. CNPD states that Article 30 records normally apply even below 250 workers. Its mandatory DPIA list includes processing that relates Article 9 or highly personal data, indirect collection where Article 14 information is impracticable, and certain combinations involving location or new uses of technology. Kintrae links identity, affiliations, participation, organization sensitivity and location, so a documented DPIA screening is mandatory and a full DPIA is strongly indicated before enabling affiliations at scale.<sup>[3]</sup><sup>[4]</sup>
 
 The DPIA should test necessity, audience design, small-count reidentification, hostile organizations or users, stalking/doxxing, religious or political inference, hidden-location compromise, minors, moderator access, third-party requests, abuse of claims, data-source accuracy and the impact of a breach. Residual high risk after mitigation requires prior consultation with the CNPD.<sup>[4]</sup>
 
 ### 7 Data rights and retention rely on administrators
 
-Assessment  Medium to high. A member can remove some affiliations and leave ideas, and an administrator can delete an auth user. The profile says account information is read-only and exposes no request channel or self-service account deletion/export. There is no documented workflow for access, correction, erasure, restriction, portability, objection, identity verification, third-party data in a request, deadlines or refusal reasons.
+Assessment Medium to high. A member can remove some affiliations and leave ideas, and an administrator can delete an auth user. The profile says account information is read-only and exposes no request channel or self-service account deletion/export. There is no documented workflow for access, correction, erasure, restriction, portability, objection, identity verification, third-party data in a request, deadlines or refusal reasons.
 
 **Repository evidence:** `app/features/profile/components/user-profile.tsx:24–55`; `docs/product-specs/admin.md:1–29`; `app/lib/admin/admin.server.ts:173` uses administrative deletion.
 
@@ -173,7 +173,7 @@ Self-service UI is not legally mandatory, but an effective contact and auditable
 
 ### 8 Vendors, direct browser requests and transfers need diligence
 
-Assessment  Medium to high. Supabase hosts authentication, database and storage; Google supplies OAuth and remote fonts; Resend receives registration, submitter, idea and claim details by email; OpenFreeMap/Cloudflare receives map requests; Photon receives typed address searches; and Nominatim receives location boundary queries. Contractual roles, processor agreements, subprocessor lists, regions, international-transfer safeguards and retention are not documented in the repository.
+Assessment Medium to high. Supabase hosts authentication, database and storage; Google supplies OAuth and remote fonts; Resend receives registration, submitter, idea and claim details by email; OpenFreeMap/Cloudflare receives map requests; Photon receives typed address searches; and Nominatim receives location boundary queries. Contractual roles, processor agreements, subprocessor lists, regions, international-transfer safeguards and retention are not documented in the repository.
 
 **Repository evidence:** `app/root.tsx:11–23` loads Google Fonts; `app/features/organizations/hooks/use-address-autocomplete.ts:75–80` sends typed addresses to Photon from the browser; `app/features/discovery/hooks/use-initiative-boundary.ts:27–65` calls the public Nominatim endpoint; `app/lib/notifications/admin-notifications.server.ts` sends personal data through Resend.
 
@@ -189,7 +189,7 @@ Required remediation:
 
 ### 9 Media and editorial publication need rights controls
 
-Assessment  Medium. Contributors can upload logos and photographs and curators can publish them, but the form contains no representation that the contributor owns or may license the material, no license to Kintrae, no consent confirmation for identifiable people, no child-image rule, and no copyright or image-right complaint channel. MIME and size checks rely on browser-supplied metadata; EXIF stripping and content scanning are not evidenced.
+Assessment Medium. Contributors can upload logos and photographs and curators can publish them, but the form contains no representation that the contributor owns or may license the material, no license to Kintrae, no consent confirmation for identifiable people, no child-image rule, and no copyright or image-right complaint channel. MIME and size checks rely on browser-supplied metadata; EXIF stripping and content scanning are not evidenced.
 
 Portuguese copyright law reserves reproduction and public communication to the author unless a license or exception applies. Portuguese Civil Code Article 79 generally requires consent to expose or reproduce a person’s portrait, subject to limited public-interest and public-place exceptions and an overriding protection against harm to honor or reputation.<sup>[11]</sup><sup>[12]</sup>
 
@@ -197,7 +197,7 @@ Add upload warranties and a non-exclusive publication license, attribution handl
 
 ### 10 Editorial classifications create accuracy and reputation risk
 
-Assessment  Medium. Curators may label an organization with an “unofficial political tendency” or religious affiliation. Legal entities do not themselves enjoy GDPR rights, but informal groups, sole operators and named representatives can be identifiable natural persons. Inaccurate or weakly sourced labels may also create personality, reputation or discrimination disputes even where GDPR does not apply.
+Assessment Medium. Curators may label an organization with an “unofficial political tendency” or religious affiliation. Legal entities do not themselves enjoy GDPR rights, but informal groups, sole operators and named representatives can be identifiable natural persons. Inaccurate or weakly sourced labels may also create personality, reputation or discrimination disputes even where GDPR does not apply.
 
 **Repository evidence:** `docs/product-specs/taxonomy-and-safety.md:78–132`; `app/lib/organizations/organizations.ts` includes political and religious status in public summaries and profiles.
 
@@ -205,7 +205,7 @@ Require two-source or primary-source evidence for sensitive labels, record sourc
 
 ### 11 Cookies and local storage are limited but undocumented
 
-Assessment  Low to medium at present. The repository contains Supabase auth cookies, a one-year language cookie, and localStorage for discovery filters and onboarding dismissal. No analytics or advertising tracker was found. Strictly necessary session storage and a preference explicitly requested by the user can fall within the Portuguese exception, so a large consent banner is not automatically required.
+Assessment Low to medium at present. The repository contains Supabase auth cookies, a one-year language cookie, and localStorage for discovery filters and onboarding dismissal. No analytics or advertising tracker was found. Strictly necessary session storage and a preference explicitly requested by the user can fall within the Portuguese exception, so a large consent banner is not automatically required.
 
 **Repository evidence:** `app/lib/i18n.ts:19–26`; `app/features/discovery/components/discovery-filtering.ts`; `app/features/discovery/hooks/use-discovery-onboarding.ts`.
 
@@ -213,7 +213,7 @@ Publish a concise storage notice listing name, purpose, duration, provider and n
 
 ### 12 Outreach email requires recipient classification
 
-Assessment  Medium if the CSV is used for promotional outreach. The repository includes organization contact research. Portuguese Law 41/2004 requires prior express consent for unsolicited direct marketing to natural persons or users. Messages to corporate subscribers may generally be sent until opt-out, but identity, a valid stop-contact method and suppression-list handling remain necessary. A general organization address is not always proof the subscriber is a legal person; a named or personal address should be treated as a natural-person contact.<sup>[13]</sup>
+Assessment Medium if the CSV is used for promotional outreach. The repository includes organization contact research. Portuguese Law 41/2004 requires prior express consent for unsolicited direct marketing to natural persons or users. Messages to corporate subscribers may generally be sent until opt-out, but identity, a valid stop-contact method and suppression-list handling remain necessary. A general organization address is not always proof the subscriber is a legal person; a named or personal address should be treated as a natural-person contact.<sup>[13]</sup>
 
 **Repository evidence:** `docs/outreach/associations-outreach.csv` contains contact sources, status, planned follow-up and notes.
 
@@ -221,30 +221,30 @@ Define whether the outreach is marketing, civic research or a service message; r
 
 ### 13 Security measures are promising but incomplete
 
-Assessment  Medium after the P0 issue. The repository has RLS, signed URLs, safe redirects and anti-cache responses, but no application-wide content security policy or other security headers, no visible rate limiting for anonymous submissions or most public forms, no server-side file signature validation/re-encoding, and no evidenced incident response, access review, backup restore test, vulnerability process or logging standard. These omissions are not each a legal violation; Article 32 requires a proportionate control set based on actual risk.<sup>[1]</sup><sup>[16]</sup>
+Assessment Medium after the P0 issue. The repository has RLS, signed URLs, safe redirects and anti-cache responses, but no application-wide content security policy or other security headers, no visible rate limiting for anonymous submissions or most public forms, no server-side file signature validation/re-encoding, and no evidenced incident response, access review, backup restore test, vulnerability process or logging standard. These omissions are not each a legal violation; Article 32 requires a proportionate control set based on actual risk.<sup>[1]</sup><sup>[16]</sup>
 
 Add abuse controls that do not over-collect data, centralized security headers, privileged-access logging, periodic RLS/API tests, secret and key rotation procedures, restore exercises, dependency patching, media re-encoding, and a 72-hour breach decision playbook. Avoid logging raw form bodies, access tokens, exact hidden coordinates or special-category affiliations.
 
 ### 14 Accessibility is currently a conditional legal issue
 
-Assessment  Low/conditional. Decree-Law 82/2022 implements the European Accessibility Act for listed products and services, including e-commerce services. Kintrae, as reviewed, is a free civic directory without online transactions, so the Act does not clearly apply merely because the service has a website. If Kintrae later sells memberships, tickets, donations as a consumer transaction, or another covered service, the scope must be revisited.<sup>[17]</sup>
+Assessment Low/conditional. Decree-Law 82/2022 implements the European Accessibility Act for listed products and services, including e-commerce services. Kintrae, as reviewed, is a free civic directory without online transactions, so the Act does not clearly apply merely because the service has a website. If Kintrae later sells memberships, tickets, donations as a consumer transaction, or another covered service, the scope must be revisited.<sup>[17]</sup>
 
 Accessibility remains strongly advisable for equal access and product quality. The project already includes semantic labels and accessibility tooling. Continue toward WCAG 2.2 AA, keyboard and screen-reader map alternatives, visible focus, reduced motion, accessible moderation forms and a public feedback channel.
 
 ## Data processing register starter
 
-| **Activity** | **Data** | **Likely Article 6 basis** | **Article 9 issue** | **Main control** |
-| --- | --- | --- | --- | --- |
-| Account and login | ID, name, email, avatar, locale, session | Contract or requested service | Usually none | Notice, minimization, deletion |
-| Saved entries | User and organization link | Contract/requested feature | May infer interests | Private-only RLS |
-| Affiliations | Identity, relationship, organization, visibility | Service plus separate basis for disclosure | Often possible | Private default; explicit consent |
-| Community ideas | Identity, text, area, participation | Contract/legitimate interests; consent only where appropriate | Possible beliefs/health | Moderation, age, visibility |
-| Submissions | Contact, source, note, location, media | Legitimate interests or requested service | Possible in free text | Review; retention; restricted reads |
-| Ownership claims | Identity, role, org email, verification | Legitimate interests | Possible in notes | Restricted access; retention |
-| Team contact | Name, email, interests, message | Steps at request / legitimate interests | Possible in free text | Notice; short retention |
-| Admin notifications | Registration and workflow details | Legitimate interests | Can include sensitive context | Minimize email; DPA |
-| Maps and geocoding | IP, referer, address/search queries | Legitimate interests / requested feature | Context dependent | Proxy/minimize; vendor notice |
-| Moderation and security | Reports, decisions, audit/log data | Legal obligation and legitimate interests | Possible | Need-to-know; documented retention |
+| **Activity**            | **Data**                                         | **Likely Article 6 basis**                                    | **Article 9 issue**           | **Main control**                    |
+| ----------------------- | ------------------------------------------------ | ------------------------------------------------------------- | ----------------------------- | ----------------------------------- |
+| Account and login       | ID, name, email, avatar, locale, session         | Contract or requested service                                 | Usually none                  | Notice, minimization, deletion      |
+| Saved entries           | User and organization link                       | Contract/requested feature                                    | May infer interests           | Private-only RLS                    |
+| Affiliations            | Identity, relationship, organization, visibility | Service plus separate basis for disclosure                    | Often possible                | Private default; explicit consent   |
+| Community ideas         | Identity, text, area, participation              | Contract/legitimate interests; consent only where appropriate | Possible beliefs/health       | Moderation, age, visibility         |
+| Submissions             | Contact, source, note, location, media           | Legitimate interests or requested service                     | Possible in free text         | Review; retention; restricted reads |
+| Ownership claims        | Identity, role, org email, verification          | Legitimate interests                                          | Possible in notes             | Restricted access; retention        |
+| Team contact            | Name, email, interests, message                  | Steps at request / legitimate interests                       | Possible in free text         | Notice; short retention             |
+| Admin notifications     | Registration and workflow details                | Legitimate interests                                          | Can include sensitive context | Minimize email; DPA                 |
+| Maps and geocoding      | IP, referer, address/search queries              | Legitimate interests / requested feature                      | Context dependent             | Proxy/minimize; vendor notice       |
+| Moderation and security | Reports, decisions, audit/log data               | Legal obligation and legitimate interests                     | Possible                      | Need-to-know; documented retention  |
 
 The final ROPA must name the controller, purposes, recipients, transfers, data-subject categories, retention, security measures and any joint-controller allocation. “Consent” should not be used as a catch-all basis; it should be reserved for genuinely optional processing and explicit Article 9 disclosure where it can be freely withdrawn.
 
@@ -284,15 +284,15 @@ The final ROPA must name the controller, purposes, recipients, transfers, data-s
 
 ## Launch gate
 
-| **Gate** | **Pass condition** | **Owner evidence** |
-| --- | --- | --- |
-| Public API | Anonymous key cannot return any hidden/internal field | Automated negative tests and migration review |
-| Affiliations | Private default; explicit audience consent; no owner access to private rows | DPIA, UX capture, RLS tests |
-| Transparency | PT/EN privacy, terms, identity, storage and form notices live | Approved versioned pages |
-| Moderation | Notice-and-action and reasoned decision workflow works end to end | Test notices and moderator SOP |
-| Children | Minimum age or youth-inclusive safeguards implemented | Policy, UX and escalation test |
-| Governance | ROPA, retention, vendor register, DPIA and incident plan approved | Signed internal records |
-| Media | Rights warranty, license, image consent and metadata stripping active | Form text and processing test |
+| **Gate**     | **Pass condition**                                                          | **Owner evidence**                            |
+| ------------ | --------------------------------------------------------------------------- | --------------------------------------------- |
+| Public API   | Anonymous key cannot return any hidden/internal field                       | Automated negative tests and migration review |
+| Affiliations | Private default; explicit audience consent; no owner access to private rows | DPIA, UX capture, RLS tests                   |
+| Transparency | PT/EN privacy, terms, identity, storage and form notices live               | Approved versioned pages                      |
+| Moderation   | Notice-and-action and reasoned decision workflow works end to end           | Test notices and moderator SOP                |
+| Children     | Minimum age or youth-inclusive safeguards implemented                       | Policy, UX and escalation test                |
+| Governance   | ROPA, retention, vendor register, DPIA and incident plan approved           | Signed internal records                       |
+| Media        | Rights warranty, license, image consent and metadata stripping active       | Form text and processing test                 |
 
 ## Final opinion
 

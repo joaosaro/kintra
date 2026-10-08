@@ -175,9 +175,22 @@ function Swatches({ p }: { p: Palette }) {
       {items.map(([label, hex]) => (
         <div key={label} style={{ display: "grid", gap: 4, justifyItems: "center" }}>
           <span
-            style={{ width: 34, height: 34, borderRadius: 8, background: hex, border: `1px solid ${p.line}` }}
+            style={{
+              width: 34,
+              height: 34,
+              borderRadius: 8,
+              background: hex,
+              border: `1px solid ${p.line}`,
+            }}
           />
-          <code style={{ fontFamily: "ui-monospace, monospace", fontSize: 9, color: p.ink, opacity: 0.55 }}>
+          <code
+            style={{
+              fontFamily: "ui-monospace, monospace",
+              fontSize: 9,
+              color: p.ink,
+              opacity: 0.55,
+            }}
+          >
             {label}
           </code>
         </div>
@@ -296,7 +309,15 @@ function PaletteCard({ p }: { p: Palette }) {
     >
       <div style={{ padding: "18px 20px 0" }}>
         <h3 style={{ margin: 0, fontSize: 16, fontWeight: 750, color: p.ink }}>{p.name}</h3>
-        <p style={{ margin: "6px 0 0", fontSize: 12.5, lineHeight: 1.45, color: p.ink, opacity: 0.68 }}>
+        <p
+          style={{
+            margin: "6px 0 0",
+            fontSize: 12.5,
+            lineHeight: 1.45,
+            color: p.ink,
+            opacity: 0.68,
+          }}
+        >
           {p.note}
         </p>
       </div>
@@ -329,13 +350,31 @@ export const Gallery: Story = {
   render: () => (
     <div style={{ padding: 36, fontFamily: UI, background: "#E7E5DF", minHeight: "100vh" }}>
       <div style={{ maxWidth: 820, marginBottom: 28 }}>
-        <h1 style={{ margin: 0, fontSize: 25, fontWeight: 800, color: "#1b1b1b", letterSpacing: "-0.02em" }}>
+        <h1
+          style={{
+            margin: 0,
+            fontSize: 25,
+            fontWeight: 800,
+            color: "#1b1b1b",
+            letterSpacing: "-0.02em",
+          }}
+        >
           kintrae — colour explorations (round 2)
         </h1>
-        <p style={{ margin: "10px 0 0", fontSize: 14.5, lineHeight: 1.55, color: "#1b1b1b", opacity: 0.72 }}>
+        <p
+          style={{
+            margin: "10px 0 0",
+            fontSize: 14.5,
+            lineHeight: 1.55,
+            color: "#1b1b1b",
+            opacity: 0.72,
+          }}
+        >
           No orange this time. A neutral, Hinge-style <strong>Mono</strong> option, plus four
-          genuinely different hues — <strong>Forest</strong> (green), <strong>Cobalt</strong> (blue),
-          <strong> Plum</strong> (violet) and <strong>Berry</strong> (pink). Judge them by the mini UI.
+          genuinely different hues — <strong>Forest</strong> (green), <strong>Cobalt</strong>{" "}
+          (blue),
+          <strong> Plum</strong> (violet) and <strong>Berry</strong> (pink). Judge them by the mini
+          UI.
           <strong> Storybook only — the app is untouched.</strong>
         </p>
       </div>

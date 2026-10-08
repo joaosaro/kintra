@@ -201,7 +201,9 @@ function Card({ org }: { org: OrganizationSummary }) {
       <div style={{ minWidth: 0, flex: 1 }}>
         <div style={{ fontSize: 15.5, fontWeight: 700, color: c.ink }}>{org.name}</div>
         <div style={{ fontSize: 12.5, color: c.muted, marginTop: 2 }}>{typeLabel(org)}</div>
-        <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 12, flexWrap: "wrap" }}>
+        <div
+          style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 12, flexWrap: "wrap" }}
+        >
           <Tag soft>{org.categories[0] ?? "Comunidade"}</Tag>
           <Tag>Aberto a novos membros</Tag>
         </div>
@@ -282,7 +284,13 @@ function SearchBar() {
         boxShadow: `0 10px 30px ${c.line}`,
       }}
     >
-      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style={{ flex: "0 0 auto" }}>
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        style={{ flex: "0 0 auto" }}
+      >
         <circle cx="11" cy="11" r="7" fill="none" stroke={c.muted} strokeWidth="2" />
         <line x1="16.5" y1="16.5" x2="21" y2="21" stroke={c.muted} strokeWidth="2" />
       </svg>
@@ -311,7 +319,14 @@ function SearchBar() {
 function LandingConcept({ palette }: { palette: Palette }) {
   return (
     <PaletteContext.Provider value={palette}>
-      <div style={{ fontFamily: UI, background: palette.paper, color: palette.ink, minHeight: "100vh" }}>
+      <div
+        style={{
+          fontFamily: UI,
+          background: palette.paper,
+          color: palette.ink,
+          minHeight: "100vh",
+        }}
+      >
         {/* header */}
         <header
           style={{
@@ -329,7 +344,15 @@ function LandingConcept({ palette }: { palette: Palette }) {
           }}
         >
           <Wordmark size={25} />
-          <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 13.5, color: palette.muted }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 20,
+              fontSize: 13.5,
+              color: palette.muted,
+            }}
+          >
             <span>Descobrir</span>
             <span>Sobre</span>
             <span
@@ -360,13 +383,29 @@ function LandingConcept({ palette }: { palette: Palette }) {
           >
             Comunidades e iniciativas perto de si
           </h1>
-          <p style={{ fontSize: 15.5, color: palette.muted, margin: "10px auto 0", maxWidth: 620, lineHeight: 1.5 }}>
+          <p
+            style={{
+              fontSize: 15.5,
+              color: palette.muted,
+              margin: "10px auto 0",
+              maxWidth: 620,
+              lineHeight: 1.5,
+            }}
+          >
             Associações, cooperativas, coletivos e espaços comunitários — revistos e no mapa.
           </p>
           <div style={{ marginTop: 26 }}>
             <SearchBar />
           </div>
-          <div style={{ display: "flex", justifyContent: "center", gap: 10, marginTop: 20, flexWrap: "wrap" }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              gap: 10,
+              marginTop: 20,
+              flexWrap: "wrap",
+            }}
+          >
             {categories.map((cat) => (
               <Pill key={cat}>{cat}</Pill>
             ))}
@@ -383,10 +422,26 @@ function LandingConcept({ palette }: { palette: Palette }) {
               marginBottom: 18,
             }}
           >
-            <h2 style={{ margin: 0, fontFamily: BRAND, fontWeight: 700, fontSize: 18, color: palette.ink }}>
+            <h2
+              style={{
+                margin: 0,
+                fontFamily: BRAND,
+                fontWeight: 700,
+                fontSize: 18,
+                color: palette.ink,
+              }}
+            >
               128 comunidades em Lisboa
             </h2>
-            <div style={{ display: "flex", gap: 4, background: palette.soft, padding: 4, borderRadius: 999 }}>
+            <div
+              style={{
+                display: "flex",
+                gap: 4,
+                background: palette.soft,
+                padding: 4,
+                borderRadius: 999,
+              }}
+            >
               {["Lista", "Mapa", "Ambos"].map((v) => (
                 <span
                   key={v}
@@ -435,11 +490,15 @@ export default meta;
 type Story = StoryObj;
 
 export const CurrentPalette: Story = {
-  parameters: { backgrounds: { default: "paper", values: [{ name: "paper", value: coral.paper }] } },
+  parameters: {
+    backgrounds: { default: "paper", values: [{ name: "paper", value: coral.paper }] },
+  },
   render: () => <LandingConcept palette={coral} />,
 };
 
 export const SoberCobalt: Story = {
-  parameters: { backgrounds: { default: "paper", values: [{ name: "paper", value: cobalt.paper }] } },
+  parameters: {
+    backgrounds: { default: "paper", values: [{ name: "paper", value: cobalt.paper }] },
+  },
   render: () => <LandingConcept palette={cobalt} />,
 };

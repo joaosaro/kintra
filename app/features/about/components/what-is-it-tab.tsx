@@ -23,7 +23,11 @@ export function WhatIsItTab() {
             "Kintrae gathers reviewed public records for associations, collectives, cooperatives, initiatives, and community spaces so people can discover where to participate.",
           )}
         </p>
-        <ButtonLink trailingIcon={<Icon name="arrow-right" />} to={localizedPath("/")} variant="primary">
+        <ButtonLink
+          trailingIcon={<Icon name="arrow-right" />}
+          to={localizedPath("/")}
+          variant="primary"
+        >
           {t("Open the metropolitan map")}
         </ButtonLink>
       </div>

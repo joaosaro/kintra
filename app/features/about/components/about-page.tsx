@@ -10,13 +10,14 @@ import { FaqsTab } from "./faqs-tab";
 import { JoinTeamBanner } from "./join-team-banner";
 import { JoinTeamTab } from "./join-team-tab";
 import { ManifestoTab } from "./manifesto-tab";
+import { SupportTab } from "./support-tab";
 import { WhatIsItTab } from "./what-is-it-tab";
 
 import type { TeamConnection } from "~/lib/team/current-team.server";
 
 type AboutPageProps = {
   feedback: { tone: "error" | "success"; message: string } | null;
-  tab: "what-is-it" | "join" | "faqs" | "manifesto";
+  tab: "what-is-it" | "join" | "faqs" | "manifesto" | "support";
   teamConnections: TeamConnection[];
 };
 
@@ -46,6 +47,7 @@ export function AboutPage({ feedback, tab, teamConnections }: AboutPageProps) {
             { id: "join", label: t("Join the team"), content: <JoinTeamTab /> },
             { id: "faqs", label: t("FAQs"), content: <FaqsTab /> },
             { id: "manifesto", label: t("Manifesto"), content: <ManifestoTab /> },
+            { id: "support", label: t("Support"), content: <SupportTab /> },
           ]}
         />
         <CurrentTeamSection connections={teamConnections} />

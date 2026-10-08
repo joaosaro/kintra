@@ -464,7 +464,7 @@ globalStyle(`${messageField} span`, {
   textTransform: "uppercase",
 });
 
-globalStyle(`${messageField} input, ${messageField} textarea`, {
+globalStyle(`${messageField} input, ${messageField} textarea, ${messageField} select`, {
   width: "100%",
   padding: 12,
   border: `1px solid ${vars.color.lineStrong}`,

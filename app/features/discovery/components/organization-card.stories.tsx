@@ -17,7 +17,12 @@ const baseSelection: DiscoverySelection = {
 };
 
 function toItem(org: OrganizationSummary) {
-  return { type: "space" as const, organization: org, umbrellaContext: null, rankReason: "filter_match" as const };
+  return {
+    type: "space" as const,
+    organization: org,
+    umbrellaContext: null,
+    rankReason: "filter_match" as const,
+  };
 }
 
 function CardStory({
@@ -96,7 +101,15 @@ export const List: Story = {
         {
           path: "/:locale?",
           element: (
-            <div style={{ width: 460, maxWidth: "92vw", display: "flex", flexDirection: "column", gap: 12 }}>
+            <div
+              style={{
+                width: 460,
+                maxWidth: "92vw",
+                display: "flex",
+                flexDirection: "column",
+                gap: 12,
+              }}
+            >
               {mockOrganizations.map((org) => (
                 <OrganizationCard
                   key={org.id}

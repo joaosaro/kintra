@@ -36,7 +36,8 @@ export function AdminRoleAuditTab({ auditEntries, locale }: AdminRoleAuditTabPro
                 <strong>{entry.changedByDisplayName}</strong> {t("changed")}{" "}
                 <strong>{entry.targetDisplayName}</strong> {t("from")}{" "}
                 <span className={styles.code}>{t(roleTranslationKey(entry.previousRole))}</span>{" "}
-                {t("to")} <span className={styles.code}>{t(roleTranslationKey(entry.newRole))}</span>
+                {t("to")}{" "}
+                <span className={styles.code}>{t(roleTranslationKey(entry.newRole))}</span>
               </p>
               <p className={styles.auditMeta}>
                 {entry.targetEmail}

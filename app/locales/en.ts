@@ -774,6 +774,23 @@ const en = {
   "Frequently Asked Questions": "Frequently Asked Questions",
   "How Kintrae decides what belongs on the map.": "How Kintrae decides what belongs on the map.",
   Manifesto: "Manifesto",
+  Support: "Support",
+  "How can we help?": "How can we help?",
+  "Found a bug, have an idea, or spotted something wrong on a listing? Tell us and we will get back to you.":
+    "Found a bug, have an idea, or spotted something wrong on a listing? Tell us and we will get back to you.",
+  "We will reply to {{email}}.": "We will reply to {{email}}.",
+  "Describe what happened or what you would like to see.":
+    "Describe what happened or what you would like to see.",
+  "Sign in to contact support": "Sign in to contact support",
+  "Support messages can only be sent by signed-in users.":
+    "Support messages can only be sent by signed-in users.",
+  "Choose a category and write a message of at least 10 characters.":
+    "Choose a category and write a message of at least 10 characters.",
+  "Support category: Bug": "Bug",
+  "Support category: Suggestion": "Suggestion",
+  "Support category: Listing issue": "Problem with a listing",
+  "Support category: Account": "Account",
+  "Support category: Other": "Other",
   "About sections": "About sections",
   "Open FAQ": "Open FAQ",
   "Official alignment": "Official alignment",

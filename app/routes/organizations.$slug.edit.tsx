@@ -76,10 +76,7 @@ export async function action({ params, request }: Route.ActionArgs) {
     }
 
     if (result.kind === "validation_error") {
-      return data(
-        { errors: result.errors, values: result.values },
-        { headers, status: 400 },
-      );
+      return data({ errors: result.errors, values: result.values }, { headers, status: 400 });
     }
 
     if (result.kind === "redirect_back") {

@@ -163,7 +163,13 @@ export async function saveOrganizationEditState({
 
   const photoErrors = state.curatorAccess
     ? await getSubmissionPhotos(supabase, updated.id).then((existingPhotos) =>
-        reconcileSubmissionPhotos(supabase, user.id, updated.id, orderedPhotos.data, existingPhotos),
+        reconcileSubmissionPhotos(
+          supabase,
+          user.id,
+          updated.id,
+          orderedPhotos.data,
+          existingPhotos,
+        ),
       )
     : [];
 

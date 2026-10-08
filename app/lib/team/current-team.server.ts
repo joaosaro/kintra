@@ -13,7 +13,12 @@ export type TeamConnection = {
   slug: string;
 };
 
-const relationshipOrder: TeamConnectionRelationship[] = ["owner", "member", "supporter", "interested"];
+const relationshipOrder: TeamConnectionRelationship[] = [
+  "owner",
+  "member",
+  "supporter",
+  "interested",
+];
 
 function addConnectionRelationship(
   connections: Map<string, TeamConnection>,

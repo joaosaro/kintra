@@ -34,7 +34,11 @@ export function SubmissionLocationSection({
       </div>
       <div className={styles.fields}>
         <Field label={t("City")}>
-          <Select name="city" value={selectedCity} onChange={(event) => onCityChange(event.target.value)}>
+          <Select
+            name="city"
+            value={selectedCity}
+            onChange={(event) => onCityChange(event.target.value)}
+          >
             <option value="">{t("Not specified")}</option>
             {cities.map((city) => (
               <option key={city.key} value={city.key}>

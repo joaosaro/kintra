@@ -11,11 +11,7 @@ import * as styles from "./organization-profile.css";
 
 import type { AboutSectionProps } from "./organization-profile.types";
 
-export function AboutSection({
-  areaLabel,
-  isInitiative,
-  organization,
-}: AboutSectionProps) {
+export function AboutSection({ areaLabel, isInitiative, organization }: AboutSectionProps) {
   const { t } = useTranslation();
 
   return (
@@ -55,11 +51,7 @@ export function AboutSection({
             </Info>
           ) : null}
           <Info icon="world" title={t("Website")}>
-            <a
-              href={organization.websiteUrl}
-            >
-              {organization.websiteUrl.replace("https://", "")}
-            </a>
+            <a href={organization.websiteUrl}>{organization.websiteUrl.replace("https://", "")}</a>
           </Info>
           <Info icon="mail" title={t("Email")}>
             {organization.email}

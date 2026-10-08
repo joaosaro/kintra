@@ -39,7 +39,9 @@ export function OrganizationIdentitySection({
           <Field label={t("Organization name")} error={errors.name} required>
             <TextInput type="text" name="name" defaultValue={submission.name} required />
           </Field>
-          {canManageMedia ? <LogoDropzone existingLogo={logo} organizationName={submission.name} /> : null}
+          {canManageMedia ? (
+            <LogoDropzone existingLogo={logo} organizationName={submission.name} />
+          ) : null}
         </div>
         <Field label={t("Description")} error={errors.description}>
           <TextArea name="description" rows={5} defaultValue={submission.description} />
@@ -53,7 +55,10 @@ export function OrganizationIdentitySection({
         </Field>
         <div className={styles.columns}>
           <Field label={t("Legal form")} hint={t("Optional")} error={errors.organizationLegalForm}>
-            <Select name="organizationLegalForm" defaultValue={submission.organizationLegalForm ?? ""}>
+            <Select
+              name="organizationLegalForm"
+              defaultValue={submission.organizationLegalForm ?? ""}
+            >
               <option value="">{t("Select legal form")}</option>
               {organizationLegalForms.map((legalForm) => (
                 <option key={legalForm} value={legalForm}>
@@ -64,7 +69,11 @@ export function OrganizationIdentitySection({
           </Field>
           <Field label={t("Entity type")} error={errors.organizationType} required>
             {canEditEntityType ? (
-              <Select name="organizationType" defaultValue={submission.organizationType ?? ""} required>
+              <Select
+                name="organizationType"
+                defaultValue={submission.organizationType ?? ""}
+                required
+              >
                 {organizationTypes.map((organizationType) => (
                   <option key={organizationType} value={organizationType}>
                     {t(organizationTypeLabels[organizationType])}
@@ -73,11 +82,17 @@ export function OrganizationIdentitySection({
               </Select>
             ) : (
               <>
-                <input type="hidden" name="organizationType" value={submission.organizationType ?? ""} />
+                <input
+                  type="hidden"
+                  name="organizationType"
+                  value={submission.organizationType ?? ""}
+                />
                 <TextInput
                   readOnly
                   value={
-                    submission.organizationType ? t(organizationTypeLabels[submission.organizationType]) : ""
+                    submission.organizationType
+                      ? t(organizationTypeLabels[submission.organizationType])
+                      : ""
                   }
                 />
               </>
