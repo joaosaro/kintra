@@ -19,6 +19,7 @@ function readForm(form: HTMLFormElement): ProfileCompletionInput {
     contactEmail: readText(data, "contactEmail"),
     description: readText(data, "description"),
     entranceCriteria: readText(data, "entranceCriteria"),
+    howToJoin: readText(data, "howToJoin"),
     websiteUrl: readText(data, "websiteUrl"),
   };
 }

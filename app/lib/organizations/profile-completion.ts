@@ -1,6 +1,7 @@
 export type ProfileCompletionItemId =
   | "description"
   | "entranceCriteria"
+  | "howToJoin"
   | "logo"
   | "contact"
   | "location"
@@ -14,6 +15,7 @@ export type ProfileCompletionInput = {
   description?: string | null;
   entranceCriteria?: string | null;
   hasLogo?: boolean;
+  howToJoin?: string | null;
   photoCount?: number;
   websiteUrl?: string | null;
 };
@@ -33,12 +35,13 @@ export type ProfileCompletion = {
 };
 
 const itemDefinitions: Array<{ id: ProfileCompletionItemId; key: boolean; weight: number }> = [
-  { id: "description", key: true, weight: 30 },
-  { id: "entranceCriteria", key: true, weight: 30 },
+  { id: "howToJoin", key: true, weight: 30 },
+  { id: "description", key: true, weight: 25 },
+  { id: "entranceCriteria", key: true, weight: 15 },
   { id: "logo", key: false, weight: 10 },
   { id: "contact", key: false, weight: 10 },
-  { id: "location", key: false, weight: 10 },
-  { id: "photos", key: false, weight: 10 },
+  { id: "location", key: false, weight: 5 },
+  { id: "photos", key: false, weight: 5 },
 ];
 
 /** Photos needed to count the gallery as filled in. */
@@ -53,6 +56,7 @@ export function getProfileCompletion(input: ProfileCompletionInput): ProfileComp
     contact: hasText(input.contactEmail) || hasText(input.websiteUrl),
     description: hasText(input.description),
     entranceCriteria: hasText(input.entranceCriteria),
+    howToJoin: hasText(input.howToJoin),
     location: hasText(input.city),
     logo: input.hasLogo === true,
     photos: (input.photoCount ?? 0) >= minPhotos,

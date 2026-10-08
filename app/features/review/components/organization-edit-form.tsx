@@ -60,6 +60,7 @@ export function OrganizationEditForm({
       contactEmail: submission.contactEmail,
       description: submission.description,
       entranceCriteria: submission.entranceCriteria,
+      howToJoin: submission.howToJoin,
       websiteUrl: submission.websiteUrl,
     },
     { canAddLogo: canManageMedia, hasLogo: Boolean(logo), photoCount: photos.length },

@@ -1174,6 +1174,15 @@ const pt = {
   "Add the city": "Adiciona a cidade",
   "Add a logo": "Adiciona um logótipo",
   "Add two photos": "Adiciona duas fotografias",
+  "e.g. Join our Saturday cleanups, volunteer at the kitchen, or write to us to propose an activity.":
+    "ex.: Participa nas nossas limpezas de sábado, faz voluntariado na cozinha ou escreve-nos para propor uma atividade.",
+  "e.g. Ages 18+, annual fee of 20 €, monthly dues of 5 €, residents of the neighbourhood.":
+    "ex.: Maiores de 18 anos, quota anual de 20 €, mensalidade de 5 €, residentes no bairro.",
+  "Describe the ways people can take part or collaborate, and how to get in touch.":
+    "Descreve as formas de participar ou colaborar e como entrar em contacto.",
+  "Objective rules to join, like age, membership fee and dues, or other requirements.":
+    "Regras objetivas para aderir, como idade, quota e mensalidades ou outros requisitos.",
+  "Add the entrance criteria": "Adiciona os critérios de entrada",
   "Your profile is complete": "O perfil está completo",
   "Complete your profile": "Completa o perfil",
   Important: "Importante",

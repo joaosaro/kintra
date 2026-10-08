@@ -35,12 +35,14 @@ type RawSubmissionForm = Record<
     | "organizationLegalForm"
     | "organizationType"
     | "entranceCriteria"
+    | "howToJoin"
     | "sourceUrl"
     | "supportingNote"
   >,
   string
 > & {
   entranceCriteria: string;
+  howToJoin: string;
   categories: string[];
   latitude: string;
   locationVisibility: string;
@@ -113,6 +115,7 @@ export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormV
     contactEmail: raw.contactEmail.trim(),
     description: raw.description.trim(),
     entranceCriteria: nullableText(raw.entranceCriteria),
+    howToJoin: nullableText(raw.howToJoin),
     latitude: nullableNumber(raw.latitude),
     locationVisibility,
     longitude: nullableNumber(raw.longitude),
@@ -136,6 +139,7 @@ export function submissionFormFromFormData(formData: FormData) {
     contactEmail: value("contactEmail"),
     description: value("description"),
     entranceCriteria: value("entranceCriteria"),
+    howToJoin: value("howToJoin"),
     latitude: value("latitude"),
     locationVisibility: value("locationVisibility"),
     longitude: value("longitude"),

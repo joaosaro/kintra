@@ -1,4 +1,5 @@
 import { isCurator } from "~/lib/auth/require-curator.server";
+import { howToJoinFromSupportOptions } from "~/lib/organizations/how-to-join";
 
 import { listSubmissionPhotosByOrganization } from "./media.server";
 import {
@@ -54,6 +55,7 @@ export async function listPendingSubmissions(supabase: SupabaseClient) {
         name,
         description,
         entrance_criteria,
+        support_options,
         primary_category,
         categories,
         city,
@@ -99,6 +101,7 @@ export async function listPendingSubmissions(supabase: SupabaseClient) {
     createdAt: String(row.created_at),
     description: String(row.description ?? ""),
     entranceCriteria: row.entrance_criteria ? String(row.entrance_criteria) : null,
+    howToJoin: howToJoinFromSupportOptions(row.support_options),
     id: String(row.id),
     latitude: row.latitude === null ? null : Number(row.latitude),
     locationVisibility: row.location_visibility ?? null,
