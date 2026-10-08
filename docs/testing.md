@@ -81,14 +81,11 @@ E2E tests use the configured Supabase instance (no local Docker setup or seeding
 
 **One local-only exception:** `tests/e2e/owner-media.spec.ts` creates its own organization owner and organization, signs in as that owner, uploads and removes a logo and photo, then deletes everything. It uses the service-role key and `docker exec` into the local database, so it runs only when `VITE_SUPABASE_URL` points at `127.0.0.1` or `localhost` and is skipped otherwise. Never point it at a hosted project.
 
-To run it locally:
+To run it locally, start the stack and run the script, which exports the local URL and keys for that run only and applies pending migrations:
 
 ```bash
 supabase start
-export VITE_SUPABASE_URL=http://127.0.0.1:54321
-export VITE_SUPABASE_PUBLISHABLE_KEY=<PUBLISHABLE_KEY from `supabase status -o env`>
-export SUPABASE_SERVICE_ROLE_KEY=<SECRET_KEY from `supabase status -o env`>
-npx playwright test tests/e2e/owner-media.spec.ts
+npm run e2e:owner
 ```
 
 In GitHub Actions the `e2e-local-supabase` job does the same on every PR that touches the app, migrations, or E2E tests.
