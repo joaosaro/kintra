@@ -79,6 +79,8 @@ E2E tests use the configured Supabase instance (no local Docker setup or seeding
 
 **Why:** This keeps the E2E suite lightweight, fast, and safe to run against production-like instances without risking data corruption.
 
+**One opt-in exception:** `tests/e2e/owner-media.spec.ts` signs in as an organization owner and uploads, then removes, a logo and photo. It is skipped unless `E2E_OWNER_STORAGE_STATE` (a Playwright storage state file for a dedicated owner test account) and `E2E_OWNER_ORG_SLUG` (an approved organization owned by that account) are set. Never point it at a real organization.
+
 ### Service Role Key Usage
 
 The Supabase service role key (`SUPABASE_SERVICE_ROLE_KEY`) is:
