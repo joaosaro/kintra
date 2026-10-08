@@ -79,7 +79,19 @@ E2E tests use the configured Supabase instance (no local Docker setup or seeding
 
 **Why:** This keeps the E2E suite lightweight, fast, and safe to run against production-like instances without risking data corruption.
 
-**One opt-in exception:** `tests/e2e/owner-media.spec.ts` signs in as an organization owner and uploads, then removes, a logo and photo. It is skipped unless `E2E_OWNER_STORAGE_STATE` (a Playwright storage state file for a dedicated owner test account) and `E2E_OWNER_ORG_SLUG` (an approved organization owned by that account) are set. Never point it at a real organization.
+**One local-only exception:** `tests/e2e/owner-media.spec.ts` creates its own organization owner and organization, signs in as that owner, uploads and removes a logo and photo, then deletes everything. It uses the service-role key and `docker exec` into the local database, so it runs only when `VITE_SUPABASE_URL` points at `127.0.0.1` or `localhost` and is skipped otherwise. Never point it at a hosted project.
+
+To run it locally:
+
+```bash
+supabase start
+export VITE_SUPABASE_URL=http://127.0.0.1:54321
+export VITE_SUPABASE_PUBLISHABLE_KEY=<PUBLISHABLE_KEY from `supabase status -o env`>
+export SUPABASE_SERVICE_ROLE_KEY=<SECRET_KEY from `supabase status -o env`>
+npx playwright test tests/e2e/owner-media.spec.ts
+```
+
+In GitHub Actions the `e2e-local-supabase` job does the same on every PR that touches the app, migrations, or E2E tests.
 
 ### Service Role Key Usage
 

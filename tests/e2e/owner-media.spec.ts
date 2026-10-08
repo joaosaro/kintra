@@ -1,13 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-// Opt-in: this is the one E2E that mutates data. It needs a dedicated owner test account, so it is
-// skipped unless both variables are set:
-//   E2E_OWNER_STORAGE_STATE  Playwright storage state file for a signed-in owner (not a curator)
-//   E2E_OWNER_ORG_SLUG       slug of an approved organization owned by that account
-// The test uploads a logo and a photo, checks they are saved, then removes them again.
-// See docs/testing.md.
-const storageState = process.env.E2E_OWNER_STORAGE_STATE;
-const orgSlug = process.env.E2E_OWNER_ORG_SLUG;
+import { createOwnerFixture, hasLocalSupabase } from "./support/owner-fixture";
+
+import type { OwnerFixture } from "./support/owner-fixture";
+
+// Runs only against a local Supabase stack (`supabase start`): it creates and deletes its own owner
+// and organization with the stack's service-role key. See docs/testing.md.
+test.skip(!hasLocalSupabase, "Requires a local Supabase stack.");
 
 // Valid 1x1 PNG.
 const png = Buffer.from(
@@ -16,11 +15,20 @@ const png = Buffer.from(
 );
 const image = { buffer: png, mimeType: "image/png" };
 
-test.use({ storageState });
-test.skip(!storageState || !orgSlug, "Owner E2E account is not configured.");
+let owner: OwnerFixture;
 
-test("owner can upload and remove logo and photos", async ({ page }) => {
-  const editPath = `/en/organizations/${orgSlug}/edit`;
+test.beforeAll(async ({ baseURL }) => {
+  owner = await createOwnerFixture(baseURL ?? "http://127.0.0.1:5173");
+});
+
+test.afterAll(async () => {
+  await owner?.dispose();
+});
+
+test("owner can upload and remove logo and photos", async ({ context, page }) => {
+  await context.addCookies(owner.cookies);
+
+  const editPath = `/en/organizations/${owner.slug}/edit`;
 
   await page.goto(editPath);
   await expect(page.getByRole("heading", { name: "Photos" })).toBeVisible();
@@ -31,22 +39,22 @@ test("owner can upload and remove logo and photos", async ({ page }) => {
   await page
     .getByLabel("Photos", { exact: true })
     .setInputFiles({ ...image, name: "owner-photo.png" });
+  await expect(page.getByText("1 of 2 photos selected")).toBeVisible();
   await page.getByRole("button", { name: "Save changes" }).click();
 
-  await expect(page).toHaveURL(new RegExp(`/en/organizations/${orgSlug}$`));
+  await expect(page).toHaveURL(new RegExp(`/en/organizations/${owner.slug}$`));
 
   await page.goto(editPath);
   await expect(page.getByRole("img", { name: /logo$/ })).toBeVisible();
   await expect(page.getByText("1 of 2 photos selected")).toBeVisible();
 
-  // Clean up so the account stays reusable.
   await page.getByRole("button", { name: "Remove logo" }).click();
   await page
     .getByRole("button", { name: /^Remove / })
     .last()
     .click();
   await page.getByRole("button", { name: "Save changes" }).click();
-  await expect(page).toHaveURL(new RegExp(`/en/organizations/${orgSlug}$`));
+  await expect(page).toHaveURL(new RegExp(`/en/organizations/${owner.slug}$`));
 
   await page.goto(editPath);
   await expect(page.getByText("0 of 2 photos selected")).toBeVisible();

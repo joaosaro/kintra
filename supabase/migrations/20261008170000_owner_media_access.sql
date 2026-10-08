@@ -139,3 +139,17 @@ using (
   or (select private.has_role('curator'::public.app_role))
   or (select private.is_directory_entry_owner(initiative_id))
 );
+
+-- Owners of approved entries can edit them. private.protect_owner_managed_fields still stops
+-- owners from changing status, slug, owner, submitter, acronym and the disclosure fields.
+drop policy if exists "spaces_update_owner" on public.spaces;
+create policy "spaces_update_owner" on public.spaces
+for update to authenticated
+using (status = 'approved' and owner_user_id = (select auth.uid()))
+with check (status = 'approved' and owner_user_id = (select auth.uid()));
+
+drop policy if exists "initiatives_update_owner" on public.initiatives;
+create policy "initiatives_update_owner" on public.initiatives
+for update to authenticated
+using (status = 'approved' and owner_user_id = (select auth.uid()))
+with check (status = 'approved' and owner_user_id = (select auth.uid()));
