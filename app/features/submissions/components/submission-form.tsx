@@ -11,6 +11,7 @@ import { useLocalizedPath } from "~/lib/i18n-react";
 import { MediaRightsConfirmation } from "./media-rights-confirmation";
 import { SubmissionAboutSection } from "./submission-about-section";
 import { SubmissionContactSection } from "./submission-contact-section";
+import { SubmissionEligibilityChecklist } from "./submission-eligibility-checklist";
 import { SubmissionEntityTypeSection } from "./submission-entity-type-section";
 import { type TKey } from "./submission-form-options";
 import * as styles from "./submission-form.css";
@@ -91,6 +92,8 @@ export function SubmissionForm({
             )}
           </p>
         </header>
+
+        <SubmissionEligibilityChecklist />
 
         <Form method="post" encType="multipart/form-data" className={styles.form}>
           {submitted ? (

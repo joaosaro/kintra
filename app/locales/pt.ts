@@ -1130,6 +1130,14 @@ const pt = {
   "Read the media and takedown terms": "Ler os termos de média e remoção",
   "Confirm the media rights and consent statement before uploading.":
     "Confirma a declaração de direitos de média e consentimento antes do envio.",
+  "Before you submit": "Antes de submeteres",
+  "Kintrae lists communities that are:": "A Kintrae lista comunidades que são:",
+  "Open to others.": "Abertas a outras pessoas.",
+  "Anyone who fits its criteria, manifesto or rules can take part, help out and help it grow.":
+    "Qualquer pessoa que respeite os critérios, o manifesto ou as regras pode participar, colaborar e ajudar a crescer.",
+  "Not run for profit.": "Sem fins lucrativos.",
+  "Some people may be paid, but the group itself is built on community and volunteers, not on making money, even in disguised ways.":
+    "Pode haver pessoas remuneradas, mas o grupo assenta na comunidade e no voluntariado, não em gerar lucro, nem de forma encapotada.",
   "Before you submit images": "Antes de enviares imagens",
   "I have the rights or permission to share these images and let Kintrae use them in the directory. Anyone clearly identifiable agreed to publication; for a child, I have permission from a parent or legal guardian.":
     "Tenho os direitos ou a autorização necessários para partilhar estas imagens e permitir que a Kintrae as use no diretório. Qualquer pessoa claramente identificável concordou com a publicação; no caso de uma criança, tenho autorização do pai, da mãe ou do representante legal.",

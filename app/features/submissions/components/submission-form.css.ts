@@ -9,7 +9,7 @@ export const main = style({
   margin: "0 auto",
   padding: "clamp(48px, 7vw, 92px) 0 96px",
 });
-export const intro = style({ maxWidth: 760, marginBottom: 56 });
+export const intro = style({ maxWidth: 760, marginBottom: 40 });
 export const eyebrow = style({
   margin: "0 0 14px",
   color: vars.color.accent,
@@ -60,6 +60,37 @@ globalStyle(`${rightsConfirmation} p`, {
   lineHeight: 1.5,
 });
 export const rightsError = style({ color: `${vars.color.danger} !important` });
+export const eligibility = style({
+  display: "grid",
+  gap: 12,
+  marginBottom: 40,
+  padding: "20px 22px",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: vars.radius.control,
+  background: `color-mix(in srgb, ${vars.color.accent} 2.5%, transparent)`,
+});
+globalStyle(`${eligibility} h2`, { margin: 0, fontSize: 18 });
+globalStyle(`${eligibility} p`, { margin: 0, color: vars.color.muted, fontSize: 15 });
+globalStyle(`${eligibility} ul`, {
+  display: "grid",
+  gap: 10,
+  margin: 0,
+  padding: 0,
+  listStyle: "none",
+});
+globalStyle(`${eligibility} li`, {
+  position: "relative",
+  paddingLeft: 28,
+  fontSize: 15,
+  lineHeight: 1.55,
+});
+globalStyle(`${eligibility} li::before`, {
+  content: '"✓"',
+  position: "absolute",
+  left: 0,
+  color: vars.color.accent,
+  fontWeight: 750,
+});
 export const privacyNote = style({
   margin: "22px 0 0",
   color: vars.color.muted,

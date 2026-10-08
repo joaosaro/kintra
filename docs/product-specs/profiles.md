@@ -84,7 +84,8 @@ are the key items and weigh the most.
 - On the organization edit page the checklist is a compact bar pinned to the
   bottom of the screen. It shows the percentage and next step, and expands to the
   full checklist with links to each field. It updates live as the form changes.
-- The add-community form has no checklist. It highlights the description and
+- The add-community form has no completion checklist. It shows a short read-only
+  eligibility guide (see contributions spec) and highlights the description and
   entrance criteria with an "Important" tag, without making them required.
 - Each organization in My organizations and the account profile shows a compact
   progress bar and its next step.
