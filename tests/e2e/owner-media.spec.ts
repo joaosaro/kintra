@@ -33,13 +33,16 @@ test("owner can upload and remove logo and photos", async ({ context, page }) =>
   await page.goto(editPath);
   await expect(page.getByRole("heading", { name: "Photos" })).toBeVisible();
 
-  await page
-    .getByLabel("Logo", { exact: true })
-    .setInputFiles({ ...image, name: "owner-logo.png" });
-  await page
-    .getByLabel("Photos", { exact: true })
-    .setInputFiles({ ...image, name: "owner-photo.png" });
-  await expect(page.getByText("1 of 2 photos selected")).toBeVisible();
+  // The dropzones only react once the page has hydrated, so retry until the UI registers the files.
+  await expect(async () => {
+    await page
+      .getByLabel("Logo", { exact: true })
+      .setInputFiles({ ...image, name: "owner-logo.png" });
+    await page
+      .getByLabel("Photos", { exact: true })
+      .setInputFiles({ ...image, name: "owner-photo.png" });
+    await expect(page.getByText("1 of 2 photos selected")).toBeVisible({ timeout: 1_000 });
+  }).toPass({ timeout: 15_000 });
   await page.getByRole("button", { name: "Save changes" }).click();
 
   await expect(page).toHaveURL(new RegExp(`/en/organizations/${owner.slug}$`));
