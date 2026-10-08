@@ -26,8 +26,8 @@ export const religiousAffiliationStatusLabels = {
 
 export const profileSections = [
   { id: "about", label: "About" },
-  { id: "activities", label: "Activities" },
   { id: "support", label: "How to join" },
+  { id: "activities", label: "Activities" },
   { id: "map", label: "Map" },
 ] as const;
 

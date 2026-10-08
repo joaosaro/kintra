@@ -5,12 +5,13 @@ import type { ProfileCompletionItemId } from "~/lib/organizations/profile-comple
 export function useProfileCompletionCopy() {
   const { t } = useTranslation();
   const labels: Record<ProfileCompletionItemId, string> = {
-    category: t("Choose a category"),
     contact: t("Add an email or website"),
     description: t("Add a description"),
-    entranceCriteria: t("Explain how to join"),
+    entranceCriteria: t("Add the entrance criteria"),
+    howToJoin: t("Explain how to join"),
     location: t("Add the city"),
     logo: t("Add a logo"),
+    photos: t("Add two photos"),
   };
 
   return {

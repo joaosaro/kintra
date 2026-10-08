@@ -77,6 +77,10 @@ export function SubmissionDetail({
             <dd>{display(submission.description)}</dd>
           </div>
           <div>
+            <dt>{t("How to join")}</dt>
+            <dd>{display(submission.howToJoin)}</dd>
+          </div>
+          <div>
             <dt>{t("Entrance criteria")}</dt>
             <dd>{display(submission.entranceCriteria)}</dd>
           </div>

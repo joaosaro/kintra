@@ -1,3 +1,7 @@
+import {
+  howToJoinFromSupportOptions,
+  supportOptionsFromHowToJoin,
+} from "~/lib/organizations/how-to-join";
 import { slugify } from "~/lib/utils/slugify";
 
 import { getSubmissionPhotos } from "./media.server";
@@ -23,6 +27,7 @@ const submissionFields = `
   name,
   description,
   entrance_criteria,
+  support_options,
   primary_category,
   categories,
   city,
@@ -61,6 +66,7 @@ const concreteSubmissionFields = `
   name,
   description,
   entrance_criteria,
+  support_options,
   primary_category,
   categories,
   city,
@@ -232,6 +238,7 @@ function mapSubmission(row: DatabaseRow): SubmissionRecord {
     createdAt: String(row.created_at),
     description: String(row.description ?? ""),
     entranceCriteria: row.entrance_criteria ? String(row.entrance_criteria) : null,
+    howToJoin: howToJoinFromSupportOptions(row.support_options),
     id: String(row.id),
     latitude: row.latitude === null ? null : Number(row.latitude),
     locationVisibility: (row.location_visibility as SubmissionRecord["locationVisibility"]) ?? null,
@@ -273,6 +280,7 @@ function submissionPayload(values: SubmissionFormValues, id?: string) {
 
 function toProfileDatabaseValues(values: SubmissionFormValues) {
   const payload = {
+    ...(values.howToJoin ? { support_options: supportOptionsFromHowToJoin(values.howToJoin) } : {}),
     address: values.address,
     primary_category: values.category,
     categories: values.categories,

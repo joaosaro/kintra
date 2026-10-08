@@ -70,11 +70,40 @@ export function SubmissionAboutSection({
         <Field
           label={
             <>
+              {t("How to join")} <ImportantBadge />
+            </>
+          }
+          hint={t(
+            "Describe the ways people can take part or collaborate, and how to get in touch.",
+          )}
+        >
+          <TextArea
+            name="howToJoin"
+            placeholder={t(
+              "e.g. Join our Saturday cleanups, volunteer at the kitchen, or write to us to propose an activity.",
+            )}
+            rows={4}
+            defaultValue={values.howToJoin ?? ""}
+          />
+        </Field>
+        <Field
+          label={
+            <>
               {t("Entrance criteria")} <ImportantBadge />
             </>
           }
+          hint={t(
+            "Objective rules to join, like age, membership fee and dues, or other requirements.",
+          )}
         >
-          <TextArea name="entranceCriteria" rows={4} defaultValue={values.entranceCriteria ?? ""} />
+          <TextArea
+            name="entranceCriteria"
+            placeholder={t(
+              "e.g. Ages 18+, annual fee of 20 €, monthly dues of 5 €, residents of the neighbourhood.",
+            )}
+            rows={4}
+            defaultValue={values.entranceCriteria ?? ""}
+          />
         </Field>
         <Field
           label={t("Legal form")}

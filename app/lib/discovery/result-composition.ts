@@ -170,6 +170,10 @@ type SearchRanks = ReadonlyMap<string, number>;
 // boost that stays below a name match (70+), so matches found only in a
 // description rank after name, acronym, and place matches.
 const maxSearchRankBoost = 60;
+// Kintrae listings are already the website, so they rank lower in the default
+// (no query) listing. Any search ranks them by relevance as usual.
+const siteName = "kintrae";
+const siteNamePenalty = 100;
 
 function getSearchRankBoost(ids: string[], searchRanks: SearchRanks | undefined) {
   if (!searchRanks) {
@@ -179,6 +183,17 @@ function getSearchRankBoost(ids: string[], searchRanks: SearchRanks | undefined)
   const bestRank = Math.max(0, ...ids.map((id) => searchRanks.get(id) ?? 0));
 
   return Math.min(maxSearchRankBoost, Math.round(bestRank * 10));
+}
+
+function getSiteNamePenalty(item: DiscoveryResultItem) {
+  const organizations = item.type === "umbrella_group" ? item.organizations : [item.organization];
+  const matchesSiteName = organizations.some((organization) =>
+    [organization.name, organization.acronym].some((value) =>
+      normalizedDiscoveryText(value ?? "").includes(siteName),
+    ),
+  );
+
+  return matchesSiteName ? siteNamePenalty : 0;
 }
 
 function getResultScore(
@@ -341,7 +356,7 @@ export function composeDiscoveryResults({
       {
         bucket: getRankBucket(item, intent),
         score: getResultScore(item, normalizedQuery, searchRanks),
-        listing: getListingScore(item),
+        listing: getListingScore(item) - (normalizedQuery ? 0 : getSiteNamePenalty(item)),
       },
     ]),
   );

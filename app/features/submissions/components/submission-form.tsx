@@ -32,6 +32,7 @@ const emptyValues: SubmissionFormValues = {
   contactEmail: "",
   description: "",
   entranceCriteria: null,
+  howToJoin: null,
   latitude: null,
   locationVisibility: null,
   longitude: null,

@@ -12,16 +12,16 @@ test("weights add up to 100 and key items carry the most", () => {
   );
   assert.deepEqual(
     items.filter((item) => item.key).map((item) => item.id),
-    ["description", "entranceCriteria"],
+    ["howToJoin", "description", "entranceCriteria"],
   );
 });
 
-test("an empty profile is 0% and points at the description first", () => {
+test("an empty profile is 0% and points at how to join first", () => {
   const completion = getProfileCompletion({});
 
   assert.equal(completion.percent, 0);
   assert.equal(completion.keyItemsDone, false);
-  assert.equal(completion.nextItem?.id, "description");
+  assert.equal(completion.nextItem?.id, "howToJoin");
 });
 
 test("whitespace-only values do not count", () => {
@@ -30,13 +30,17 @@ test("whitespace-only values do not count", () => {
   assert.equal(completion.percent, 0);
 });
 
-test("description and how to join make up 60% and satisfy the key items", () => {
+test("how to join weighs the most, and the three key items make up 70%", () => {
+  assert.equal(getProfileCompletion({ howToJoin: "Write to us." }).percent, 30);
+  assert.equal(getProfileCompletion({ entranceCriteria: "Come on Tuesdays." }).percent, 15);
+
   const completion = getProfileCompletion({
     description: "We cook together.",
     entranceCriteria: "Come on Tuesdays.",
+    howToJoin: "Write to us.",
   });
 
-  assert.equal(completion.percent, 60);
+  assert.equal(completion.percent, 70);
   assert.equal(completion.keyItemsDone, true);
   assert.equal(completion.nextItem?.id, "logo");
 });
@@ -45,31 +49,37 @@ test("email or website satisfies contact, and a full profile is 100%", () => {
   assert.equal(getProfileCompletion({ websiteUrl: "https://example.org" }).percent, 10);
 
   const completion = getProfileCompletion({
-    category: "culture",
     city: "Lisboa",
     contactEmail: "hi@example.org",
     description: "About us",
     entranceCriteria: "Write to us",
     hasLogo: true,
+    howToJoin: "Come along",
+    photoCount: 2,
   });
 
   assert.equal(completion.percent, 100);
   assert.equal(completion.nextItem, null);
 });
 
-test("the placeholder category does not count", () => {
-  assert.equal(getProfileCompletion({ category: "other" }).percent, 0);
-  assert.equal(getProfileCompletion({ category: "culture" }).percent, 10);
+test("photos count once there are two, and category is not scored", () => {
+  assert.equal(getProfileCompletion({ photoCount: 1 }).percent, 0);
+  assert.equal(getProfileCompletion({ photoCount: 2 }).percent, 5);
+  assert.equal(
+    getProfileCompletion({}).items.some((item) => (item.id as string) === "category"),
+    false,
+  );
 });
 
 test("the logo item is left out, and percent is rescaled, when a logo cannot be added", () => {
   const completion = getProfileCompletion({
     canAddLogo: false,
-    category: "culture",
     city: "Lisboa",
     contactEmail: "hi@example.org",
     description: "About us",
     entranceCriteria: "Write to us",
+    howToJoin: "Come along",
+    photoCount: 2,
   });
 
   assert.equal(

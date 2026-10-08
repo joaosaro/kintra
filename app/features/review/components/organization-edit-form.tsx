@@ -56,14 +56,14 @@ export function OrganizationEditForm({
   const isSaving = navigation.state !== "idle" && navigation.formData !== undefined;
   const { completion, formProps } = useLiveProfileCompletion(
     {
-      category: submission.category,
       city: submission.city,
       contactEmail: submission.contactEmail,
       description: submission.description,
       entranceCriteria: submission.entranceCriteria,
+      howToJoin: submission.howToJoin,
       websiteUrl: submission.websiteUrl,
     },
-    { canAdd: canManageMedia, has: Boolean(logo) },
+    { canAddLogo: canManageMedia, hasLogo: Boolean(logo), photoCount: photos.length },
   );
 
   return (

@@ -22,6 +22,7 @@ export type SubmissionFormValues = {
   contactEmail: string;
   description: string;
   entranceCriteria: string | null;
+  howToJoin: string | null;
   latitude: number | null;
   locationVisibility: LocationVisibility | null;
   longitude: number | null;

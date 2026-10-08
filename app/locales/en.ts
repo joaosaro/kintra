@@ -1155,6 +1155,16 @@ const en = {
   "Explain how to join": "Explain how to join",
   "Add the city": "Add the city",
   "Add a logo": "Add a logo",
+  "Add two photos": "Add two photos",
+  "e.g. Join our Saturday cleanups, volunteer at the kitchen, or write to us to propose an activity.":
+    "e.g. Join our Saturday cleanups, volunteer at the kitchen, or write to us to propose an activity.",
+  "e.g. Ages 18+, annual fee of 20 €, monthly dues of 5 €, residents of the neighbourhood.":
+    "e.g. Ages 18+, annual fee of 20 €, monthly dues of 5 €, residents of the neighbourhood.",
+  "Describe the ways people can take part or collaborate, and how to get in touch.":
+    "Describe the ways people can take part or collaborate, and how to get in touch.",
+  "Objective rules to join, like age, membership fee and dues, or other requirements.":
+    "Objective rules to join, like age, membership fee and dues, or other requirements.",
+  "Add the entrance criteria": "Add the entrance criteria",
   "Your profile is complete": "Your profile is complete",
   "Complete your profile": "Complete your profile",
   Important: "Important",

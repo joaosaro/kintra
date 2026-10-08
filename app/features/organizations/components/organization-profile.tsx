@@ -71,8 +71,8 @@ export function OrganizationProfile({
                 isInitiative={isInitiative}
                 organization={organization}
               />
-              <ActivitiesSection text={activitiesText} />
               <SupportSection text={helpText} />
+              <ActivitiesSection text={activitiesText} />
               <ProfileMapSection
                 areaLabel={areaLabel}
                 isInitiative={isInitiative}
