@@ -16,7 +16,11 @@ export function ExpandListToggle({
   const label = expanded ? t("Show search") : t("Expand list");
 
   return (
-    <div className={styles.expandRail}>
+    <div
+      className={
+        expanded ? `${styles.expandRail} ${styles.expandRailCollapsed}` : styles.expandRail
+      }
+    >
       <button
         type="button"
         className={styles.expandTab}

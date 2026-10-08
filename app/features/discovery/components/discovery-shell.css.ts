@@ -225,6 +225,9 @@ export const expandRail = style({
   },
 });
 
+// Hero collapsed: the tab sits against the header, so it has to clear it.
+export const expandRailCollapsed = style({ zIndex: zIndex.expandHandleCollapsed });
+
 export const expandTab = style({
   position: "absolute",
   top: 0,
