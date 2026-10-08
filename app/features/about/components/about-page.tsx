@@ -17,11 +17,12 @@ import type { TeamConnection } from "~/lib/team/current-team.server";
 
 type AboutPageProps = {
   feedback: { tone: "error" | "success"; message: string } | null;
+  formToken: string;
   tab: "what-is-it" | "join" | "faqs" | "manifesto" | "support";
   teamConnections: TeamConnection[];
 };
 
-export function AboutPage({ feedback, tab, teamConnections }: AboutPageProps) {
+export function AboutPage({ feedback, formToken, tab, teamConnections }: AboutPageProps) {
   const { t } = useTranslation();
 
   return (
@@ -44,10 +45,14 @@ export function AboutPage({ feedback, tab, teamConnections }: AboutPageProps) {
           label={t("About sections")}
           tabs={[
             { id: "what-is-it", label: t("What is it?"), content: <WhatIsItTab /> },
-            { id: "join", label: t("Join the team"), content: <JoinTeamTab /> },
+            {
+              id: "join",
+              label: t("Join the team"),
+              content: <JoinTeamTab formToken={formToken} />,
+            },
             { id: "faqs", label: t("FAQs"), content: <FaqsTab /> },
             { id: "manifesto", label: t("Manifesto"), content: <ManifestoTab /> },
-            { id: "support", label: t("Support"), content: <SupportTab /> },
+            { id: "support", label: t("Support"), content: <SupportTab formToken={formToken} /> },
           ]}
         />
         <CurrentTeamSection connections={teamConnections} />

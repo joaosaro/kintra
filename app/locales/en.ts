@@ -750,6 +750,11 @@ const en = {
   "Email contact is not configured yet.": "Email contact is not configured yet.",
   "Could not send your message. Please try again.":
     "Could not send your message. Please try again.",
+  "Too many messages were sent recently. Wait an hour and try again.":
+    "Too many messages were sent recently. Wait an hour and try again.",
+  "This form expired. Please write your message again.":
+    "This form expired. Please write your message again.",
+  "Messages can include at most 3 links.": "Messages can include at most 3 links.",
   "FAQ: A space is primarily a place people can go to.":
     "A space is primarily a place people can go to: a headquarters, center, workshop, cooperative shop, cultural venue, community kitchen, or another physical point of gathering. Even if it has members or programming, the defining feature is that there is a recognizable place that is accessible to people beyond the core organizers in some way.",
   "FAQ: A space or initiative must be open outward.":
