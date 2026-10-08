@@ -6,6 +6,7 @@ export const zIndex = {
   formDropdown: 700,
   fab: 600,
   header: 1000,
+  mapSheet: 1100,
   drawer: 1200,
   onboarding: 1400,
 } as const;

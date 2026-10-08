@@ -1,4 +1,4 @@
-import { useDeferredValue, useMemo, useState } from "react";
+import { useCallback, useDeferredValue, useMemo, useState } from "react";
 import { useLocation, useNavigation } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
@@ -24,7 +24,7 @@ import { DiscoveryHero } from "./discovery-hero";
 import { DiscoveryMapPane } from "./discovery-map-pane";
 import { DiscoveryOnboarding } from "./discovery-onboarding";
 import * as styles from "./discovery-shell.css";
-import { MobileViewToggle } from "./mobile-view-toggle";
+import { MobileMapSheet } from "./mobile-map-sheet";
 import { ResultsPanel } from "./results-panel";
 import { useDirectorySearch } from "../hooks/use-directory-search";
 import { useDiscoveryCards } from "../hooks/use-discovery-cards";
@@ -44,14 +44,6 @@ import type {
   OrganizationSummary,
   OrganizationType,
 } from "~/lib/organizations/types";
-
-function getPaneClassName(hidden: boolean) {
-  if (hidden) {
-    return `${styles.paneWrapper} ${styles.mobileHidden}`;
-  }
-
-  return styles.paneWrapper;
-}
 
 function shouldAutoFitMapToResults({
   category,
@@ -129,7 +121,10 @@ export function DiscoveryShell({
     () => preloadedOrganizations ?? (indexEntries ? indexEntriesToSummaries(indexEntries) : null),
     [indexEntries, preloadedOrganizations],
   );
-  const [view, setView] = useState<"list" | "map">("list");
+  const [mapSheetOpen, setMapSheetOpen] = useState(false);
+  // Once opened, the mobile map stays mounted so reopening the sheet is instant.
+  const [mapSheetRequested, setMapSheetRequested] = useState(false);
+  const closeMapSheet = useCallback(() => setMapSheetOpen(false), []);
   const [listExpanded, setListExpanded] = useState(false);
   const onboarding = useDiscoveryOnboarding(enableFirstRunGuide);
   const { actions: filterActions, filters } = useDiscoveryFilters(discovery.filters);
@@ -138,7 +133,6 @@ export function DiscoveryShell({
     category,
     locationFilter,
     organizationLegalForm,
-    organizationType,
     publicPositionStatus,
     query,
     religiousAffiliationStatus,
@@ -180,7 +174,6 @@ export function DiscoveryShell({
     [discoveryView, initialView, visiblePages],
   );
   const normalizedQuery = query.trim().toLowerCase();
-  const isInitiativeMode = organizationType === "initiative";
   const visibleFocus = getVisibleFocus(focus, sorted);
   const focusedSlug = visibleFocus.type === "space" ? visibleFocus.slug : null;
   const selectedSummary = organizations
@@ -213,9 +206,8 @@ export function DiscoveryShell({
   });
   const shouldMountMap = shouldShowMap({
     hydrated,
-    isInitiativeMode,
     isMobileViewport,
-    view,
+    mobileMapRequested: mapSheetRequested,
   });
 
   function handleLocationChange(next: LocationFilter) {
@@ -234,7 +226,7 @@ export function DiscoveryShell({
       return;
     }
 
-    setView("map");
+    openMapSheet();
   }
 
   function handleOrganizationTypeChange(next: OrganizationType | "all") {
@@ -244,7 +236,7 @@ export function DiscoveryShell({
     if (next === "initiative") {
       const initialSlug = getInitialSelectedSlug(nextCandidates);
       setFocus(initialSlug ? { type: "space", slug: initialSlug } : { type: "none" });
-      setView("list");
+      setMapSheetOpen(false);
 
       return;
     }
@@ -260,17 +252,12 @@ export function DiscoveryShell({
       return;
     }
 
-    setView("map");
+    openMapSheet();
   }
 
-  function toggleMobileView() {
-    if (view === "list") {
-      setView("map");
-
-      return;
-    }
-
-    setView("list");
+  function openMapSheet() {
+    setMapSheetRequested(true);
+    setMapSheetOpen(true);
   }
 
   const pageClassName = enableLandingHero ? `${styles.page} ${styles.pageLanding}` : styles.page;
@@ -303,7 +290,7 @@ export function DiscoveryShell({
         </div>
       ) : null}
       <div className={shellClassName}>
-        <div className={getPaneClassName(view === "map")}>
+        <div className={styles.paneWrapper}>
           <ResultsPanel
             resultSet={{
               allOrganizations: organizations ?? [],
@@ -323,7 +310,6 @@ export function DiscoveryShell({
             }}
             hideControls={enableLandingHero}
             isLoading={navigation.state !== "idle"}
-            onMobileViewToggle={toggleMobileView}
             onOpenGuide={enableFirstRunGuide ? onboarding.open : undefined}
             filters={filters}
             filterActions={{
@@ -337,10 +323,14 @@ export function DiscoveryShell({
               onSelect: handleSelect,
             }}
             viewer={{ isAuthenticated, savedSlugs }}
-            view={view}
           />
         </div>
-        <div className={getPaneClassName(view === "list")}>
+        <MobileMapSheet
+          isMobileViewport={isMobileViewport}
+          onClose={closeMapSheet}
+          onOpen={openMapSheet}
+          open={mapSheetOpen}
+        >
           <DiscoveryMapPane
             autoFitMapToResults={autoFitMapToResults}
             focus={visibleFocus}
@@ -356,13 +346,8 @@ export function DiscoveryShell({
             selectedOrganization={selected}
             shouldMountMap={shouldMountMap}
           />
-        </div>
+        </MobileMapSheet>
       </div>
-      {view === "map" ? (
-        <div className={styles.mapBackButton}>
-          <MobileViewToggle onToggle={toggleMobileView} view={view} />
-        </div>
-      ) : null}
       {onboarding.isOpen ? <DiscoveryOnboarding onDismiss={onboarding.dismiss} /> : null}
     </main>
   );

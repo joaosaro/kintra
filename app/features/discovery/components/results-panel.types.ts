@@ -22,9 +22,7 @@ export type ResultsPanelProps = {
   /** Drop the intro and filters when a landing hero already owns them. */
   hideControls?: boolean;
   isLoading: boolean;
-  onMobileViewToggle: () => void;
   onOpenGuide?: () => void;
-  view: "list" | "map";
   selection: {
     focus: DiscoveryMapFocus;
     onFocus: (focus: DiscoveryMapFocus) => void;
