@@ -260,7 +260,6 @@ const en = {
   "e.g. Open to anyone, membership fee required, or prior registration needed.":
     "e.g. Open to anyone, membership fee required, or prior registration needed.",
   "Entity type": "Entity type",
-  Error: "Error",
   "Exact address": "Exact address",
   "Exact locations require coordinates.": "Exact locations require coordinates.",
   "Entrance criteria": "Entrance criteria",
@@ -390,7 +389,6 @@ const en = {
   "Not added": "Not added",
   "Not specified": "Not specified",
 
-  "Oops!": "Oops!",
   Profile: "Profile",
   "Profile - Kintrae": "Profile - Kintrae",
   "Optional. Add one JPEG, PNG, or WebP image up to 100 KB.":
@@ -587,8 +585,14 @@ const en = {
   "Added {{count}} photos": "Added {{count}} photos",
   "Drag {{name}} to reorder": "Drag {{name}} to reorder",
   "{{count}} of 2 photos selected": "{{count}} of 2 photos selected",
-  "The requested page could not be found.": "The requested page could not be found.",
-  "An unexpected error occurred.": "An unexpected error occurred.",
+  "Page not found": "Page not found",
+  "The link may be broken, or the page may have moved.":
+    "The link may be broken, or the page may have moved.",
+  "Something went wrong": "Something went wrong",
+  "We could not load this page. Please try again in a moment.":
+    "We could not load this page. Please try again in a moment.",
+  "Try again": "Try again",
+  "Go back": "Go back",
   Administration: "Administration",
   Action: "Action",
   "Team requests": "Team requests",
