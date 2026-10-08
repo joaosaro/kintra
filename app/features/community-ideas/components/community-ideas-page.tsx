@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigation } from "react-router";
+import { useLocation, useNavigation } from "react-router";
 
 import { Icon } from "~/components/icons";
 import { SiteHeader } from "~/components/site-header";
@@ -36,6 +36,7 @@ export function CommunityIdeasPage({
   ideas: CommunityIdeaSummary[];
 }) {
   const { t } = useTranslation();
+  const location = useLocation();
   const navigation = useNavigation();
   const localizedPath = useLocalizedPath();
   const onboarding = useDiscoveryOnboarding(false);
@@ -101,7 +102,9 @@ export function CommunityIdeasPage({
     });
   }, [filters, ideas, sort]);
 
-  const isLoading = navigation.state !== "idle";
+  // Leaving for an idea page should keep the list in place; only same-page reloads load.
+  const isLoading =
+    navigation.state === "loading" && navigation.location.pathname === location.pathname;
   const locationLabel = getLocationLabel(filters.locationFilter, t);
   const isWholeArea =
     filters.locationFilter.type === "region" &&
