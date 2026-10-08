@@ -11,7 +11,7 @@ import * as styles from "./about-page.css";
 
 import type { AuthUser } from "~/lib/auth/user";
 
-export function SupportTab() {
+export function SupportTab({ formToken }: { formToken: string }) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   const location = useLocation();
@@ -41,6 +41,11 @@ export function SupportTab() {
             <LegalLinks pages={["privacy", "data-rights"]} />
             <Form className={styles.joinForm} method="post">
               <input name="intent" type="hidden" value="support-contact" />
+              <input name="formToken" type="hidden" value={formToken} />
+              <label className={styles.honeypot} aria-hidden="true">
+                Company
+                <input name="company" tabIndex={-1} autoComplete="off" />
+              </label>
               <label className={styles.messageField}>
                 <span>{t("Category")}</span>
                 <select name="supportCategory" required defaultValue="">

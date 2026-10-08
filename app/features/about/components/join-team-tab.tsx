@@ -8,7 +8,7 @@ import { teamJoinInterests } from "~/lib/team/team-join";
 import { joinInterestLabels, type TKey } from "./about-content";
 import * as styles from "./about-page.css";
 
-export function JoinTeamTab() {
+export function JoinTeamTab({ formToken }: { formToken: string }) {
   const { t } = useTranslation();
 
   return (
@@ -78,6 +78,7 @@ export function JoinTeamTab() {
           <LegalLinks pages={["privacy", "data-rights"]} />
           <Form className={styles.joinForm} method="post">
             <input name="intent" type="hidden" value="email-contact" />
+            <input name="formToken" type="hidden" value={formToken} />
             <label className={styles.honeypot} aria-hidden="true">
               Company
               <input name="company" tabIndex={-1} autoComplete="off" />

@@ -4,7 +4,13 @@ import { getServerEnv } from "~/lib/server-env.server";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-export type AnonymousFormKey = "data_rights" | "legal_notice";
+export type AnonymousFormKey =
+  | "data_rights"
+  | "legal_notice"
+  | "support"
+  | "support_global"
+  | "team_contact"
+  | "team_contact_global";
 
 function getRequestAddress(request: Request) {
   const connectingAddress = request.headers.get("CF-Connecting-IP")?.trim();
@@ -22,16 +28,24 @@ function getRequestAddress(request: Request) {
   return request.headers.get("X-Forwarded-For")?.split(",")[0]?.trim() || null;
 }
 
+/**
+ * Counts one attempt for `formKey` and reports whether it is still allowed.
+ * The sender is identified by the request's network address unless `subject`
+ * is given (a user id, or a shared value such as "global" for volume caps).
+ * Only an HMAC of the identifier is stored.
+ */
 export async function consumeAnonymousFormRateLimit({
   formKey,
   request,
+  subject,
   supabase,
 }: {
   formKey: AnonymousFormKey;
   request: Request;
+  subject?: string;
   supabase: SupabaseClient;
 }) {
-  const address = getRequestAddress(request);
+  const address = subject ?? getRequestAddress(request);
 
   if (!address) {
     return true;

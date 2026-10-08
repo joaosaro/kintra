@@ -2,6 +2,8 @@ import { redirect } from "react-router";
 import { Resend } from "resend";
 
 import { localizePath, translate } from "~/lib/i18n";
+import { consumeAnonymousFormRateLimit } from "~/lib/security/anonymous-form-rate-limit.server";
+import { countLinks, maximumMessageLinks, verifyFormToken } from "~/lib/security/form-guard.server";
 import { getServerEnv } from "~/lib/server-env.server";
 import { teamJoinInterests } from "~/lib/team/team-join";
 
@@ -86,6 +88,30 @@ export function getTeamJoinFeedback(locale: SupportedLocale, searchParams: URLSe
     };
   }
 
+  if (error === "email-rate-limited") {
+    return {
+      message: translate(
+        locale,
+        "Too many messages were sent recently. Wait an hour and try again.",
+      ),
+      tone: "error" as const,
+    };
+  }
+
+  if (error === "email-expired") {
+    return {
+      message: translate(locale, "This form expired. Please write your message again."),
+      tone: "error" as const,
+    };
+  }
+
+  if (error === "email-links") {
+    return {
+      message: translate(locale, "Messages can include at most 3 links."),
+      tone: "error" as const,
+    };
+  }
+
   if (error === "email-unavailable") {
     return {
       message: translate(locale, "Email contact is not configured yet."),
@@ -115,17 +141,31 @@ function escapeText(value: string) {
     .replaceAll('"', "&quot;");
 }
 
+function stripLineBreaks(value: string) {
+  return value.replace(/[\r\n]+/g, " ");
+}
+
 export async function sendTeamJoinContactEmail({
   formData,
   locale,
+  request,
+  supabase,
 }: {
   formData: FormData;
   locale: SupportedLocale;
+  request: Request;
+  supabase: SupabaseClient;
 }) {
   const honeypot = String(formData.get("company") ?? "").trim();
+  const tokenStatus = verifyFormToken(formData);
 
-  if (honeypot) {
+  // Bots get the normal success notice so they cannot tell they were filtered.
+  if (honeypot || tokenStatus === "invalid" || tokenStatus === "too-fast") {
     return redirect(buildAboutJoinPath(locale, { notice: "email-sent" }));
+  }
+
+  if (tokenStatus === "expired") {
+    return redirect(buildAboutJoinPath(locale, { error: "email-expired" }));
   }
 
   const name = String(formData.get("name") ?? "")
@@ -139,8 +179,12 @@ export async function sendTeamJoinContactEmail({
     .slice(0, 2000);
   const interests = normalizeInterests(formData.getAll("emailInterests"));
 
-  if (!name || !isValidEmail(email) || message.length < 10) {
+  if (!name || countLinks(name) > 0 || !isValidEmail(email) || message.length < 10) {
     return redirect(buildAboutJoinPath(locale, { error: "email-invalid" }));
+  }
+
+  if (countLinks(message) > maximumMessageLinks) {
+    return redirect(buildAboutJoinPath(locale, { error: "email-links" }));
   }
 
   const apiKey = getServerEnv("RESEND_API_KEY");
@@ -149,6 +193,24 @@ export async function sendTeamJoinContactEmail({
 
   if (!apiKey || !to) {
     return redirect(buildAboutJoinPath(locale, { error: "email-unavailable" }));
+  }
+
+  const senderAllowed = await consumeAnonymousFormRateLimit({
+    formKey: "team_contact",
+    request,
+    supabase,
+  });
+  const volumeAllowed =
+    senderAllowed &&
+    (await consumeAnonymousFormRateLimit({
+      formKey: "team_contact_global",
+      request,
+      subject: "global",
+      supabase,
+    }));
+
+  if (!volumeAllowed) {
+    return redirect(buildAboutJoinPath(locale, { error: "email-rate-limited" }));
   }
 
   const interestText = interests.length > 0 ? interests.join(", ") : "Open to discussion";
@@ -175,7 +237,7 @@ export async function sendTeamJoinContactEmail({
       from,
       html,
       replyTo: email,
-      subject: `Kintrae collaboration contact from ${name}`,
+      subject: `Kintrae collaboration contact from ${stripLineBreaks(name)}`,
       text,
       to,
     });

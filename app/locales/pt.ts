@@ -762,6 +762,11 @@ const pt = {
   "Email contact is not configured yet.": "O contacto por email ainda não está configurado.",
   "Could not send your message. Please try again.":
     "Não foi possível enviar a tua mensagem. Tenta novamente.",
+  "Too many messages were sent recently. Wait an hour and try again.":
+    "Foram enviadas demasiadas mensagens recentemente. Aguarda uma hora e tenta novamente.",
+  "This form expired. Please write your message again.":
+    "Este formulário expirou. Escreve a tua mensagem novamente.",
+  "Messages can include at most 3 links.": "As mensagens podem incluir no máximo 3 links.",
   "FAQ: A space is primarily a place people can go to.":
     "Um espaço é sobretudo um lugar a que as pessoas podem ir: uma sede, centro, oficina, loja cooperativa, espaço cultural, cozinha comunitária, ou outro ponto físico de encontro. Mesmo que tenha programação ou membros, o elemento central é existir um local reconhecível e acessível ao público exterior em algum grau.",
   "FAQ: A space or initiative must be open outward.":

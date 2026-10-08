@@ -2,9 +2,12 @@ import { redirect } from "react-router";
 import { Resend } from "resend";
 
 import { localizePath, translate } from "~/lib/i18n";
+import { consumeAnonymousFormRateLimit } from "~/lib/security/anonymous-form-rate-limit.server";
+import { countLinks, maximumMessageLinks, verifyFormToken } from "~/lib/security/form-guard.server";
 import { getServerEnv } from "~/lib/server-env.server";
 import { isSupportCategory } from "~/lib/support/support";
 
+import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AuthUser } from "~/lib/auth/user";
 import type { SupportedLocale } from "~/lib/i18n";
 import type { SupportCategory } from "~/lib/support/support";
@@ -55,6 +58,30 @@ export function getSupportFeedback(locale: SupportedLocale, searchParams: URLSea
     };
   }
 
+  if (error === "support-rate-limited") {
+    return {
+      message: translate(
+        locale,
+        "Too many messages were sent recently. Wait an hour and try again.",
+      ),
+      tone: "error" as const,
+    };
+  }
+
+  if (error === "support-expired") {
+    return {
+      message: translate(locale, "This form expired. Please write your message again."),
+      tone: "error" as const,
+    };
+  }
+
+  if (error === "support-links") {
+    return {
+      message: translate(locale, "Messages can include at most 3 links."),
+      tone: "error" as const,
+    };
+  }
+
   if (error === "support-unavailable") {
     return {
       message: translate(locale, "Email contact is not configured yet."),
@@ -92,13 +119,29 @@ export async function sendSupportEmail({
   formData,
   headers,
   locale,
+  request,
   sender,
+  supabase,
 }: {
   formData: FormData;
   headers: Headers;
   locale: SupportedLocale;
-  sender: Pick<AuthUser, "email" | "name">;
+  request: Request;
+  sender: Pick<AuthUser, "email" | "id" | "name">;
+  supabase: SupabaseClient;
 }) {
+  const honeypot = String(formData.get("company") ?? "").trim();
+  const tokenStatus = verifyFormToken(formData);
+
+  // Bots get the normal success notice so they cannot tell they were filtered.
+  if (honeypot || tokenStatus === "invalid" || tokenStatus === "too-fast") {
+    return redirect(buildAboutSupportPath(locale, { notice: "support-sent" }), { headers });
+  }
+
+  if (tokenStatus === "expired") {
+    return redirect(buildAboutSupportPath(locale, { error: "support-expired" }), { headers });
+  }
+
   const name = sender.name.trim().slice(0, 120);
   const email = sender.email.trim().slice(0, 254);
   const category = String(formData.get("supportCategory") ?? "");
@@ -110,12 +153,37 @@ export async function sendSupportEmail({
     return redirect(buildAboutSupportPath(locale, { error: "support-invalid" }), { headers });
   }
 
+  if (countLinks(message) > maximumMessageLinks) {
+    return redirect(buildAboutSupportPath(locale, { error: "support-links" }), { headers });
+  }
+
   const apiKey = getServerEnv("RESEND_API_KEY");
   const to = getServerEnv("SUPPORT_NOTIFY_EMAIL") ?? getServerEnv("TEAM_JOIN_NOTIFY_EMAIL");
   const from = getServerEnv("TEAM_JOIN_FROM_EMAIL") ?? "Kintrae <onboarding@resend.dev>";
 
   if (!apiKey || !to) {
     return redirect(buildAboutSupportPath(locale, { error: "support-unavailable" }), { headers });
+  }
+
+  const senderAllowed = await consumeAnonymousFormRateLimit({
+    formKey: "support",
+    request,
+    subject: `user:${sender.id}`,
+    supabase,
+  });
+  const volumeAllowed =
+    senderAllowed &&
+    (await consumeAnonymousFormRateLimit({
+      formKey: "support_global",
+      request,
+      subject: "global",
+      supabase,
+    }));
+
+  if (!volumeAllowed) {
+    return redirect(buildAboutSupportPath(locale, { error: "support-rate-limited" }), {
+      headers,
+    });
   }
 
   const categoryLabel = categoryEmailLabels[category];

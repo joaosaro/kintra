@@ -2,6 +2,8 @@ import { AboutPage } from "~/features/about/components/about-page";
 import { requireUser } from "~/lib/auth/require-user.server";
 import { toAuthUser } from "~/lib/auth/user";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
+import { issueFormToken, isSameOriginRequest } from "~/lib/security/form-guard.server";
+import { createSupabasePublicClient } from "~/lib/supabase.server";
 import { getSupportFeedback, sendSupportEmail } from "~/lib/support/support.server";
 import { listPublicTeamMemberConnections } from "~/lib/team/current-team.server";
 import {
@@ -44,6 +46,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
       tab === "support"
         ? getSupportFeedback(locale, searchParams)
         : getTeamJoinFeedback(locale, searchParams),
+    formToken: issueFormToken(),
     locale,
     tab: parseAboutTab(tab),
     teamConnections: await listPublicTeamMemberConnections(currentTeamMemberId),
@@ -52,17 +55,34 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 
 export async function action({ params, request }: Route.ActionArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
+
+  if (!isSameOriginRequest(request)) {
+    throw new Response("Forbidden", { status: 403 });
+  }
+
   const formData = await request.formData();
 
   if (formData.get("intent") === "email-contact") {
-    return sendTeamJoinContactEmail({ formData, locale });
+    return sendTeamJoinContactEmail({
+      formData,
+      locale,
+      request,
+      supabase: createSupabasePublicClient(),
+    });
   }
 
   if (formData.get("intent") === "support-contact") {
     const supportReturnPath = `${localizePath(locale, "/about")}?tab=support`;
-    const { headers, user } = await requireUser(request, supportReturnPath);
+    const { headers, supabase, user } = await requireUser(request, supportReturnPath);
 
-    return sendSupportEmail({ formData, headers, locale, sender: toAuthUser(user) });
+    return sendSupportEmail({
+      formData,
+      headers,
+      locale,
+      request,
+      sender: toAuthUser(user),
+      supabase,
+    });
   }
 
   const returnPath = `${localizePath(locale, "/about")}?tab=join`;
@@ -81,6 +101,7 @@ export default function About({ loaderData }: Route.ComponentProps) {
   return (
     <AboutPage
       feedback={loaderData.feedback}
+      formToken={loaderData.formToken}
       tab={loaderData.tab}
       teamConnections={loaderData.teamConnections}
     />
