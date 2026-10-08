@@ -15,6 +15,8 @@ export const locationVisibilities = ["exact", "approximate", "neighborhood_only"
 export type LocationVisibility = (typeof locationVisibilities)[number];
 
 export type SubmissionFormValues = {
+  /** Absent when the form has no activities field, so saving leaves them unchanged. */
+  activities?: string | null;
   address: string;
   category: CategoryKey | null;
   categories: string[];

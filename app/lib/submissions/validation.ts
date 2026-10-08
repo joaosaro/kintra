@@ -27,6 +27,7 @@ export type SubmissionErrors = Partial<
 type RawSubmissionForm = Record<
   keyof Omit<
     SubmissionFormValues,
+    | "activities"
     | "category"
     | "categories"
     | "latitude"
@@ -41,6 +42,7 @@ type RawSubmissionForm = Record<
   >,
   string
 > & {
+  activities?: string;
   entranceCriteria: string;
   howToJoin: string;
   categories: string[];
@@ -108,6 +110,7 @@ export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormV
     : null;
 
   return {
+    ...(raw.activities === undefined ? {} : { activities: nullableText(raw.activities) }),
     address: raw.address.trim(),
     category,
     categories: additionalCategories,
@@ -133,6 +136,7 @@ export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormV
 export function submissionFormFromFormData(formData: FormData) {
   const value = (name: string) => String(formData.get(name) ?? "");
   const values = normalizeSubmissionForm({
+    ...(formData.has("activities") ? { activities: value("activities") } : {}),
     address: value("address"),
     categories: formData.getAll("categories").map(String),
     city: value("city"),

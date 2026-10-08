@@ -1,4 +1,8 @@
 import {
+  activitiesFromText,
+  activitiesTextFromActivities,
+} from "~/lib/organizations/activities-text";
+import {
   howToJoinFromSupportOptions,
   supportOptionsFromHowToJoin,
 } from "~/lib/organizations/how-to-join";
@@ -28,6 +32,7 @@ const submissionFields = `
   description,
   entrance_criteria,
   support_options,
+  activities,
   primary_category,
   categories,
   city,
@@ -67,6 +72,7 @@ const concreteSubmissionFields = `
   description,
   entrance_criteria,
   support_options,
+  activities,
   primary_category,
   categories,
   city,
@@ -240,6 +246,7 @@ function mapSubmission(row: DatabaseRow): SubmissionRecord {
     entranceCriteria: row.entrance_criteria ? String(row.entrance_criteria) : null,
     howToJoin: howToJoinFromSupportOptions(row.support_options),
     id: String(row.id),
+    activities: activitiesTextFromActivities(row.activities),
     latitude: row.latitude === null ? null : Number(row.latitude),
     locationVisibility: (row.location_visibility as SubmissionRecord["locationVisibility"]) ?? null,
     longitude: row.longitude === null ? null : Number(row.longitude),
@@ -281,6 +288,9 @@ function submissionPayload(values: SubmissionFormValues, id?: string) {
 function toProfileDatabaseValues(values: SubmissionFormValues) {
   const payload = {
     ...(values.howToJoin ? { support_options: supportOptionsFromHowToJoin(values.howToJoin) } : {}),
+    ...(values.activities === undefined
+      ? {}
+      : { activities: activitiesFromText(values.activities) }),
     address: values.address,
     primary_category: values.category,
     categories: values.categories,

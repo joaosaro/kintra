@@ -145,7 +145,7 @@ export type OrganizationDetail = OrganizationSummary & {
     timeLabel: string;
     title: string;
     description: string;
-    imageTone: "brunch" | "jars" | "clothes";
+    imageTone?: "brunch" | "jars" | "clothes";
   }>;
   supportOptions: Array<{
     id: string;
