@@ -678,21 +678,6 @@ export const ownershipChallengeNote = style({
   lineHeight: 1.5,
 });
 
-export const heroImageSingle = style({
-  width: "100%",
-});
-
-export const heroImageGrid = style({
-  display: "grid",
-  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-  gap: 14,
-  "@media": {
-    "screen and (max-width: 700px)": {
-      gridTemplateColumns: "1fr",
-    },
-  },
-});
-
 export const heroImage = style({
   width: "100%",
   minHeight: 320,
@@ -702,6 +687,14 @@ export const heroImage = style({
   border: `1px solid ${vars.color.line}`,
   background: "#fff",
 });
+
+export const closingImage = style([
+  heroImage,
+  {
+    display: "block",
+    marginTop: 40,
+  },
+]);
 
 export const heroFallback = style({
   minHeight: 320,

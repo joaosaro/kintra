@@ -16,7 +16,8 @@ export function ProfileHero({ areaLabel, isUmbrella, organization }: ProfileHero
   const localizedPath = useLocalizedPath();
   const category = getCategory(organization.primaryCategory);
   const isInitiative = organization.organizationType === "initiative";
-  const heroImages = organization.heroImageUrls;
+  // The second photo is shown at the end of the profile, in OrganizationProfile.
+  const [heroImage] = organization.heroImageUrls;
 
   return (
     <section className={styles.hero}>
@@ -67,17 +68,8 @@ export function ProfileHero({ areaLabel, isUmbrella, organization }: ProfileHero
         ))}
       </div>
       {isUmbrella ? <UmbrellaSpacesPanel organization={organization} /> : null}
-      {heroImages.length > 0 ? (
-        <div className={heroImages.length > 1 ? styles.heroImageGrid : styles.heroImageSingle}>
-          {heroImages.map((imageUrl, index) => (
-            <img
-              key={imageUrl}
-              className={styles.heroImage}
-              src={imageUrl}
-              alt={heroImages.length > 1 ? `${organization.name} ${index + 1}` : organization.name}
-            />
-          ))}
-        </div>
+      {heroImage ? (
+        <img className={styles.heroImage} src={heroImage} alt={organization.name} />
       ) : (
         <div
           className={styles.heroFallback}
