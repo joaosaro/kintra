@@ -10,6 +10,7 @@ import {
   getCommunityIdeaDetail,
   joinCommunityIdea,
   leaveCommunityIdea,
+  setCommunityIdeaMemberVisibility,
 } from "~/lib/community-ideas/community-ideas.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
@@ -74,6 +75,17 @@ export async function action({ params, request }: Route.ActionArgs) {
 
   if (intent === "join") {
     return joinCommunityIdea({ formData, headers, idea, locale, supabase, user });
+  }
+
+  if (intent === "set-visibility" && idea.viewerMembership) {
+    return setCommunityIdeaMemberVisibility({
+      formData,
+      headers,
+      idea,
+      locale,
+      supabase,
+      userId: user.id,
+    });
   }
 
   if (intent === "leave") {

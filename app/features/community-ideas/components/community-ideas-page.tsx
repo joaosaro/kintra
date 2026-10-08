@@ -98,9 +98,7 @@ export function CommunityIdeasPage({
         return right.updatedAt.localeCompare(left.updatedAt);
       }
 
-      return (
-        right.supporterCount - left.supporterCount || right.updatedAt.localeCompare(left.updatedAt)
-      );
+      return right.memberCount - left.memberCount || right.updatedAt.localeCompare(left.updatedAt);
     });
   }, [filters, ideas, sort]);
 

@@ -56,6 +56,24 @@ export function JoinIdeaPanel({
           {t("Participation")}:{" "}
           {t(getCommunityIdeaParticipationLabel(idea.viewerMembership.participationType) as TKey)}
         </p>
+        <p className={styles.hint}>
+          {idea.viewerMembership.visibility === "members"
+            ? t("Other people who joined can see you here.")
+            : t("You are hidden from other people who joined.")}
+        </p>
+        <Form method="post">
+          <input type="hidden" name="intent" value="set-visibility" />
+          <input
+            type="hidden"
+            name="visibility"
+            value={idea.viewerMembership.visibility === "members" ? "private" : "members"}
+          />
+          <Button size="sm" type="submit" variant="secondary">
+            {idea.viewerMembership.visibility === "members"
+              ? t("Hide me from other joiners")
+              : t("Show me to other joiners")}
+          </Button>
+        </Form>
         <Form method="post">
           <input type="hidden" name="intent" value="leave" />
           <Button type="submit">{t("Leave idea")}</Button>
@@ -79,7 +97,6 @@ export function JoinIdeaPanel({
             ))}
           </select>
         </div>
-        <p className={styles.hint}>{t("Your participation is private and visible only to you.")}</p>
         <div className={styles.field}>
           <label htmlFor="introNote">{t("Optional intro")}</label>
           <textarea
@@ -89,6 +106,12 @@ export function JoinIdeaPanel({
             placeholder={t("Share what you can help with.")}
           />
         </div>
+        <label className={styles.checkbox}>
+          <input defaultChecked name="showToMembers" type="checkbox" value="yes" />
+          {t(
+            "Show my name, photo, and intro to other people who joined, so we can connect. It is never shown publicly.",
+          )}
+        </label>
         <label className={styles.checkbox}>
           <input name="ageConfirmation" type="checkbox" value="yes" required />
           {t("I confirm I am at least 18 and will not post for someone under 18.")}

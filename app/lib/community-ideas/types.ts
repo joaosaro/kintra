@@ -19,7 +19,7 @@ export const communityIdeaParticipationTypes = [
 ] as const;
 
 export const communityIdeaOrganizerVisibilities = ["members", "public"] as const;
-export const communityIdeaMemberVisibilities = ["private"] as const;
+export const communityIdeaMemberVisibilities = ["members", "private"] as const;
 
 export type CommunityIdeaStatus = (typeof communityIdeaStatuses)[number];
 export type CommunityIdeaParticipationType = (typeof communityIdeaParticipationTypes)[number];
@@ -38,8 +38,6 @@ export type CommunityIdeaSummary = {
   status: CommunityIdeaStatus;
   participationNeeds: CommunityIdeaParticipationType[];
   memberCount: number;
-  /** Members plus the organizer, unless the idea belongs to the placeholder community owner. */
-  supporterCount: number;
   updateCount: number;
   createdAt: string;
   creatorDisplayName: string;
@@ -48,6 +46,7 @@ export type CommunityIdeaSummary = {
 
 export type CommunityIdeaMember = {
   id: string;
+  avatarUrl: string | null;
   displayName: string;
   participationType: CommunityIdeaParticipationType;
   introNote: string | null;
@@ -76,6 +75,7 @@ export type CommunityIdeaDetail = CommunityIdeaSummary & {
   organizerVisibility: CommunityIdeaOrganizerVisibility;
   viewerMembership: CommunityIdeaMember | null;
   members: CommunityIdeaMember[];
+  hiddenMemberCount: number;
   updates: CommunityIdeaUpdate[];
   replies: CommunityIdeaReply[];
   moderationDecision: CommunityIdeaModerationDecision | null;

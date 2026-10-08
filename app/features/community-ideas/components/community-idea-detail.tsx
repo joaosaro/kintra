@@ -88,7 +88,7 @@ export function CommunityIdeaDetail({
                 </span>
                 <span>{t(getCommunityIdeaTypeLabel(idea.ideaType) as TKey)}</span>
                 <span>{location}</span>
-                <span>{t("{{count}} joined", { count: idea.supporterCount })}</span>
+                <span>{t("{{count}} joined", { count: idea.memberCount })}</span>
               </div>
               <p className={styles.multiline}>{idea.description}</p>
             </section>
@@ -147,21 +147,51 @@ export function CommunityIdeaDetail({
             <JoinIdeaPanel idea={idea} isAuthenticated={isAuthenticated} isOwner={isOwner} />
             <section className={styles.panel}>
               <h2>{t("Joined members")}</h2>
-              {idea.members.length === 0 ? (
-                <p>{t("No visible members yet.")}</p>
+              {idea.memberCount === 0 ? (
+                <p>{t("No one has joined yet.")}</p>
               ) : (
                 <div className={styles.stack}>
                   {idea.members.map((member) => (
-                    <article className={styles.timelineItem} key={member.id}>
-                      <strong>{member.displayName}</strong>
-                      <p>
-                        {t(getCommunityIdeaParticipationLabel(member.participationType) as TKey)}
-                      </p>
-                      {member.introNote ? (
-                        <p className={styles.multiline}>{member.introNote}</p>
-                      ) : null}
+                    <article className={styles.memberRow} key={member.id}>
+                      <span className={styles.memberAvatar} aria-hidden="true">
+                        {member.avatarUrl ? (
+                          <img src={member.avatarUrl} alt="" referrerPolicy="no-referrer" />
+                        ) : (
+                          member.displayName.slice(0, 1).toUpperCase()
+                        )}
+                      </span>
+                      <div className={styles.timelineItem}>
+                        <strong>{member.displayName}</strong>
+                        <p>
+                          {t(getCommunityIdeaParticipationLabel(member.participationType) as TKey)}
+                        </p>
+                        {member.introNote ? (
+                          <p className={styles.multiline}>{member.introNote}</p>
+                        ) : null}
+                      </div>
                     </article>
                   ))}
+                  {idea.hiddenMemberCount > 0 ? (
+                    <div className={styles.hiddenMembers}>
+                      <span className={styles.hiddenAvatars} aria-hidden="true">
+                        {Array.from({ length: Math.min(idea.hiddenMemberCount, 5) }, (_, index) => (
+                          <span key={index} />
+                        ))}
+                      </span>
+                      <p className={styles.hint}>
+                        {!isAuthenticated
+                          ? t("Sign in and join to see who is here.")
+                          : idea.viewerMembership || isOwner
+                            ? t(
+                                idea.hiddenMemberCount === 1
+                                  ? "{{count}} person joined privately."
+                                  : "{{count}} people joined privately.",
+                                { count: idea.hiddenMemberCount },
+                              )
+                            : t("Join to see who is here.")}
+                      </p>
+                    </div>
+                  ) : null}
                 </div>
               )}
             </section>

@@ -51,7 +51,6 @@ const ideaFields = `
   created_by,
   creator_display_name,
   organizer_visibility,
-  member_count,
   update_count,
   created_at,
   updated_at
@@ -90,19 +89,14 @@ function getIdeaType(value: unknown): OrganizationType {
 }
 
 function getMemberVisibility(value: unknown): CommunityIdeaMemberVisibility {
-  return value === "private" ? value : "private";
+  return value === "members" ? value : "private";
 }
 
 function getOrganizerVisibility(value: unknown): CommunityIdeaOrganizerVisibility {
   return value === "public" || value === "members" ? value : "members";
 }
 
-const placeholderOwnerId = "00000000-0000-0000-0000-000000000101";
-
-function mapIdeaSummary(row: DatabaseRow): CommunityIdeaSummary {
-  const memberCount = Number(row.member_count ?? 0);
-  const hasOrganizer = Boolean(row.created_by) && row.created_by !== placeholderOwnerId;
-
+function mapIdeaSummary(row: DatabaseRow, memberCount: number): CommunityIdeaSummary {
   return {
     category: getCategory(row.category),
     city: String(row.city ?? ""),
@@ -116,15 +110,36 @@ function mapIdeaSummary(row: DatabaseRow): CommunityIdeaSummary {
     slug: String(row.slug),
     status: getStatus(row.status),
     summary: String(row.summary ?? ""),
-    supporterCount: memberCount + (hasOrganizer ? 1 : 0),
     title: String(row.title ?? ""),
     updateCount: Number(row.update_count ?? 0),
     updatedAt: String(row.updated_at),
   };
 }
 
-function mapMember(row: DatabaseRow): CommunityIdeaMember {
+// Joined counts come from membership rows; the RPC returns numbers only, so
+// visitors who cannot read memberships still see how many people joined.
+async function mapIdeaSummaries(supabase: SupabaseClient, rows: DatabaseRow[]) {
+  const ids = [...new Set(rows.map((row) => String(row.id)))];
+  const counts = new Map<string, number>();
+
+  if (ids.length > 0) {
+    const { data, error } = await supabase.rpc("community_idea_member_counts", { idea_ids: ids });
+
+    if (error) {
+      throw error;
+    }
+
+    for (const row of (data ?? []) as DatabaseRow[]) {
+      counts.set(String(row.idea_id), Number(row.member_count ?? 0));
+    }
+  }
+
+  return rows.map((row) => mapIdeaSummary(row, counts.get(String(row.id)) ?? 0));
+}
+
+function mapMember(row: DatabaseRow, avatarUrl: string | null = null): CommunityIdeaMember {
   return {
+    avatarUrl,
     createdAt: String(row.created_at),
     displayName: String(row.display_name ?? "Member"),
     id: String(row.id),
@@ -247,10 +262,7 @@ export async function listCommunityIdeas(supabase: SupabaseClient, filters: Comm
     throw error;
   }
 
-  return filterIdeas(
-    (data ?? []).map((row) => mapIdeaSummary(row as DatabaseRow)),
-    filters,
-  );
+  return filterIdeas(await mapIdeaSummaries(supabase, (data ?? []) as DatabaseRow[]), filters);
 }
 
 export async function listMyCommunityIdeas(supabase: SupabaseClient, userId: string) {
@@ -276,17 +288,21 @@ export async function listMyCommunityIdeas(supabase: SupabaseClient, userId: str
     throw ownedError ?? joinedError;
   }
 
-  return {
-    joined: (joined ?? [])
-      .flatMap((row) => {
-        const idea = (row as DatabaseRow).community_ideas;
+  const joinedRows = (joined ?? [])
+    .flatMap((row) => {
+      const idea = (row as DatabaseRow).community_ideas;
 
-        return idea && typeof idea === "object" ? [mapIdeaSummary(idea as DatabaseRow)] : [];
-      })
-      .filter(
-        (idea, index, ideas) => ideas.findIndex((candidate) => candidate.id === idea.id) === index,
-      ),
-    owned: (owned ?? []).map((row) => mapIdeaSummary(row as DatabaseRow)),
+      return idea && typeof idea === "object" ? [idea as DatabaseRow] : [];
+    })
+    .filter(
+      (idea, index, ideas) => ideas.findIndex((candidate) => candidate.id === idea.id) === index,
+    );
+  const ownedRows = (owned ?? []) as DatabaseRow[];
+  const summaries = await mapIdeaSummaries(supabase, [...joinedRows, ...ownedRows]);
+
+  return {
+    joined: summaries.slice(0, joinedRows.length),
+    owned: summaries.slice(joinedRows.length),
   };
 }
 
@@ -305,10 +321,33 @@ export async function listPendingCommunityIdeas(supabase: SupabaseClient) {
     throw error;
   }
 
-  return (data ?? []).map((row) => ({
-    ...mapIdeaSummary(row as DatabaseRow),
-    createdBy: String((row as DatabaseRow).created_by),
+  const rows = (data ?? []) as DatabaseRow[];
+  const summaries = await mapIdeaSummaries(supabase, rows);
+
+  return summaries.map((summary, index) => ({
+    ...summary,
+    createdBy: String(rows[index].created_by),
   }));
+}
+
+async function getMemberAvatars(supabase: SupabaseClient, userIds: string[]) {
+  const avatars = new Map<string, string>();
+
+  if (userIds.length === 0) {
+    return avatars;
+  }
+
+  const { data } = await supabase.from("profiles").select("id, avatar_url").in("id", userIds);
+
+  for (const profile of data ?? []) {
+    const avatarUrl = String(profile.avatar_url ?? "").trim();
+
+    if (avatarUrl) {
+      avatars.set(String(profile.id), avatarUrl);
+    }
+  }
+
+  return avatars;
 }
 
 export async function getCommunityIdeaDetail(
@@ -334,7 +373,7 @@ export async function getCommunityIdeaDetail(
     return null;
   }
 
-  const idea = mapIdeaSummary(data as DatabaseRow);
+  const [idea] = await mapIdeaSummaries(supabase, [data as DatabaseRow]);
   const detailBase = data as DatabaseRow;
   const [
     { data: members },
@@ -343,12 +382,17 @@ export async function getCommunityIdeaDetail(
     membershipResult,
     moderationDecisionResult,
   ] = await Promise.all([
-    supabase
-      .from("community_idea_members")
-      .select("id, display_name, participation_type, intro_note, visibility, created_at")
-      .eq("idea_id", idea.id)
-      .in("visibility", ["members", "public"])
-      .order("created_at", { ascending: true }),
+    // RLS returns "members" rows only to fellow participants of this idea.
+    userId
+      ? supabase
+          .from("community_idea_members")
+          .select(
+            "id, user_id, display_name, participation_type, intro_note, visibility, created_at",
+          )
+          .eq("idea_id", idea.id)
+          .eq("visibility", "members")
+          .order("created_at", { ascending: true })
+      : Promise.resolve({ data: null }),
     supabase
       .from("community_idea_updates")
       .select("id, body, author_display_name, created_at")
@@ -383,12 +427,22 @@ export async function getCommunityIdeaDetail(
       : Promise.resolve({ data: null }),
   ]);
 
+  const memberRows = (members ?? []) as DatabaseRow[];
+  const avatarsByUserId = await getMemberAvatars(
+    supabase,
+    memberRows.map((row) => String(row.user_id)),
+  );
+  const visibleMembers = memberRows.map((row) =>
+    mapMember(row, avatarsByUserId.get(String(row.user_id)) ?? null),
+  );
+
   return {
     ...idea,
     createdBy: String(detailBase.created_by ?? ""),
     creatorDisplayName: String(detailBase.creator_display_name ?? "Organizer"),
     description: String(detailBase.description ?? ""),
-    members: (members ?? []).map((row) => mapMember(row as DatabaseRow)),
+    hiddenMemberCount: Math.max(idea.memberCount - visibleMembers.length, 0),
+    members: visibleMembers,
     moderationDecision: moderationDecisionResult.data
       ? mapModerationDecision(moderationDecisionResult.data as DatabaseRow)
       : null,
@@ -442,7 +496,7 @@ export async function createCommunityIdea({
         participation_type: "organize",
         public_posting_age_confirmed_at: new Date().toISOString(),
         user_id: user.id,
-        visibility: "private",
+        visibility: "members",
       });
 
       if (organizerError) {
@@ -603,6 +657,32 @@ function toJoinPayload(
     user_id: context.userId,
     visibility: values.visibility,
   };
+}
+
+export async function setCommunityIdeaMemberVisibility({
+  formData,
+  headers,
+  idea,
+  locale,
+  supabase,
+  userId,
+}: {
+  formData: FormData;
+  headers: Headers;
+  idea: CommunityIdeaDetail;
+  locale: SupportedLocale;
+  supabase: SupabaseClient;
+  userId: string;
+}) {
+  const visibility = getMemberVisibility(formData.get("visibility"));
+
+  await supabase
+    .from("community_idea_members")
+    .update({ visibility })
+    .eq("idea_id", idea.id)
+    .eq("user_id", userId);
+
+  throw redirect(getIdeaPath(locale, idea.slug), { headers });
 }
 
 export async function leaveCommunityIdea({
