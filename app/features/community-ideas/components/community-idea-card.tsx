@@ -5,6 +5,7 @@ import { ButtonLink } from "~/components/ui/button";
 import { useLocale, useLocalizedPath } from "~/lib/i18n-react";
 
 import { CommunityIdeaCategoryIllustration } from "./community-idea-category-illustration";
+import { getSupporterCount } from "../idea-stage";
 import * as styles from "./community-ideas.css";
 
 import type { CommunityIdeaSummary } from "~/lib/community-ideas/types";
@@ -30,6 +31,7 @@ function getStage(idea: CommunityIdeaSummary) {
 }
 
 export function CommunityIdeaCard({ idea }: Props) {
+  const supporterCount = getSupporterCount(idea);
   const { t } = useTranslation();
   const locale = useLocale();
   const localizedPath = useLocalizedPath();
@@ -54,8 +56,8 @@ export function CommunityIdeaCard({ idea }: Props) {
       <div className={styles.ideaSignals}>
         <strong>
           <Icon name="users" />
-          {t(idea.memberCount === 1 ? "{{count}} supporter" : "{{count}} supporters", {
-            count: idea.memberCount,
+          {t(supporterCount === 1 ? "{{count}} supporter" : "{{count}} supporters", {
+            count: supporterCount,
           })}
         </strong>
         <span>{t("By {{name}}", { name: idea.creatorDisplayName })}</span>
