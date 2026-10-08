@@ -20,6 +20,8 @@ function readForm(form: HTMLFormElement): ProfileCompletionInput {
     description: readText(data, "description"),
     entranceCriteria: readText(data, "entranceCriteria"),
     howToJoin: readText(data, "howToJoin"),
+    publicPositionStatus: readText(data, "publicPositionStatus"),
+    religiousAffiliationStatus: readText(data, "religiousAffiliationStatus"),
     websiteUrl: readText(data, "websiteUrl"),
   };
 }
@@ -31,7 +33,12 @@ function readForm(form: HTMLFormElement): ProfileCompletionInput {
  */
 export function useLiveProfileCompletion(
   initial: ProfileCompletionInput,
-  media: { canAddLogo: boolean; hasLogo: boolean; photoCount: number },
+  media: {
+    canAddLogo: boolean;
+    canEditDisclosures: boolean;
+    hasLogo: boolean;
+    photoCount: number;
+  },
 ) {
   const [input, setInput] = useState(initial);
   const refresh = useCallback((form: HTMLFormElement) => setInput(readForm(form)), []);

@@ -12,6 +12,8 @@ export function useProfileCompletionCopy() {
     location: t("Add the city"),
     logo: t("Add a logo"),
     photos: t("Add two photos"),
+    publicPosition: t("Add the political alignment disclosure"),
+    religiousAffiliation: t("Add the religious affiliation disclosure"),
   };
 
   return {

@@ -114,7 +114,7 @@ export default function OrganizationEditRoute({ actionData, loaderData }: Route.
     <OrganizationEditForm
       canEditEntityType={false}
       canEditModeration={loaderData.curatorAccess}
-      canManageMedia={loaderData.curatorAccess}
+      canManageMedia
       cancelPath={cancelPath}
       errors={{
         ...(actionData?.errors ?? {}),

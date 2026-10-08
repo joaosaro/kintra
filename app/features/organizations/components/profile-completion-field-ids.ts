@@ -8,4 +8,6 @@ export const profileCompletionFieldIds: Partial<Record<ProfileCompletionItemId, 
   location: "profile-field-city",
   logo: "profile-field-logo",
   photos: "profile-field-photos",
+  publicPosition: "profile-field-public-position",
+  religiousAffiliation: "profile-field-religious-affiliation",
 };

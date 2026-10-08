@@ -1164,6 +1164,8 @@ const en = {
   "Add the city": "Add the city",
   "Add a logo": "Add a logo",
   "Add two photos": "Add two photos",
+  "Add the political alignment disclosure": "Add the political alignment disclosure",
+  "Add the religious affiliation disclosure": "Add the religious affiliation disclosure",
   "e.g. Join our Saturday cleanups, volunteer at the kitchen, or write to us to propose an activity.":
     "e.g. Join our Saturday cleanups, volunteer at the kitchen, or write to us to propose an activity.",
   "e.g. Ages 18+, annual fee of 20 €, monthly dues of 5 €, residents of the neighbourhood.":

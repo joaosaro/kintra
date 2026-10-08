@@ -1182,6 +1182,8 @@ const pt = {
   "Add the city": "Adiciona a cidade",
   "Add a logo": "Adiciona um logótipo",
   "Add two photos": "Adiciona duas fotografias",
+  "Add the political alignment disclosure": "Adiciona a declaração de alinhamento político",
+  "Add the religious affiliation disclosure": "Adiciona a declaração de filiação religiosa",
   "e.g. Join our Saturday cleanups, volunteer at the kitchen, or write to us to propose an activity.":
     "ex.: Participa nas nossas limpezas de sábado, faz voluntariado na cozinha ou escreve-nos para propor uma atividade.",
   "e.g. Ages 18+, annual fee of 20 €, monthly dues of 5 €, residents of the neighbourhood.":

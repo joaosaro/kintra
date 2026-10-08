@@ -5,11 +5,15 @@ export type ProfileCompletionItemId =
   | "logo"
   | "contact"
   | "location"
-  | "photos";
+  | "photos"
+  | "publicPosition"
+  | "religiousAffiliation";
 
 export type ProfileCompletionInput = {
   /** Set to false when the person filling the profile cannot upload a logo. */
   canAddLogo?: boolean;
+  /** Set to true when the person can edit the politics and religion disclosures (curators). */
+  canEditDisclosures?: boolean;
   city?: string | null;
   contactEmail?: string | null;
   description?: string | null;
@@ -17,6 +21,8 @@ export type ProfileCompletionInput = {
   hasLogo?: boolean;
   howToJoin?: string | null;
   photoCount?: number;
+  publicPositionStatus?: string | null;
+  religiousAffiliationStatus?: string | null;
   websiteUrl?: string | null;
 };
 
@@ -42,6 +48,8 @@ const itemDefinitions: Array<{ id: ProfileCompletionItemId; key: boolean; weight
   { id: "contact", key: false, weight: 10 },
   { id: "location", key: false, weight: 5 },
   { id: "photos", key: false, weight: 5 },
+  { id: "publicPosition", key: false, weight: 2 },
+  { id: "religiousAffiliation", key: false, weight: 2 },
 ];
 
 /** Photos needed to count the gallery as filled in. */
@@ -60,9 +68,16 @@ export function getProfileCompletion(input: ProfileCompletionInput): ProfileComp
     location: hasText(input.city),
     logo: input.hasLogo === true,
     photos: (input.photoCount ?? 0) >= minPhotos,
+    publicPosition: hasText(input.publicPositionStatus),
+    religiousAffiliation: hasText(input.religiousAffiliationStatus),
   };
   const items = itemDefinitions
     .filter((definition) => definition.id !== "logo" || input.canAddLogo !== false)
+    .filter(
+      (definition) =>
+        (definition.id !== "publicPosition" && definition.id !== "religiousAffiliation") ||
+        input.canEditDisclosures === true,
+    )
     .map((definition) => ({ ...definition, done: done[definition.id] }));
   const totalWeight = items.reduce((total, item) => total + item.weight, 0);
   const doneWeight = items.reduce((total, item) => total + (item.done ? item.weight : 0), 0);

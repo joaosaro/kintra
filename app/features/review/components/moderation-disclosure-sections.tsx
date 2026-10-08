@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { Field, Select, TextArea } from "~/components/ui/field";
+import { profileCompletionFieldIds as fieldIds } from "~/features/organizations/components/profile-completion-field-ids";
 import { publicPositionStatuses, religiousAffiliationStatuses } from "~/lib/organizations/types";
 
 import {
@@ -21,6 +22,7 @@ export function ModerationDisclosureSections({ submission }: { submission: Edita
         <div className={styles.fields}>
           <Field label={t("Political alignment disclosure")} hint={t("Optional")}>
             <Select
+              id={fieldIds.publicPosition}
               name="publicPositionStatus"
               defaultValue={submission.publicPositionStatus ?? ""}
             >
@@ -49,6 +51,7 @@ export function ModerationDisclosureSections({ submission }: { submission: Edita
         <div className={styles.fields}>
           <Field label={t("Religious affiliation disclosure")} hint={t("Optional")}>
             <Select
+              id={fieldIds.religiousAffiliation}
               name="religiousAffiliationStatus"
               defaultValue={submission.religiousAffiliationStatus ?? ""}
             >
