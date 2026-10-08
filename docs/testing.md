@@ -88,6 +88,8 @@ supabase start
 npm run e2e:owner
 ```
 
+`npm run e2e:all` runs the whole suite: the public tests against your `.env` project, then the owner test against the local stack.
+
 In GitHub Actions the `e2e-local-supabase` job does the same on every PR that touches the app, migrations, or E2E tests.
 
 ### Service Role Key Usage
