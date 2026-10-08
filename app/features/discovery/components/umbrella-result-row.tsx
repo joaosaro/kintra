@@ -47,13 +47,13 @@ export function UmbrellaResultRow({ item, selection }: UmbrellaResultRowProps) {
         <div className={rowStyles.heading}>
           <h2>{item.umbrella.name}</h2>
         </div>
-        <p className={rowStyles.categoryLine}>
+        <p className={`${rowStyles.categoryLine} ${styles.areasLine}`}>
           <span className={rowStyles.neighborhood}>
             {t(item.matchingCount === 1 ? "{{count}} local space" : "{{count}} local spaces", {
               count: item.matchingCount,
             })}
           </span>
-          <span className={rowStyles.category} style={{ color: color.text }}>
+          <span className={`${rowStyles.category} ${styles.areas}`} style={{ color: color.text }}>
             {item.matchedAreas.join(" / ")}
           </span>
         </p>

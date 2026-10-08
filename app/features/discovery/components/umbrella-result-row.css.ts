@@ -1,4 +1,4 @@
-import { style } from "@vanilla-extract/css";
+import { globalStyle, style } from "@vanilla-extract/css";
 
 import { vars } from "~/styles/theme.css";
 
@@ -21,8 +21,25 @@ export const umbrellaRow = style([
     },
     "@media": {
       "screen and (max-width: 620px)": {
-        gridTemplateColumns: "44px minmax(0,1fr)",
+        gridTemplateColumns: "56px minmax(0,1fr)",
       },
     },
   },
 ]);
+
+export const areasLine = style({
+  flexWrap: "wrap",
+  rowGap: 2,
+});
+
+globalStyle(`${areasLine} > span:first-child`, {
+  flex: "0 0 auto",
+});
+
+export const areas = style({
+  display: "-webkit-box",
+  minWidth: 0,
+  overflow: "hidden",
+  WebkitBoxOrient: "vertical",
+  WebkitLineClamp: 2,
+});
