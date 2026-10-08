@@ -1112,6 +1112,14 @@ const en = {
   "Read the media and takedown terms": "Read the media and takedown terms",
   "Confirm the media rights and consent statement before uploading.":
     "Confirm the media rights and consent statement before uploading.",
+  "Before you submit": "Before you submit",
+  "Kintrae lists communities that are:": "Kintrae lists communities that are:",
+  "Open to others.": "Open to others.",
+  "Anyone who fits its criteria, manifesto or rules can take part, help out and help it grow.":
+    "Anyone who fits its criteria, manifesto or rules can take part, help out and help it grow.",
+  "Not run for profit.": "Not run for profit.",
+  "Some people may be paid, but the group itself is built on community and volunteers, not on making money, even in disguised ways.":
+    "Some people may be paid, but the group itself is built on community and volunteers, not on making money, even in disguised ways.",
   "Before you submit images": "Before you submit images",
   "I have the rights or permission to share these images and let Kintrae use them in the directory. Anyone clearly identifiable agreed to publication; for a child, I have permission from a parent or legal guardian.":
     "I have the rights or permission to share these images and let Kintrae use them in the directory. Anyone clearly identifiable agreed to publication; for a child, I have permission from a parent or legal guardian.",

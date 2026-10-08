@@ -78,6 +78,17 @@ not be silently treated as though the contributor removed the logo.
   curator-only classification fields, public publication controls, or hidden
   safety data
 
+## Eligibility Guide
+
+The submission form shows a short, read-only "Before you submit" checklist (not
+checkboxes, so no extra attestation). Kintrae lists communities that are:
+
+- open to others who fit their criteria, manifesto or rules, to take part, help out and grow;
+- not run for profit, including disguised profit. Paid staff are fine, but the
+  group itself rests on community and volunteers.
+
+Moderation remains the enforcement point.
+
 ## Lifecycle
 
 ```mermaid
