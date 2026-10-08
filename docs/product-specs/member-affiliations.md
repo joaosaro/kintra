@@ -69,7 +69,8 @@ visible to anyone signed in to Kintrae; members may remove their connection.
 
 Signed-out visitors always see an illustrative blurred avatar/name preview with a
 sign-in link. It is synthetic, hidden from assistive technology, and does not
-indicate an actual count. Real names, avatar URLs, user IDs, and relationship
+indicate an actual count. The discovery list shows every visitor the total
+number of people connected to each entry, as an aggregate only. Real names, avatar URLs, user IDs, and relationship
 records are absent from anonymous HTML and loader data.
 
 ## Member Profile Journey
@@ -115,7 +116,8 @@ Required rules:
 - Let members remove affiliations without curator approval.
 - Show affiliation records on organization pages, with member details blurred
   for anonymous visitors.
-- Do not use affiliation counts for public ranking or recommendation.
+- Affiliation counts may raise an entry's discovery listing order, capped so
+  they never outweigh ownership, how to join, or recency (see `discovery.md`).
 - Let signed-in visitors see the member list.
 - Apply the same authenticated audience rule across spaces and initiatives.
 

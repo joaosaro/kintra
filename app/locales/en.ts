@@ -857,6 +857,8 @@ const en = {
   "{{count}} results": "{{count}} results",
   "{{count}} local space": "{{count}} local space",
   "{{count}} local spaces": "{{count}} local spaces",
+  "{{count}} person connected": "{{count}} person connected",
+  "{{count}} people connected": "{{count}} people connected",
   "{{distance}} from the city center": "{{distance}} from the city center",
   "{{distance}} from you": "{{distance}} from you",
   "{{name}} logo": "{{name}} logo",

@@ -30,7 +30,8 @@ export const discoveryIndexFields = `
   organization_legal_form,
   public_position_status,
   religious_affiliation_status,
-  listing_score
+  listing_score,
+  connection_count
 `;
 
 function entryTypeFromRow(value: unknown): DirectoryEntryType {
@@ -74,5 +75,6 @@ export function mapDiscoveryIndexEntry(row: IndexRow): DiscoveryIndexEntry {
     religiousAffiliationStatus:
       (row.religious_affiliation_status as ReligiousAffiliationStatus | null) ?? null,
     listingScore: row.listing_score == null ? 0 : Number(row.listing_score),
+    connectionCount: row.connection_count == null ? 0 : Number(row.connection_count),
   };
 }

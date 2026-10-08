@@ -13,7 +13,10 @@ import {
   parseDiscoveryPage,
   withoutGroupMembers,
 } from "../../app/lib/discovery/pagination";
-import { composeDiscoveryResults } from "../../app/lib/discovery/result-composition";
+import {
+  composeDiscoveryResults,
+  getResultConnectionCount,
+} from "../../app/lib/discovery/result-composition";
 import {
   isServerSearchable,
   normalizeSearchRequestQuery,
@@ -41,6 +44,7 @@ function entry(overrides: Partial<DiscoveryIndexEntry> & Pick<DiscoveryIndexEntr
     publicPositionStatus: null,
     religiousAffiliationStatus: null,
     listingScore: 0,
+    connectionCount: 0,
     ...overrides,
   } satisfies DiscoveryIndexEntry;
 }
@@ -292,6 +296,91 @@ test("browse order puts owners first, then how to join, then recency and complet
     "Recente",
     "Baldio",
   ]);
+});
+
+test("more connected people break ties the capped listing score leaves", () => {
+  const { results } = composeDiscoveryResults({
+    organizations: indexEntriesToSummaries([
+      entry({ id: "few", name: "Alfama Viva", listingScore: 32, connectionCount: 8 }),
+      entry({ id: "many", name: "Zona Cheia", listingScore: 32, connectionCount: 40 }),
+      entry({ id: "higher", name: "Bairro Gerido", listingScore: 256 }),
+    ]),
+    query: "",
+  });
+
+  assert.deepEqual(names(results), ["Bairro Gerido", "Zona Cheia", "Alfama Viva"]);
+});
+
+test("a group's connection count adds up its listed spaces", () => {
+  const { results } = composeDiscoveryResults({
+    organizations: indexEntriesToSummaries([
+      umbrella,
+      ...members.map((member, index) => ({ ...member, connectionCount: index + 1 })),
+    ]),
+    query: "",
+  });
+  const group = results.find((item) => item.type === "umbrella_group");
+
+  assert.ok(group);
+  assert.equal(getResultConnectionCount(group), 1 + 2 + 3);
+});
+
+test("Kintrae listings stay out of the top three when browsing", () => {
+  const { results } = composeDiscoveryResults({
+    organizations: indexEntriesToSummaries([
+      entry({ id: "site", name: "Kintrae Lab", listingScore: 500, connectionCount: 50 }),
+      entry({ id: "a", name: "Alfama Viva", listingScore: 3 }),
+      entry({ id: "b", name: "Bairro Alto", listingScore: 2 }),
+      entry({ id: "c", name: "Campo de Ourique", listingScore: 1 }),
+      entry({ id: "d", name: "Damaia Unida" }),
+    ]),
+    query: "",
+  });
+
+  assert.deepEqual(names(results).slice(0, 3), ["Alfama Viva", "Bairro Alto", "Campo de Ourique"]);
+});
+
+test("a Kintrae search match waits for three communities", () => {
+  const organizations = indexEntriesToSummaries([
+    entry({ id: "site", name: "Lab Kintrae", listingScore: 500 }),
+    entry({ id: "a", name: "Lab Comunitário" }),
+    entry({ id: "b", name: "Lab de Bairro" }),
+    entry({ id: "c", name: "Lab Aberto" }),
+    entry({ id: "d", name: "Lab Zero" }),
+  ]);
+  const { results } = composeDiscoveryResults({ organizations, query: "lab" });
+
+  assert.equal(names(results).indexOf("Lab Kintrae"), 3);
+});
+
+test("Kintrae follows the last community when there are fewer than three", () => {
+  const { results } = composeDiscoveryResults({
+    organizations: indexEntriesToSummaries([
+      entry({ id: "site", name: "Kintrae Lab", listingScore: 500 }),
+      entry({ id: "a", name: "Alfama Viva" }),
+    ]),
+    query: "",
+  });
+
+  assert.deepEqual(names(results), ["Alfama Viva", "Kintrae Lab"]);
+});
+
+test("only an exact search of three or more characters can put Kintrae on top", () => {
+  const organizations = indexEntriesToSummaries([
+    entry({ id: "site", name: "Kintrae Lab", listingScore: 500 }),
+    entry({ id: "a", name: "Kinder Arroios" }),
+    entry({ id: "b", name: "Kinema Bairro" }),
+    entry({ id: "c", name: "Kinésio Lisboa" }),
+  ]);
+
+  assert.equal(
+    names(composeDiscoveryResults({ organizations, query: "kin" }).results)[3],
+    "Kintrae Lab",
+  );
+  assert.equal(
+    names(composeDiscoveryResults({ organizations, query: "Kintrae Lab" }).results)[0],
+    "Kintrae Lab",
+  );
 });
 
 test("a group ranks by its best member", () => {

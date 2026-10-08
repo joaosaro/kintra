@@ -8,6 +8,7 @@ import { useLocalizedPath } from "~/lib/i18n-react";
 import { getCategory } from "~/lib/organizations/fixtures";
 import { getCityLabel } from "~/lib/organizations/location-labels";
 
+import { ConnectionCount } from "./connection-count";
 import * as styles from "./organization-card.css";
 import { SaveButton } from "./save-button";
 
@@ -130,6 +131,7 @@ export function OrganizationCard({
               {areaLabel}
             </span>
           ) : null}
+          <ConnectionCount count={organization.connectionCount ?? 0} />
         </div>
 
         <h2 className={styles.title}>{organization.name}</h2>

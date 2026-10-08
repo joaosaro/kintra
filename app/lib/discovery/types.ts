@@ -103,6 +103,8 @@ export type DiscoveryIndexEntry = {
   religiousAffiliationStatus: ReligiousAffiliationStatus | null;
   /** Browse priority from the public view (owner, how to join, recency, completeness). */
   listingScore: number;
+  /** People connected to the entry (affiliations plus the owner); an aggregate only. */
+  connectionCount: number;
 };
 
 export type DiscoveryIndex = {

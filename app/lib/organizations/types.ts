@@ -104,6 +104,8 @@ export type OrganizationSummary = {
   religiousAffiliationStatus: ReligiousAffiliationStatus | null;
   /** Discovery browse priority; only set on summaries built from the index. */
   listingScore?: number;
+  /** People connected to the entry; only set on summaries built from the index. */
+  connectionCount?: number;
 };
 
 export type OrganizationUmbrellaSummary = {

@@ -869,6 +869,8 @@ const pt = {
   "{{count}} results": "{{count}} resultados",
   "{{count}} local space": "{{count}} espaço local",
   "{{count}} local spaces": "{{count}} espaços locais",
+  "{{count}} person connected": "{{count}} pessoa ligada",
+  "{{count}} people connected": "{{count}} pessoas ligadas",
   "{{distance}} from the city center": "{{distance}} do centro da cidade",
   "{{distance}} from you": "{{distance}} de ti",
   "{{name}} logo": "Logótipo de {{name}}",

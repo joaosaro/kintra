@@ -3,9 +3,11 @@ import { Link } from "react-router";
 
 import { Icon } from "~/components/icons";
 import { CategoryMark } from "~/components/ui/category-mark";
+import { getResultConnectionCount } from "~/lib/discovery/result-composition";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { getCategory } from "~/lib/organizations/fixtures";
 
+import { ConnectionCount } from "./connection-count";
 import * as rowStyles from "./result-row.css";
 import * as styles from "./umbrella-result-row.css";
 
@@ -53,6 +55,7 @@ export function UmbrellaResultRow({ item, selection }: UmbrellaResultRowProps) {
               count: item.matchingCount,
             })}
           </span>
+          <ConnectionCount count={getResultConnectionCount(item)} />
           <span className={`${rowStyles.category} ${styles.areas}`} style={{ color: color.text }}>
             {item.matchedAreas.join(" / ")}
           </span>

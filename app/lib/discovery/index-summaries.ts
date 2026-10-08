@@ -54,6 +54,7 @@ export function indexEntriesToSummaries(entries: DiscoveryIndexEntry[]): Organiz
       religiousAffiliationStatus: entry.religiousAffiliationStatus,
       // Indexes cached before the score existed have no value; treat as unranked.
       listingScore: entry.listingScore ?? 0,
+      connectionCount: entry.connectionCount ?? 0,
     };
   });
 }
