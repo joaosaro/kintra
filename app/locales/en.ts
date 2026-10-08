@@ -209,6 +209,7 @@ const en = {
   "Vila Franca de Xira": "Vila Franca de Xira",
   Close: "Close",
   "Close organization card": "Close organization card",
+  "Close map": "Close map",
   "Close menu": "Close menu",
   Connected: "Connected",
   "Community knowledge": "Community knowledge",

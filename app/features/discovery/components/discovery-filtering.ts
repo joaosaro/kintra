@@ -179,12 +179,11 @@ export function getLocationConfig(locationFilter: LocationFilter) {
 export function shouldShowMap({
   hydrated,
   isMobileViewport,
-  view,
+  mobileMapRequested,
 }: {
   hydrated: boolean;
-  isInitiativeMode: boolean;
   isMobileViewport: boolean;
-  view: "list" | "map";
+  mobileMapRequested: boolean;
 }) {
   if (!hydrated) {
     return false;
@@ -194,7 +193,7 @@ export function shouldShowMap({
     return true;
   }
 
-  return view === "map";
+  return mobileMapRequested;
 }
 
 export function getSelectedOrganization(

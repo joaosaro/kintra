@@ -214,6 +214,7 @@ const pt = {
   "Vila Franca de Xira": "Vila Franca de Xira",
   Close: "Fechar",
   "Close organization card": "Fechar cartão da organização",
+  "Close map": "Fechar mapa",
   "Close menu": "Fechar menu",
   Connected: "Ligado",
   "Community knowledge": "Conhecimento comunitário",

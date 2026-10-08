@@ -7,7 +7,6 @@ import { DiscoveryFiltersBar } from "./discovery-filters-bar";
 import { DiscoveryIntro } from "./discovery-intro";
 import { DiscoveryResultsList } from "./discovery-results-list";
 import { DiscoveryResultsMeta } from "./discovery-results-meta";
-import { MobileViewToggle } from "./mobile-view-toggle";
 import * as styles from "./results-panel.css";
 
 import type { ResultsPanelProps } from "./results-panel.types";
@@ -17,11 +16,9 @@ export function ResultsPanel({
   filters,
   hideControls = false,
   isLoading,
-  onMobileViewToggle,
   onOpenGuide,
   resultSet,
   selection,
-  view,
   viewer,
 }: ResultsPanelProps) {
   const { t } = useTranslation();
@@ -62,7 +59,6 @@ export function ResultsPanel({
           trustLine={trustLine}
         />
         <div className={styles.resultsActions}>
-          <MobileViewToggle onToggle={onMobileViewToggle} view={view} />
           <DiscoveryContributionPrompt />
         </div>
       </div>
