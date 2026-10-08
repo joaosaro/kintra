@@ -10,7 +10,7 @@
     "storybook": "storybook dev -p 6006 --disable-telemetry",
     "storybook:build": "storybook build --disable-telemetry",
     "test": "vite-node --config tests/vite.config.ts tests/run.ts",
-    "e2e": "playwright test",
+    "e2e": "scripts/e2e.sh",
     "e2e:owner": "scripts/e2e-local-supabase.sh",
     "e2e:ui": "playwright test --ui",
     "e2e:debug": "playwright test --debug",

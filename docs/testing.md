@@ -88,7 +88,9 @@ supabase start
 npm run e2e:owner
 ```
 
-In GitHub Actions the `e2e-local-supabase` job does the same on every PR that touches the app, migrations, or E2E tests.
+`npm run e2e` runs the whole suite: the public tests against your `.env` project, then the owner test against the local stack if it is running (otherwise it prints a skip notice). `npm run e2e:owner` runs only the owner test.
+
+In GitHub Actions the `E2E` workflow runs it against a fresh local stack on every PR that touches the app, migrations, or E2E tests.
 
 ### Service Role Key Usage
 
@@ -168,17 +170,12 @@ This is optional for lightweight test suites but recommended for large projects 
 
 ## CI/CD Testing
 
-The GitHub Actions workflow (`.github/workflows/e2e-optional.yml`) runs E2E tests when:
+The GitHub Actions workflow (`.github/workflows/e2e.yml`) runs on PRs that touch app code, migrations, tests, or configuration. One job runs two passes:
 
-- PR touches app code, tests, or configuration
-- Supabase credentials are configured in repository secrets
-- Tests are marked as "optional" and do not block merging
+- **Public suite (advisory):** runs against the hosted project in repository secrets. Skipped when the secrets are missing; a failure is reported but does not block merging.
+- **Owner media test (blocking):** starts a throwaway local Supabase stack with `supabase start` and runs `tests/e2e/owner-media.spec.ts` against it. Needs no secrets.
 
-To enable E2E in CI:
-
-1. Add `VITE_SUPABASE_URL` to GitHub repository secrets
-2. Add `VITE_SUPABASE_PUBLISHABLE_KEY` to GitHub repository secrets
-3. Add `SUPABASE_SERVICE_ROLE_KEY` to GitHub repository secrets (for future admin operations)
+To enable the public suite in CI, add `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SERVICE_ROLE_KEY` to the repository secrets.
 
 Secrets are never logged and test reports are uploaded as artifacts for manual review.
 
@@ -186,8 +183,8 @@ Secrets are never logged and test reports are uploaded as artifacts for manual r
 
 1. **Secrets:** Never commit real API keys or credentials to git
 2. **Local Overrides:** Use `.env.local` for development-only settings
-3. **E2E Tests:** Keep lightweight; no database mutations; read-only public data
-4. **Service Role Key:** Server-side admin operations only; never in E2E tests
+3. **E2E Tests:** Keep lightweight; no database mutations against hosted projects; read-only public data (the owner media test mutates only a local stack)
+4. **Service Role Key:** Server-side admin operations only; in E2E tests only the local stack's key, for the owner media fixture
 5. **Key Rotation:** Rotate periodically, especially after any exposure
 6. **Test Database:** Optional but recommended for data-intensive projects
 7. **Isolation:** Run tests against a test project when possible to avoid data corruption
