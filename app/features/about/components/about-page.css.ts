@@ -479,6 +479,23 @@ globalStyle(`${messageField} textarea`, {
   resize: "vertical",
 });
 
+export const slackCard = style({
+  gap: 12,
+});
+
+export const slackHeading = style({
+  display: "flex",
+  alignItems: "center",
+  gap: 12,
+});
+
+export const slackActions = style({
+  display: "flex",
+  flexWrap: "wrap",
+  gap: 10,
+  marginTop: 4,
+});
+
 export const honeypot = style({
   position: "absolute",
   left: "-100vw",
