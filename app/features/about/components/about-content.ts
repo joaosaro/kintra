@@ -1,3 +1,4 @@
+import type { SupportCategory } from "~/lib/support/support";
 import type { teamJoinInterests } from "~/lib/team/team-join";
 import type en from "~/locales/en";
 
@@ -39,7 +40,11 @@ export const faqs: Array<{ question: TKey; answer: TKey }> = [
   },
 ];
 
-export const introSteps: Array<{ icon: "map-pin" | "search" | "bookmark"; title: TKey; body: TKey }> = [
+export const introSteps: Array<{
+  icon: "map-pin" | "search" | "bookmark";
+  title: TKey;
+  body: TKey;
+}> = [
   {
     icon: "map-pin",
     title: "About intro step 1 title",
@@ -56,6 +61,14 @@ export const introSteps: Array<{ icon: "map-pin" | "search" | "bookmark"; title:
     body: "About intro step 3 body",
   },
 ];
+
+export const supportCategoryLabels: Record<SupportCategory, TKey> = {
+  account: "Support category: Account",
+  bug: "Support category: Bug",
+  listing_issue: "Support category: Listing issue",
+  other: "Support category: Other",
+  suggestion: "Support category: Suggestion",
+};
 
 export const joinInterestLabels: Record<(typeof teamJoinInterests)[number], TKey> = {
   curation: "Curators",
