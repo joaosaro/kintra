@@ -6,8 +6,9 @@ import { LegalLinks } from "~/features/legal/components/legal-links";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { supportCategories } from "~/lib/support/support";
 
-import { supportCategoryLabels } from "./about-content";
+import { slackChannels, supportCategoryLabels } from "./about-content";
 import * as styles from "./about-page.css";
+import { SlackChannels } from "./slack-channels";
 
 import type { AuthUser } from "~/lib/auth/user";
 
@@ -88,6 +89,13 @@ export function SupportTab({ formToken }: { formToken: string }) {
           </>
         )}
       </div>
+      <SlackChannels
+        channels={[
+          { label: "#report-bugs", url: slackChannels.reportBugs },
+          { label: "#feedback", url: slackChannels.feedback },
+        ]}
+        description="Report bugs in #report-bugs or share ideas in #feedback on the Kintrae Slack workspace."
+      />
     </section>
   );
 }

@@ -771,6 +771,12 @@ const pt = {
   "This form expired. Please write your message again.":
     "Este formulário expirou. Escreve a tua mensagem novamente.",
   "Messages can include at most 3 links.": "As mensagens podem incluir no máximo 3 links.",
+  "Prefer Slack?": "Preferes o Slack?",
+  "Chat with the team in the #join-the-team channel of the Kintrae Slack workspace.":
+    "Fala com a equipa no canal #join-the-team do espaço de trabalho do Kintrae no Slack.",
+  "Report bugs in #report-bugs or share ideas in #feedback on the Kintrae Slack workspace.":
+    "Reporta erros em #report-bugs ou partilha ideias em #feedback no espaço de trabalho do Kintrae no Slack.",
+  "Open the Kintrae Slack": "Abrir o Slack do Kintrae",
   "FAQ: A space is primarily a place people can go to.":
     "Um espaço é sobretudo um lugar a que as pessoas podem ir: uma sede, centro, oficina, loja cooperativa, espaço cultural, cozinha comunitária, ou outro ponto físico de encontro. Mesmo que tenha programação ou membros, o elemento central é existir um local reconhecível e acessível ao público exterior em algum grau.",
   "FAQ: A space or initiative must be open outward.":

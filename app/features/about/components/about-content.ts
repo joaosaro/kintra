@@ -77,3 +77,11 @@ export const joinInterestLabels: Record<(typeof teamJoinInterests)[number], TKey
   social_media: "Social media",
   ux_design: "UX design",
 };
+
+export const slackWorkspaceUrl = "https://kintrae.slack.com";
+
+export const slackChannels = {
+  feedback: "https://kintrae.slack.com/archives/C0C7P041M8E",
+  joinTheTeam: "https://kintrae.slack.com/archives/C0C79EL1M4P",
+  reportBugs: "https://kintrae.slack.com/archives/C0C7KGSHGER",
+} as const;

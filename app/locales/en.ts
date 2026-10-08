@@ -759,6 +759,12 @@ const en = {
   "This form expired. Please write your message again.":
     "This form expired. Please write your message again.",
   "Messages can include at most 3 links.": "Messages can include at most 3 links.",
+  "Prefer Slack?": "Prefer Slack?",
+  "Chat with the team in the #join-the-team channel of the Kintrae Slack workspace.":
+    "Chat with the team in the #join-the-team channel of the Kintrae Slack workspace.",
+  "Report bugs in #report-bugs or share ideas in #feedback on the Kintrae Slack workspace.":
+    "Report bugs in #report-bugs or share ideas in #feedback on the Kintrae Slack workspace.",
+  "Open the Kintrae Slack": "Open the Kintrae Slack",
   "FAQ: A space is primarily a place people can go to.":
     "A space is primarily a place people can go to: a headquarters, center, workshop, cooperative shop, cultural venue, community kitchen, or another physical point of gathering. Even if it has members or programming, the defining feature is that there is a recognizable place that is accessible to people beyond the core organizers in some way.",
   "FAQ: A space or initiative must be open outward.":

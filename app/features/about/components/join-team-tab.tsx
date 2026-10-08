@@ -5,8 +5,9 @@ import { Button } from "~/components/ui/button";
 import { LegalLinks } from "~/features/legal/components/legal-links";
 import { teamJoinInterests } from "~/lib/team/team-join";
 
-import { joinInterestLabels, type TKey } from "./about-content";
+import { joinInterestLabels, slackChannels, type TKey } from "./about-content";
 import * as styles from "./about-page.css";
+import { SlackChannels } from "./slack-channels";
 
 export function JoinTeamTab({ formToken }: { formToken: string }) {
   const { t } = useTranslation();
@@ -118,6 +119,10 @@ export function JoinTeamTab({ formToken }: { formToken: string }) {
           </Form>
         </div>
       </div>
+      <SlackChannels
+        channels={[{ label: "#join-the-team", url: slackChannels.joinTheTeam }]}
+        description="Chat with the team in the #join-the-team channel of the Kintrae Slack workspace."
+      />
     </section>
   );
 }
