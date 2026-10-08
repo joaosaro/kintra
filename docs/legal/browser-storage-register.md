@@ -5,10 +5,24 @@ Version: 2026-09-23
 Owner: engineering and privacy
 Review: before every production release that changes browser storage or third-party scripts
 
-Kintrae currently uses only storage needed to provide authentication or remember
-a choice made by the visitor. It does not use analytics, advertising, device
-fingerprinting, or cross-site tracking. A consent banner would therefore add
-friction without recording a meaningful optional choice.
+Kintrae uses only storage needed to provide authentication or remember a choice
+made by the visitor. It does not use advertising, device fingerprinting, or
+cross-site tracking. A consent banner would therefore add friction without
+recording a meaningful optional choice.
+
+## Analytics
+
+Kintrae uses PostHog Cloud EU (Frankfurt) for aggregate audience measurement:
+page views and two outcome events (`organization_shared`,
+`organization_submitted`). PostHog is configured with `persistence: "memory"`,
+so it sets no cookies and writes nothing to local or session storage; a visitor
+is not recognised across page loads. Visitors and accounts are never identified
+(no `identify`, email, name, or user id), autocapture, session replay, and
+surveys are disabled, and it runs in production builds only. Retention follows
+the PostHog project setting; keep it at the shortest period that serves the
+purpose. Lawful basis: legitimate interest (Art. 6(1)(f)), with no device
+access, so no ePrivacy consent is required. Re-run this assessment before
+enabling replay, autocapture, identification, or persistent storage.
 
 | Name                                          | Provider and mechanism    | Purpose                                                           | Duration                                                  | Classification                                           |
 | --------------------------------------------- | ------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------------------- |
@@ -33,7 +47,8 @@ geocoding fields.
 ## Release Gate
 
 `npm run compliance:check` checks dependencies and application source for known
-analytics and cross-site tracking services. It runs automatically before the
+analytics and cross-site tracking services; PostHog (`posthog-js`) is the one
+assessed exception, described above. It runs automatically before the
 production build. Adding optional analytics or tracking requires a documented
 purpose, lawful basis, vendor/transfer review, retention period, consent design
 where required, and an update to this register before the gate is changed.

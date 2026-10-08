@@ -1,5 +1,5 @@
 import "maplibre-gl/dist/maplibre-gl.css";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Form, Link } from "react-router";
 
@@ -76,6 +76,13 @@ export function SubmissionForm({
     (hasNewPhotos: boolean) => setHasNewPhotos(hasNewPhotos),
     [],
   );
+
+  useEffect(() => {
+    if (submitted) {
+      void import("~/lib/analytics.client").then(({ track }) => track("organization_submitted"));
+    }
+  }, [submitted]);
+
   const showMediaRights =
     isAuthenticated && (hasNewLogo || hasNewPhotos || Boolean(errors.mediaRights));
 
