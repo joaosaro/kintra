@@ -81,15 +81,3 @@ export const zoomDivider = style({
   margin: "0 8px",
   background: vars.color.line,
 });
-
-// Expanding is a desktop affordance; on mobile the page scrolls naturally.
-export const expandButton = style({
-  // Declared after zoomButton so its white surface wins over the transparent one.
-  background: vars.color.white,
-  selectors: {
-    "&:hover": { background: vars.color.soft },
-  },
-  "@media": {
-    "screen and (max-width: 900px)": { display: "none" },
-  },
-});

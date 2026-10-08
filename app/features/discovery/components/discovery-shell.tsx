@@ -24,6 +24,7 @@ import { DiscoveryHero } from "./discovery-hero";
 import { DiscoveryMapPane } from "./discovery-map-pane";
 import { DiscoveryOnboarding } from "./discovery-onboarding";
 import * as styles from "./discovery-shell.css";
+import { ExpandListToggle } from "./expand-list-toggle";
 import { MobileMapSheet } from "./mobile-map-sheet";
 import { ResultsPanel } from "./results-panel";
 import { useDirectorySearch } from "../hooks/use-directory-search";
@@ -289,6 +290,12 @@ export function DiscoveryShell({
           </div>
         </div>
       ) : null}
+      {enableLandingHero ? (
+        <ExpandListToggle
+          expanded={listExpanded}
+          onToggle={() => setListExpanded((value) => !value)}
+        />
+      ) : null}
       <div className={shellClassName}>
         <div className={styles.paneWrapper}>
           <ResultsPanel
@@ -336,11 +343,7 @@ export function DiscoveryShell({
             focus={visibleFocus}
             mapCenter={locationConfig.center}
             mapZoom={locationConfig.zoom}
-            expanded={listExpanded}
             onCloseSelection={() => setFocus({ type: "none" })}
-            onToggleExpanded={
-              enableLandingHero ? () => setListExpanded((value) => !value) : undefined
-            }
             onSelect={handleSelect}
             organizations={sorted}
             selectedOrganization={selected}

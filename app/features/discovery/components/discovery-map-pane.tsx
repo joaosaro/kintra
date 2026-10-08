@@ -5,12 +5,10 @@ import type { OrganizationSummary } from "~/lib/organizations/types";
 
 type DiscoveryMapPaneProps = {
   autoFitMapToResults: boolean;
-  expanded?: boolean;
   focus: DiscoveryMapFocus;
   mapCenter: [number, number];
   mapZoom: number;
   onCloseSelection: () => void;
-  onToggleExpanded?: () => void;
   onSelect: (slug: string) => void;
   organizations: OrganizationSummary[];
   selectedOrganization: OrganizationSummary | null;
@@ -19,13 +17,11 @@ type DiscoveryMapPaneProps = {
 
 export function DiscoveryMapPane({
   autoFitMapToResults,
-  expanded,
   focus,
   mapCenter,
   mapZoom,
   onCloseSelection,
   onSelect,
-  onToggleExpanded,
   organizations,
   selectedOrganization,
   shouldMountMap,
@@ -41,8 +37,6 @@ export function DiscoveryMapPane({
       focus={focus}
       onSelect={onSelect}
       onCloseSelection={onCloseSelection}
-      expanded={expanded}
-      onToggleExpanded={onToggleExpanded}
       mapCenter={mapCenter}
       mapZoom={mapZoom}
       autoFitBounds={autoFitMapToResults}

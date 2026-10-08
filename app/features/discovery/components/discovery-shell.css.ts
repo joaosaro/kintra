@@ -211,3 +211,65 @@ globalStyle(`${mapSheetBody} > section`, {
     [mobile]: { position: "absolute", inset: 0, height: "auto" },
   },
 });
+
+// Curtain pull: a zero-height rail on the seam between the hero and the
+// list + map, with the tab centred on it so it overlaps both. Desktop only; on
+// mobile the page scrolls naturally.
+export const expandRail = style({
+  position: "relative",
+  flex: "none",
+  height: 0,
+  zIndex: zIndex.expandHandle,
+  "@media": {
+    "screen and (max-width: 900px)": { display: "none" },
+  },
+});
+
+export const expandTab = style({
+  position: "absolute",
+  top: 0,
+  left: "50%",
+  transform: "translate(-50%, -50%)",
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 10,
+  height: 40,
+  padding: "0 16px 0 5px",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 999,
+  background: vars.color.white,
+  boxShadow: "0 8px 24px rgba(24, 24, 24, 0.16), 0 1px 2px rgba(24, 24, 24, 0.08)",
+  color: vars.color.ink,
+  font: "inherit",
+  fontSize: 13,
+  fontWeight: 700,
+  whiteSpace: "nowrap",
+  cursor: "pointer",
+  transition: "box-shadow 160ms ease, transform 160ms ease",
+  selectors: {
+    "&:hover": {
+      transform: "translate(-50%, calc(-50% - 1px))",
+      boxShadow: "0 12px 28px rgba(24, 24, 24, 0.2), 0 1px 2px rgba(24, 24, 24, 0.08)",
+    },
+    "&:focus-visible": { outline: `2px solid ${vars.color.accent}`, outlineOffset: 3 },
+  },
+});
+
+export const expandBadge = style({
+  display: "grid",
+  placeItems: "center",
+  width: 30,
+  height: 30,
+  borderRadius: "50%",
+  background: vars.color.accent,
+  color: vars.color.white,
+  transition: "background 160ms ease",
+  selectors: {
+    [`${expandTab}:hover &`]: { background: vars.color.accentStrong },
+  },
+});
+globalStyle(`${expandBadge} svg`, { width: 16, height: 16, transition: "transform 240ms ease" });
+
+// Points up while the hero is open (pull it away), down once it is collapsed.
+export const expandBadgeUp = style({});
+globalStyle(`${expandBadgeUp} svg`, { transform: "rotate(180deg)" });

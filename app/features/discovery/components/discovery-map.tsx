@@ -28,8 +28,6 @@ export function DiscoveryMap({
   mapCenter,
   mapZoom,
   autoFitBounds,
-  expanded = false,
-  onToggleExpanded,
 }: {
   initiativeBoundary?: BoundaryFeatureCollection | null;
   initiativeReferencePoints?: InitiativeReferencePoint[];
@@ -42,9 +40,6 @@ export function DiscoveryMap({
   mapCenter?: [number, number];
   mapZoom?: number;
   autoFitBounds?: boolean;
-  /** Landing only: list + map fill the height up to the header. */
-  expanded?: boolean;
-  onToggleExpanded?: () => void;
 }) {
   const { t } = useTranslation();
   const { error, map, mapElementRef, isReady } = useMapLibreMap({
@@ -71,18 +66,6 @@ export function DiscoveryMap({
       )}
       {!compact && map ? (
         <div className={styles.controls}>
-          {onToggleExpanded ? (
-            <button
-              type="button"
-              className={`${styles.controlBox} ${styles.zoomButton} ${styles.expandButton}`}
-              aria-expanded={expanded}
-              aria-label={expanded ? t("Show search") : t("Expand list")}
-              title={expanded ? t("Show search") : t("Expand list")}
-              onClick={onToggleExpanded}
-            >
-              <Icon name={expanded ? "collapse" : "expand"} />
-            </button>
-          ) : null}
           <div className={styles.controlBox} role="group" aria-label={t("Map zoom")}>
             <button
               type="button"
