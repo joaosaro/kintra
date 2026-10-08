@@ -193,6 +193,10 @@ export function DiscoveryShell({
   const selected = selectedSummary
     ? mergeDiscoveryCard(selectedSummary, cards.get(selectedSummary.id))
     : null;
+  // Only same-page navigations (e.g. the server-rendered "Show more" fallback) reload
+  // the results; leaving for an organization page should keep the list in place.
+  const isLoadingResults =
+    navigation.state === "loading" && navigation.location.pathname === location.pathname;
   const nextPageParams = new URLSearchParams(location.search);
   nextPageParams.set("page", String(visiblePages + 1));
   const locationConfig = getLocationConfig(locationFilter);
@@ -316,7 +320,7 @@ export function DiscoveryShell({
               results: visibleResults,
             }}
             hideControls={enableLandingHero}
-            isLoading={navigation.state !== "idle"}
+            isLoading={isLoadingResults}
             onOpenGuide={enableFirstRunGuide ? onboarding.open : undefined}
             filters={filters}
             filterActions={{
