@@ -1,10 +1,4 @@
-import {
-  Links,
-  Meta,
-  Scripts,
-  ScrollRestoration,
-  useRouteLoaderData,
-} from "react-router";
+import { Links, Meta, Scripts, ScrollRestoration, useRouteLoaderData } from "react-router";
 
 import type { ReactNode } from "react";
 

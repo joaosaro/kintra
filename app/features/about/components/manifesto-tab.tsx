@@ -18,7 +18,9 @@ export function ManifestoTab() {
       </div>
       <footer className={styles.footer}>
         <p className={styles.notice}>
-          {t("This manifesto is a working draft, co-written with AI assistance as part of the MVP.")}
+          {t(
+            "This manifesto is a working draft, co-written with AI assistance as part of the MVP.",
+          )}
         </p>
       </footer>
     </section>

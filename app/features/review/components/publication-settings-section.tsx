@@ -29,7 +29,9 @@ export function PublicationSettingsSection({
           label={t("URL slug")}
           hint={t("Used in the public URL: /organizations/{slug}")}
           error={errors.slug}
-          after={slug ? <span className={styles.slugPreview}>/organizations/{slug}</span> : undefined}
+          after={
+            slug ? <span className={styles.slugPreview}>/organizations/{slug}</span> : undefined
+          }
         >
           <TextInput
             type="text"
@@ -51,7 +53,12 @@ export function PublicationSettingsSection({
           hint={t("Optional short name (e.g. CAIS, LxFactory)")}
           error={errors.acronym}
         >
-          <TextInput type="text" name="acronym" defaultValue={acronym ?? ""} placeholder={t("Optional")} />
+          <TextInput
+            type="text"
+            name="acronym"
+            defaultValue={acronym ?? ""}
+            placeholder={t("Optional")}
+          />
         </Field>
       </div>
     </section>

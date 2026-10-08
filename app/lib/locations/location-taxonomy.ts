@@ -18,8 +18,7 @@ export function neighborhoodExists(
   }
 
   return (
-    locationOptions
-      .find((option) => option.key === city)
-      ?.neighborhoods.includes(neighborhood) ?? false
+    locationOptions.find((option) => option.key === city)?.neighborhoods.includes(neighborhood) ??
+    false
   );
 }

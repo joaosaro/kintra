@@ -104,7 +104,10 @@ export async function listPendingSubmissions(supabase: SupabaseClient) {
     locationVisibility: row.location_visibility ?? null,
     longitude: row.longitude === null ? null : Number(row.longitude),
     logo:
-      row.logo_object_path && row.logo_original_name && row.logo_mime_type && row.logo_byte_size != null
+      row.logo_object_path &&
+      row.logo_original_name &&
+      row.logo_mime_type &&
+      row.logo_byte_size != null
         ? {
             byteSize: Number(row.logo_byte_size),
             mimeType: String(row.logo_mime_type),
@@ -115,9 +118,8 @@ export async function listPendingSubmissions(supabase: SupabaseClient) {
     name: String(row.name ?? ""),
     neighborhood: String(row.neighborhood ?? ""),
     organizationLegalForm: row.organization_legal_form ?? null,
-    organizationType: row.entry_type === "space" || row.entry_type === "initiative"
-      ? row.entry_type
-      : "initiative",
+    organizationType:
+      row.entry_type === "space" || row.entry_type === "initiative" ? row.entry_type : "initiative",
     ownerUserId: row.owner_user_id ? String(row.owner_user_id) : null,
     publicPositionStatus: row.public_position_status ?? null,
     publicPositionText: row.public_position_text ? String(row.public_position_text) : null,

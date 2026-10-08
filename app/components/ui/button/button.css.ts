@@ -45,7 +45,9 @@ export const variants = styleVariants({
     color: vars.color.white,
     selectors: {
       "&:not(:disabled):not([aria-disabled='true']):hover": { background: vars.color.accent },
-      "&:not(:disabled):not([aria-disabled='true']):active": { background: vars.color.accentStrong },
+      "&:not(:disabled):not([aria-disabled='true']):active": {
+        background: vars.color.accentStrong,
+      },
     },
   },
   secondary: {

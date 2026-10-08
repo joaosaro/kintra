@@ -29,7 +29,11 @@ export function OrganizationLocationSection({
       <h2 className={styles.sectionTitle}>{t("Location")}</h2>
       <div className={styles.fields}>
         <Field label={t("City")}>
-          <Select name="city" value={selectedCity} onChange={(event) => onCityChange(event.target.value)}>
+          <Select
+            name="city"
+            value={selectedCity}
+            onChange={(event) => onCityChange(event.target.value)}
+          >
             <option value="">{t("Not specified")}</option>
             {cities.map((city) => (
               <option key={city.key} value={city.key}>
@@ -47,7 +51,10 @@ export function OrganizationLocationSection({
           initialLng={submission.longitude}
           latError={errors.latitude}
         />
-        <Field label={t("Location visibility")} error={errors.locationVisibility ?? errors.location}>
+        <Field
+          label={t("Location visibility")}
+          error={errors.locationVisibility ?? errors.location}
+        >
           <div className={styles.radioGroup}>
             <label>
               <input

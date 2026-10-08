@@ -26,7 +26,9 @@ export function ProfileMapSection({
     [isUmbrella, organization],
   );
   const firstMappableOrganization = mapOrganizations.find((item) => item.location) ?? null;
-  const initiativeBoundaryRequest = isInitiative ? getInitiativeBoundaryRequest(organization) : null;
+  const initiativeBoundaryRequest = isInitiative
+    ? getInitiativeBoundaryRequest(organization)
+    : null;
   const initiativeBoundary = useInitiativeBoundary({
     queries: initiativeBoundaryRequest?.queries ?? [],
   });
@@ -103,7 +105,9 @@ export function ProfileMapSection({
             {organization.location ? (
               <div>
                 <dt>{t("Reference point")}</dt>
-                <dd>{[organization.address, organization.postalCode].filter(Boolean).join(", ")}</dd>
+                <dd>
+                  {[organization.address, organization.postalCode].filter(Boolean).join(", ")}
+                </dd>
               </div>
             ) : null}
           </dl>

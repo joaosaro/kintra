@@ -24,72 +24,72 @@ boundaries.
 ## Priority Checklist
 
 - [x] Split discovery filter state out of
-  `app/features/discovery/components/discovery-shell.tsx`.
-  Consider a feature-local `useDiscoveryFilters` hook or reducer that owns query,
-  category, organization type, legal form, umbrella structure, disclosure
-  filters, location filter persistence, and reset behavior.
+      `app/features/discovery/components/discovery-shell.tsx`.
+      Consider a feature-local `useDiscoveryFilters` hook or reducer that owns query,
+      category, organization type, legal form, umbrella structure, disclosure
+      filters, location filter persistence, and reset behavior.
 
 - [x] Reduce `ResultsPanel` prop drilling in
-  `app/features/discovery/components/results-panel.tsx`.
-  Group props into `filters`, `filterActions`, and `selection`, or introduce a
-  discovery-scoped provider that is mounted only by `DiscoveryShell`.
+      `app/features/discovery/components/results-panel.tsx`.
+      Group props into `filters`, `filterActions`, and `selection`, or introduce a
+      discovery-scoped provider that is mounted only by `DiscoveryShell`.
 
 - [x] Split `ResultsPanel` into smaller render components.
-  Good first cuts are `DiscoveryIntro`, `DiscoveryFiltersBar`,
-  `DiscoveryResultsMeta`, `UmbrellaResultRow`, `OrganizationResultRow`, and
-  `EmptyResults`.
+      Good first cuts are `DiscoveryIntro`, `DiscoveryFiltersBar`,
+      `DiscoveryResultsMeta`, `UmbrellaResultRow`, `OrganizationResultRow`, and
+      `EmptyResults`.
 
 - [x] Extract organization profile browser effects from
-  `app/features/organizations/components/organization-profile.tsx`.
-  `useProfileSectionNav` and `useShareOrganization` now own the browser effect
-  logic. `useOptimisticSave` can still be considered in a later profile pass.
+      `app/features/organizations/components/organization-profile.tsx`.
+      `useProfileSectionNav` and `useShareOrganization` now own the browser effect
+      logic. `useOptimisticSave` can still be considered in a later profile pass.
 
 - [x] Split `OrganizationProfile` into focused sections.
-  The profile route component now delegates the hero, section tabs, about,
-  activities, support, and map rendering to focused local components. A
-  separate `ProfileOwnershipBadge` is still a possible future micro-extraction
-  if the ownership badge behavior grows.
+      The profile route component now delegates the hero, section tabs, about,
+      activities, support, and map rendering to focused local components. A
+      separate `ProfileOwnershipBadge` is still a possible future micro-extraction
+      if the ownership badge behavior grows.
 
 - [x] Deduplicate address autocomplete across submission and review flows.
-  `app/features/submissions/components/address-autocomplete.tsx` and
-  `app/features/review/components/address-autocomplete.tsx` share Photon
-  request logic, suggestion formatting, coordinate state, and map toggle
-  behavior. Extract shared logic into a hook or shared feature component.
+      `app/features/submissions/components/address-autocomplete.tsx` and
+      `app/features/review/components/address-autocomplete.tsx` share Photon
+      request logic, suggestion formatting, coordinate state, and map toggle
+      behavior. Extract shared logic into a hook or shared feature component.
 
 - [x] Deduplicate `LocationPickerMap`.
-  The submission and review versions are effectively the same except for style
-  ownership. Move the MapLibre behavior to one component that accepts a
-  `className`.
+      The submission and review versions are effectively the same except for style
+      ownership. Move the MapLibre behavior to one component that accepts a
+      `className`.
 
 - [x] Extract shared organization form field groups.
-  Submission and review/edit forms now share contact and source fields through
-  `OrganizationContactFields`, plus shared category, neighborhood, address
-  autocomplete, and map-picker components under the organizations feature.
+      Submission and review/edit forms now share contact and source fields through
+      `OrganizationContactFields`, plus shared category, neighborhood, address
+      autocomplete, and map-picker components under the organizations feature.
 
 - [x] Revisit `SiteHeader` ownership.
-  `app/components/ui/site-header/index.tsx` currently depends on root route
-  data and a discovery helper. Either move it out of `components/ui` into an
-  app-shell layer, or pass explicit viewer, pending-count, and tagline props.
+      `app/components/ui/site-header/index.tsx` currently depends on root route
+      data and a discovery helper. Either move it out of `components/ui` into an
+      app-shell layer, or pass explicit viewer, pending-count, and tagline props.
 
 - [x] Move admin-user action helpers out of
-  `app/routes/admin.users.tsx`.
-  `buildAdminUsersPath`, feedback mapping, and multi-intent action handling can
-  live beside the existing `app/lib/admin/admin.server.ts` helpers when this
-  area changes next.
+      `app/routes/admin.users.tsx`.
+      `buildAdminUsersPath`, feedback mapping, and multi-intent action handling can
+      live beside the existing `app/lib/admin/admin.server.ts` helpers when this
+      area changes next.
 
 - [x] Introduce a reusable popover/dialog primitive only when another custom
-  popover appears.
-  `MoreFiltersChip` now uses `usePortaledPopover` for portal readiness,
-  positioning, escape handling, scroll handling, and focus behavior.
+      popover appears.
+      `MoreFiltersChip` now uses `usePortaledPopover` for portal readiness,
+      positioning, escape handling, scroll handling, and focus behavior.
 
 - [x] Replace large inline prop object types with named `Props` types when
-  touching those files.
-  Large touched components now use named prop contracts for profile sections,
-  shared contact fields, and discovery filter popover sections.
+      touching those files.
+      Large touched components now use named prop contracts for profile sections,
+      shared contact fields, and discovery filter popover sections.
 
 - [x] Apply one-component-per-file to the refactored surface.
-  Discovery results, profile sections, initiative discovery pane, filter option
-  groups, and shared source fields now live in dedicated component files.
+      Discovery results, profile sections, initiative discovery pane, filter option
+      groups, and shared source fields now live in dedicated component files.
 
 ## Extraction Candidates
 

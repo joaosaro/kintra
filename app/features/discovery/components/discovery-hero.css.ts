@@ -25,7 +25,6 @@ export const title = style({
   margin: 0,
 });
 
-
 export const searchBar = style({
   display: "flex",
   alignItems: "center",

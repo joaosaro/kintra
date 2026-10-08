@@ -128,9 +128,15 @@ export async function sendTeamJoinContactEmail({
     return redirect(buildAboutJoinPath(locale, { notice: "email-sent" }));
   }
 
-  const name = String(formData.get("name") ?? "").trim().slice(0, 120);
-  const email = String(formData.get("email") ?? "").trim().slice(0, 254);
-  const message = String(formData.get("emailMessage") ?? "").trim().slice(0, 2000);
+  const name = String(formData.get("name") ?? "")
+    .trim()
+    .slice(0, 120);
+  const email = String(formData.get("email") ?? "")
+    .trim()
+    .slice(0, 254);
+  const message = String(formData.get("emailMessage") ?? "")
+    .trim()
+    .slice(0, 2000);
   const interests = normalizeInterests(formData.getAll("emailInterests"));
 
   if (!name || !isValidEmail(email) || message.length < 10) {
@@ -205,7 +211,9 @@ export async function createTeamJoinRequest({
   userId: string;
 }) {
   const interests = normalizeInterests(formData.getAll("interests"));
-  const message = String(formData.get("message") ?? "").trim().slice(0, 1000);
+  const message = String(formData.get("message") ?? "")
+    .trim()
+    .slice(0, 1000);
 
   const { error } = await supabase.from("team_join_requests").insert({
     interests,

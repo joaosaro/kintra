@@ -41,7 +41,9 @@ function Label({ children }: { children: string }) {
 function SectionTitle({ children, num }: { children: string; num: string }) {
   return (
     <div style={{ display: "flex", alignItems: "baseline", gap: 12, margin: "0 0 18px" }}>
-      <span style={{ fontFamily: brandFont, fontWeight: 600, fontSize: 15, color: coral }}>{num}</span>
+      <span style={{ fontFamily: brandFont, fontWeight: 600, fontSize: 15, color: coral }}>
+        {num}
+      </span>
       <h2 style={{ margin: 0, fontFamily: uiFont, fontSize: 18, fontWeight: 700, color: ink }}>
         {children}
       </h2>
@@ -76,7 +78,19 @@ function Section({ children }: { children: React.ReactNode }) {
   return <section style={{ marginBottom: 40 }}>{children}</section>;
 }
 
-function Tile({ size, bg, fg, accent, ov }: { size: number; bg: string; fg: string; accent: string; ov: string }) {
+function Tile({
+  size,
+  bg,
+  fg,
+  accent,
+  ov,
+}: {
+  size: number;
+  bg: string;
+  fg: string;
+  accent: string;
+  ov: string;
+}) {
   return (
     <span
       style={{
@@ -97,11 +111,20 @@ function Tile({ size, bg, fg, accent, ov }: { size: number; bg: string; fg: stri
 function Swatch({ name, hex, note }: { name: string; hex: string; note: string }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-      <span style={{ height: 64, borderRadius: 12, background: hex, border: "1px solid rgba(17,24,39,0.12)" }} />
+      <span
+        style={{
+          height: 64,
+          borderRadius: 12,
+          background: hex,
+          border: "1px solid rgba(17,24,39,0.12)",
+        }}
+      />
       <div>
         <div style={{ fontFamily: uiFont, fontSize: 13, fontWeight: 650, color: ink }}>{name}</div>
         <Label>{hex}</Label>
-        <div style={{ fontFamily: uiFont, fontSize: 12, color: ink, opacity: 0.6, marginTop: 2 }}>{note}</div>
+        <div style={{ fontFamily: uiFont, fontSize: 12, color: ink, opacity: 0.6, marginTop: 2 }}>
+          {note}
+        </div>
       </div>
     </div>
   );
@@ -109,7 +132,14 @@ function Swatch({ name, hex, note }: { name: string; hex: string; note: string }
 
 export const Brand: Story = {
   render: () => (
-    <div style={{ padding: "48px 44px 64px", fontFamily: uiFont, background: paper, minHeight: "100vh" }}>
+    <div
+      style={{
+        padding: "48px 44px 64px",
+        fontFamily: uiFont,
+        background: paper,
+        minHeight: "100vh",
+      }}
+    >
       {/* Masthead */}
       <div style={{ maxWidth: 820, marginBottom: 44 }}>
         <Wordmark size={34} />
@@ -125,11 +155,19 @@ export const Brand: Story = {
         >
           Brand identity
         </h1>
-        <p style={{ margin: "12px 0 0", fontSize: 15.5, lineHeight: 1.55, color: ink, opacity: 0.72 }}>
+        <p
+          style={{
+            margin: "12px 0 0",
+            fontSize: 15.5,
+            lineHeight: 1.55,
+            color: ink,
+            opacity: 0.72,
+          }}
+        >
           A bilingual directory for discovering local civic communities, associations and
           initiatives in Lisbon. The identity is built on one idea — <strong>common ground</strong>:
-          two communities overlapping. It lives in the name itself, where the final coral{" "}
-          <em>e</em> overlaps the <em>a</em>, and abstracts into the mark.
+          two communities overlapping. It lives in the name itself, where the final coral <em>e</em>{" "}
+          overlaps the <em>a</em>, and abstracts into the mark.
         </p>
       </div>
 
@@ -211,17 +249,39 @@ export const Brand: Story = {
           </div>
           <div style={{ marginTop: 22, display: "flex", gap: 40, flexWrap: "wrap" }}>
             <div>
-              <div style={{ fontFamily: uiFont, fontSize: 13, fontWeight: 650, color: ink }}>Jost</div>
-              <div style={{ fontFamily: uiFont, fontSize: 12.5, color: ink, opacity: 0.6, maxWidth: 360, marginTop: 4 }}>
+              <div style={{ fontFamily: uiFont, fontSize: 13, fontWeight: 650, color: ink }}>
+                Jost
+              </div>
+              <div
+                style={{
+                  fontFamily: uiFont,
+                  fontSize: 12.5,
+                  color: ink,
+                  opacity: 0.6,
+                  maxWidth: 360,
+                  marginTop: 4,
+                }}
+              >
                 Open-source (OFL) geometric sans — the production face to self-host. Futura is the
                 local macOS preview proxy.
               </div>
             </div>
             <div>
-              <div style={{ fontFamily: uiFont, fontSize: 13, fontWeight: 650, color: ink }}>Wordmark spec</div>
-              <div style={{ fontFamily: uiFont, fontSize: 12.5, color: ink, opacity: 0.6, maxWidth: 360, marginTop: 4 }}>
-                Lowercase, weight 600, tracking −0.02em. The coral <em>e</em> overlaps the <em>a</em>{" "}
-                by 0.16em. Plain <em>i</em>.
+              <div style={{ fontFamily: uiFont, fontSize: 13, fontWeight: 650, color: ink }}>
+                Wordmark spec
+              </div>
+              <div
+                style={{
+                  fontFamily: uiFont,
+                  fontSize: 12.5,
+                  color: ink,
+                  opacity: 0.6,
+                  maxWidth: 360,
+                  marginTop: 4,
+                }}
+              >
+                Lowercase, weight 600, tracking −0.02em. The coral <em>e</em> overlaps the{" "}
+                <em>a</em> by 0.16em. Plain <em>i</em>.
               </div>
             </div>
           </div>
@@ -233,7 +293,14 @@ export const Brand: Story = {
         <SectionTitle num="05">Clear space &amp; minimum size</SectionTitle>
         <div style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr", gap: 18 }}>
           <Card>
-            <div style={{ display: "inline-block", padding: 28, border: "1px dashed rgba(240,83,60,0.5)", borderRadius: 10 }}>
+            <div
+              style={{
+                display: "inline-block",
+                padding: 28,
+                border: "1px dashed rgba(240,83,60,0.5)",
+                borderRadius: 10,
+              }}
+            >
               <Wordmark size={48} />
             </div>
             <div style={{ marginTop: 14, fontSize: 12.5, color: ink, opacity: 0.6 }}>
@@ -270,7 +337,15 @@ export const Brand: Story = {
               }}
             >
               <Wordmark size={24} />
-              <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 13.5, color: ink }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 18,
+                  fontSize: 13.5,
+                  color: ink,
+                }}
+              >
                 <span style={{ opacity: 0.7 }}>Descobrir</span>
                 <span style={{ opacity: 0.7 }}>Sobre</span>
                 <span
@@ -287,7 +362,9 @@ export const Brand: Story = {
                 </span>
               </div>
             </div>
-            <div style={{ padding: "26px 24px", color: ink, opacity: 0.45, fontSize: 13 }}>Site header</div>
+            <div style={{ padding: "26px 24px", color: ink, opacity: 0.45, fontSize: 13 }}>
+              Site header
+            </div>
           </Card>
 
           <Card>
@@ -304,7 +381,9 @@ export const Brand: Story = {
               }}
             >
               <BrandMark size={16} />
-              <span style={{ fontSize: 13, color: ink, whiteSpace: "nowrap" }}>kintrae — Lisboa</span>
+              <span style={{ fontSize: 13, color: ink, whiteSpace: "nowrap" }}>
+                kintrae — Lisboa
+              </span>
             </div>
             <div style={{ marginTop: 14, fontSize: 12.5, color: ink, opacity: 0.6 }}>
               Favicon in a browser tab.
@@ -317,7 +396,16 @@ export const Brand: Story = {
       <Section>
         <SectionTitle num="07">Why it works</SectionTitle>
         <Card>
-          <ul style={{ margin: 0, paddingLeft: 20, fontSize: 14, lineHeight: 1.7, color: ink, opacity: 0.8 }}>
+          <ul
+            style={{
+              margin: 0,
+              paddingLeft: 20,
+              fontSize: 14,
+              lineHeight: 1.7,
+              color: ink,
+              opacity: 0.8,
+            }}
+          >
             <li>
               <strong>One idea, honestly placed.</strong> Common ground lives in the name — the
               overlapping a/e — not as a bolt-on gimmick. The mark is its abstraction.

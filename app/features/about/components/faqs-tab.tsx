@@ -9,7 +9,9 @@ export function FaqsTab() {
   return (
     <section className={styles.faqSection}>
       <p className={styles.betaNote}>
-        {t("These criteria are still under beta consideration and may be revised as Kintrae evolves.")}
+        {t(
+          "These criteria are still under beta consideration and may be revised as Kintrae evolves.",
+        )}
       </p>
       <div className={styles.faqList}>
         {faqs.map((item) => (

@@ -19,18 +19,21 @@ VITE_SUPABASE_PUBLISHABLE_KEY=your_local_publishable_key
 ```
 
 Files are loaded in this order (later overrides earlier):
+
 1. `.env` — shared template (committed to git, use placeholder values only)
 2. `.env.local` — local overrides (git-ignored, your real development keys)
 
 ### Environment Variable Types
 
 **Public/Browser Variables** (`VITE_*` prefix)
+
 - Safe to include in browser bundles
 - Supabase publishable key
 - Used by E2E tests and browser auth
 - Example: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`
 
 **Server-Only Variables** (no `VITE_*` prefix)
+
 - Never included in browser code
 - Supabase service role key
 - API keys (Resend, etc.)
@@ -68,6 +71,7 @@ PLAYWRIGHT_BASE_URL=http://127.0.0.1:5173 npm run e2e
 E2E tests use the configured Supabase instance (no local Docker setup or seeding).
 
 **Key constraints:**
+
 - Tests must not mutate database records
 - Tests must not create Supabase Auth users
 - Tests must not send emails or external notifications
@@ -78,6 +82,7 @@ E2E tests use the configured Supabase instance (no local Docker setup or seeding
 ### Service Role Key Usage
 
 The Supabase service role key (`SUPABASE_SERVICE_ROLE_KEY`) is:
+
 - **Used by:** Server-side code only (never in E2E tests or browser code)
 - **Purpose:** Administrative operations like deleting Supabase Auth users
 - **Policy:** Only use in server routes/actions with appropriate authorization gates
@@ -88,6 +93,7 @@ E2E tests use only the **public publishable key**, which is protected by Supabas
 ### Test Isolation
 
 Since E2E tests read from a shared Supabase instance:
+
 - Tests are designed to be **idempotent** (safe to run multiple times)
 - Tests **skip** if required data is unavailable (e.g., no approved organizations)
 - Tests **assert on public data only** (no moderation-specific or private fields)
@@ -132,6 +138,7 @@ Rotate Supabase keys periodically in the Supabase dashboard:
 4. **Rate Limit Secret**: Rotate if exposed; protect like a signing key
 
 After rotation:
+
 1. Update `.env.local` for local development
 2. Update GitHub Actions secrets for CI/CD
 3. Restart any running dev servers
@@ -151,11 +158,13 @@ This is optional for lightweight test suites but recommended for large projects 
 ## CI/CD Testing
 
 The GitHub Actions workflow (`.github/workflows/e2e-optional.yml`) runs E2E tests when:
+
 - PR touches app code, tests, or configuration
 - Supabase credentials are configured in repository secrets
 - Tests are marked as "optional" and do not block merging
 
 To enable E2E in CI:
+
 1. Add `VITE_SUPABASE_URL` to GitHub repository secrets
 2. Add `VITE_SUPABASE_PUBLISHABLE_KEY` to GitHub repository secrets
 3. Add `SUPABASE_SERVICE_ROLE_KEY` to GitHub repository secrets (for future admin operations)

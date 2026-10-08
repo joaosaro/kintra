@@ -13,7 +13,11 @@ export const legalFormOptions: DiscoveryOrganizationLegalFormFilter[] = [
   "not_specified",
 ];
 
-export const umbrellaOptions: UmbrellaStructureFilter[] = ["all", "independent", "part_of_umbrella"];
+export const umbrellaOptions: UmbrellaStructureFilter[] = [
+  "all",
+  "independent",
+  "part_of_umbrella",
+];
 
 export const publicPositionOptions: DiscoveryPublicPositionFilter[] = [
   "all",
