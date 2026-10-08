@@ -10,6 +10,7 @@ import {
 } from "~/lib/community-ideas/validation";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
+import { getSupporterCount } from "../idea-stage";
 import * as styles from "./community-ideas.css";
 import { IdeaInteractionPanel } from "./idea-interaction-panel";
 import { JoinIdeaPanel } from "./join-idea-panel";
@@ -88,7 +89,7 @@ export function CommunityIdeaDetail({
                 </span>
                 <span>{t(getCommunityIdeaTypeLabel(idea.ideaType) as TKey)}</span>
                 <span>{location}</span>
-                <span>{t("{{count}} joined", { count: idea.memberCount })}</span>
+                <span>{t("{{count}} joined", { count: getSupporterCount(idea) })}</span>
               </div>
               <p>{idea.description}</p>
             </section>

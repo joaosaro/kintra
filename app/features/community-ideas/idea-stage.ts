@@ -10,6 +10,14 @@ export const ideaStageOptions = [
   { label: "Completed", value: "completed" },
 ] as const satisfies readonly { label: string; value: IdeaStage }[];
 
+/**
+ * Shown supporters. The stored count leaves out private memberships, so it
+ * never includes the organizer, who is always part of their own idea.
+ */
+export function getSupporterCount(idea: Pick<CommunityIdeaSummary, "memberCount">) {
+  return idea.memberCount + 1;
+}
+
 export function ideaMatchesStage(idea: CommunityIdeaSummary, stage: IdeaStage) {
   if (stage === "all") {
     return true;
