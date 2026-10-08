@@ -396,7 +396,6 @@ export async function listManagedOrganizations(supabase: SupabaseClient, userId:
         contactEmail: nullableText(row.contact_email),
         description: nullableText(row.description),
         entranceCriteria: nullableText(row.entrance_criteria),
-        canAddLogo: false,
         hasLogo: Boolean(row.logo_object_path),
         howToJoin: howToJoinFromSupportOptions(row.support_options),
         photoCount: photosByOrganization[String(row.id)]?.length ?? 0,

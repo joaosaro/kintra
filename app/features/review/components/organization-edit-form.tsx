@@ -61,9 +61,16 @@ export function OrganizationEditForm({
       description: submission.description,
       entranceCriteria: submission.entranceCriteria,
       howToJoin: submission.howToJoin,
+      publicPositionStatus: submission.publicPositionStatus,
+      religiousAffiliationStatus: submission.religiousAffiliationStatus,
       websiteUrl: submission.websiteUrl,
     },
-    { canAddLogo: canManageMedia, hasLogo: Boolean(logo), photoCount: photos.length },
+    {
+      canAddLogo: canManageMedia,
+      canEditDisclosures: canEditModeration,
+      hasLogo: Boolean(logo),
+      photoCount: photos.length,
+    },
   );
 
   return (
