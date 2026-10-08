@@ -265,7 +265,6 @@ const pt = {
   "e.g. Open to anyone, membership fee required, or prior registration needed.":
     "ex.: Aberto a qualquer pessoa, quota de membro obrigatória, ou inscrição prévia necessária.",
   "Entity type": "Tipo de entidade",
-  Error: "Erro",
   "Exact address": "Morada exata",
   "Exact locations require coordinates.": "Localizações exatas requerem coordenadas.",
   "Entrance criteria": "Critérios de entrada",
@@ -394,7 +393,6 @@ const pt = {
   "Hidden from public visitors": "Oculta para visitantes públicos",
   "Not added": "Não adicionado",
   "Not specified": "Não especificado",
-  "Oops!": "Ups!",
   Profile: "Perfil",
   "Profile - Kintrae": "Perfil - Kintrae",
   "Optional. Add one JPEG, PNG, or WebP image up to 100 KB.":
@@ -592,8 +590,14 @@ const pt = {
   "Added {{count}} photos": "{{count}} fotos adicionadas",
   "Drag {{name}} to reorder": "Arrastar {{name}} para reordenar",
   "{{count}} of 2 photos selected": "{{count}} de 2 fotos selecionadas",
-  "The requested page could not be found.": "Não foi possível encontrar a página pedida.",
-  "An unexpected error occurred.": "Ocorreu um erro inesperado.",
+  "Page not found": "Página não encontrada",
+  "The link may be broken, or the page may have moved.":
+    "A ligação pode estar quebrada ou a página pode ter mudado de sítio.",
+  "Something went wrong": "Algo correu mal",
+  "We could not load this page. Please try again in a moment.":
+    "Não foi possível carregar esta página. Tenta novamente daqui a pouco.",
+  "Try again": "Tentar novamente",
+  "Go back": "Voltar",
   Administration: "Administração",
   Action: "Ação",
   "Team requests": "Pedidos de equipa",
