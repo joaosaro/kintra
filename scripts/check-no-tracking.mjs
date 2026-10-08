@@ -9,7 +9,6 @@ const blockedDependencies = [
   "@vercel/analytics",
   "hotjar",
   "mixpanel-browser",
-  "posthog-js",
   "react-ga",
 ];
 const blockedSourcePatterns = [

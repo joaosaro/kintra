@@ -17,6 +17,10 @@ export function useShareOrganization(organization: OrganizationDetail) {
     return () => window.clearTimeout(timeoutId);
   }, [shareStatus]);
 
+  function trackShare() {
+    void import("~/lib/analytics.client").then(({ track }) => track("organization_shared"));
+  }
+
   async function handleShare() {
     const shareUrl = new URL(window.location.href);
     shareUrl.hash = "";
@@ -29,6 +33,7 @@ export function useShareOrganization(organization: OrganizationDetail) {
     if (navigator.share) {
       try {
         await navigator.share(shareData);
+        trackShare();
 
         return;
       } catch (error) {
@@ -40,6 +45,7 @@ export function useShareOrganization(organization: OrganizationDetail) {
 
     try {
       await navigator.clipboard.writeText(shareData.url);
+      trackShare();
       setShareStatus("copied");
     } catch {
       setShareStatus("error");
