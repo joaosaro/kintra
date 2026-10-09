@@ -53,26 +53,28 @@ export function PeopleConnectedPanel({
   const claimPath = localizedPath(`/organizations/${organization.slug}/claim`);
   const claimLoginPath = `${localizedPath("/login")}?next=${encodeURIComponent(claimPath)}`;
 
-  if (isAuthenticated && !hasConnections && canClaimOwnership) {
-    return (
-      <section className={styles.connectedPanel}>
-        <div className={styles.connectedOwnership}>
-          <span className={styles.connectedOwnershipBadge}>{t("Kintrae managed")}</span>
-          <p className={styles.connectedOwnershipText}>
-            {isAuthenticated
-              ? t(
-                  "No verified owner yet. If you represent this organization, claim the profile or invite the right owner to claim it.",
-                )
-              : t(
-                  "No verified owner yet. Sign in to claim this profile or invite the right owner to claim it.",
-                )}
-          </p>
-          <ButtonLink to={isAuthenticated ? claimPath : claimLoginPath} size="sm">
-            {isAuthenticated ? t("Claim this profile") : t("Sign in to claim")}
-          </ButtonLink>
-        </div>
-      </section>
-    );
+  // Unowned profiles keep the claim prompt visible to everyone, including once
+  // people are connected; they are the likeliest representatives.
+  const claimNotice = canClaimOwnership ? (
+    <div className={styles.connectedOwnership}>
+      <span className={styles.connectedOwnershipBadge}>{t("Kintrae managed")}</span>
+      <p className={styles.connectedOwnershipText}>
+        {isAuthenticated
+          ? t(
+              "No verified owner yet. If you represent this organization, claim the profile or invite the right owner to claim it.",
+            )
+          : t(
+              "No verified owner yet. Sign in to claim this profile or invite the right owner to claim it.",
+            )}
+      </p>
+      <ButtonLink to={isAuthenticated ? claimPath : claimLoginPath} size="sm">
+        {isAuthenticated ? t("Claim this profile") : t("Sign in to claim")}
+      </ButtonLink>
+    </div>
+  ) : null;
+
+  if (isAuthenticated && !hasConnections && claimNotice) {
+    return <section className={styles.connectedPanel}>{claimNotice}</section>;
   }
 
   if (isAuthenticated && !hasConnections) {
@@ -81,6 +83,7 @@ export function PeopleConnectedPanel({
 
   return (
     <section className={styles.connectedPanel} aria-labelledby="people-connected-title">
+      {claimNotice}
       <div className={styles.connectedLead}>
         <div
           className={`${styles.connectedAvatars} ${!isAuthenticated ? styles.connectedMemberBlurred : ""}`}
