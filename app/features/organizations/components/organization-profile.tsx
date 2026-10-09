@@ -59,50 +59,52 @@ export function OrganizationProfile({
         </div>
         <ProfileHero areaLabel={areaLabel} isUmbrella={isUmbrella} organization={organization} />
         {!isUmbrella ? (
-          <div className={styles.profileContent}>
+          <div className={styles.profileBody}>
             <ProfileTabs
               activeSection={activeSection}
               isInitiative={isInitiative}
               isUmbrella={isUmbrella}
               onSectionClick={handleSectionClick}
             />
-            <div className={styles.sections}>
-              <AboutSection
-                areaLabel={areaLabel}
-                isInitiative={isInitiative}
-                organization={organization}
-              />
-              <SupportSection text={helpText} />
-              <ActivitiesSection text={activitiesText} />
-              <ProfileMapSection
-                areaLabel={areaLabel}
-                isInitiative={isInitiative}
-                isUmbrella={isUmbrella}
-                organization={organization}
-              />
+            <div className={styles.profileContent}>
+              <div className={styles.sections}>
+                <AboutSection
+                  areaLabel={areaLabel}
+                  isInitiative={isInitiative}
+                  organization={organization}
+                />
+                <SupportSection text={helpText} />
+                <ActivitiesSection text={activitiesText} />
+                <ProfileMapSection
+                  areaLabel={areaLabel}
+                  isInitiative={isInitiative}
+                  isUmbrella={isUmbrella}
+                  organization={organization}
+                />
+              </div>
+              <aside className={styles.profileRail} aria-label={t("Profile sidebar")}>
+                <ProfileActionsPanel
+                  handleShare={handleShare}
+                  isAuthenticated={isAuthenticated}
+                  isCurator={isCurator}
+                  isOwner={isOwner}
+                  isSaved={isSaved}
+                  organization={organization}
+                  shareStatus={shareStatus}
+                />
+                <PeopleConnectedPanel
+                  isAuthenticated={isAuthenticated}
+                  memberAffiliation={memberAffiliation}
+                  organization={organization}
+                  stats={publicAffiliationStats}
+                />
+                {isAuthenticated ? (
+                  <>
+                    <MemberAffiliationControl affiliation={memberAffiliation} />
+                  </>
+                ) : null}
+              </aside>
             </div>
-            <aside className={styles.profileRail} aria-label={t("Profile sidebar")}>
-              <ProfileActionsPanel
-                handleShare={handleShare}
-                isAuthenticated={isAuthenticated}
-                isCurator={isCurator}
-                isOwner={isOwner}
-                isSaved={isSaved}
-                organization={organization}
-                shareStatus={shareStatus}
-              />
-              <PeopleConnectedPanel
-                isAuthenticated={isAuthenticated}
-                memberAffiliation={memberAffiliation}
-                organization={organization}
-                stats={publicAffiliationStats}
-              />
-              {isAuthenticated ? (
-                <>
-                  <MemberAffiliationControl affiliation={memberAffiliation} />
-                </>
-              ) : null}
-            </aside>
           </div>
         ) : null}
         {closingImage ? (

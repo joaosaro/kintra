@@ -686,6 +686,12 @@ export const heroImage = style({
   borderRadius: 14,
   border: `1px solid ${vars.color.line}`,
   background: "#fff",
+  "@media": {
+    "screen and (max-width: 900px)": {
+      height: "clamp(180px, 32svh, 300px)",
+      minHeight: 0,
+    },
+  },
 });
 
 export const closingImage = style([
@@ -697,16 +703,22 @@ export const closingImage = style([
 ]);
 
 export const heroFallback = style({
+  position: "relative",
   minHeight: 320,
-  display: "grid",
-  placeItems: "center",
+  overflow: "hidden",
   borderRadius: 14,
+  border: `1px solid ${vars.color.line}`,
+  "@media": {
+    "screen and (max-width: 900px)": {
+      minHeight: "clamp(180px, 32svh, 300px)",
+    },
+  },
 });
 
-globalStyle(`${heroFallback} > span`, {
-  width: 104,
-  height: 104,
-  background: "rgba(255,255,255,.36)",
+// Plain block wrapping the sticky tabs and the content grid, so the tabs can
+// stick for the whole content height (a grid item only sticks within its row).
+export const profileBody = style({
+  minWidth: 0,
 });
 
 export const profileContent = style({
@@ -726,7 +738,6 @@ export const profileContent = style({
 export const sections = style({
   minWidth: 0,
   gridColumn: 1,
-  gridRow: 2,
   width: "100%",
   "@media": {
     "screen and (max-width: 900px)": {
@@ -739,7 +750,6 @@ export const profileRail = style({
   position: "sticky",
   top: 112,
   gridColumn: 2,
-  gridRow: 2,
   display: "grid",
   gap: 14,
   minWidth: 0,
@@ -950,21 +960,22 @@ export const tabs = style({
   position: "sticky",
   top: 80,
   zIndex: 5,
-  gridColumn: "1 / -1",
-  gridRow: 1,
   display: "flex",
   gap: 24,
   overflowX: "auto",
-  marginTop: 0,
+  margin: "0 0 48px",
   padding: "14px 0 0",
   borderBottom: `1px solid ${vars.color.line}`,
   background: `color-mix(in srgb, ${vars.color.paper} 94%, transparent)`,
   backdropFilter: "blur(12px)",
   scrollbarWidth: "none",
   "@media": {
+    // The site header stops being sticky here, so pin the tabs to the very top.
     "screen and (max-width: 900px)": {
+      top: 0,
       width: "100%",
       gap: 20,
+      marginBottom: 0,
       padding: "18px 0 0",
     },
   },
@@ -1022,6 +1033,11 @@ export const section = style({
   padding: "32px 0",
   borderBottom: `1px solid ${vars.color.line}`,
   scrollMarginTop: 132,
+  "@media": {
+    "screen and (max-width: 900px)": {
+      scrollMarginTop: 64,
+    },
+  },
 });
 
 export const sectionHeader = style({
