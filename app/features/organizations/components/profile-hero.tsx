@@ -3,6 +3,7 @@ import { Link } from "react-router";
 
 import { Icon } from "~/components/icons";
 import { CategoryMark } from "~/components/ui/category-mark";
+import { CommunityIllustration } from "~/components/ui/community-illustration";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { getCategory } from "~/lib/organizations/fixtures";
 
@@ -71,12 +72,8 @@ export function ProfileHero({ areaLabel, isUmbrella, organization }: ProfileHero
       {heroImage ? (
         <img className={styles.heroImage} src={heroImage} alt={organization.name} />
       ) : (
-        <div
-          className={styles.heroFallback}
-          aria-hidden="true"
-          style={{ background: category.tone }}
-        >
-          <CategoryMark category={organization.primaryCategory} />
+        <div className={styles.heroFallback} aria-hidden="true">
+          <CommunityIllustration category={organization.primaryCategory} seed={organization.slug} />
         </div>
       )}
     </section>

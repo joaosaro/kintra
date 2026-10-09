@@ -59,21 +59,7 @@ globalStyle(`${media} img`, {
   boxSizing: "border-box",
   objectFit: "contain",
 });
-export const mediaFallback = style([
-  media,
-  {
-    border: 0,
-  },
-]);
-globalStyle(`${mediaFallback} > span`, {
-  width: 64,
-  height: 64,
-  background: `color-mix(in srgb, ${vars.color.white} 35%, transparent)`,
-});
-globalStyle(`${mediaFallback} svg`, {
-  width: 34,
-  height: 34,
-});
+export const mediaFallback = style([media, { position: "relative" }]);
 export const copy = style({ minWidth: 0, padding: "6px 34px 6px 0" });
 globalStyle(`${copy} h2`, { margin: "3px 0 5px", fontSize: 20, lineHeight: 1.15 });
 globalStyle(`${copy} > p`, { margin: "5px 0", fontSize: 13, lineHeight: 1.4 });

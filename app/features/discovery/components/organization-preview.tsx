@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/icons";
 import { Button, ButtonLink, IconButton } from "~/components/ui/button";
-import { CategoryMark } from "~/components/ui/category-mark";
+import { CommunityIllustration } from "~/components/ui/community-illustration";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { getCategory } from "~/lib/organizations/fixtures";
 
@@ -41,9 +41,8 @@ export function OrganizationPreview({
           className={styles.mediaFallback}
           data-testid="preview-category-fallback"
           aria-hidden="true"
-          style={{ background: category.tone }}
         >
-          <CategoryMark category={organization.primaryCategory} />
+          <CommunityIllustration category={organization.primaryCategory} seed={organization.slug} />
         </div>
       )}
       <div className={styles.copy}>
