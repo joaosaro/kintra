@@ -112,6 +112,7 @@ export default function OrganizationEditRoute({ actionData, loaderData }: Route.
 
   return (
     <OrganizationEditForm
+      canEditDisclosures
       canEditEntityType={false}
       canEditModeration={loaderData.curatorAccess}
       canManageMedia

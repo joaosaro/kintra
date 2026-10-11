@@ -149,15 +149,15 @@ added to the product.
 
 ## Political Alignment Disclosure Display
 
-Profiles may show a political alignment disclosure when a curator has provided
-a classification and explanation. This information is optional,
-curator-managed, and not set by ordinary contributors.
+Profiles may show a political alignment disclosure when a curator or the
+verified organization owner has provided a classification and explanation. This
+information is optional and not set by ordinary contributors.
 
 ## Religious Affiliation Disclosure Display
 
-Profiles may show a religious affiliation disclosure when a curator has
-provided a classification and explanation. This information is optional,
-curator-managed, and not set by ordinary contributors.
+Profiles may show a religious affiliation disclosure when a curator or the
+verified organization owner has provided a classification and explanation. This
+information is optional and not set by ordinary contributors.
 
 ## Product Boundaries
 

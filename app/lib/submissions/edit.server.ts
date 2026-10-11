@@ -135,7 +135,12 @@ export async function saveOrganizationEditState({
         supabase,
         values,
       })
-    : await updateOwnedOrganization(supabase, state.submission.id, values);
+    : await updateOwnedOrganization(supabase, state.submission.id, values, {
+        publicPositionStatus,
+        publicPositionText,
+        religiousAffiliationStatus,
+        religiousAffiliationText,
+      });
 
   if (!updated) {
     return { kind: "not_found" } as const;

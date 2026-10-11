@@ -105,7 +105,8 @@ These control how much location precision can appear publicly.
 
 ## Political Alignment Disclosure
 
-Kintrae includes curator-managed public position disclosure. This describes
+Kintrae includes a public position disclosure managed by curators and verified
+organization owners. This describes
 whether an organization has disclosed a political alignment, or whether public
 behavior suggests a non-official tendency.
 
@@ -121,9 +122,11 @@ Meaning:
 
 Product rules:
 
-- The disclosure is curator-managed.
+- Curators and the verified organization owner can set or change it.
 - The classification is optional.
-- Submission authors do not set it.
+- Submission authors and other contributors do not set it.
+- An owner's own disclosure counts as a primary source. Curators may still
+  correct or remove it if it misrepresents the organization.
 - Public profiles show the disclosure only when one has been provided and may
   include neutral explanatory text.
 - Curators must use a primary source or two reliable public sources before
@@ -137,7 +140,8 @@ Product rules:
 
 ## Religious Affiliation Disclosure
 
-Kintrae includes curator-managed religious affiliation disclosure. This
+Kintrae includes a religious affiliation disclosure managed by curators and
+verified organization owners. This
 describes whether an organization is non-religious, faith-based, or officially
 affiliated with a religious tradition or institution.
 
@@ -151,9 +155,11 @@ Meaning:
 
 Product rules:
 
-- The disclosure is curator-managed.
+- Curators and the verified organization owner can set or change it.
 - The classification is optional.
-- Submission authors do not set it.
+- Submission authors and other contributors do not set it.
+- An owner's own disclosure counts as a primary source. Curators may still
+  correct or remove it if it misrepresents the organization.
 - Public profiles show the disclosure only when one has been provided and may
   include neutral explanatory text.
 - Curators must use a primary source or two reliable public sources before

@@ -26,6 +26,8 @@ import type {
 } from "./organization-edit-form.types";
 
 type OrganizationEditFormProps = {
+  /** Owners and curators can set the political and religious disclosures. */
+  canEditDisclosures?: boolean;
   canEditEntityType?: boolean;
   canEditModeration?: boolean;
   canManageMedia?: boolean;
@@ -40,6 +42,7 @@ type OrganizationEditFormProps = {
 export function OrganizationEditForm({
   canEditEntityType = true,
   canEditModeration = true,
+  canEditDisclosures = canEditModeration,
   canManageMedia = true,
   cancelPath = "/review",
   errors = {},
@@ -67,7 +70,7 @@ export function OrganizationEditForm({
     },
     {
       canAddLogo: canManageMedia,
-      canEditDisclosures: canEditModeration,
+      canEditDisclosures,
       hasLogo: Boolean(logo),
       photoCount: photos.length,
     },
@@ -144,7 +147,12 @@ export function OrganizationEditForm({
             </div>
           </section>
 
-          {canEditModeration ? <ModerationDisclosureSections submission={submission} /> : null}
+          {canEditDisclosures ? (
+            <ModerationDisclosureSections
+              audience={canEditModeration ? "curator" : "owner"}
+              submission={submission}
+            />
+          ) : null}
           {canManageMedia ? <PhotoSection photos={photos} /> : null}
 
           <div className={styles.actions}>

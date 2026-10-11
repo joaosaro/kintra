@@ -12,8 +12,18 @@ import * as styles from "./organization-edit-form.css";
 
 import type { EditableSubmission } from "./organization-edit-form.types";
 
-export function ModerationDisclosureSections({ submission }: { submission: EditableSubmission }) {
+type ModerationDisclosureSectionsProps = {
+  /** Curators record sourced editorial notes; owners describe their own organization. */
+  audience: "curator" | "owner";
+  submission: EditableSubmission;
+};
+
+export function ModerationDisclosureSections({
+  audience,
+  submission,
+}: ModerationDisclosureSectionsProps) {
   const { t } = useTranslation();
+  const isOwner = audience === "owner";
 
   return (
     <>
@@ -39,9 +49,15 @@ export function ModerationDisclosureSections({ submission }: { submission: Edita
               name="publicPositionText"
               rows={4}
               defaultValue={submission.publicPositionText ?? ""}
-              placeholder={t(
-                "Record only a position the organization has stated publicly. Include the source, source date, reviewer, public wording, next review date, and link. Do not infer an alignment from its activities, members, or audience.",
-              )}
+              placeholder={
+                isOwner
+                  ? t(
+                      "Describe your organization's political stance in your own words. Add a link to a public statement if you have one. This text appears on your public profile.",
+                    )
+                  : t(
+                      "Record only a position the organization has stated publicly. Include the source, source date, reviewer, public wording, next review date, and link. Do not infer an alignment from its activities, members, or audience.",
+                    )
+              }
             />
           </Field>
         </div>
@@ -68,9 +84,15 @@ export function ModerationDisclosureSections({ submission }: { submission: Edita
               name="religiousAffiliationText"
               rows={4}
               defaultValue={submission.religiousAffiliationText ?? ""}
-              placeholder={t(
-                "Record only an affiliation the organization has stated publicly. Include the source, source date, reviewer, public wording, next review date, and link. Do not infer an affiliation from its activities, members, or audience.",
-              )}
+              placeholder={
+                isOwner
+                  ? t(
+                      "Describe your organization's religious affiliation, if any, in your own words. Add a link to a public statement if you have one. This text appears on your public profile.",
+                    )
+                  : t(
+                      "Record only an affiliation the organization has stated publicly. Include the source, source date, reviewer, public wording, next review date, and link. Do not infer an affiliation from its activities, members, or audience.",
+                    )
+              }
             />
           </Field>
         </div>

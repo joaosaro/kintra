@@ -16,6 +16,10 @@ const en = {
     "This connection is private and visible only to you.",
   "Keep a private note of how you connect with this organization.":
     "Keep a private note of how you connect with this organization.",
+  "Describe your organization's political stance in your own words. Add a link to a public statement if you have one. This text appears on your public profile.":
+    "Describe your organization's political stance in your own words. Add a link to a public statement if you have one. This text appears on your public profile.",
+  "Describe your organization's religious affiliation, if any, in your own words. Add a link to a public statement if you have one. This text appears on your public profile.":
+    "Describe your organization's religious affiliation, if any, in your own words. Add a link to a public statement if you have one. This text appears on your public profile.",
   "Record only a position the organization has stated publicly. Include the source, date, and link. Do not infer an alignment from its activities, members, or audience.":
     "Record only a position the organization has stated publicly. Include the source, date, and link. Do not infer an alignment from its activities, members, or audience.",
   "Record only a position the organization has stated publicly. Include the source, source date, reviewer, public wording, next review date, and link. Do not infer an alignment from its activities, members, or audience.":

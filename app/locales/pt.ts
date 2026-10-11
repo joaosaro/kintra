@@ -19,6 +19,10 @@ const pt = {
     "Esta ligação é privada e visível apenas para ti.",
   "Keep a private note of how you connect with this organization.":
     "Guarda uma nota privada sobre a tua ligação a esta organização.",
+  "Describe your organization's political stance in your own words. Add a link to a public statement if you have one. This text appears on your public profile.":
+    "Descreve a posição política da tua organização por palavras tuas. Acrescenta uma ligação para uma declaração pública, se tiveres. Este texto aparece no teu perfil público.",
+  "Describe your organization's religious affiliation, if any, in your own words. Add a link to a public statement if you have one. This text appears on your public profile.":
+    "Descreve a afiliação religiosa da tua organização, se existir, por palavras tuas. Acrescenta uma ligação para uma declaração pública, se tiveres. Este texto aparece no teu perfil público.",
   "Record only a position the organization has stated publicly. Include the source, date, and link. Do not infer an alignment from its activities, members, or audience.":
     "Regista apenas uma posição que a organização tenha declarado publicamente. Inclui a fonte, data e ligação. Não deduzas um alinhamento a partir das suas atividades, membros ou público.",
   "Record only a position the organization has stated publicly. Include the source, source date, reviewer, public wording, next review date, and link. Do not infer an alignment from its activities, members, or audience.":
