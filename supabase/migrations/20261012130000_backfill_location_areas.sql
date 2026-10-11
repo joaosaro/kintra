@@ -8,11 +8,18 @@
 -- the city. The area data below is generated from
 -- app/lib/organizations/location-areas.json and location-area-shapes.json.
 -- New and edited entries get their area from the app on save.
+--
+-- The helper tables and functions are regular objects in "private" so the
+-- script also works where statements run in separate sessions (the SQL
+-- editor); they are dropped at the end, and any left by a failed run first.
 
-CREATE TEMP TABLE "area_key" ("key" "text" PRIMARY KEY);
-CREATE TEMP TABLE "area_name" ("key" "text", "name" "text");
-CREATE TEMP TABLE "area_circle" ("key" "text", "x" double precision, "y" double precision, "radius" double precision);
-CREATE TEMP TABLE "area_shape" (
+DROP TABLE IF EXISTS "private"."location_backfill_area_key", "private"."location_backfill_area_name",
+  "private"."location_backfill_area_circle", "private"."location_backfill_area_shape";
+
+CREATE TABLE "private"."location_backfill_area_key" ("key" "text" PRIMARY KEY);
+CREATE TABLE "private"."location_backfill_area_name" ("key" "text", "name" "text");
+CREATE TABLE "private"."location_backfill_area_circle" ("key" "text", "x" double precision, "y" double precision, "radius" double precision);
+CREATE TABLE "private"."location_backfill_area_shape" (
   "key" "text",
   "is_city" boolean,
   "min_x" double precision,
@@ -22,7 +29,7 @@ CREATE TEMP TABLE "area_shape" (
   "polygons" "jsonb"
 );
 
-INSERT INTO "area_key" ("key") VALUES
+INSERT INTO "private"."location_backfill_area_key" ("key") VALUES
   ($v$Lisbon$v$),
   ($v$Lisbon|Centro Histórico$v$),
   ($v$Lisbon|Centro / Avenidas$v$),
@@ -136,229 +143,229 @@ INSERT INTO "area_key" ("key") VALUES
   ($v$Coimbra|Mondego Este$v$),
   ($v$Coimbra|Norte Rural de Coimbra$v$);
 
-INSERT INTO "area_name" ("key", "name") VALUES
+INSERT INTO "private"."location_backfill_area_name" ("key", "name") VALUES
   ($v$Lisbon|Centro Histórico$v$, $v$Centro Histórico$v$),
-  ($v$Lisbon|Centro / Avenidas$v$, $v$Avenidas$v$),
   ($v$Lisbon|Centro / Avenidas$v$, $v$Centro$v$),
   ($v$Lisbon|Centro / Avenidas$v$, $v$Centro / Avenidas$v$),
+  ($v$Lisbon|Centro / Avenidas$v$, $v$Avenidas$v$),
   ($v$Lisbon|Arroios / Anjos$v$, $v$Arroios / Anjos$v$),
-  ($v$Lisbon|Arroios / Anjos$v$, $v$Anjos$v$),
   ($v$Lisbon|Arroios / Anjos$v$, $v$Arroios$v$),
+  ($v$Lisbon|Arroios / Anjos$v$, $v$Anjos$v$),
   ($v$Lisbon|Alvalade / Areeiro$v$, $v$Areeiro$v$),
   ($v$Lisbon|Alvalade / Areeiro$v$, $v$Alvalade / Areeiro$v$),
   ($v$Lisbon|Alvalade / Areeiro$v$, $v$Alvalade$v$),
+  ($v$Lisbon|Estrela / Campo de Ourique$v$, $v$Estrela$v$),
   ($v$Lisbon|Estrela / Campo de Ourique$v$, $v$Estrela / Campo de Ourique$v$),
   ($v$Lisbon|Estrela / Campo de Ourique$v$, $v$Campo de Ourique$v$),
-  ($v$Lisbon|Estrela / Campo de Ourique$v$, $v$Estrela$v$),
-  ($v$Lisbon|Alcântara / Belém / Ajuda$v$, $v$Belém$v$),
   ($v$Lisbon|Alcântara / Belém / Ajuda$v$, $v$Alcântara$v$),
-  ($v$Lisbon|Alcântara / Belém / Ajuda$v$, $v$Alcântara / Belém / Ajuda$v$),
+  ($v$Lisbon|Alcântara / Belém / Ajuda$v$, $v$Belém$v$),
   ($v$Lisbon|Alcântara / Belém / Ajuda$v$, $v$Ajuda$v$),
-  ($v$Lisbon|Benfica / Carnide / Telheiras$v$, $v$Telheiras$v$),
+  ($v$Lisbon|Alcântara / Belém / Ajuda$v$, $v$Alcântara / Belém / Ajuda$v$),
   ($v$Lisbon|Benfica / Carnide / Telheiras$v$, $v$Benfica / Carnide / Telheiras$v$),
+  ($v$Lisbon|Benfica / Carnide / Telheiras$v$, $v$Telheiras$v$),
   ($v$Lisbon|Benfica / Carnide / Telheiras$v$, $v$Carnide$v$),
   ($v$Lisbon|Benfica / Carnide / Telheiras$v$, $v$Benfica$v$),
-  ($v$Lisbon|Lumiar / Santa Clara$v$, $v$Lumiar / Santa Clara$v$),
-  ($v$Lisbon|Lumiar / Santa Clara$v$, $v$Lumiar$v$),
   ($v$Lisbon|Lumiar / Santa Clara$v$, $v$Santa Clara$v$),
+  ($v$Lisbon|Lumiar / Santa Clara$v$, $v$Lumiar$v$),
+  ($v$Lisbon|Lumiar / Santa Clara$v$, $v$Lumiar / Santa Clara$v$),
   ($v$Lisbon|Olivais / Parque das Nações$v$, $v$Olivais / Parque das Nações$v$),
   ($v$Lisbon|Olivais / Parque das Nações$v$, $v$Olivais$v$),
   ($v$Lisbon|Olivais / Parque das Nações$v$, $v$Parque das Nações$v$),
-  ($v$Lisbon|Marvila / Beato / Penha de França$v$, $v$Marvila$v$),
-  ($v$Lisbon|Marvila / Beato / Penha de França$v$, $v$Penha de França$v$),
   ($v$Lisbon|Marvila / Beato / Penha de França$v$, $v$Beato$v$),
+  ($v$Lisbon|Marvila / Beato / Penha de França$v$, $v$Penha de França$v$),
   ($v$Lisbon|Marvila / Beato / Penha de França$v$, $v$Marvila / Beato / Penha de França$v$),
-  ($v$Alcochete|Alcochete / Samouco / São Francisco$v$, $v$Alcochete / Samouco / São Francisco$v$),
-  ($v$Alcochete|Alcochete / Samouco / São Francisco$v$, $v$Samouco$v$),
-  ($v$Alcochete|Alcochete / Samouco / São Francisco$v$, $v$Alcochete$v$),
+  ($v$Lisbon|Marvila / Beato / Penha de França$v$, $v$Marvila$v$),
   ($v$Alcochete|Alcochete / Samouco / São Francisco$v$, $v$São Francisco$v$),
-  ($v$Almada|Almada / Cova da Piedade / Pragal / Cacilhas$v$, $v$Cova da Piedade$v$),
+  ($v$Alcochete|Alcochete / Samouco / São Francisco$v$, $v$Samouco$v$),
+  ($v$Alcochete|Alcochete / Samouco / São Francisco$v$, $v$Alcochete / Samouco / São Francisco$v$),
+  ($v$Alcochete|Alcochete / Samouco / São Francisco$v$, $v$Alcochete$v$),
   ($v$Almada|Almada / Cova da Piedade / Pragal / Cacilhas$v$, $v$Almada / Cova da Piedade / Pragal / Cacilhas$v$),
+  ($v$Almada|Almada / Cova da Piedade / Pragal / Cacilhas$v$, $v$Pragal$v$),
   ($v$Almada|Almada / Cova da Piedade / Pragal / Cacilhas$v$, $v$Cacilhas$v$),
   ($v$Almada|Almada / Cova da Piedade / Pragal / Cacilhas$v$, $v$Almada$v$),
-  ($v$Almada|Almada / Cova da Piedade / Pragal / Cacilhas$v$, $v$Pragal$v$),
-  ($v$Almada|Caparica / Trafaria$v$, $v$Caparica / Trafaria$v$),
+  ($v$Almada|Almada / Cova da Piedade / Pragal / Cacilhas$v$, $v$Cova da Piedade$v$),
   ($v$Almada|Caparica / Trafaria$v$, $v$Caparica$v$),
+  ($v$Almada|Caparica / Trafaria$v$, $v$Caparica / Trafaria$v$),
   ($v$Almada|Caparica / Trafaria$v$, $v$Trafaria$v$),
   ($v$Almada|Charneca da Caparica / Sobreda$v$, $v$Charneca da Caparica$v$),
   ($v$Almada|Charneca da Caparica / Sobreda$v$, $v$Sobreda$v$),
   ($v$Almada|Charneca da Caparica / Sobreda$v$, $v$Charneca da Caparica / Sobreda$v$),
   ($v$Almada|Costa da Caparica$v$, $v$Costa da Caparica$v$),
   ($v$Almada|Laranjeiro / Feijó$v$, $v$Laranjeiro$v$),
-  ($v$Almada|Laranjeiro / Feijó$v$, $v$Laranjeiro / Feijó$v$),
   ($v$Almada|Laranjeiro / Feijó$v$, $v$Feijó$v$),
+  ($v$Almada|Laranjeiro / Feijó$v$, $v$Laranjeiro / Feijó$v$),
   ($v$Amadora|Águas Livres$v$, $v$Águas Livres$v$),
   ($v$Amadora|Alfragide / Venteira$v$, $v$Venteira$v$),
   ($v$Amadora|Alfragide / Venteira$v$, $v$Alfragide / Venteira$v$),
   ($v$Amadora|Alfragide / Venteira$v$, $v$Alfragide$v$),
   ($v$Amadora|Encosta do Sol$v$, $v$Encosta do Sol$v$),
+  ($v$Amadora|Falagueira / Venda Nova$v$, $v$Falagueira / Venda Nova$v$),
   ($v$Amadora|Falagueira / Venda Nova$v$, $v$Venda Nova$v$),
   ($v$Amadora|Falagueira / Venda Nova$v$, $v$Falagueira$v$),
-  ($v$Amadora|Falagueira / Venda Nova$v$, $v$Falagueira / Venda Nova$v$),
   ($v$Amadora|Mina de Água$v$, $v$Mina de Água$v$),
-  ($v$Barreiro|Alto do Seixalinho / Santo André / Verderena$v$, $v$Verderena$v$),
   ($v$Barreiro|Alto do Seixalinho / Santo André / Verderena$v$, $v$Alto do Seixalinho / Santo André / Verderena$v$),
+  ($v$Barreiro|Alto do Seixalinho / Santo André / Verderena$v$, $v$Verderena$v$),
   ($v$Barreiro|Alto do Seixalinho / Santo André / Verderena$v$, $v$Santo André$v$),
   ($v$Barreiro|Alto do Seixalinho / Santo André / Verderena$v$, $v$Alto do Seixalinho$v$),
   ($v$Barreiro|Barreiro / Lavradio$v$, $v$Lavradio$v$),
-  ($v$Barreiro|Barreiro / Lavradio$v$, $v$Barreiro / Lavradio$v$),
   ($v$Barreiro|Barreiro / Lavradio$v$, $v$Barreiro$v$),
-  ($v$Barreiro|Santo António da Charneca / Palhais / Coina$v$, $v$Santo António da Charneca$v$),
+  ($v$Barreiro|Barreiro / Lavradio$v$, $v$Barreiro / Lavradio$v$),
   ($v$Barreiro|Santo António da Charneca / Palhais / Coina$v$, $v$Palhais$v$),
+  ($v$Barreiro|Santo António da Charneca / Palhais / Coina$v$, $v$Santo António da Charneca$v$),
   ($v$Barreiro|Santo António da Charneca / Palhais / Coina$v$, $v$Santo António da Charneca / Palhais / Coina$v$),
   ($v$Barreiro|Santo António da Charneca / Palhais / Coina$v$, $v$Coina$v$),
   ($v$Cascais|Alcabideche$v$, $v$Alcabideche$v$),
+  ($v$Cascais|Carcavelos / Parede$v$, $v$Parede$v$),
   ($v$Cascais|Carcavelos / Parede$v$, $v$Carcavelos$v$),
   ($v$Cascais|Carcavelos / Parede$v$, $v$Carcavelos / Parede$v$),
-  ($v$Cascais|Carcavelos / Parede$v$, $v$Parede$v$),
+  ($v$Cascais|Cascais / Estoril$v$, $v$Cascais / Estoril$v$),
   ($v$Cascais|Cascais / Estoril$v$, $v$Estoril$v$),
   ($v$Cascais|Cascais / Estoril$v$, $v$Cascais$v$),
-  ($v$Cascais|Cascais / Estoril$v$, $v$Cascais / Estoril$v$),
   ($v$Cascais|São Domingos de Rana$v$, $v$São Domingos de Rana$v$),
   ($v$Loures|Bucelas / Fanhões / Lousa$v$, $v$Fanhões$v$),
-  ($v$Loures|Bucelas / Fanhões / Lousa$v$, $v$Bucelas / Fanhões / Lousa$v$),
   ($v$Loures|Bucelas / Fanhões / Lousa$v$, $v$Lousa$v$),
   ($v$Loures|Bucelas / Fanhões / Lousa$v$, $v$Bucelas$v$),
-  ($v$Loures|Camarate / Unhos / Apelação$v$, $v$Camarate / Unhos / Apelação$v$),
+  ($v$Loures|Bucelas / Fanhões / Lousa$v$, $v$Bucelas / Fanhões / Lousa$v$),
   ($v$Loures|Camarate / Unhos / Apelação$v$, $v$Apelação$v$),
   ($v$Loures|Camarate / Unhos / Apelação$v$, $v$Unhos$v$),
+  ($v$Loures|Camarate / Unhos / Apelação$v$, $v$Camarate / Unhos / Apelação$v$),
   ($v$Loures|Camarate / Unhos / Apelação$v$, $v$Camarate$v$),
   ($v$Loures|Loures$v$, $v$Loures$v$),
-  ($v$Loures|Moscavide / Portela$v$, $v$Moscavide / Portela$v$),
   ($v$Loures|Moscavide / Portela$v$, $v$Moscavide$v$),
   ($v$Loures|Moscavide / Portela$v$, $v$Portela$v$),
+  ($v$Loures|Moscavide / Portela$v$, $v$Moscavide / Portela$v$),
   ($v$Loures|Sacavém / Prior Velho$v$, $v$Sacavém$v$),
-  ($v$Loures|Sacavém / Prior Velho$v$, $v$Prior Velho$v$),
   ($v$Loures|Sacavém / Prior Velho$v$, $v$Sacavém / Prior Velho$v$),
-  ($v$Loures|Santa Iria de Azóia / São João da Talha / Bobadela$v$, $v$Bobadela$v$),
+  ($v$Loures|Sacavém / Prior Velho$v$, $v$Prior Velho$v$),
   ($v$Loures|Santa Iria de Azóia / São João da Talha / Bobadela$v$, $v$Santa Iria de Azóia$v$),
-  ($v$Loures|Santa Iria de Azóia / São João da Talha / Bobadela$v$, $v$Santa Iria de Azóia / São João da Talha / Bobadela$v$),
   ($v$Loures|Santa Iria de Azóia / São João da Talha / Bobadela$v$, $v$São João da Talha$v$),
+  ($v$Loures|Santa Iria de Azóia / São João da Talha / Bobadela$v$, $v$Santa Iria de Azóia / São João da Talha / Bobadela$v$),
+  ($v$Loures|Santa Iria de Azóia / São João da Talha / Bobadela$v$, $v$Bobadela$v$),
+  ($v$Loures|Santo Antão do Tojal / São Julião do Tojal$v$, $v$São Julião do Tojal$v$),
   ($v$Loures|Santo Antão do Tojal / São Julião do Tojal$v$, $v$Santo Antão do Tojal$v$),
   ($v$Loures|Santo Antão do Tojal / São Julião do Tojal$v$, $v$Santo Antão do Tojal / São Julião do Tojal$v$),
-  ($v$Loures|Santo Antão do Tojal / São Julião do Tojal$v$, $v$São Julião do Tojal$v$),
+  ($v$Loures|Santo António dos Cavaleiros / Frielas$v$, $v$Frielas$v$),
   ($v$Loures|Santo António dos Cavaleiros / Frielas$v$, $v$Santo António dos Cavaleiros / Frielas$v$),
   ($v$Loures|Santo António dos Cavaleiros / Frielas$v$, $v$Santo António dos Cavaleiros$v$),
-  ($v$Loures|Santo António dos Cavaleiros / Frielas$v$, $v$Frielas$v$),
   ($v$Mafra|Ericeira / Carvoeira / Santo Isidoro$v$, $v$Ericeira / Carvoeira / Santo Isidoro$v$),
-  ($v$Mafra|Ericeira / Carvoeira / Santo Isidoro$v$, $v$Santo Isidoro$v$),
   ($v$Mafra|Ericeira / Carvoeira / Santo Isidoro$v$, $v$Ericeira$v$),
   ($v$Mafra|Ericeira / Carvoeira / Santo Isidoro$v$, $v$Carvoeira$v$),
-  ($v$Mafra|Mafra / Igreja Nova / Cheleiros$v$, $v$Mafra / Igreja Nova / Cheleiros$v$),
-  ($v$Mafra|Mafra / Igreja Nova / Cheleiros$v$, $v$Igreja Nova$v$),
+  ($v$Mafra|Ericeira / Carvoeira / Santo Isidoro$v$, $v$Santo Isidoro$v$),
   ($v$Mafra|Mafra / Igreja Nova / Cheleiros$v$, $v$Mafra$v$),
+  ($v$Mafra|Mafra / Igreja Nova / Cheleiros$v$, $v$Igreja Nova$v$),
+  ($v$Mafra|Mafra / Igreja Nova / Cheleiros$v$, $v$Mafra / Igreja Nova / Cheleiros$v$),
   ($v$Mafra|Mafra / Igreja Nova / Cheleiros$v$, $v$Cheleiros$v$),
-  ($v$Mafra|Malveira / Milharado / São Miguel de Alcainça$v$, $v$Malveira / Milharado / São Miguel de Alcainça$v$),
   ($v$Mafra|Malveira / Milharado / São Miguel de Alcainça$v$, $v$São Miguel de Alcainça$v$),
-  ($v$Mafra|Malveira / Milharado / São Miguel de Alcainça$v$, $v$Malveira$v$),
+  ($v$Mafra|Malveira / Milharado / São Miguel de Alcainça$v$, $v$Malveira / Milharado / São Miguel de Alcainça$v$),
   ($v$Mafra|Malveira / Milharado / São Miguel de Alcainça$v$, $v$Milharado$v$),
-  ($v$Mafra|Venda do Pinheiro / Santo Estêvão das Galés$v$, $v$Santo Estêvão das Galés$v$),
-  ($v$Mafra|Venda do Pinheiro / Santo Estêvão das Galés$v$, $v$Venda do Pinheiro$v$),
+  ($v$Mafra|Malveira / Milharado / São Miguel de Alcainça$v$, $v$Malveira$v$),
   ($v$Mafra|Venda do Pinheiro / Santo Estêvão das Galés$v$, $v$Venda do Pinheiro / Santo Estêvão das Galés$v$),
-  ($v$Mafra|Enxara do Bispo / Gradil / Vila Franca do Rosário / Azueira / Sobral da Abelheira / Encarnação$v$, $v$Enxara do Bispo / Gradil / Vila Franca do Rosário / Azueira / Sobral da Abelheira / Encarnação$v$),
+  ($v$Mafra|Venda do Pinheiro / Santo Estêvão das Galés$v$, $v$Venda do Pinheiro$v$),
+  ($v$Mafra|Venda do Pinheiro / Santo Estêvão das Galés$v$, $v$Santo Estêvão das Galés$v$),
   ($v$Mafra|Enxara do Bispo / Gradil / Vila Franca do Rosário / Azueira / Sobral da Abelheira / Encarnação$v$, $v$Enxara do Bispo$v$),
-  ($v$Mafra|Enxara do Bispo / Gradil / Vila Franca do Rosário / Azueira / Sobral da Abelheira / Encarnação$v$, $v$Gradil$v$),
   ($v$Mafra|Enxara do Bispo / Gradil / Vila Franca do Rosário / Azueira / Sobral da Abelheira / Encarnação$v$, $v$Vila Franca do Rosário$v$),
+  ($v$Mafra|Enxara do Bispo / Gradil / Vila Franca do Rosário / Azueira / Sobral da Abelheira / Encarnação$v$, $v$Sobral da Abelheira$v$),
+  ($v$Mafra|Enxara do Bispo / Gradil / Vila Franca do Rosário / Azueira / Sobral da Abelheira / Encarnação$v$, $v$Enxara do Bispo / Gradil / Vila Franca do Rosário / Azueira / Sobral da Abelheira / Encarnação$v$),
   ($v$Mafra|Enxara do Bispo / Gradil / Vila Franca do Rosário / Azueira / Sobral da Abelheira / Encarnação$v$, $v$Azueira$v$),
   ($v$Mafra|Enxara do Bispo / Gradil / Vila Franca do Rosário / Azueira / Sobral da Abelheira / Encarnação$v$, $v$Encarnação$v$),
-  ($v$Mafra|Enxara do Bispo / Gradil / Vila Franca do Rosário / Azueira / Sobral da Abelheira / Encarnação$v$, $v$Sobral da Abelheira$v$),
+  ($v$Mafra|Enxara do Bispo / Gradil / Vila Franca do Rosário / Azueira / Sobral da Abelheira / Encarnação$v$, $v$Gradil$v$),
   ($v$Moita|Alhos Vedros$v$, $v$Alhos Vedros$v$),
   ($v$Moita|Baixa da Banheira / Vale da Amoreira$v$, $v$Baixa da Banheira / Vale da Amoreira$v$),
-  ($v$Moita|Baixa da Banheira / Vale da Amoreira$v$, $v$Vale da Amoreira$v$),
   ($v$Moita|Baixa da Banheira / Vale da Amoreira$v$, $v$Baixa da Banheira$v$),
-  ($v$Moita|Moita / Gaio-Rosário / Sarilhos Pequenos$v$, $v$Moita / Gaio-Rosário / Sarilhos Pequenos$v$),
-  ($v$Moita|Moita / Gaio-Rosário / Sarilhos Pequenos$v$, $v$Gaio-Rosário$v$),
-  ($v$Moita|Moita / Gaio-Rosário / Sarilhos Pequenos$v$, $v$Moita$v$),
+  ($v$Moita|Baixa da Banheira / Vale da Amoreira$v$, $v$Vale da Amoreira$v$),
   ($v$Moita|Moita / Gaio-Rosário / Sarilhos Pequenos$v$, $v$Sarilhos Pequenos$v$),
+  ($v$Moita|Moita / Gaio-Rosário / Sarilhos Pequenos$v$, $v$Gaio-Rosário$v$),
+  ($v$Moita|Moita / Gaio-Rosário / Sarilhos Pequenos$v$, $v$Moita / Gaio-Rosário / Sarilhos Pequenos$v$),
+  ($v$Moita|Moita / Gaio-Rosário / Sarilhos Pequenos$v$, $v$Moita$v$),
+  ($v$Montijo|Montijo / Afonsoeiro$v$, $v$Montijo$v$),
   ($v$Montijo|Montijo / Afonsoeiro$v$, $v$Afonsoeiro$v$),
   ($v$Montijo|Montijo / Afonsoeiro$v$, $v$Montijo / Afonsoeiro$v$),
-  ($v$Montijo|Montijo / Afonsoeiro$v$, $v$Montijo$v$),
   ($v$Montijo|Atalaia / Alto Estanqueiro-Jardia / Canha / Pegões / Sarilhos Grandes$v$, $v$Alto Estanqueiro-Jardia$v$),
+  ($v$Montijo|Atalaia / Alto Estanqueiro-Jardia / Canha / Pegões / Sarilhos Grandes$v$, $v$Pegões$v$),
+  ($v$Montijo|Atalaia / Alto Estanqueiro-Jardia / Canha / Pegões / Sarilhos Grandes$v$, $v$Sarilhos Grandes$v$),
   ($v$Montijo|Atalaia / Alto Estanqueiro-Jardia / Canha / Pegões / Sarilhos Grandes$v$, $v$Atalaia / Alto Estanqueiro-Jardia / Canha / Pegões / Sarilhos Grandes$v$),
   ($v$Montijo|Atalaia / Alto Estanqueiro-Jardia / Canha / Pegões / Sarilhos Grandes$v$, $v$Canha$v$),
-  ($v$Montijo|Atalaia / Alto Estanqueiro-Jardia / Canha / Pegões / Sarilhos Grandes$v$, $v$Sarilhos Grandes$v$),
   ($v$Montijo|Atalaia / Alto Estanqueiro-Jardia / Canha / Pegões / Sarilhos Grandes$v$, $v$Atalaia$v$),
-  ($v$Montijo|Atalaia / Alto Estanqueiro-Jardia / Canha / Pegões / Sarilhos Grandes$v$, $v$Pegões$v$),
   ($v$Odivelas|Odivelas$v$, $v$Odivelas$v$),
-  ($v$Odivelas|Pontinha / Famões$v$, $v$Pontinha / Famões$v$),
   ($v$Odivelas|Pontinha / Famões$v$, $v$Famões$v$),
+  ($v$Odivelas|Pontinha / Famões$v$, $v$Pontinha / Famões$v$),
   ($v$Odivelas|Pontinha / Famões$v$, $v$Pontinha$v$),
+  ($v$Odivelas|Póvoa de Santo Adrião / Olival Basto$v$, $v$Póvoa de Santo Adrião$v$),
   ($v$Odivelas|Póvoa de Santo Adrião / Olival Basto$v$, $v$Póvoa de Santo Adrião / Olival Basto$v$),
   ($v$Odivelas|Póvoa de Santo Adrião / Olival Basto$v$, $v$Olival Basto$v$),
-  ($v$Odivelas|Póvoa de Santo Adrião / Olival Basto$v$, $v$Póvoa de Santo Adrião$v$),
   ($v$Odivelas|Ramada / Caneças$v$, $v$Ramada / Caneças$v$),
-  ($v$Odivelas|Ramada / Caneças$v$, $v$Caneças$v$),
   ($v$Odivelas|Ramada / Caneças$v$, $v$Ramada$v$),
-  ($v$Oeiras|Algés / Linda-a-Velha / Cruz Quebrada-Dafundo$v$, $v$Algés$v$),
-  ($v$Oeiras|Algés / Linda-a-Velha / Cruz Quebrada-Dafundo$v$, $v$Algés / Linda-a-Velha / Cruz Quebrada-Dafundo$v$),
+  ($v$Odivelas|Ramada / Caneças$v$, $v$Caneças$v$),
   ($v$Oeiras|Algés / Linda-a-Velha / Cruz Quebrada-Dafundo$v$, $v$Cruz Quebrada-Dafundo$v$),
   ($v$Oeiras|Algés / Linda-a-Velha / Cruz Quebrada-Dafundo$v$, $v$Linda-a-Velha$v$),
-  ($v$Oeiras|Barcarena / Porto Salvo$v$, $v$Porto Salvo$v$),
+  ($v$Oeiras|Algés / Linda-a-Velha / Cruz Quebrada-Dafundo$v$, $v$Algés / Linda-a-Velha / Cruz Quebrada-Dafundo$v$),
+  ($v$Oeiras|Algés / Linda-a-Velha / Cruz Quebrada-Dafundo$v$, $v$Algés$v$),
   ($v$Oeiras|Barcarena / Porto Salvo$v$, $v$Barcarena / Porto Salvo$v$),
   ($v$Oeiras|Barcarena / Porto Salvo$v$, $v$Barcarena$v$),
+  ($v$Oeiras|Barcarena / Porto Salvo$v$, $v$Porto Salvo$v$),
+  ($v$Oeiras|Carnaxide / Queijas$v$, $v$Queijas$v$),
   ($v$Oeiras|Carnaxide / Queijas$v$, $v$Carnaxide$v$),
   ($v$Oeiras|Carnaxide / Queijas$v$, $v$Carnaxide / Queijas$v$),
-  ($v$Oeiras|Carnaxide / Queijas$v$, $v$Queijas$v$),
-  ($v$Oeiras|Oeiras / Paço de Arcos / Caxias$v$, $v$Paço de Arcos$v$),
-  ($v$Oeiras|Oeiras / Paço de Arcos / Caxias$v$, $v$Oeiras$v$),
-  ($v$Oeiras|Oeiras / Paço de Arcos / Caxias$v$, $v$Caxias$v$),
   ($v$Oeiras|Oeiras / Paço de Arcos / Caxias$v$, $v$Oeiras / Paço de Arcos / Caxias$v$),
-  ($v$Palmela|Palmela / Poceirão / Marateca$v$, $v$Palmela$v$),
+  ($v$Oeiras|Oeiras / Paço de Arcos / Caxias$v$, $v$Caxias$v$),
+  ($v$Oeiras|Oeiras / Paço de Arcos / Caxias$v$, $v$Oeiras$v$),
+  ($v$Oeiras|Oeiras / Paço de Arcos / Caxias$v$, $v$Paço de Arcos$v$),
   ($v$Palmela|Palmela / Poceirão / Marateca$v$, $v$Poceirão$v$),
-  ($v$Palmela|Palmela / Poceirão / Marateca$v$, $v$Palmela / Poceirão / Marateca$v$),
   ($v$Palmela|Palmela / Poceirão / Marateca$v$, $v$Marateca$v$),
+  ($v$Palmela|Palmela / Poceirão / Marateca$v$, $v$Palmela$v$),
+  ($v$Palmela|Palmela / Poceirão / Marateca$v$, $v$Palmela / Poceirão / Marateca$v$),
   ($v$Palmela|Pinhal Novo$v$, $v$Pinhal Novo$v$),
   ($v$Palmela|Quinta do Anjo$v$, $v$Quinta do Anjo$v$),
   ($v$Seixal|Amora$v$, $v$Amora$v$),
   ($v$Seixal|Corroios$v$, $v$Corroios$v$),
   ($v$Seixal|Fernão Ferro$v$, $v$Fernão Ferro$v$),
   ($v$Seixal|Seixal / Arrentela / Aldeia de Paio Pires$v$, $v$Seixal / Arrentela / Aldeia de Paio Pires$v$),
-  ($v$Seixal|Seixal / Arrentela / Aldeia de Paio Pires$v$, $v$Aldeia de Paio Pires$v$),
-  ($v$Seixal|Seixal / Arrentela / Aldeia de Paio Pires$v$, $v$Seixal$v$),
   ($v$Seixal|Seixal / Arrentela / Aldeia de Paio Pires$v$, $v$Arrentela$v$),
+  ($v$Seixal|Seixal / Arrentela / Aldeia de Paio Pires$v$, $v$Seixal$v$),
+  ($v$Seixal|Seixal / Arrentela / Aldeia de Paio Pires$v$, $v$Aldeia de Paio Pires$v$),
+  ($v$Sesimbra|Castelo / Santiago$v$, $v$Santiago$v$),
   ($v$Sesimbra|Castelo / Santiago$v$, $v$Castelo$v$),
   ($v$Sesimbra|Castelo / Santiago$v$, $v$Castelo / Santiago$v$),
-  ($v$Sesimbra|Castelo / Santiago$v$, $v$Santiago$v$),
   ($v$Sesimbra|Quinta do Conde$v$, $v$Quinta do Conde$v$),
   ($v$Setúbal|Azeitão$v$, $v$Azeitão$v$),
-  ($v$Setúbal|Gâmbia / Pontes / Alto da Guerra / Sado$v$, $v$Alto da Guerra$v$),
-  ($v$Setúbal|Gâmbia / Pontes / Alto da Guerra / Sado$v$, $v$Sado$v$),
   ($v$Setúbal|Gâmbia / Pontes / Alto da Guerra / Sado$v$, $v$Gâmbia / Pontes / Alto da Guerra / Sado$v$),
+  ($v$Setúbal|Gâmbia / Pontes / Alto da Guerra / Sado$v$, $v$Sado$v$),
   ($v$Setúbal|Gâmbia / Pontes / Alto da Guerra / Sado$v$, $v$Gâmbia$v$),
+  ($v$Setúbal|Gâmbia / Pontes / Alto da Guerra / Sado$v$, $v$Alto da Guerra$v$),
   ($v$Setúbal|Gâmbia / Pontes / Alto da Guerra / Sado$v$, $v$Pontes$v$),
   ($v$Setúbal|Setúbal Central$v$, $v$Setúbal Central$v$),
   ($v$Setúbal|Setúbal Nascente$v$, $v$Setúbal Nascente$v$),
-  ($v$Sintra|Agualva / Mira-Sintra$v$, $v$Mira-Sintra$v$),
   ($v$Sintra|Agualva / Mira-Sintra$v$, $v$Agualva$v$),
   ($v$Sintra|Agualva / Mira-Sintra$v$, $v$Agualva / Mira-Sintra$v$),
+  ($v$Sintra|Agualva / Mira-Sintra$v$, $v$Mira-Sintra$v$),
   ($v$Sintra|Algueirão-Mem Martins$v$, $v$Algueirão-Mem Martins$v$),
   ($v$Sintra|Almargem do Bispo / Pero Pinheiro / Montelavar$v$, $v$Almargem do Bispo / Pero Pinheiro / Montelavar$v$),
   ($v$Sintra|Almargem do Bispo / Pero Pinheiro / Montelavar$v$, $v$Pero Pinheiro$v$),
   ($v$Sintra|Almargem do Bispo / Pero Pinheiro / Montelavar$v$, $v$Montelavar$v$),
   ($v$Sintra|Almargem do Bispo / Pero Pinheiro / Montelavar$v$, $v$Almargem do Bispo$v$),
-  ($v$Sintra|Cacém / São Marcos$v$, $v$Cacém / São Marcos$v$),
   ($v$Sintra|Cacém / São Marcos$v$, $v$Cacém$v$),
+  ($v$Sintra|Cacém / São Marcos$v$, $v$Cacém / São Marcos$v$),
   ($v$Sintra|Cacém / São Marcos$v$, $v$São Marcos$v$),
   ($v$Sintra|Casal de Cambra$v$, $v$Casal de Cambra$v$),
+  ($v$Sintra|Colares / São João das Lampas / Terrugem$v$, $v$Colares$v$),
   ($v$Sintra|Colares / São João das Lampas / Terrugem$v$, $v$Terrugem$v$),
   ($v$Sintra|Colares / São João das Lampas / Terrugem$v$, $v$Colares / São João das Lampas / Terrugem$v$),
-  ($v$Sintra|Colares / São João das Lampas / Terrugem$v$, $v$Colares$v$),
   ($v$Sintra|Colares / São João das Lampas / Terrugem$v$, $v$São João das Lampas$v$),
-  ($v$Sintra|Massamá / Monte Abraão$v$, $v$Monte Abraão$v$),
   ($v$Sintra|Massamá / Monte Abraão$v$, $v$Massamá / Monte Abraão$v$),
+  ($v$Sintra|Massamá / Monte Abraão$v$, $v$Monte Abraão$v$),
   ($v$Sintra|Massamá / Monte Abraão$v$, $v$Massamá$v$),
   ($v$Sintra|Queluz / Belas$v$, $v$Queluz / Belas$v$),
-  ($v$Sintra|Queluz / Belas$v$, $v$Belas$v$),
   ($v$Sintra|Queluz / Belas$v$, $v$Queluz$v$),
+  ($v$Sintra|Queluz / Belas$v$, $v$Belas$v$),
   ($v$Sintra|Rio de Mouro$v$, $v$Rio de Mouro$v$),
   ($v$Sintra|Sintra$v$, $v$Sintra$v$),
   ($v$Vila Franca de Xira|Alhandra / São João dos Montes / Calhandriz$v$, $v$São João dos Montes$v$),
+  ($v$Vila Franca de Xira|Alhandra / São João dos Montes / Calhandriz$v$, $v$Alhandra / São João dos Montes / Calhandriz$v$),
   ($v$Vila Franca de Xira|Alhandra / São João dos Montes / Calhandriz$v$, $v$Alhandra$v$),
   ($v$Vila Franca de Xira|Alhandra / São João dos Montes / Calhandriz$v$, $v$Calhandriz$v$),
-  ($v$Vila Franca de Xira|Alhandra / São João dos Montes / Calhandriz$v$, $v$Alhandra / São João dos Montes / Calhandriz$v$),
   ($v$Vila Franca de Xira|Alverca do Ribatejo / Sobralinho$v$, $v$Alverca do Ribatejo$v$),
-  ($v$Vila Franca de Xira|Alverca do Ribatejo / Sobralinho$v$, $v$Sobralinho$v$),
   ($v$Vila Franca de Xira|Alverca do Ribatejo / Sobralinho$v$, $v$Alverca do Ribatejo / Sobralinho$v$),
+  ($v$Vila Franca de Xira|Alverca do Ribatejo / Sobralinho$v$, $v$Sobralinho$v$),
   ($v$Vila Franca de Xira|Póvoa de Santa Iria / Forte da Casa$v$, $v$Póvoa de Santa Iria / Forte da Casa$v$),
   ($v$Vila Franca de Xira|Póvoa de Santa Iria / Forte da Casa$v$, $v$Póvoa de Santa Iria$v$),
   ($v$Vila Franca de Xira|Póvoa de Santa Iria / Forte da Casa$v$, $v$Forte da Casa$v$),
@@ -367,39 +374,39 @@ INSERT INTO "area_name" ("key", "name") VALUES
   ($v$Vila Franca de Xira|Vila Franca de Xira / Castanheira do Ribatejo / Cachoeiras$v$, $v$Cachoeiras$v$),
   ($v$Vila Franca de Xira|Vila Franca de Xira / Castanheira do Ribatejo / Cachoeiras$v$, $v$Vila Franca de Xira$v$),
   ($v$Vila Franca de Xira|Vila Franca de Xira / Castanheira do Ribatejo / Cachoeiras$v$, $v$Vila Franca de Xira / Castanheira do Ribatejo / Cachoeiras$v$),
-  ($v$Coimbra|Baixa / Centro Histórico$v$, $v$Centro Histórico$v$),
   ($v$Coimbra|Baixa / Centro Histórico$v$, $v$Baixa / Centro Histórico$v$),
+  ($v$Coimbra|Baixa / Centro Histórico$v$, $v$Centro Histórico$v$),
   ($v$Coimbra|Baixa / Centro Histórico$v$, $v$Baixa$v$),
-  ($v$Coimbra|Alta / Universidade$v$, $v$Alta$v$),
-  ($v$Coimbra|Alta / Universidade$v$, $v$Universidade$v$),
   ($v$Coimbra|Alta / Universidade$v$, $v$Alta / Universidade$v$),
-  ($v$Coimbra|Celas / Solum / Norton de Matos$v$, $v$Celas / Solum / Norton de Matos$v$),
-  ($v$Coimbra|Celas / Solum / Norton de Matos$v$, $v$Celas$v$),
-  ($v$Coimbra|Celas / Solum / Norton de Matos$v$, $v$Solum$v$),
+  ($v$Coimbra|Alta / Universidade$v$, $v$Universidade$v$),
+  ($v$Coimbra|Alta / Universidade$v$, $v$Alta$v$),
   ($v$Coimbra|Celas / Solum / Norton de Matos$v$, $v$Norton de Matos$v$),
+  ($v$Coimbra|Celas / Solum / Norton de Matos$v$, $v$Celas / Solum / Norton de Matos$v$),
+  ($v$Coimbra|Celas / Solum / Norton de Matos$v$, $v$Solum$v$),
+  ($v$Coimbra|Celas / Solum / Norton de Matos$v$, $v$Celas$v$),
   ($v$Coimbra|Olivais / Tovim / Portela$v$, $v$Olivais / Tovim / Portela$v$),
+  ($v$Coimbra|Olivais / Tovim / Portela$v$, $v$Olivais$v$),
   ($v$Coimbra|Olivais / Tovim / Portela$v$, $v$Tovim$v$),
   ($v$Coimbra|Olivais / Tovim / Portela$v$, $v$Portela$v$),
-  ($v$Coimbra|Olivais / Tovim / Portela$v$, $v$Olivais$v$),
-  ($v$Coimbra|Santa Clara / Margem Sul$v$, $v$Santa Clara / Margem Sul$v$),
-  ($v$Coimbra|Santa Clara / Margem Sul$v$, $v$Margem Sul$v$),
   ($v$Coimbra|Santa Clara / Margem Sul$v$, $v$Santa Clara$v$),
-  ($v$Coimbra|São Martinho / Ribeira de Frades$v$, $v$Ribeira de Frades$v$),
+  ($v$Coimbra|Santa Clara / Margem Sul$v$, $v$Margem Sul$v$),
+  ($v$Coimbra|Santa Clara / Margem Sul$v$, $v$Santa Clara / Margem Sul$v$),
   ($v$Coimbra|São Martinho / Ribeira de Frades$v$, $v$São Martinho / Ribeira de Frades$v$),
+  ($v$Coimbra|São Martinho / Ribeira de Frades$v$, $v$Ribeira de Frades$v$),
   ($v$Coimbra|São Martinho / Ribeira de Frades$v$, $v$São Martinho$v$),
-  ($v$Coimbra|Eiras / Pedrulha / São Paulo de Frades$v$, $v$Eiras$v$),
   ($v$Coimbra|Eiras / Pedrulha / São Paulo de Frades$v$, $v$Eiras / Pedrulha / São Paulo de Frades$v$),
+  ($v$Coimbra|Eiras / Pedrulha / São Paulo de Frades$v$, $v$Eiras$v$),
   ($v$Coimbra|Eiras / Pedrulha / São Paulo de Frades$v$, $v$Pedrulha$v$),
   ($v$Coimbra|Eiras / Pedrulha / São Paulo de Frades$v$, $v$São Paulo de Frades$v$),
+  ($v$Coimbra|Taveiro / Cernache / Sudoeste$v$, $v$Cernache$v$),
+  ($v$Coimbra|Taveiro / Cernache / Sudoeste$v$, $v$Taveiro / Cernache / Sudoeste$v$),
   ($v$Coimbra|Taveiro / Cernache / Sudoeste$v$, $v$Sudoeste$v$),
   ($v$Coimbra|Taveiro / Cernache / Sudoeste$v$, $v$Taveiro$v$),
-  ($v$Coimbra|Taveiro / Cernache / Sudoeste$v$, $v$Taveiro / Cernache / Sudoeste$v$),
-  ($v$Coimbra|Taveiro / Cernache / Sudoeste$v$, $v$Cernache$v$),
   ($v$Coimbra|Ceira$v$, $v$Ceira$v$),
   ($v$Coimbra|Mondego Este$v$, $v$Mondego Este$v$),
   ($v$Coimbra|Norte Rural de Coimbra$v$, $v$Norte Rural de Coimbra$v$);
 
-INSERT INTO "area_circle" ("key", "x", "y", "radius") VALUES
+INSERT INTO "private"."location_backfill_area_circle" ("key", "x", "y", "radius") VALUES
   ($v$Setúbal|Setúbal Central$v$, -8.84481, 38.50923, 900),
   ($v$Setúbal|Setúbal Nascente$v$, -8.8901, 38.5244, 900),
   ($v$Coimbra|Baixa / Centro Histórico$v$, -8.4312, 40.21124, 900),
@@ -410,7 +417,7 @@ INSERT INTO "area_circle" ("key", "x", "y", "radius") VALUES
   ($v$Coimbra|Mondego Este$v$, -8.4289, 40.2056, 900),
   ($v$Coimbra|Norte Rural de Coimbra$v$, -8.4289, 40.2056, 900);
 
-INSERT INTO "area_shape" ("key", "is_city", "min_x", "min_y", "max_x", "max_y", "polygons") VALUES
+INSERT INTO "private"."location_backfill_area_shape" ("key", "is_city", "min_x", "min_y", "max_x", "max_y", "polygons") VALUES
   ($v$Lisbon$v$, true, -9.22984, 38.6914, -9.08633, 38.79675, $v$[[[[-9.22984,38.69533],[-9.22428,38.69239],[-9.22179,38.69234],[-9.21914,38.69324],[-9.21823,38.69227],[-9.21698,38.69172],[-9.21626,38.69189],[-9.2159,38.6914],[-9.17593,38.69879],[-9.17546,38.6979],[-9.16326,38.70013],[-9.1626,38.70106],[-9.15704,38.7021],[-9.16186,38.70211],[-9.16121,38.70258],[-9.15924,38.70256],[-9.15907,38.70337],[-9.15694,38.70375],[-9.15725,38.70426],[-9.15601,38.70448],[-9.15575,38.7036],[-9.1549,38.70375],[-9.15494,38.70467],[-9.14928,38.70569],[-9.1459,38.70481],[-9.14609,38.70433],[-9.14559,38.70442],[-9.14582,38.70482],[-9.14534,38.70491],[-9.14542,38.70445],[-9.14492,38.70454],[-9.14525,38.70492],[-9.14477,38.70501],[-9.14476,38.70457],[-9.14425,38.70466],[-9.14469,38.70502],[-9.14146,38.70533],[-9.13643,38.70674],[-9.13608,38.70636],[-9.13526,38.70703],[-9.13465,38.70623],[-9.13496,38.70583],[-9.13319,38.70636],[-9.13353,38.70658],[-9.13296,38.70675],[-9.13302,38.70641],[-9.13254,38.70656],[-9.13288,38.70677],[-9.13241,38.70659],[-9.13185,38.70676],[-9.13244,38.7069],[-9.1308,38.70757],[-9.13209,38.70713],[-9.13225,38.70758],[-9.12952,38.70872],[-9.12924,38.70831],[-9.13039,38.70774],[-9.12893,38.70835],[-9.12864,38.70802],[-9.12523,38.70987],[-9.10991,38.72432],[-9.10892,38.72403],[-9.10535,38.72703],[-9.10508,38.72986],[-9.09769,38.74229],[-9.0968,38.74534],[-9.09571,38.7451],[-9.09679,38.7454],[-9.09548,38.75016],[-9.09455,38.75],[-9.09453,38.74931],[-9.09432,38.75005],[-9.09322,38.74978],[-9.09316,38.75],[-9.09544,38.75026],[-9.09461,38.7533],[-9.09189,38.75375],[-9.09233,38.75437],[-9.09167,38.75526],[-9.09067,38.75891],[-9.09063,38.7611],[-9.09171,38.76331],[-9.09212,38.76603],[-9.09203,38.76708],[-9.09136,38.76732],[-9.09201,38.76735],[-9.09142,38.7746],[-9.09073,38.77471],[-9.0914,38.7749],[-9.09088,38.78145],[-9.0882,38.78197],[-9.08744,38.79085],[-9.08633,38.79623],[-9.09231,38.79618],[-9.09551,38.79675],[-9.09818,38.79612],[-9.0994,38.79637],[-9.10102,38.78936],[-9.09913,38.77522],[-9.10665,38.77488],[-9.11005,38.77723],[-9.11096,38.77868],[-9.1131,38.78008],[-9.12034,38.78259],[-9.12161,38.78264],[-9.12204,38.78336],[-9.12395,38.78281],[-9.12586,38.783],[-9.12829,38.78386],[-9.13565,38.78513],[-9.14115,38.7872],[-9.14252,38.78852],[-9.14509,38.78815],[-9.146,38.79153],[-9.14539,38.79184],[-9.1461,38.79411],[-9.14862,38.79478],[-9.14989,38.79585],[-9.15141,38.79566],[-9.1528,38.7943],[-9.15444,38.79455],[-9.15516,38.7937],[-9.15644,38.7939],[-9.15926,38.79164],[-9.15966,38.79069],[-9.16079,38.79004],[-9.16172,38.78876],[-9.16368,38.7881],[-9.16385,38.78748],[-9.16549,38.78619],[-9.16713,38.78637],[-9.16939,38.78553],[-9.17023,38.78367],[-9.17358,38.782],[-9.17391,38.78057],[-9.17589,38.78036],[-9.17645,38.77986],[-9.17804,38.78023],[-9.18312,38.77855],[-9.18567,38.77623],[-9.18574,38.77571],[-9.18732,38.77523],[-9.19046,38.77231],[-9.19417,38.77067],[-9.1965,38.76836],[-9.19851,38.76567],[-9.19739,38.76421],[-9.19763,38.76338],[-9.20035,38.76267],[-9.2007,38.76197],[-9.1989,38.76155],[-9.19784,38.76059],[-9.19805,38.75906],[-9.1999,38.7588],[-9.20397,38.75702],[-9.20619,38.75718],[-9.2066,38.75663],[-9.20794,38.75634],[-9.20793,38.75558],[-9.20906,38.75491],[-9.20869,38.75334],[-9.21027,38.75105],[-9.21142,38.75048],[-9.20572,38.74303],[-9.20509,38.73771],[-9.20991,38.73009],[-9.20795,38.72416],[-9.21121,38.72199],[-9.21443,38.72076],[-9.21876,38.71823],[-9.22228,38.71401],[-9.22333,38.71008],[-9.22219,38.70666],[-9.22607,38.70419],[-9.22746,38.69866],[-9.22725,38.698],[-9.22641,38.69758],[-9.22724,38.69681],[-9.22868,38.69737],[-9.22984,38.69533]]]]$v$::jsonb),
   ($v$Lisbon|Centro Histórico$v$, false, -9.16064, 38.70433, -9.1155, 38.72846, $v$[[[[-9.14344,38.71507],[-9.14164,38.71348],[-9.14324,38.71296],[-9.14294,38.71052],[-9.14232,38.71046],[-9.14265,38.70794],[-9.14126,38.70799],[-9.14074,38.70738],[-9.14197,38.70707],[-9.14146,38.70533],[-9.13643,38.70674],[-9.13594,38.70639],[-9.13593,38.70687],[-9.13526,38.70703],[-9.13465,38.70623],[-9.13496,38.70583],[-9.13319,38.70636],[-9.13353,38.70658],[-9.13296,38.70675],[-9.13302,38.70641],[-9.13254,38.70656],[-9.13288,38.70677],[-9.13241,38.70659],[-9.13185,38.70676],[-9.13244,38.7069],[-9.1308,38.70757],[-9.13209,38.70713],[-9.13225,38.70758],[-9.12952,38.70872],[-9.12924,38.70831],[-9.13039,38.70774],[-9.12893,38.70835],[-9.12864,38.70802],[-9.12523,38.70987],[-9.12219,38.71279],[-9.12363,38.71371],[-9.12362,38.71319],[-9.1249,38.71366],[-9.12629,38.71304],[-9.12721,38.71373],[-9.12789,38.71347],[-9.12824,38.71399],[-9.12902,38.71282],[-9.13059,38.71302],[-9.13081,38.71431],[-9.13226,38.71562],[-9.13263,38.71704],[-9.13404,38.71816],[-9.13495,38.72004],[-9.13672,38.72017],[-9.13703,38.71906],[-9.13621,38.71712],[-9.13714,38.71669],[-9.13805,38.71522],[-9.13902,38.71507],[-9.13951,38.71594],[-9.14115,38.7169],[-9.14309,38.71587],[-9.14344,38.71507]]],[[[-9.15446,38.7155],[-9.15281,38.71224],[-9.15386,38.71176],[-9.15205,38.70519],[-9.14877,38.70578],[-9.14712,38.70488],[-9.1459,38.70481],[-9.14609,38.70433],[-9.14559,38.70442],[-9.14582,38.70482],[-9.14534,38.70491],[-9.14542,38.70445],[-9.14492,38.70454],[-9.14525,38.70492],[-9.14477,38.70501],[-9.14476,38.70457],[-9.14425,38.70466],[-9.14465,38.70505],[-9.14134,38.70559],[-9.14197,38.70707],[-9.14074,38.70738],[-9.14126,38.70799],[-9.14265,38.70794],[-9.14232,38.71046],[-9.14294,38.71052],[-9.14324,38.71296],[-9.14164,38.71348],[-9.14422,38.71582],[-9.14507,38.71552],[-9.14717,38.71596],[-9.14942,38.71716],[-9.15014,38.71604],[-9.15005,38.71539],[-9.15194,38.71559],[-9.15265,38.71676],[-9.15446,38.7155]]],[[[-9.13429,38.71894],[-9.13404,38.71816],[-9.13263,38.71704],[-9.13226,38.71562],[-9.13081,38.71431],[-9.13059,38.71302],[-9.12902,38.71282],[-9.12824,38.71399],[-9.12789,38.71347],[-9.12721,38.71373],[-9.12629,38.71304],[-9.1249,38.71366],[-9.12362,38.71319],[-9.12363,38.71371],[-9.12219,38.71279],[-9.1155,38.71886],[-9.12153,38.72282],[-9.12647,38.72317],[-9.12746,38.72385],[-9.12867,38.72324],[-9.12875,38.72243],[-9.12966,38.7214],[-9.13058,38.72169],[-9.1317,38.72332],[-9.13239,38.72289],[-9.13146,38.72217],[-9.13188,38.72065],[-9.13301,38.71993],[-9.13362,38.71871],[-9.13429,38.71894]]],[[[-9.16064,38.72428],[-9.15712,38.72217],[-9.15565,38.7206],[-9.15557,38.71843],[-9.15446,38.7155],[-9.15265,38.71676],[-9.15194,38.71559],[-9.15005,38.71539],[-9.15014,38.71604],[-9.14942,38.71716],[-9.14717,38.71596],[-9.14507,38.71552],[-9.14422,38.71582],[-9.14344,38.71507],[-9.14309,38.71587],[-9.14115,38.7169],[-9.14187,38.71781],[-9.14038,38.71866],[-9.1409,38.71965],[-9.14033,38.72027],[-9.14188,38.72063],[-9.14077,38.72234],[-9.14249,38.72325],[-9.14192,38.72353],[-9.14199,38.72415],[-9.14356,38.72531],[-9.14357,38.72572],[-9.14286,38.72595],[-9.1451,38.72846],[-9.14702,38.72803],[-9.14813,38.72835],[-9.15003,38.72526],[-9.16064,38.72428]]]]$v$::jsonb),
   ($v$Lisbon|Centro / Avenidas$v$, false, -9.18015, 38.72233, -9.14162, 38.74826, $v$[[[[-9.16648,38.74322],[-9.16215,38.74081],[-9.15897,38.74088],[-9.15642,38.73746],[-9.15746,38.73711],[-9.15827,38.73462],[-9.15924,38.73382],[-9.15846,38.7339],[-9.15548,38.73162],[-9.16001,38.72841],[-9.15637,38.72487],[-9.15003,38.72526],[-9.14482,38.73375],[-9.14514,38.73515],[-9.14162,38.73522],[-9.14226,38.73991],[-9.14551,38.74501],[-9.14752,38.74463],[-9.14839,38.74826],[-9.15665,38.74697],[-9.16648,38.74322]]],[[[-9.18015,38.73202],[-9.17601,38.72803],[-9.17429,38.72735],[-9.17385,38.72664],[-9.17469,38.72521],[-9.17798,38.72418],[-9.17812,38.72376],[-9.17084,38.72233],[-9.15637,38.72487],[-9.16001,38.72841],[-9.15548,38.73162],[-9.15846,38.7339],[-9.15924,38.73382],[-9.15827,38.73462],[-9.15746,38.73711],[-9.15642,38.73746],[-9.15772,38.73886],[-9.16023,38.73791],[-9.16592,38.73897],[-9.16704,38.73967],[-9.16854,38.74167],[-9.17075,38.74021],[-9.17129,38.73922],[-9.17275,38.73944],[-9.17386,38.73886],[-9.17449,38.7344],[-9.17413,38.73388],[-9.17496,38.73294],[-9.17609,38.73257],[-9.17825,38.73281],[-9.18015,38.73202]]]]$v$::jsonb),
@@ -515,11 +522,11 @@ INSERT INTO "area_shape" ("key", "is_city", "min_x", "min_y", "max_x", "max_y", 
   ($v$Coimbra|Taveiro / Cernache / Sudoeste$v$, false, -8.49726, 40.11313, -8.42648, 40.1585, $v$[[[[-8.49726,40.12464],[-8.48314,40.12463],[-8.48147,40.11936],[-8.46423,40.11313],[-8.4599,40.11757],[-8.45741,40.1174],[-8.45518,40.11631],[-8.45236,40.11602],[-8.44706,40.11736],[-8.44619,40.11806],[-8.44564,40.12039],[-8.43276,40.12044],[-8.4314,40.12587],[-8.43286,40.12702],[-8.43351,40.12847],[-8.4321,40.13024],[-8.42814,40.13162],[-8.42648,40.13329],[-8.42822,40.13482],[-8.43042,40.13498],[-8.43064,40.13635],[-8.43239,40.13853],[-8.43375,40.13863],[-8.44374,40.14557],[-8.44632,40.14504],[-8.44665,40.14688],[-8.44632,40.14851],[-8.44723,40.14996],[-8.44702,40.15135],[-8.4475,40.15207],[-8.44837,40.15074],[-8.45217,40.15085],[-8.45548,40.15265],[-8.45736,40.15572],[-8.46017,40.15634],[-8.46632,40.15433],[-8.46882,40.15503],[-8.47126,40.15686],[-8.47203,40.15693],[-8.47322,40.15621],[-8.47617,40.1569],[-8.48125,40.15654],[-8.48137,40.15761],[-8.4837,40.1585],[-8.48538,40.15849],[-8.48556,40.15126],[-8.48763,40.15078],[-8.49072,40.14922],[-8.49138,40.14808],[-8.49246,40.1474],[-8.49261,40.14445],[-8.49386,40.1411],[-8.49346,40.14096],[-8.49415,40.13296],[-8.49726,40.12464]]]]$v$::jsonb),
   ($v$Coimbra|Ceira$v$, false, -8.39896, 40.15242, -8.3129, 40.20848, $v$[[[[-8.39896,40.16952],[-8.3984,40.16878],[-8.39659,40.16831],[-8.3917,40.16546],[-8.38951,40.1618],[-8.38846,40.16127],[-8.38544,40.16226],[-8.38397,40.16112],[-8.38046,40.16148],[-8.3765,40.16096],[-8.37715,40.15868],[-8.37637,40.15731],[-8.3747,40.1566],[-8.36896,40.15767],[-8.36857,40.15954],[-8.36379,40.16219],[-8.36305,40.16208],[-8.36215,40.16138],[-8.36104,40.16126],[-8.3567,40.15833],[-8.35552,40.15881],[-8.35446,40.15822],[-8.35427,40.15746],[-8.35277,40.15594],[-8.35263,40.15431],[-8.35147,40.15242],[-8.35148,40.15352],[-8.35047,40.15481],[-8.34883,40.15623],[-8.34796,40.15615],[-8.3481,40.15656],[-8.34956,40.15853],[-8.35324,40.16134],[-8.35438,40.16127],[-8.35966,40.16271],[-8.36205,40.16388],[-8.36212,40.16585],[-8.36504,40.16848],[-8.36525,40.17027],[-8.36652,40.17172],[-8.36801,40.17476],[-8.36787,40.17826],[-8.36706,40.17892],[-8.36718,40.18111],[-8.36361,40.18314],[-8.36085,40.18233],[-8.35869,40.18323],[-8.35699,40.18331],[-8.35548,40.18201],[-8.35289,40.18135],[-8.35003,40.18279],[-8.3467,40.18311],[-8.34611,40.18393],[-8.34635,40.18715],[-8.34517,40.18921],[-8.34647,40.19131],[-8.34676,40.19358],[-8.34446,40.19438],[-8.34001,40.19332],[-8.33452,40.19374],[-8.32962,40.1925],[-8.3129,40.19085],[-8.31992,40.19847],[-8.31943,40.20446],[-8.31495,40.20482],[-8.31541,40.20566],[-8.31481,40.20638],[-8.31512,40.20848],[-8.32046,40.2076],[-8.32291,40.20845],[-8.32467,40.20725],[-8.32585,40.20541],[-8.32789,40.20533],[-8.32959,40.20604],[-8.33686,40.20425],[-8.33756,40.20345],[-8.33906,40.2031],[-8.33978,40.20241],[-8.33969,40.20055],[-8.33844,40.19874],[-8.33895,40.19804],[-8.34182,40.19762],[-8.34256,40.19666],[-8.34455,40.19626],[-8.3479,40.19664],[-8.3489,40.19608],[-8.35067,40.1966],[-8.35215,40.19558],[-8.35286,40.19385],[-8.35495,40.19315],[-8.35807,40.1902],[-8.36052,40.19046],[-8.36143,40.18966],[-8.36284,40.1897],[-8.36369,40.18883],[-8.36961,40.18842],[-8.3704,40.18748],[-8.37286,40.18673],[-8.37428,40.1868],[-8.37538,40.18483],[-8.37766,40.18355],[-8.37977,40.18382],[-8.3814,40.18306],[-8.38144,40.1838],[-8.3822,40.18427],[-8.38592,40.18552],[-8.3886,40.19018],[-8.39111,40.18866],[-8.39452,40.18507],[-8.3969,40.18345],[-8.3947,40.18198],[-8.39424,40.17976],[-8.39248,40.17753],[-8.39257,40.1767],[-8.39402,40.17289],[-8.3958,40.17263],[-8.3976,40.17045],[-8.3988,40.17083],[-8.39896,40.16952]]]]$v$::jsonb);
 
-CREATE FUNCTION pg_temp.normalize_area_name("value" "text") RETURNS "text"
+CREATE OR REPLACE FUNCTION "private"."location_backfill_normalize"("value" "text") RETURNS "text"
     LANGUAGE "sql" IMMUTABLE
     AS $f$ SELECT lower(regexp_replace(trim("extensions"."unaccent"("value")), '\s+', ' ', 'g')) $f$;
 
-CREATE FUNCTION pg_temp.is_inside_ring("x" double precision, "y" double precision, "ring" "jsonb") RETURNS boolean
+CREATE OR REPLACE FUNCTION "private"."location_backfill_inside_ring"("x" double precision, "y" double precision, "ring" "jsonb") RETURNS boolean
     LANGUAGE "plpgsql" IMMUTABLE
     AS $f$
 DECLARE
@@ -545,17 +552,17 @@ BEGIN
 END
 $f$;
 
-CREATE FUNCTION pg_temp.is_inside_shape("x" double precision, "y" double precision, "polygons" "jsonb") RETURNS boolean
+CREATE OR REPLACE FUNCTION "private"."location_backfill_inside_shape"("x" double precision, "y" double precision, "polygons" "jsonb") RETURNS boolean
     LANGUAGE "plpgsql" IMMUTABLE
     AS $f$
 DECLARE
   "polygon" "jsonb";
 BEGIN
   FOR "polygon" IN SELECT * FROM jsonb_array_elements("polygons") LOOP
-    IF pg_temp.is_inside_ring("x", "y", "polygon" -> 0)
+    IF "private"."location_backfill_inside_ring"("x", "y", "polygon" -> 0)
       AND NOT EXISTS (
         SELECT 1 FROM jsonb_array_elements("polygon") WITH ORDINALITY AS "hole"("ring", "position")
-        WHERE "hole"."position" > 1 AND pg_temp.is_inside_ring("x", "y", "hole"."ring")
+        WHERE "hole"."position" > 1 AND "private"."location_backfill_inside_ring"("x", "y", "hole"."ring")
       ) THEN
       RETURN true;
     END IF;
@@ -564,7 +571,7 @@ BEGIN
 END
 $f$;
 
-CREATE FUNCTION pg_temp.resolve_location_area(
+CREATE OR REPLACE FUNCTION "private"."location_backfill_resolve"(
     "city" "text", "neighborhood" "text", "latitude" double precision, "longitude" double precision
 ) RETURNS "text"
     LANGUAGE "plpgsql" STABLE
@@ -576,15 +583,15 @@ DECLARE
   "result" "text";
 BEGIN
   IF "city_name" <> '' AND "neighborhood_name" <> '' THEN
-    SELECT "key" INTO "result" FROM pg_temp."area_key" WHERE "key" = "city_name" || '|' || "neighborhood_name";
+    SELECT "key" INTO "result" FROM "private"."location_backfill_area_key" WHERE "key" = "city_name" || '|' || "neighborhood_name";
     IF "result" IS NOT NULL THEN RETURN "result"; END IF;
   END IF;
 
   IF "has_pin" THEN
-    SELECT "key" INTO "result" FROM pg_temp."area_shape"
+    SELECT "key" INTO "result" FROM "private"."location_backfill_area_shape"
       WHERE NOT "is_city"
         AND "longitude" BETWEEN "min_x" AND "max_x" AND "latitude" BETWEEN "min_y" AND "max_y"
-        AND pg_temp.is_inside_shape("longitude", "latitude", "polygons")
+        AND "private"."location_backfill_inside_shape"("longitude", "latitude", "polygons")
       LIMIT 1;
     IF "result" IS NOT NULL THEN RETURN "result"; END IF;
 
@@ -593,7 +600,7 @@ BEGIN
         sin(radians("y" - "latitude") / 2) ^ 2 +
         cos(radians("latitude")) * cos(radians("y")) * sin(radians("x" - "longitude") / 2) ^ 2
       )) AS "distance"
-      FROM pg_temp."area_circle"
+      FROM "private"."location_backfill_area_circle"
     ) AS "circle"
       WHERE "distance" <= "radius"
       ORDER BY "distance"
@@ -602,22 +609,22 @@ BEGIN
   END IF;
 
   IF "neighborhood_name" <> '' THEN
-    SELECT min("key") INTO "result" FROM pg_temp."area_name"
-      WHERE pg_temp.normalize_area_name("name") = pg_temp.normalize_area_name("neighborhood_name")
+    SELECT min("key") INTO "result" FROM "private"."location_backfill_area_name"
+      WHERE "private"."location_backfill_normalize"("name") = "private"."location_backfill_normalize"("neighborhood_name")
       HAVING count(DISTINCT "key") = 1;
     IF "result" IS NOT NULL THEN RETURN "result"; END IF;
   END IF;
 
   IF "has_pin" THEN
-    SELECT "key" INTO "result" FROM pg_temp."area_shape"
+    SELECT "key" INTO "result" FROM "private"."location_backfill_area_shape"
       WHERE "is_city"
         AND "longitude" BETWEEN "min_x" AND "max_x" AND "latitude" BETWEEN "min_y" AND "max_y"
-        AND pg_temp.is_inside_shape("longitude", "latitude", "polygons")
+        AND "private"."location_backfill_inside_shape"("longitude", "latitude", "polygons")
       LIMIT 1;
     IF "result" IS NOT NULL THEN RETURN "result"; END IF;
   END IF;
 
-  SELECT "key" INTO "result" FROM pg_temp."area_key" WHERE "key" = "city_name";
+  SELECT "key" INTO "result" FROM "private"."location_backfill_area_key" WHERE "key" = "city_name";
   RETURN "result";
 END
 $f$;
@@ -628,21 +635,21 @@ ALTER TABLE "public"."initiatives" DISABLE TRIGGER "initiatives_set_updated_at";
 ALTER TABLE "public"."umbrella_organizations" DISABLE TRIGGER "umbrella_organizations_set_updated_at";
 
 UPDATE "public"."spaces"
-  SET "location_area" = pg_temp.resolve_location_area("city", "neighborhood", "latitude", "longitude")
+  SET "location_area" = "private"."location_backfill_resolve"("city", "neighborhood", "latitude", "longitude")
   WHERE "location_area" IS NULL;
 UPDATE "public"."initiatives"
-  SET "location_area" = pg_temp.resolve_location_area("city", "neighborhood", "latitude", "longitude")
+  SET "location_area" = "private"."location_backfill_resolve"("city", "neighborhood", "latitude", "longitude")
   WHERE "location_area" IS NULL;
 UPDATE "public"."umbrella_organizations"
-  SET "location_area" = pg_temp.resolve_location_area("city", "neighborhood", "latitude", "longitude")
+  SET "location_area" = "private"."location_backfill_resolve"("city", "neighborhood", "latitude", "longitude")
   WHERE "location_area" IS NULL;
 
 ALTER TABLE "public"."spaces" ENABLE TRIGGER "spaces_set_updated_at";
 ALTER TABLE "public"."initiatives" ENABLE TRIGGER "initiatives_set_updated_at";
 ALTER TABLE "public"."umbrella_organizations" ENABLE TRIGGER "umbrella_organizations_set_updated_at";
 
-DROP FUNCTION pg_temp.resolve_location_area("text", "text", double precision, double precision);
-DROP FUNCTION pg_temp.is_inside_shape(double precision, double precision, "jsonb");
-DROP FUNCTION pg_temp.is_inside_ring(double precision, double precision, "jsonb");
-DROP FUNCTION pg_temp.normalize_area_name("text");
-DROP TABLE "area_shape", "area_circle", "area_name", "area_key";
+DROP FUNCTION "private"."location_backfill_resolve"("text", "text", double precision, double precision);
+DROP FUNCTION "private"."location_backfill_inside_shape"(double precision, double precision, "jsonb");
+DROP FUNCTION "private"."location_backfill_inside_ring"(double precision, double precision, "jsonb");
+DROP FUNCTION "private"."location_backfill_normalize"("text");
+DROP TABLE "private"."location_backfill_area_shape", "private"."location_backfill_area_circle", "private"."location_backfill_area_name", "private"."location_backfill_area_key";
