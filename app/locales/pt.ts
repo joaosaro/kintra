@@ -362,6 +362,7 @@ const pt = {
     "O envio anterior falhou. Selecione novamente o logótipo antes de submeter.",
   "Keep the current logo": "Manter o logótipo atual",
   "Continue without a logo": "Continuar sem logótipo",
+  "Read explanation": "Ler explicação",
   "Political alignment disclosure": "Divulgação de alinhamento político",
   "Public position": "Posição pública",
   "Public position unknown": "Posição pública desconhecida",

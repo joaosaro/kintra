@@ -1096,13 +1096,67 @@ export const info = style({
   },
 });
 
-export const publicPosition = style({
+export const disclosures = style({
+  display: "grid",
+  gap: 16,
+  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
   marginTop: 28,
+  "@media": {
+    "screen and (max-width: 800px)": {
+      gridTemplateColumns: "1fr",
+    },
+  },
 });
 
-globalStyle(`${publicPosition} h3`, {
-  margin: "0 0 12px",
-  fontSize: 16,
+export const disclosure = style({
+  display: "grid",
+  alignContent: "start",
+  gap: 4,
+  minWidth: 0,
+});
+
+globalStyle(`${disclosure} > strong`, {
+  fontSize: 14,
+  fontWeight: vars.font.strong,
+});
+
+globalStyle(`${disclosure} > p`, {
+  margin: 0,
+  color: "#30363d",
+  lineHeight: 1.5,
+});
+
+export const disclosureDetails = style({
+  display: "grid",
+  gap: 8,
+  marginTop: 4,
+});
+
+globalStyle(`${disclosureDetails} summary`, {
+  display: "inline-flex",
+  width: "fit-content",
+  alignItems: "center",
+  gap: 4,
+  color: vars.color.muted,
+  cursor: "pointer",
+  fontSize: 13,
+  fontWeight: vars.font.label,
+  listStyle: "none",
+});
+
+globalStyle(`${disclosureDetails} summary::-webkit-details-marker`, {
+  display: "none",
+});
+
+globalStyle(`${disclosureDetails} summary svg`, {
+  width: 14,
+  height: 14,
+  flexShrink: 0,
+  transition: "transform .16s ease",
+});
+
+globalStyle(`${disclosureDetails}[open] summary svg`, {
+  transform: "rotate(180deg)",
 });
 
 export const infoSection = style({
