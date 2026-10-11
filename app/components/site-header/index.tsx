@@ -10,6 +10,7 @@ import { useLocalizedPath } from "~/lib/i18n-react";
 
 import { AccountMenu } from "./account-menu";
 import { AccountTrigger } from "./account-trigger";
+import { AddMenu } from "./add-menu";
 import { DesktopNavigation } from "./desktop-navigation";
 import { MobileNavigationDrawer } from "./mobile-navigation-drawer";
 import * as styles from "./site-header.css";
@@ -150,6 +151,7 @@ export function SiteHeader() {
         />
 
         <div className={styles.menuButtonSlot}>
+          <AddMenu compact current={navState.contributeCurrent} />
           <Button
             type="button"
             aria-expanded={menuOpen}

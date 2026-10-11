@@ -221,7 +221,65 @@ export const menuLinkWithPill = style({
 
 export const menuButtonSlot = style({
   display: "none",
+  alignItems: "center",
+  gap: 8,
   "@media": { "screen and (max-width: 900px)": { display: "inline-flex" } },
+});
+
+export const addMenuAnchor = style({
+  position: "relative",
+});
+
+export const addMenu = style({
+  position: "absolute",
+  top: "calc(100% + 12px)",
+  right: 0,
+  zIndex: zIndex.popover,
+  width: 260,
+  display: "grid",
+  gap: 4,
+  padding: 8,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 14,
+  background: vars.color.paper,
+  boxShadow: vars.shadow.floating,
+  whiteSpace: "normal",
+});
+
+export const addMenuItem = style({
+  display: "flex",
+  alignItems: "flex-start",
+  gap: 12,
+  padding: "10px 10px",
+  borderRadius: 8,
+  color: vars.color.ink,
+  selectors: {
+    "&:hover, &:focus-visible": { background: vars.color.soft },
+  },
+});
+
+globalStyle(`${addMenuItem} > svg`, {
+  width: 18,
+  height: 18,
+  flexShrink: 0,
+  marginTop: 2,
+  color: vars.color.accent,
+});
+
+globalStyle(`${addMenuItem} > span`, {
+  display: "grid",
+  gap: 2,
+});
+
+globalStyle(`${addMenuItem} strong`, {
+  fontSize: 14,
+  fontWeight: vars.font.strong,
+});
+
+globalStyle(`${addMenuItem} strong + span`, {
+  color: vars.color.muted,
+  fontSize: 13,
+  lineHeight: 1.4,
 });
 
 export const menuIcon = style({

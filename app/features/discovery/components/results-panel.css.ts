@@ -26,15 +26,3 @@ export const resultsHeader = style({
     },
   },
 });
-
-export const resultsActions = style({
-  display: "flex",
-  alignItems: "center",
-  gap: 4,
-  "@media": {
-    "screen and (max-width: 620px)": {
-      width: "100%",
-      justifyContent: "space-between",
-    },
-  },
-});
