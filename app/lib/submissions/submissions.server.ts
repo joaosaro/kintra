@@ -668,8 +668,20 @@ export async function updateOwnedOrganization(
   supabase: SupabaseClient,
   id: string,
   values: SubmissionFormValues,
+  disclosures: {
+    publicPositionStatus: PublicPositionStatus | null;
+    publicPositionText: string | null;
+    religiousAffiliationStatus: ReligiousAffiliationStatus | null;
+    religiousAffiliationText: string | null;
+  },
 ) {
-  const payload = toProfileDatabaseValues(values);
+  const payload = {
+    ...toProfileDatabaseValues(values),
+    public_position_status: disclosures.publicPositionStatus,
+    public_position_text: disclosures.publicPositionText,
+    religious_affiliation_status: disclosures.religiousAffiliationStatus,
+    religious_affiliation_text: disclosures.religiousAffiliationText,
+  };
   const table = await getEntryTableById(supabase, id);
 
   if (!table) {
