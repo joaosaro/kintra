@@ -23,7 +23,7 @@ test("accepts an exact map location without a textual address in a multipart sub
   assert.equal(errors.location, undefined);
 });
 
-test("still requires coordinates for an exact location", () => {
+test("accepts an exact location without a pin; it shows its area until pinned", () => {
   const formData = new FormData();
   formData.set("name", "Test organization");
   formData.set("organizationType", "space");
@@ -34,7 +34,7 @@ test("still requires coordinates for an exact location", () => {
     organizationType: "space",
   });
 
-  assert.equal(errors.location, "Exact locations require coordinates.");
+  assert.equal(errors.location, undefined);
 });
 
 test("requires a neighborhood to show the neighborhood's area", () => {

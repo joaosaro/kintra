@@ -194,12 +194,13 @@ Product rules:
 
 ### Location Privacy Rules
 
-- `exact` locations may include address and coordinates, and require coordinates
+- `exact` is the default. Exact locations may include address and coordinates;
+  until the address is pinned, the entry is shown by its neighborhood or city
+  area
 - `neighborhood` locations require a neighborhood and never expose the stored
   address or coordinates; the public sees the neighborhood's area
 - `city` locations never expose the stored address or coordinates; the public
   sees the city's area
-- Entries with no visibility set are not shown on the map
 
 ### Public Position Safety Rules
 

@@ -227,13 +227,6 @@ export function validateSubmission(
     }
   }
 
-  if (
-    values.locationVisibility === "exact" &&
-    (values.latitude === null || values.longitude === null)
-  ) {
-    errors.location = "Exact locations require coordinates.";
-  }
-
   if (values.locationVisibility === "neighborhood" && !values.neighborhood) {
     errors.location = "Choose a neighborhood to show its area.";
   }
