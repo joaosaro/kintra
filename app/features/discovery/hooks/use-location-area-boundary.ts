@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { circlePolygon } from "~/lib/organizations/location-area-shape";
+import { getLocationAreaByKey } from "~/lib/organizations/location-privacy";
 
 import type { BoundaryFeatureCollection } from "./use-initiative-boundary";
 import type { OrganizationSummary } from "~/lib/organizations/types";
@@ -49,11 +50,13 @@ function toCollection(geometry: AreaGeometry): BoundaryFeatureCollection {
  */
 export function useLocationAreaBoundary(organization: OrganizationSummary | null) {
   const area = organization?.locationArea ?? null;
-  const location = organization?.location ?? null;
   const areaKey = area?.key ?? null;
   const radiusMeters = area?.radiusMeters ?? 0;
-  const longitude = location?.longitude;
-  const latitude = location?.latitude;
+  // Circles center on the area, not on the entry's dot, which the main map
+  // scatters inside the area.
+  const center = areaKey ? getLocationAreaByKey(areaKey)?.center : undefined;
+  const longitude = center?.[0] ?? organization?.location?.longitude;
+  const latitude = center?.[1] ?? organization?.location?.latitude;
   const requestKey =
     areaKey && longitude !== undefined && latitude !== undefined
       ? `${areaKey}@${longitude},${latitude}`
