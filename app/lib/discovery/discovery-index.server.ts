@@ -1,3 +1,5 @@
+import { scatterLocationArea } from "~/lib/organizations/location-area-shapes.server";
+
 import { discoveryIndexFields, mapDiscoveryIndexEntry } from "./discovery-index";
 import { fetchAllPages } from "./fetch-all-pages";
 
@@ -15,6 +17,16 @@ export async function getDirectoryVersion(supabase: SupabaseClient) {
   return Number(data.version);
 }
 
+/**
+ * The main map spreads entries shown by area across their neighborhood or
+ * city instead of stacking them on its center. Profiles keep the center.
+ */
+function scatterAreaEntry(entry: DiscoveryIndexEntry): DiscoveryIndexEntry {
+  const point = entry.locationArea ? scatterLocationArea(entry.slug, entry.locationArea.key) : null;
+
+  return point ? { ...entry, location: { latitude: point[1], longitude: point[0] } } : entry;
+}
+
 export async function loadDiscoveryIndexEntries(
   supabase: SupabaseClient,
 ): Promise<DiscoveryIndexEntry[]> {
@@ -29,7 +41,7 @@ export async function loadDiscoveryIndexEntries(
         .range(from, to),
     );
 
-    return rows.map(mapDiscoveryIndexEntry);
+    return rows.map(mapDiscoveryIndexEntry).map(scatterAreaEntry);
   } catch (error) {
     throw new Error(
       `Unable to load discovery index: ${error instanceof Error ? error.message : error}`,
