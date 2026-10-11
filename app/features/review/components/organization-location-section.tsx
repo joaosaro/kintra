@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { Field, Select } from "~/components/ui/field";
+import { LocationVisibilityOptions } from "~/features/organizations/components/location-visibility-options";
 import { profileCompletionFieldIds } from "~/features/organizations/components/profile-completion-field-ids";
 import { cities } from "~/lib/organizations/cities";
 
@@ -57,28 +58,7 @@ export function OrganizationLocationSection({
           label={t("Location visibility")}
           error={errors.locationVisibility ?? errors.location}
         >
-          <div className={styles.radioGroup}>
-            <label>
-              <input
-                type="radio"
-                name="locationVisibility"
-                value=""
-                defaultChecked={!submission.locationVisibility}
-              />
-              {t("Not specified")}
-            </label>
-            {(["exact", "approximate", "neighborhood_only"] as const).map((value) => (
-              <label key={value}>
-                <input
-                  type="radio"
-                  name="locationVisibility"
-                  value={value}
-                  defaultChecked={submission.locationVisibility === value}
-                />
-                {value.replaceAll("_", " ")}
-              </label>
-            ))}
-          </div>
+          <LocationVisibilityOptions value={submission.locationVisibility} />
         </Field>
       </div>
     </section>

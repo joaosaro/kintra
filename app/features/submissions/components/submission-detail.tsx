@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Form, Link } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
+import { locationVisibilityLabels } from "~/features/organizations/components/location-visibility-labels";
 import { Button, ButtonLink } from "~/components/ui/button";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { categories } from "~/lib/organizations/fixtures";
@@ -118,7 +119,13 @@ export function SubmissionDetail({
           </div>
           <div>
             <dt>{t("Location privacy")}</dt>
-            <dd>{display(submission.locationVisibility?.replaceAll("_", " "))}</dd>
+            <dd>
+              {display(
+                submission.locationVisibility
+                  ? t(locationVisibilityLabels[submission.locationVisibility])
+                  : null,
+              )}
+            </dd>
           </div>
           <div>
             <dt>{t("Coordinates")}</dt>

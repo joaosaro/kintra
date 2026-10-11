@@ -6,6 +6,8 @@ import {
   howToJoinFromSupportOptions,
   supportOptionsFromHowToJoin,
 } from "~/lib/organizations/how-to-join";
+import { resolveLocationArea } from "~/lib/organizations/location-area-shapes.server";
+import { normalizeLocationVisibility } from "~/lib/organizations/location-privacy";
 import { slugify } from "~/lib/utils/slugify";
 
 import { getSubmissionPhotos } from "./media.server";
@@ -248,7 +250,7 @@ function mapSubmission(row: DatabaseRow): SubmissionRecord {
     id: String(row.id),
     activities: activitiesTextFromActivities(row.activities),
     latitude: row.latitude === null ? null : Number(row.latitude),
-    locationVisibility: (row.location_visibility as SubmissionRecord["locationVisibility"]) ?? null,
+    locationVisibility: normalizeLocationVisibility(row.location_visibility),
     longitude: row.longitude === null ? null : Number(row.longitude),
     logo: mapLogo(row),
     name: String(row.name ?? ""),
@@ -299,6 +301,7 @@ function toProfileDatabaseValues(values: SubmissionFormValues) {
     description: values.description,
     entrance_criteria: values.entranceCriteria,
     latitude: values.latitude,
+    location_area: resolveLocationArea(values),
     location_visibility: values.locationVisibility,
     longitude: values.longitude,
     name: values.name,

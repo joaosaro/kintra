@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { Field, Select } from "~/components/ui/field";
+import { LocationVisibilityOptions } from "~/features/organizations/components/location-visibility-options";
 import { cities } from "~/lib/organizations/cities";
 
 import { AddressAutocomplete } from "./address-autocomplete";
@@ -60,42 +61,7 @@ export function SubmissionLocationSection({
         />
         <fieldset className={styles.fieldset}>
           <legend>{t("Location privacy")}</legend>
-          <label>
-            <input
-              type="radio"
-              name="locationVisibility"
-              value=""
-              defaultChecked={!values.locationVisibility}
-            />
-            {t("Not specified")}
-          </label>
-          <label>
-            <input
-              type="radio"
-              name="locationVisibility"
-              value="exact"
-              defaultChecked={values.locationVisibility === "exact"}
-            />
-            {t("Exact address")}
-          </label>
-          <label>
-            <input
-              type="radio"
-              name="locationVisibility"
-              value="approximate"
-              defaultChecked={values.locationVisibility === "approximate"}
-            />
-            {t("Approximate location")}
-          </label>
-          <label>
-            <input
-              type="radio"
-              name="locationVisibility"
-              value="neighborhood_only"
-              defaultChecked={values.locationVisibility === "neighborhood_only"}
-            />
-            {t("Neighborhood only")}
-          </label>
+          <LocationVisibilityOptions value={values.locationVisibility} />
           <ErrorText>{errors.locationVisibility ?? errors.location}</ErrorText>
         </fieldset>
       </div>

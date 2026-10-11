@@ -1,71 +1,120 @@
+import { getLocationAreaKey } from "./location-area-key";
+import locationAreas from "./location-areas.json";
+
 import type { OrganizationSummary } from "./types";
 
-type LocationVisibility = "exact" | "approximate" | "neighborhood_only";
+export const locationVisibilities = ["exact", "neighborhood", "city"] as const;
+
+export type LocationVisibility = (typeof locationVisibilities)[number];
+
+type LocationArea = { center: number[]; radiusMeters: number; shape: boolean };
+
+const areas: Record<string, LocationArea> = locationAreas;
+
+/**
+ * Reads a stored visibility. "approximate" and "neighborhood_only" are the
+ * values used before areas existed; both now mean neighborhood.
+ */
+export function normalizeLocationVisibility(value: unknown): LocationVisibility | null {
+  if (value === "approximate" || value === "neighborhood_only") {
+    return "neighborhood";
+  }
+
+  return locationVisibilities.includes(value as LocationVisibility)
+    ? (value as LocationVisibility)
+    : null;
+}
+
+/** The generated area for a city or neighborhood, when Kintrae knows it. */
+export function getLocationArea(city: string, neighborhood?: string | null) {
+  const area = areas[getLocationAreaKey(city, neighborhood)];
+
+  return area ? { ...area, key: getLocationAreaKey(city, neighborhood) } : null;
+}
 
 type PublicLocationInput = {
   address?: string | null;
+  /** Area key stored with the entry; see resolveLocationArea. */
+  area?: string | null;
+  city?: string | null;
   latitude?: number | null;
   longitude?: number | null;
+  neighborhood?: string | null;
   postalCode?: string | null;
-  seed: string;
-  visibility: LocationVisibility | null;
+  visibility: unknown;
 };
 
 type PublicLocationProjection = {
   address: string;
   location: OrganizationSummary["location"];
+  locationArea: OrganizationSummary["locationArea"];
   postalCode: string;
 };
 
-const APPROXIMATE_LOCATION_JITTER_DEGREES = 0.0025;
+const hidden: PublicLocationProjection = {
+  address: "",
+  location: null,
+  locationArea: null,
+  postalCode: "",
+};
 
-function hashFraction(value: string) {
-  let hash = 0;
-
-  for (const char of value) {
-    hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
-  }
-
-  return hash / 0xffffffff;
-}
-
-function jitterCoordinate(value: number, seed: string) {
-  const fraction = hashFraction(seed);
-  const offset = (fraction * 2 - 1) * APPROXIMATE_LOCATION_JITTER_DEGREES;
-
-  return Number((value + offset).toFixed(6));
-}
-
+/**
+ * What the public may see of an entry's location. Exact entries keep their
+ * coordinates. Neighborhood and city entries never expose them: they sit at
+ * the center of their area, and maps draw the area instead of a pin.
+ */
 export function projectPublicLocation({
   address,
+  area,
+  city,
   latitude,
   longitude,
+  neighborhood,
   postalCode,
-  seed,
   visibility,
 }: PublicLocationInput): PublicLocationProjection {
-  if (visibility === "exact" && latitude != null && longitude != null) {
-    return {
-      address: address ?? "",
-      location: { latitude, longitude },
-      postalCode: postalCode ?? "",
-    };
+  const normalized = normalizeLocationVisibility(visibility);
+
+  if (normalized === "exact") {
+    return latitude != null && longitude != null
+      ? {
+          address: address ?? "",
+          location: { latitude, longitude },
+          locationArea: null,
+          postalCode: postalCode ?? "",
+        }
+      : hidden;
   }
 
-  if (visibility === "approximate" && latitude != null && longitude != null) {
-    return {
-      address: "",
-      location: {
-        latitude: jitterCoordinate(latitude, `${seed}:lat`),
-        longitude: jitterCoordinate(longitude, `${seed}:lng`),
-      },
-      postalCode: "",
-    };
+  if (!normalized) {
+    return hidden;
+  }
+
+  // The stored key is "City" or "City|Neighborhood" for the entry's real area.
+  const [storedCity, storedNeighborhood] = area ? area.split("|") : [];
+  const areaCity = storedCity && areas[storedCity] ? storedCity : (city ?? "");
+  const neighborhoodArea =
+    normalized === "neighborhood"
+      ? storedNeighborhood
+        ? getLocationArea(storedCity, storedNeighborhood)
+        : neighborhood && city
+          ? getLocationArea(city, neighborhood)
+          : null
+      : null;
+  const shownArea = neighborhoodArea ?? (areaCity ? getLocationArea(areaCity) : null);
+
+  if (!shownArea) {
+    return hidden;
   }
 
   return {
     address: "",
-    location: null,
+    location: { latitude: shownArea.center[1], longitude: shownArea.center[0] },
+    locationArea: {
+      key: shownArea.key,
+      level: neighborhoodArea ? "neighborhood" : "city",
+      radiusMeters: shownArea.radiusMeters,
+    },
     postalCode: "",
   };
 }

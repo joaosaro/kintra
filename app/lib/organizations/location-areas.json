@@ -1,0 +1,562 @@
+{
+  "Lisbon": {
+    "center": [-9.13659, 38.70775],
+    "radiusMeters": 4000,
+    "shape": true
+  },
+  "Lisbon|Centro Histórico": {
+    "center": [-9.14075, 38.71601],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Lisbon|Centro / Avenidas": {
+    "center": [-9.15722, 38.73217],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Lisbon|Arroios / Anjos": {
+    "center": [-9.13699, 38.72758],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Lisbon|Alvalade / Areeiro": {
+    "center": [-9.13589, 38.74435],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Lisbon|Estrela / Campo de Ourique": {
+    "center": [-9.16381, 38.71308],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Lisbon|Alcântara / Belém / Ajuda": {
+    "center": [-9.19841, 38.7047],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Lisbon|Benfica / Carnide / Telheiras": {
+    "center": [-9.18856, 38.75155],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Lisbon|Lumiar / Santa Clara": {
+    "center": [-9.15792, 38.7773],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Lisbon|Olivais / Parque das Nações": {
+    "center": [-9.10642, 38.76609],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Lisbon|Marvila / Beato / Penha de França": {
+    "center": [-9.11334, 38.73463],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Alcochete": {
+    "center": [-8.96084, 38.75605],
+    "radiusMeters": 4000,
+    "shape": true
+  },
+  "Alcochete|Alcochete / Samouco / São Francisco": {
+    "center": [-8.98804, 38.7257],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Almada": {
+    "center": [-9.15763, 38.68313],
+    "radiusMeters": 4000,
+    "shape": true
+  },
+  "Almada|Almada / Cova da Piedade / Pragal / Cacilhas": {
+    "center": [-9.16394, 38.67233],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Almada|Caparica / Trafaria": {
+    "center": [-9.21697, 38.65368],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Almada|Charneca da Caparica / Sobreda": {
+    "center": [-9.18507, 38.6208],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Almada|Costa da Caparica": {
+    "center": [-9.23361, 38.64452],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Almada|Laranjeiro / Feijó": {
+    "center": [-9.15553, 38.65699],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Amadora": {
+    "center": [-9.23652, 38.75896],
+    "radiusMeters": 4000,
+    "shape": true
+  },
+  "Amadora|Águas Livres": {
+    "center": [-9.22044, 38.74555],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Amadora|Alfragide / Venteira": {
+    "center": [-9.2279, 38.74465],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Amadora|Encosta do Sol": {
+    "center": [-9.21564, 38.77014],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Amadora|Falagueira / Venda Nova": {
+    "center": [-9.22152, 38.75832],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Amadora|Mina de Água": {
+    "center": [-9.23744, 38.77721],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Barreiro": {
+    "center": [-9.04786, 38.63407],
+    "radiusMeters": 4000,
+    "shape": true
+  },
+  "Barreiro|Alto do Seixalinho / Santo André / Verderena": {
+    "center": [-9.06416, 38.64843],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Barreiro|Barreiro / Lavradio": {
+    "center": [-9.05857, 38.66876],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Barreiro|Santo António da Charneca / Palhais / Coina": {
+    "center": [-9.03628, 38.61149],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Cascais": {
+    "center": [-9.42045, 38.69689],
+    "radiusMeters": 4000,
+    "shape": true
+  },
+  "Cascais|Alcabideche": {
+    "center": [-9.40823, 38.73975],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Cascais|Carcavelos / Parede": {
+    "center": [-9.34788, 38.69216],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Cascais|Cascais / Estoril": {
+    "center": [-9.45677, 38.71503],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Cascais|São Domingos de Rana": {
+    "center": [-9.34174, 38.70157],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Loures": {
+    "center": [-9.16845, 38.83087],
+    "radiusMeters": 4000,
+    "shape": true
+  },
+  "Loures|Bucelas / Fanhões / Lousa": {
+    "center": [-9.15916, 38.89117],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Loures|Camarate / Unhos / Apelação": {
+    "center": [-9.13011, 38.81135],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Loures|Loures": {
+    "center": [-9.20629, 38.84447],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Loures|Moscavide / Portela": {
+    "center": [-9.11096, 38.78273],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Loures|Sacavém / Prior Velho": {
+    "center": [-9.11152, 38.79442],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Loures|Santa Iria de Azóia / São João da Talha / Bobadela": {
+    "center": [-9.09379, 38.82592],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Loures|Santo Antão do Tojal / São Julião do Tojal": {
+    "center": [-9.14128, 38.86012],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Loures|Santo António dos Cavaleiros / Frielas": {
+    "center": [-9.15519, 38.81835],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Mafra": {
+    "center": [-9.32824, 38.93698],
+    "radiusMeters": 4000,
+    "shape": true
+  },
+  "Mafra|Ericeira / Carvoeira / Santo Isidoro": {
+    "center": [-9.40363, 38.96661],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Mafra|Mafra / Igreja Nova / Cheleiros": {
+    "center": [-9.34457, 38.92738],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Mafra|Malveira / Milharado / São Miguel de Alcainça": {
+    "center": [-9.24915, 38.93427],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Mafra|Venda do Pinheiro / Santo Estêvão das Galés": {
+    "center": [-9.25454, 38.90555],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Mafra|Enxara do Bispo / Gradil / Vila Franca do Rosário / Azueira / Sobral da Abelheira / Encarnação": {
+    "center": [-9.28361, 38.99363],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Moita": {
+    "center": [-8.99353, 38.6524],
+    "radiusMeters": 4000,
+    "shape": true
+  },
+  "Moita|Alhos Vedros": {
+    "center": [-9.01293, 38.64299],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Moita|Baixa da Banheira / Vale da Amoreira": {
+    "center": [-9.04309, 38.65895],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Moita|Moita / Gaio-Rosário / Sarilhos Pequenos": {
+    "center": [-8.98847, 38.66622],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Montijo": {
+    "center": [-8.97464, 38.70608],
+    "radiusMeters": 4000,
+    "shape": true
+  },
+  "Montijo|Montijo / Afonsoeiro": {
+    "center": [-8.99139, 38.70566],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Montijo|Atalaia / Alto Estanqueiro-Jardia / Canha / Pegões / Sarilhos Grandes": {
+    "center": [-8.86542, 38.68586],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Odivelas": {
+    "center": [-9.17926, 38.79043],
+    "radiusMeters": 4000,
+    "shape": true
+  },
+  "Odivelas|Odivelas": {
+    "center": [-9.18221, 38.79144],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Odivelas|Pontinha / Famões": {
+    "center": [-9.20777, 38.78395],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Odivelas|Póvoa de Santo Adrião / Olival Basto": {
+    "center": [-9.15958, 38.7964],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Odivelas|Ramada / Caneças": {
+    "center": [-9.2197, 38.8146],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Oeiras": {
+    "center": [-9.31231, 38.69258],
+    "radiusMeters": 4000,
+    "shape": true
+  },
+  "Oeiras|Algés / Linda-a-Velha / Cruz Quebrada-Dafundo": {
+    "center": [-9.24201, 38.70818],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Oeiras|Barcarena / Porto Salvo": {
+    "center": [-9.29085, 38.73049],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Oeiras|Carnaxide / Queijas": {
+    "center": [-9.24422, 38.72614],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Oeiras|Oeiras / Paço de Arcos / Caxias": {
+    "center": [-9.29448, 38.69627],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Palmela": {
+    "center": [-8.90117, 38.5696],
+    "radiusMeters": 4000,
+    "shape": true
+  },
+  "Palmela|Palmela / Poceirão / Marateca": {
+    "center": [-8.78334, 38.61227],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Palmela|Pinhal Novo": {
+    "center": [-8.9133, 38.63108],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Palmela|Quinta do Anjo": {
+    "center": [-8.94187, 38.56746],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Seixal": {
+    "center": [-9.10727, 38.64222],
+    "radiusMeters": 4000,
+    "shape": true
+  },
+  "Seixal|Amora": {
+    "center": [-9.116, 38.62971],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Seixal|Corroios": {
+    "center": [-9.15223, 38.64153],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Seixal|Fernão Ferro": {
+    "center": [-9.0908, 38.56544],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Seixal|Seixal / Arrentela / Aldeia de Paio Pires": {
+    "center": [-9.08777, 38.62316],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Sesimbra": {
+    "center": [-9.09963, 38.44369],
+    "radiusMeters": 4000,
+    "shape": true
+  },
+  "Sesimbra|Castelo / Santiago": {
+    "center": [-9.09947, 38.44549],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Sesimbra|Quinta do Conde": {
+    "center": [-9.04122, 38.56552],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Setúbal": {
+    "center": [-8.89323, 38.52418],
+    "radiusMeters": 4000,
+    "shape": true
+  },
+  "Setúbal|Azeitão": {
+    "center": [-9.00868, 38.51744],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Setúbal|Gâmbia / Pontes / Alto da Guerra / Sado": {
+    "center": [-8.81579, 38.53965],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Setúbal|Setúbal Central": {
+    "center": [-8.84481, 38.50923],
+    "radiusMeters": 900,
+    "shape": false
+  },
+  "Setúbal|Setúbal Nascente": {
+    "center": [-8.8901, 38.5244],
+    "radiusMeters": 900,
+    "shape": false
+  },
+  "Sintra": {
+    "center": [-9.35224, 38.83554],
+    "radiusMeters": 4000,
+    "shape": true
+  },
+  "Sintra|Agualva / Mira-Sintra": {
+    "center": [-9.29524, 38.77388],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Sintra|Algueirão-Mem Martins": {
+    "center": [-9.33481, 38.8033],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Sintra|Almargem do Bispo / Pero Pinheiro / Montelavar": {
+    "center": [-9.30398, 38.85773],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Sintra|Cacém / São Marcos": {
+    "center": [-9.30439, 38.76331],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Sintra|Casal de Cambra": {
+    "center": [-9.23193, 38.8024],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Sintra|Colares / São João das Lampas / Terrugem": {
+    "center": [-9.4074, 38.84862],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Sintra|Massamá / Monte Abraão": {
+    "center": [-9.27282, 38.75766],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Sintra|Queluz / Belas": {
+    "center": [-9.26455, 38.77875],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Sintra|Rio de Mouro": {
+    "center": [-9.33311, 38.76882],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Sintra|Sintra": {
+    "center": [-9.39136, 38.78851],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Vila Franca de Xira": {
+    "center": [-8.98892, 38.91206],
+    "radiusMeters": 4000,
+    "shape": true
+  },
+  "Vila Franca de Xira|Alhandra / São João dos Montes / Calhandriz": {
+    "center": [-9.04476, 38.9369],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Vila Franca de Xira|Alverca do Ribatejo / Sobralinho": {
+    "center": [-9.04173, 38.90483],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Vila Franca de Xira|Póvoa de Santa Iria / Forte da Casa": {
+    "center": [-9.06335, 38.86403],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Vila Franca de Xira|Vialonga": {
+    "center": [-9.07855, 38.87355],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Vila Franca de Xira|Vila Franca de Xira / Castanheira do Ribatejo / Cachoeiras": {
+    "center": [-8.98942, 38.98106],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Coimbra": {
+    "center": [-8.42915, 40.21119],
+    "radiusMeters": 4000,
+    "shape": true
+  },
+  "Coimbra|Baixa / Centro Histórico": {
+    "center": [-8.4312, 40.21124],
+    "radiusMeters": 900,
+    "shape": false
+  },
+  "Coimbra|Alta / Universidade": {
+    "center": [-8.4207, 40.19743],
+    "radiusMeters": 900,
+    "shape": false
+  },
+  "Coimbra|Celas / Solum / Norton de Matos": {
+    "center": [-8.40951, 40.20655],
+    "radiusMeters": 900,
+    "shape": false
+  },
+  "Coimbra|Olivais / Tovim / Portela": {
+    "center": [-8.43401, 40.18879],
+    "radiusMeters": 900,
+    "shape": false
+  },
+  "Coimbra|Santa Clara / Margem Sul": {
+    "center": [-8.43896, 40.19439],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Coimbra|São Martinho / Ribeira de Frades": {
+    "center": [-8.47472, 40.20706],
+    "radiusMeters": 900,
+    "shape": false
+  },
+  "Coimbra|Eiras / Pedrulha / São Paulo de Frades": {
+    "center": [-8.41738, 40.2445],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Coimbra|Taveiro / Cernache / Sudoeste": {
+    "center": [-8.48469, 40.17193],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Coimbra|Ceira": {
+    "center": [-8.39147, 40.17198],
+    "radiusMeters": 900,
+    "shape": true
+  },
+  "Coimbra|Mondego Este": {
+    "center": [-8.4289, 40.2056],
+    "radiusMeters": 900,
+    "shape": false
+  },
+  "Coimbra|Norte Rural de Coimbra": {
+    "center": [-8.4289, 40.2056],
+    "radiusMeters": 900,
+    "shape": false
+  }
+}

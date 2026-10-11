@@ -98,6 +98,8 @@ export type OrganizationSummary = {
   updatedAt?: string;
   distanceLabel?: string;
   location: { latitude: number; longitude: number } | null;
+  /** Set when the public sees an area instead of a pin; `location` is its center. */
+  locationArea?: LocationAreaSummary | null;
   isUmbrella: boolean;
   umbrella: OrganizationUmbrellaSummary | null;
   publicPositionStatus: PublicPositionStatus | null;
@@ -106,6 +108,14 @@ export type OrganizationSummary = {
   listingScore?: number;
   /** People connected to the entry; only set on summaries built from the index. */
   connectionCount?: number;
+};
+
+export type LocationAreaSummary = {
+  /** Key into the generated location areas and their shapes. */
+  key: string;
+  level: "neighborhood" | "city";
+  /** Radius of the circle drawn when the area has no shape. */
+  radiusMeters: number;
 };
 
 export type OrganizationUmbrellaSummary = {

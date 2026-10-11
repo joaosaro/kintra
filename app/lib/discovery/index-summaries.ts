@@ -48,6 +48,7 @@ export function indexEntriesToSummaries(entries: DiscoveryIndexEntry[]): Organiz
       city: entry.city,
       description: "",
       location: entry.location,
+      locationArea: entry.locationArea ?? null,
       isUmbrella: entry.isUmbrella,
       umbrella: umbrella ? toUmbrellaSummary(umbrella, entry) : null,
       publicPositionStatus: entry.publicPositionStatus,

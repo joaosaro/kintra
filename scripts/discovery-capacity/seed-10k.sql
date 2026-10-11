@@ -125,7 +125,7 @@ begin
           place.city,
           place.neighborhood,
           description.word,
-          case when n %% 10 = 0 then 'neighborhood_only' else 'exact' end,
+          case when n %% 10 = 0 then 'neighborhood' else 'exact' end,
           place.latitude + (random() - 0.5) * 0.03,
           place.longitude + (random() - 0.5) * 0.03,
           case when n %% 5 = 0 then $2[1 + n %% 3] end,

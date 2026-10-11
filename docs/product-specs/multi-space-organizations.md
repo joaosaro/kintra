@@ -144,8 +144,8 @@ When an umbrella result is focused, the map may highlight all matching child
 spaces. Each child marker must still respect its own location visibility:
 
 - exact
-- approximate
-- neighborhood only
+- neighborhood
+- city
 
 ### Result Grouping Rules
 
@@ -236,10 +236,9 @@ Marker behavior:
 
 - each visible marker belongs to a public space location, not to the umbrella
   relationship itself
-- exact, approximate, and neighborhood-only visibility rules are preserved per
-  child space
-- neighborhood-only spaces may appear in the list and grouped card without
-  exposing coordinates
+- exact, neighborhood, and city visibility rules are preserved per child space
+- neighborhood and city spaces appear at their area's center, never at their
+  stored coordinates
 - marker size is not used solely to communicate multi-space membership
 - larger or emphasized markers are reserved for selected, hovered, clustered, or
   active focus states
@@ -265,8 +264,8 @@ Expected behavior:
   or child preview directly
 - returning from map to list keeps the grouped card expanded or focused when
   practical
-- location-privacy wording remains available when a child has approximate or
-  neighborhood-only visibility
+- location-privacy wording remains available when a child has neighborhood or
+  city visibility
 
 ### States and Edge Cases
 
@@ -302,8 +301,7 @@ English:
 - "Matching spaces in {places}"
 - "View local spaces"
 - "Show on map"
-- "Location shown approximately"
-- "Neighborhood only"
+- "Exact address not shared"
 - "No public map pin for this organization"
 
 Portuguese:
@@ -343,10 +341,10 @@ Portuguese:
 - Focusing an umbrella or grouped result highlights all matching child markers
   that are allowed to appear on the map.
 - Marker size is not used solely to communicate multi-space membership.
-- Exact, approximate, and neighborhood-only location visibility rules are
-  preserved in map and list behavior.
-- Neighborhood-only child spaces are never converted into coordinates for group
-  focus, clustering, or viewport fitting.
+- Exact, neighborhood, and city location visibility rules are preserved in map
+  and list behavior.
+- Neighborhood and city child spaces use their area's center for group focus,
+  clustering, and viewport fitting, never their stored coordinates.
 - Mobile supports switching from a grouped list result to focused child markers
   on the map without losing active search or filter context.
 

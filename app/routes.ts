@@ -84,6 +84,7 @@ export default [
   route("logout", "routes/logout.ts"),
   route("api/geocode/address", "routes/geocode.address.ts"),
   route("api/geocode/boundary", "routes/geocode.boundary.ts"),
+  route("api/location-areas", "routes/location-areas.ts"),
   route("api/discovery/index", "routes/api.discovery.index.ts"),
   route("api/discovery/search", "routes/api.discovery.search.ts"),
   route("api/discovery/cards", "routes/api.discovery.cards.ts"),

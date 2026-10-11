@@ -1,3 +1,5 @@
+import { projectPublicLocation } from "~/lib/organizations/location-privacy";
+
 import type { DiscoveryIndexEntry } from "./types";
 import type {
   CategoryKey,
@@ -20,6 +22,8 @@ export const discoveryIndexFields = `
   categories,
   city,
   neighborhood,
+  location_visibility,
+  location_area,
   latitude,
   longitude,
   is_umbrella,
@@ -43,13 +47,21 @@ function nullableString(value: unknown) {
 }
 
 /**
- * Maps a public directory row to a compact index entry. Coordinates come from
- * the public view, which already hides or projects them per location
- * visibility; a missing coordinate means no public location.
+ * Maps a public directory row to a compact index entry. The public view only
+ * returns coordinates for exact locations; neighborhood and city entries are
+ * placed at the center of their area.
  */
 export function mapDiscoveryIndexEntry(row: IndexRow): DiscoveryIndexEntry {
   const latitude = row.latitude == null ? null : Number(row.latitude);
   const longitude = row.longitude == null ? null : Number(row.longitude);
+  const projection = projectPublicLocation({
+    area: nullableString(row.location_area),
+    city: nullableString(row.city),
+    latitude: Number.isNaN(latitude) ? null : latitude,
+    longitude: Number.isNaN(longitude) ? null : longitude,
+    neighborhood: nullableString(row.neighborhood),
+    visibility: row.location_visibility,
+  });
 
   return {
     id: String(row.id),
@@ -61,10 +73,8 @@ export function mapDiscoveryIndexEntry(row: IndexRow): DiscoveryIndexEntry {
     categories: (row.categories as string[] | null) ?? [],
     city: String(row.city ?? ""),
     neighborhood: String(row.neighborhood ?? ""),
-    location:
-      latitude === null || longitude === null || Number.isNaN(latitude) || Number.isNaN(longitude)
-        ? null
-        : { latitude, longitude },
+    location: projection.location,
+    locationArea: projection.locationArea,
     isUmbrella: row.is_umbrella === true,
     aliases: (row.umbrella_aliases as string[] | null) ?? [],
     umbrellaId: nullableString(row.umbrella_organization_id),
