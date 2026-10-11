@@ -36,7 +36,7 @@ export function OrganizationContactFields({
       {showSubmissionContext ? (
         <>
           <Field
-            label={t("Your relationship to this community or initiative")}
+            label={t("Your relationship to this community")}
             hint={t("Optional")}
             error={errors.submitterRelationship}
           >

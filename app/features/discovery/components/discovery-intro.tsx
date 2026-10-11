@@ -19,7 +19,7 @@ export function DiscoveryIntro({
 }: DiscoveryIntroProps) {
   const { t } = useTranslation();
   const trustCopy = isInitiativeMode
-    ? t("Reviewed public records show how each initiative works and how to participate.")
+    ? t("Reviewed public records show how each community works and how to participate.")
     : t(
         "Kintrae uses reviewed public records so you can check where each community is and how to participate.",
       );
@@ -41,7 +41,7 @@ export function DiscoveryIntro({
       </div>
       <div className={styles.headingCopy}>
         <h1 id="discovery-intro-title">
-          {isInitiativeMode ? t("Active initiatives near you") : spacesHeading}
+          {isInitiativeMode ? t("Active communities near you") : spacesHeading}
         </h1>
         <p className={styles.trustLine}>
           <Icon name="target" />

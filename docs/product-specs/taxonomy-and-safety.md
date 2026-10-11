@@ -29,11 +29,20 @@ discovery/profile context and in contribution or curation workflows:
 
 ## Organization Type
 
-Entity type separates physical or semi-physical spaces from initiatives,
-projects, and networks:
+Entity type separates communities centered on a permanent venue from
+communities that are not tied to one venue (projects, networks, recurring
+groups that meet in different places).
 
-- Space
-- Initiative
+Public copy uses **community** as the only noun and shows the type as an
+attribute of the community. The internal values stay `space` and `initiative`.
+
+| Internal value | EN label       | PT label           |
+| -------------- | -------------- | ------------------ |
+| `space`        | Has a space    | Com espaço próprio |
+| `initiative`   | No fixed space | Sem espaço fixo    |
+
+Avoid "spaces and initiatives" or "communities and initiatives" in public copy;
+say "communities".
 
 ## Location Taxonomy
 

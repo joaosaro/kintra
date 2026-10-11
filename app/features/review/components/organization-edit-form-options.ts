@@ -15,8 +15,8 @@ export const legalFormLabels: Record<OrganizationLegalForm, TKey> = {
 };
 
 export const organizationTypeLabels: Record<OrganizationType, TKey> = {
-  initiative: "Initiative",
-  space: "Space",
+  initiative: "No fixed space",
+  space: "Has a space",
 };
 
 export const publicPositionStatusLabels: Record<PublicPositionStatus, TKey> = {

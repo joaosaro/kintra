@@ -44,8 +44,8 @@ const pt = {
     "Um mapa público da vida comunitária da Área Metropolitana de Lisboa",
   "Find communities, understand them, and help keep the map useful.":
     "Encontra comunidades, percebe o que fazem e ajuda a manter o mapa útil.",
-  "Kintrae gathers reviewed public records for associations, collectives, cooperatives, initiatives, and community spaces so people can discover where to participate.":
-    "A Kintrae reúne registos públicos revistos de associações, coletivos, cooperativas, iniciativas e espaços comunitários da Área Metropolitana de Lisboa para ajudar as pessoas a descobrir onde participar.",
+  "Kintrae gathers reviewed public records for associations, collectives, cooperatives, and other local communities so people can discover where to participate.":
+    "A Kintrae reúne registos públicos revistos de associações, coletivos, cooperativas e outras comunidades locais da Área Metropolitana de Lisboa para ajudar as pessoas a descobrir onde participar.",
   "Open the Lisbon map": "Abrir o mapa de Lisboa",
   "Open the metropolitan map": "Abrir o mapa metropolitano",
   "About intro step 1 title": "Explora por lugar",
@@ -53,7 +53,7 @@ const pt = {
     "Começa pelo mapa para ver o que existe perto de um município, bairro, percurso ou zona da Área Metropolitana de Lisboa que te interessa.",
   "About intro step 2 title": "Filtra o diretório",
   "About intro step 2 body":
-    "Usa a pesquisa e os filtros para encontrar espaços, associações, cooperativas, coletivos e iniciativas por tema ou tipo.",
+    "Usa a pesquisa e os filtros para encontrar associações, cooperativas, coletivos e outras comunidades por tema ou tipo.",
   "About intro step 3 title": "Age sobre o que encontrares",
   "About intro step 3 body":
     "Abre perfis para perceber como participar, guarda registos úteis ou submete informação em falta ou corrigida para revisão.",
@@ -124,7 +124,6 @@ const pt = {
     "Queremos uma ferramenta simples, aberta e cuidada, que ajude mais pessoas a encontrar o seu lugar na vida colectiva da cidade.",
   "About the community": "Sobre a comunidade",
   Activities: "Atividades",
-  "Add a community or initiative": "Adicionar uma comunidade ou iniciativa",
   "Add a contact email.": "Adiciona um email de contacto.",
   "Add a description.": "Adiciona uma descrição.",
   "Add a description in Portuguese or English.": "Adiciona uma descrição em português ou inglês.",
@@ -272,10 +271,8 @@ const pt = {
   "Explore Lisbon's social fabric.": "Explora o tecido social de Lisboa.",
   "Explore associations, cooperatives, collectives, and community spaces in Lisbon.":
     "Explora associações, cooperativas, coletivos e espaços comunitários em Lisboa.",
-  "Local communities and initiatives in {{location}}.":
-    "Comunidades e iniciativas locais em {{location}}.",
-  "Local communities and initiatives near {{location}}.":
-    "Comunidades e iniciativas locais perto de {{location}}.",
+  "Local communities in {{location}}.": "Comunidades locais em {{location}}.",
+  "Local communities near {{location}}.": "Comunidades locais perto de {{location}}.",
   "Featured activities": "Atividades em destaque",
   "Regular activities or upcoming events, with days and times when you have them.":
     "Atividades regulares ou próximos eventos, com dias e horários quando os tiveres.",
@@ -324,18 +321,18 @@ const pt = {
   "Something missing or incorrect?": "Falta alguma coisa ou há algo incorreto?",
   "Add or correct a community": "Adicionar ou corrigir comunidade",
   "Coverage map": "Mapa da área de atuação",
-  "See where this initiative is active": "Vê onde esta iniciativa atua",
+  "See where this community is active": "Vê onde esta comunidade atua",
   Scope: "Âmbito",
   "Neighborhood-based": "Ao nível do bairro",
   "City-wide": "Em todo o concelho",
   "Preview area": "Pré-visualizar área",
-  "This initiative is discovered by coverage and participation path rather than a single street address.":
-    "Esta iniciativa não está associada a uma única morada: encontra-a pela área de atuação e pelas formas de participar.",
+  "This community has no fixed space: find it by its area and ways to participate rather than a street address.":
+    "Esta comunidade não tem espaço fixo: encontra-a pela área de atuação e pelas formas de participar.",
   Informal: "Informal",
-  Initiative: "Iniciativa",
+  "No fixed space": "Sem espaço fixo",
   Interested: "Interessado",
   "Umbrella organization": "Organização agregadora",
-  "Kintrae - Local communities and initiatives": "Kintrae - Comunidades e iniciativas locais",
+  "Kintrae - Local communities": "Kintrae - Comunidades locais",
   "Kintrae home": "Página inicial da Kintrae",
   "Kintrae managed": "Gerida pela Kintrae",
   "Know this place?": "Conheces este lugar?",
@@ -350,7 +347,7 @@ const pt = {
   "Latitude must be between -90 and 90.": "A latitude deve estar entre -90 e 90.",
   Lisbon: "Lisboa",
   "Loading map...": "A carregar o mapa...",
-  "Local communities and initiatives.": "Comunidades e iniciativas locais.",
+  "Local communities.": "Comunidades locais.",
   "Local organization on Kintrae.": "Organização local na Kintrae.",
   "Local spaces": "Espaços locais",
   "Location privacy": "Privacidade de localização",
@@ -454,7 +451,7 @@ const pt = {
   "Search or add a category...": "Pesquisar ou adicionar uma categoria...",
   "Search organizations": "Pesquisar comunidades",
   "Search by name, neighborhood, or topic": "Pesquisar por nome, bairro ou tema",
-  "Search places, initiatives...": "Pesquisar espaços, iniciativas...",
+  "Search communities...": "Pesquisar comunidades...",
   "Select {{name}}": "Selecionar {{name}}",
   "Show {{name}} on map": "Mostrar {{name}} no mapa",
   "Show on map": "Mostrar no mapa",
@@ -464,8 +461,8 @@ const pt = {
   "Saving...": "A guardar...",
   "Link copied": "Ligação copiada",
   "Could not copy link": "Não foi possível copiar a ligação",
-  "Share a community or initiative that should be considered for Kintrae.":
-    "Partilha uma comunidade ou iniciativa que deva ser considerada para a Kintrae.",
+  "Share a community that should be considered for Kintrae.":
+    "Partilha uma comunidade que deva ser considerada para a Kintrae.",
   "Share what you know. Every submission is reviewed before it can affect Kintrae's public listings.":
     "Partilha o que sabes. Todas as contribuições são revistas antes de poderem aparecer na Kintrae.",
   "Sign in": "Entrar",
@@ -483,43 +480,41 @@ const pt = {
   "Sort: Relevance": "Ordenar: Relevância",
   Source: "Fonte",
   "Source URL": "URL de fonte",
-  "Submit a community or initiative": "Submeter uma comunidade ou iniciativa",
-  "Submit a community or initiative - Kintrae": "Submeter uma comunidade ou iniciativa - Kintrae",
+  "Submit a community": "Submeter uma comunidade",
+  "Submit a community - Kintrae": "Submeter uma comunidade - Kintrae",
   "Submit for review": "Submeter para revisão",
   "Thanks. Your contribution is now under review.": "Obrigado. A tua contribuição está em revisão.",
   "You control whether each connection is visible on the organization page.":
     "Controlas se cada ligação fica visível na página da organização.",
   "This is self-declared. It does not verify membership or give management access.":
     "Isto é autodeclarado. Não verifica a pertença nem concede acesso de gestão.",
-  "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.":
-    "Espaço: centrado num local permanente, como uma associação cultural ou livraria cooperativa. Iniciativa: não definida por um único local, como uma rede de apoio mútuo ou comunidade regular de jogos de tabuleiro.",
-  "Find local communities and spaces in Lisbon": "Descobre comunidades e espaços em Lisboa",
-  "Find local communities and spaces in {{location}}":
-    "Descobre comunidades e espaços em {{location}}",
-  "Find local communities and spaces near {{location}}":
-    "Descobre comunidades e espaços perto de {{location}}",
-  "Find initiatives by topic, area, and ways to participate":
-    "Descobre iniciativas por tema, zona e formas de participar",
-  "Reviewed public records for associations, initiatives, and local spaces.":
-    "Informação pública revista sobre associações, iniciativas e espaços locais.",
+  "Has a space: centered on a permanent venue, such as a cultural association or cooperative bookstore. No fixed space: not tied to one venue, such as a mutual-aid network or regular board game group.":
+    "Com espaço próprio: centrada num local permanente, como uma associação cultural ou livraria cooperativa. Sem espaço fixo: não está ligada a um único local, como uma rede de apoio mútuo ou um grupo regular de jogos de tabuleiro.",
+  "Find local communities in Lisbon": "Descobre comunidades em Lisboa",
+  "Find local communities in {{location}}": "Descobre comunidades em {{location}}",
+  "Find local communities near {{location}}": "Descobre comunidades perto de {{location}}",
+  "Find communities by topic, area, and ways to participate":
+    "Descobre comunidades por tema, zona e formas de participar",
+  "Reviewed public records for local associations and communities.":
+    "Informação pública revista sobre associações e comunidades locais.",
   "Map-first community discovery": "Descobre comunidades a partir do mapa",
-  "Use the map, search, and filters to find associations, initiatives, and spaces near you.":
-    "Usa o mapa, a pesquisa e os filtros para encontrar associações, iniciativas e espaços perto de ti.",
+  "Use the map, search, and filters to find associations and communities near you.":
+    "Usa o mapa, a pesquisa e os filtros para encontrar associações e comunidades perto de ti.",
   "Kintrae uses reviewed public records so you can check where each community is and how to participate.":
     "Na Kintrae, a informação publicada é revista para poderes confirmar onde encontrar cada comunidade e como participar.",
   "Ideas are public proposals from members, organized by place, need, and participation.":
     "As ideias são propostas públicas de membros, organizadas por lugar, necessidade e participação.",
   "Ways to use Kintrae": "Formas de usar a Kintrae",
-  "Discover communities and spaces near you": "Descobrir comunidades e espaços perto de ti",
+  "Discover communities near you": "Descobrir comunidades perto de ti",
   "Add or correct a missing community": "Adicionar ou corrigir uma comunidade em falta",
   "Start or join a community idea": "Começar ou juntar-te a uma ideia comunitária",
-  "Initiatives may work across places, meet in changing venues, or serve a wider area.":
-    "As iniciativas podem atuar em vários locais, encontrar-se em espaços variáveis ou servir uma área mais ampla.",
+  "Communities without a fixed space may work across places, meet in changing venues, or serve a wider area.":
+    "As comunidades sem espaço fixo podem atuar em vários locais, encontrar-se em espaços variáveis ou servir uma área mais ampla.",
   "Add a public record or correction. No account required.":
     "Adiciona um registo público ou correção. Não é preciso conta.",
   "Have an idea for something new?": "Tens uma ideia para algo novo?",
-  "Propose a space or initiative and invite people to join.":
-    "Propõe um espaço ou iniciativa e convida outras pessoas a participar.",
+  "Propose a community and invite people to join.":
+    "Propõe uma comunidade e convida outras pessoas a participar.",
   "Explore ideas": "Explorar ideias",
   "How it works": "Como funciona",
   "Kintrae neighborhood guide": "Guia de bairros da Kintrae",
@@ -534,8 +529,8 @@ const pt = {
     "Procura um tema, escolhe uma zona ou aplica filtros. A Kintrae mostra no mapa as comunidades mais relevantes para ti.",
   "Take part": "Participa",
   "Join, explore, and help the map grow": "Junta-te, explora e ajuda-nos a completar o mapa",
-  "Join communities, explore new ideas, or help add existing spaces and initiatives so others can find them too.":
-    "Junta-te a comunidades, explora novas ideias ou adiciona espaços e iniciativas para que mais pessoas os possam encontrar.",
+  "Join communities, explore new ideas, or help add existing ones so others can find them too.":
+    "Junta-te a comunidades, explora novas ideias ou adiciona as que já existem para que mais pessoas as possam encontrar.",
   "{{current}} of {{total}}": "{{current}} de {{total}}",
   "Close introduction": "Fechar introdução",
   "Skip introduction": "Ignorar introdução",
@@ -543,26 +538,24 @@ const pt = {
   Next: "Seguinte",
   "Explore the map": "Explorar o mapa",
   "Discovery mode": "O que procuras",
-  Spaces: "Espaços",
-  Initiatives: "Iniciativas",
   "Search by topic, community, activity, or area":
     "Pesquisar por tema, comunidade, atividade ou zona",
   "Reviewed public records in Lisbon": "Informação revista em Lisboa",
   "Reviewed public records in {{location}}": "Informação revista em {{location}}",
   "Reviewed public records near {{location}}": "Informação revista perto de {{location}}",
-  "Reviewed initiatives with public participation paths":
-    "Iniciativas com informação revista sobre como participar",
+  "Reviewed communities with public participation paths":
+    "Comunidades com informação revista sobre como participar",
   "Use map, search, or filters": "Usa o mapa, a pesquisa ou os filtros",
   "Use topics, area, or filters": "Usa temas, área ou filtros",
-  "No initiatives found for this topic or area yet.":
-    "Ainda não há iniciativas para este tema ou área.",
+  "No communities without a fixed space found for this topic or area yet.":
+    "Ainda não há comunidades sem espaço fixo para este tema ou área.",
   "{{area}} and wider Lisbon": "{{area}} e outras zonas de Lisboa",
   "{{area}} and wider {{city}}": "{{area}} e outras zonas de {{city}}",
   "Preview {{name}}": "Pré-visualizar {{name}}",
   "How to participate": "Como participar",
-  "Initiative discovery": "Descoberta de iniciativas",
-  "Initiatives are discovered by purpose, area, and ways to participate.":
-    "Descobre iniciativas pelo objetivo, pela área de atuação e pelas formas de participar.",
+  "Communities without a fixed space": "Comunidades sem espaço fixo",
+  "Communities without a fixed space are discovered by purpose, area, and ways to participate.":
+    "Descobre comunidades sem espaço fixo pelo objetivo, pela área de atuação e pelas formas de participar.",
   "Find the right way in": "Descobre como participar",
   Topics: "Temas",
   "Area of activity": "Área de atuação",
@@ -570,16 +563,17 @@ const pt = {
   "Lisbon-wide": "Em toda a cidade de Lisboa",
   "{{city}}-wide": "Em todo o concelho de {{city}}",
   "Area-wide": "Em toda a área",
-  "Selected initiative": "Iniciativa selecionada",
+  "Selected community": "Comunidade selecionada",
   Area: "Área",
   "Good first step": "Por onde começar",
   "Read how to join, contact the organizers, or follow their next activity.":
     "Vê como participar, contacta quem organiza ou acompanha a próxima atividade.",
-  "No initiatives found here yet.": "Ainda não há iniciativas aqui.",
-  "Try a different topic or area, or add a missing initiative.":
-    "Procura outro tema ou outra zona, ou adiciona uma iniciativa em falta.",
-  "This initiative is not primarily discovered as a place to visit. Use its area, topic, and participation details to decide whether it is relevant.":
-    "Esta iniciativa não está associada sobretudo a um local que possas visitar. Consulta a área de atuação, o tema e as formas de participar para perceberes se é relevante para ti.",
+  "No communities without a fixed space found here yet.":
+    "Ainda não há comunidades sem espaço fixo aqui.",
+  "Try a different topic or area, or add a missing community.":
+    "Procura outro tema ou outra zona, ou adiciona uma comunidade em falta.",
+  "This community has no fixed space to visit. Use its area, topic, and participation details to decide whether it is relevant.":
+    "Esta comunidade não tem um espaço fixo que possas visitar. Consulta a área de atuação, o tema e as formas de participar para perceberes se é relevante para ti.",
   "Participation path": "Forma de participar",
   "Part of {{name}}": "Parte de {{name}}",
   "Check the joining information and contact the organizers.":
@@ -722,7 +716,7 @@ const pt = {
   "Regular organization": "Organização regular",
   "Registered association": "Associação registada",
   "Select legal form": "Escolhe a forma legal",
-  Space: "Espaço",
+  "Has a space": "Com espaço próprio",
   Sports: "Desporto",
   Visibility: "Visibilidade",
   Volunteering: "Voluntariado",
@@ -782,26 +776,26 @@ const pt = {
     "Reporta erros em #report-bugs ou partilha ideias em #feedback no espaço de trabalho do Kintrae no Slack.",
   "Open the Kintrae Slack": "Abrir o Slack do Kintrae",
   "FAQ: A space is primarily a place people can go to.":
-    "Um espaço é sobretudo um lugar a que as pessoas podem ir: uma sede, centro, oficina, loja cooperativa, espaço cultural, cozinha comunitária, ou outro ponto físico de encontro. Mesmo que tenha programação ou membros, o elemento central é existir um local reconhecível e acessível ao público exterior em algum grau.",
+    "Uma comunidade com espaço próprio está centrada num lugar a que as pessoas podem ir: uma sede, centro, oficina, loja cooperativa, espaço cultural, cozinha comunitária, ou outro ponto físico de encontro. Mesmo que tenha programação ou membros, o elemento central é existir um local reconhecível e acessível ao público exterior em algum grau.",
   "FAQ: A space or initiative must be open outward.":
-    "Na Kintrae, um espaço ou iniciativa deve estar aberto ao exterior. Isso significa que não basta existir uma comunidade fechada, privada, ou apenas interna aos seus membros fundadores. Tem de haver alguma forma clara de participação, acesso, inscrição, visita, colaboração, apoio, ou envolvimento para pessoas de fora.",
+    "Na Kintrae, uma comunidade deve estar aberta ao exterior. Isso significa que não basta existir como um grupo fechado, privado, ou apenas interno aos seus membros fundadores. Tem de haver alguma forma clara de participação, acesso, inscrição, visita, colaboração, apoio, ou envolvimento para pessoas de fora.",
   "FAQ: An initiative is primarily an organization, practice, program, network, or project that is open beyond its organizing core.":
-    "Uma iniciativa é sobretudo uma organização, prática, programa, rede, ou projeto aberto à participação para além do núcleo organizador. Pode não ter um espaço próprio e ainda assim caber na Kintrae, desde que pessoas de fora possam descobrir a iniciativa e perceber como participar, apoiar, juntar-se, ou aparecer.",
+    "Uma comunidade sem espaço fixo é uma organização, prática, programa, rede, ou projeto aberto à participação para além do núcleo organizador. Não precisa de um espaço próprio para caber na Kintrae, desde que pessoas de fora a possam descobrir e perceber como participar, apoiar, juntar-se, ou aparecer.",
   "FAQ: Examples of communities that are excluded from Kintrae.":
-    "Exemplos de exclusões: partidos políticos, estruturas de campanha eleitoral, plataformas de candidatos, igrejas, e comunidades que existem apenas para uma pertença interna fechada sem um caminho real de participação para pessoas de fora. Em contraste, iniciativas podem continuar a ser elegíveis quando têm causas cívicas ou políticas sem serem partidárias, como passeios de bicicleta comunitários, defesa da mobilidade, movimentos de escuteiros, redes de apoio mútuo de bairro, ou campanhas de interesse público.",
+    "Exemplos de exclusões: partidos políticos, estruturas de campanha eleitoral, plataformas de candidatos, igrejas, e comunidades que existem apenas para uma pertença interna fechada sem um caminho real de participação para pessoas de fora. Em contraste, comunidades podem continuar a ser elegíveis quando têm causas cívicas ou políticas sem serem partidárias, como passeios de bicicleta comunitários, defesa da mobilidade, movimentos de escuteiros, redes de apoio mútuo de bairro, ou campanhas de interesse público.",
   "FAQ: Examples of initiatives that fit Kintrae.":
     "Exemplos: uma comunidade de jogos de tabuleiro aberta a novas pessoas, uma rede de apoio mútuo, uma comunidade de caminhadas aberta, uma campanha comunitária, um programa de distribuição alimentar, uma comunidade de apoio com novas inscrições, ou um coletivo que organiza encontros públicos em locais diferentes.",
   "FAQ: Examples of spaces that fit Kintrae.":
     "Exemplos: um centro social com bar e agenda pública, uma livraria cooperativa, uma cozinha comunitária, um atelier aberto com oficinas, uma sede associativa com atendimento regular, ou um espaço cultural com programação acessível ao público.",
   "FAQ: What is excluded from Kintrae?": "O que fica excluído da Kintrae?",
   "FAQ: What are some examples of initiatives that fit Kintrae?":
-    "Que exemplos de iniciativas podem entrar na Kintrae?",
+    "Que exemplos de comunidades sem espaço fixo podem entrar na Kintrae?",
   "FAQ: What are some examples of spaces that fit Kintrae?":
-    "Que exemplos de espaços podem entrar na Kintrae?",
+    "Que exemplos de comunidades com espaço próprio podem entrar na Kintrae?",
   "FAQ: What counts as a space or initiative on Kintrae?":
-    "O que conta como espaço ou iniciativa na Kintrae?",
-  "FAQ: What is a space?": "O que é um espaço?",
-  "FAQ: What is an initiative?": "O que é uma iniciativa?",
+    "O que conta como comunidade na Kintrae?",
+  "FAQ: What is a space?": "O que é uma comunidade com espaço próprio?",
+  "FAQ: What is an initiative?": "O que é uma comunidade sem espaço fixo?",
   "Frequently Asked Questions": "Perguntas Frequentes",
   "How Kintrae decides what belongs on the map.": "Como a Kintrae decide o que pertence ao mapa.",
   Manifesto: "Manifesto",
@@ -829,8 +823,8 @@ const pt = {
   "Open a local profile for address, contact, joining details, and ownership.":
     "Abre um perfil local para morada, contacto, detalhes de participação e propriedade.",
   "Questions and criteria": "Perguntas e critérios",
-  "Read the FAQ for how Kintrae distinguishes spaces from initiatives and what kinds of communities fit the platform.":
-    "Lê a FAQ para perceber como a Kintrae distingue espaços de iniciativas e que tipos de comunidades cabem na plataforma.",
+  "Read the FAQ for how Kintrae distinguishes communities with and without a fixed space and what kinds of communities fit the platform.":
+    "Lê a FAQ para perceber como a Kintrae distingue comunidades com e sem espaço fixo e que tipos de comunidades cabem na plataforma.",
   "Explain the reasoning for this classification. Include public evidence, dates, and links where available. If the alignment is inferred, make clear it is not an official position.":
     "Explica o raciocínio desta classificação. Inclui evidência pública, datas e links quando existirem. Se o alinhamento for inferido, deixa claro que não é uma posição oficial.",
   "Explain the reasoning for this religious affiliation classification. Include public evidence, dates, and links where available. If the affiliation is inferred, make clear it is not an official position.":
@@ -859,8 +853,7 @@ const pt = {
     "O teu rascunho foi guardado, mas não foi possível submetê-lo. Revê-o e tenta novamente.",
   "Your local network": "A tua rede local",
   "Your relationship": "A tua relação",
-  "Your relationship to this community or initiative":
-    "A tua relação com esta comunidade ou iniciativa",
+  "Your relationship to this community": "A tua relação com esta comunidade",
   "Your submission has been updated.": "A tua contribuição foi atualizada.",
   "Your submission is now under review.": "A tua contribuição está agora em revisão.",
   "This manifesto is a working draft, co-written with AI assistance as part of the MVP.":
@@ -982,10 +975,10 @@ const pt = {
   "Community Ideas": "Ideias Comunitárias",
   Communities: "Comunidades",
   Ideas: "Ideias",
-  "Groups and spaces that already exist": "Grupos e espaços que já existem",
+  "Communities that already exist": "Comunidades que já existem",
   "Proposals looking for people": "Propostas à procura de pessoas",
   Results: "Resultados",
-  "Active initiatives near you": "Iniciativas ativas perto de ti",
+  "Active communities near you": "Comunidades ativas perto de ti",
   "Search by name, interest, activity, or place":
     "Pesquisar por nome, interesse, atividade ou local",
   "Popular nearby": "Com localização",
@@ -996,7 +989,6 @@ const pt = {
   "{{count}} communities": "{{count}} comunidades",
   "Reviewed participation paths": "Informação revista sobre como participar",
   "Add community": "Adicionar comunidade",
-  "Community space": "Espaço comunitário",
   "Umbrella community": "Rede de comunidades",
   "Reviewed profile": "",
   "See area": "Ver área de atuação",
@@ -1035,8 +1027,8 @@ const pt = {
   "Selected idea": "Ideia selecionada",
   "Lisbon Metropolitan Area": "Área Metropolitana de Lisboa",
   "Explore Kintrae": "Explorar a Kintrae",
-  "Reviewed public records show how each initiative works and how to participate.":
-    "A informação publicada é revista para mostrar como funciona cada iniciativa e como participar.",
+  "Reviewed public records show how each community works and how to participate.":
+    "A informação publicada é revista para mostrar como funciona cada comunidade e como participar.",
   "Community Ideas - Kintrae": "Ideias Comunitárias - Kintrae",
   "Start or join community ideas in the Lisbon Metropolitan Area.":
     "Inicia ou junta-te a ideias comunitárias na Área Metropolitana de Lisboa.",
@@ -1067,8 +1059,8 @@ const pt = {
     "Usa uma ou duas frases que sejam fáceis de ler rapidamente.",
   "Full description": "Descrição completa",
   "Idea type": "Tipo de ideia",
-  "Space ideas need a recognizable place. Initiative ideas are organized around a purpose, area, or participation path.":
-    "Ideias de espaço precisam de um lugar reconhecível. Ideias de iniciativa organizam-se em torno de um propósito, área ou forma de participação.",
+  "Ideas with a space need a recognizable place. Ideas without a fixed space are organized around a purpose, area, or participation path.":
+    "Ideias com espaço próprio precisam de um lugar reconhecível. Ideias sem espaço fixo organizam-se em torno de um propósito, área ou forma de participação.",
   "Organizer visibility": "Visibilidade de organizador",
   Public: "Público",
   "Members only": "Só membros",

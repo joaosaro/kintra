@@ -195,8 +195,8 @@ export function getCommunityIdeaParticipationLabel(type: CommunityIdeaParticipat
 
 export function getCommunityIdeaTypeLabel(type: OrganizationType) {
   const labels: Record<OrganizationType, string> = {
-    initiative: "Initiative",
-    space: "Space",
+    initiative: "No fixed space",
+    space: "Has a space",
   };
 
   return labels[type];

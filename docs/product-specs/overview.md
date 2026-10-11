@@ -10,8 +10,9 @@
 
 ## Product Summary
 
-Kintrae is a map-first platform for discovering local associations,
-cooperatives, collectives, initiatives, and community spaces.
+Kintrae is a map-first platform for discovering local communities:
+associations, cooperatives, collectives, and other groups, with or without a
+fixed space.
 
 The current product helps people explore community life across the Lisbon
 Metropolitan Area, inspect organization profiles, save organizations, start or

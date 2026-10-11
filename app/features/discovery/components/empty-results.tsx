@@ -27,7 +27,7 @@ export function EmptyResults({
         {hasDirectoryContent
           ? t("No results match these filters. Try a broader place or interest.")
           : isInitiativeMode
-            ? t("No initiatives found for this topic or area yet.")
+            ? t("No communities without a fixed space found for this topic or area yet.")
             : t("No organizations found here yet.")}
       </p>
       {hasDirectoryContent ? (

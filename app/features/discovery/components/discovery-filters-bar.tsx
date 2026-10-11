@@ -59,7 +59,11 @@ export function DiscoveryFiltersBar({
               onClick={() => filterActions.setOrganizationType(mode)}
               type="button"
             >
-              {mode === "space" ? t("Spaces") : mode === "initiative" ? t("Initiatives") : t("All")}
+              {mode === "space"
+                ? t("Has a space")
+                : mode === "initiative"
+                  ? t("No fixed space")
+                  : t("All")}
             </button>
           ))}
         </div>

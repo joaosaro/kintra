@@ -42,7 +42,7 @@ A signed-in member can:
 - Start a community idea.
 - Confirm they are at least 18 before publishing public idea content or visible
   participation.
-- Choose whether the idea is for a **space** or an **initiative**.
+- Choose whether the idea **has a space** or has **no fixed space**.
 - Join an approved idea.
 - Choose how they can participate: attend, organize, volunteer, offer space, or
   offer skills.

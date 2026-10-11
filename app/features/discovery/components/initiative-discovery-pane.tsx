@@ -58,9 +58,13 @@ export function InitiativeDiscoveryPane({
   });
 
   return (
-    <section className={styles.initiativePane} aria-label={t("Initiative discovery")}>
+    <section className={styles.initiativePane} aria-label={t("Communities without a fixed space")}>
       <div className={styles.initiativeHeader}>
-        <p>{t("Initiatives are discovered by purpose, area, and ways to participate.")}</p>
+        <p>
+          {t(
+            "Communities without a fixed space are discovered by purpose, area, and ways to participate.",
+          )}
+        </p>
         <h2>{t("Find the right way in")}</h2>
       </div>
       {featured && boundaryRequest ? (
@@ -68,7 +72,7 @@ export function InitiativeDiscoveryPane({
           <div className={styles.initiativeMapHeader}>
             <div>
               <p className={styles.featuredEyebrow}>{t("Coverage map")}</p>
-              <h3>{t("See where this initiative is active")}</h3>
+              <h3>{t("See where this community is active")}</h3>
             </div>
             <div className={styles.initiativeMapMeta}>
               <span>{getInitiativeAreaScopeLabel(featured, t)}</span>
@@ -108,7 +112,7 @@ export function InitiativeDiscoveryPane({
       </div>
       {featured ? (
         <article className={styles.featuredInitiative}>
-          <p className={styles.featuredEyebrow}>{t("Selected initiative")}</p>
+          <p className={styles.featuredEyebrow}>{t("Selected community")}</p>
           <h3>{featured.name}</h3>
           <p>{featured.description}</p>
           <dl>
@@ -130,8 +134,8 @@ export function InitiativeDiscoveryPane({
         </article>
       ) : (
         <div className={styles.featuredInitiative}>
-          <h3>{t("No initiatives found here yet.")}</h3>
-          <p>{t("Try a different topic or area, or add a missing initiative.")}</p>
+          <h3>{t("No communities without a fixed space found here yet.")}</h3>
+          <p>{t("Try a different topic or area, or add a missing community.")}</p>
         </div>
       )}
       <div className={styles.initiativeRail}>

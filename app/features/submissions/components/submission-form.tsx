@@ -92,7 +92,7 @@ export function SubmissionForm({
       <main className={styles.main}>
         <header className={styles.intro}>
           <p className={styles.eyebrow}>{t("Community knowledge")}</p>
-          <h1 className={styles.title}>{t("Submit a community or initiative")}</h1>
+          <h1 className={styles.title}>{t("Submit a community")}</h1>
           <p className={styles.description}>
             {t(
               "Share what you know. Every submission is reviewed before it can affect Kintrae's public listings.",

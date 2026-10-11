@@ -119,7 +119,7 @@ export function CommunityIdeaForm({
             </select>
             <p className={styles.hint}>
               {t(
-                "Space ideas need a recognizable place. Initiative ideas are organized around a purpose, area, or participation path.",
+                "Ideas with a space need a recognizable place. Ideas without a fixed space are organized around a purpose, area, or participation path.",
               )}
             </p>
           </div>

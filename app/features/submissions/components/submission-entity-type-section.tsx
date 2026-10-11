@@ -24,7 +24,7 @@ export function SubmissionEntityTypeSection({ errors, values }: SubmissionFormSe
         <legend>{t("Entity type")}</legend>
         <p className={styles.entityTypeDescription}>
           {t(
-            "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.",
+            "Has a space: centered on a permanent venue, such as a cultural association or cooperative bookstore. No fixed space: not tied to one venue, such as a mutual-aid network or regular board game group.",
           )}
         </p>
         <div className={styles.entityTypeOptions}>
