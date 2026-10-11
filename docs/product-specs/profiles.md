@@ -67,20 +67,26 @@ curators and administrators.
 
 ### Profile Completion
 
-Owners see a checklist with a percentage so it is clear what matters. The description and how to join (entrance criteria)
-are the key items and weigh the most.
+Owners see a checklist with a percentage so it is clear what matters. How to
+join, description, and entrance criteria are the key items and weigh the most.
 
-| Item                          | Weight |
-| ----------------------------- | ------ |
-| Description (key)             | 30     |
-| How to join (key)             | 30     |
-| Logo                          | 10     |
-| Contact email or website      | 10     |
-| City                          | 10     |
-| Category (other is not valid) | 10     |
+| Item                             | Weight |
+| -------------------------------- | ------ |
+| How to join (key)                | 30     |
+| Description (key)                | 25     |
+| Entrance criteria (key)          | 15     |
+| Logo                             | 10     |
+| Contact email or website         | 10     |
+| City                             | 5      |
+| Photos (at least 2)              | 5      |
+| Political alignment disclosure   | 5      |
+| Religious affiliation disclosure | 5      |
 
+- The percentage is the done weight over the total weight of the items shown.
 - The logo item is left out, and the percentage rescaled, when the person
-  cannot upload a logo (for example owners, who cannot manage media).
+  cannot upload a logo.
+- The two disclosure items appear only to people who can edit them (owners and
+  curators).
 - On the organization edit page the checklist is a compact bar pinned to the
   bottom of the screen. It shows the percentage and next step, and expands to the
   full checklist with links to each field. It updates live as the form changes.

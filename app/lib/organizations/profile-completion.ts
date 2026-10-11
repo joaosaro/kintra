@@ -48,8 +48,8 @@ const itemDefinitions: Array<{ id: ProfileCompletionItemId; key: boolean; weight
   { id: "contact", key: false, weight: 10 },
   { id: "location", key: false, weight: 5 },
   { id: "photos", key: false, weight: 5 },
-  { id: "publicPosition", key: false, weight: 2 },
-  { id: "religiousAffiliation", key: false, weight: 2 },
+  { id: "publicPosition", key: false, weight: 5 },
+  { id: "religiousAffiliation", key: false, weight: 5 },
 ];
 
 /** Photos needed to count the gallery as filled in. */
