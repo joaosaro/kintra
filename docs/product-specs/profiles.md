@@ -90,6 +90,9 @@ join, description, and entrance criteria are the key items and weigh the most.
 - On the organization edit page the checklist is a compact bar pinned to the
   bottom of the screen. It shows the percentage and next step, and expands to the
   full checklist with links to each field. It updates live as the form changes.
+- The bar is hidden when the profile is already at 100% when the edit page
+  opens. It stays visible for someone who reaches 100% while editing, and
+  reappears if a field is cleared and the score drops below 100%.
 - The add-community form has no completion checklist. It shows a short read-only
   eligibility guide (see contributions spec) and highlights the description and
   entrance criteria with an "Important" tag, without making them required.

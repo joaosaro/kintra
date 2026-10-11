@@ -75,6 +75,10 @@ export function OrganizationEditForm({
       photoCount: photos.length,
     },
   );
+  // A profile that opens complete has nothing to nudge; keep the bar for
+  // anyone who reaches 100% here or drops below it while editing.
+  const [openedComplete] = useState(completion.percent === 100);
+  const showCompletion = !openedComplete || completion.percent < 100;
 
   return (
     <div className={styles.page}>
@@ -170,7 +174,9 @@ export function OrganizationEditForm({
           ) : null}
         </Form>
 
-        <ProfileCompletionCard completion={completion} fieldIds={profileCompletionFieldIds} />
+        {showCompletion ? (
+          <ProfileCompletionCard completion={completion} fieldIds={profileCompletionFieldIds} />
+        ) : null}
       </main>
     </div>
   );
