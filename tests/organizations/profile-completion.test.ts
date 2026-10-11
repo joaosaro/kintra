@@ -3,8 +3,15 @@ import test from "node:test";
 
 import { getProfileCompletion } from "../../app/lib/organizations/profile-completion";
 
+// Owners and curators see every item, so weights read as percentages.
+const owner = { canEditDisclosures: true };
+const disclosures = {
+  publicPositionStatus: "neutral",
+  religiousAffiliationStatus: "non_religious",
+};
+
 test("weights add up to 100 and key items carry the most", () => {
-  const { items } = getProfileCompletion({});
+  const { items } = getProfileCompletion(owner);
 
   assert.equal(
     items.reduce((total, item) => total + item.weight, 0),
@@ -30,25 +37,31 @@ test("whitespace-only values do not count", () => {
   assert.equal(completion.percent, 0);
 });
 
-test("how to join weighs the most, and the three key items make up 70%", () => {
-  assert.equal(getProfileCompletion({ howToJoin: "Write to us." }).percent, 30);
-  assert.equal(getProfileCompletion({ entranceCriteria: "Come on Tuesdays." }).percent, 15);
+test("how to join weighs the most, and the three key items make up 60%", () => {
+  assert.equal(getProfileCompletion({ ...owner, howToJoin: "Write to us." }).percent, 25);
+  assert.equal(
+    getProfileCompletion({ ...owner, entranceCriteria: "Come on Tuesdays." }).percent,
+    15,
+  );
 
   const completion = getProfileCompletion({
+    ...owner,
     description: "We cook together.",
     entranceCriteria: "Come on Tuesdays.",
     howToJoin: "Write to us.",
   });
 
-  assert.equal(completion.percent, 70);
+  assert.equal(completion.percent, 60);
   assert.equal(completion.keyItemsDone, true);
   assert.equal(completion.nextItem?.id, "logo");
 });
 
 test("email or website satisfies contact, and a full profile is 100%", () => {
-  assert.equal(getProfileCompletion({ websiteUrl: "https://example.org" }).percent, 10);
+  assert.equal(getProfileCompletion({ ...owner, websiteUrl: "https://example.org" }).percent, 10);
 
   const completion = getProfileCompletion({
+    ...owner,
+    ...disclosures,
     city: "Lisboa",
     contactEmail: "hi@example.org",
     description: "About us",
@@ -63,12 +76,21 @@ test("email or website satisfies contact, and a full profile is 100%", () => {
 });
 
 test("photos count once there are two, and category is not scored", () => {
-  assert.equal(getProfileCompletion({ photoCount: 1 }).percent, 0);
-  assert.equal(getProfileCompletion({ photoCount: 2 }).percent, 5);
+  assert.equal(getProfileCompletion({ ...owner, photoCount: 1 }).percent, 0);
+  assert.equal(getProfileCompletion({ ...owner, photoCount: 2 }).percent, 5);
   assert.equal(
     getProfileCompletion({}).items.some((item) => (item.id as string) === "category"),
     false,
   );
+});
+
+test("disclosures count 5% each for owners and are left out for everyone else", () => {
+  assert.equal(getProfileCompletion({ ...owner, publicPositionStatus: "neutral" }).percent, 5);
+  assert.equal(
+    getProfileCompletion({}).items.some((item) => item.id === "publicPosition"),
+    false,
+  );
+  assert.equal(getProfileCompletion({ howToJoin: "Write to us." }).percent, 28);
 });
 
 test("the logo item is left out, and percent is rescaled, when a logo cannot be added", () => {
