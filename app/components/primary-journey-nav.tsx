@@ -15,7 +15,7 @@ export function PrimaryJourneyNav({ active }: PrimaryJourneyNavProps) {
   const localizedPath = useLocalizedPath();
   const journeys = [
     {
-      description: t("Groups and spaces that already exist"),
+      description: t("Communities that already exist"),
       icon: "users" as const,
       id: "communities" as const,
       label: t("Communities"),

@@ -7,8 +7,8 @@ export const organizationLegalFormLabels = {
 } as const;
 
 export const organizationTypeLabels = {
-  initiative: "Initiative",
-  space: "Space",
+  initiative: "No fixed space",
+  space: "Has a space",
   umbrella_organization: "Umbrella organization",
 } as const;
 

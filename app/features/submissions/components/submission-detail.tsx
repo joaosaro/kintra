@@ -21,8 +21,8 @@ const legalFormLabels = {
 } as const;
 
 const organizationTypeLabels = {
-  initiative: "Initiative",
-  space: "Space",
+  initiative: "No fixed space",
+  space: "Has a space",
 } as const;
 
 export function SubmissionDetail({

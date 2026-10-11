@@ -115,7 +115,7 @@ change. Adding, changing, or removing a connection is a directory change.
 
 ### Connection Counts
 
-Each community and initiative in the result list shows a people icon with the
+Each community in the result list shows a people icon with the
 number of people connected to it, for every visitor. An umbrella row shows the
 total of its listed local spaces. Nothing is shown when nobody is connected.
 The number is the same total as the profile's "People connected here" panel:

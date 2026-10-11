@@ -27,8 +27,8 @@ export function OrganizationTypeFilterChip({
     organizationType === "all"
       ? t("All types")
       : organizationType === "space"
-        ? t("Space")
-        : t("Initiative");
+        ? t("Has a space")
+        : t("No fixed space");
 
   return (
     <div className={styles.filterChipWrap}>
@@ -63,8 +63,8 @@ export function OrganizationTypeFilterChip({
                   {value === "all"
                     ? t("All types")
                     : value === "space"
-                      ? t("Space")
-                      : t("Initiative")}
+                      ? t("Has a space")
+                      : t("No fixed space")}
                 </button>
               ))}
             </div>

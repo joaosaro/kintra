@@ -28,14 +28,14 @@ export function SubmissionsList({ submissions }: { submissions: SubmissionRecord
             <h1>{t("My submissions")}</h1>
           </div>
           <ButtonLink variant="primary" to={localizedPath("/submissions/new")}>
-            {t("Add a community or initiative")}
+            {t("Add a community")}
           </ButtonLink>
         </header>
 
         {submissions.length === 0 ? (
           <div className={styles.empty}>
             <h2>{t("No submissions yet")}</h2>
-            <p>{t("Share a community or initiative that should be considered for Kintrae.")}</p>
+            <p>{t("Share a community that should be considered for Kintrae.")}</p>
           </div>
         ) : (
           <div className={styles.list}>

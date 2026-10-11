@@ -28,8 +28,8 @@ export function ResultsPanel({
   const locationLabel = getLocationLabel(locationFilter, t);
   const spacesHeading =
     locationFilter.type === "neighborhood"
-      ? t("Find local communities and spaces near {{location}}", { location: locationLabel })
-      : t("Find local communities and spaces in {{location}}", { location: locationLabel });
+      ? t("Find local communities near {{location}}", { location: locationLabel })
+      : t("Find local communities in {{location}}", { location: locationLabel });
   const trustLine =
     locationFilter.type === "neighborhood"
       ? t("Reviewed public records near {{location}}", { location: locationLabel })

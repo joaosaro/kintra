@@ -254,7 +254,7 @@ test.describe("public localized pages", () => {
       await skipDiscoveryOnboarding(page);
       await page.goto("/en");
 
-      await expect(page).toHaveTitle(/Kintrae - Local communities and initiatives/);
+      await expect(page).toHaveTitle(/Kintrae - Local communities/);
       await expect(page.getByRole("link", { name: "Kintrae home" })).toBeVisible();
       await expect(page.getByRole("search", { name: "Discover organizations" })).toBeVisible();
       await expect(page.getByRole("complementary", { name: "Organization results" })).toBeVisible();

@@ -36,7 +36,7 @@ export function DiscoveryOnboarding({ onDismiss }: DiscoveryOnboardingProps) {
       eyebrow: t("Take part"),
       title: t("Join, explore, and help the map grow"),
       body: t(
-        "Join communities, explore new ideas, or help add existing spaces and initiatives so others can find them too.",
+        "Join communities, explore new ideas, or help add existing ones so others can find them too.",
       ),
     },
   ];

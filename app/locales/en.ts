@@ -41,8 +41,8 @@ const en = {
     "A public map for Lisbon metropolitan community life",
   "Find communities, understand them, and help keep the map useful.":
     "Find communities, understand them, and help keep the map useful.",
-  "Kintrae gathers reviewed public records for associations, collectives, cooperatives, initiatives, and community spaces so people can discover where to participate.":
-    "Kintrae gathers reviewed public records for associations, collectives, cooperatives, initiatives, and community spaces across the Lisbon Metropolitan Area so people can discover where to participate.",
+  "Kintrae gathers reviewed public records for associations, collectives, cooperatives, and other local communities so people can discover where to participate.":
+    "Kintrae gathers reviewed public records for associations, collectives, cooperatives, and other local communities across the Lisbon Metropolitan Area so people can discover where to participate.",
   "Open the Lisbon map": "Open the Lisbon map",
   "Open the metropolitan map": "Open the metropolitan map",
   "About intro step 1 title": "Explore by place",
@@ -50,7 +50,7 @@ const en = {
     "Start with the map to see what is near a municipality, neighborhood, route, or part of the Lisbon Metropolitan Area you care about.",
   "About intro step 2 title": "Narrow the directory",
   "About intro step 2 body":
-    "Use search and filters to find spaces, associations, cooperatives, collectives, and initiatives by topic or type.",
+    "Use search and filters to find associations, cooperatives, collectives, and other communities by topic or type.",
   "About intro step 3 title": "Act on what you find",
   "About intro step 3 body":
     "Open profiles to understand how to participate, save useful records, or submit missing and corrected information for review.",
@@ -121,7 +121,6 @@ const en = {
     "We want a simple, open, and careful tool that helps more people find their place in the collective life of the city.",
   "About the community": "About the community",
   Activities: "Activities",
-  "Add a community or initiative": "Add a community or initiative",
   "Add a contact email.": "Add a contact email.",
   "Add a description.": "Add a description.",
   "Add a description in Portuguese or English.": "Add a description in Portuguese or English.",
@@ -267,10 +266,8 @@ const en = {
   "Explore Lisbon's social fabric.": "Explore Lisbon's social fabric.",
   "Explore associations, cooperatives, collectives, and community spaces in Lisbon.":
     "Explore associations, cooperatives, collectives, and community spaces in Lisbon.",
-  "Local communities and initiatives in {{location}}.":
-    "Local communities and initiatives in {{location}}.",
-  "Local communities and initiatives near {{location}}.":
-    "Local communities and initiatives near {{location}}.",
+  "Local communities in {{location}}.": "Local communities in {{location}}.",
+  "Local communities near {{location}}.": "Local communities near {{location}}.",
   "Featured activities": "Featured activities",
   "Regular activities or upcoming events, with days and times when you have them.":
     "Regular activities or upcoming events, with days and times when you have them.",
@@ -319,18 +316,18 @@ const en = {
   "Something missing or incorrect?": "Something missing or incorrect?",
   "Add or correct a community": "Add or correct a community",
   "Coverage map": "Coverage map",
-  "See where this initiative is active": "See where this initiative is active",
+  "See where this community is active": "See where this community is active",
   Scope: "Scope",
   "Neighborhood-based": "Neighborhood-based",
   "City-wide": "City-wide",
   "Preview area": "Preview area",
-  "This initiative is discovered by coverage and participation path rather than a single street address.":
-    "This initiative is discovered by coverage and participation path rather than a single street address.",
+  "This community has no fixed space: find it by its area and ways to participate rather than a street address.":
+    "This community has no fixed space: find it by its area and ways to participate rather than a street address.",
   Informal: "Informal",
-  Initiative: "Initiative",
+  "No fixed space": "No fixed space",
   Interested: "Interested",
   "Umbrella organization": "Umbrella organization",
-  "Kintrae - Local communities and initiatives": "Kintrae - Local communities and initiatives",
+  "Kintrae - Local communities": "Kintrae - Local communities",
   "Kintrae home": "Kintrae home",
   "Kintrae managed": "Kintrae managed",
   "Know this place?": "Know this place?",
@@ -345,7 +342,7 @@ const en = {
   "Latitude must be between -90 and 90.": "Latitude must be between -90 and 90.",
   Lisbon: "Lisbon",
   "Loading map...": "Loading map...",
-  "Local communities and initiatives.": "Local communities and initiatives.",
+  "Local communities.": "Local communities.",
   "Local organization on Kintrae.": "Local organization on Kintrae.",
   "Local spaces": "Local spaces",
   "Location privacy": "Location privacy",
@@ -449,7 +446,7 @@ const en = {
   "Search or add a category...": "Search or add a category...",
   "Search organizations": "Search organizations",
   "Search by name, neighborhood, or topic": "Search by name, neighborhood, or topic",
-  "Search places, initiatives...": "Search places, initiatives...",
+  "Search communities...": "Search communities...",
   "Select {{name}}": "Select {{name}}",
   "Show {{name}} on map": "Show {{name}} on map",
   "Show on map": "Show on map",
@@ -459,8 +456,8 @@ const en = {
   "Saving...": "Saving...",
   "Link copied": "Link copied",
   "Could not copy link": "Could not copy link",
-  "Share a community or initiative that should be considered for Kintrae.":
-    "Share a community or initiative that should be considered for Kintrae.",
+  "Share a community that should be considered for Kintrae.":
+    "Share a community that should be considered for Kintrae.",
   "Share what you know. Every submission is reviewed before it can affect Kintrae's public listings.":
     "Share what you know. Every submission is reviewed before it can affect Kintrae's public listings.",
   "Sign in": "Sign in",
@@ -478,8 +475,8 @@ const en = {
   "Sort: Relevance": "Sort: Relevance",
   Source: "Source",
   "Source URL": "Source URL",
-  "Submit a community or initiative": "Submit a community or initiative",
-  "Submit a community or initiative - Kintrae": "Submit a community or initiative - Kintrae",
+  "Submit a community": "Submit a community",
+  "Submit a community - Kintrae": "Submit a community - Kintrae",
   "Submit for review": "Submit for review",
   "Thanks. Your contribution is now under review.":
     "Thanks. Your contribution is now under review.",
@@ -487,35 +484,33 @@ const en = {
     "You control whether each connection is visible on the organization page.",
   "This is self-declared. It does not verify membership or give management access.":
     "This is self-declared. It does not verify membership or give management access.",
-  "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.":
-    "Space: centered on a permanent venue, such as a cultural association or cooperative bookstore. Initiative: not defined by one venue, such as a mutual-aid network or regular board game community.",
-  "Find local communities and spaces in Lisbon": "Find local communities and spaces in Lisbon",
-  "Find local communities and spaces in {{location}}":
-    "Find local communities and spaces in {{location}}",
-  "Find local communities and spaces near {{location}}":
-    "Find local communities and spaces near {{location}}",
-  "Find initiatives by topic, area, and ways to participate":
-    "Find initiatives by topic, area, and ways to participate",
-  "Reviewed public records for associations, initiatives, and local spaces.":
-    "Reviewed public records for associations, initiatives, and local spaces.",
+  "Has a space: centered on a permanent venue, such as a cultural association or cooperative bookstore. No fixed space: not tied to one venue, such as a mutual-aid network or regular board game group.":
+    "Has a space: centered on a permanent venue, such as a cultural association or cooperative bookstore. No fixed space: not tied to one venue, such as a mutual-aid network or regular board game group.",
+  "Find local communities in Lisbon": "Find local communities in Lisbon",
+  "Find local communities in {{location}}": "Find local communities in {{location}}",
+  "Find local communities near {{location}}": "Find local communities near {{location}}",
+  "Find communities by topic, area, and ways to participate":
+    "Find communities by topic, area, and ways to participate",
+  "Reviewed public records for local associations and communities.":
+    "Reviewed public records for local associations and communities.",
   "Map-first community discovery": "Map-first community discovery",
-  "Use the map, search, and filters to find associations, initiatives, and spaces near you.":
-    "Use the map, search, and filters to find associations, initiatives, and spaces near you.",
+  "Use the map, search, and filters to find associations and communities near you.":
+    "Use the map, search, and filters to find associations and communities near you.",
   "Kintrae uses reviewed public records so you can check where each community is and how to participate.":
     "Kintrae uses reviewed public records so you can check where each community is and how to participate.",
   "Ideas are public proposals from members, organized by place, need, and participation.":
     "Ideas are public proposals from members, organized by place, need, and participation.",
   "Ways to use Kintrae": "Ways to use Kintrae",
-  "Discover communities and spaces near you": "Discover communities and spaces near you",
+  "Discover communities near you": "Discover communities near you",
   "Add or correct a missing community": "Add or correct a missing community",
   "Start or join a community idea": "Start or join a community idea",
-  "Initiatives may work across places, meet in changing venues, or serve a wider area.":
-    "Initiatives may work across places, meet in changing venues, or serve a wider area.",
+  "Communities without a fixed space may work across places, meet in changing venues, or serve a wider area.":
+    "Communities without a fixed space may work across places, meet in changing venues, or serve a wider area.",
   "Add a public record or correction. No account required.":
     "Add a public record or correction. No account required.",
   "Have an idea for something new?": "Have an idea for something new?",
-  "Propose a space or initiative and invite people to join.":
-    "Propose a space or initiative and invite people to join.",
+  "Propose a community and invite people to join.":
+    "Propose a community and invite people to join.",
   "Explore ideas": "Explore ideas",
   "How it works": "How it works",
   "Kintrae neighborhood guide": "Kintrae neighborhood guide",
@@ -530,8 +525,8 @@ const en = {
     "Search a topic, choose a place, or add filters. Kintrae keeps the map focused on communities that fit the moment.",
   "Take part": "Take part",
   "Join, explore, and help the map grow": "Join, explore, and help the map grow",
-  "Join communities, explore new ideas, or help add existing spaces and initiatives so others can find them too.":
-    "Join communities, explore new ideas, or help add existing spaces and initiatives so others can find them too.",
+  "Join communities, explore new ideas, or help add existing ones so others can find them too.":
+    "Join communities, explore new ideas, or help add existing ones so others can find them too.",
   "{{current}} of {{total}}": "{{current}} of {{total}}",
   "Close introduction": "Close introduction",
   "Skip introduction": "Skip introduction",
@@ -539,25 +534,23 @@ const en = {
   Next: "Next",
   "Explore the map": "Explore the map",
   "Discovery mode": "Discovery mode",
-  Spaces: "Spaces",
-  Initiatives: "Initiatives",
   "Search by topic, community, activity, or area": "Search by topic, community, activity, or area",
   "Reviewed public records in Lisbon": "Reviewed public records in Lisbon",
   "Reviewed public records in {{location}}": "Reviewed public records in {{location}}",
   "Reviewed public records near {{location}}": "Reviewed public records near {{location}}",
-  "Reviewed initiatives with public participation paths":
-    "Reviewed initiatives with public participation paths",
+  "Reviewed communities with public participation paths":
+    "Reviewed communities with public participation paths",
   "Use map, search, or filters": "Use map, search, or filters",
   "Use topics, area, or filters": "Use topics, area, or filters",
-  "No initiatives found for this topic or area yet.":
-    "No initiatives found for this topic or area yet.",
+  "No communities without a fixed space found for this topic or area yet.":
+    "No communities without a fixed space found for this topic or area yet.",
   "{{area}} and wider Lisbon": "{{area}} and wider Lisbon",
   "{{area}} and wider {{city}}": "{{area}} and wider {{city}}",
   "Preview {{name}}": "Preview {{name}}",
   "How to participate": "How to participate",
-  "Initiative discovery": "Initiative discovery",
-  "Initiatives are discovered by purpose, area, and ways to participate.":
-    "Initiatives are discovered by purpose, area, and ways to participate.",
+  "Communities without a fixed space": "Communities without a fixed space",
+  "Communities without a fixed space are discovered by purpose, area, and ways to participate.":
+    "Communities without a fixed space are discovered by purpose, area, and ways to participate.",
   "Find the right way in": "Find the right way in",
   Topics: "Topics",
   "Area of activity": "Area of activity",
@@ -565,16 +558,17 @@ const en = {
   "Lisbon-wide": "Lisbon-wide",
   "{{city}}-wide": "{{city}}-wide",
   "Area-wide": "Area-wide",
-  "Selected initiative": "Selected initiative",
+  "Selected community": "Selected community",
   Area: "Area",
   "Good first step": "Good first step",
   "Read how to join, contact the organizers, or follow their next activity.":
     "Read how to join, contact the organizers, or follow their next activity.",
-  "No initiatives found here yet.": "No initiatives found here yet.",
-  "Try a different topic or area, or add a missing initiative.":
-    "Try a different topic or area, or add a missing initiative.",
-  "This initiative is not primarily discovered as a place to visit. Use its area, topic, and participation details to decide whether it is relevant.":
-    "This initiative is not primarily discovered as a place to visit. Use its area, topic, and participation details to decide whether it is relevant.",
+  "No communities without a fixed space found here yet.":
+    "No communities without a fixed space found here yet.",
+  "Try a different topic or area, or add a missing community.":
+    "Try a different topic or area, or add a missing community.",
+  "This community has no fixed space to visit. Use its area, topic, and participation details to decide whether it is relevant.":
+    "This community has no fixed space to visit. Use its area, topic, and participation details to decide whether it is relevant.",
   "Participation path": "Participation path",
   "Part of {{name}}": "Part of {{name}}",
   "Check the joining information and contact the organizers.":
@@ -711,7 +705,7 @@ const en = {
   "Regular organization": "Regular organization",
   "Registered association": "Registered association",
   "Select legal form": "Select legal form",
-  Space: "Space",
+  "Has a space": "Has a space",
   Sports: "Sports",
   Visibility: "Visibility",
   Volunteering: "Volunteering",
@@ -770,26 +764,25 @@ const en = {
     "Report bugs in #report-bugs or share ideas in #feedback on the Kintrae Slack workspace.",
   "Open the Kintrae Slack": "Open the Kintrae Slack",
   "FAQ: A space is primarily a place people can go to.":
-    "A space is primarily a place people can go to: a headquarters, center, workshop, cooperative shop, cultural venue, community kitchen, or another physical point of gathering. Even if it has members or programming, the defining feature is that there is a recognizable place that is accessible to people beyond the core organizers in some way.",
+    "A community with its own space is centered on a place people can go to: a headquarters, center, workshop, cooperative shop, cultural venue, community kitchen, or another physical point of gathering. Even if it has members or programming, the defining feature is that there is a recognizable place that is accessible to people beyond the core organizers in some way.",
   "FAQ: A space or initiative must be open outward.":
-    "On Kintrae, a space or initiative must be open outward. That means it is not enough for a community to exist only as a closed, private, or purely internal circle. There needs to be some clear way for people from outside the founding community to participate, access, register, visit, collaborate, support, or otherwise get involved.",
+    "On Kintrae, a community must be open outward. That means it is not enough for it to exist only as a closed, private, or purely internal circle. There needs to be some clear way for people from outside the founding group to participate, access, register, visit, collaborate, support, or otherwise get involved.",
   "FAQ: An initiative is primarily an organization, practice, program, network, or project that is open beyond its organizing core.":
-    "An initiative is primarily an organization, practice, program, network, or project that is open to participation beyond its organizing core. It may not have its own venue and can still belong on Kintrae, as long as people from outside can discover it and understand how to participate, support it, join, or show up.",
+    "A community without a fixed space is an organization, practice, program, network, or project that is open to participation beyond its organizing core. It does not need its own venue to belong on Kintrae, as long as people from outside can discover it and understand how to participate, support it, join, or show up.",
   "FAQ: Examples of communities that are excluded from Kintrae.":
-    "Examples of exclusions: political parties, electoral campaign structures, candidate platforms, churches, and communities that exist only for a closed internal membership without any real path for outside people to participate. By contrast, initiatives can still be eligible when they have civic or political causes without being party-political, such as community bike rides, mobility advocacy, scout movements, neighborhood mutual-aid, or public-interest campaigns.",
+    "Examples of exclusions: political parties, electoral campaign structures, candidate platforms, churches, and communities that exist only for a closed internal membership without any real path for outside people to participate. By contrast, communities can still be eligible when they have civic or political causes without being party-political, such as community bike rides, mobility advocacy, scout movements, neighborhood mutual-aid, or public-interest campaigns.",
   "FAQ: Examples of initiatives that fit Kintrae.":
     "Examples: a board games community open to newcomers, a mutual-aid network, an open walking community, a community campaign, a food distribution program, a support community that accepts new registrations, or a collective that organizes public gatherings in different venues.",
   "FAQ: Examples of spaces that fit Kintrae.":
     "Examples: a social center with a public bar and calendar, a cooperative bookstore, a community kitchen, an open studio with workshops, an association headquarters with regular public-facing hours, or a cultural venue with public programming.",
   "FAQ: What is excluded from Kintrae?": "What is excluded from Kintrae?",
   "FAQ: What are some examples of initiatives that fit Kintrae?":
-    "What are some examples of initiatives that fit Kintrae?",
+    "What are some examples of communities without a fixed space that fit Kintrae?",
   "FAQ: What are some examples of spaces that fit Kintrae?":
-    "What are some examples of spaces that fit Kintrae?",
-  "FAQ: What counts as a space or initiative on Kintrae?":
-    "What counts as a space or initiative on Kintrae?",
-  "FAQ: What is a space?": "What is a space?",
-  "FAQ: What is an initiative?": "What is an initiative?",
+    "What are some examples of communities with their own space that fit Kintrae?",
+  "FAQ: What counts as a space or initiative on Kintrae?": "What counts as a community on Kintrae?",
+  "FAQ: What is a space?": "What is a community with its own space?",
+  "FAQ: What is an initiative?": "What is a community without a fixed space?",
   "Frequently Asked Questions": "Frequently Asked Questions",
   "How Kintrae decides what belongs on the map.": "How Kintrae decides what belongs on the map.",
   Manifesto: "Manifesto",
@@ -817,8 +810,8 @@ const en = {
   "Open a local profile for address, contact, joining details, and ownership.":
     "Open a local profile for address, contact, joining details, and ownership.",
   "Questions and criteria": "Questions and criteria",
-  "Read the FAQ for how Kintrae distinguishes spaces from initiatives and what kinds of communities fit the platform.":
-    "Read the FAQ for how Kintrae distinguishes spaces from initiatives and what kinds of communities fit the platform.",
+  "Read the FAQ for how Kintrae distinguishes communities with and without a fixed space and what kinds of communities fit the platform.":
+    "Read the FAQ for how Kintrae distinguishes communities with and without a fixed space and what kinds of communities fit the platform.",
   "Explain the reasoning for this classification. Include public evidence, dates, and links where available. If the alignment is inferred, make clear it is not an official position.":
     "Explain the reasoning for this classification. Include public evidence, dates, and links where available. If the alignment is inferred, make clear it is not an official position.",
   "Explain the reasoning for this religious affiliation classification. Include public evidence, dates, and links where available. If the affiliation is inferred, make clear it is not an official position.":
@@ -847,8 +840,7 @@ const en = {
     "Your draft was saved, but it could not be submitted. Review it and try again.",
   "Your local network": "Your local network",
   "Your relationship": "Your relationship",
-  "Your relationship to this community or initiative":
-    "Your relationship to this community or initiative",
+  "Your relationship to this community": "Your relationship to this community",
   "Your submission has been updated.": "Your submission has been updated.",
   "Your submission is now under review.": "Your submission is now under review.",
   "This manifesto is a working draft, co-written with AI assistance as part of the MVP.":
@@ -968,10 +960,10 @@ const en = {
   "Community Ideas": "Community Ideas",
   Communities: "Communities",
   Ideas: "Ideas",
-  "Groups and spaces that already exist": "Groups and spaces that already exist",
+  "Communities that already exist": "Communities that already exist",
   "Proposals looking for people": "Proposals looking for people",
   Results: "Results",
-  "Active initiatives near you": "Active initiatives near you",
+  "Active communities near you": "Active communities near you",
   "Search by name, interest, activity, or place": "Search by name, interest, activity, or place",
   "Popular nearby": "By location",
   "Recently active": "Recently updated",
@@ -981,7 +973,6 @@ const en = {
   "{{count}} communities": "{{count}} communities",
   "Reviewed participation paths": "Reviewed participation paths",
   "Add community": "Add community",
-  "Community space": "Community space",
   "Umbrella community": "Umbrella community",
   "Reviewed profile": "",
   "See area": "See area",
@@ -1019,8 +1010,8 @@ const en = {
   "Selected idea": "Selected idea",
   "Lisbon Metropolitan Area": "Lisbon Metropolitan Area",
   "Explore Kintrae": "Explore Kintrae",
-  "Reviewed public records show how each initiative works and how to participate.":
-    "Reviewed public records show how each initiative works and how to participate.",
+  "Reviewed public records show how each community works and how to participate.":
+    "Reviewed public records show how each community works and how to participate.",
   "Community Ideas - Kintrae": "Community Ideas - Kintrae",
   "Start or join community ideas in the Lisbon Metropolitan Area.":
     "Start or join community ideas in the Lisbon Metropolitan Area.",
@@ -1051,8 +1042,8 @@ const en = {
     "Use one or two sentences people can scan quickly.",
   "Full description": "Full description",
   "Idea type": "Idea type",
-  "Space ideas need a recognizable place. Initiative ideas are organized around a purpose, area, or participation path.":
-    "Space ideas need a recognizable place. Initiative ideas are organized around a purpose, area, or participation path.",
+  "Ideas with a space need a recognizable place. Ideas without a fixed space are organized around a purpose, area, or participation path.":
+    "Ideas with a space need a recognizable place. Ideas without a fixed space are organized around a purpose, area, or participation path.",
   "Organizer visibility": "Organizer visibility",
   Public: "Public",
   "Members only": "Members only",
@@ -1159,7 +1150,7 @@ const en = {
   Automation: "Automation",
   Used: "Used",
   "Not used": "Not used",
-  "Communities and initiatives near you": "Communities and initiatives near you",
+  "Communities near you": "Communities near you",
   "Map zoom": "Map zoom",
   "Zoom in": "Zoom in",
   "Zoom out": "Zoom out",

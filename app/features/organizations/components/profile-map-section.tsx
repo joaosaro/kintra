@@ -82,7 +82,7 @@ export function ProfileMapSection({
             <h3>{t("Area of activity")}</h3>
             <p>
               {t(
-                "This initiative is discovered by coverage and participation path rather than a single street address.",
+                "This community has no fixed space: find it by its area and ways to participate rather than a street address.",
               )}
             </p>
           </div>

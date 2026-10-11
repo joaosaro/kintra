@@ -20,7 +20,7 @@ export function WhatIsItTab() {
         </h2>
         <p className={styles.visualText}>
           {t(
-            "Kintrae gathers reviewed public records for associations, collectives, cooperatives, initiatives, and community spaces so people can discover where to participate.",
+            "Kintrae gathers reviewed public records for associations, collectives, cooperatives, and other local communities so people can discover where to participate.",
           )}
         </p>
         <ButtonLink

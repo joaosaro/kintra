@@ -70,9 +70,9 @@ export function OrganizationCard({
   const areaLabel = getOrganizationAreaLabel({ isInitiative, organization, t });
   const typeLabel =
     organization.organizationType === "space"
-      ? t("Community space")
+      ? t("Has a space")
       : organization.organizationType === "initiative"
-        ? t("Initiative")
+        ? t("No fixed space")
         : t("Umbrella community");
   const categoryLabel = organization.categories[0] ?? "";
   const cardRef = useRef<HTMLElement>(null);

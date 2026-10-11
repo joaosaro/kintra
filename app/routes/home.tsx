@@ -139,7 +139,7 @@ export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
 
   return [
-    { title: translate(locale, "Kintrae - Local communities and initiatives") },
+    { title: translate(locale, "Kintrae - Local communities") },
     {
       name: "description",
       content: translate(
