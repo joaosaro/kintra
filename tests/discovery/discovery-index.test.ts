@@ -59,12 +59,15 @@ test("maps a member row to a compact index entry", () => {
   });
 });
 
-test("has no location when the public view hides coordinates", () => {
+test("places an exact entry without coordinates at its area, if Kintrae knows it", () => {
+  const unpinned = mapDiscoveryIndexEntry({ ...memberRow, latitude: null, longitude: null });
+
+  assert.equal(unpinned.locationArea?.key, "Lisbon");
+  assert.notDeepEqual(unpinned.location, { latitude: 38.73, longitude: -9.16 });
   assert.equal(
-    mapDiscoveryIndexEntry({ ...memberRow, latitude: null, longitude: null }).location,
+    mapDiscoveryIndexEntry({ ...memberRow, city: "Porto", longitude: null }).location,
     null,
   );
-  assert.equal(mapDiscoveryIndexEntry({ ...memberRow, longitude: null }).location, null);
 });
 
 test("places a city-level entry at the city area's center", () => {

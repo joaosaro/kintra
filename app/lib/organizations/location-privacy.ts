@@ -61,7 +61,8 @@ const hidden: PublicLocationProjection = {
 /**
  * What the public may see of an entry's location. Exact entries keep their
  * coordinates. Neighborhood and city entries never expose them: they sit at
- * the center of their area, and maps draw the area instead of a pin.
+ * the center of their area, and maps draw the area instead of a pin. An exact
+ * entry with no pin yet is shown by its neighborhood, or else its city.
  */
 export function projectPublicLocation({
   address,
@@ -75,15 +76,13 @@ export function projectPublicLocation({
 }: PublicLocationInput): PublicLocationProjection {
   const normalized = normalizeLocationVisibility(visibility);
 
-  if (normalized === "exact") {
-    return latitude != null && longitude != null
-      ? {
-          address: address ?? "",
-          location: { latitude, longitude },
-          locationArea: null,
-          postalCode: postalCode ?? "",
-        }
-      : hidden;
+  if (normalized === "exact" && latitude != null && longitude != null) {
+    return {
+      address: address ?? "",
+      location: { latitude, longitude },
+      locationArea: null,
+      postalCode: postalCode ?? "",
+    };
   }
 
   if (!normalized) {
@@ -93,8 +92,9 @@ export function projectPublicLocation({
   // The stored key is "City" or "City|Neighborhood" for the entry's real area.
   const [storedCity, storedNeighborhood] = area ? area.split("|") : [];
   const areaCity = storedCity && areas[storedCity] ? storedCity : (city ?? "");
+  // Exact entries without a pin show the most precise area known instead.
   const neighborhoodArea =
-    normalized === "neighborhood"
+    normalized !== "city"
       ? storedNeighborhood
         ? getLocationArea(storedCity, storedNeighborhood)
         : neighborhood && city
@@ -107,14 +107,16 @@ export function projectPublicLocation({
     return hidden;
   }
 
+  const isExact = normalized === "exact";
+
   return {
-    address: "",
+    address: isExact ? (address ?? "") : "",
     location: { latitude: shownArea.center[1], longitude: shownArea.center[0] },
     locationArea: {
       key: shownArea.key,
       level: neighborhoodArea ? "neighborhood" : "city",
       radiusMeters: shownArea.radiusMeters,
     },
-    postalCode: "",
+    postalCode: isExact ? (postalCode ?? "") : "",
   };
 }
