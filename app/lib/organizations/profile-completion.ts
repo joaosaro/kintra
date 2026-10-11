@@ -41,8 +41,8 @@ export type ProfileCompletion = {
 };
 
 const itemDefinitions: Array<{ id: ProfileCompletionItemId; key: boolean; weight: number }> = [
-  { id: "howToJoin", key: true, weight: 30 },
-  { id: "description", key: true, weight: 25 },
+  { id: "howToJoin", key: true, weight: 25 },
+  { id: "description", key: true, weight: 20 },
   { id: "entranceCriteria", key: true, weight: 15 },
   { id: "logo", key: false, weight: 10 },
   { id: "contact", key: false, weight: 10 },

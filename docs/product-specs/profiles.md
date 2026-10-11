@@ -72,8 +72,8 @@ join, description, and entrance criteria are the key items and weigh the most.
 
 | Item                             | Weight |
 | -------------------------------- | ------ |
-| How to join (key)                | 30     |
-| Description (key)                | 25     |
+| How to join (key)                | 25     |
+| Description (key)                | 20     |
 | Entrance criteria (key)          | 15     |
 | Logo                             | 10     |
 | Contact email or website         | 10     |
