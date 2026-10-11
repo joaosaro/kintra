@@ -1179,7 +1179,7 @@ const pt = {
   Automation: "Automação",
   Used: "Utilizada",
   "Not used": "Não utilizada",
-  "Communities and initiatives near you": "Comunidades e iniciativas perto de si",
+  "Communities near you": "Comunidades perto de si",
   "Map zoom": "Zoom do mapa",
   "Zoom in": "Aproximar",
   "Zoom out": "Afastar",

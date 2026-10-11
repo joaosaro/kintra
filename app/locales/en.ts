@@ -1159,7 +1159,7 @@ const en = {
   Automation: "Automation",
   Used: "Used",
   "Not used": "Not used",
-  "Communities and initiatives near you": "Communities and initiatives near you",
+  "Communities near you": "Communities near you",
   "Map zoom": "Map zoom",
   "Zoom in": "Zoom in",
   "Zoom out": "Zoom out",

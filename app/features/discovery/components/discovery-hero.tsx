@@ -37,7 +37,7 @@ export function DiscoveryHero({
   return (
     <section className={styles.hero}>
       <div className={styles.titleRow}>
-        <h1 className={styles.title}>{t("Communities and initiatives near you")}</h1>
+        <h1 className={styles.title}>{t("Communities near you")}</h1>
         {onOpenGuide ? (
           <IconButton
             aria-label={t("How it works")}
