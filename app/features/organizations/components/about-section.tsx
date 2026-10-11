@@ -8,6 +8,7 @@ import {
   religiousAffiliationStatusLabels,
 } from "./organization-profile-data";
 import * as styles from "./organization-profile.css";
+import { ProfileDisclosure } from "./profile-disclosure";
 
 import type { AboutSectionProps } from "./organization-profile.types";
 
@@ -61,33 +62,21 @@ export function AboutSection({ areaLabel, isInitiative, organization }: AboutSec
           </Info>
         </div>
       </div>
-      {organization.publicPositionStatus ? (
-        <div className={styles.publicPosition}>
-          <div className={styles.sectionHeader}>
-            <h3 className={styles.subheading}>{t("Political alignment disclosure")}</h3>
-          </div>
+      {organization.publicPositionStatus || organization.religiousAffiliationStatus ? (
+        <div className={styles.disclosures}>
           {organization.publicPositionStatus ? (
-            <p className={styles.body}>
-              {t(publicPositionStatusLabels[organization.publicPositionStatus])}
-            </p>
+            <ProfileDisclosure
+              explanation={organization.publicPositionText}
+              status={t(publicPositionStatusLabels[organization.publicPositionStatus])}
+              title={t("Political alignment disclosure")}
+            />
           ) : null}
-          {organization.publicPositionText ? (
-            <p className={styles.body}>{organization.publicPositionText}</p>
-          ) : null}
-        </div>
-      ) : null}
-      {organization.religiousAffiliationStatus ? (
-        <div className={styles.publicPosition}>
-          <div className={styles.sectionHeader}>
-            <h3 className={styles.subheading}>{t("Religious affiliation disclosure")}</h3>
-          </div>
           {organization.religiousAffiliationStatus ? (
-            <p className={styles.body}>
-              {t(religiousAffiliationStatusLabels[organization.religiousAffiliationStatus])}
-            </p>
-          ) : null}
-          {organization.religiousAffiliationText ? (
-            <p className={styles.body}>{organization.religiousAffiliationText}</p>
+            <ProfileDisclosure
+              explanation={organization.religiousAffiliationText}
+              status={t(religiousAffiliationStatusLabels[organization.religiousAffiliationStatus])}
+              title={t("Religious affiliation disclosure")}
+            />
           ) : null}
         </div>
       ) : null}

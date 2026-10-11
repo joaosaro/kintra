@@ -357,6 +357,7 @@ const en = {
     "The previous upload failed. Choose the logo again before submitting.",
   "Keep the current logo": "Keep the current logo",
   "Continue without a logo": "Continue without a logo",
+  "Read explanation": "Read explanation",
   "Political alignment disclosure": "Political alignment disclosure",
   "Public position": "Public position",
   "Public position unknown": "Public position unknown",
