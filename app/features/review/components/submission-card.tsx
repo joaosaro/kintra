@@ -1,6 +1,7 @@
 import { Form } from "react-router";
 
 import { Button, ButtonLink } from "~/components/ui/button";
+import { locationVisibilityLabels } from "~/features/organizations/components/location-visibility-labels";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { categories } from "~/lib/organizations/fixtures";
 
@@ -81,7 +82,12 @@ export function SubmissionCard({
         {field("Website", submission.websiteUrl)}
         {field("Contact email", submission.contactEmail)}
         {field("Address", submission.address)}
-        {field("Location privacy", submission.locationVisibility?.replaceAll("_", " "))}
+        {field(
+          "Location privacy",
+          submission.locationVisibility
+            ? locationVisibilityLabels[submission.locationVisibility]
+            : null,
+        )}
         {field(
           "Coordinates",
           submission.latitude !== null ? `${submission.latitude}, ${submission.longitude}` : null,

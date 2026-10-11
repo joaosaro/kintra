@@ -1178,6 +1178,11 @@ export const mapAddress = style({
   color: "#30363d",
 });
 
+export const mapAddressNote = style({
+  color: vars.color.muted,
+  fontSize: 13,
+});
+
 globalStyle(`${mapAddress} svg`, {
   width: 18,
   height: 18,

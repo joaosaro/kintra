@@ -61,6 +61,7 @@ type AffiliatedOrganizationRow = {
   city: string;
   description: string;
   location_visibility: string | null;
+  location_area: string | null;
   latitude: number | null;
   longitude: number | null;
   public_position_status: OrganizationSummary["publicPositionStatus"];
@@ -146,15 +147,12 @@ function mapAffiliatedOrganizationRow(
   affiliation: AffiliationRow,
 ): MemberAffiliatedOrganization {
   const projection = projectPublicLocation({
+    area: row.location_area,
+    city: row.city,
     latitude: row.latitude,
     longitude: row.longitude,
-    seed: row.slug,
-    visibility:
-      row.location_visibility === "exact" ||
-      row.location_visibility === "approximate" ||
-      row.location_visibility === "neighborhood_only"
-        ? row.location_visibility
-        : null,
+    neighborhood: row.neighborhood,
+    visibility: row.location_visibility,
   });
 
   return {
@@ -173,6 +171,7 @@ function mapAffiliatedOrganizationRow(
     city: row.city ?? "",
     description: row.description,
     location: projection.location,
+    locationArea: projection.locationArea,
     isUmbrella: false,
     umbrella: null,
     publicPositionStatus: row.public_position_status ?? null,
@@ -342,7 +341,7 @@ export async function listMemberAffiliations(
         id, slug, name, acronym, organization_legal_form, entry_type,
         primary_category, categories, neighborhood, city,
         description, public_position_status, religious_affiliation_status,
-        location_visibility, latitude, longitude, status
+        location_visibility, location_area, latitude, longitude, status
       `,
     )
     .in("id", ids)

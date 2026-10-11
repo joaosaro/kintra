@@ -1,3 +1,4 @@
+import type { LocationVisibility } from "~/lib/organizations/location-privacy";
 import type {
   CategoryKey,
   OrganizationLegalForm,
@@ -10,9 +11,10 @@ export const submissionStatuses = ["pending_review", "approved", "rejected", "ar
 
 export type SubmissionStatus = (typeof submissionStatuses)[number];
 
-export const locationVisibilities = ["exact", "approximate", "neighborhood_only"] as const;
-
-export type LocationVisibility = (typeof locationVisibilities)[number];
+export {
+  locationVisibilities,
+  type LocationVisibility,
+} from "~/lib/organizations/location-privacy";
 
 export type SubmissionFormValues = {
   /** Absent when the form has no activities field, so saving leaves them unchanged. */

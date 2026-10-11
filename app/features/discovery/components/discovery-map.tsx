@@ -6,6 +6,7 @@ import { Icon } from "~/components/icons";
 import * as styles from "./discovery-map.css";
 import { OrganizationMapPopup } from "./organization-map-popup";
 import { OrganizationPreview } from "./organization-preview";
+import { useLocationAreaBoundary } from "../hooks/use-location-area-boundary";
 import { useMapLibreMap } from "../hooks/use-maplibre-map";
 
 import type { BoundaryFeatureCollection } from "../hooks/use-initiative-boundary";
@@ -42,8 +43,9 @@ export function DiscoveryMap({
   autoFitBounds?: boolean;
 }) {
   const { t } = useTranslation();
+  const selectedAreaBoundary = useLocationAreaBoundary(selectedOrganization);
   const { error, map, mapElementRef, isReady } = useMapLibreMap({
-    initiativeBoundary,
+    initiativeBoundary: initiativeBoundary ?? selectedAreaBoundary,
     initiativeReferencePoints,
     organizations,
     focus,

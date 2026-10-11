@@ -36,3 +36,29 @@ test("still requires coordinates for an exact location", () => {
 
   assert.equal(errors.location, "Exact locations require coordinates.");
 });
+
+test("requires a neighborhood to show the neighborhood's area", () => {
+  const formData = new FormData();
+  formData.set("name", "Test organization");
+  formData.set("city", "Lisbon");
+  formData.set("locationVisibility", "neighborhood");
+
+  const errors = validateSubmission(submissionFormFromFormData(formData), {
+    organizationType: "space",
+  });
+
+  assert.equal(errors.location, "Choose a neighborhood to show its area.");
+});
+
+test("accepts a city area without coordinates or a neighborhood", () => {
+  const formData = new FormData();
+  formData.set("name", "Test organization");
+  formData.set("city", "Lisbon");
+  formData.set("locationVisibility", "city");
+
+  const errors = validateSubmission(submissionFormFromFormData(formData), {
+    organizationType: "space",
+  });
+
+  assert.equal(errors.location, undefined);
+});

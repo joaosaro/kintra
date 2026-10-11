@@ -234,11 +234,12 @@ export function validateSubmission(
     errors.location = "Exact locations require coordinates.";
   }
 
-  if (
-    values.locationVisibility === "approximate" &&
-    (values.latitude === null || values.longitude === null)
-  ) {
-    errors.location = "Approximate locations require coordinates.";
+  if (values.locationVisibility === "neighborhood" && !values.neighborhood) {
+    errors.location = "Choose a neighborhood to show its area.";
+  }
+
+  if (values.locationVisibility === "city" && !values.city) {
+    errors.location = "Choose a city to show its area.";
   }
 
   return errors;

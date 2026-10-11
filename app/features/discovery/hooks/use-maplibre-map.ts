@@ -170,6 +170,9 @@ function organizationsToFeatureCollection(
       const [longitude, latitude] = spreadCoordinates(organization, index, orderedGroup.length);
       const coordinates: [number, number] = [longitude, latitude];
 
+      // Entries shown by area sit at its center; a softer dot sets them apart from pins.
+      const isArea = Boolean(organization.locationArea);
+
       return {
         type: "Feature" as const,
         geometry: {
@@ -180,8 +183,8 @@ function organizationsToFeatureCollection(
           slug: organization.slug,
           name: organization.name,
           tone: category.tone,
-          text: category.text,
-          markerOpacity: markerState === "normal" ? 0.86 : 1,
+          text: isArea ? palette.paper : category.text,
+          markerOpacity: markerState !== "normal" ? 1 : isArea ? 0.55 : 0.86,
           markerSize: markerState === "selected" ? 13 : markerState === "grouped" ? 11.5 : 10,
           markerStrokeWidth: markerState === "selected" ? 4 : markerState === "grouped" ? 3 : 2,
         },

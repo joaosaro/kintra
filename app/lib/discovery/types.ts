@@ -1,6 +1,7 @@
 import type {
   CategoryKey,
   DirectoryEntryType,
+  LocationAreaSummary,
   LocationFilter,
   OrganizationLegalForm,
   PublicPositionStatus,
@@ -93,6 +94,7 @@ export type DiscoveryIndexEntry = {
   city: string;
   neighborhood: string;
   location: { latitude: number; longitude: number } | null;
+  locationArea?: LocationAreaSummary | null;
   isUmbrella: boolean;
   aliases: string[];
   umbrellaId: string | null;

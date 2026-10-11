@@ -1,3 +1,4 @@
+import { projectPublicLocation } from "./location-privacy";
 import { getPublicLogoUrl } from "./logo-url";
 
 import type {
@@ -31,6 +32,7 @@ const compatibleSummaryFields = `
   public_position_status,
   religious_affiliation_status,
   location_visibility,
+  location_area,
   latitude,
   longitude
 `;
@@ -183,6 +185,7 @@ function isMissingOrganizationColumns(error: unknown) {
     message.includes("organization_legal_form") ||
     message.includes("entrance_criteria") ||
     message.includes("location_visibility") ||
+    message.includes("location_area") ||
     message.includes("public_position_status") ||
     message.includes("religious_affiliation_status") ||
     message.includes("religious_affiliation_text") ||
@@ -228,6 +231,14 @@ async function findEntryTable(
 function mapSummary(row: DatabaseRow): OrganizationSummary {
   const latitude = row.latitude == null ? null : Number(row.latitude);
   const longitude = row.longitude == null ? null : Number(row.longitude);
+  const projection = projectPublicLocation({
+    area: row.location_area == null ? null : String(row.location_area),
+    city: row.city == null ? null : String(row.city),
+    latitude,
+    longitude,
+    neighborhood: row.neighborhood == null ? null : String(row.neighborhood),
+    visibility: row.location_visibility,
+  });
 
   const umbrellaRow =
     typeof row.umbrella === "object" && row.umbrella !== null
@@ -250,7 +261,8 @@ function mapSummary(row: DatabaseRow): OrganizationSummary {
     city: String(row.city ?? ""),
     description: String(row.description ?? ""),
     updatedAt: row.updated_at ? String(row.updated_at) : undefined,
-    location: latitude === null || longitude === null ? null : { latitude, longitude },
+    location: projection.location,
+    locationArea: projection.locationArea,
     isUmbrella: row.is_umbrella === true,
     publicPositionStatus: (row.public_position_status as PublicPositionStatus | null) ?? null,
     religiousAffiliationStatus:

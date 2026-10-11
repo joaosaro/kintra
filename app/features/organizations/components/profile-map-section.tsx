@@ -134,11 +134,21 @@ export function ProfileMapSection({
         <>
           <div className={styles.mapAddress}>
             <Icon name="map-pin" />
-            <p>
-              {organization.address}
-              <br />
-              {organization.postalCode}
-            </p>
+            {organization.locationArea ? (
+              <p>
+                {organization.locationArea.level === "neighborhood"
+                  ? `${organization.neighborhood}, ${organization.city}`
+                  : organization.city}
+                <br />
+                <span className={styles.mapAddressNote}>{t("Exact address not shared")}</span>
+              </p>
+            ) : (
+              <p>
+                {organization.address}
+                <br />
+                {organization.postalCode}
+              </p>
+            )}
           </div>
           <div className={styles.mapSection}>
             <DiscoveryMap
@@ -152,7 +162,13 @@ export function ProfileMapSection({
                   ? [organization.location.longitude, organization.location.latitude]
                   : undefined
               }
-              mapZoom={15}
+              mapZoom={
+                organization.locationArea?.level === "city"
+                  ? 11
+                  : organization.locationArea
+                    ? 13
+                    : 15
+              }
             />
           </div>
         </>

@@ -338,8 +338,8 @@ City-specific publication and trust state:
 Supported visibility values:
 
 - `exact`
-- `approximate`
-- `neighborhood_only`
+- `neighborhood`
+- `city`
 
 Public queries must enforce visibility before returning coordinates. Hiding
 coordinates only in the UI is insufficient.
@@ -348,11 +348,11 @@ coordinates only in the UI is insufficient.
 flowchart TD
     Q[Public query for org location] --> V{location_visibility}
     V -->|exact| EC[Return full lat/lng + address]
-    V -->|approximate| AC[Return jittered lat/lng\nno street address]
-    V -->|neighborhood_only| NC[Return null coordinates\nneighborhood name only]
+    V -->|neighborhood| NC[Return null coordinates\nneighborhood and city names]
+    V -->|city| CC[Return null coordinates\ncity name]
     EC --> RLS{RLS policy check}
-    AC --> RLS
     NC --> RLS
+    CC --> RLS
     RLS -->|passes| RESP[Return to client]
     RLS -->|fails — private or unpublished| ERR[Row excluded from results]
 ```
@@ -530,12 +530,13 @@ The map experience requires:
 - Marker clustering
 - City and neighborhood filtering
 - Distance calculation
-- Exact and privacy-preserving approximate coordinates
+- Exact coordinates, and neighborhood or city areas for entries that do not
+  share their address
 
 PostGIS should be used for coordinate storage, spatial indexes, viewport
-queries, radius queries, and distance calculation. If approximate points are
-materialized, they must be deterministic enough for stable display but must
-not reveal the original private coordinate.
+queries, radius queries, and distance calculation. Neighborhood and city
+entries are placed at their area's center from
+`app/lib/organizations/location-areas.json`, never at the stored coordinate.
 
 Leaflet owns browser rendering and interaction. PostGIS owns server-side
 geospatial querying; these responsibilities must remain separate.

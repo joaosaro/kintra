@@ -97,11 +97,22 @@ Contributors and curators choose how precise public location information should
 be. Public visitors should only receive the level of precision allowed by this
 setting:
 
-- `exact`
-- `approximate`
-- `neighborhood_only`
+- `exact`: a pin at the address
+- `neighborhood`: the neighborhood's area, without the address
+- `city`: only the city's area
 
-These control how much location precision can appear publicly.
+These control how much location precision can appear publicly. Neighborhood
+and city entries appear on maps as a soft dot at the area's center; selecting
+one draws the area's shape, or a filled circle when Kintrae has no shape for
+it. Shapes come from OpenStreetMap boundaries, built once into
+`app/lib/organizations/location-area-shapes.json` by
+`scripts/build-location-areas.ts`, and served to maps by `/api/location-areas`.
+
+Each entry stores the area it is shown in (`location_area`). It is set on save
+from, in order: the neighborhood picked from Kintrae's list, the neighborhood
+containing the private pin, a neighborhood whose parish has the same name when
+that is unambiguous, the city containing the pin, and the city. Profiles keep
+the neighborhood text the organization entered.
 
 ## Political Alignment Disclosure
 
@@ -183,11 +194,12 @@ Product rules:
 
 ### Location Privacy Rules
 
-- `exact` locations may include address and coordinates
-- `approximate` locations require coordinates but should not imply exact street
-  precision
-- `neighborhood_only` listings should avoid exact coordinate disclosure in the
-  public experience
+- `exact` locations may include address and coordinates, and require coordinates
+- `neighborhood` locations require a neighborhood and never expose the stored
+  address or coordinates; the public sees the neighborhood's area
+- `city` locations never expose the stored address or coordinates; the public
+  sees the city's area
+- Entries with no visibility set are not shown on the map
 
 ### Public Position Safety Rules
 

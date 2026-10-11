@@ -13,6 +13,7 @@ const memberRow = {
   categories: ["youth", "outdoors"],
   city: "Lisbon",
   neighborhood: "Campolide",
+  location_visibility: "exact",
   latitude: 38.73,
   longitude: -9.16,
   is_umbrella: false,
@@ -44,6 +45,7 @@ test("maps a member row to a compact index entry", () => {
     city: "Lisbon",
     neighborhood: "Campolide",
     location: { latitude: 38.73, longitude: -9.16 },
+    locationArea: null,
     isUmbrella: false,
     aliases: [],
     umbrellaId: memberRow.umbrella_organization_id,
@@ -63,6 +65,18 @@ test("has no location when the public view hides coordinates", () => {
     null,
   );
   assert.equal(mapDiscoveryIndexEntry({ ...memberRow, longitude: null }).location, null);
+});
+
+test("places a city-level entry at the city area's center", () => {
+  const entry = mapDiscoveryIndexEntry({
+    ...memberRow,
+    latitude: null,
+    location_visibility: "city",
+    longitude: null,
+  });
+
+  assert.equal(entry.locationArea?.level, "city");
+  assert.notEqual(entry.location, null);
 });
 
 test("never includes fields outside the index projection", () => {

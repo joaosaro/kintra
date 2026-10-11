@@ -30,7 +30,7 @@ function anonymousHeaders() {
 
 async function getPublicLocations(
   request: APIRequestContext,
-  visibility: "approximate" | "neighborhood_only" | null,
+  visibility: "neighborhood" | "city" | null,
 ) {
   const response = await request.get(`${supabaseUrl}/rest/v1/public_directory_entries`, {
     headers: anonymousHeaders(),
@@ -69,21 +69,22 @@ test.describe("legal compliance regressions", () => {
   legalComplianceTest(
     "KIN-25 masks stored location details for every non-exact visibility mode",
     async ({ request }) => {
-      const [approximate, neighborhoodOnly, unspecified] = await Promise.all([
-        getPublicLocations(request, "approximate"),
-        getPublicLocations(request, "neighborhood_only"),
+      const [neighborhood, city, unspecified] = await Promise.all([
+        getPublicLocations(request, "neighborhood"),
+        getPublicLocations(request, "city"),
         getPublicLocations(request, null),
       ]);
+      const nonExact = [...neighborhood, ...city, ...unspecified];
 
       test.skip(
-        approximate.length + neighborhoodOnly.length + unspecified.length === 0,
+        nonExact.length === 0,
         "No non-exact public locations are available in this environment.",
       );
 
-      const addressLeaks = [...approximate, ...neighborhoodOnly, ...unspecified]
+      const addressLeaks = nonExact
         .filter((row) => !isBlank(row.address) || !isBlank(row.postal_code))
         .map((row) => row.id);
-      const coordinateLeaks = [...neighborhoodOnly, ...unspecified]
+      const coordinateLeaks = nonExact
         .filter((row) => row.latitude !== null || row.longitude !== null)
         .map((row) => row.id);
 
@@ -93,7 +94,7 @@ test.describe("legal compliance regressions", () => {
       expect
         .soft(
           coordinateLeaks.length,
-          "neighborhood-only or unspecified entries must not expose coordinates",
+          "neighborhood, city or unspecified entries must not expose coordinates",
         )
         .toBe(0);
     },
