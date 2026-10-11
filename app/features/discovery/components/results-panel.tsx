@@ -2,7 +2,6 @@ import { useTranslation } from "react-i18next";
 
 import { getLocationLabel } from "~/lib/organizations/location-labels";
 
-import { DiscoveryContributionPrompt } from "./discovery-contribution-prompt";
 import { DiscoveryFiltersBar } from "./discovery-filters-bar";
 import { DiscoveryIntro } from "./discovery-intro";
 import { DiscoveryResultsList } from "./discovery-results-list";
@@ -58,9 +57,6 @@ export function ResultsPanel({
           isInitiativeMode={isInitiativeMode}
           trustLine={trustLine}
         />
-        <div className={styles.resultsActions}>
-          <DiscoveryContributionPrompt />
-        </div>
       </div>
       <DiscoveryResultsList
         directorySize={directorySize}

@@ -5,6 +5,7 @@ import { Icon } from "~/components/icons";
 import { ButtonLink } from "~/components/ui/button";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
+import { AddMenu } from "./add-menu";
 import { LanguageSwitcher } from "./language-switcher";
 import * as styles from "./site-header.css";
 
@@ -62,15 +63,7 @@ export function DesktopNavigation({
         <Icon className={styles.icon} name="bookmark" />
         {t("Saved")}
       </Link>
-      {!navState.discoveryCurrent ? (
-        <ButtonLink
-          size="md"
-          to={navState.ideasCurrent ? localizedPath("/ideas/new") : paths.submissionPath}
-          variant={navState.contributeCurrent ? "primary" : "secondary"}
-        >
-          {navState.ideasCurrent ? t("Start an idea") : t("Add a community")}
-        </ButtonLink>
-      ) : null}
+      <AddMenu current={navState.contributeCurrent} />
       {user ? (
         <div className={styles.account}>
           {accountTrigger}

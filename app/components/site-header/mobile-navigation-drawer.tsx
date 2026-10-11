@@ -91,16 +91,6 @@ export function MobileNavigationDrawer({
             <Icon className={styles.icon} name="bookmark" />
             {t("Saved")}
           </Link>
-          {!navState.discoveryCurrent ? (
-            <ButtonLink
-              fullWidth
-              to={navState.ideasCurrent ? localizedPath("/ideas/new") : paths.submissionPath}
-              variant={navState.contributeCurrent ? "primary" : "secondary"}
-              onClick={onClose}
-            >
-              {navState.ideasCurrent ? t("Start an idea") : t("Add a community")}
-            </ButtonLink>
-          ) : null}
         </nav>
 
         <div className={styles.mobileAccount}>
