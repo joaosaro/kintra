@@ -8,10 +8,10 @@ type LocationVisibilityOptionsProps = {
   value: LocationVisibility | null;
 };
 
-/** Radio options for how precisely the public map shows an organization. */
+/** Radio options for how precisely the public map shows an organization; exact by default. */
 export function LocationVisibilityOptions({ value }: LocationVisibilityOptionsProps) {
   const { t } = useTranslation();
-  const options: Array<{ hint: string; label: string; value: LocationVisibility | "" }> = [
+  const options: Array<{ hint: string; label: string; value: LocationVisibility }> = [
     {
       hint: t("A pin at the address."),
       label: t("Exact address"),
@@ -27,19 +27,14 @@ export function LocationVisibilityOptions({ value }: LocationVisibilityOptionsPr
       label: t("City"),
       value: "city",
     },
-    {
-      hint: t("Not shown on the map."),
-      label: t("Not specified"),
-      value: "",
-    },
   ];
 
   return (
     <div className={styles.options}>
       {options.map((option) => (
-        <label className={styles.option} key={option.value || "none"}>
+        <label className={styles.option} key={option.value}>
           <input
-            defaultChecked={(value ?? "") === option.value}
+            defaultChecked={(value ?? "exact") === option.value}
             name="locationVisibility"
             type="radio"
             value={option.value}

@@ -53,6 +53,18 @@ test("falls back to the city area for an unknown neighborhood", () => {
   assert.equal(projection.locationArea?.level, "city");
 });
 
+test("shows an exact entry without a pin by its neighborhood, keeping its address", () => {
+  const projection = projectPublicLocation({
+    ...stored,
+    latitude: null,
+    longitude: null,
+    visibility: "exact",
+  });
+
+  assert.equal(projection.locationArea?.level, "neighborhood");
+  assert.equal(projection.address, "Rua de Arroios 1");
+});
+
 test("hides the location when visibility is not set", () => {
   const projection = projectPublicLocation({ ...stored, visibility: null });
 
