@@ -32,6 +32,32 @@ export const palette = {
 } as const;
 
 /**
+ * Skin and hair tones for the illustrated people in onboarding scenes. Raw hex
+ * because they are SVG fills only; they are not part of the UI palette.
+ */
+export const illustrationTones = {
+  skin: {
+    porcelain: "#F6DDCC",
+    fair: "#EFCFB6",
+    light: "#E5BB9B",
+    lightMedium: "#D6A47F",
+    lightBrown: "#C08B64",
+    medium: "#9C6644",
+    brown: "#7A4A2E",
+    deep: "#5A3420",
+  },
+  hair: {
+    blonde: "#E2B85C",
+    darkBlonde: "#C99A45",
+    auburn: "#8C3B22",
+    brown: "#6B4226",
+    darkBrown: "#3B2417",
+    black: "#181818",
+    gray: "#B9B4AC",
+  },
+} as const;
+
+/**
  * Raw hex values from `palette` are for places that cannot read CSS custom
  * properties (e.g. MapLibre paint properties). Styles should use `vars`.
  */
