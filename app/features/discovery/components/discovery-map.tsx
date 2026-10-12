@@ -1,7 +1,10 @@
 import "maplibre-gl/dist/maplibre-gl.css";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/icons";
+import { circlePolygon } from "~/lib/organizations/location-area-shape";
+import { getCityLabel } from "~/lib/organizations/location-labels";
 
 import * as styles from "./discovery-map.css";
 import { OrganizationMapPopup } from "./organization-map-popup";
@@ -10,12 +13,50 @@ import { useLocationAreaBoundary } from "../hooks/use-location-area-boundary";
 import { useMapLibreMap } from "../hooks/use-maplibre-map";
 
 import type { BoundaryFeatureCollection } from "../hooks/use-initiative-boundary";
+import type { AreaLabel } from "../hooks/use-maplibre-map";
+import type { TFunction } from "i18next";
 import type { DiscoveryMapFocus } from "~/lib/discovery/types";
 import type { InitiativeReferencePoint } from "~/lib/organizations/initiative-areas";
 import type { OrganizationSummary } from "~/lib/organizations/types";
 
 // Fly the selected dot a little below centre so the card above it fits too.
 const POPUP_FOCUS_OFFSET: [number, number] = [0, 120];
+
+/**
+ * The circle drawn around a selected entry shown by area on the main map,
+ * centered on its area (where the entry sits) and named under its bottom edge.
+ */
+function getSelectedAreaCircle(
+  organization: OrganizationSummary | null,
+  t: TFunction<"translation", undefined>,
+): { boundary: BoundaryFeatureCollection; label: AreaLabel } | null {
+  const area = organization?.locationArea;
+  const location = organization?.location;
+
+  if (!area || !location) {
+    return null;
+  }
+
+  const [city, neighborhood] = area.key.split("|");
+  const center: [number, number] = [location.longitude, location.latitude];
+
+  return {
+    boundary: {
+      type: "FeatureCollection",
+      features: [
+        {
+          type: "Feature",
+          geometry: { type: "Polygon", coordinates: circlePolygon(center, area.radiusMeters) },
+          properties: { emphasis: "selected" },
+        },
+      ],
+    },
+    label: {
+      coordinates: [location.longitude, location.latitude - area.radiusMeters / 111_320],
+      text: neighborhood ?? getCityLabel(city, t),
+    },
+  };
+}
 
 export function DiscoveryMap({
   initiativeBoundary,
@@ -43,9 +84,15 @@ export function DiscoveryMap({
   autoFitBounds?: boolean;
 }) {
   const { t } = useTranslation();
-  const selectedAreaBoundary = useLocationAreaBoundary(selectedOrganization);
+  // Profile maps draw the area's real shape; the main map a labelled circle.
+  const selectedAreaShape = useLocationAreaBoundary(compact ? selectedOrganization : null);
+  const selectedAreaCircle = useMemo(
+    () => (compact ? null : getSelectedAreaCircle(selectedOrganization, t)),
+    [compact, selectedOrganization, t],
+  );
   const { error, map, mapElementRef, isReady } = useMapLibreMap({
-    initiativeBoundary: initiativeBoundary ?? selectedAreaBoundary,
+    areaLabel: selectedAreaCircle?.label ?? null,
+    initiativeBoundary: initiativeBoundary ?? selectedAreaCircle?.boundary ?? selectedAreaShape,
     initiativeReferencePoints,
     organizations,
     focus,

@@ -32,13 +32,6 @@ export function getLocationArea(city: string, neighborhood?: string | null) {
   return area ? { ...area, key: getLocationAreaKey(city, neighborhood) } : null;
 }
 
-/** The generated area for a key like "Lisbon|Arroios / Anjos" or "Lisbon". */
-export function getLocationAreaByKey(key: string) {
-  const [city, neighborhood] = key.split("|");
-
-  return getLocationArea(city, neighborhood);
-}
-
 type PublicLocationInput = {
   address?: string | null;
   /** Area key stored with the entry; see resolveLocationArea. */

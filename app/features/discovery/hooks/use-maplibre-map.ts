@@ -16,6 +16,9 @@ const INITIATIVE_BOUNDARY_LINE_LAYER_ID = "initiative-boundary-line";
 const INITIATIVE_REFERENCE_POINTS_SOURCE_ID = "initiative-reference-points";
 const INITIATIVE_REFERENCE_POINT_HALO_LAYER_ID = "initiative-reference-point-halo";
 const INITIATIVE_REFERENCE_POINT_CORE_LAYER_ID = "initiative-reference-point-core";
+const AREA_LABEL_SOURCE_ID = "area-label";
+const AREA_LABEL_LAYER_ID = "area-label";
+const AREA_FOCUS_ZOOM = { city: 12, neighborhood: 14 } as const;
 const ORGANIZATIONS_SOURCE_ID = "organizations";
 const CLUSTER_LAYER_ID = "organization-clusters";
 const CLUSTER_COUNT_LAYER_ID = "organization-cluster-count";
@@ -34,8 +37,8 @@ type PointFeature = {
   properties: {
     slug: string;
     name: string;
-    tone: string;
-    text: string;
+    fill: string;
+    stroke: string;
     markerSize: number;
     markerStrokeWidth: number;
     markerOpacity: number;
@@ -66,6 +69,21 @@ type ReferencePointFeature = {
 type ReferencePointFeatureCollection = {
   type: "FeatureCollection";
   features: ReferencePointFeature[];
+};
+
+/** The name written on the selected entry's area. */
+export type AreaLabel = {
+  coordinates: [number, number];
+  text: string;
+};
+
+type AreaLabelFeatureCollection = {
+  type: "FeatureCollection";
+  features: Array<{
+    type: "Feature";
+    geometry: { type: "Point"; coordinates: [number, number] };
+    properties: { text: string };
+  }>;
 };
 
 type MapViewport = {
@@ -145,6 +163,7 @@ function spreadCoordinates(
 function organizationsToFeatureCollection(
   organizations: OrganizationSummary[],
   focus: DiscoveryMapFocus,
+  ringAreaPins: boolean,
 ): OrganizationFeatureCollection {
   const duplicates = new Map<string, LocatedOrganization[]>();
 
@@ -170,8 +189,10 @@ function organizationsToFeatureCollection(
       const [longitude, latitude] = spreadCoordinates(organization, index, orderedGroup.length);
       const coordinates: [number, number] = [longitude, latitude];
 
-      // Entries shown by area sit at its center; a softer dot sets them apart from pins.
+      // Entries shown by area sit at its center. On the main map they are hollow
+      // rings; elsewhere a softer dot sets them apart from pins.
       const isArea = Boolean(organization.locationArea);
+      const isRing = isArea && ringAreaPins;
 
       return {
         type: "Feature" as const,
@@ -182,11 +203,13 @@ function organizationsToFeatureCollection(
         properties: {
           slug: organization.slug,
           name: organization.name,
-          tone: category.tone,
-          text: isArea ? palette.paper : category.text,
-          markerOpacity: markerState !== "normal" ? 1 : isArea ? 0.55 : 0.86,
+          fill: isRing ? palette.paper : category.tone,
+          stroke: isRing ? category.tone : isArea ? palette.paper : category.text,
+          markerOpacity: markerState !== "normal" || isRing ? 1 : isArea ? 0.55 : 0.86,
           markerSize: markerState === "selected" ? 13 : markerState === "grouped" ? 11.5 : 10,
-          markerStrokeWidth: markerState === "selected" ? 4 : markerState === "grouped" ? 3 : 2,
+          markerStrokeWidth:
+            (markerState === "selected" ? 4 : markerState === "grouped" ? 3 : 2) +
+            (isRing ? 1.5 : 0),
         },
       };
     });
@@ -219,6 +242,47 @@ function referencePointsToFeatureCollection(
       },
     })),
   };
+}
+
+function areaLabelToFeatureCollection(label: AreaLabel | null): AreaLabelFeatureCollection {
+  return {
+    type: "FeatureCollection",
+    features: label
+      ? [
+          {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: label.coordinates },
+            properties: { text: label.text },
+          },
+        ]
+      : [],
+  };
+}
+
+function addAreaLabelLayer(map: MapLibreMap) {
+  map.addSource(AREA_LABEL_SOURCE_ID, {
+    type: "geojson",
+    data: areaLabelToFeatureCollection(null),
+  });
+
+  map.addLayer({
+    id: AREA_LABEL_LAYER_ID,
+    type: "symbol",
+    source: AREA_LABEL_SOURCE_ID,
+    layout: {
+      "text-allow-overlap": true,
+      "text-anchor": "top",
+      "text-field": ["get", "text"],
+      "text-font": ["Noto Sans Bold"],
+      "text-offset": [0, 0.4],
+      "text-size": 13,
+    },
+    paint: {
+      "text-color": palette.accentStrong,
+      "text-halo-color": palette.paper,
+      "text-halo-width": 2,
+    },
+  });
 }
 
 function addOrganizationLayers(map: MapLibreMap, data: OrganizationFeatureCollection) {
@@ -265,10 +329,10 @@ function addOrganizationLayers(map: MapLibreMap, data: OrganizationFeatureCollec
     source: ORGANIZATIONS_SOURCE_ID,
     filter: ["!", ["has", "point_count"]],
     paint: {
-      "circle-color": ["get", "tone"],
+      "circle-color": ["get", "fill"],
       "circle-opacity": ["get", "markerOpacity"],
       "circle-radius": ["get", "markerSize"],
-      "circle-stroke-color": ["get", "text"],
+      "circle-stroke-color": ["get", "stroke"],
       "circle-stroke-width": ["get", "markerStrokeWidth"],
     },
   });
@@ -360,6 +424,16 @@ function getInitiativeBoundarySource(map: MapLibreMap): GeoJSONSource | null {
   return source as GeoJSONSource;
 }
 
+function getAreaLabelSource(map: MapLibreMap): GeoJSONSource | null {
+  const source = map.getSource(AREA_LABEL_SOURCE_ID);
+
+  if (!source) {
+    return null;
+  }
+
+  return source as GeoJSONSource;
+}
+
 function getInitiativeReferencePointsSource(map: MapLibreMap): GeoJSONSource | null {
   const source = map.getSource(INITIATIVE_REFERENCE_POINTS_SOURCE_ID);
 
@@ -371,6 +445,7 @@ function getInitiativeReferencePointsSource(map: MapLibreMap): GeoJSONSource | n
 }
 
 export function useMapLibreMap({
+  areaLabel = null,
   initiativeBoundary = null,
   initiativeReferencePoints = [],
   organizations,
@@ -382,6 +457,7 @@ export function useMapLibreMap({
   autoFitBounds = true,
   focusOffset,
 }: {
+  areaLabel?: AreaLabel | null;
   initiativeBoundary?: BoundaryFeatureCollection | null;
   initiativeReferencePoints?: InitiativeReferencePoint[];
   organizations: OrganizationSummary[];
@@ -452,9 +528,14 @@ export function useMapLibreMap({
             initiativeBoundary,
             referencePointsToFeatureCollection(initiativeReferencePoints),
           );
+          addAreaLabelLayer(map);
           addOrganizationLayers(
             map,
-            organizationsToFeatureCollection(initialOrganizationsRef.current, { type: "none" }),
+            organizationsToFeatureCollection(
+              initialOrganizationsRef.current,
+              { type: "none" },
+              !compact,
+            ),
           );
 
           map.on("click", CLUSTER_LAYER_ID, (event) => {
@@ -543,9 +624,17 @@ export function useMapLibreMap({
     }
 
     getOrganizationsSource(mapRef.current)?.setData(
-      organizationsToFeatureCollection(organizations, focus),
+      organizationsToFeatureCollection(organizations, focus, !compact),
     );
-  }, [focus, isReady, organizations]);
+  }, [compact, focus, isReady, organizations]);
+
+  useEffect(() => {
+    if (!isReady || !mapRef.current) {
+      return;
+    }
+
+    getAreaLabelSource(mapRef.current)?.setData(areaLabelToFeatureCollection(areaLabel));
+  }, [areaLabel, isReady]);
 
   useEffect(() => {
     if (!isReady || !mapRef.current) {
@@ -657,10 +746,12 @@ export function useMapLibreMap({
 
     if (locatedOrganizations.length === 1) {
       const [organization] = locatedOrganizations;
+      // On the main map, pull back far enough to show the whole area's circle.
+      const areaLevel = compact ? null : organization.locationArea?.level;
 
       mapRef.current.flyTo({
         center: [organization.location.longitude, organization.location.latitude],
-        zoom: Math.max(mapZoom ?? 13, 15),
+        zoom: areaLevel ? AREA_FOCUS_ZOOM[areaLevel] : Math.max(mapZoom ?? 13, 15),
         // Only pass offset when set: MapLibre merges options over its defaults,
         // so an explicit `undefined` replaces [0, 0] and its `.x` read throws.
         ...(focusOffset ? { offset: focusOffset } : {}),
