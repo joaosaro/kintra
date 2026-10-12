@@ -528,26 +528,26 @@ const pt = {
     "Propõe uma comunidade e convida outras pessoas a participar.",
   "Explore ideas": "Explorar ideias",
   "How it works": "Como funciona",
-  "Kintrae neighborhood guide": "Guia de bairros da Kintrae",
-  "Reviewed records, real places": "Informação revista, lugares reais",
-  "Open the city": "Descobre a cidade",
-  "Meet the city through its communities": "Conhece a cidade através das suas comunidades",
-  "Pins become people, spaces, and causes. Tap the map or the list to see who is active in each neighborhood.":
-    "Cada ponto no mapa leva-te a pessoas, espaços e causas. Usa o mapa ou a lista para veres o que acontece em cada bairro.",
-  "Follow your curiosity": "Segue a tua curiosidade",
-  "Turn a big city into a short walk": "Explora a cidade à tua medida",
-  "Search a topic, choose a place, or add filters. Kintrae keeps the map focused on communities that fit the moment.":
-    "Procura um tema, escolhe uma zona ou aplica filtros. A Kintrae mostra no mapa as comunidades mais relevantes para ti.",
-  "Take part": "Participa",
-  "Join, explore, and help the map grow": "Junta-te, explora e ajuda-nos a completar o mapa",
-  "Join communities, explore new ideas, or help add existing ones so others can find them too.":
-    "Junta-te a comunidades, explora novas ideias ou adiciona as que já existem para que mais pessoas as possam encontrar.",
+  "Kintrae · people doing things nearby": "Kintrae · gente a fazer coisas perto de ti",
+  "Real groups, checked by people": "Grupos reais, verificados por pessoas",
+  Welcome: "Olá!",
+  "Find your people in the city": "Encontra a tua gente na cidade",
+  "Collectives, associations and neighbours already making things happen. Whether you just arrived or have lived here for years, there's a place for you.":
+    "Coletivos, associações e vizinhos que já estão a fazer acontecer. Quer tenhas acabado de chegar ou vivas cá há anos, há um lugar para ti.",
+  "Start with what you care about": "Começa pelo que te importa",
+  "Volunteer, learn, or just meet people": "Voluntariado, aprender ou só conhecer pessoas",
+  "Search a cause (food, housing, climate, culture) and pick your area. We'll show the groups closest to you and how to get involved.":
+    "Procura uma causa (alimentação, habitação, clima, cultura) e escolhe a tua zona. Mostramos os grupos mais perto de ti e como participar.",
+  "Be part of it": "Faz parte",
+  "Show up, lend a hand, build together": "Aparece, dá uma mão, constrói connosco",
+  "Reach out to a group, back an idea from your street, or start your own. Know a group that's missing? Add it so the next person finds it.":
+    "Fala com um grupo, apoia uma ideia da tua rua ou lança a tua. Conheces um grupo que falta? Adiciona-o para que a próxima pessoa o encontre.",
   "{{current}} of {{total}}": "{{current}} de {{total}}",
   "Close introduction": "Fechar introdução",
-  "Skip introduction": "Ignorar introdução",
+  "I'll look around myself": "Prefiro explorar por mim",
   Back: "Voltar",
   Next: "Seguinte",
-  "Explore the map": "Explorar o mapa",
+  "Find my community": "Encontrar a minha comunidade",
   "Discovery mode": "O que procuras",
   "Search by topic, community, activity, or area":
     "Pesquisar por tema, comunidade, atividade ou zona",

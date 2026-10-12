@@ -19,24 +19,24 @@ export function DiscoveryOnboarding({ onDismiss }: DiscoveryOnboardingProps) {
   const [step, setStep] = useState(0);
   const steps = [
     {
-      eyebrow: t("Open the city"),
-      title: t("Meet the city through its communities"),
+      eyebrow: t("Welcome"),
+      title: t("Find your people in the city"),
       body: t(
-        "Pins become people, spaces, and causes. Tap the map or the list to see who is active in each neighborhood.",
+        "Collectives, associations and neighbours already making things happen. Whether you just arrived or have lived here for years, there's a place for you.",
       ),
     },
     {
-      eyebrow: t("Follow your curiosity"),
-      title: t("Turn a big city into a short walk"),
+      eyebrow: t("Start with what you care about"),
+      title: t("Volunteer, learn, or just meet people"),
       body: t(
-        "Search a topic, choose a place, or add filters. Kintrae keeps the map focused on communities that fit the moment.",
+        "Search a cause (food, housing, climate, culture) and pick your area. We'll show the groups closest to you and how to get involved.",
       ),
     },
     {
-      eyebrow: t("Take part"),
-      title: t("Join, explore, and help the map grow"),
+      eyebrow: t("Be part of it"),
+      title: t("Show up, lend a hand, build together"),
       body: t(
-        "Join communities, explore new ideas, or help add existing ones so others can find them too.",
+        "Reach out to a group, back an idea from your street, or start your own. Know a group that's missing? Add it so the next person finds it.",
       ),
     },
   ];
@@ -93,10 +93,10 @@ export function DiscoveryOnboarding({ onDismiss }: DiscoveryOnboardingProps) {
         <div className={styles.illustration} data-step={step}>
           <div className={styles.brandMark}>
             <span className={styles.brandDot} />
-            {t("Kintrae neighborhood guide")}
+            {t("Kintrae · people doing things nearby")}
           </div>
           <DiscoveryOnboardingIllustration step={step} />
-          <p className={styles.illustrationCaption}>{t("Reviewed records, real places")}</p>
+          <p className={styles.illustrationCaption}>{t("Real groups, checked by people")}</p>
         </div>
 
         <div className={styles.content}>
@@ -130,9 +130,6 @@ export function DiscoveryOnboarding({ onDismiss }: DiscoveryOnboardingProps) {
           </div>
 
           <div className={styles.actions}>
-            <Button onClick={onDismiss} size="sm" variant="quiet">
-              {t("Skip introduction")}
-            </Button>
             <div className={styles.stepActions}>
               {step > 0 ? (
                 <Button onClick={() => setStep((current) => current - 1)} size="sm">
@@ -145,9 +142,12 @@ export function DiscoveryOnboarding({ onDismiss }: DiscoveryOnboardingProps) {
                 trailingIcon={step < LAST_STEP ? <Icon name="arrow-right" /> : undefined}
                 variant="primary"
               >
-                {step === LAST_STEP ? t("Explore the map") : t("Next")}
+                {step === LAST_STEP ? t("Find my community") : t("Next")}
               </Button>
             </div>
+            <Button onClick={onDismiss} size="sm" variant="quiet">
+              {t("I'll look around myself")}
+            </Button>
           </div>
         </div>
       </div>
