@@ -558,5 +558,25 @@
     "center": [-8.4289, 40.2056],
     "radiusMeters": 900,
     "shape": false
+  },
+  "Ilhas Desertas": {
+    "center": [-16.51, 32.5245],
+    "radiusMeters": 11000,
+    "shape": false
+  },
+  "Ilhas Desertas|Ilhéu Chão": {
+    "center": [-16.5445, 32.5837],
+    "radiusMeters": 900,
+    "shape": false
+  },
+  "Ilhas Desertas|Deserta Grande": {
+    "center": [-16.5099, 32.5245],
+    "radiusMeters": 2500,
+    "shape": false
+  },
+  "Ilhas Desertas|Bugio": {
+    "center": [-16.4886, 32.434],
+    "radiusMeters": 1500,
+    "shape": false
   }
 }

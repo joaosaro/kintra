@@ -199,6 +199,8 @@ const pt = {
   Barreiro: "Barreiro",
   Cascais: "Cascais",
   Coimbra: "Coimbra",
+  "Ilhas Desertas": "Ilhas Desertas",
+  Madeira: "Madeira",
   Loures: "Loures",
   Mafra: "Mafra",
   Moita: "Moita",
