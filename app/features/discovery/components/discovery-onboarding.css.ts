@@ -241,16 +241,17 @@ globalStyle(`${copy} > p:last-child`, {
 
 export const actions = style({
   display: "flex",
-  alignItems: "center",
-  justifyContent: "space-between",
-  gap: 12,
+  flexDirection: "column",
+  alignItems: "flex-end",
+  gap: 8,
   "@media": {
-    "screen and (max-width: 420px)": { alignItems: "stretch", flexDirection: "column-reverse" },
+    "screen and (max-width: 420px)": { alignItems: "stretch" },
   },
 });
 
 export const stepActions = style({
   display: "flex",
+  flexWrap: "wrap",
   justifyContent: "flex-end",
   gap: 8,
 });
