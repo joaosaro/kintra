@@ -7,7 +7,7 @@ export function SubmissionEligibilityChecklist() {
 
   return (
     <section aria-labelledby="eligibility-heading" className={styles.eligibility}>
-      <h2 id="eligibility-heading">{t("Before you submit")}</h2>
+      <h3 id="eligibility-heading">{t("Before you submit")}</h3>
       <p>{t("Kintrae lists communities that are:")}</p>
       <ul>
         <li>
@@ -20,6 +20,12 @@ export function SubmissionEligibilityChecklist() {
           <strong>{t("Not run for profit.")}</strong>{" "}
           {t(
             "Some people may be paid, but the group itself is built on community and volunteers, not on making money, even in disguised ways.",
+          )}
+        </li>
+        <li>
+          <strong>{t("Meant to last.")}</strong>{" "}
+          {t(
+            "More than a one-off project or a single material goal: people share a sense of belonging and keep it going together.",
           )}
         </li>
       </ul>

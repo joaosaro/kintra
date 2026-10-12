@@ -11,10 +11,12 @@ what becomes public.
 
 ## Contributor Journey
 
-A contributor can start without signing in. They open the contribution form,
-provide structured organization information, and submit the record for review.
-After an anonymous submission, they receive confirmation that the record is
-under review. Signed-in contributors can also attach limited media if useful,
+Anyone can open the contribution form, but submitting requires signing in.
+Signed-out visitors see a warning at the top with a sign-in link. The form stays
+readable as a preview (steps, labels, hints and the eligibility guide), but its
+fields are blurred and cannot be used. The server rejects submissions without a
+session. Signed-in contributors provide structured organization
+information, can attach limited media if useful, submit the record for review,
 inspect the submitted detail page, and receive feedback that the record was
 submitted or updated.
 
@@ -38,9 +40,10 @@ public listings until reviewed.
 The contributor supplies the information needed for a curator to evaluate and
 shape the record: name, description, city, neighborhood, category data, legal
 form, entity type, website, contact email, address, coordinates, location
-visibility, entrance criteria, submitter relationship, source URL, supporting
-note, optional logo, and up to two optional photos with manual ordering. An
-exact map location requires coordinates; its textual address may be omitted.
+visibility, how to join, featured activities, entrance criteria, submitter
+relationship, source URL, supporting note, optional logo, and up to two optional
+photos with manual ordering. An exact map location requires coordinates; its
+textual address may be omitted.
 
 ## Media Behavior
 
@@ -85,7 +88,9 @@ checkboxes, so no extra attestation). Kintrae lists communities that are:
 
 - open to others who fit their criteria, manifesto or rules, to take part, help out and grow;
 - not run for profit, including disguised profit. Paid staff are fine, but the
-  group itself rests on community and volunteers.
+  group itself rests on community and volunteers;
+- meant to last, held together by a shared sense of belonging rather than a
+  one-off project or a single material goal.
 
 Moderation remains the enforcement point.
 

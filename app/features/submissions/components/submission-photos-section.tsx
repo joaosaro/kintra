@@ -28,7 +28,7 @@ export function SubmissionPhotosSection({
           <p>
             {isAuthenticated
               ? t("Optional. Add up to two JPEG, PNG, or WebP images.")
-              : t("Sign in after submitting if you want to manage photos or edits.")}
+              : t("Sign in to add photos.")}
           </p>
         </div>
       </div>

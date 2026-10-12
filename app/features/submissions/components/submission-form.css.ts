@@ -9,6 +9,13 @@ export const main = style({
   margin: "0 auto",
   padding: "clamp(48px, 7vw, 92px) 0 96px",
 });
+export const signInNotice = style({ marginBottom: 32 });
+export const signInLink = style({
+  color: "inherit",
+  fontWeight: 700,
+  textDecoration: "underline",
+  textUnderlineOffset: 3,
+});
 export const intro = style({ maxWidth: 760, marginBottom: 40 });
 export const eyebrow = style({
   margin: "0 0 14px",
@@ -33,6 +40,15 @@ export const description = style({
   lineHeight: 1.65,
 });
 export const form = style({ display: "grid", gap: 0 });
+/**
+ * Signed-out preview: steps, labels and hints stay readable while the controls
+ * are blurred. The form is also `inert`, so nothing can be focused or filled.
+ */
+export const formLocked = style({ pointerEvents: "none", userSelect: "none" });
+globalStyle(`${formLocked} :is(input, select, textarea, button, .maplibregl-map)`, {
+  filter: "blur(3px)",
+  opacity: 0.6,
+});
 export const rightsConfirmation = style({
   display: "grid",
   gap: 12,
@@ -63,13 +79,12 @@ export const rightsError = style({ color: `${vars.color.danger} !important` });
 export const eligibility = style({
   display: "grid",
   gap: 12,
-  marginBottom: 40,
   padding: "20px 22px",
   border: `1px solid ${vars.color.line}`,
   borderRadius: vars.radius.control,
   background: `color-mix(in srgb, ${vars.color.accent} 2.5%, transparent)`,
 });
-globalStyle(`${eligibility} h2`, { margin: 0, fontSize: 18 });
+globalStyle(`${eligibility} h3`, { margin: 0, fontSize: 18 });
 globalStyle(`${eligibility} p`, { margin: 0, color: vars.color.muted, fontSize: 15 });
 globalStyle(`${eligibility} ul`, {
   display: "grid",
