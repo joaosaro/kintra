@@ -18,6 +18,10 @@ const float = keyframes({
   "50%": { transform: "translateY(-7px)" },
 });
 
+const linkFlow = keyframes({
+  to: { strokeDashoffset: -20 },
+});
+
 const pulse = keyframes({
   "0%, 100%": { opacity: 0.55, transform: "scale(.88)" },
   "50%": { opacity: 1, transform: "scale(1.08)" },
@@ -256,104 +260,44 @@ export const stepActions = style({
   gap: 8,
 });
 
-export const mapRoad = style({
-  fill: "none",
-  stroke: vars.color.paper,
-  strokeWidth: 14,
-  strokeLinecap: "round",
-});
-
-export const mapRoadMinor = style({
-  fill: "none",
-  stroke: `color-mix(in srgb, ${vars.color.paper} 72%, transparent)`,
-  strokeWidth: 7,
-  strokeLinecap: "round",
-});
-
-export const mapPinMuted = style({
-  fill: vars.color.ink,
+export const overlayRing = style({
+  fill: `color-mix(in srgb, ${vars.color.white} 8%, transparent)`,
   stroke: vars.color.white,
-  strokeWidth: 5,
+  strokeWidth: 3,
 });
-export const heroPin = style({
-  transformOrigin: "184px 205px",
-  animation: `${float} 1900ms ease-in-out infinite`,
-  "@media": { "(prefers-reduced-motion: reduce)": { animation: "none" } },
-});
-export const floatingCard = style({
-  filter: "drop-shadow(0 14px 18px rgba(24, 24, 24,.16))",
-  animation: `${float} 2200ms ease-in-out infinite reverse`,
-  "@media": { "(prefers-reduced-motion: reduce)": { animation: "none" } },
-});
-export const connectionLine = style({
+
+export const overlayLink = style({
   fill: "none",
   stroke: vars.color.accent,
   strokeWidth: 3,
-  strokeDasharray: "6 7",
+  strokeDasharray: "2 8",
   strokeLinecap: "round",
-});
-export const filterChips = style({
-  animation: `${copyIn} 240ms ease both`,
+  animation: `${linkFlow} 1400ms linear infinite`,
   "@media": { "(prefers-reduced-motion: reduce)": { animation: "none" } },
 });
-export const filteredResultOne = style({
-  animation: `${copyIn} 300ms 80ms ease both`,
-  "@media": { "(prefers-reduced-motion: reduce)": { animation: "none" } },
+
+export const overlayHouse = style({
+  fill: "none",
+  stroke: vars.color.accent,
+  strokeWidth: 4,
+  strokeDasharray: "12 10",
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  opacity: 0.85,
 });
-export const filteredResultTwo = style({
-  animation: `${copyIn} 300ms 150ms ease both`,
-  "@media": { "(prefers-reduced-motion: reduce)": { animation: "none" } },
-});
-export const searchPulse = style({
-  transformOrigin: "448px 318px",
+
+export const overlayHubHalo = style({
+  fill: "none",
+  stroke: vars.color.accent,
+  strokeWidth: 2,
+  transformBox: "fill-box",
+  transformOrigin: "center",
   animation: `${pulse} 1600ms ease-in-out infinite`,
   "@media": { "(prefers-reduced-motion: reduce)": { animation: "none" } },
 });
-export const profileCard = style({
-  animation: `${copyIn} 280ms ease both`,
-  "@media": { "(prefers-reduced-motion: reduce)": { animation: "none" } },
-});
-export const ideaCard = style({
-  filter: "drop-shadow(0 15px 18px rgba(24, 24, 24,.18))",
-  animation: `${float} 2100ms ease-in-out infinite`,
-  "@media": { "(prefers-reduced-motion: reduce)": { animation: "none" } },
-});
-export const sparkOne = style({
-  transformOrigin: "441px 101px",
-  animation: `${pulse} 1500ms ease-in-out infinite`,
-  "@media": { "(prefers-reduced-motion: reduce)": { animation: "none" } },
-});
-export const sparkTwo = style({
-  transformOrigin: "336px 91px",
-  animation: `${pulse} 1500ms 220ms ease-in-out infinite`,
-  "@media": { "(prefers-reduced-motion: reduce)": { animation: "none" } },
-});
-export const sparkThree = style({
-  transformOrigin: "392px 76px",
-  animation: `${pulse} 1500ms 440ms ease-in-out infinite`,
-  "@media": { "(prefers-reduced-motion: reduce)": { animation: "none" } },
-});
 
-export const neighborhoodBlock = style({
-  opacity: 0.82,
-});
-
-export const communityCluster = style({
-  transformOrigin: "190px 204px",
+export const overlayBadge = style({
+  filter: "drop-shadow(0 6px 10px rgba(24, 24, 24, .18))",
   animation: `${float} 2200ms ease-in-out infinite`,
   "@media": { "(prefers-reduced-motion: reduce)": { animation: "none" } },
-});
-
-export const personBodyLight = style({
-  fill: "none",
-  stroke: vars.color.paper,
-  strokeLinecap: "round",
-  strokeWidth: 6,
-});
-
-export const personBodyDark = style({
-  fill: "none",
-  stroke: vars.color.ink,
-  strokeLinecap: "round",
-  strokeWidth: 5,
 });
