@@ -1,7 +1,16 @@
 export const lisbonMetropolitanArea = "lisbon-metropolitan-area";
 const coimbraRegion = "coimbra-region";
+const madeiraRegion = "madeira";
 
-export const locationRegions = [
+/**
+ * Test-only places, for trying location scenarios. Shown in development, and
+ * elsewhere only when VITE_SHOW_TEST_LOCATIONS is "true", so they never reach
+ * the public directory by accident.
+ */
+export const showTestLocations =
+  import.meta.env.DEV || import.meta.env.VITE_SHOW_TEST_LOCATIONS === "true";
+
+const allLocationRegions = [
   {
     key: lisbonMetropolitanArea,
     label: "Área Metropolitana de Lisboa" as const,
@@ -35,9 +44,17 @@ export const locationRegions = [
     zoom: 12,
     cities: ["Coimbra"],
   },
+  {
+    key: madeiraRegion,
+    label: "Madeira" as const,
+    center: [-16.51, 32.52] as [number, number],
+    zoom: 10,
+    cities: ["Ilhas Desertas"],
+    testOnly: true,
+  },
 ] as const;
 
-export const cities = [
+const allCities = [
   {
     key: "Lisbon",
     label: "Lisbon" as const,
@@ -293,10 +310,30 @@ export const cities = [
       "Norte Rural de Coimbra",
     ] as string[],
   },
+  {
+    // Uninhabited nature reserve southeast of Madeira, so no real community
+    // can be listed there. One neighborhood per island, north to south.
+    key: "Ilhas Desertas",
+    label: "Ilhas Desertas" as const,
+    region: madeiraRegion,
+    center: [-16.51, 32.5245] as [number, number],
+    zoom: 11,
+    neighborhoods: ["Ilhéu Chão", "Deserta Grande", "Bugio"],
+    testOnly: true,
+  },
 ] as const;
 
-export type CityKey = (typeof cities)[number]["key"];
-export type LocationRegionKey = (typeof locationRegions)[number]["key"];
+function isVisible(place: object) {
+  return showTestLocations || !("testOnly" in place && place.testOnly);
+}
+
+export const locationRegions = allLocationRegions.filter((region) => isVisible(region));
+export const cities = allCities.filter((city) => isVisible(city));
+/** Every city, including test ones; for build scripts that generate areas. */
+export { allCities };
+
+export type CityKey = (typeof allCities)[number]["key"];
+export type LocationRegionKey = (typeof allLocationRegions)[number]["key"];
 
 export function getCity(key: CityKey | string) {
   return cities.find((c) => c.key === key) ?? cities[0];
