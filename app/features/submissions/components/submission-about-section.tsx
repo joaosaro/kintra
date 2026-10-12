@@ -87,6 +87,19 @@ export function SubmissionAboutSection({
           />
         </Field>
         <Field
+          label={t("Featured activities")}
+          hint={t("Regular activities or upcoming events, with days and times when you have them.")}
+        >
+          <TextArea
+            name="activities"
+            placeholder={t(
+              "e.g. Saturdays 10:00 – Neighbourhood cleanup\nWednesdays 18:30 – Community dinner",
+            )}
+            rows={4}
+            defaultValue={values.activities ?? ""}
+          />
+        </Field>
+        <Field
           label={
             <>
               {t("Entrance criteria")} <ImportantBadge />

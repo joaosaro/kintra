@@ -485,8 +485,10 @@ const pt = {
   "Sign in to claim": "Iniciar sessão para reivindicar",
   "Sign in to Kintrae with your Google account.": "Entra na Kintrae com a tua conta Google.",
   "Sign in to add yours": "Entra para adicionar a tua",
-  "Sign in after submitting if you want to manage photos or edits.":
-    "Entra depois de submeter se quiseres gerir fotos ou edições.",
+  "You need to <login>sign in</login> to submit a community.":
+    "Precisas de <login>iniciar sessão</login> para submeter uma comunidade.",
+  "Sign in to submit a community.": "Entra para submeter uma comunidade.",
+  "Sign in to add photos.": "Entra para adicionar fotografias.",
   "Sign out": "Sair",
   "Sort: Relevance": "Ordenar: Relevância",
   Source: "Fonte",
@@ -1157,6 +1159,9 @@ const pt = {
   "Not run for profit.": "Sem fins lucrativos.",
   "Some people may be paid, but the group itself is built on community and volunteers, not on making money, even in disguised ways.":
     "Pode haver pessoas remuneradas, mas o grupo assenta na comunidade e no voluntariado, não em gerar lucro, nem de forma encapotada.",
+  "Meant to last.": "Feitas para durar.",
+  "More than a one-off project or a single material goal: people share a sense of belonging and keep it going together.":
+    "Mais do que um projeto pontual ou um único objetivo material: as pessoas partilham um sentimento de pertença e mantêm-na viva em conjunto.",
   "Before you submit images": "Antes de enviares imagens",
   "I have the rights or permission to share these images and let Kintrae use them in the directory. Anyone clearly identifiable agreed to publication; for a child, I have permission from a parent or legal guardian.":
     "Tenho os direitos ou a autorização necessários para partilhar estas imagens e permitir que a Kintrae as use no diretório. Qualquer pessoa claramente identificável concordou com a publicação; no caso de uma criança, tenho autorização do pai, da mãe ou do representante legal.",

@@ -437,44 +437,6 @@ export async function createSubmission(
   throw new Error("Unable to create submission.");
 }
 
-export async function createAnonymousSubmission(
-  supabase: SupabaseClient,
-  values: SubmissionFormValues,
-) {
-  const id = crypto.randomUUID();
-  const basePayload = {
-    ...submissionPayload(values, id),
-    submitter_id: null,
-  };
-  const table = tableForOrganizationType(submissionTypeForWrite(values));
-  const maxSlugAttempts = 3;
-
-  for (let attempt = 0; attempt < maxSlugAttempts; attempt += 1) {
-    const payload = {
-      ...basePayload,
-      slug: placeholderSlug(values.name, attempt),
-    };
-    const { error } = await supabase.from(table).insert(payload);
-
-    if (!error) {
-      return {
-        city: values.city,
-        contactEmail: values.contactEmail,
-        id,
-        name: values.name,
-        organizationType: submissionTypeForWrite(values),
-        websiteUrl: values.websiteUrl,
-      };
-    }
-
-    if (!isDuplicateSlug(error as SubmissionDatabaseError)) {
-      break;
-    }
-  }
-
-  throw new Error("Unable to create anonymous submission.");
-}
-
 export async function updateSubmission(
   supabase: SupabaseClient,
   userId: string,

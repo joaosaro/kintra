@@ -480,8 +480,10 @@ const en = {
   "Sign in to claim": "Sign in to claim",
   "Sign in to Kintrae with your Google account.": "Sign in to Kintrae with your Google account.",
   "Sign in to add yours": "Sign in to add yours",
-  "Sign in after submitting if you want to manage photos or edits.":
-    "Sign in after submitting if you want to manage photos or edits.",
+  "You need to <login>sign in</login> to submit a community.":
+    "You need to <login>sign in</login> to submit a community.",
+  "Sign in to submit a community.": "Sign in to submit a community.",
+  "Sign in to add photos.": "Sign in to add photos.",
   "Sign out": "Sign out",
   "Sort: Relevance": "Sort: Relevance",
   Source: "Source",
@@ -1136,6 +1138,9 @@ const en = {
   "Not run for profit.": "Not run for profit.",
   "Some people may be paid, but the group itself is built on community and volunteers, not on making money, even in disguised ways.":
     "Some people may be paid, but the group itself is built on community and volunteers, not on making money, even in disguised ways.",
+  "Meant to last.": "Meant to last.",
+  "More than a one-off project or a single material goal: people share a sense of belonging and keep it going together.":
+    "More than a one-off project or a single material goal: people share a sense of belonging and keep it going together.",
   "Before you submit images": "Before you submit images",
   "I have the rights or permission to share these images and let Kintrae use them in the directory. Anyone clearly identifiable agreed to publication; for a child, I have permission from a parent or legal guardian.":
     "I have the rights or permission to share these images and let Kintrae use them in the directory. Anyone clearly identifiable agreed to publication; for a child, I have permission from a parent or legal guardian.",

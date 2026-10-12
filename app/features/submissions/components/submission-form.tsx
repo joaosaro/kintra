@@ -1,6 +1,6 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useCallback, useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { Form, Link } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
@@ -11,7 +11,6 @@ import { useLocalizedPath } from "~/lib/i18n-react";
 import { MediaRightsConfirmation } from "./media-rights-confirmation";
 import { SubmissionAboutSection } from "./submission-about-section";
 import { SubmissionContactSection } from "./submission-contact-section";
-import { SubmissionEligibilityChecklist } from "./submission-eligibility-checklist";
 import { SubmissionEntityTypeSection } from "./submission-entity-type-section";
 import { type TKey } from "./submission-form-options";
 import * as styles from "./submission-form.css";
@@ -68,6 +67,7 @@ export function SubmissionForm({
 }: SubmissionFormProps) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
+  const loginPath = `${localizedPath("/login")}?next=${encodeURIComponent(localizedPath("/submissions/new"))}`;
   const [selectedCity, setSelectedCity] = useState(values.city);
   const [hasNewLogo, setHasNewLogo] = useState(false);
   const [hasNewPhotos, setHasNewPhotos] = useState(false);
@@ -90,6 +90,14 @@ export function SubmissionForm({
     <div className={styles.page}>
       <SiteHeader />
       <main className={styles.main}>
+        {isAuthenticated ? null : (
+          <Alert className={styles.signInNotice} tone="warning">
+            <Trans
+              components={{ login: <Link className={styles.signInLink} to={loginPath} /> }}
+              i18nKey="You need to <login>sign in</login> to submit a community."
+            />
+          </Alert>
+        )}
         <header className={styles.intro}>
           <p className={styles.eyebrow}>{t("Community knowledge")}</p>
           <h1 className={styles.title}>{t("Submit a community")}</h1>
@@ -100,9 +108,12 @@ export function SubmissionForm({
           </p>
         </header>
 
-        <SubmissionEligibilityChecklist />
-
-        <Form method="post" encType="multipart/form-data" className={styles.form}>
+        <Form
+          method="post"
+          encType="multipart/form-data"
+          className={isAuthenticated ? styles.form : `${styles.form} ${styles.formLocked}`}
+          inert={!isAuthenticated}
+        >
           {submitted ? (
             <Alert tone="success">{t("Thanks. Your contribution is now under review.")}</Alert>
           ) : null}

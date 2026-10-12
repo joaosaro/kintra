@@ -11,11 +11,7 @@ import {
   removeOrganizationLogo,
   uploadOrganizationLogo,
 } from "./media.server";
-import {
-  createAnonymousSubmission,
-  createSubmission,
-  updateSubmission,
-} from "./submissions.server";
+import { createSubmission, updateSubmission } from "./submissions.server";
 import { submissionFormFromFormData, validateSubmission } from "./validation";
 
 import type { SupabaseClient, User } from "@supabase/supabase-js";
@@ -37,6 +33,14 @@ export async function handleSubmissionAction({
 }) {
   const value = (name: string) => String(formData.get(name) ?? "");
   const values = submissionFormFromFormData(formData);
+
+  if (!user) {
+    return data(
+      { errors: { form: "Sign in to submit a community." }, values },
+      { headers, status: 401 },
+    );
+  }
+
   const errors = validateSubmission(values, {
     organizationLegalForm: value("organizationLegalForm"),
     organizationType: value("organizationType"),
@@ -44,22 +48,6 @@ export async function handleSubmissionAction({
 
   if (Object.keys(errors).length > 0) {
     return data({ errors, values }, { headers, status: 400 });
-  }
-
-  if (!user && id) {
-    throw new Response("Sign in required.", {
-      headers,
-      status: 401,
-    });
-  }
-
-  if (!user) {
-    const submission = await createAnonymousSubmission(supabase, values);
-    await notifyOrganizationSubmission(submission);
-
-    return redirect(`${localizePath(locale, "/submissions/new")}?submitted=1`, {
-      headers,
-    });
   }
 
   const orderedPhotos = getOrderedPhotoUpload(formData);
