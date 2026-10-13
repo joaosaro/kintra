@@ -4,10 +4,14 @@ import { MyOrganizationsPage } from "~/features/ownership/components/my-organiza
 import { requireUser } from "~/lib/auth/require-user.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
 import {
+  handleMyOrganizationsIntent,
+  isMyOrganizationsActionError,
+} from "~/lib/ownership/my-organizations-actions.server";
+import {
   listManagedOrganizations,
   listOwnOrganizationClaims,
-  relinquishOrganizationOwnership,
 } from "~/lib/ownership/ownership.server";
+import { listOwnOrganizationRemovalRequests } from "~/lib/ownership/removal-requests.server";
 
 import type { Route } from "./+types/profile.organizations";
 
@@ -23,12 +27,13 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     request,
     localizePath(locale, "/profile/organizations"),
   );
-  const [organizations, claims] = await Promise.all([
+  const [organizations, claims, removalRequests] = await Promise.all([
     listManagedOrganizations(supabase, user.id),
     listOwnOrganizationClaims(supabase, user.id),
+    listOwnOrganizationRemovalRequests(supabase, user.id),
   ]);
 
-  return data({ claims, locale, organizations }, { headers });
+  return data({ claims, locale, organizations, removalRequests }, { headers });
 }
 
 export async function action({ params, request }: Route.ActionArgs) {
@@ -37,17 +42,22 @@ export async function action({ params, request }: Route.ActionArgs) {
     request,
     localizePath(locale, "/profile/organizations"),
   );
-  const formData = await request.formData();
+  const error = await handleMyOrganizationsIntent(supabase, await request.formData());
 
-  if (formData.get("intent") === "relinquish") {
-    await relinquishOrganizationOwnership(supabase, String(formData.get("organizationId") ?? ""));
+  if (error) {
+    return data({ error }, { headers, status: 400 });
   }
 
   return redirect(localizePath(locale, "/profile/organizations"), { headers });
 }
 
-export default function ProfileOrganizations({ loaderData }: Route.ComponentProps) {
+export default function ProfileOrganizations({ actionData, loaderData }: Route.ComponentProps) {
   return (
-    <MyOrganizationsPage claims={loaderData.claims} organizations={loaderData.organizations} />
+    <MyOrganizationsPage
+      actionError={isMyOrganizationsActionError(actionData?.error) ? actionData.error : null}
+      claims={loaderData.claims}
+      organizations={loaderData.organizations}
+      removalRequests={loaderData.removalRequests}
+    />
   );
 }

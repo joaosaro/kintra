@@ -1210,6 +1210,36 @@ const en = {
   "Next step": "Next step",
   "Optional, but it adds more relevance to the profile.":
     "Optional, but it adds more relevance to the profile.",
+  "Request removal": "Request removal",
+  "A curator will review your request. If approved, {{name}} and its photos are permanently deleted from Kintrae.":
+    "A curator will review your request. If approved, {{name}} and its photos are permanently deleted from Kintrae.",
+  "Why should this organization be removed?": "Why should this organization be removed?",
+  "Send removal request": "Send removal request",
+  "We could not remove you as manager. Try again.":
+    "We could not remove you as manager. Try again.",
+  "A removal request for this organization is already waiting for review.":
+    "A removal request for this organization is already waiting for review.",
+  "We could not send the removal request. Try again.":
+    "We could not send the removal request. Try again.",
+  "Explain why the organization should be removed.":
+    "Explain why the organization should be removed.",
+  Removed: "Removed",
+  "Waiting for review": "Waiting for review",
+  "Not removed": "Not removed",
+  "Removal requested": "Removal requested",
+  "Removal requests": "Removal requests",
+  "Curator note": "Curator note",
+  Reason: "Reason",
+  "I understand that deleting removes the organization, its photos, claims, connections, and saves permanently.":
+    "I understand that deleting removes the organization, its photos, claims, connections, and saves permanently.",
+  "Delete organization": "Delete organization",
+  "Keep organization": "Keep organization",
+  "Confirm that you understand deletion is permanent.":
+    "Confirm that you understand deletion is permanent.",
+  "We could not complete the removal review. Reload and try again.":
+    "We could not complete the removal review. Reload and try again.",
+  "Owners asked for these organizations to be deleted. Check the reason before approving; deletion cannot be undone.":
+    "Owners asked for these organizations to be deleted. Check the reason before approving; deletion cannot be undone.",
 } as const;
 
 export default en;

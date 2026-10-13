@@ -31,3 +31,24 @@ export type OrganizationClaim = {
   claimantEmail?: string;
   createdAt: string;
 };
+
+export type OrganizationRemovalRequestStatus = "pending" | "approved" | "rejected";
+
+export type OrganizationRemovalRequest = {
+  createdAt: string;
+  id: string;
+  organizationId: string;
+  organizationName: string;
+  organizationSlug: string;
+  reason: string;
+  reviewNote: string | null;
+  status: OrganizationRemovalRequestStatus;
+};
+
+export type MyOrganizationsActionError =
+  | "relinquish_failed"
+  | "removal_duplicate"
+  | "removal_failed"
+  | "removal_reason";
+
+export type OwnershipReviewActionError = "removal_confirmation" | "removal_failed";

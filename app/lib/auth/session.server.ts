@@ -3,6 +3,7 @@ import {
   countIncompleteManagedOrganizations,
   countPendingOrganizationClaims,
 } from "~/lib/ownership/ownership.server";
+import { countPendingOrganizationRemovalRequests } from "~/lib/ownership/removal-requests.server";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 import { countNewTeamJoinRequests } from "~/lib/team/team-join.server";
 
@@ -78,15 +79,16 @@ export async function loadRootAuthState(request: Request): Promise<{
   let pendingTeamJoinRequestCount: number | null = null;
 
   if (role === "curator" || role === "admin") {
-    const [{ count }, ownershipCount] = await Promise.all([
+    const [{ count }, ownershipCount, removalCount] = await Promise.all([
       supabase
         .from("directory_entries")
         .select("id", { count: "exact", head: true })
         .eq("status", "pending_review"),
       countPendingOrganizationClaims(supabase),
+      countPendingOrganizationRemovalRequests(supabase),
     ]);
     pendingReviewCount = count ?? 0;
-    pendingOwnershipClaimCount = ownershipCount;
+    pendingOwnershipClaimCount = ownershipCount + removalCount;
   }
 
   if (role === "admin") {

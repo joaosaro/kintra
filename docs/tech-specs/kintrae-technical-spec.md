@@ -235,6 +235,16 @@ media metadata are also split by entry kind:
 - `spaces_photos`
 - `initiatives_photos`
 
+Owner removal requests live in one table, `organization_removal_requests`,
+keyed by `organization_id` plus `organization_type` without a foreign key so the
+audit row outlives the deleted entry. Owners create requests only through
+`request_organization_removal`; curators decide through
+`review_organization_removal_request`, which deletes the entry in the same
+transaction and returns its storage object paths for server-side cleanup with the
+admin client. `relinquish_organization_ownership` sets
+`kintrae.ownership_operation` so `protect_owner_managed_fields` allows the owner
+to clear their own `owner_user_id`.
+
 Authenticated organization viewers can read all member-affiliation rows and
 their connected member profiles. Anonymous viewers do not receive affiliation
 records; the application may show aggregate counts and blurred placeholders.

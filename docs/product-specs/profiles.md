@@ -65,6 +65,12 @@ member manages, with links to view and edit them. The dedicated My organizations
 page also shows their ownership claims. These lists are personal, even for
 curators and administrators.
 
+From My organizations, an owner can stop managing an organization, which returns
+it to Kintrae management without changing the public record. An owner can also
+ask for the organization to be removed by giving a reason. Removal is never
+immediate: a curator reviews the request, and only an approved request deletes
+the organization. The owner sees each request's status and any curator note.
+
 ### Profile Completion
 
 Owners see a checklist with a percentage so it is clear what matters. How to

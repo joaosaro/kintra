@@ -60,3 +60,15 @@ export const status = style({
   fontWeight: 700,
   textTransform: "capitalize",
 });
+export const disclosure = style({
+  display: "grid",
+  gap: 14,
+  paddingTop: 12,
+  borderTop: `1px solid ${vars.color.line}`,
+});
+export const disclosureSummary = style({
+  width: "fit-content",
+  color: vars.color.muted,
+  cursor: "pointer",
+  fontWeight: 700,
+});
