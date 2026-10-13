@@ -89,7 +89,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "sharing",
           title: "Recipients and transfers",
           paragraphs: [
-            "Data may be processed by service providers used for authentication, hosting and database operations, email delivery, maps, geocoding, and security. Current architecture references Google authentication, Supabase, Resend, OpenFreeMap, Photon, and Nominatim. The final provider list, roles, regions, transfer safeguards, and contract disclosures must be verified before launch.",
+            "Data may be processed by service providers used for authentication, hosting and database operations, email delivery, maps, geocoding, and security. Current architecture references Google and Discord authentication, Supabase, Resend, OpenFreeMap, Photon, and Nominatim. The final provider list, roles, regions, transfer safeguards, and contract disclosures must be verified before launch.",
           ],
         },
         {
@@ -260,7 +260,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "external",
           title: "External requests",
           paragraphs: [
-            "Map tiles use OpenFreeMap and Cloudflare. Address and boundary searches pass through Kintrae to Photon or OpenStreetMap Nominatim, which receive the search text but not your browser's network address. Sign-in and data hosting use Supabase and, when selected, Google OAuth. Do not enter a confidential address in location search.",
+            "Map tiles use OpenFreeMap and Cloudflare. Address and boundary searches pass through Kintrae to Photon or OpenStreetMap Nominatim, which receive the search text but not your browser's network address. Sign-in and data hosting use Supabase and, when selected, Google or Discord OAuth. Do not enter a confidential address in location search.",
           ],
         },
         {
@@ -461,7 +461,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "sharing",
           title: "Destinatários e transferências",
           paragraphs: [
-            "Os dados podem ser tratados por prestadores usados para autenticação, alojamento e base de dados, envio de email, mapas, geocodificação e segurança. A arquitetura atual referencia Google, Supabase, Resend, OpenFreeMap, Photon e Nominatim. A lista final, funções, regiões, salvaguardas de transferência e contratos devem ser verificados antes do lançamento.",
+            "Os dados podem ser tratados por prestadores usados para autenticação, alojamento e base de dados, envio de email, mapas, geocodificação e segurança. A arquitetura atual referencia Google, Discord, Supabase, Resend, OpenFreeMap, Photon e Nominatim. A lista final, funções, regiões, salvaguardas de transferência e contratos devem ser verificados antes do lançamento.",
           ],
         },
         {
@@ -627,7 +627,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "external",
           title: "Pedidos externos",
           paragraphs: [
-            "Os mapas usam OpenFreeMap e Cloudflare. As pesquisas de morada e limites geográficos passam pela Kintrae para o Photon ou OpenStreetMap Nominatim, que recebem o texto pesquisado mas não o endereço de rede do teu navegador. O início de sessão e o alojamento de dados usam Supabase e, quando escolhido, Google OAuth. Não introduzas uma morada confidencial na pesquisa.",
+            "Os mapas usam OpenFreeMap e Cloudflare. As pesquisas de morada e limites geográficos passam pela Kintrae para o Photon ou OpenStreetMap Nominatim, que recebem o texto pesquisado mas não o endereço de rede do teu navegador. O início de sessão e o alojamento de dados usam Supabase e, quando escolhido, Google ou Discord OAuth. Não introduzas uma morada confidencial na pesquisa.",
           ],
         },
         {

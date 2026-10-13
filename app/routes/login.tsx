@@ -13,10 +13,10 @@ import * as styles from "./login.css";
 import type { Route } from "./+types/login";
 
 const errorMessages = {
-  missing_oauth_code:
-    "Google did not return the information needed to sign you in. Please try again.",
-  oauth_callback_failed: "We could not complete your Google sign-in. Please try again.",
-  oauth_start_failed: "Google sign-in is not available right now. Please try again later.",
+  missing_oauth_code: "We did not receive the information needed to sign you in. Please try again.",
+  oauth_callback_failed: "We could not complete your sign-in. Please try again.",
+  oauth_cancelled: "Sign-in was cancelled. Choose an account to continue.",
+  oauth_start_failed: "Sign-in is not available right now. Please try again later.",
 } as const;
 
 export function meta({ loaderData }: Route.MetaArgs) {
@@ -26,7 +26,7 @@ export function meta({ loaderData }: Route.MetaArgs) {
     { title: translate(locale, "Sign in - Kintrae") },
     {
       name: "description",
-      content: translate(locale, "Sign in to Kintrae with your Google account."),
+      content: translate(locale, "Sign in to Kintrae with your Google or Discord account."),
     },
   ];
 }
@@ -76,7 +76,9 @@ export default function Login({ loaderData }: Route.ComponentProps) {
             {t("Sign in to Kintrae")}
           </h1>
           <p className={styles.description}>
-            {t("Use your Google account to save organizations and take part in local communities.")}
+            {t(
+              "Use your Google or Discord account to save organizations and take part in local communities.",
+            )}
           </p>
           {loaderData.errorMessage ? (
             <p className={styles.error} role="alert">
@@ -89,8 +91,14 @@ export default function Login({ loaderData }: Route.ComponentProps) {
             </span>
             {t("Continue with Google")}
           </a>
+          <a className={styles.discord} href={`/auth/discord?${search.toString()}`}>
+            <span className={styles.discordMark} aria-hidden="true">
+              D
+            </span>
+            {t("Continue with Discord")}
+          </a>
           <p className={styles.privacy}>
-            {t("Kintrae receives your name, email, and profile photo from Google.")}
+            {t("Kintrae receives your name, email, and profile photo from the account you choose.")}
           </p>
           <LegalLinks pages={["privacy", "legal-notice"]} />
           <Link className={styles.back} to={localizedPath("/")}>

@@ -25,6 +25,13 @@ export async function loader({ request }: Route.LoaderArgs) {
   const next = getSafeReturnPath(requestUrl.searchParams.get("next"));
   const code = requestUrl.searchParams.get("code");
   const { headers, supabase } = createSupabaseServerClient(request);
+  const providerError = requestUrl.searchParams.get("error");
+
+  if (providerError) {
+    const error = providerError === "access_denied" ? "oauth_cancelled" : "oauth_callback_failed";
+
+    return redirect(await getLoginErrorRedirect(error, next, request, supabase), { headers });
+  }
 
   if (!code) {
     return redirect(await getLoginErrorRedirect("missing_oauth_code", next, request, supabase), {
