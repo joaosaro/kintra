@@ -3,10 +3,8 @@ import { data, redirect } from "react-router";
 import { MyOrganizationsPage } from "~/features/ownership/components/my-organizations-page";
 import { requireUser } from "~/lib/auth/require-user.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
-import {
-  handleMyOrganizationsIntent,
-  isMyOrganizationsActionError,
-} from "~/lib/ownership/my-organizations-actions.server";
+import { isMyOrganizationsActionError } from "~/lib/ownership/action-errors";
+import { handleMyOrganizationsIntent } from "~/lib/ownership/my-organizations-actions.server";
 import {
   listManagedOrganizations,
   listOwnOrganizationClaims,

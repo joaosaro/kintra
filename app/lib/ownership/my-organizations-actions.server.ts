@@ -4,15 +4,6 @@ import { parseRemovalReason, requestOrganizationRemoval } from "./removal-reques
 import type { MyOrganizationsActionError } from "./types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-export function isMyOrganizationsActionError(value: unknown): value is MyOrganizationsActionError {
-  return (
-    value === "relinquish_failed" ||
-    value === "removal_duplicate" ||
-    value === "removal_failed" ||
-    value === "removal_reason"
-  );
-}
-
 function isUniqueViolation(error: unknown) {
   return typeof error === "object" && error !== null && "code" in error && error.code === "23505";
 }
