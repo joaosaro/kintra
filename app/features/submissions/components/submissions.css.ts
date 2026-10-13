@@ -92,7 +92,12 @@ globalStyle(`${details} > div`, {
   borderBottom: `1px solid ${vars.color.line}`,
 });
 globalStyle(`${details} dt`, { color: vars.color.muted, fontWeight: 650 });
-globalStyle(`${details} dd`, { margin: 0, overflowWrap: "anywhere", lineHeight: 1.55 });
+globalStyle(`${details} dd`, {
+  margin: 0,
+  overflowWrap: "anywhere",
+  lineHeight: 1.55,
+  whiteSpace: "pre-line",
+});
 export const gallery = style({ paddingTop: 42 });
 globalStyle(`${gallery} h2`, { margin: "0 0 20px" });
 globalStyle(`${gallery} > div`, {

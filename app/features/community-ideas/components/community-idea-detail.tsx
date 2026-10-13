@@ -96,8 +96,8 @@ export function CommunityIdeaDetail({
             {idea.moderationDecision && (isOwner || privilegedAccess) ? (
               <section className={styles.section}>
                 <h2>{t("Moderation decision")}</h2>
-                <p>{idea.moderationDecision.outcomeSummary}</p>
-                <p>
+                <p className={styles.multiline}>{idea.moderationDecision.outcomeSummary}</p>
+                <p className={styles.multiline}>
                   <strong>{t("Factual basis")}:</strong> {idea.moderationDecision.factualBasis}
                 </p>
                 <p>
@@ -121,7 +121,7 @@ export function CommunityIdeaDetail({
                   {idea.moderationDecision.automationUsed ? t("Used") : t("Not used")}
                 </p>
                 {idea.moderationDecision.redressInformation ? (
-                  <p>
+                  <p className={styles.multiline}>
                     <strong>{t("Redress information")}:</strong>{" "}
                     {idea.moderationDecision.redressInformation}
                   </p>

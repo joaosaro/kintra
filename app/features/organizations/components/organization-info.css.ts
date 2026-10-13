@@ -17,4 +17,5 @@ globalStyle(`${infoRow} p`, {
   margin: "3px 0 0",
   color: vars.color.muted,
   lineHeight: 1.5,
+  whiteSpace: "pre-line",
 });

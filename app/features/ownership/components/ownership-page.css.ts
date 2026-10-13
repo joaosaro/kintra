@@ -36,7 +36,13 @@ export const cardHeader = style({
   gap: 16,
 });
 export const cardTitle = style({ margin: 0, fontSize: 22 });
-export const muted = style({ margin: 0, color: vars.color.muted, lineHeight: 1.5 });
+export const muted = style({
+  margin: 0,
+  color: vars.color.muted,
+  lineHeight: 1.5,
+  whiteSpace: "pre-line",
+});
+export const multiline = style({ whiteSpace: "pre-line" });
 export const actions = style({ display: "flex", flexWrap: "wrap", gap: 10 });
 export const field = style({ display: "grid", gap: 7 });
 export const input = style({

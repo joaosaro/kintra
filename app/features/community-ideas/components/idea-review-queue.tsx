@@ -37,7 +37,7 @@ export function IdeaReviewQueue({ ideas }: { ideas: CommunityIdeaSummary[] }) {
               <article className={styles.card} key={idea.id}>
                 <div>
                   <h2>{idea.title}</h2>
-                  <p>{idea.summary}</p>
+                  <p className={styles.multiline}>{idea.summary}</p>
                 </div>
                 <div className={styles.actions}>
                   <ButtonLink to={localizedPath(`/ideas/${idea.slug}`)}>

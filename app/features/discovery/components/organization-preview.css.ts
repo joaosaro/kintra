@@ -63,6 +63,7 @@ export const mediaFallback = style([media, { position: "relative" }]);
 export const copy = style({ minWidth: 0, padding: "6px 34px 6px 0" });
 globalStyle(`${copy} h2`, { margin: "3px 0 5px", fontSize: 20, lineHeight: 1.15 });
 globalStyle(`${copy} > p`, { margin: "5px 0", fontSize: 13, lineHeight: 1.4 });
+export const description = style({ whiteSpace: "pre-line" });
 export const category = style({ margin: "0 !important", fontWeight: 700 });
 export const meta = style({
   display: "flex",

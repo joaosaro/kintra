@@ -22,7 +22,7 @@ export function OrganizationRemovalReviewCard({ request }: OrganizationRemovalRe
         <h3 className={styles.cardTitle}>{request.organizationName}</h3>
         <span className={styles.status}>{t("Removal requested")}</span>
       </div>
-      <p>
+      <p className={styles.multiline}>
         <strong>{t("Reason")}:</strong> {request.reason}
       </p>
       <Form className={styles.form} method="post" reloadDocument>
