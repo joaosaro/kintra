@@ -1,3 +1,4 @@
+import { notifyDataRightsRequest } from "~/lib/notifications/admin-notifications.server";
 import { consumeAnonymousFormRateLimit } from "~/lib/security/anonymous-form-rate-limit.server";
 
 import {
@@ -91,6 +92,14 @@ export async function submitDataRightsRequest({
   if (error) {
     throw new Error("Unable to submit the data-rights request.");
   }
+
+  await notifyDataRightsRequest({
+    description,
+    id,
+    requesterEmail,
+    requesterName: requesterName || null,
+    requestType: type,
+  });
 
   return { id, values };
 }
