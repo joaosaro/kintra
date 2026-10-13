@@ -4,10 +4,6 @@ import { reviewOrganizationRemovalRequest } from "./removal-requests.server";
 import type { OwnershipReviewActionError } from "./types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-export function isOwnershipReviewActionError(value: unknown): value is OwnershipReviewActionError {
-  return value === "removal_confirmation" || value === "removal_failed";
-}
-
 export async function handleOwnershipReviewIntent(
   supabase: SupabaseClient,
   formData: FormData,

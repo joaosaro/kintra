@@ -3,10 +3,8 @@ import { data, redirect } from "react-router";
 import { OwnershipReviewPage } from "~/features/ownership/components/ownership-review-page";
 import { requireCurator } from "~/lib/auth/require-curator.server";
 import { localizePath, normalizeLocale } from "~/lib/i18n";
-import {
-  handleOwnershipReviewIntent,
-  isOwnershipReviewActionError,
-} from "~/lib/ownership/ownership-review-actions.server";
+import { isOwnershipReviewActionError } from "~/lib/ownership/action-errors";
+import { handleOwnershipReviewIntent } from "~/lib/ownership/ownership-review-actions.server";
 import { listPendingOrganizationClaims } from "~/lib/ownership/ownership.server";
 import { listPendingOrganizationRemovalRequests } from "~/lib/ownership/removal-requests.server";
 
