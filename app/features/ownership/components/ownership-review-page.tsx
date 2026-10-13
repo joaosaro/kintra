@@ -2,15 +2,35 @@ import { useTranslation } from "react-i18next";
 import { Form } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
+import { Alert } from "~/components/ui/alert";
 import { Button, ButtonLink } from "~/components/ui/button";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
+import { OrganizationRemovalReviewCard } from "./organization-removal-review-card";
 import * as styles from "./ownership-page.css";
 
-import type { OrganizationClaim } from "~/lib/ownership/types";
+import type {
+  OrganizationClaim,
+  OrganizationRemovalRequest,
+  OwnershipReviewActionError,
+} from "~/lib/ownership/types";
 
-export function OwnershipReviewPage({ claims }: { claims: OrganizationClaim[] }) {
+export type OwnershipReviewPageProps = {
+  actionError: OwnershipReviewActionError | null;
+  claims: OrganizationClaim[];
+  removalRequests: OrganizationRemovalRequest[];
+};
+
+export function OwnershipReviewPage({
+  actionError,
+  claims,
+  removalRequests,
+}: OwnershipReviewPageProps) {
   const { t } = useTranslation();
+  const actionErrorMessages: Record<OwnershipReviewActionError, string> = {
+    removal_confirmation: t("Confirm that you understand deletion is permanent."),
+    removal_failed: t("We could not complete the removal review. Reload and try again."),
+  };
   const localizedPath = useLocalizedPath();
   const getClaimantLabel = (claim: OrganizationClaim) => {
     if (claim.claimantName) {
@@ -37,6 +57,7 @@ export function OwnershipReviewPage({ claims }: { claims: OrganizationClaim[] })
             )}
           </p>
         </header>
+        {actionError ? <Alert tone="error">{actionErrorMessages[actionError]}</Alert> : null}
         {claims.length === 0 ? (
           <p className={styles.muted}>{t("No ownership claims need review.")}</p>
         ) : (
@@ -94,6 +115,21 @@ export function OwnershipReviewPage({ claims }: { claims: OrganizationClaim[] })
             ))}
           </div>
         )}
+        {removalRequests.length > 0 ? (
+          <section className={styles.section}>
+            <h2>{t("Removal requests")}</h2>
+            <p className={styles.muted}>
+              {t(
+                "Owners asked for these organizations to be deleted. Check the reason before approving; deletion cannot be undone.",
+              )}
+            </p>
+            <div className={styles.list}>
+              {removalRequests.map((request) => (
+                <OrganizationRemovalReviewCard key={request.id} request={request} />
+              ))}
+            </div>
+          </section>
+        ) : null}
       </main>
     </div>
   );

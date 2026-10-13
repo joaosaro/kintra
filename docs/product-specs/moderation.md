@@ -37,6 +37,15 @@ approve, reject, or request more information for the claim. Approval gives the
 claimant management access to that organization and may replace the previous
 owner when the claim challenged existing ownership.
 
+## Organization Removal Review Journey
+
+Owners can ask for an organization they manage to be removed. Pending removal
+requests appear on the ownership review page with the owner's reason. A curator
+can keep the organization or delete it. Deletion requires an explicit
+confirmation, cannot be undone, and permanently removes the organization with
+its photos, logo, claims, member connections, and saves. The request record
+keeps the organization name, reason, decision, and reviewer for audit.
+
 ## Media Behavior
 
 Curators review submitted media as part of public record quality. They may keep,

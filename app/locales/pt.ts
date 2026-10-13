@@ -1231,6 +1231,36 @@ const pt = {
   "Next step": "Próximo passo",
   "Optional, but it adds more relevance to the profile.":
     "Opcional, mas dá mais relevância ao perfil.",
+  "Request removal": "Pedir remoção",
+  "A curator will review your request. If approved, {{name}} and its photos are permanently deleted from Kintrae.":
+    "Uma pessoa da curadoria vai rever o teu pedido. Se for aprovado, {{name}} e as respetivas fotografias são eliminadas permanentemente da Kintrae.",
+  "Why should this organization be removed?": "Porque deve esta organização ser removida?",
+  "Send removal request": "Enviar pedido de remoção",
+  "We could not remove you as manager. Try again.":
+    "Não foi possível deixares de gerir esta organização. Tenta novamente.",
+  "A removal request for this organization is already waiting for review.":
+    "Já existe um pedido de remoção desta organização à espera de revisão.",
+  "We could not send the removal request. Try again.":
+    "Não foi possível enviar o pedido de remoção. Tenta novamente.",
+  "Explain why the organization should be removed.":
+    "Explica porque deve a organização ser removida.",
+  Removed: "Removida",
+  "Waiting for review": "À espera de revisão",
+  "Not removed": "Não removida",
+  "Removal requested": "Remoção pedida",
+  "Removal requests": "Pedidos de remoção",
+  "Curator note": "Nota da curadoria",
+  Reason: "Motivo",
+  "I understand that deleting removes the organization, its photos, claims, connections, and saves permanently.":
+    "Compreendo que a eliminação remove permanentemente a organização, as fotografias, os pedidos de propriedade, as ligações e os guardados.",
+  "Delete organization": "Eliminar organização",
+  "Keep organization": "Manter organização",
+  "Confirm that you understand deletion is permanent.":
+    "Confirma que compreendes que a eliminação é permanente.",
+  "We could not complete the removal review. Reload and try again.":
+    "Não foi possível concluir a revisão da remoção. Recarrega a página e tenta novamente.",
+  "Owners asked for these organizations to be deleted. Check the reason before approving; deletion cannot be undone.":
+    "As pessoas responsáveis pediram a eliminação destas organizações. Verifica o motivo antes de aprovar; a eliminação não pode ser desfeita.",
 } satisfies Record<keyof typeof en, string>;
 
 export default pt;
