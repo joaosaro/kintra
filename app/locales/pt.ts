@@ -230,6 +230,7 @@ const pt = {
   "Add a community": "Adicionar comunidade",
   Contribute: "Contribuir",
   "Continue with Google": "Continuar com Google",
+  "Continue with Discord": "Continuar com Discord",
   Delete: "Eliminar",
   "Delete draft": "Eliminar rascunho",
   "Delete submission": "Eliminar contribuição",
@@ -307,10 +308,12 @@ const pt = {
     "Perguntas frequentes sobre como a Kintrae classifica organizações.",
   Association: "Associação",
   Food: "Alimentação",
-  "Google did not return the information needed to sign you in. Please try again.":
-    "A Google não devolveu a informação necessária para iniciar sessão. Tenta novamente.",
-  "Google sign-in is not available right now. Please try again later.":
-    "O início de sessão com Google não está disponível neste momento. Tenta novamente mais tarde.",
+  "We did not receive the information needed to sign you in. Please try again.":
+    "Não recebemos a informação necessária para iniciar sessão. Tenta novamente.",
+  "Sign-in is not available right now. Please try again later.":
+    "O início de sessão não está disponível neste momento. Tenta novamente mais tarde.",
+  "Sign-in was cancelled. Choose an account to continue.":
+    "O início de sessão foi cancelado. Escolhe uma conta para continuar.",
   Health: "Saúde",
   "Help reviewers verify the information.": "Ajuda os revisores a verificar a informação.",
   "Has stated public position": "Tem posição pública declarada",
@@ -339,8 +342,8 @@ const pt = {
   "Kintrae managed": "Gerida pela Kintrae",
   "Know this place?": "Conheces este lugar?",
   "Know a missing community?": "Conheces uma comunidade em falta?",
-  "Kintrae receives your name, email, and profile photo from Google.":
-    "A Kintrae recebe o teu nome, email e fotografia de perfil da Google.",
+  "Kintrae receives your name, email, and profile photo from the account you choose.":
+    "A Kintrae recebe o teu nome, email e fotografia de perfil da conta que escolheres.",
   Language: "Idioma",
   Latitude: "Latitude",
   Leisure: "Lazer",
@@ -485,7 +488,8 @@ const pt = {
   "Sign in - Kintrae": "Entrar - Kintrae",
   "Sign in to Kintrae": "Entrar na Kintrae",
   "Sign in to claim": "Iniciar sessão para reivindicar",
-  "Sign in to Kintrae with your Google account.": "Entra na Kintrae com a tua conta Google.",
+  "Sign in to Kintrae with your Google or Discord account.":
+    "Entra na Kintrae com a tua conta Google ou Discord.",
   "Sign in to add yours": "Entra para adicionar a tua",
   "You need to <login>sign in</login> to submit a community.":
     "Precisas de <login>iniciar sessão</login> para submeter uma comunidade.",
@@ -708,8 +712,8 @@ const pt = {
   "Update my connection": "Atualizar a minha ligação",
   "URL slug": "Slug do URL",
   "Used in the public URL: /organizations/{slug}": "Usado no URL público: /organizations/{slug}",
-  "Use your Google account to save organizations and take part in local communities.":
-    "Usa a tua conta Google para guardar organizações e participar em comunidades locais.",
+  "Use your Google or Discord account to save organizations and take part in local communities.":
+    "Usa a tua conta Google ou Discord para guardar organizações e participar em comunidades locais.",
   Accessible: "Acessível",
   Advocacy: "Defesa de causas",
   Children: "Crianças",
@@ -743,8 +747,8 @@ const pt = {
   "View umbrella": "Ver organização-mãe",
   "Show local spaces": "Mostrar espaços locais",
   "View your Kintrae account information.": "Consulta as informações da tua conta Kintrae.",
-  "We could not complete your Google sign-in. Please try again.":
-    "Não foi possível concluir o início de sessão com Google. Tenta novamente.",
+  "We could not complete your sign-in. Please try again.":
+    "Não foi possível concluir o início de sessão. Tenta novamente.",
   "We could not save your draft. Please try again.":
     "Não foi possível guardar o teu rascunho. Tenta novamente.",
   "We could not submit your contribution. Please try again.":

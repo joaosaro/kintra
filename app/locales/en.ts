@@ -225,6 +225,7 @@ const en = {
   "Add a community": "Add a community",
   Contribute: "Contribute",
   "Continue with Google": "Continue with Google",
+  "Continue with Discord": "Continue with Discord",
   Delete: "Delete",
   "Delete draft": "Delete draft",
   "Delete submission": "Delete submission",
@@ -302,10 +303,12 @@ const en = {
     "Frequently asked questions about how Kintrae classifies organizations.",
   Association: "Association",
   Food: "Food",
-  "Google did not return the information needed to sign you in. Please try again.":
-    "Google did not return the information needed to sign you in. Please try again.",
-  "Google sign-in is not available right now. Please try again later.":
-    "Google sign-in is not available right now. Please try again later.",
+  "We did not receive the information needed to sign you in. Please try again.":
+    "We did not receive the information needed to sign you in. Please try again.",
+  "Sign-in is not available right now. Please try again later.":
+    "Sign-in is not available right now. Please try again later.",
+  "Sign-in was cancelled. Choose an account to continue.":
+    "Sign-in was cancelled. Choose an account to continue.",
   Health: "Health",
   "Help reviewers verify the information.": "Help reviewers verify the information.",
   "Has stated public position": "Has stated public position",
@@ -334,8 +337,8 @@ const en = {
   "Kintrae managed": "Kintrae managed",
   "Know this place?": "Know this place?",
   "Know a missing community?": "Know a missing community?",
-  "Kintrae receives your name, email, and profile photo from Google.":
-    "Kintrae receives your name, email, and profile photo from Google.",
+  "Kintrae receives your name, email, and profile photo from the account you choose.":
+    "Kintrae receives your name, email, and profile photo from the account you choose.",
   Language: "Language",
   Latitude: "Latitude",
   Leisure: "Leisure",
@@ -480,7 +483,8 @@ const en = {
   "Sign in - Kintrae": "Sign in - Kintrae",
   "Sign in to Kintrae": "Sign in to Kintrae",
   "Sign in to claim": "Sign in to claim",
-  "Sign in to Kintrae with your Google account.": "Sign in to Kintrae with your Google account.",
+  "Sign in to Kintrae with your Google or Discord account.":
+    "Sign in to Kintrae with your Google or Discord account.",
   "Sign in to add yours": "Sign in to add yours",
   "You need to <login>sign in</login> to submit a community.":
     "You need to <login>sign in</login> to submit a community.",
@@ -697,8 +701,8 @@ const en = {
   "Update my connection": "Update my connection",
   "URL slug": "URL slug",
   "Used in the public URL: /organizations/{slug}": "Used in the public URL: /organizations/{slug}",
-  "Use your Google account to save organizations and take part in local communities.":
-    "Use your Google account to save organizations and take part in local communities.",
+  "Use your Google or Discord account to save organizations and take part in local communities.":
+    "Use your Google or Discord account to save organizations and take part in local communities.",
   Accessible: "Accessible",
   Advocacy: "Advocacy",
   Children: "Children",
@@ -732,8 +736,8 @@ const en = {
   "View umbrella": "View umbrella",
   "Show local spaces": "Show local spaces",
   "View your Kintrae account information.": "View your Kintrae account information.",
-  "We could not complete your Google sign-in. Please try again.":
-    "We could not complete your Google sign-in. Please try again.",
+  "We could not complete your sign-in. Please try again.":
+    "We could not complete your sign-in. Please try again.",
   "We could not save your draft. Please try again.":
     "We could not save your draft. Please try again.",
   "We could not submit your contribution. Please try again.":

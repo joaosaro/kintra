@@ -109,6 +109,20 @@ export const googleMark = style({
   fontWeight: 850,
 });
 
+export const discord = style([
+  google,
+  {
+    marginTop: 0,
+  },
+]);
+
+export const discordMark = style([
+  googleMark,
+  {
+    background: "#5865f2",
+  },
+]);
+
 export const privacy = style({
   margin: 0,
   color: vars.color.muted,
