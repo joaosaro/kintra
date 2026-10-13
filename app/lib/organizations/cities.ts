@@ -343,6 +343,10 @@ export function getLocationRegion(key: LocationRegionKey | string) {
   return locationRegions.find((region) => region.key === key) ?? locationRegions[0];
 }
 
+/**
+ * The region of a known city, or undefined. Unlike getCity there is no Lisbon
+ * fallback, so a hidden test city or an unknown city never matches a region.
+ */
 export function getCityRegionKey(cityKey: CityKey | string) {
-  return getCity(cityKey).region;
+  return cities.find((c) => c.key === cityKey)?.region;
 }
