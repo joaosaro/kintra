@@ -49,7 +49,7 @@ export function CommunityIdeaCard({ idea }: Props) {
       </div>
       <div>
         <h2>{idea.title}</h2>
-        <p>{idea.summary}</p>
+        <p className={styles.multiline}>{idea.summary}</p>
       </div>
       <div className={styles.ideaSignals}>
         <strong>

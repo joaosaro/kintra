@@ -197,6 +197,7 @@ globalStyle(`${featuredInitiative} p`, {
   margin: 0,
   color: vars.color.ink,
   lineHeight: 1.6,
+  whiteSpace: "pre-line",
 });
 
 globalStyle(`${featuredInitiative} dl`, {

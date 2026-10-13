@@ -87,7 +87,7 @@ export function OwnershipReviewPage({
                     <strong>{t("Role or title")}:</strong> {claim.roleTitle}
                   </p>
                 ) : null}
-                <p>
+                <p className={styles.multiline}>
                   <strong>{t("Verification note")}:</strong> {claim.verificationNote}
                 </p>
                 <Form className={styles.form} method="post" reloadDocument>

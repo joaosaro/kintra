@@ -119,7 +119,7 @@ export function MyOrganizationsPage({
                   </div>
                   <p className={styles.muted}>{request.reason}</p>
                   {request.reviewNote ? (
-                    <p>
+                    <p className={styles.multiline}>
                       <strong>{t("Curator note")}:</strong> {request.reviewNote}
                     </p>
                   ) : null}

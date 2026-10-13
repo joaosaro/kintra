@@ -54,7 +54,7 @@ export function OrganizationPreview({
           <Icon name="map-pin" />
           {organization.neighborhood}, {organization.city}
         </p>
-        {isPopup ? null : <p>{organization.description}</p>}
+        {isPopup ? null : <p className={styles.description}>{organization.description}</p>}
         {!isPopup && organization.distanceLabel ? (
           <p className={styles.status}>
             {t("{{distance}} from the city center", { distance: organization.distanceLabel })}

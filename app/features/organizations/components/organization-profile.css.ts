@@ -1069,6 +1069,7 @@ export const subheading = style({
 export const body = style({
   lineHeight: 1.7,
   color: "#30363d",
+  whiteSpace: "pre-line",
 });
 
 export const tags = style({
@@ -1293,4 +1294,5 @@ globalStyle(`${areaPanel} dd`, {
   margin: "5px 0 0",
   color: vars.color.ink,
   lineHeight: 1.5,
+  whiteSpace: "pre-line",
 });
