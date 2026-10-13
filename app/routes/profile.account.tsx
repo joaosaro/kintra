@@ -121,7 +121,7 @@ export default function AccountDataPage({ actionData, loaderData }: Route.Compon
         <section className={styles.accountSection}>
           <h2>{content.export}</h2>
           <p>{content.exportHelp}</p>
-          <ButtonLink to={localizePath(loaderData.locale, "/profile/data-export")}>
+          <ButtonLink reloadDocument to={localizePath(loaderData.locale, "/profile/data-export")}>
             {content.export}
           </ButtonLink>
         </section>
