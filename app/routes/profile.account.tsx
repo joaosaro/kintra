@@ -45,6 +45,8 @@ export async function action({ params, request }: Route.ActionArgs) {
   try {
     await deleteMemberAccount(user.id, sessionData.session.access_token);
   } catch (error) {
+    console.error("Account deletion failed", { error, userId: user.id });
+
     return data(
       {
         error:

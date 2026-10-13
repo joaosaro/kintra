@@ -7,6 +7,7 @@ import type { OrganizationType } from "~/lib/organizations/types";
 
 type NotificationKind =
   | "community_idea"
+  | "data_rights_request"
   | "organization_claim"
   | "organization_submission"
   | "user_registration";
@@ -194,6 +195,44 @@ export async function notifyCommunityIdeaCreated(idea: CommunityIdeaNotification
   await sendAdminNotification("community_idea", {
     html,
     replyTo: idea.creatorEmail ?? undefined,
+    subject,
+    text,
+  });
+}
+
+export async function notifyDataRightsRequest(dataRightsRequest: {
+  description: string;
+  id: string;
+  requesterEmail: string;
+  requesterName: string | null;
+  requestType: string;
+}) {
+  const requesterName = dataRightsRequest.requesterName || "Not provided";
+  const subject = `New Kintrae data-rights request: ${dataRightsRequest.requestType}`;
+  const text = [
+    "New Kintrae data-rights request",
+    "",
+    `Type: ${dataRightsRequest.requestType}`,
+    `Name: ${requesterName}`,
+    `Email: ${dataRightsRequest.requesterEmail}`,
+    `Reference: ${dataRightsRequest.id}`,
+    "Review: /review/data-rights",
+    "",
+    dataRightsRequest.description,
+  ].join("\n");
+  const html = `
+    <h2>New Kintrae data-rights request</h2>
+    <p><strong>Type:</strong> ${escapeText(dataRightsRequest.requestType)}</p>
+    <p><strong>Name:</strong> ${escapeText(requesterName)}</p>
+    <p><strong>Email:</strong> ${escapeText(dataRightsRequest.requesterEmail)}</p>
+    <p><strong>Reference:</strong> ${escapeText(dataRightsRequest.id)}</p>
+    <p><strong>Review:</strong> /review/data-rights</p>
+    <p>${escapeText(dataRightsRequest.description)}</p>
+  `;
+
+  await sendAdminNotification("data_rights_request", {
+    html,
+    replyTo: dataRightsRequest.requesterEmail,
     subject,
     text,
   });
