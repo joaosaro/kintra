@@ -3,6 +3,7 @@ import { data, redirect } from "react-router";
 import { AdminTeamPage } from "~/features/admin/components/admin-team-page";
 import { requireAdmin } from "~/lib/auth/require-admin.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
+import { noindexMeta } from "~/lib/seo";
 import { listTeamJoinRequests, updateTeamJoinRequestStatus } from "~/lib/team/team-join.server";
 
 import type { Route } from "./+types/admin.team";
@@ -74,6 +75,7 @@ export function meta({ loaderData }: Route.MetaArgs) {
       name: "description",
       content: translate(locale, "Review people who asked to collaborate on Kintrae."),
     },
+    noindexMeta,
   ];
 }
 

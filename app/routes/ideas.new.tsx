@@ -5,13 +5,14 @@ import { requireUser } from "~/lib/auth/require-user.server";
 import { createCommunityIdea } from "~/lib/community-ideas/community-ideas.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
 import { listLocationCityOptions } from "~/lib/locations/location-taxonomy.server";
+import { noindexMeta } from "~/lib/seo";
 
 import type { Route } from "./+types/ideas.new";
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
 
-  return [{ title: translate(locale, "Start a community idea - Kintrae") }];
+  return [{ title: translate(locale, "Start a community idea - Kintrae") }, noindexMeta];
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {

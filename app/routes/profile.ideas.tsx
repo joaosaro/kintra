@@ -4,13 +4,14 @@ import { MyCommunityIdeasPage } from "~/features/community-ideas/components/my-c
 import { requireUser } from "~/lib/auth/require-user.server";
 import { listMyCommunityIdeas } from "~/lib/community-ideas/community-ideas.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
+import { noindexMeta } from "~/lib/seo";
 
 import type { Route } from "./+types/profile.ideas";
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
 
-  return [{ title: translate(locale, "My ideas - Kintrae") }];
+  return [{ title: translate(locale, "My ideas - Kintrae") }, noindexMeta];
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {

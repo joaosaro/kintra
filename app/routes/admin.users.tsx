@@ -9,6 +9,7 @@ import {
 } from "~/lib/admin/admin.server";
 import { requireAdmin } from "~/lib/auth/require-admin.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
+import { noindexMeta } from "~/lib/seo";
 
 import type { Route } from "./+types/admin.users";
 
@@ -21,6 +22,7 @@ export function meta({ loaderData }: Route.MetaArgs) {
       name: "description",
       content: translate(locale, "Manage registered users and role assignments."),
     },
+    noindexMeta,
   ];
 }
 

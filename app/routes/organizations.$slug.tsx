@@ -7,10 +7,19 @@ import {
   getMemberAffiliation,
   getOrganizationConnections,
 } from "~/lib/member-affiliations/member-affiliations.server";
+import { getCategory } from "~/lib/organizations/fixtures";
 import { getOrganizationBySlug } from "~/lib/organizations/organizations";
 import { handleOrganizationProfileAction } from "~/lib/organizations/profile-actions.server";
+import {
+  buildBreadcrumbJsonLd,
+  buildOrganizationJsonLd,
+  getOrganizationPlace,
+  getOrganizationShareImage,
+  getOrganizationTitlePlace,
+} from "~/lib/organizations/structured-data";
 import { isOrganizationOwner } from "~/lib/ownership/ownership.server";
 import { isOrganizationSaved } from "~/lib/saved/saved.server";
+import { getSiteUrlFromMatches, seoMeta, siteName } from "~/lib/seo";
 import { createSupabaseAdminClient, createSupabaseServerClient } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/organizations.$slug";
@@ -96,21 +105,57 @@ export async function action({ params, request }: Route.ActionArgs) {
   throw new Response("Not found", { headers, status: 404 });
 }
 
-export function meta({ loaderData }: Route.MetaArgs) {
+export function meta({ loaderData, location, matches }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
+  const organization = loaderData?.organization;
 
-  return [
+  if (!organization) {
+    return seoMeta(
+      { location, matches },
+      { locale, title: translate(locale, "Organization - Kintrae"), noindex: true },
+    );
+  }
+
+  const siteUrl = getSiteUrlFromMatches(matches);
+  const pageUrl = `${siteUrl}${location.pathname}`;
+  const place = getOrganizationPlace(organization);
+  const titlePlace = getOrganizationTitlePlace(organization);
+  const category = translate(locale, getCategory(organization.primaryCategory).label);
+
+  return seoMeta(
+    { location, matches },
     {
-      title: loaderData
-        ? `${loaderData.organization.name} - Kintrae`
-        : translate(locale, "Organization - Kintrae"),
+      locale,
+      title: titlePlace
+        ? translate(locale, "{{name}} in {{place}} - Kintrae", {
+            name: organization.name,
+            place: titlePlace,
+          })
+        : `${organization.name} - Kintrae`,
+      description:
+        organization.description ||
+        (place
+          ? translate(locale, "{{category}} community in {{place}}, listed on Kintrae.", {
+              category,
+              place,
+            })
+          : translate(locale, "Local organization on Kintrae.")),
+      image: getOrganizationShareImage(organization),
+      imageAlt: organization.name,
+      type: "profile",
+      jsonLd: [
+        buildOrganizationJsonLd(organization, { category, pageUrl, siteUrl }),
+        buildBreadcrumbJsonLd([
+          { name: siteName, url: `${siteUrl}/${locale}` },
+          {
+            name: translate(locale, "Organizations"),
+            url: `${siteUrl}/${locale}/organizations`,
+          },
+          { name: organization.name, url: pageUrl },
+        ]),
+      ],
     },
-    {
-      name: "description",
-      content:
-        loaderData?.organization.description ?? translate(locale, "Local organization on Kintrae."),
-    },
-  ];
+  );
 }
 
 export default function OrganizationRoute({ loaderData }: Route.ComponentProps) {

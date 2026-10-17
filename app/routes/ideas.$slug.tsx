@@ -13,15 +13,31 @@ import {
   setCommunityIdeaMemberVisibility,
 } from "~/lib/community-ideas/community-ideas.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
+import { seoMeta } from "~/lib/seo";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/ideas.$slug";
 
-export function meta({ loaderData }: Route.MetaArgs) {
-  const locale = normalizeLocale(loaderData?.locale) ?? "pt";
-  const title = loaderData?.idea?.title ?? translate(locale, "Community Ideas");
+const publicIdeaStatuses = new Set(["open", "launched", "paused"]);
 
-  return [{ title: `${title} - Kintrae` }];
+export function meta({ loaderData, location, matches }: Route.MetaArgs) {
+  const locale = normalizeLocale(loaderData?.locale) ?? "pt";
+  const idea = loaderData?.idea;
+  const place = idea ? [idea.neighborhood, idea.city].filter(Boolean).join(", ") : "";
+
+  return seoMeta(
+    { location, matches },
+    {
+      locale,
+      title: `${idea?.title ?? translate(locale, "Community Ideas")} - Kintrae`,
+      description:
+        idea?.summary ||
+        (place ? translate(locale, "Community idea in {{place}} on Kintrae.", { place }) : null),
+      type: "article",
+      // Drafts and ideas under review are only visible to their organizers.
+      noindex: !idea || !publicIdeaStatuses.has(idea.status),
+    },
+  );
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {

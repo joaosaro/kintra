@@ -3,6 +3,7 @@ import { data, redirect } from "react-router";
 import { ReviewQueue } from "~/features/review/components/review-queue";
 import { requireCurator } from "~/lib/auth/require-curator.server";
 import { localizePath, normalizeLocale } from "~/lib/i18n";
+import { noindexMeta } from "~/lib/seo";
 import {
   handleReviewQueueIntent,
   listPendingSubmissionsWithPhotos,
@@ -11,7 +12,7 @@ import {
 import type { Route } from "./+types/review";
 
 export function meta() {
-  return [{ title: "Review queue - Kintrae" }];
+  return [{ title: "Review queue - Kintrae" }, noindexMeta];
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {

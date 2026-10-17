@@ -3,6 +3,7 @@ import { data, redirect } from "react-router";
 import { SavedPage } from "~/features/saved/components/saved-page";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
 import { listSavedOrganizations } from "~/lib/saved/saved.server";
+import { noindexMeta } from "~/lib/seo";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/saved";
@@ -13,6 +14,7 @@ export function meta({ loaderData }: Route.MetaArgs) {
   return [
     { title: translate(locale, "Saved - Kintrae") },
     { name: "description", content: translate(locale, "Your saved organizations on Kintrae.") },
+    noindexMeta,
   ];
 }
 

@@ -6,20 +6,25 @@ import {
   parseCommunityIdeaFilters,
 } from "~/lib/community-ideas/community-ideas.server";
 import { normalizeLocale, translate } from "~/lib/i18n";
+import { seoMeta } from "~/lib/seo";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/ideas";
 
-export function meta({ loaderData }: Route.MetaArgs) {
+export function meta({ loaderData, location, matches }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
 
-  return [
-    { title: translate(locale, "Community Ideas - Kintrae") },
+  return seoMeta(
+    { location, matches },
     {
-      name: "description",
-      content: translate(locale, "Start or join community ideas in the Lisbon Metropolitan Area."),
+      locale,
+      title: translate(locale, "Community Ideas - Kintrae"),
+      description: translate(
+        locale,
+        "Start or join community ideas in the Lisbon Metropolitan Area.",
+      ),
     },
-  ];
+  );
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {

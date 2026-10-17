@@ -79,6 +79,8 @@ export default [
   route("legal", "routes/legacy-redirect.ts", { id: "legacy-legal" }),
   route("legal/report", "routes/legacy-redirect.ts", { id: "legacy-legal-report" }),
   route("login", "routes/legacy-redirect.ts", { id: "legacy-login" }),
+  route("robots.txt", "routes/robots.txt.ts"),
+  route("sitemap.xml", "routes/sitemap.xml.ts"),
   route("auth/google", "routes/auth.google.ts"),
   route("auth/discord", "routes/auth.discord.ts"),
   route("auth/callback", "routes/auth.callback.ts"),

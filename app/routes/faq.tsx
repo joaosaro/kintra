@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import { SiteHeader } from "~/components/site-header";
 import { normalizeLocale, translate } from "~/lib/i18n";
+import { seoMeta } from "~/lib/seo";
 
 import * as styles from "./faq.css";
 
@@ -10,19 +11,58 @@ import type en from "~/locales/en";
 
 type TKey = keyof typeof en;
 
-export function meta({ loaderData }: Route.MetaArgs) {
+const faqs: Array<{ question: TKey; answer: TKey }> = [
+  {
+    question: "FAQ: What counts as a space or initiative on Kintrae?",
+    answer: "FAQ: A space or initiative must be open outward.",
+  },
+  {
+    question: "FAQ: What is a space?",
+    answer: "FAQ: A space is primarily a place people can go to.",
+  },
+  {
+    question: "FAQ: What is an initiative?",
+    answer:
+      "FAQ: An initiative is primarily an organization, practice, program, network, or project that is open beyond its organizing core.",
+  },
+  {
+    question: "FAQ: What is excluded from Kintrae?",
+    answer: "FAQ: Examples of communities that are excluded from Kintrae.",
+  },
+  {
+    question: "FAQ: What are some examples of spaces that fit Kintrae?",
+    answer: "FAQ: Examples of spaces that fit Kintrae.",
+  },
+  {
+    question: "FAQ: What are some examples of initiatives that fit Kintrae?",
+    answer: "FAQ: Examples of initiatives that fit Kintrae.",
+  },
+];
+
+export function meta({ loaderData, location, matches }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
 
-  return [
-    { title: translate(locale, "FAQ - Kintrae") },
+  return seoMeta(
+    { location, matches },
     {
-      name: "description",
-      content: translate(
+      locale,
+      title: translate(locale, "FAQ - Kintrae"),
+      description: translate(
         locale,
         "Frequently asked questions about how Kintrae classifies organizations.",
       ),
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        inLanguage: locale,
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question",
+          name: translate(locale, item.question),
+          acceptedAnswer: { "@type": "Answer", text: translate(locale, item.answer) },
+        })),
+      },
     },
-  ];
+  );
 }
 
 export function loader({ params }: Route.LoaderArgs) {
@@ -31,33 +71,6 @@ export function loader({ params }: Route.LoaderArgs) {
 
 export default function Faq() {
   const { t } = useTranslation();
-  const faqs: Array<{ question: TKey; answer: TKey }> = [
-    {
-      question: "FAQ: What counts as a space or initiative on Kintrae?",
-      answer: "FAQ: A space or initiative must be open outward.",
-    },
-    {
-      question: "FAQ: What is a space?",
-      answer: "FAQ: A space is primarily a place people can go to.",
-    },
-    {
-      question: "FAQ: What is an initiative?",
-      answer:
-        "FAQ: An initiative is primarily an organization, practice, program, network, or project that is open beyond its organizing core.",
-    },
-    {
-      question: "FAQ: What is excluded from Kintrae?",
-      answer: "FAQ: Examples of communities that are excluded from Kintrae.",
-    },
-    {
-      question: "FAQ: What are some examples of spaces that fit Kintrae?",
-      answer: "FAQ: Examples of spaces that fit Kintrae.",
-    },
-    {
-      question: "FAQ: What are some examples of initiatives that fit Kintrae?",
-      answer: "FAQ: Examples of initiatives that fit Kintrae.",
-    },
-  ];
 
   return (
     <div className={styles.page}>

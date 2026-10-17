@@ -5,6 +5,7 @@ import { getAuthenticatedProfile } from "~/lib/auth/session.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
 import { listMemberAffiliations } from "~/lib/member-affiliations/member-affiliations.server";
 import { listManagedOrganizations } from "~/lib/ownership/ownership.server";
+import { noindexMeta } from "~/lib/seo";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/profile";
@@ -18,6 +19,7 @@ export function meta({ loaderData }: Route.MetaArgs) {
       name: "description",
       content: translate(locale, "View your Kintrae account information."),
     },
+    noindexMeta,
   ];
 }
 

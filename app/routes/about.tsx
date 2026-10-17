@@ -3,6 +3,7 @@ import { requireUser } from "~/lib/auth/require-user.server";
 import { toAuthUser } from "~/lib/auth/user";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
 import { issueFormToken, isSameOriginRequest } from "~/lib/security/form-guard.server";
+import { seoMeta } from "~/lib/seo";
 import { createSupabasePublicClient } from "~/lib/supabase.server";
 import { getSupportFeedback, sendSupportEmail } from "~/lib/support/support.server";
 import { listPublicTeamMemberConnections } from "~/lib/team/current-team.server";
@@ -24,16 +25,17 @@ function parseAboutTab(value: string | null): AboutTab {
     : "what-is-it";
 }
 
-export function meta({ loaderData }: Route.MetaArgs) {
+export function meta({ loaderData, location, matches }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
 
-  return [
-    { title: translate(locale, "About - Kintrae") },
+  return seoMeta(
+    { location, matches },
     {
-      name: "description",
-      content: translate(locale, "About Kintrae's purpose and values."),
+      locale,
+      title: translate(locale, "About - Kintrae"),
+      description: translate(locale, "About Kintrae's purpose and values."),
     },
-  ];
+  );
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {

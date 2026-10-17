@@ -3,6 +3,7 @@ import { data } from "react-router";
 import { SubmissionForm } from "~/features/submissions/components/submission-form";
 import { requireUser } from "~/lib/auth/require-user.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
+import { noindexMeta } from "~/lib/seo";
 import { handleSubmissionAction } from "~/lib/submissions/action.server";
 import { getSubmissionLogo, getSubmissionPhotos } from "~/lib/submissions/media.server";
 import { getSubmission } from "~/lib/submissions/submissions.server";
@@ -13,7 +14,7 @@ import type { SubmissionErrors } from "~/lib/submissions/validation";
 export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
 
-  return [{ title: translate(locale, "Edit submission - Kintrae") }];
+  return [{ title: translate(locale, "Edit submission - Kintrae") }, noindexMeta];
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {

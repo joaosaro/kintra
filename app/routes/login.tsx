@@ -12,6 +12,7 @@ import { getSafeReturnPath } from "~/lib/auth/redirects";
 import { normalizeLocale, translate } from "~/lib/i18n";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { isSameOriginRequest } from "~/lib/security/form-guard.server";
+import { noindexMeta } from "~/lib/seo";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
 import * as styles from "./login.css";
@@ -35,6 +36,7 @@ export function meta({ loaderData }: Route.MetaArgs) {
       name: "description",
       content: translate(locale, "Sign in to Kintrae with Google, Discord, or an email code."),
     },
+    noindexMeta,
   ];
 }
 
