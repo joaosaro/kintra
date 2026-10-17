@@ -70,7 +70,7 @@ export function DesktopNavigation({
           {accountMenu}
         </div>
       ) : (
-        <ButtonLink to={paths.loginPath} variant="primary">
+        <ButtonLink to={paths.loginPath} rel="nofollow" variant="primary">
           {t("Sign in")}
         </ButtonLink>
       )}

@@ -134,7 +134,7 @@ async function expectPublicDirectoryRestRejectsUserFields(request: APIRequestCon
 function firstNonUmbrellaProfileLink(page: Page) {
   return page
     .locator("article")
-    .filter({ has: page.getByRole("link", { name: /^Save / }) })
+    .filter({ has: page.getByRole("button", { name: /^Save / }) })
     .first()
     .getByRole("link", { name: /View (community|profile)/ });
 }

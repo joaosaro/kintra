@@ -80,6 +80,7 @@ export function UmbrellaResultRow({ item, selection }: UmbrellaResultRowProps) {
             to={localizedPath(`/organizations/${item.umbrella.slug}`)}
           >
             {t("View umbrella")}
+            <span className={rowStyles.visuallyHidden}> {item.umbrella.name}</span>
             <Icon name="arrow-right" />
           </Link>
         </div>

@@ -25,6 +25,7 @@ export function LanguageSwitcher({
           aria-current={locale === supportedLocale ? "true" : undefined}
           key={supportedLocale}
           to={getLocaleSwitchPath(supportedLocale)}
+          rel="nofollow"
           onClick={onNavigate}
         >
           {localeLabels[supportedLocale]}

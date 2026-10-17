@@ -253,3 +253,15 @@ export const profileLink = style({
 });
 
 globalStyle(`${profileLink} svg`, { width: 14, height: 14 });
+
+export const visuallyHidden = style({
+  position: "absolute",
+  width: 1,
+  height: 1,
+  margin: -1,
+  padding: 0,
+  overflow: "hidden",
+  border: 0,
+  clip: "rect(0 0 0 0)",
+  whiteSpace: "nowrap",
+});

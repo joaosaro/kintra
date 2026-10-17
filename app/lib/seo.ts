@@ -7,6 +7,8 @@ import type { MetaDescriptor } from "react-router";
 // the root loader's `siteUrl`, so previews work on every deployment host.
 
 export const siteName = "Kintrae";
+/** Kintrae's own profiles, listed as `sameAs` in the site JSON-LD. */
+export const siteSocialProfiles = ["https://www.instagram.com/kintrae.comunidades/"];
 export const defaultShareImage = {
   path: "/og/default.png",
   width: 1200,

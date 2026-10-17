@@ -199,7 +199,13 @@ export function MobileNavigationDrawer({
               </Form>
             </>
           ) : (
-            <ButtonLink fullWidth to={paths.loginPath} variant="primary" onClick={onClose}>
+            <ButtonLink
+              fullWidth
+              to={paths.loginPath}
+              rel="nofollow"
+              variant="primary"
+              onClick={onClose}
+            >
               {t("Sign in")}
             </ButtonLink>
           )}

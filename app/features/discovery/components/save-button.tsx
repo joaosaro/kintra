@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Link, useFetcher, useLocation } from "react-router";
+import { Form, useFetcher, useLocation } from "react-router";
 
 import { Icon } from "~/components/icons";
 import { useLocalizedPath } from "~/lib/i18n-react";
@@ -24,14 +24,15 @@ export function SaveButton({
   const optimisticSaved = saveFetcher.data?.isSaved ?? isSaved;
 
   if (!isAuthenticated) {
+    // A GET form rather than a link, so every card doesn't add a crawlable,
+    // anchor-less link to the (robots-disallowed) login page.
     return (
-      <Link
-        to={`${localizedPath("/login")}?next=${encodeURIComponent(location.pathname)}`}
-        aria-label={`${t("Save")} ${name}`}
-        className={styles.save}
-      >
-        <Icon name="bookmark" />
-      </Link>
+      <Form method="get" action={localizedPath("/login")} style={{ display: "contents" }}>
+        <input type="hidden" name="next" value={location.pathname} />
+        <button type="submit" aria-label={`${t("Save")} ${name}`} className={styles.save}>
+          <Icon name="bookmark" />
+        </button>
+      </Form>
     );
   }
 
