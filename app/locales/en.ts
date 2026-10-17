@@ -1261,6 +1261,23 @@ const en = {
     "Too many attempts. Wait a minute and try again.",
   "We couldn't reach Kintrae. Check your connection and try again.":
     "We couldn't reach Kintrae. Check your connection and try again.",
+  "Report this problem": "Report this problem",
+  "Tell us what you were doing. We'll include the page address and error details.":
+    "Tell us what you were doing. We'll include the page address and error details.",
+  "What happened?": "What happened?",
+  "I ran into an error on {{path}}. I was trying to ":
+    "I ran into an error on {{path}}. I was trying to ",
+  "Your email (optional)": "Your email (optional)",
+  "Only if you'd like us to follow up.": "Only if you'd like us to follow up.",
+  "Send report": "Send report",
+  "Thanks. Your report was sent to the Kintrae team.":
+    "Thanks. Your report was sent to the Kintrae team.",
+  "Could not send your report. Please try again.": "Could not send your report. Please try again.",
+  "Write a message of at least 10 characters and check the email address.":
+    "Write a message of at least 10 characters and check the email address.",
+  "Too many reports were sent recently. Wait an hour and try again.":
+    "Too many reports were sent recently. Wait an hour and try again.",
+  "Error reports are not configured yet.": "Error reports are not configured yet.",
 } as const;
 
 export default en;

@@ -6,6 +6,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 export type AnonymousFormKey =
   | "data_rights"
+  | "error_report"
+  | "error_report_global"
   | "legal_notice"
   | "support"
   | "support_global"
