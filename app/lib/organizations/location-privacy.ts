@@ -60,9 +60,10 @@ const hidden: PublicLocationProjection = {
 
 /**
  * What the public may see of an entry's location. Exact entries keep their
- * coordinates. Neighborhood and city entries never expose them: they sit at
- * the center of their area, and maps draw the area instead of a pin. An exact
- * entry with no pin yet is shown by its neighborhood, or else its city.
+ * address and pin. Neighborhood and city entries hide the address and are
+ * shown by their area; their pin stays where it was placed, or sits at the
+ * area's center when there is none. An exact entry with no pin yet is shown
+ * by its neighborhood, or else its city.
  */
 export function projectPublicLocation({
   address,
@@ -108,13 +109,17 @@ export function projectPublicLocation({
   }
 
   const isExact = normalized === "exact";
+  const hasPin = latitude != null && longitude != null;
 
   return {
     address: isExact ? (address ?? "") : "",
-    location: { latitude: shownArea.center[1], longitude: shownArea.center[0] },
+    location: hasPin
+      ? { latitude, longitude }
+      : { latitude: shownArea.center[1], longitude: shownArea.center[0] },
     locationArea: {
       key: shownArea.key,
       level: neighborhoodArea ? "neighborhood" : "city",
+      pinned: hasPin,
       radiusMeters: shownArea.radiusMeters,
     },
     postalCode: isExact ? (postalCode ?? "") : "",

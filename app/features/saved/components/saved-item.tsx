@@ -22,7 +22,7 @@ export function SavedItem({ org }: { org: SavedOrganization }) {
         <p className={styles.itemCategory}>{org.categories[0] ?? org.primaryCategory}</p>
         <h2 className={styles.itemName}>{org.name}</h2>
         <p className={styles.itemMeta}>
-          {org.neighborhood}, {org.city}
+          {[org.neighborhood, org.city].filter(Boolean).join(", ")}
           {org.description ? ` — ${org.description}` : null}
         </p>
       </Link>

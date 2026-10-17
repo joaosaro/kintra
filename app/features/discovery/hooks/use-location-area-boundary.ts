@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { circlePolygon } from "~/lib/organizations/location-area-shape";
 
@@ -44,20 +44,31 @@ function toCollection(geometry: AreaGeometry): BoundaryFeatureCollection {
 }
 
 /**
- * The neighborhood or city area to draw for an entry shown without a pin:
- * its shape when Kintrae has one, otherwise a filled circle.
+ * The neighborhood or city area to draw for an entry shown by area: a filled
+ * circle around its pin when it has one, otherwise its area's shape when
+ * Kintrae has one, or a circle at the area's center.
  */
 export function useLocationAreaBoundary(organization: OrganizationSummary | null) {
   const area = organization?.locationArea ?? null;
   const location = organization?.location ?? null;
   const areaKey = area?.key ?? null;
   const radiusMeters = area?.radiusMeters ?? 0;
+  const pinned = area?.pinned === true;
   const longitude = location?.longitude;
   const latitude = location?.latitude;
-  const requestKey =
-    areaKey && longitude !== undefined && latitude !== undefined
-      ? `${areaKey}@${longitude},${latitude}`
-      : null;
+  const hasArea = Boolean(areaKey) && longitude !== undefined && latitude !== undefined;
+  // Only unpinned entries wait for the area's shape.
+  const requestKey = hasArea && !pinned ? `${areaKey}@${longitude},${latitude}` : null;
+  const pinnedCircle = useMemo(
+    () =>
+      hasArea && pinned && longitude !== undefined && latitude !== undefined
+        ? toCollection({
+            type: "Polygon",
+            coordinates: circlePolygon([longitude, latitude], radiusMeters),
+          })
+        : null,
+    [hasArea, latitude, longitude, pinned, radiusMeters],
+  );
   const [loaded, setLoaded] = useState<{
     boundary: BoundaryFeatureCollection;
     requestKey: string;
@@ -73,6 +84,7 @@ export function useLocationAreaBoundary(organization: OrganizationSummary | null
       type: "Polygon",
       coordinates: circlePolygon([longitude, latitude], radiusMeters),
     };
+
     void loadShapes().then((shapes) => {
       if (active) {
         setLoaded({ boundary: toCollection(shapes.get(areaKey) ?? circle), requestKey });
@@ -84,5 +96,5 @@ export function useLocationAreaBoundary(organization: OrganizationSummary | null
     };
   }, [areaKey, latitude, longitude, radiusMeters, requestKey]);
 
-  return loaded && loaded.requestKey === requestKey ? loaded.boundary : null;
+  return pinnedCircle ?? (loaded && loaded.requestKey === requestKey ? loaded.boundary : null);
 }

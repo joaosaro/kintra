@@ -359,15 +359,16 @@ Supported visibility values:
 - `neighborhood`
 - `city`
 
-Public queries must enforce visibility before returning coordinates. Hiding
-coordinates only in the UI is insufficient.
+Public queries must enforce visibility before returning the address. Hiding
+it only in the UI is insufficient. Neighborhood and city entries return their
+coordinates when set, otherwise their area's center, plus the area to draw.
 
 ```mermaid
 flowchart TD
     Q[Public query for org location] --> V{location_visibility}
     V -->|exact| EC[Return full lat/lng + address]
-    V -->|neighborhood| NC[Return null coordinates\nneighborhood and city names]
-    V -->|city| CC[Return null coordinates\ncity name]
+    V -->|neighborhood| NC[Return lat/lng or area center\nneighborhood area, no address]
+    V -->|city| CC[Return lat/lng or area center\ncity area, no address]
     EC --> RLS{RLS policy check}
     NC --> RLS
     CC --> RLS

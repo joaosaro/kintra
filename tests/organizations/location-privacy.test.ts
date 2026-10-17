@@ -24,16 +24,30 @@ test("keeps the address and pin for exact locations", () => {
   assert.equal(projection.locationArea, null);
 });
 
-test("places neighborhood locations at the area center without the stored address", () => {
+test("keeps the pin of neighborhood locations without the stored address", () => {
   const area = getLocationArea("Lisbon", "Arroios / Anjos");
   const projection = projectPublicLocation({ ...stored, visibility: "neighborhood" });
 
   assert.ok(area);
-  assert.deepEqual(projection.location, { latitude: area.center[1], longitude: area.center[0] });
-  assert.notDeepEqual(projection.location, { latitude: 38.7301, longitude: -9.1349 });
+  assert.deepEqual(projection.location, { latitude: 38.7301, longitude: -9.1349 });
+  assert.equal(projection.locationArea?.pinned, true);
   assert.equal(projection.address, "");
   assert.equal(projection.postalCode, "");
   assert.equal(projection.locationArea?.level, "neighborhood");
+});
+
+test("places neighborhood locations without a pin at the area center", () => {
+  const area = getLocationArea("Lisbon", "Arroios / Anjos");
+  const projection = projectPublicLocation({
+    ...stored,
+    latitude: null,
+    longitude: null,
+    visibility: "neighborhood",
+  });
+
+  assert.ok(area);
+  assert.deepEqual(projection.location, { latitude: area.center[1], longitude: area.center[0] });
+  assert.equal(projection.locationArea?.pinned, false);
 });
 
 test("shows only the city area for city locations", () => {
@@ -41,6 +55,8 @@ test("shows only the city area for city locations", () => {
 
   assert.equal(projection.locationArea?.level, "city");
   assert.equal(projection.locationArea?.key, "Lisbon");
+  assert.deepEqual(projection.location, { latitude: 38.7301, longitude: -9.1349 });
+  assert.equal(projection.address, "");
 });
 
 test("falls back to the city area for an unknown neighborhood", () => {

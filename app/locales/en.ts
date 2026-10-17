@@ -367,8 +367,10 @@ const en = {
   Idea: "Idea",
   "A proposal looking for people": "A proposal looking for people",
   "A pin at the address.": "A pin at the address.",
-  "The neighborhood's area, without the address.": "The neighborhood's area, without the address.",
-  "Only the city's area.": "Only the city's area.",
+  "The neighborhood's area and its pin, if set, without the address.":
+    "The neighborhood's area and its pin, if set, without the address.",
+  "The city's area and its pin, if set, without the address.":
+    "The city's area and its pin, if set, without the address.",
   "Choose a neighborhood to show its area.": "Choose a neighborhood to show its area.",
   "Choose a city to show its area.": "Choose a city to show its area.",
   "Exact address not shared": "Exact address not shared",
@@ -460,6 +462,7 @@ const en = {
   "Click or drag the marker to set the location.": "Click or drag the marker to set the location.",
   "Hide map": "Hide map",
   "Pick on map": "Pick on map",
+  "Clear pin": "Clear pin",
   "Search for a street or place...": "Search for a street or place...",
   "Search or add a category...": "Search or add a category...",
   "Search organizations": "Search organizations",

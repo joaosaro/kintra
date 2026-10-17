@@ -369,6 +369,11 @@ export const coordinates = style({
   gap: 16,
   "@media": { "screen and (max-width: 520px)": { gridTemplateColumns: "1fr" } },
 });
+export const pinActions = style({
+  display: "flex",
+  flexWrap: "wrap",
+  gap: 8,
+});
 export const locationMap = style({
   height: 280,
   borderRadius: vars.radius.control,

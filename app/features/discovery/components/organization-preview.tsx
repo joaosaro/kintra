@@ -52,7 +52,7 @@ export function OrganizationPreview({
         <h2>{organization.name}</h2>
         <p className={styles.meta}>
           <Icon name="map-pin" />
-          {organization.neighborhood}, {organization.city}
+          {[organization.neighborhood, organization.city].filter(Boolean).join(", ")}
         </p>
         {isPopup ? null : <p className={styles.description}>{organization.description}</p>}
         {!isPopup && organization.distanceLabel ? (

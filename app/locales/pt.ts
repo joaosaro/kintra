@@ -372,8 +372,10 @@ const pt = {
   Idea: "Ideia",
   "A proposal looking for people": "Uma proposta à procura de pessoas",
   "A pin at the address.": "Um pin na morada.",
-  "The neighborhood's area, without the address.": "A área do bairro, sem a morada.",
-  "Only the city's area.": "Apenas a área da cidade.",
+  "The neighborhood's area and its pin, if set, without the address.":
+    "A área do bairro e o seu marcador, se existir, sem a morada.",
+  "The city's area and its pin, if set, without the address.":
+    "A área da cidade e o seu marcador, se existir, sem a morada.",
   "Choose a neighborhood to show its area.": "Escolhe um bairro para mostrar a sua área.",
   "Choose a city to show its area.": "Escolhe uma cidade para mostrar a sua área.",
   "Exact address not shared": "Morada exata não partilhada",
@@ -465,6 +467,7 @@ const pt = {
     "Clica ou arrasta o marcador para definir a localização.",
   "Hide map": "Ocultar mapa",
   "Pick on map": "Escolher no mapa",
+  "Clear pin": "Remover marcador",
   "Search for a street or place...": "Pesquisar por uma rua ou local...",
   "Search or add a category...": "Pesquisar ou adicionar uma categoria...",
   "Search organizations": "Pesquisar comunidades",
