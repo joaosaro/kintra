@@ -1,5 +1,6 @@
 import { redirect } from "react-router";
 
+import { parseLoginContext } from "~/lib/auth/login-context";
 import { getSafeReturnPath } from "~/lib/auth/redirects";
 import { localeFromPathname, localizePath } from "~/lib/i18n";
 import { createSupabaseServerClient, resolveSupabaseRequestLocale } from "~/lib/supabase.server";
@@ -13,8 +14,12 @@ export type OAuthProvider = "discord" | "google";
 export async function startOAuthSignIn(request: Request, provider: OAuthProvider) {
   const requestUrl = new URL(request.url);
   const next = getSafeReturnPath(requestUrl.searchParams.get("next"));
+  const context = parseLoginContext(requestUrl.searchParams.get("context"));
   const callbackUrl = new URL("/auth/callback", requestUrl.origin);
   callbackUrl.searchParams.set("next", next);
+  if (context) {
+    callbackUrl.searchParams.set("context", context);
+  }
 
   const { headers, supabase } = createSupabaseServerClient(request);
   const { data, error } = await supabase.auth.signInWithOAuth({
@@ -32,6 +37,9 @@ export async function startOAuthSignIn(request: Request, provider: OAuthProvider
 
     loginUrl.searchParams.set("error", "oauth_start_failed");
     loginUrl.searchParams.set("next", next);
+    if (context) {
+      loginUrl.searchParams.set("context", context);
+    }
 
     return redirect(`${loginUrl.pathname}${loginUrl.search}`, { headers });
   }

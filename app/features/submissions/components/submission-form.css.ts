@@ -9,13 +9,6 @@ export const main = style({
   margin: "0 auto",
   padding: "clamp(48px, 7vw, 92px) 0 96px",
 });
-export const signInNotice = style({ marginBottom: 32 });
-export const signInLink = style({
-  color: "inherit",
-  fontWeight: 700,
-  textDecoration: "underline",
-  textUnderlineOffset: 3,
-});
 export const intro = style({ maxWidth: 760, marginBottom: 40 });
 export const eyebrow = style({
   margin: "0 0 14px",
@@ -40,15 +33,6 @@ export const description = style({
   lineHeight: 1.65,
 });
 export const form = style({ display: "grid", gap: 0 });
-/**
- * Signed-out preview: steps, labels and hints stay readable while the controls
- * are blurred. The form is also `inert`, so nothing can be focused or filled.
- */
-export const formLocked = style({ pointerEvents: "none", userSelect: "none" });
-globalStyle(`${formLocked} :is(input, select, textarea, button, .maplibregl-map)`, {
-  filter: "blur(3px)",
-  opacity: 0.6,
-});
 export const rightsConfirmation = style({
   display: "grid",
   gap: 12,

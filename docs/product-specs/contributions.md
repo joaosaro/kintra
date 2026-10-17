@@ -11,11 +11,12 @@ what becomes public.
 
 ## Contributor Journey
 
-Anyone can open the contribution form, but submitting requires signing in.
-Signed-out visitors see a warning at the top with a sign-in link. The form stays
-readable as a preview (steps, labels, hints and the eligibility guide), but its
-fields are blurred and cannot be used. The server rejects submissions without a
-session. Signed-in contributors provide structured organization
+Submitting a community requires signing in. Signed-out visitors who open the
+contribution form are sent straight to the sign-in page, which explains what
+comes next: it takes about 5 minutes, only the type of community, its name and
+where it is (city or neighborhood) are required, and nothing is published
+before review. After signing in, they return to the form. The server rejects
+submissions without a session. Signed-in contributors provide structured organization
 information, can attach limited media if useful, submit the record for review,
 inspect the submitted detail page, and receive feedback that the record was
 submitted or updated.

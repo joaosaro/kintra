@@ -9,10 +9,9 @@ import * as styles from "./submission-form.css";
 
 type Props = {
   error?: string;
-  isAuthenticated: boolean;
 };
 
-export function MediaRightsConfirmation({ error, isAuthenticated }: Props) {
+export function MediaRightsConfirmation({ error }: Props) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   const sectionRef = useRef<HTMLElement>(null);
@@ -22,10 +21,6 @@ export function MediaRightsConfirmation({ error, isAuthenticated }: Props) {
       sectionRef.current?.focus();
     }
   }, [error]);
-
-  if (!isAuthenticated) {
-    return null;
-  }
 
   return (
     <section

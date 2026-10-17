@@ -1,0 +1,7 @@
+# Orca runs this setup script whenever it creates a worktree for this repo.
+scripts:
+  setup: |
+    for f in .env .env.local; do
+      [ -f "$ORCA_ROOT_PATH/$f" ] && cp "$ORCA_ROOT_PATH/$f" "$ORCA_WORKTREE_PATH/$f"
+    done
+    npm ci

@@ -493,10 +493,13 @@ const pt = {
   "Sign in to Kintrae with Google, Discord, or an email code.":
     "Entra na Kintrae com Google, Discord ou um código por email.",
   "Sign in to add yours": "Entra para adicionar a tua",
-  "You need to <login>sign in</login> to submit a community.":
-    "Precisas de <login>iniciar sessão</login> para submeter uma comunidade.",
+  "Sign in to add a community": "Entra para adicionar uma comunidade",
+  "About 5 minutes": "Cerca de 5 minutos",
+  "You'll need the type of community, its name and where it is (city or neighborhood).":
+    "Vais precisar do tipo de comunidade, do nome e de onde fica (cidade ou bairro).",
+  "Helpful if you have them: a description, how to join, contact details and photos.":
+    "Ajuda se tiveres: uma descrição, como aderir, contactos e fotografias.",
   "Sign in to submit a community.": "Entra para submeter uma comunidade.",
-  "Sign in to add photos.": "Entra para adicionar fotografias.",
   "Sign out": "Sair",
   "Sort: Relevance": "Ordenar: Relevância",
   Source: "Fonte",
