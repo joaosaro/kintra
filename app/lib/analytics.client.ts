@@ -1,9 +1,23 @@
 import posthog from "posthog-js";
 
+import type { EmailCodeFailureReason } from "~/lib/auth/email-code";
+
 const projectToken = import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN;
 const host = import.meta.env.VITE_PUBLIC_POSTHOG_HOST;
 
 let initialized = false;
+
+/**
+ * Event names and their properties. Never add personal data such as email
+ * addresses or names here.
+ */
+type AnalyticsEvents = {
+  login_code_failed: { reason: EmailCodeFailureReason };
+  login_code_verified: { new_user: boolean };
+  login_email_requested: undefined;
+  organization_shared: undefined;
+  organization_submitted: undefined;
+};
 
 /**
  * Cookieless, production-only PostHog setup. Nothing is written to cookies or
@@ -27,8 +41,11 @@ export function initAnalytics() {
   });
 }
 
-export function track(event: "organization_shared" | "organization_submitted") {
+export function track<Event extends keyof AnalyticsEvents>(
+  event: Event,
+  ...[properties]: AnalyticsEvents[Event] extends undefined ? [] : [AnalyticsEvents[Event]]
+) {
   if (initialized) {
-    posthog.capture(event);
+    posthog.capture(event, properties);
   }
 }

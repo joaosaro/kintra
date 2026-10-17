@@ -342,8 +342,10 @@ const pt = {
   "Kintrae managed": "Gerida pela Kintrae",
   "Know this place?": "Conheces este lugar?",
   "Know a missing community?": "Conheces uma comunidade em falta?",
-  "Kintrae receives your name, email, and profile photo from the account you choose.":
-    "A Kintrae recebe o teu nome, email e fotografia de perfil da conta que escolheres.",
+  "Google or Discord share your name, email, and profile photo with Kintrae.":
+    "O Google ou o Discord partilham o teu nome, email e foto de perfil com a Kintrae.",
+  "We'll email you a 6-digit code. No password needed. Kintrae receives only your email address.":
+    "Enviamos-te um código de 6 dígitos por email. Não precisas de palavra-passe. A Kintrae recebe apenas o teu endereço de email.",
   Language: "Idioma",
   Latitude: "Latitude",
   Leisure: "Lazer",
@@ -488,8 +490,8 @@ const pt = {
   "Sign in - Kintrae": "Entrar - Kintrae",
   "Sign in to Kintrae": "Entrar na Kintrae",
   "Sign in to claim": "Iniciar sessão para reivindicar",
-  "Sign in to Kintrae with your Google or Discord account.":
-    "Entra na Kintrae com a tua conta Google ou Discord.",
+  "Sign in to Kintrae with Google, Discord, or an email code.":
+    "Entra na Kintrae com Google, Discord ou um código por email.",
   "Sign in to add yours": "Entra para adicionar a tua",
   "You need to <login>sign in</login> to submit a community.":
     "Precisas de <login>iniciar sessão</login> para submeter uma comunidade.",
@@ -712,8 +714,8 @@ const pt = {
   "Update my connection": "Atualizar a minha ligação",
   "URL slug": "Slug do URL",
   "Used in the public URL: /organizations/{slug}": "Usado no URL público: /organizations/{slug}",
-  "Use your Google or Discord account to save organizations and take part in local communities.":
-    "Usa a tua conta Google ou Discord para guardar organizações e participar em comunidades locais.",
+  "Sign in with Google, Discord, or a code sent to your email to save organizations and take part in local communities.":
+    "Entra com Google, Discord ou um código enviado para o teu email para guardar organizações e participar em comunidades locais.",
   Accessible: "Acessível",
   Advocacy: "Defesa de causas",
   Children: "Crianças",
@@ -1261,6 +1263,22 @@ const pt = {
     "Não foi possível concluir a revisão da remoção. Recarrega a página e tenta novamente.",
   "Owners asked for these organizations to be deleted. Check the reason before approving; deletion cannot be undone.":
     "As pessoas responsáveis pediram a eliminação destas organizações. Verifica o motivo antes de aprovar; a eliminação não pode ser desfeita.",
+  "or use your email": "ou usa o teu email",
+  "Continue with email": "Continuar com email",
+  "6-digit code": "Código de 6 dígitos",
+  "We sent a 6-digit code to {{email}}. It can take a minute; check your spam folder too.":
+    "Enviámos um código de 6 dígitos para {{email}}. Pode demorar um minuto; vê também a pasta de spam.",
+  "Resend code": "Reenviar código",
+  "Resend code in {{seconds}}s": "Reenviar código em {{seconds}}s",
+  "Use a different email": "Usar outro email",
+  "That code is wrong or has expired. Check the latest email or request a new code.":
+    "Esse código está errado ou expirou. Vê o email mais recente ou pede um código novo.",
+  "Enter a valid email address, like name@example.com.":
+    "Escreve um email válido, como nome@exemplo.com.",
+  "Too many attempts. Wait a minute and try again.":
+    "Demasiadas tentativas. Espera um minuto e tenta outra vez.",
+  "We couldn't reach Kintrae. Check your connection and try again.":
+    "Não conseguimos contactar a Kintrae. Verifica a tua ligação e tenta outra vez.",
 } satisfies Record<keyof typeof en, string>;
 
 export default pt;

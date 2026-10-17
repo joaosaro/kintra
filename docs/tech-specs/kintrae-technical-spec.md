@@ -145,6 +145,14 @@ sequenceDiagram
     App-->>User: redirect to ?next= with session cookie
 ```
 
+**Email code flow:** the login route action (`app/routes/login.tsx`) calls
+`requestEmailCode` and `verifyEmailCode` from `app/lib/auth/email-code.server.ts`
+with the per-request server client, so `verifyOtp` writes the session cookies on
+the action response. The client form (`app/features/auth/components/`) then does
+a full page load to the safe `next` path. Supabase sends the code through Resend
+SMTP; the Confirm signup and Magic Link templates must contain `{{ .Token }}` and
+no `{{ .ConfirmationURL }}`.
+
 ## Proposed Data Model
 
 The model below is derived from the POC and requires validation through

@@ -1,16 +1,21 @@
 import { useTranslation } from "react-i18next";
-import { data, Link, redirect } from "react-router";
+import { data, Link, redirect, type ShouldRevalidateFunctionArgs } from "react-router";
 
 import { Wordmark } from "~/components/brand";
+import { EmailCodeForm } from "~/features/auth/components/email-code-form";
 import { LegalLinks } from "~/features/legal/components/legal-links";
+import { isCompleteCode, isValidEmail, normalizeEmail } from "~/lib/auth/email-code";
+import { requestEmailCode, verifyEmailCode } from "~/lib/auth/email-code.server";
 import { getSafeReturnPath } from "~/lib/auth/redirects";
 import { normalizeLocale, translate } from "~/lib/i18n";
 import { useLocalizedPath } from "~/lib/i18n-react";
+import { isSameOriginRequest } from "~/lib/security/form-guard.server";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
 import * as styles from "./login.css";
 
 import type { Route } from "./+types/login";
+import type { EmailCodeActionData } from "~/lib/auth/email-code";
 
 const errorMessages = {
   missing_oauth_code: "We did not receive the information needed to sign you in. Please try again.",
@@ -26,7 +31,7 @@ export function meta({ loaderData }: Route.MetaArgs) {
     { title: translate(locale, "Sign in - Kintrae") },
     {
       name: "description",
-      content: translate(locale, "Sign in to Kintrae with your Google or Discord account."),
+      content: translate(locale, "Sign in to Kintrae with Google, Discord, or an email code."),
     },
   ];
 }
@@ -59,6 +64,67 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   );
 }
 
+export async function action({ params, request }: Route.ActionArgs) {
+  const locale = normalizeLocale(params.language) ?? "pt";
+  const formData = await request.formData();
+  const intent = formData.get("intent") === "verify_code" ? "verify_code" : "request_code";
+  const email = normalizeEmail(String(formData.get("email") ?? ""));
+
+  if (!isSameOriginRequest(request)) {
+    return data<EmailCodeActionData>({ intent, ok: false, reason: "unavailable" }, { status: 403 });
+  }
+
+  if (!isValidEmail(email)) {
+    return data<EmailCodeActionData>(
+      { intent, ok: false, reason: "invalid_email" },
+      { status: 400 },
+    );
+  }
+
+  const { headers, supabase } = createSupabaseServerClient(request);
+
+  if (intent === "request_code") {
+    const result = await requestEmailCode(supabase, email, locale);
+
+    return data<EmailCodeActionData>(
+      result.ok ? { email, intent, ok: true } : { intent, ok: false, reason: result.reason },
+      { headers, status: result.ok ? 200 : result.reason === "rate_limited" ? 429 : 400 },
+    );
+  }
+
+  const code = String(formData.get("code") ?? "");
+
+  if (!isCompleteCode(code)) {
+    return data<EmailCodeActionData>(
+      { intent, ok: false, reason: "invalid_code" },
+      { headers, status: 400 },
+    );
+  }
+
+  const result = await verifyEmailCode(supabase, email, code);
+
+  return data<EmailCodeActionData>(
+    result.ok
+      ? {
+          intent,
+          newUser: result.newUser,
+          next: getSafeReturnPath(String(formData.get("next") ?? "")),
+          ok: true,
+        }
+      : { intent, ok: false, reason: result.reason },
+    { headers, status: result.ok ? 200 : result.reason === "rate_limited" ? 429 : 400 },
+  );
+}
+
+// The email form reloads the page itself after a successful code, so the
+// loader's signed-in redirect must not race it.
+export function shouldRevalidate({
+  defaultShouldRevalidate,
+  formData,
+}: ShouldRevalidateFunctionArgs) {
+  return formData?.has("intent") ? false : defaultShouldRevalidate;
+}
+
 export default function Login({ loaderData }: Route.ComponentProps) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
@@ -77,7 +143,7 @@ export default function Login({ loaderData }: Route.ComponentProps) {
           </h1>
           <p className={styles.description}>
             {t(
-              "Use your Google or Discord account to save organizations and take part in local communities.",
+              "Sign in with Google, Discord, or a code sent to your email to save organizations and take part in local communities.",
             )}
           </p>
           {loaderData.errorMessage ? (
@@ -98,7 +164,16 @@ export default function Login({ loaderData }: Route.ComponentProps) {
             {t("Continue with Discord")}
           </a>
           <p className={styles.privacy}>
-            {t("Kintrae receives your name, email, and profile photo from the account you choose.")}
+            {t("Google or Discord share your name, email, and profile photo with Kintrae.")}
+          </p>
+          <p className={styles.divider}>
+            <span>{t("or use your email")}</span>
+          </p>
+          <EmailCodeForm next={loaderData.next} />
+          <p className={styles.privacy}>
+            {t(
+              "We'll email you a 6-digit code. No password needed. Kintrae receives only your email address.",
+            )}
           </p>
           <LegalLinks pages={["privacy", "legal-notice"]} />
           <Link className={styles.back} to={localizedPath("/")}>
