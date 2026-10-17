@@ -148,6 +148,7 @@ export function OrganizationCard({
             to={localizedPath(`/organizations/${organization.slug}`)}
           >
             {t("View community")}
+            <span className={styles.visuallyHidden}> {organization.name}</span>
             <Icon name="arrow-right" />
           </Link>
         </div>

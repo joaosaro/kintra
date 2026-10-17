@@ -19,7 +19,7 @@ import {
   religiousAffiliationStatuses,
   umbrellaStructureFilters,
 } from "~/lib/organizations/types";
-import { getSiteUrlFromMatches, seoMeta, siteName } from "~/lib/seo";
+import { getSiteUrlFromMatches, seoMeta, siteName, siteSocialProfiles } from "~/lib/seo";
 
 import type { Route } from "./+types/home";
 import type { DiscoveryFilters } from "~/lib/discovery/types";
@@ -156,6 +156,12 @@ export function meta({ loaderData, location, matches }: Route.MetaArgs) {
         name: siteName,
         url: `${siteUrl}/${locale}`,
         inLanguage: locale,
+        publisher: {
+          "@type": "Organization",
+          name: siteName,
+          url: siteUrl,
+          sameAs: siteSocialProfiles,
+        },
         potentialAction: {
           "@type": "SearchAction",
           target: `${siteUrl}/${locale}?q={search_term_string}`,

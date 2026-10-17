@@ -1,4 +1,4 @@
-import { style } from "@vanilla-extract/css";
+import { globalStyle, style } from "@vanilla-extract/css";
 
 import { vars } from "~/styles/theme.css";
 
@@ -18,6 +18,16 @@ export const list = style({
   background: vars.color.soft,
   overflowX: "auto",
 });
+
+export const listRow = style({
+  display: "flex",
+  alignItems: "center",
+  gap: 12,
+  minWidth: 0,
+});
+
+// Lets the list shrink and scroll so the item beside it stays in view.
+globalStyle(`${listRow} > ${list}`, { minWidth: 0 });
 
 export const listSmall = style({ padding: 2 });
 

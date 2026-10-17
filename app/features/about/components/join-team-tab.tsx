@@ -7,9 +7,18 @@ import { teamJoinInterests } from "~/lib/team/team-join";
 
 import { joinInterestLabels, slackChannels, type TKey } from "./about-content";
 import * as styles from "./about-page.css";
+import { CurrentTeamSection } from "./current-team-section";
 import { SlackChannels } from "./slack-channels";
 
-export function JoinTeamTab({ formToken }: { formToken: string }) {
+import type { TeamConnection } from "~/lib/team/current-team.server";
+
+export function JoinTeamTab({
+  formToken,
+  teamConnections,
+}: {
+  formToken: string;
+  teamConnections: TeamConnection[];
+}) {
   const { t } = useTranslation();
 
   return (
@@ -33,6 +42,7 @@ export function JoinTeamTab({ formToken }: { formToken: string }) {
           </article>
         ))}
       </div>
+      <CurrentTeamSection connections={teamConnections} />
       <div className={styles.joinActions} id="join-team-form">
         <div className={styles.joinCard}>
           <h3>{t("Ask an admin to contact you")}</h3>

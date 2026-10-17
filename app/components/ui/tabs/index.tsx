@@ -19,6 +19,8 @@ export type TabsProps = {
   className?: string;
   panelClassName?: string;
   keepMounted?: boolean;
+  /** Rendered beside the tab list, e.g. a related link. */
+  listEnd?: ReactNode;
   size?: "default" | "small";
   variant?: "segmented" | "underline";
 };
@@ -34,41 +36,52 @@ export function Tabs({
   className,
   panelClassName,
   keepMounted = false,
+  listEnd,
   size = "default",
   variant = "segmented",
 }: TabsProps) {
   const initialTab = tabs.some((tab) => tab.id === defaultValue) ? defaultValue : tabs[0]?.id;
   const isSmall = size === "small";
   const isUnderline = variant === "underline";
+  const list = (
+    <RadixTabs.List
+      aria-label={label}
+      className={classNames(
+        styles.list,
+        isSmall ? styles.listSmall : undefined,
+        isUnderline ? styles.listUnderline : undefined,
+      )}
+    >
+      {tabs.map((tab) => (
+        <RadixTabs.Trigger
+          className={classNames(
+            styles.trigger,
+            isSmall ? styles.triggerSmall : undefined,
+            isUnderline ? styles.triggerUnderline : undefined,
+          )}
+          key={tab.id}
+          value={tab.id}
+        >
+          {tab.label}
+          {tab.indicator ? <span aria-hidden="true" className={styles.indicator} /> : null}
+        </RadixTabs.Trigger>
+      ))}
+    </RadixTabs.List>
+  );
 
   return (
     <RadixTabs.Root
       className={classNames(styles.root, isUnderline ? styles.rootUnderline : undefined, className)}
       defaultValue={initialTab}
     >
-      <RadixTabs.List
-        aria-label={label}
-        className={classNames(
-          styles.list,
-          isSmall ? styles.listSmall : undefined,
-          isUnderline ? styles.listUnderline : undefined,
-        )}
-      >
-        {tabs.map((tab) => (
-          <RadixTabs.Trigger
-            className={classNames(
-              styles.trigger,
-              isSmall ? styles.triggerSmall : undefined,
-              isUnderline ? styles.triggerUnderline : undefined,
-            )}
-            key={tab.id}
-            value={tab.id}
-          >
-            {tab.label}
-            {tab.indicator ? <span aria-hidden="true" className={styles.indicator} /> : null}
-          </RadixTabs.Trigger>
-        ))}
-      </RadixTabs.List>
+      {listEnd ? (
+        <div className={styles.listRow}>
+          {list}
+          {listEnd}
+        </div>
+      ) : (
+        list
+      )}
       {tabs.map((tab) => {
         return (
           <RadixTabs.Content

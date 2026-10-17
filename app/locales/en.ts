@@ -48,6 +48,7 @@ const en = {
   "Kintrae gathers reviewed public records for associations, collectives, cooperatives, and other local communities so people can discover where to participate.":
     "Kintrae gathers reviewed public records for associations, collectives, cooperatives, and other local communities across the Lisbon Metropolitan Area so people can discover where to participate.",
   "Open the Lisbon map": "Open the Lisbon map",
+  "Kintrae on Instagram": "Kintrae on Instagram",
   "Open the metropolitan map": "Open the metropolitan map",
   "About intro step 1 title": "Explore by place",
   "About intro step 1 body":
@@ -96,6 +97,8 @@ const en = {
   "Send message": "Send message",
   "Current team": "Current team",
   "Who is building Kintrae?": "Who is building Kintrae?",
+  "Right now the team is just João. He runs the stand-ups, takes the notes, and still loses every argument with himself. Please send help.":
+    "Right now the team is just João. He runs the stand-ups, takes the notes, and still loses every argument with himself. Please send help.",
   "João Saro": "João Saro",
   "Creator & all-around builder": "Creator & all-around builder",
   "João is building Kintrae across product, design, engineering, research, content, and curation. Originally from Coimbra and now based in Lisbon, he started the project from a simple need: making community life easier to find, understand, and connect with.":
