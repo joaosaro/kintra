@@ -3,6 +3,7 @@ import { data, redirect } from "react-router";
 import { OrganizationEditForm } from "~/features/review/components/organization-edit-form";
 import { requireUser } from "~/lib/auth/require-user.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
+import { noindexMeta } from "~/lib/seo";
 import {
   loadOrganizationEditState,
   saveOrganizationEditState,
@@ -13,7 +14,7 @@ import type { Route } from "./+types/organizations.$slug.edit";
 export function meta({ loaderData }: Route.MetaArgs) {
   const name = loaderData?.submission?.name;
 
-  return [{ title: name ? `Edit: ${name} - Kintrae` : "Edit organization - Kintrae" }];
+  return [{ title: name ? `Edit: ${name} - Kintrae` : "Edit organization - Kintrae" }, noindexMeta];
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {

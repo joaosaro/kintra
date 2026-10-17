@@ -11,6 +11,7 @@ import { loadDiscovery } from "~/lib/discovery/discovery.server";
 import { defaultLocationFilter } from "~/lib/discovery/location-filtering";
 import { parseDiscoveryPage } from "~/lib/discovery/pagination";
 import { normalizeLocale, translate } from "~/lib/i18n";
+import { seoMeta } from "~/lib/seo";
 
 import type { Route } from "./+types/organizations";
 import type { DiscoveryFilters } from "~/lib/discovery/types";
@@ -26,19 +27,23 @@ const defaultDiscoveryFilters: DiscoveryFilters = {
   locationFilter: defaultLocationFilter,
 };
 
-export function meta({ loaderData }: Route.MetaArgs) {
+export function meta({ loaderData, location, matches }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
 
-  return [
-    { title: translate(locale, "Organizations - Kintrae") },
+  return seoMeta(
+    { location, matches },
     {
-      name: "description",
-      content: translate(
+      locale,
+      title: translate(
+        locale,
+        "Associations, collectives, and community spaces in Lisbon - Kintrae",
+      ),
+      description: translate(
         locale,
         "Explore associations, cooperatives, collectives, and community spaces in Lisbon.",
       ),
     },
-  ];
+  );
 }
 
 export const headers = getDiscoveryDocumentHeaders;

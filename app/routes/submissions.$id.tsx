@@ -3,6 +3,7 @@ import { data } from "react-router";
 import { SubmissionDetail } from "~/features/submissions/components/submission-detail";
 import { requireUser } from "~/lib/auth/require-user.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
+import { noindexMeta } from "~/lib/seo";
 import { getSubmissionPhotos } from "~/lib/submissions/media.server";
 import { getSubmission } from "~/lib/submissions/submissions.server";
 
@@ -15,6 +16,7 @@ export function meta({ data: loaderData }: Route.MetaArgs) {
         ? `${loaderData.submission.name} submission - Kintrae`
         : "Submission - Kintrae",
     },
+    noindexMeta,
   ];
 }
 

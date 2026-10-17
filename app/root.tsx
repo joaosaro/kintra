@@ -9,6 +9,7 @@ import { RootErrorBoundary } from "~/components/root/root-error-boundary";
 import { RootLayout } from "~/components/root/root-layout";
 import { loadRootAuthState } from "~/lib/auth/session.server";
 import { applySecurityHeaders } from "~/lib/security/security-headers.server";
+import { getSiteUrl } from "~/lib/site-url.server";
 
 import type { Route } from "./+types/root";
 import "./styles/global.css";
@@ -16,6 +17,8 @@ import "./styles/global.css";
 export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
   { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+  { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+  { rel: "manifest", href: "/site.webmanifest" },
 ];
 
 export const Layout = RootLayout;
@@ -43,6 +46,7 @@ export async function loader({ request }: Route.LoaderArgs) {
       pendingOwnershipClaimCount,
       pendingReviewCount,
       pendingTeamJoinRequestCount,
+      siteUrl: getSiteUrl(request),
       user,
     },
     { headers },

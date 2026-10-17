@@ -1,5 +1,6 @@
 import { LegalPage, type LegalPageId } from "~/features/legal/components/legal-page";
 import { normalizeLocale, translate } from "~/lib/i18n";
+import { seoMeta } from "~/lib/seo";
 
 import type { Route } from "./+types/legal.$page";
 import type en from "~/locales/en";
@@ -28,13 +29,16 @@ const titles: Record<LegalPageId, keyof typeof en> = {
   "editorial-standards": "Editorial standards",
 };
 
-export function meta({ params, loaderData }: Route.MetaArgs) {
+export function meta({ params, loaderData, location, matches }: Route.MetaArgs) {
   const page = legalPages.has(params.page as LegalPageId)
     ? (params.page as LegalPageId)
     : "privacy";
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
 
-  return [{ title: `${translate(locale, titles[page])} - Kintrae` }];
+  return seoMeta(
+    { location, matches },
+    { locale, title: `${translate(locale, titles[page])} - Kintrae` },
+  );
 }
 
 export function loader({ params }: Route.LoaderArgs) {

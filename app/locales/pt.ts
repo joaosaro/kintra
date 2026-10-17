@@ -1300,6 +1300,18 @@ const pt = {
   "Too many reports were sent recently. Wait an hour and try again.":
     "Foram enviados demasiados relatórios recentemente. Espera uma hora e tenta outra vez.",
   "Error reports are not configured yet.": "Os relatórios de erro ainda não estão configurados.",
+  "Kintrae - Local communities in Lisbon": "Kintrae - Comunidades locais em Lisboa",
+  "Find associations, cooperatives, collectives, and community spaces near you in Lisbon, and get involved.":
+    "Encontra associações, cooperativas, coletivos e espaços comunitários perto de ti em Lisboa, e participa.",
+  "Associations, collectives, and community spaces in Lisbon - Kintrae":
+    "Associações, coletivos e espaços comunitários em Lisboa - Kintrae",
+  "{{name}} in {{place}} - Kintrae": "{{name}} em {{place}} - Kintrae",
+  "{{category}} community in {{place}}, listed on Kintrae.":
+    "Comunidade de {{category}} em {{place}}, na Kintrae.",
+  "Kintrae, the directory of local communities in Lisbon":
+    "Kintrae, o diretório de comunidades locais em Lisboa",
+  "Community idea in {{place}} on Kintrae.": "Ideia comunitária em {{place}} na Kintrae.",
+  Organizations: "Organizações",
 } satisfies Record<keyof typeof en, string>;
 
 export default pt;

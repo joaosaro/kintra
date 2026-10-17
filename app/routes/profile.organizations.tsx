@@ -10,13 +10,14 @@ import {
   listOwnOrganizationClaims,
 } from "~/lib/ownership/ownership.server";
 import { listOwnOrganizationRemovalRequests } from "~/lib/ownership/removal-requests.server";
+import { noindexMeta } from "~/lib/seo";
 
 import type { Route } from "./+types/profile.organizations";
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
 
-  return [{ title: translate(locale, "My organizations - Kintrae") }];
+  return [{ title: translate(locale, "My organizations - Kintrae") }, noindexMeta];
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {

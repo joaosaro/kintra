@@ -3,6 +3,7 @@ import { data, redirect } from "react-router";
 import { OrganizationEditForm } from "~/features/review/components/organization-edit-form";
 import { requireCurator } from "~/lib/auth/require-curator.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
+import { noindexMeta } from "~/lib/seo";
 import {
   loadCuratorSubmissionEditState,
   saveCuratorSubmissionEditState,
@@ -13,7 +14,7 @@ import type { Route } from "./+types/review.$id.edit";
 export function meta({ loaderData }: Route.MetaArgs) {
   const name = loaderData?.submission?.name;
 
-  return [{ title: name ? `Edit: ${name} - Kintrae` : "Edit submission - Kintrae" }];
+  return [{ title: name ? `Edit: ${name} - Kintrae` : "Edit submission - Kintrae" }, noindexMeta];
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {

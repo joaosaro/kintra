@@ -7,13 +7,14 @@ import {
   reviewCommunityIdea,
 } from "~/lib/community-ideas/community-ideas.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
+import { noindexMeta } from "~/lib/seo";
 
 import type { Route } from "./+types/review.ideas";
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
 
-  return [{ title: translate(locale, "Idea review - Kintrae") }];
+  return [{ title: translate(locale, "Idea review - Kintrae") }, noindexMeta];
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {

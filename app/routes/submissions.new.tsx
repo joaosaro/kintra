@@ -3,6 +3,7 @@ import { data } from "react-router";
 import { SubmissionForm } from "~/features/submissions/components/submission-form";
 import { requireUser } from "~/lib/auth/require-user.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
+import { noindexMeta } from "~/lib/seo";
 import { handleSubmissionAction } from "~/lib/submissions/action.server";
 
 import type { Route } from "./+types/submissions.new";
@@ -23,6 +24,7 @@ export function meta({ loaderData }: Route.MetaArgs) {
     {
       title: translate(locale, "Submit a community - Kintrae"),
     },
+    noindexMeta,
   ];
 }
 

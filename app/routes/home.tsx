@@ -19,6 +19,7 @@ import {
   religiousAffiliationStatuses,
   umbrellaStructureFilters,
 } from "~/lib/organizations/types";
+import { getSiteUrlFromMatches, seoMeta, siteName } from "~/lib/seo";
 
 import type { Route } from "./+types/home";
 import type { DiscoveryFilters } from "~/lib/discovery/types";
@@ -135,19 +136,34 @@ function parseDiscoveryFilters(request: Request): DiscoveryFilters {
   };
 }
 
-export function meta({ loaderData }: Route.MetaArgs) {
+export function meta({ loaderData, location, matches }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";
+  const siteUrl = getSiteUrlFromMatches(matches);
 
-  return [
-    { title: translate(locale, "Kintrae - Local communities") },
+  return seoMeta(
+    { location, matches },
     {
-      name: "description",
-      content: translate(
+      locale,
+      title: translate(locale, "Kintrae - Local communities in Lisbon"),
+      description: translate(
         locale,
-        "Explore associations, cooperatives, collectives, and community spaces in Lisbon.",
+        "Find associations, cooperatives, collectives, and community spaces near you in Lisbon, and get involved.",
       ),
+      imageAlt: translate(locale, "Kintrae, the directory of local communities in Lisbon"),
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: siteName,
+        url: `${siteUrl}/${locale}`,
+        inLanguage: locale,
+        potentialAction: {
+          "@type": "SearchAction",
+          target: `${siteUrl}/${locale}?q={search_term_string}`,
+          "query-input": "required name=search_term_string",
+        },
+      },
     },
-  ];
+  );
 }
 
 export const headers = getDiscoveryDocumentHeaders;

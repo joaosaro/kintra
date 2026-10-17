@@ -1278,6 +1278,18 @@ const en = {
   "Too many reports were sent recently. Wait an hour and try again.":
     "Too many reports were sent recently. Wait an hour and try again.",
   "Error reports are not configured yet.": "Error reports are not configured yet.",
+  "Kintrae - Local communities in Lisbon": "Kintrae - Local communities in Lisbon",
+  "Find associations, cooperatives, collectives, and community spaces near you in Lisbon, and get involved.":
+    "Find associations, cooperatives, collectives, and community spaces near you in Lisbon, and get involved.",
+  "Associations, collectives, and community spaces in Lisbon - Kintrae":
+    "Associations, collectives, and community spaces in Lisbon - Kintrae",
+  "{{name}} in {{place}} - Kintrae": "{{name}} in {{place}} - Kintrae",
+  "{{category}} community in {{place}}, listed on Kintrae.":
+    "{{category}} community in {{place}}, listed on Kintrae.",
+  "Kintrae, the directory of local communities in Lisbon":
+    "Kintrae, the directory of local communities in Lisbon",
+  "Community idea in {{place}} on Kintrae.": "Community idea in {{place}} on Kintrae.",
+  Organizations: "Organizations",
 } as const;
 
 export default en;
