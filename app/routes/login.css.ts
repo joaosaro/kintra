@@ -137,3 +137,19 @@ export const back = style({
   textDecoration: "underline",
   textUnderlineOffset: 4,
 });
+
+export const divider = style({
+  display: "flex",
+  alignItems: "center",
+  gap: 12,
+  margin: 0,
+  color: vars.color.muted,
+  fontSize: 13,
+  selectors: {
+    "&::before, &::after": {
+      content: '""',
+      flex: 1,
+      borderTop: `1px solid ${vars.color.line}`,
+    },
+  },
+});

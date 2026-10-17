@@ -13,8 +13,12 @@ of scope.
 ## Authentication Journey
 
 When a visitor tries to save, mark a personal affiliation, contribute, claim, or
-use a role-restricted area, Kintrae sends them through Google sign-in with
-Supabase Auth. After sign-in, the app returns them only to a safe destination
+use a role-restricted area, Kintrae sends them to the sign-in page. They can
+sign in with a 6-digit code sent to any email address, or with Google or
+Discord, all through Supabase Auth. Signing in with an email code for the first
+time creates the account, and the response never reveals whether an address
+already has one. Identities with the same verified email resolve to the same
+user. After sign-in, the app returns them only to a safe destination
 inside the product. Logout removes the authenticated session from the app
 experience.
 
@@ -22,7 +26,9 @@ A signed-in user can see their profile page with name, email, assigned role,
 saved organizations, and member affiliations. Navigation adapts for member,
 curator, and admin roles.
 
-Current constraint: Google is the only implemented sign-in method.
+Current constraint: there are no passwords or magic links. Email codes are sent
+by Supabase Auth through Resend SMTP from `no-reply@mail.kintrae.org`, using the
+bilingual templates in `supabase/templates/`.
 
 ## Product Boundaries
 

@@ -337,8 +337,10 @@ const en = {
   "Kintrae managed": "Kintrae managed",
   "Know this place?": "Know this place?",
   "Know a missing community?": "Know a missing community?",
-  "Kintrae receives your name, email, and profile photo from the account you choose.":
-    "Kintrae receives your name, email, and profile photo from the account you choose.",
+  "Google or Discord share your name, email, and profile photo with Kintrae.":
+    "Google or Discord share your name, email, and profile photo with Kintrae.",
+  "We'll email you a 6-digit code. No password needed. Kintrae receives only your email address.":
+    "We'll email you a 6-digit code. No password needed. Kintrae receives only your email address.",
   Language: "Language",
   Latitude: "Latitude",
   Leisure: "Leisure",
@@ -483,8 +485,8 @@ const en = {
   "Sign in - Kintrae": "Sign in - Kintrae",
   "Sign in to Kintrae": "Sign in to Kintrae",
   "Sign in to claim": "Sign in to claim",
-  "Sign in to Kintrae with your Google or Discord account.":
-    "Sign in to Kintrae with your Google or Discord account.",
+  "Sign in to Kintrae with Google, Discord, or an email code.":
+    "Sign in to Kintrae with Google, Discord, or an email code.",
   "Sign in to add yours": "Sign in to add yours",
   "You need to <login>sign in</login> to submit a community.":
     "You need to <login>sign in</login> to submit a community.",
@@ -701,8 +703,8 @@ const en = {
   "Update my connection": "Update my connection",
   "URL slug": "URL slug",
   "Used in the public URL: /organizations/{slug}": "Used in the public URL: /organizations/{slug}",
-  "Use your Google or Discord account to save organizations and take part in local communities.":
-    "Use your Google or Discord account to save organizations and take part in local communities.",
+  "Sign in with Google, Discord, or a code sent to your email to save organizations and take part in local communities.":
+    "Sign in with Google, Discord, or a code sent to your email to save organizations and take part in local communities.",
   Accessible: "Accessible",
   Advocacy: "Advocacy",
   Children: "Children",
@@ -1240,6 +1242,22 @@ const en = {
     "We could not complete the removal review. Reload and try again.",
   "Owners asked for these organizations to be deleted. Check the reason before approving; deletion cannot be undone.":
     "Owners asked for these organizations to be deleted. Check the reason before approving; deletion cannot be undone.",
+  "or use your email": "or use your email",
+  "Continue with email": "Continue with email",
+  "6-digit code": "6-digit code",
+  "We sent a 6-digit code to {{email}}. It can take a minute; check your spam folder too.":
+    "We sent a 6-digit code to {{email}}. It can take a minute; check your spam folder too.",
+  "Resend code": "Resend code",
+  "Resend code in {{seconds}}s": "Resend code in {{seconds}}s",
+  "Use a different email": "Use a different email",
+  "That code is wrong or has expired. Check the latest email or request a new code.":
+    "That code is wrong or has expired. Check the latest email or request a new code.",
+  "Enter a valid email address, like name@example.com.":
+    "Enter a valid email address, like name@example.com.",
+  "Too many attempts. Wait a minute and try again.":
+    "Too many attempts. Wait a minute and try again.",
+  "We couldn't reach Kintrae. Check your connection and try again.":
+    "We couldn't reach Kintrae. Check your connection and try again.",
 } as const;
 
 export default en;
