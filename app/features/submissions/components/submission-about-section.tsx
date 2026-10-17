@@ -14,7 +14,6 @@ import type { SubmissionFormSectionProps } from "./submission-form.types";
 import type { SubmissionLogo } from "~/lib/submissions/types";
 
 type SubmissionAboutSectionProps = SubmissionFormSectionProps & {
-  isAuthenticated: boolean;
   logo: SubmissionLogo | null;
   onNewLogoChange: (hasNewLogo: boolean) => void;
   retryLogoUpload: boolean;
@@ -22,7 +21,6 @@ type SubmissionAboutSectionProps = SubmissionFormSectionProps & {
 
 export function SubmissionAboutSection({
   errors,
-  isAuthenticated,
   logo,
   onNewLogoChange,
   retryLogoUpload,
@@ -48,14 +46,12 @@ export function SubmissionAboutSection({
           >
             <TextInput name="name" defaultValue={values.name} required />
           </Field>
-          {isAuthenticated ? (
-            <LogoDropzone
-              existingLogo={logo}
-              onNewMediaChange={onNewLogoChange}
-              organizationName={values.name}
-              retryUpload={retryLogoUpload}
-            />
-          ) : null}
+          <LogoDropzone
+            existingLogo={logo}
+            onNewMediaChange={onNewLogoChange}
+            organizationName={values.name}
+            retryUpload={retryLogoUpload}
+          />
         </div>
         <Field
           label={

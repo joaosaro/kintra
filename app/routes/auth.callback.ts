@@ -1,5 +1,6 @@
 import { redirect } from "react-router";
 
+import { parseLoginContext } from "~/lib/auth/login-context";
 import { getSafeReturnPath } from "~/lib/auth/redirects";
 import { isNewRegistration } from "~/lib/auth/registration";
 import { localeFromPathname, localizePath } from "~/lib/i18n";
@@ -15,6 +16,11 @@ async function getLoginErrorRedirect(
   supabase: ReturnType<typeof createSupabaseServerClient>["supabase"],
 ) {
   const search = new URLSearchParams({ error, next });
+  const context = parseLoginContext(new URL(request.url).searchParams.get("context"));
+
+  if (context) {
+    search.set("context", context);
+  }
   const locale =
     localeFromPathname(next) ?? (await resolveSupabaseRequestLocale(request, supabase));
 

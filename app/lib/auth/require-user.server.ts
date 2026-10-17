@@ -3,7 +3,13 @@ import { redirect } from "react-router";
 import { localizePath, resolveRequestLocale } from "~/lib/i18n";
 import { createSupabaseServerClient } from "~/lib/supabase.server";
 
-export async function requireUser(request: Request, returnPath: string) {
+import type { LoginContext } from "~/lib/auth/login-context";
+
+export async function requireUser(
+  request: Request,
+  returnPath: string,
+  { context }: { context?: LoginContext } = {},
+) {
   const { headers, supabase } = createSupabaseServerClient(request);
   const {
     data: { user },
@@ -12,6 +18,10 @@ export async function requireUser(request: Request, returnPath: string) {
 
   if (error || !user) {
     const search = new URLSearchParams({ next: returnPath });
+
+    if (context) {
+      search.set("context", context);
+    }
     const locale = await resolveRequestLocale(request);
     throw redirect(`${localizePath(locale, "/login")}?${search.toString()}`, {
       headers,

@@ -1,6 +1,6 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useCallback, useEffect, useState } from "react";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import { Form, Link } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
@@ -48,7 +48,6 @@ const emptyValues: SubmissionFormValues = {
 
 type SubmissionFormProps = {
   errors?: SubmissionErrors;
-  isAuthenticated?: boolean;
   logo?: SubmissionLogo | null;
   photos?: SubmissionPhoto[];
   retryLogoUpload?: boolean;
@@ -58,7 +57,6 @@ type SubmissionFormProps = {
 
 export function SubmissionForm({
   errors = {},
-  isAuthenticated = true,
   logo = null,
   photos = [],
   retryLogoUpload = false,
@@ -67,7 +65,6 @@ export function SubmissionForm({
 }: SubmissionFormProps) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
-  const loginPath = `${localizedPath("/login")}?next=${encodeURIComponent(localizedPath("/submissions/new"))}`;
   const [selectedCity, setSelectedCity] = useState(values.city);
   const [hasNewLogo, setHasNewLogo] = useState(false);
   const [hasNewPhotos, setHasNewPhotos] = useState(false);
@@ -83,21 +80,12 @@ export function SubmissionForm({
     }
   }, [submitted]);
 
-  const showMediaRights =
-    isAuthenticated && (hasNewLogo || hasNewPhotos || Boolean(errors.mediaRights));
+  const showMediaRights = hasNewLogo || hasNewPhotos || Boolean(errors.mediaRights);
 
   return (
     <div className={styles.page}>
       <SiteHeader />
       <main className={styles.main}>
-        {isAuthenticated ? null : (
-          <Alert className={styles.signInNotice} tone="warning">
-            <Trans
-              components={{ login: <Link className={styles.signInLink} to={loginPath} /> }}
-              i18nKey="You need to <login>sign in</login> to submit a community."
-            />
-          </Alert>
-        )}
         <header className={styles.intro}>
           <p className={styles.eyebrow}>{t("Community knowledge")}</p>
           <h1 className={styles.title}>{t("Submit a community")}</h1>
@@ -108,12 +96,7 @@ export function SubmissionForm({
           </p>
         </header>
 
-        <Form
-          method="post"
-          encType="multipart/form-data"
-          className={isAuthenticated ? styles.form : `${styles.form} ${styles.formLocked}`}
-          inert={!isAuthenticated}
-        >
+        <Form method="post" encType="multipart/form-data" className={styles.form}>
           {submitted ? (
             <Alert tone="success">{t("Thanks. Your contribution is now under review.")}</Alert>
           ) : null}
@@ -122,7 +105,6 @@ export function SubmissionForm({
           <SubmissionEntityTypeSection errors={errors} values={values} />
           <SubmissionAboutSection
             errors={errors}
-            isAuthenticated={isAuthenticated}
             logo={logo}
             onNewLogoChange={handleNewLogoChange}
             retryLogoUpload={retryLogoUpload}
@@ -134,19 +116,9 @@ export function SubmissionForm({
             selectedCity={selectedCity}
             values={values}
           />
-          <SubmissionContactSection
-            errors={errors}
-            isAuthenticated={isAuthenticated}
-            values={values}
-          />
-          <SubmissionPhotosSection
-            isAuthenticated={isAuthenticated}
-            onNewPhotosChange={handleNewPhotosChange}
-            photos={photos}
-          />
-          {showMediaRights ? (
-            <MediaRightsConfirmation error={errors.mediaRights} isAuthenticated={isAuthenticated} />
-          ) : null}
+          <SubmissionContactSection errors={errors} values={values} />
+          <SubmissionPhotosSection onNewPhotosChange={handleNewPhotosChange} photos={photos} />
+          {showMediaRights ? <MediaRightsConfirmation error={errors.mediaRights} /> : null}
           <p className={styles.privacyNote}>
             {t("Nothing is published automatically. Kintrae reviews each contribution first.")}{" "}
             <Link to={localizedPath("/legal/privacy")}>
@@ -158,7 +130,7 @@ export function SubmissionForm({
             <Button type="submit" variant="primary">
               {t("Submit for review")}
             </Button>
-            <Link to={localizedPath(isAuthenticated ? "/submissions" : "/")}>{t("Cancel")}</Link>
+            <Link to={localizedPath("/submissions")}>{t("Cancel")}</Link>
           </div>
         </Form>
       </main>

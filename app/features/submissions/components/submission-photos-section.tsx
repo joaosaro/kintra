@@ -7,13 +7,11 @@ import * as styles from "./submission-form.css";
 import type { SubmissionPhoto } from "~/lib/submissions/types";
 
 type SubmissionPhotosSectionProps = {
-  isAuthenticated: boolean;
   onNewPhotosChange: (hasNewPhotos: boolean) => void;
   photos: SubmissionPhoto[];
 };
 
 export function SubmissionPhotosSection({
-  isAuthenticated,
   onNewPhotosChange,
   photos,
 }: SubmissionPhotosSectionProps) {
@@ -25,16 +23,10 @@ export function SubmissionPhotosSection({
         <span>04</span>
         <div>
           <h2>{t("Photos")}</h2>
-          <p>
-            {isAuthenticated
-              ? t("Optional. Add up to two JPEG, PNG, or WebP images.")
-              : t("Sign in to add photos.")}
-          </p>
+          <p>{t("Optional. Add up to two JPEG, PNG, or WebP images.")}</p>
         </div>
       </div>
-      {isAuthenticated ? (
-        <PhotoDropzone existingPhotos={photos} onNewMediaChange={onNewPhotosChange} />
-      ) : null}
+      <PhotoDropzone existingPhotos={photos} onNewMediaChange={onNewPhotosChange} />
     </section>
   );
 }

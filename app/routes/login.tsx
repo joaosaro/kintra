@@ -3,9 +3,11 @@ import { data, Link, redirect, type ShouldRevalidateFunctionArgs } from "react-r
 
 import { Wordmark } from "~/components/brand";
 import { EmailCodeForm } from "~/features/auth/components/email-code-form";
+import { SubmitCommunityLoginPanel } from "~/features/auth/components/submit-community-login-panel";
 import { LegalLinks } from "~/features/legal/components/legal-links";
 import { isCompleteCode, isValidEmail, normalizeEmail } from "~/lib/auth/email-code";
 import { requestEmailCode, verifyEmailCode } from "~/lib/auth/email-code.server";
+import { parseLoginContext } from "~/lib/auth/login-context";
 import { getSafeReturnPath } from "~/lib/auth/redirects";
 import { normalizeLocale, translate } from "~/lib/i18n";
 import { useLocalizedPath } from "~/lib/i18n-react";
@@ -53,6 +55,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 
   return data(
     {
+      context: parseLoginContext(requestUrl.searchParams.get("context")),
       errorMessage:
         errorCode in errorMessages
           ? translate(locale, errorMessages[errorCode as keyof typeof errorMessages])
@@ -130,6 +133,11 @@ export default function Login({ loaderData }: Route.ComponentProps) {
   const localizedPath = useLocalizedPath();
   const search = new URLSearchParams({ next: loaderData.next });
 
+  if (loaderData.context) {
+    search.set("context", loaderData.context);
+  }
+  const isSubmittingCommunity = loaderData.context === "submit-community";
+
   return (
     <main className={styles.page}>
       <section className={styles.card} aria-labelledby="login-title">
@@ -137,15 +145,21 @@ export default function Login({ loaderData }: Route.ComponentProps) {
           <Wordmark size={34} />
         </Link>
         <div className={styles.content}>
-          <p className={styles.eyebrow}>{t("Your local network")}</p>
-          <h1 className={styles.title} id="login-title">
-            {t("Sign in to Kintrae")}
-          </h1>
-          <p className={styles.description}>
-            {t(
-              "Sign in with Google, Discord, or a code sent to your email to save organizations and take part in local communities.",
-            )}
+          <p className={styles.eyebrow}>
+            {isSubmittingCommunity ? t("Add a community") : t("Your local network")}
           </p>
+          <h1 className={styles.title} id="login-title">
+            {isSubmittingCommunity ? t("Sign in to add a community") : t("Sign in to Kintrae")}
+          </h1>
+          {isSubmittingCommunity ? (
+            <SubmitCommunityLoginPanel />
+          ) : (
+            <p className={styles.description}>
+              {t(
+                "Sign in with Google, Discord, or a code sent to your email to save organizations and take part in local communities.",
+              )}
+            </p>
+          )}
           {loaderData.errorMessage ? (
             <p className={styles.error} role="alert">
               {loaderData.errorMessage}

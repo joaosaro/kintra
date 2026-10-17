@@ -488,10 +488,13 @@ const en = {
   "Sign in to Kintrae with Google, Discord, or an email code.":
     "Sign in to Kintrae with Google, Discord, or an email code.",
   "Sign in to add yours": "Sign in to add yours",
-  "You need to <login>sign in</login> to submit a community.":
-    "You need to <login>sign in</login> to submit a community.",
+  "Sign in to add a community": "Sign in to add a community",
+  "About 5 minutes": "About 5 minutes",
+  "You'll need the type of community, its name and where it is (city or neighborhood).":
+    "You'll need the type of community, its name and where it is (city or neighborhood).",
+  "Helpful if you have them: a description, how to join, contact details and photos.":
+    "Helpful if you have them: a description, how to join, contact details and photos.",
   "Sign in to submit a community.": "Sign in to submit a community.",
-  "Sign in to add photos.": "Sign in to add photos.",
   "Sign out": "Sign out",
   "Sort: Relevance": "Sort: Relevance",
   Source: "Source",
