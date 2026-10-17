@@ -96,6 +96,8 @@ const en = {
   "Send message": "Send message",
   "Current team": "Current team",
   "Who is building Kintrae?": "Who is building Kintrae?",
+  "Right now the team is just João. He runs the stand-ups, takes the notes, and still loses every argument with himself. Please send help.":
+    "Right now the team is just João. He runs the stand-ups, takes the notes, and still loses every argument with himself. Please send help.",
   "João Saro": "João Saro",
   "Creator & all-around builder": "Creator & all-around builder",
   "João is building Kintrae across product, design, engineering, research, content, and curation. Originally from Coimbra and now based in Lisbon, he started the project from a simple need: making community life easier to find, understand, and connect with.":

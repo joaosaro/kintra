@@ -5,7 +5,6 @@ import { Alert } from "~/components/ui/alert";
 import { Tabs } from "~/components/ui/tabs";
 
 import * as styles from "./about-page.css";
-import { CurrentTeamSection } from "./current-team-section";
 import { FaqsTab } from "./faqs-tab";
 import { JoinTeamBanner } from "./join-team-banner";
 import { JoinTeamTab } from "./join-team-tab";
@@ -13,6 +12,7 @@ import { ManifestoTab } from "./manifesto-tab";
 import { SupportTab } from "./support-tab";
 import { WhatIsItTab } from "./what-is-it-tab";
 
+import type { ReactNode } from "react";
 import type { TeamConnection } from "~/lib/team/current-team.server";
 
 type AboutPageProps = {
@@ -21,6 +21,17 @@ type AboutPageProps = {
   tab: "what-is-it" | "join" | "faqs" | "manifesto" | "support";
   teamConnections: TeamConnection[];
 };
+
+// The join tab already holds the form, so the banner pointing to it only
+// follows the other tabs.
+function withJoinBanner(content: ReactNode) {
+  return (
+    <>
+      {content}
+      <JoinTeamBanner />
+    </>
+  );
+}
 
 export function AboutPage({ feedback, formToken, tab, teamConnections }: AboutPageProps) {
   const { t } = useTranslation();
@@ -44,19 +55,21 @@ export function AboutPage({ feedback, formToken, tab, teamConnections }: AboutPa
           key={tab}
           label={t("About sections")}
           tabs={[
-            { id: "what-is-it", label: t("What is it?"), content: <WhatIsItTab /> },
+            { id: "what-is-it", label: t("What is it?"), content: withJoinBanner(<WhatIsItTab />) },
             {
               id: "join",
               label: t("Join the team"),
-              content: <JoinTeamTab formToken={formToken} />,
+              content: <JoinTeamTab formToken={formToken} teamConnections={teamConnections} />,
             },
-            { id: "faqs", label: t("FAQs"), content: <FaqsTab /> },
-            { id: "manifesto", label: t("Manifesto"), content: <ManifestoTab /> },
-            { id: "support", label: t("Support"), content: <SupportTab formToken={formToken} /> },
+            { id: "faqs", label: t("FAQs"), content: withJoinBanner(<FaqsTab />) },
+            { id: "manifesto", label: t("Manifesto"), content: withJoinBanner(<ManifestoTab />) },
+            {
+              id: "support",
+              label: t("Support"),
+              content: withJoinBanner(<SupportTab formToken={formToken} />),
+            },
           ]}
         />
-        <CurrentTeamSection connections={teamConnections} />
-        <JoinTeamBanner />
       </main>
     </div>
   );

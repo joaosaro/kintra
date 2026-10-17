@@ -45,6 +45,11 @@ export function CurrentTeamSection({ connections }: CurrentTeamSectionProps) {
         <h2 className={styles.sectionTitle} id="about-team-title">
           {t("Who is building Kintrae?")}
         </h2>
+        <p className={styles.visualText}>
+          {t(
+            "Right now the team is just João. He runs the stand-ups, takes the notes, and still loses every argument with himself. Please send help.",
+          )}
+        </p>
       </div>
       <article className={styles.teamCard}>
         <img

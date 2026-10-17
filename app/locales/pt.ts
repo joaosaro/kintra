@@ -99,6 +99,8 @@ const pt = {
   "Send message": "Enviar mensagem",
   "Current team": "Equipa atual",
   "Who is building Kintrae?": "Quem está a construir o Kintrae?",
+  "Right now the team is just João. He runs the stand-ups, takes the notes, and still loses every argument with himself. Please send help.":
+    "Neste momento, a equipa é só o João. Ele organiza as reuniões, tira as notas e ainda assim perde todas as discussões consigo próprio. Precisa-se de reforços.",
   "João Saro": "João Saro",
   "Creator & all-around builder": "Criador e responsável geral",
   "João is building Kintrae across product, design, engineering, research, content, and curation. Originally from Coimbra and now based in Lisbon, he started the project from a simple need: making community life easier to find, understand, and connect with.":
@@ -826,7 +828,7 @@ const pt = {
   "Frequently Asked Questions": "Perguntas Frequentes",
   "How Kintrae decides what belongs on the map.": "Como a Kintrae decide o que pertence ao mapa.",
   Manifesto: "Manifesto",
-  Support: "Apoio",
+  Support: "Ajuda",
   "How can we help?": "Como podemos ajudar?",
   "Found a bug, have an idea, or spotted something wrong on a listing? Tell us and we will get back to you.":
     "Encontraste um erro, tens uma ideia ou viste algo errado numa ficha? Conta-nos e respondemos-te.",

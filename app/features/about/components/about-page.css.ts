@@ -588,7 +588,6 @@ export const notice = style({
 export const teamSection = style({
   display: "grid",
   gap: 18,
-  marginTop: "clamp(56px, 8vw, 86px)",
   paddingTop: "clamp(28px, 5vw, 44px)",
   borderTop: `1px solid ${vars.color.line}`,
 });
