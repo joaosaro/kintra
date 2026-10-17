@@ -12,6 +12,7 @@ import { AccountMenu } from "./account-menu";
 import { AccountTrigger } from "./account-trigger";
 import { AddMenu } from "./add-menu";
 import { DesktopNavigation } from "./desktop-navigation";
+import { InstagramLink } from "./instagram-link";
 import { MobileNavigationDrawer } from "./mobile-navigation-drawer";
 import * as styles from "./site-header.css";
 
@@ -151,6 +152,7 @@ export function SiteHeader() {
         />
 
         <div className={styles.menuButtonSlot}>
+          <InstagramLink />
           <AddMenu compact current={navState.contributeCurrent} />
           <Button
             type="button"
