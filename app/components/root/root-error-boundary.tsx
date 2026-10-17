@@ -5,6 +5,7 @@ import { Icon } from "~/components/icons";
 import { Button, ButtonLink } from "~/components/ui/button";
 import { localeFromPathname, localizePath, normalizeLocale, translate } from "~/lib/i18n";
 
+import { ErrorReportForm } from "./error-report-form";
 import * as styles from "./root-error-boundary.css";
 
 import type { Route } from "../../+types/root";
@@ -79,6 +80,15 @@ export function RootErrorBoundary({ error }: Route.ErrorBoundaryProps) {
             {translate(locale, "Go back")}
           </Button>
         </div>
+        {notFound ? null : (
+          <ErrorReportForm
+            errorMessage={error instanceof Error ? error.message : undefined}
+            errorName={error instanceof Error ? error.name : undefined}
+            locale={locale}
+            pathname={location.pathname}
+            status={status}
+          />
+        )}
         {stack ? (
           <details className={styles.details}>
             <summary>Error details (development only)</summary>

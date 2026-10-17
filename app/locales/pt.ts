@@ -1282,6 +1282,24 @@ const pt = {
     "Demasiadas tentativas. Espera um minuto e tenta outra vez.",
   "We couldn't reach Kintrae. Check your connection and try again.":
     "Não conseguimos contactar a Kintrae. Verifica a tua ligação e tenta outra vez.",
+  "Report this problem": "Reportar este problema",
+  "Tell us what you were doing. We'll include the page address and error details.":
+    "Diz-nos o que estavas a fazer. Vamos incluir o endereço da página e os detalhes do erro.",
+  "What happened?": "O que aconteceu?",
+  "I ran into an error on {{path}}. I was trying to ":
+    "Encontrei um erro em {{path}}. Estava a tentar ",
+  "Your email (optional)": "O teu email (opcional)",
+  "Only if you'd like us to follow up.": "Só se quiseres que te respondamos.",
+  "Send report": "Enviar relatório",
+  "Thanks. Your report was sent to the Kintrae team.":
+    "Obrigado. O teu relatório foi enviado à equipa da Kintrae.",
+  "Could not send your report. Please try again.":
+    "Não foi possível enviar o teu relatório. Tenta outra vez.",
+  "Write a message of at least 10 characters and check the email address.":
+    "Escreve uma mensagem com pelo menos 10 caracteres e confirma o endereço de email.",
+  "Too many reports were sent recently. Wait an hour and try again.":
+    "Foram enviados demasiados relatórios recentemente. Espera uma hora e tenta outra vez.",
+  "Error reports are not configured yet.": "Os relatórios de erro ainda não estão configurados.",
 } satisfies Record<keyof typeof en, string>;
 
 export default pt;
