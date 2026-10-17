@@ -98,7 +98,7 @@ export type OrganizationSummary = {
   updatedAt?: string;
   distanceLabel?: string;
   location: { latitude: number; longitude: number } | null;
-  /** Set when the public sees an area instead of a pin; `location` is its center. */
+  /** Set when the public sees an area; `location` is the pin, or the area's center without one. */
   locationArea?: LocationAreaSummary | null;
   isUmbrella: boolean;
   umbrella: OrganizationUmbrellaSummary | null;
@@ -111,6 +111,11 @@ export type OrganizationSummary = {
 };
 
 export type LocationAreaSummary = {
+  /**
+   * Whether `location` is the entry's own pin rather than the area's center.
+   * Missing from summaries cached before it existed, which were never pinned.
+   */
+  pinned?: boolean;
   /** Key into the generated location areas and their shapes. */
   key: string;
   level: "neighborhood" | "city";

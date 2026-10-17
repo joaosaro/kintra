@@ -47,9 +47,9 @@ function nullableString(value: unknown) {
 }
 
 /**
- * Maps a public directory row to a compact index entry. The public view only
- * returns coordinates for exact locations; neighborhood and city entries are
- * placed at the center of their area.
+ * Maps a public directory row to a compact index entry. The public view returns
+ * the pin for every visible entry; neighborhood and city entries without one
+ * are placed at the center of their area.
  */
 export function mapDiscoveryIndexEntry(row: IndexRow): DiscoveryIndexEntry {
   const latitude = row.latitude == null ? null : Number(row.latitude);

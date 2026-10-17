@@ -95,8 +95,15 @@ export function useAddressAutocomplete({
     setOpen(false);
   }
 
+  // Saving without coordinates shows the entry at its neighborhood or city center.
+  function clearPin() {
+    setLat("");
+    setLng("");
+  }
+
   return {
     address,
+    clearPin,
     lat,
     lng,
     open,

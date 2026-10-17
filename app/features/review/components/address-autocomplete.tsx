@@ -83,9 +83,16 @@ export function AddressAutocomplete({
           />
         </Field>
       </div>
-      <Button type="button" onClick={() => autocomplete.setShowMap((value) => !value)}>
-        {autocomplete.showMap ? t("Hide map") : t("Pick on map")}
-      </Button>
+      <div className={styles.pinActions}>
+        <Button type="button" onClick={() => autocomplete.setShowMap((value) => !value)}>
+          {autocomplete.showMap ? t("Hide map") : t("Pick on map")}
+        </Button>
+        {autocomplete.lat || autocomplete.lng ? (
+          <Button type="button" variant="quiet" onClick={autocomplete.clearPin}>
+            {t("Clear pin")}
+          </Button>
+        ) : null}
+      </div>
       {autocomplete.showMap ? (
         <>
           <p className={styles.mapHint}>{t("Click or drag the marker to set the location.")}</p>

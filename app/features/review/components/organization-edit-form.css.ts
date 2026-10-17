@@ -279,6 +279,12 @@ export const coordinates = style({
   gap: 12,
 });
 
+export const pinActions = style({
+  display: "flex",
+  flexWrap: "wrap",
+  gap: 8,
+});
+
 export const locationMap = style({
   height: 280,
   borderRadius: 6,

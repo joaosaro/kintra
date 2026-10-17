@@ -98,13 +98,15 @@ be. Public visitors should only receive the level of precision allowed by this
 setting:
 
 - `exact`: a pin at the address
-- `neighborhood`: the neighborhood's area, without the address
-- `city`: only the city's area
+- `neighborhood`: the neighborhood's area and its pin, without the address
+- `city`: the city's area and its pin, without the address
 
 These control how much location precision can appear publicly. Neighborhood
-and city entries appear on maps as a soft dot at the area's center; selecting
-one draws the area's shape, or a filled circle when Kintrae has no shape for
-it. Shapes come from OpenStreetMap boundaries, built once into
+and city entries appear on maps as a soft dot at their pin, or at the area's
+center when they have no pin. Selecting one draws a filled circle around its
+pin; without a pin, the area's shape, or a circle at the area's center when
+Kintrae has no shape for it.
+Contributors and curators can clear the pin to keep only the area. Shapes come from OpenStreetMap boundaries, built once into
 `app/lib/organizations/location-area-shapes.json` by
 `scripts/build-location-areas.ts`, and served to maps by `/api/location-areas`.
 
@@ -198,9 +200,10 @@ Product rules:
   until the address is pinned, the entry is shown by its neighborhood or city
   area
 - `neighborhood` locations require a neighborhood and never expose the stored
-  address or coordinates; the public sees the neighborhood's area
-- `city` locations never expose the stored address or coordinates; the public
-  sees the city's area
+  address; the public sees the neighborhood's area and the pin, when set
+- `city` locations never expose the stored address; the public sees the
+  city's area and the pin, when set
+- Clearing the pin keeps a neighborhood or city entry at its area's center
 
 ### Public Position Safety Rules
 

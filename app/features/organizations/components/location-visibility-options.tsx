@@ -18,12 +18,12 @@ export function LocationVisibilityOptions({ value }: LocationVisibilityOptionsPr
       value: "exact",
     },
     {
-      hint: t("The neighborhood's area, without the address."),
+      hint: t("The neighborhood's area and its pin, if set, without the address."),
       label: t("Neighborhood"),
       value: "neighborhood",
     },
     {
-      hint: t("Only the city's area."),
+      hint: t("The city's area and its pin, if set, without the address."),
       label: t("City"),
       value: "city",
     },
