@@ -1,8 +1,10 @@
 import { useTranslation } from "react-i18next";
 
+import { Icon } from "~/components/icons";
 import { SiteHeader } from "~/components/site-header";
 import { Alert } from "~/components/ui/alert";
 import { Tabs } from "~/components/ui/tabs";
+import { instagramUrl } from "~/lib/seo";
 
 import * as styles from "./about-page.css";
 import { FaqsTab } from "./faqs-tab";
@@ -54,6 +56,17 @@ export function AboutPage({ feedback, formToken, tab, teamConnections }: AboutPa
           defaultValue={tab}
           key={tab}
           label={t("About sections")}
+          listEnd={
+            <a
+              aria-label={t("Kintrae on Instagram")}
+              className={styles.socialLink}
+              href={instagramUrl}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <Icon name="instagram" />
+            </a>
+          }
           tabs={[
             { id: "what-is-it", label: t("What is it?"), content: withJoinBanner(<WhatIsItTab />) },
             {

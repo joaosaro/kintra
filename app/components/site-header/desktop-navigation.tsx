@@ -6,7 +6,6 @@ import { ButtonLink } from "~/components/ui/button";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
 import { AddMenu } from "./add-menu";
-import { InstagramLink } from "./instagram-link";
 import { LanguageSwitcher } from "./language-switcher";
 import * as styles from "./site-header.css";
 
@@ -80,7 +79,6 @@ export function DesktopNavigation({
         label={t("Language")}
         getLocaleSwitchPath={getLocaleSwitchPath}
       />
-      <InstagramLink />
     </nav>
   );
 }

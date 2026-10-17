@@ -108,16 +108,6 @@ export const icon = style({
   height: 18,
 });
 
-export const socialLink = style({
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  width: 40,
-  height: 40,
-  color: vars.color.ink,
-  selectors: { "&:hover": { color: vars.color.accent } },
-});
-
 export const account = style({
   position: "relative",
 });

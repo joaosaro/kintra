@@ -7,6 +7,19 @@ export const page = style({
   background: `radial-gradient(circle at top left, ${vars.color.accentSoft}, transparent 30%), linear-gradient(180deg, ${vars.color.soft} 0%, ${vars.color.paper} 100%)`,
 });
 
+export const socialLink = style({
+  display: "inline-flex",
+  flex: "0 0 auto",
+  alignItems: "center",
+  justifyContent: "center",
+  width: 40,
+  height: 40,
+  color: vars.color.ink,
+  selectors: { "&:hover": { color: vars.color.accent } },
+});
+
+globalStyle(`${socialLink} svg`, { width: 20, height: 20 });
+
 export const main = style({
   width: "min(100% - 36px, 840px)",
   margin: "0 auto",
