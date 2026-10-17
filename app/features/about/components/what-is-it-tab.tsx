@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Icon } from "~/components/icons";
 import { ButtonLink } from "~/components/ui/button";
 import { useLocalizedPath } from "~/lib/i18n-react";
+import { instagramUrl } from "~/lib/seo";
 
 import { introSteps } from "./about-content";
 import * as styles from "./about-page.css";
@@ -23,13 +24,25 @@ export function WhatIsItTab() {
             "Kintrae gathers reviewed public records for associations, collectives, cooperatives, and other local communities so people can discover where to participate.",
           )}
         </p>
-        <ButtonLink
-          trailingIcon={<Icon name="arrow-right" />}
-          to={localizedPath("/")}
-          variant="primary"
-        >
-          {t("Open the metropolitan map")}
-        </ButtonLink>
+        <div className={styles.whatActions}>
+          <ButtonLink
+            trailingIcon={<Icon name="arrow-right" />}
+            to={localizedPath("/")}
+            variant="primary"
+          >
+            {t("Open the metropolitan map")}
+          </ButtonLink>
+          <ButtonLink
+            leadingIcon={<Icon name="instagram" />}
+            rel="noreferrer"
+            target="_blank"
+            to={instagramUrl}
+            trailingIcon={<Icon name="external" />}
+            variant="secondary"
+          >
+            {t("Follow us on Instagram")}
+          </ButtonLink>
+        </div>
       </div>
       <div className={styles.steps} aria-label={t("How it works")}>
         {introSteps.map((step, index) => (

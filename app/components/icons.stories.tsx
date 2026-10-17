@@ -13,6 +13,7 @@ const iconNames: IconName[] = [
   "external",
   "grid",
   "grip",
+  "instagram",
   "mail",
   "map-pin",
   "minus",

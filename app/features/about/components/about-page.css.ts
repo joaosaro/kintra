@@ -125,6 +125,12 @@ export const whatIntro = style({
   background: `color-mix(in srgb, ${vars.color.white} 72%, transparent)`,
 });
 
+export const whatActions = style({
+  display: "flex",
+  flexWrap: "wrap",
+  gap: 10,
+});
+
 export const sectionTitle = style({
   margin: 0,
   color: vars.color.ink,

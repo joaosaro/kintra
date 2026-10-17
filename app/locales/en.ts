@@ -48,6 +48,7 @@ const en = {
   "Kintrae gathers reviewed public records for associations, collectives, cooperatives, and other local communities so people can discover where to participate.":
     "Kintrae gathers reviewed public records for associations, collectives, cooperatives, and other local communities across the Lisbon Metropolitan Area so people can discover where to participate.",
   "Open the Lisbon map": "Open the Lisbon map",
+  "Follow us on Instagram": "Follow us on Instagram",
   "Open the metropolitan map": "Open the metropolitan map",
   "About intro step 1 title": "Explore by place",
   "About intro step 1 body":
