@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { useAnchoredPopover } from "~/components/ui/popover/use-anchored-popover";
 import { useDismissablePopover } from "~/components/ui/popover/use-dismissable-popover";
 
 import { FilterChipTrigger } from "./filter-chip-trigger";
@@ -23,6 +24,13 @@ export function OrganizationTypeFilterChip({
   const popoverRef = useRef<HTMLDivElement>(null);
   const close = useCallback(() => setOpen(false), []);
   useDismissablePopover({ onClose: close, open, refs: [triggerRef, popoverRef] });
+  const popoverPosition = useAnchoredPopover({
+    // Inline (hero search bar): open against the whole search bar, not the chip.
+    anchorSelector: inline ? "form" : undefined,
+    open,
+    popoverRef,
+    triggerRef,
+  });
   const label =
     organizationType === "all"
       ? t("All types")
@@ -48,7 +56,12 @@ export function OrganizationTypeFilterChip({
             onClick={close}
             type="button"
           />
-          <div className={styles.popover} ref={popoverRef} role="listbox">
+          <div
+            className={styles.popover}
+            ref={popoverRef}
+            role="listbox"
+            style={popoverPosition ?? undefined}
+          >
             <div className={styles.popoverList}>
               {(["space", "initiative", "all"] as const).map((value) => (
                 <button

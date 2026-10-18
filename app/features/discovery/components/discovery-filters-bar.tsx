@@ -6,6 +6,7 @@ import { CategoryFilterChip } from "./category-filter-chip";
 import * as styles from "./discovery-filters-bar.css";
 import { LocationFilterChip } from "./location-filter-chip";
 import { MoreFiltersChip } from "./more-filters-chip";
+import { StructureFilterChip } from "./structure-filter-chip";
 
 import type { DiscoveryFilterActions } from "../hooks/use-discovery-filters";
 import type { DiscoveryFilters } from "~/lib/discovery/types";
@@ -81,13 +82,15 @@ export function DiscoveryFiltersBar({
             filterActions.setCategory(value);
           }}
         />
+        <StructureFilterChip
+          umbrellaStructure={umbrellaStructure}
+          onUmbrellaStructureChange={filterActions.setUmbrellaStructure}
+        />
         <MoreFiltersChip
           organizationLegalForm={organizationLegalForm}
           onOrganizationLegalFormChange={filterActions.setOrganizationLegalForm}
-          umbrellaStructure={umbrellaStructure}
           publicPositionStatus={publicPositionStatus}
           religiousAffiliationStatus={religiousAffiliationStatus}
-          onUmbrellaStructureChange={filterActions.setUmbrellaStructure}
           onPublicPositionStatusChange={filterActions.setPublicPositionStatus}
           onReligiousAffiliationStatusChange={filterActions.setReligiousAffiliationStatus}
         />

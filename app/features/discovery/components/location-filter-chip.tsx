@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/icons";
+import { useAnchoredPopover } from "~/components/ui/popover/use-anchored-popover";
 import { useDismissablePopover } from "~/components/ui/popover/use-dismissable-popover";
 import { getLocationLabel } from "~/lib/organizations/location-labels";
 
@@ -41,6 +42,13 @@ export function LocationFilterChip({
     setSearch("");
   }, []);
   useDismissablePopover({ onClose: close, open, refs: [triggerRef, popoverRef] });
+  const popoverPosition = useAnchoredPopover({
+    // Inline (hero search bar): open against the whole search bar, not the chip.
+    anchorSelector: inline ? "form" : undefined,
+    open,
+    popoverRef,
+    triggerRef,
+  });
 
   const neighborhoodsByCity = buildNeighborhoodsByCity(allOrganizations);
   const searchLower = search.toLowerCase();
@@ -88,7 +96,12 @@ export function LocationFilterChip({
             onClick={close}
             type="button"
           />
-          <div className={styles.popover} ref={popoverRef} role="listbox">
+          <div
+            className={styles.popover}
+            ref={popoverRef}
+            role="listbox"
+            style={popoverPosition ?? undefined}
+          >
             <input
               ref={searchInputRef}
               type="search"

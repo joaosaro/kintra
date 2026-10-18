@@ -52,6 +52,9 @@ export const shellLanding = style({
  */
 export const heroSlot = style({
   display: "grid",
+  // minmax(0, …) so the hero never grows past the viewport to fit its content
+  // (e.g. the one-line filter row in the search bar).
+  gridTemplateColumns: "minmax(0, 1fr)",
   gridTemplateRows: "1fr",
   flex: "none",
   transition: "grid-template-rows 260ms ease",

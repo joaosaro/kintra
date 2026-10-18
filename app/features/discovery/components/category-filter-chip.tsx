@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { useAnchoredPopover } from "~/components/ui/popover/use-anchored-popover";
 import { useDismissablePopover } from "~/components/ui/popover/use-dismissable-popover";
 import { categories } from "~/lib/organizations/fixtures";
 
@@ -34,6 +35,13 @@ export function CategoryFilterChip({
     setSearch("");
   }, []);
   useDismissablePopover({ onClose: close, open, refs: [triggerRef, popoverRef] });
+  const popoverPosition = useAnchoredPopover({
+    // Inline (hero search bar): open against the whole search bar, not the chip.
+    anchorSelector: inline ? "form" : undefined,
+    open,
+    popoverRef,
+    triggerRef,
+  });
 
   useEffect(() => {
     if (open) {
@@ -70,6 +78,7 @@ export function CategoryFilterChip({
           className={[styles.popover, open ? "" : styles.popoverClosed].filter(Boolean).join(" ")}
           ref={popoverRef}
           role="listbox"
+          style={popoverPosition ?? undefined}
         >
           <input
             ref={searchInputRef}
