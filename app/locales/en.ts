@@ -11,7 +11,9 @@ const en = {
   "Please review before continuing": "Please review before continuing",
   "Related information": "Related information",
   "Kintrae policies": "Kintrae policies",
-  "Policy links": "Policy links",
+  Legal: "Legal",
+  Transparency: "Transparency",
+  "Footer navigation": "Footer navigation",
   "This connection is private and visible only to you.":
     "This connection is private and visible only to you.",
   "Keep a private note of how you connect with this organization.":
@@ -48,7 +50,6 @@ const en = {
   "Kintrae gathers reviewed public records for associations, collectives, cooperatives, and other local communities so people can discover where to participate.":
     "Kintrae gathers reviewed public records for associations, collectives, cooperatives, and other local communities across the Lisbon Metropolitan Area so people can discover where to participate.",
   "Open the Lisbon map": "Open the Lisbon map",
-  "Kintrae on Instagram": "Kintrae on Instagram",
   "Open the metropolitan map": "Open the metropolitan map",
   "About intro step 1 title": "Explore by place",
   "About intro step 1 body":

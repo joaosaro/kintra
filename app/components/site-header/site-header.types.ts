@@ -1,7 +1,6 @@
 import type { AuthUser } from "~/lib/auth/user";
 
 export type HeaderNavState = {
-  aboutCurrent: boolean;
   accountOrganizationsCurrent: boolean;
   adminTeamCurrent: boolean;
   adminUsersCurrent: boolean;

@@ -26,6 +26,15 @@ A signed-in user can see their profile page with name, email, assigned role,
 saved organizations, and member affiliations. Navigation adapts for member,
 curator, and admin roles.
 
+The top navigation holds the product entry points: Communities, Ideas, Saved,
+Add, the account (sign-in or profile menu), and a compact PT / EN language
+switcher. A full-width site footer on every localized page has a Kintrae
+column linking to each About page tab (`/about?tab=…`) plus Kintrae's
+Instagram, and every policy page grouped into Legal and Transparency columns. On
+the discovery pages (home and `/organizations`) the list and map fill the viewport,
+so the footer is only reached once the results list has been scrolled to its
+end.
+
 Current constraint: there are no passwords or magic links. Email codes are sent
 by Supabase Auth through Resend SMTP from `no-reply@mail.kintrae.org`, using the
 bilingual templates in `supabase/templates/`.
