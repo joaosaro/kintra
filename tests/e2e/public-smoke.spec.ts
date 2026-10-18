@@ -162,7 +162,7 @@ test.describe("public localized pages", () => {
 
     await expect(page).toHaveTitle(/About - Kintrae/);
     await expect(page.getByRole("heading", { name: "What is it?" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Kintrae home" })).toBeVisible();
+    await expect(page.locator("header").getByRole("link", { name: "Kintrae home" })).toBeVisible();
   });
 
   publicSmokeTest("renders the Portuguese FAQ page", async ({ page }) => {
@@ -201,7 +201,7 @@ test.describe("public localized pages", () => {
     async ({ page }) => {
       await page.goto("/en/about");
 
-      const footer = page.getByRole("contentinfo", { name: "Kintrae policies" });
+      const footer = page.getByRole("contentinfo");
 
       for (const legalPage of englishPolicyPages) {
         await expect(footer.getByRole("link", { name: legalPage.footerLabel })).toHaveAttribute(
@@ -255,7 +255,9 @@ test.describe("public localized pages", () => {
       await page.goto("/en");
 
       await expect(page).toHaveTitle(/Kintrae - Local communities/);
-      await expect(page.getByRole("link", { name: "Kintrae home" })).toBeVisible();
+      await expect(
+        page.locator("header").getByRole("link", { name: "Kintrae home" }),
+      ).toBeVisible();
       await expect(page.getByRole("search", { name: "Discover organizations" })).toBeVisible();
       await expect(page.getByRole("complementary", { name: "Organization results" })).toBeVisible();
       await expect(page.getByText(/\d+ communities?/)).toBeVisible();
@@ -272,10 +274,12 @@ test.describe("public localized pages", () => {
       await expect(
         page.getByText("No results match these filters. Try a broader place or interest."),
       ).toBeVisible();
-      await expect(page.getByRole("link", { name: "Add community" })).toHaveAttribute(
-        "href",
-        "/en/submissions/new",
-      );
+      await page.getByRole("button", { name: "Clear filters" }).click();
+
+      await expect(searchbox).toHaveValue("");
+      await expect(
+        page.getByText("No results match these filters. Try a broader place or interest."),
+      ).toBeHidden();
     },
   );
 

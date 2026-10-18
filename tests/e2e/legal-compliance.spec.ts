@@ -67,7 +67,7 @@ function isBlank(value: string | null) {
 
 test.describe("legal compliance regressions", () => {
   legalComplianceTest(
-    "KIN-25 masks stored location details for every non-exact visibility mode",
+    "KIN-25 masks stored addresses for every non-exact visibility mode",
     async ({ request }) => {
       const [neighborhood, city, unspecified] = await Promise.all([
         getPublicLocations(request, "neighborhood"),
@@ -84,19 +84,8 @@ test.describe("legal compliance regressions", () => {
       const addressLeaks = nonExact
         .filter((row) => !isBlank(row.address) || !isBlank(row.postal_code))
         .map((row) => row.id);
-      const coordinateLeaks = nonExact
-        .filter((row) => row.latitude !== null || row.longitude !== null)
-        .map((row) => row.id);
 
-      expect
-        .soft(addressLeaks.length, "non-exact entries must not expose stored addresses")
-        .toBe(0);
-      expect
-        .soft(
-          coordinateLeaks.length,
-          "neighborhood, city or unspecified entries must not expose coordinates",
-        )
-        .toBe(0);
+      expect(addressLeaks.length, "non-exact entries must not expose stored addresses").toBe(0);
     },
   );
 

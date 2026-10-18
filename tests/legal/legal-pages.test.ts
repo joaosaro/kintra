@@ -8,8 +8,8 @@ const legalPagePath = new URL(
   import.meta.url,
 );
 const legalRoutePath = new URL("../../app/routes/legal.$page.tsx", import.meta.url);
-const legalFooterPath = new URL(
-  "../../app/features/legal/components/legal-footer.tsx",
+const footerLinkGroupsPath = new URL(
+  "../../app/components/site-footer/footer-link-groups.ts",
   import.meta.url,
 );
 const legalPageLabelsPath = new URL(
@@ -47,7 +47,7 @@ test("legal page registry includes accessibility, outreach, and editorial standa
 
 test("localized layout links the baseline policy pages from every surface", async () => {
   const [footer, labels] = await Promise.all([
-    readFile(legalFooterPath, "utf8"),
+    readFile(footerLinkGroupsPath, "utf8"),
     readFile(legalPageLabelsPath, "utf8"),
   ]);
 
