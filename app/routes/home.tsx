@@ -1,5 +1,6 @@
 import { data } from "react-router";
 
+import { JoinTeamBanner } from "~/features/about/components/join-team-banner";
 import { DiscoveryShell } from "~/features/discovery/components/discovery-shell";
 import { useSavedSlugs } from "~/features/discovery/hooks/use-saved-slugs";
 import {
@@ -189,13 +190,18 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 export default function Home({ loaderData }: Route.ComponentProps) {
   const { isAuthenticated, savedSlugs } = useSavedSlugs();
 
+  // The band sits outside the shell's <main>, which is clipped to the viewport,
+  // so it shows between the list + map and the footer.
   return (
-    <DiscoveryShell
-      discovery={loaderData.discovery}
-      enableFirstRunGuide
-      enableLandingHero
-      isAuthenticated={isAuthenticated}
-      savedSlugs={savedSlugs}
-    />
+    <>
+      <DiscoveryShell
+        discovery={loaderData.discovery}
+        enableFirstRunGuide
+        enableLandingHero
+        isAuthenticated={isAuthenticated}
+        savedSlugs={savedSlugs}
+      />
+      <JoinTeamBanner variant="band" />
+    </>
   );
 }

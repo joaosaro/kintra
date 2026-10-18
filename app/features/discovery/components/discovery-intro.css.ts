@@ -46,7 +46,14 @@ export const introTopRow = style({
   },
 });
 
-globalStyle(`${introTopRow} > button`, {
+export const introActions = style({
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  gap: 4,
+});
+
+globalStyle(`${introActions} > *`, {
   whiteSpace: "nowrap",
 });
 
