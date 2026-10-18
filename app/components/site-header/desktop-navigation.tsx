@@ -49,13 +49,6 @@ export function DesktopNavigation({
         {t("Ideas")}
       </Link>
       <Link
-        className={styles.secondary}
-        to={localizedPath("/about")}
-        aria-current={navState.aboutCurrent ? "page" : undefined}
-      >
-        {t("About")}
-      </Link>
-      <Link
         className={styles.saved}
         to={localizedPath("/saved")}
         aria-current={navState.savedCurrent ? "page" : undefined}

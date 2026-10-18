@@ -95,7 +95,6 @@ globalStyle(`${language} a`, {
   color: vars.color.muted,
   fontSize: 11,
   fontWeight: 750,
-  textTransform: "uppercase",
 });
 
 globalStyle(`${language} a[aria-current="true"]`, {
@@ -427,30 +426,4 @@ globalStyle(`${mobileIdentity} strong, ${mobileIdentity} span`, {
 globalStyle(`${mobileIdentity} span`, {
   color: vars.color.muted,
   fontSize: 13,
-});
-
-export const mobileLanguage = style({
-  display: "flex",
-  alignItems: "center",
-  gap: 8,
-  marginTop: 12,
-  paddingTop: 16,
-  borderTop: `1px solid ${vars.color.line}`,
-});
-
-globalStyle(`${mobileLanguage} > a`, {
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  width: "auto",
-  minHeight: 36,
-  padding: "0 10px",
-  border: `1px solid ${vars.color.line}`,
-  borderRadius: vars.radius.round,
-  fontSize: 12,
-});
-
-globalStyle(`${mobileLanguage} > a[aria-current="true"]`, {
-  background: vars.color.ink,
-  color: vars.color.white,
 });

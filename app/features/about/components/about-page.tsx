@@ -1,10 +1,8 @@
 import { useTranslation } from "react-i18next";
 
-import { Icon } from "~/components/icons";
 import { SiteHeader } from "~/components/site-header";
 import { Alert } from "~/components/ui/alert";
 import { Tabs } from "~/components/ui/tabs";
-import { instagramUrl } from "~/lib/seo";
 
 import * as styles from "./about-page.css";
 import { FaqsTab } from "./faqs-tab";
@@ -14,13 +12,14 @@ import { ManifestoTab } from "./manifesto-tab";
 import { SupportTab } from "./support-tab";
 import { WhatIsItTab } from "./what-is-it-tab";
 
+import type { AboutTab } from "../about-tabs";
 import type { ReactNode } from "react";
 import type { TeamConnection } from "~/lib/team/current-team.server";
 
 type AboutPageProps = {
   feedback: { tone: "error" | "success"; message: string } | null;
   formToken: string;
-  tab: "what-is-it" | "join" | "faqs" | "manifesto" | "support";
+  tab: AboutTab;
   teamConnections: TeamConnection[];
 };
 
@@ -56,17 +55,6 @@ export function AboutPage({ feedback, formToken, tab, teamConnections }: AboutPa
           defaultValue={tab}
           key={tab}
           label={t("About sections")}
-          listEnd={
-            <a
-              aria-label={t("Kintrae on Instagram")}
-              className={styles.socialLink}
-              href={instagramUrl}
-              rel="noreferrer"
-              target="_blank"
-            >
-              <Icon name="instagram" />
-            </a>
-          }
           tabs={[
             { id: "what-is-it", label: t("What is it?"), content: withJoinBanner(<WhatIsItTab />) },
             {

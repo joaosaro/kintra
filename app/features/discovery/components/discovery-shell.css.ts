@@ -1,5 +1,6 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 
+import * as siteFooterStyles from "~/components/site-footer/site-footer.css";
 import { vars } from "~/styles/theme.css";
 import { zIndex } from "~/styles/z-index";
 
@@ -70,6 +71,16 @@ export const heroSlotInner = style({
   // overflow the hero onto the list and map below.
   selectors: {
     [`${heroSlotCollapsed} > &`]: { overflow: "hidden" },
+  },
+});
+
+// The site footer follows the list on mobile; keep its last row clear of the
+// floating "Map" button pinned to the bottom of the viewport.
+globalStyle(`body:has(${page}) ${siteFooterStyles.footer}`, {
+  "@media": {
+    "screen and (max-width: 900px)": {
+      paddingBottom: "calc(72px + env(safe-area-inset-bottom))",
+    },
   },
 });
 

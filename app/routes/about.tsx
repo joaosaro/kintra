@@ -1,3 +1,4 @@
+import { parseAboutTab } from "~/features/about/about-tabs";
 import { AboutPage } from "~/features/about/components/about-page";
 import { requireUser } from "~/lib/auth/require-user.server";
 import { toAuthUser } from "~/lib/auth/user";
@@ -15,15 +16,7 @@ import {
 
 import type { Route } from "./+types/about";
 
-type AboutTab = "what-is-it" | "join" | "faqs" | "manifesto" | "support";
-
 const currentTeamMemberId = "fa857b2c-6e83-4388-96c7-b50f524ec169";
-
-function parseAboutTab(value: string | null): AboutTab {
-  return value === "join" || value === "faqs" || value === "manifesto" || value === "support"
-    ? value
-    : "what-is-it";
-}
 
 export function meta({ loaderData, location, matches }: Route.MetaArgs) {
   const locale = normalizeLocale(loaderData?.locale) ?? "pt";

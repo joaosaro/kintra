@@ -23,12 +23,15 @@ export function LanguageSwitcher({
       {(["pt", "en"] as const).map((supportedLocale) => (
         <Link
           aria-current={locale === supportedLocale ? "true" : undefined}
+          aria-label={localeLabels[supportedLocale]}
+          hrefLang={supportedLocale}
+          lang={supportedLocale}
           key={supportedLocale}
           to={getLocaleSwitchPath(supportedLocale)}
           rel="nofollow"
           onClick={onNavigate}
         >
-          {localeLabels[supportedLocale]}
+          {supportedLocale.toUpperCase()}
         </Link>
       ))}
     </div>

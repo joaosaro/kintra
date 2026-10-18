@@ -14,7 +14,9 @@ const pt = {
   "Please review before continuing": "Consulta antes de continuar",
   "Related information": "Informação relacionada",
   "Kintrae policies": "Políticas da Kintrae",
-  "Policy links": "Ligações de políticas",
+  Legal: "Legal",
+  Transparency: "Transparência",
+  "Footer navigation": "Navegação do rodapé",
   "This connection is private and visible only to you.":
     "Esta ligação é privada e visível apenas para ti.",
   "Keep a private note of how you connect with this organization.":
@@ -51,7 +53,6 @@ const pt = {
   "Kintrae gathers reviewed public records for associations, collectives, cooperatives, and other local communities so people can discover where to participate.":
     "A Kintrae reúne registos públicos revistos de associações, coletivos, cooperativas e outras comunidades locais da Área Metropolitana de Lisboa para ajudar as pessoas a descobrir onde participar.",
   "Open the Lisbon map": "Abrir o mapa de Lisboa",
-  "Kintrae on Instagram": "Kintrae no Instagram",
   "Open the metropolitan map": "Abrir o mapa metropolitano",
   "About intro step 1 title": "Explora por lugar",
   "About intro step 1 body":
