@@ -2,7 +2,9 @@ import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/icons";
 import { PrimaryJourneyNav } from "~/components/primary-journey-nav";
-import { Button } from "~/components/ui/button";
+import { Button, ButtonLink } from "~/components/ui/button";
+import { getAboutTabPath } from "~/features/about/about-tabs";
+import { useLocalizedPath } from "~/lib/i18n-react";
 
 import * as styles from "./discovery-intro.css";
 
@@ -18,6 +20,7 @@ export function DiscoveryIntro({
   spacesHeading,
 }: DiscoveryIntroProps) {
   const { t } = useTranslation();
+  const localizedPath = useLocalizedPath();
   const trustCopy = isInitiativeMode
     ? t("Reviewed public records show how each community works and how to participate.")
     : t(
@@ -28,16 +31,26 @@ export function DiscoveryIntro({
     <section className={styles.intro} aria-labelledby="discovery-intro-title">
       <div className={styles.introTopRow}>
         <PrimaryJourneyNav active="communities" />
-        {onOpenGuide ? (
-          <Button
-            leadingIcon={<Icon name="spark" />}
-            onClick={onOpenGuide}
+        <div className={styles.introActions}>
+          {onOpenGuide ? (
+            <Button
+              leadingIcon={<Icon name="spark" />}
+              onClick={onOpenGuide}
+              size="sm"
+              variant="quiet"
+            >
+              {t("How it works")}
+            </Button>
+          ) : null}
+          <ButtonLink
+            leadingIcon={<Icon name="users" />}
             size="sm"
+            to={localizedPath(getAboutTabPath("join"))}
             variant="quiet"
           >
-            {t("How it works")}
-          </Button>
-        ) : null}
+            {t("Help build Kintrae")}
+          </ButtonLink>
+        </div>
       </div>
       <div className={styles.headingCopy}>
         <h1 id="discovery-intro-title">

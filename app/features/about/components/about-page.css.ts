@@ -827,6 +827,44 @@ export const joinBanner = style({
   },
 });
 
+// Full-width ink strip: contrasts with the paper page above and the soft footer below.
+export const joinBand = style({
+  background: vars.color.ink,
+  color: vars.color.white,
+});
+
+export const joinBandInner = style({
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: "20px 40px",
+  padding: "clamp(32px, 5vw, 48px) clamp(18px, 4vw, 36px)",
+});
+
+export const joinBandCopy = style({
+  display: "grid",
+  gap: 10,
+  maxWidth: 620,
+});
+
+export const joinBandKicker = style([kicker, { color: vars.color.accent }]);
+
+export const joinBandTitle = style({
+  margin: 0,
+  color: vars.color.white,
+  fontSize: "clamp(24px, 3vw, 32px)",
+  fontWeight: 650,
+  lineHeight: 1.1,
+});
+
+export const joinBandText = style({
+  margin: 0,
+  color: `color-mix(in srgb, ${vars.color.white} 72%, transparent)`,
+  fontSize: 15,
+  lineHeight: 1.6,
+});
+
 export const joinBannerCopy = style({
   position: "relative",
   zIndex: 1,
