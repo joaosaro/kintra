@@ -834,11 +834,6 @@ export const joinBand = style({
 });
 
 export const joinBandInner = style({
-  display: "flex",
-  flexWrap: "wrap",
-  alignItems: "center",
-  justifyContent: "space-between",
-  gap: "20px 40px",
   padding: "clamp(32px, 5vw, 48px) clamp(18px, 4vw, 36px)",
 });
 
@@ -846,6 +841,11 @@ export const joinBandCopy = style({
   display: "grid",
   gap: 10,
   maxWidth: 620,
+});
+
+export const joinBandAction = style({
+  justifySelf: "start",
+  marginTop: 8,
 });
 
 export const joinBandKicker = style([kicker, { color: vars.color.accent }]);

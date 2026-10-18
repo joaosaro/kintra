@@ -29,10 +29,15 @@ export function JoinTeamBanner({ variant = "card" }: JoinTeamBannerProps) {
               {t("Want to join the team?")}
             </h2>
             <p className={styles.joinBandText}>{body}</p>
+            <ButtonLink
+              className={styles.joinBandAction}
+              to={formPath}
+              variant="secondary"
+              trailingIcon={<Icon name="arrow-right" />}
+            >
+              {t("Count me in")}
+            </ButtonLink>
           </div>
-          <ButtonLink to={formPath} variant="secondary" trailingIcon={<Icon name="arrow-right" />}>
-            {t("Go to the form")}
-          </ButtonLink>
         </div>
       </section>
     );

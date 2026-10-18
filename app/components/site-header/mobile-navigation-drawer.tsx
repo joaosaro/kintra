@@ -7,6 +7,7 @@ import { Button, ButtonLink } from "~/components/ui/button";
 import { UserAvatar } from "~/components/ui/user-avatar";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
+import { LanguageSwitcher } from "./language-switcher";
 import * as styles from "./site-header.css";
 
 import type {
@@ -19,6 +20,7 @@ import type {
 type MobileNavigationDrawerProps = {
   counts: HeaderPendingCounts;
   drawerId: string;
+  getLocaleSwitchPath: (nextLocale: "en" | "pt") => string;
   navState: HeaderNavState;
   onClose: () => void;
   paths: HeaderPaths;
@@ -28,6 +30,7 @@ type MobileNavigationDrawerProps = {
 export function MobileNavigationDrawer({
   counts,
   drawerId,
+  getLocaleSwitchPath,
   navState,
   onClose,
   paths,
@@ -82,6 +85,16 @@ export function MobileNavigationDrawer({
             {t("Saved")}
           </Link>
         </nav>
+
+        <div className={styles.mobileLanguage}>
+          <span>{t("Language")}</span>
+          <LanguageSwitcher
+            className={styles.language}
+            label={t("Language")}
+            getLocaleSwitchPath={getLocaleSwitchPath}
+            onNavigate={onClose}
+          />
+        </div>
 
         <div className={styles.mobileAccount}>
           {user ? (
