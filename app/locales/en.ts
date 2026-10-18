@@ -115,6 +115,7 @@ const en = {
   "Want to join the team?": "Want to join the team?",
   "Bring product, design, engineering, content, curation, or community knowledge into the project.":
     "Bring product, design, engineering, content, curation, or community knowledge into the project.",
+  "Count me in": "Count me in",
   "Go to the form": "Go to the form",
   "About Kintrae": "About Kintrae",
   "About manifesto paragraph 1":

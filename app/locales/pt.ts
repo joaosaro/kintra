@@ -118,6 +118,7 @@ const pt = {
   "Want to join the team?": "Queres juntar-te à equipa?",
   "Bring product, design, engineering, content, curation, or community knowledge into the project.":
     "Traz produto, design, engenharia, conteúdo, curadoria ou conhecimento comunitário para o projeto.",
+  "Count me in": "Quero participar",
   "Go to the form": "Ir para o formulário",
   "About Kintrae": "Sobre o Kintrae",
   "About manifesto paragraph 1":

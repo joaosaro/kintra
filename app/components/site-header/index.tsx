@@ -12,7 +12,6 @@ import { AccountMenu } from "./account-menu";
 import { AccountTrigger } from "./account-trigger";
 import { AddMenu } from "./add-menu";
 import { DesktopNavigation } from "./desktop-navigation";
-import { LanguageSwitcher } from "./language-switcher";
 import { MobileNavigationDrawer } from "./mobile-navigation-drawer";
 import * as styles from "./site-header.css";
 
@@ -151,11 +150,6 @@ export function SiteHeader() {
         />
 
         <div className={styles.menuButtonSlot}>
-          <LanguageSwitcher
-            className={styles.language}
-            label={t("Language")}
-            getLocaleSwitchPath={getLocaleSwitchPath}
-          />
           <AddMenu compact current={navState.contributeCurrent} />
           <Button
             type="button"
@@ -175,6 +169,7 @@ export function SiteHeader() {
         <MobileNavigationDrawer
           counts={counts}
           drawerId={drawerId}
+          getLocaleSwitchPath={getLocaleSwitchPath}
           navState={navState}
           onClose={closeMenu}
           paths={paths}

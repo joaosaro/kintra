@@ -365,6 +365,17 @@ globalStyle(`${mobileNav} a[aria-current="page"]`, {
   color: vars.color.accent,
 });
 
+export const mobileLanguage = style({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: 12,
+  padding: "16px 8px",
+  borderBottom: `1px solid ${vars.color.line}`,
+  color: vars.color.muted,
+  fontWeight: 650,
+});
+
 export const mobileAccount = style({
   display: "grid",
   gap: 4,
