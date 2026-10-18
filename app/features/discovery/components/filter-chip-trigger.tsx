@@ -15,6 +15,9 @@ type FilterChipTriggerProps = {
   onClick: () => void;
   /** Inline only: give this trigger more weight (e.g. location). */
   prominent?: boolean;
+  /** Trailing marker (e.g. ▾ or ×) kept outside the truncating label. */
+  suffix?: ReactNode;
+  title?: string;
 };
 
 /**
@@ -23,7 +26,7 @@ type FilterChipTriggerProps = {
  */
 export const FilterChipTrigger = forwardRef<HTMLButtonElement, FilterChipTriggerProps>(
   function FilterChipTrigger(
-    { active = false, children, icon, inline = false, onClick, prominent = false },
+    { active = false, children, icon, inline = false, onClick, prominent = false, suffix, title },
     ref,
   ) {
     if (!inline) {
@@ -35,8 +38,10 @@ export const FilterChipTrigger = forwardRef<HTMLButtonElement, FilterChipTrigger
           variant={active ? "primary" : "secondary"}
           leadingIcon={icon}
           onClick={onClick}
+          title={title}
         >
           {children}
+          {suffix ? <> {suffix}</> : null}
         </Button>
       );
     }
@@ -50,9 +55,10 @@ export const FilterChipTrigger = forwardRef<HTMLButtonElement, FilterChipTrigger
       .join(" ");
 
     return (
-      <button ref={ref} type="button" className={className} onClick={onClick}>
+      <button ref={ref} type="button" className={className} onClick={onClick} title={title}>
         {icon}
         <span className={styles.inlineTriggerLabel}>{children}</span>
+        {suffix ? <span className={styles.inlineTriggerSuffix}>{suffix}</span> : null}
       </button>
     );
   },
