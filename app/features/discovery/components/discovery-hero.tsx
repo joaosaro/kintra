@@ -4,6 +4,7 @@ import { Icon } from "~/components/icons";
 import { IconButton } from "~/components/ui/button";
 
 import { CategoryFilterChip } from "./category-filter-chip";
+import { DiscoveryHeadline } from "./discovery-headline";
 import * as styles from "./discovery-hero.css";
 import { LocationFilterChip } from "./location-filter-chip";
 import { MoreFiltersChip } from "./more-filters-chip";
@@ -37,7 +38,7 @@ export function DiscoveryHero({
   return (
     <section className={styles.hero}>
       <div className={styles.titleRow}>
-        <h1 className={styles.title}>{t("Communities near you")}</h1>
+        <DiscoveryHeadline />
         {onOpenGuide ? (
           <IconButton
             aria-label={t("How it works")}
