@@ -134,6 +134,10 @@ export const inlineTriggerLabel = style({
   textOverflow: "ellipsis",
 });
 
+export const inlineTriggerSuffix = style({
+  flex: "none",
+});
+
 export const inlineTriggerProminent = style({
   color: vars.color.ink,
   fontSize: 14,
@@ -141,6 +145,12 @@ export const inlineTriggerProminent = style({
 });
 
 globalStyle(`${inlineTriggerProminent} svg`, { color: vars.color.accent });
+
+// Long neighborhood names (parish unions) would otherwise crowd out the other
+// options in the search bar; the full name is in the trigger's title.
+globalStyle(`${inlineTriggerProminent} ${inlineTriggerLabel}`, {
+  maxWidth: "calc(18ch - 10px)",
+});
 
 export const inlineTriggerActive = style({
   background: vars.color.accentSoft,

@@ -32,3 +32,8 @@ export function getLocationLabel(locationFilter: LocationFilter, t: Translation)
 
   return getCityLabel(locationFilter.city, t);
 }
+
+/** Compact form for tight spots like the search bar: "Área Metropolitana de Lisboa" → "AM Lisboa". */
+export function getShortLocationLabel(label: string) {
+  return label.replace(/^Área Metropolitana d[aeo]s? /i, "AM ");
+}

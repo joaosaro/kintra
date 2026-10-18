@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Icon } from "~/components/icons";
 import { useAnchoredPopover } from "~/components/ui/popover/use-anchored-popover";
 import { useDismissablePopover } from "~/components/ui/popover/use-dismissable-popover";
-import { getLocationLabel } from "~/lib/organizations/location-labels";
+import { getLocationLabel, getShortLocationLabel } from "~/lib/organizations/location-labels";
 
 import { FilterChipTrigger } from "./filter-chip-trigger";
 import * as styles from "./filter-chip.css";
@@ -69,10 +69,10 @@ export function LocationFilterChip({
 
   function getChipSuffix() {
     if (isNeighborhood) {
-      return " ×";
+      return "×";
     }
 
-    return " ▾";
+    return "▾";
   }
 
   return (
@@ -84,9 +84,10 @@ export function LocationFilterChip({
         inline={inline}
         onClick={handleChipClick}
         prominent
+        suffix={getChipSuffix()}
+        title={label}
       >
-        {label}
-        {getChipSuffix()}
+        {inline ? getShortLocationLabel(label) : label}
       </FilterChipTrigger>
       {open ? (
         <>
