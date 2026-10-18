@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 
@@ -8,23 +8,28 @@ import { FilterChipTrigger } from "./filter-chip-trigger";
 import * as chipStyles from "./filter-chip.css";
 import { MoreFiltersPopover } from "./more-filters-popover";
 
-import type { MoreFiltersActions, MoreFiltersValues } from "./more-filters.types";
+import type {
+  MoreFiltersActions,
+  MoreFiltersOverflowTab,
+  MoreFiltersValues,
+} from "./more-filters.types";
 
 type MoreFiltersChipProps = MoreFiltersValues &
   MoreFiltersActions & {
     inline?: boolean;
+    /** Filters whose chips were pushed out of the search bar. */
+    overflowTabs?: MoreFiltersOverflowTab[];
   };
 
 export function MoreFiltersChip({
   organizationLegalForm,
-  umbrellaStructure,
   publicPositionStatus,
   religiousAffiliationStatus,
   onOrganizationLegalFormChange,
-  onUmbrellaStructureChange,
   onPublicPositionStatusChange,
   onReligiousAffiliationStatusChange,
   inline = false,
+  overflowTabs = [],
 }: MoreFiltersChipProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -45,30 +50,24 @@ export function MoreFiltersChip({
     organizationLegalForm,
     publicPositionStatus,
     religiousAffiliationStatus,
-    umbrellaStructure,
   };
   const actions = {
     onOrganizationLegalFormChange,
     onPublicPositionStatusChange,
     onReligiousAffiliationStatusChange,
-    onUmbrellaStructureChange,
   };
-  const activeCount = useMemo(
-    () =>
-      [
-        organizationLegalForm !== "all",
-        umbrellaStructure !== "all",
-        publicPositionStatus !== "all",
-        religiousAffiliationStatus !== "all",
-      ].filter(Boolean).length,
-    [organizationLegalForm, umbrellaStructure, publicPositionStatus, religiousAffiliationStatus],
-  );
+  const activeCount = [
+    organizationLegalForm !== "all",
+    publicPositionStatus !== "all",
+    religiousAffiliationStatus !== "all",
+    ...overflowTabs.map((tab) => tab.active),
+  ].filter(Boolean).length;
 
   function clear() {
     onOrganizationLegalFormChange("all");
-    onUmbrellaStructureChange("all");
     onPublicPositionStatusChange("all");
     onReligiousAffiliationStatusChange("all");
+    overflowTabs.forEach((tab) => tab.clear());
   }
 
   return (
@@ -92,6 +91,7 @@ export function MoreFiltersChip({
               dialogRef={dialogRef}
               onClear={clear}
               onClose={closePopover}
+              overflowTabs={overflowTabs}
               values={values}
             />,
             document.body,

@@ -1,4 +1,4 @@
-import { style } from "@vanilla-extract/css";
+import { globalStyle, style } from "@vanilla-extract/css";
 
 import { vars } from "~/styles/theme.css";
 
@@ -99,11 +99,38 @@ export const divider = style({
 });
 
 export const options = style({
+  position: "relative",
   display: "flex",
   alignItems: "center",
   flexWrap: "wrap",
   gap: 2,
   minWidth: 0,
+  "@media": {
+    // Stacked bar: one line of options under the search field. Chips that
+    // don't fit move into More filters (see useOverflowingFilters); the
+    // location label truncates if even that isn't enough.
+    "screen and (max-width: 760px)": { flexWrap: "nowrap" },
+  },
+});
+
+globalStyle(`${options} > *`, { flexShrink: 0 });
+
+globalStyle(`${options} > :first-child`, { flexShrink: 1 });
+
+export const option = style({
+  display: "flex",
+  minWidth: 0,
+});
+
+// Still laid out (so its width can be measured) but out of the flow and
+// invisible; its filter is offered inside More filters instead.
+export const optionHidden = style({
+  position: "absolute",
+  top: 0,
+  left: 0,
+  display: "flex",
+  visibility: "hidden",
+  pointerEvents: "none",
 });
 
 export const optionsDivider = style({

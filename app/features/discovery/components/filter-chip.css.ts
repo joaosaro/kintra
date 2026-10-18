@@ -22,37 +22,28 @@ export const popover = style({
   top: "calc(100% + 6px)",
   left: 0,
   zIndex: zIndex.popover,
+  display: "flex",
+  flexDirection: "column",
   minWidth: 200,
   background: vars.color.white,
   border: `1px solid ${vars.color.lineStrong}`,
   borderRadius: vars.radius.control,
   boxShadow: "0 4px 16px rgba(0,0,0,.10)",
   overflow: "hidden",
-  "@media": {
-    "screen and (max-width: 620px)": {
-      position: "fixed",
-      top: "auto",
-      right: 12,
-      bottom: "calc(12px + env(safe-area-inset-bottom))",
-      left: 12,
-      maxHeight: "min(60svh, 420px)",
-      borderRadius: 18,
-      boxShadow: "0 18px 48px rgba(24, 24, 24,.22)",
-    },
-  },
 });
 
 export const popoverClosed = style({
   display: "none",
   selectors: {
     [`${filterChipWrap}:focus-within &`]: {
-      display: "block",
+      display: "flex",
     },
   },
 });
 
 export const popoverSearch = style({
   display: "block",
+  flex: "none",
   width: "100%",
   padding: "10px 14px",
   border: 0,
@@ -66,14 +57,10 @@ export const popoverSearch = style({
 });
 
 export const popoverList = style({
+  minHeight: 0,
   padding: "4px 0",
   maxHeight: "clamp(200px, 50vh, 400px)",
   overflowY: "auto",
-  "@media": {
-    "screen and (max-width: 620px)": {
-      maxHeight: "calc(min(60svh, 420px) - 44px)",
-    },
-  },
 });
 
 export const popoverOption = style({

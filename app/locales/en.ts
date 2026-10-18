@@ -175,6 +175,7 @@ const en = {
     "Choose the logo again or explicitly continue without it.",
   "Could not add these images.": "Could not add these images.",
   Category: "Category",
+  Type: "Type",
   "Choose a category": "Choose a category",
   "Choose a category.": "Choose a category.",
   "Choose an entity type.": "Choose an entity type.",

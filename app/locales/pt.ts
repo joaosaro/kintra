@@ -180,6 +180,7 @@ const pt = {
     "Selecione novamente o logótipo ou escolha explicitamente continuar sem ele.",
   "Could not add these images.": "Não foi possível adicionar estas imagens.",
   Category: "Categoria",
+  Type: "Tipo",
   "Choose a category": "Escolhe uma categoria",
   "Choose a category.": "Escolhe uma categoria.",
   "Choose an entity type.": "Escolhe um tipo de entidade.",

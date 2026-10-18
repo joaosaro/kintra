@@ -1,15 +1,13 @@
-import { useEffect, useState, type RefObject } from "react";
+import { useLayoutEffect, useState, type CSSProperties, type RefObject } from "react";
 
 import { useHydrated } from "~/lib/utils/use-hydrated";
 
 import { useDismissablePopover } from "./use-dismissable-popover";
 
-type PopoverFrame = {
-  top: number;
-  left: number;
-  width: number;
-  maxHeight: number;
-};
+type PopoverFrame = Pick<
+  CSSProperties,
+  "bottom" | "left" | "maxHeight" | "right" | "top" | "width"
+>;
 
 export function usePortaledPopover({
   dialogRef,
@@ -33,7 +31,9 @@ export function usePortaledPopover({
   panelSelector?: string;
   /**
    * "inside" overlays the anchoring panel (results sidebar); "below" drops the
-   * popover under it, matching its left edge (e.g. a hero search bar).
+   * popover under it, matching its left edge (e.g. a hero search bar), flipping
+   * above it or pinning to the viewport bottom when there isn't room. "below"
+   * applies at every width; "inside" becomes the CSS bottom sheet on mobile.
    */
   placement?: "inside" | "below";
   triggerRef: RefObject<HTMLElement | null>;
@@ -46,13 +46,15 @@ export function usePortaledPopover({
     refs: [dialogRef, triggerRef],
   });
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open) {
       return;
     }
 
     function updateFrame() {
-      if (window.innerWidth <= mobileBreakpoint) {
+      const isBelow = placement === "below";
+
+      if (!isBelow && window.innerWidth <= mobileBreakpoint) {
         setFrame(null);
 
         return;
@@ -67,19 +69,43 @@ export function usePortaledPopover({
         return;
       }
 
-      const isBelow = placement === "below";
-      const top = isBelow ? rect.bottom + 8 : Math.max(20, rect.top + 12);
       const width = Math.min(
         maxWidth,
         Math.max(minWidth, isBelow ? rect.width : rect.width - 32),
         window.innerWidth - 32,
       );
-      const left = isBelow
-        ? Math.min(Math.max(16, rect.left), window.innerWidth - width - 16)
-        : rect.left + 16;
+
+      if (isBelow) {
+        const gap = 8;
+        const margin = 12;
+        const viewportHeight = window.innerHeight;
+        // Height as the popover's own CSS caps it; only the pinned case below
+        // adds an inline cap, so this stays stable across updates.
+        const height = dialogRef.current?.offsetHeight ?? 0;
+        const left = Math.min(Math.max(16, rect.left), window.innerWidth - width - 16);
+        // Reset the mobile bottom-sheet edges from the popover's CSS.
+        const base = { left, right: "auto", width };
+
+        if (height <= viewportHeight - rect.bottom - gap - margin) {
+          setFrame({ ...base, top: rect.bottom + gap, bottom: "auto" });
+        } else if (height <= rect.top - gap - margin) {
+          setFrame({ ...base, top: "auto", bottom: viewportHeight - rect.top + gap });
+        } else {
+          setFrame({
+            ...base,
+            top: "auto",
+            bottom: margin,
+            maxHeight: viewportHeight - margin * 2,
+          });
+        }
+
+        return;
+      }
+
+      const top = Math.max(20, rect.top + 12);
       const maxHeight = Math.max(minHeight, window.innerHeight - top - 20);
 
-      setFrame({ top, left, width, maxHeight });
+      setFrame({ top, left: rect.left + 16, width, maxHeight });
     }
 
     function handleKeyDown(event: KeyboardEvent) {

@@ -10,23 +10,26 @@ import {
   getLegalFormLabel,
   getPublicPositionLabel,
   getReligiousAffiliationLabel,
-  getUmbrellaLabel,
   legalFormOptions,
   publicPositionOptions,
   religiousAffiliationOptions,
-  umbrellaOptions,
   type TranslateLabel,
 } from "./more-filters-options";
 
-import type { MoreFiltersActions, MoreFiltersValues } from "./more-filters.types";
-import type { RefObject } from "react";
+import type {
+  MoreFiltersActions,
+  MoreFiltersOverflowTab,
+  MoreFiltersValues,
+} from "./more-filters.types";
+import type { CSSProperties, RefObject } from "react";
 
 type MoreFiltersPopoverProps = {
   actions: MoreFiltersActions;
-  dialogFrame: { left: number; maxHeight: number; top: number; width: number } | null;
+  dialogFrame: CSSProperties | null;
   dialogRef: RefObject<HTMLDivElement | null>;
   onClear: () => void;
   onClose: () => void;
+  overflowTabs: MoreFiltersOverflowTab[];
   values: MoreFiltersValues;
 };
 
@@ -36,11 +39,18 @@ export function MoreFiltersPopover({
   dialogRef,
   onClear,
   onClose,
+  overflowTabs,
   values,
 }: MoreFiltersPopoverProps) {
   const { t } = useTranslation();
   const translateLabel = t as TranslateLabel;
   const tabs = [
+    ...overflowTabs.map(({ active, content, id, label }) => ({
+      id,
+      label,
+      indicator: active,
+      content,
+    })),
     {
       id: "legal-form",
       label: t("Legal form"),
@@ -52,20 +62,6 @@ export function MoreFiltersPopover({
           selected={values.organizationLegalForm}
           onChange={actions.onOrganizationLegalFormChange}
           getLabel={(value) => getLegalFormLabel(value, translateLabel)}
-        />
-      ),
-    },
-    {
-      id: "structure",
-      label: t("Structure"),
-      indicator: values.umbrellaStructure !== "all",
-      content: (
-        <FilterOptionGroup
-          label={t("Organization structure")}
-          options={umbrellaOptions}
-          selected={values.umbrellaStructure}
-          onChange={actions.onUmbrellaStructureChange}
-          getLabel={(value) => getUmbrellaLabel(value, translateLabel)}
         />
       ),
     },
@@ -114,16 +110,7 @@ export function MoreFiltersPopover({
         aria-label={t("More filters")}
         ref={dialogRef}
         tabIndex={-1}
-        style={
-          dialogFrame
-            ? {
-                top: dialogFrame.top,
-                left: dialogFrame.left,
-                width: dialogFrame.width,
-                maxHeight: dialogFrame.maxHeight,
-              }
-            : undefined
-        }
+        style={dialogFrame ?? undefined}
       >
         <div className={styles.filtersPopoverHeader}>
           <div>

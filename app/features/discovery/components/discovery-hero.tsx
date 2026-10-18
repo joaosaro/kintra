@@ -1,18 +1,25 @@
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/icons";
 import { IconButton } from "~/components/ui/button";
+import { categories, getCategory } from "~/lib/organizations/fixtures";
 
 import { CategoryFilterChip } from "./category-filter-chip";
 import { DiscoveryHeadline } from "./discovery-headline";
 import * as styles from "./discovery-hero.css";
+import { FilterOptionGroup } from "./filter-option-group";
 import { LocationFilterChip } from "./location-filter-chip";
 import { MoreFiltersChip } from "./more-filters-chip";
+import { getUmbrellaLabel, umbrellaOptions, type TranslateLabel } from "./more-filters-options";
 import { OrganizationTypeFilterChip } from "./organization-type-filter-chip";
+import { StructureFilterChip } from "./structure-filter-chip";
+import { useOverflowingFilters } from "../hooks/use-overflowing-filters";
 
+import type { MoreFiltersOverflowTab } from "./more-filters.types";
 import type { DiscoveryFilterActions } from "../hooks/use-discovery-filters";
 import type { DiscoveryFilters } from "~/lib/discovery/types";
-import type { OrganizationSummary } from "~/lib/organizations/types";
+import type { CategoryKey, OrganizationSummary, OrganizationType } from "~/lib/organizations/types";
 
 type DiscoveryHeroProps = {
   filters: DiscoveryFilters;
@@ -20,6 +27,18 @@ type DiscoveryHeroProps = {
   allOrganizations: OrganizationSummary[];
   onOpenGuide?: () => void;
 };
+
+// Secondary chips that give way to More filters on small screens, in priority
+// order: the last one moves first.
+const overflowableFilters = ["category", "type", "structure"] as const;
+
+type OverflowableFilter = (typeof overflowableFilters)[number];
+
+const categoryOptions: Array<CategoryKey | "all"> = [
+  "all",
+  ...categories.map((category) => category.key),
+];
+const organizationTypeOptions: Array<OrganizationType | "all"> = ["all", "space", "initiative"];
 
 /**
  * Landing hero for the home route — orients the visitor ("what is this?"), then
@@ -34,6 +53,80 @@ export function DiscoveryHero({
   onOpenGuide,
 }: DiscoveryHeroProps) {
   const { t } = useTranslation();
+  const translateLabel = t as TranslateLabel;
+  const optionsRef = useRef<HTMLDivElement>(null);
+  // Matches the search bar's stacked layout in discovery-hero.css.ts: keep the
+  // options to one line under the search field.
+  const hiddenFilters = useOverflowingFilters({
+    containerRef: optionsRef,
+    keys: overflowableFilters,
+    query: "(max-width: 760px)",
+  });
+  const overflowTabs: Record<OverflowableFilter, MoreFiltersOverflowTab> = {
+    category: {
+      id: "category",
+      label: t("Category"),
+      active: filters.category !== "all",
+      clear: () => filterActions.setCategory("all"),
+      content: (
+        <FilterOptionGroup
+          label={t("Category")}
+          options={categoryOptions}
+          selected={filters.category}
+          onChange={filterActions.setCategory}
+          getLabel={(value) =>
+            value === "all" ? t("All categories") : t(getCategory(value).label)
+          }
+        />
+      ),
+    },
+    type: {
+      id: "type",
+      label: t("Type"),
+      active: filters.organizationType !== "all",
+      clear: () => filterActions.setOrganizationType("all"),
+      content: (
+        <FilterOptionGroup
+          label={t("Type")}
+          options={organizationTypeOptions}
+          selected={filters.organizationType}
+          onChange={filterActions.setOrganizationType}
+          getLabel={(value) =>
+            value === "all"
+              ? t("All types")
+              : value === "space"
+                ? t("Has a space")
+                : t("No fixed space")
+          }
+        />
+      ),
+    },
+    structure: {
+      id: "structure",
+      label: t("Structure"),
+      active: filters.umbrellaStructure !== "all",
+      clear: () => filterActions.setUmbrellaStructure("all"),
+      content: (
+        <FilterOptionGroup
+          label={t("Organization structure")}
+          options={umbrellaOptions}
+          selected={filters.umbrellaStructure}
+          onChange={filterActions.setUmbrellaStructure}
+          getLabel={(value) => getUmbrellaLabel(value, translateLabel)}
+        />
+      ),
+    },
+  };
+
+  function overflowSlotProps(key: OverflowableFilter) {
+    const isHidden = hiddenFilters.includes(key);
+
+    return {
+      "data-overflow-key": key,
+      className: isHidden ? styles.optionHidden : styles.option,
+      inert: isHidden,
+    };
+  }
 
   return (
     <section className={styles.hero}>
@@ -72,7 +165,7 @@ export function DiscoveryHero({
           />
         </div>
         <span className={styles.divider} aria-hidden="true" />
-        <div className={styles.options}>
+        <div className={styles.options} ref={optionsRef}>
           <LocationFilterChip
             allOrganizations={allOrganizations}
             inline
@@ -80,26 +173,36 @@ export function DiscoveryHero({
             onLocationChange={filterActions.setLocationFilter}
           />
           <span className={styles.optionsDivider} aria-hidden="true" />
-          <OrganizationTypeFilterChip
-            inline
-            organizationType={filters.organizationType}
-            onOrganizationTypeChange={filterActions.setOrganizationType}
-          />
-          <CategoryFilterChip
-            category={filters.category}
-            inline
-            onCategoryChange={filterActions.setCategory}
-          />
+          <div {...overflowSlotProps("category")}>
+            <CategoryFilterChip
+              category={filters.category}
+              inline
+              onCategoryChange={filterActions.setCategory}
+            />
+          </div>
+          <div {...overflowSlotProps("type")}>
+            <OrganizationTypeFilterChip
+              inline
+              organizationType={filters.organizationType}
+              onOrganizationTypeChange={filterActions.setOrganizationType}
+            />
+          </div>
+          <div {...overflowSlotProps("structure")}>
+            <StructureFilterChip
+              inline
+              umbrellaStructure={filters.umbrellaStructure}
+              onUmbrellaStructureChange={filterActions.setUmbrellaStructure}
+            />
+          </div>
           <MoreFiltersChip
             inline
             organizationLegalForm={filters.organizationLegalForm}
             onOrganizationLegalFormChange={filterActions.setOrganizationLegalForm}
-            umbrellaStructure={filters.umbrellaStructure}
             publicPositionStatus={filters.publicPositionStatus}
             religiousAffiliationStatus={filters.religiousAffiliationStatus}
-            onUmbrellaStructureChange={filterActions.setUmbrellaStructure}
             onPublicPositionStatusChange={filterActions.setPublicPositionStatus}
             onReligiousAffiliationStatusChange={filterActions.setReligiousAffiliationStatus}
+            overflowTabs={hiddenFilters.map((key) => overflowTabs[key])}
           />
         </div>
       </form>
