@@ -72,7 +72,7 @@ globalStyle(`${header} h1`, {
   lineHeight: 1.1,
 });
 
-export const form = style({ display: "grid", gap: 0 });
+export const form = style({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 0 });
 
 export const formError = style({
   padding: 14,
@@ -310,6 +310,7 @@ globalStyle(`${radioGroup} label`, {
 
 export const actions = style({
   display: "flex",
+  flexWrap: "wrap",
   alignItems: "center",
   gap: 16,
   paddingTop: 32,
