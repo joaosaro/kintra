@@ -27,7 +27,7 @@ test(
     const row = section.getByRole("article").filter({ hasText: curator.organizationName });
     await expect(row).toBeVisible();
 
-    await row.getByText("Assign owner", { exact: true }).click();
+    await row.locator("summary", { hasText: "Assign owner" }).click();
     await row.getByLabel(/Owner's account email/).fill("nobody@example.test");
     await row.getByLabel(/Reason/).fill("Confirmed by phone with the coordinator.");
     await row.getByRole("button", { name: "Assign owner" }).click();
