@@ -62,3 +62,23 @@ test("accepts a city area without coordinates or a neighborhood", () => {
 
   assert.equal(errors.location, undefined);
 });
+
+test("records an ownership claim request without touching the supporting note", () => {
+  const formData = new FormData();
+  formData.set("name", "Test organization");
+  formData.set("supportingNote", "We run the Tuesday meetups.");
+  formData.set("claimRequest", "1");
+
+  const values = submissionFormFromFormData(formData);
+
+  assert.equal(values.claimRequested, true);
+  assert.equal(values.submitterRelationship, "Organization representative");
+  assert.equal(values.supportingNote, "We run the Tuesday meetups.");
+});
+
+test("leaves the claim request off when the checkbox is unchecked", () => {
+  const formData = new FormData();
+  formData.set("name", "Test organization");
+
+  assert.equal(submissionFormFromFormData(formData).claimRequested, false);
+});

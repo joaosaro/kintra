@@ -614,8 +614,8 @@ const pt = {
   "Reference point": "Ponto de referência",
   "Supporting note": "Nota de suporte",
   "Sources and supporting notes": "Fontes e notas de suporte",
-  "Your request will be reviewed after the community is approved. Ownership is not assigned automatically.":
-    "O teu pedido será analisado depois de a comunidade ser aprovada. A propriedade não é atribuída automaticamente.",
+  "When the community is approved, an ownership claim is opened for you. Kintrae reviews it before you become the owner.":
+    "Quando a comunidade for aprovada, é aberto um pedido de propriedade em teu nome. O Kintrae analisa-o antes de a propriedade te ser atribuída.",
   "Submitter relationship": "Relação do autor da contribuição",
   "This image is too large.": "Esta imagem é demasiado grande.",
   "Added {{count}} photos": "{{count}} fotos adicionadas",
@@ -1327,6 +1327,56 @@ const pt = {
     "Kintrae, o diretório de comunidades locais em Lisboa",
   "Community idea in {{place}} on Kintrae.": "Ideia comunitária em {{place}} na Kintrae.",
   Organizations: "Organizações",
+  "See your submissions": "Ver as tuas contribuições",
+  "View the community": "Ver a comunidade",
+  "Manage your organizations": "Gerir as tuas organizações",
+  "Your submission {{name}} was not approved for the Kintrae directory.":
+    "A tua contribuição {{name}} não foi aprovada para o diretório do Kintrae.",
+  "Update on your Kintrae submission: {{name}}":
+    "Atualização sobre a tua contribuição no Kintrae: {{name}}",
+  "Your submission {{name}} was approved and is now listed on Kintrae.":
+    "A tua contribuição {{name}} foi aprovada e já está listada no Kintrae.",
+  "We opened an ownership claim for you. A curator will review it soon.":
+    "Abrimos um pedido de propriedade em teu nome. Um curador vai analisá-lo em breve.",
+  "{{name}} is now on Kintrae": "{{name}} já está no Kintrae",
+  "Your ownership claim for {{name}} was approved. You can now edit its profile on Kintrae.":
+    "O teu pedido de propriedade de {{name}} foi aprovado. Já podes editar o perfil no Kintrae.",
+  "You now manage {{name}} on Kintrae": "Agora geres {{name}} no Kintrae",
+  "Kintrae needs more information before approving your ownership claim for {{name}}. Reply to this email with the details.":
+    "O Kintrae precisa de mais informação antes de aprovar o teu pedido de propriedade de {{name}}. Responde a este email com os detalhes.",
+  "More information needed for your claim: {{name}}":
+    "Precisamos de mais informação sobre o teu pedido: {{name}}",
+  "Your ownership claim for {{name}} was not approved.":
+    "O teu pedido de propriedade de {{name}} não foi aprovado.",
+  "Update on your ownership claim: {{name}}":
+    "Atualização sobre o teu pedido de propriedade: {{name}}",
+  "The person must already have a Kintrae account.": "A pessoa já tem de ter uma conta no Kintrae.",
+  "Owner's account email": "Email da conta do proprietário",
+  "Assign owner": "Atribuir proprietário",
+  "No Kintrae account uses that email. The person must sign in once first.":
+    "Nenhuma conta do Kintrae usa esse email. A pessoa tem de entrar uma vez primeiro.",
+  "Enter the email of the account to make owner.":
+    "Indica o email da conta que passa a ser proprietária.",
+  "Add a reason for this change.": "Indica o motivo desta alteração.",
+  "A Kintrae curator made you the owner of {{name}}. You can now edit its profile on Kintrae.":
+    "Um curador do Kintrae tornou-te proprietário de {{name}}. Já podes editar o perfil no Kintrae.",
+  "Communities without an owner": "Comunidades sem proprietário",
+  "Make an existing Kintrae user the owner of a community. They can edit its profile right away.":
+    "Torna um utilizador do Kintrae proprietário de uma comunidade. Pode editar o perfil de imediato.",
+  "Search communities without an owner": "Pesquisar comunidades sem proprietário",
+  "Search by name": "Pesquisar por nome",
+  "{{name}} now has an owner.": "{{name}} já tem proprietário.",
+  "Showing {{shown}} of {{total}}. Search to narrow the list.":
+    "A mostrar {{shown}} de {{total}}. Pesquisa para reduzir a lista.",
+  "Communities without an owner: {{total}}": "Comunidades sem proprietário: {{total}}",
+  "No community without an owner matches that name.":
+    "Nenhuma comunidade sem proprietário corresponde a esse nome.",
+  "Every community has an owner.": "Todas as comunidades têm proprietário.",
+  "Kept in the ownership history. Not sent to the new owner.":
+    "Fica no histórico de propriedade. Não é enviado ao novo proprietário.",
+  "This organization already has an owner.": "Esta organização já tem proprietário.",
+  "Could not assign the owner. Please try again.":
+    "Não foi possível atribuir o proprietário. Tenta novamente.",
 } satisfies Record<keyof typeof en, string>;
 
 export default pt;

@@ -29,6 +29,7 @@ const emptyValues: SubmissionFormValues = {
   category: "other",
   categories: [],
   city: "",
+  claimRequested: false,
   contactEmail: "",
   description: "",
   entranceCriteria: null,

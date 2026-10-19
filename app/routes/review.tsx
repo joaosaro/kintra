@@ -4,6 +4,7 @@ import { ReviewQueue } from "~/features/review/components/review-queue";
 import { requireCurator } from "~/lib/auth/require-curator.server";
 import { localizePath, normalizeLocale } from "~/lib/i18n";
 import { noindexMeta } from "~/lib/seo";
+import { getSiteUrl } from "~/lib/site-url.server";
 import {
   handleReviewQueueIntent,
   listPendingSubmissionsWithPhotos,
@@ -26,7 +27,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 export async function action({ params, request }: Route.ActionArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
   const { headers, supabase } = await requireCurator(request, localizePath(locale, "/review"));
-  await handleReviewQueueIntent(supabase, await request.formData());
+  await handleReviewQueueIntent(supabase, await request.formData(), getSiteUrl(request));
 
   return redirect(localizePath(locale, "/review"), { headers });
 }

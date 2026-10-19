@@ -55,6 +55,12 @@ export const input = style({
 });
 export const textarea = style([input, { minHeight: 110, padding: 12, resize: "vertical" }]);
 export const form = style({ display: "grid", gap: 18, maxWidth: 680 });
+export const searchForm = style({
+  display: "grid",
+  gridTemplateColumns: "minmax(0, 1fr) auto",
+  gap: 10,
+  maxWidth: 680,
+});
 export const status = style({
   display: "inline-flex",
   width: "fit-content",

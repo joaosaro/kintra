@@ -93,6 +93,12 @@ export function SubmissionCard({
           submission.latitude !== null ? `${submission.latitude}, ${submission.longitude}` : null,
         )}
         {field("Relationship", submission.submitterRelationship)}
+        {field(
+          "Ownership claim",
+          submission.claimRequested
+            ? "Requested. Approving opens a pending claim."
+            : "Not requested",
+        )}
         {field("Source URL", submission.sourceUrl)}
         {field("Supporting note", submission.supportingNote)}
       </dl>

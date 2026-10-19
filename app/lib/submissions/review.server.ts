@@ -1,4 +1,5 @@
 import { isCurator } from "~/lib/auth/require-curator.server";
+import { notifySubmissionReviewed } from "~/lib/notifications/review-outcome-notifications.server";
 import { howToJoinFromSupportOptions } from "~/lib/organizations/how-to-join";
 
 import { listSubmissionPhotosByOrganization } from "./media.server";
@@ -71,6 +72,7 @@ export async function listPendingSubmissions(supabase: SupabaseClient) {
         submitter_relationship,
         source_url,
         supporting_note,
+        claim_requested,
         public_position_status,
         public_position_text,
         religious_affiliation_status,
@@ -97,6 +99,7 @@ export async function listPendingSubmissions(supabase: SupabaseClient) {
     categories: Array.isArray(row.categories) ? (row.categories as string[]) : [],
     category: row.primary_category ?? null,
     city: String(row.city ?? "Lisbon"),
+    claimRequested: row.claim_requested === true,
     contactEmail: String(row.contact_email ?? ""),
     createdAt: String(row.created_at),
     description: String(row.description ?? ""),
@@ -179,18 +182,37 @@ export async function rejectSubmission(supabase: SupabaseClient, id: string) {
   return row;
 }
 
-export async function handleReviewQueueIntent(supabase: SupabaseClient, formData: FormData) {
+export async function handleReviewQueueIntent(
+  supabase: SupabaseClient,
+  formData: FormData,
+  siteUrl: string,
+) {
   const id = String(formData.get("id") ?? "");
   const intent = formData.get("intent");
+  let row: Record<string, unknown>;
 
   try {
     if (intent === "approve") {
-      await approveSubmission(supabase, id);
+      row = await approveSubmission(supabase, id);
     } else if (intent === "reject") {
-      await rejectSubmission(supabase, id);
+      row = await rejectSubmission(supabase, id);
+    } else {
+      return;
     }
   } catch {
     // Submission may have already been reviewed. Reload the queue.
+    return;
+  }
+
+  if (row.submitter_id) {
+    await notifySubmissionReviewed({
+      claimRequested: row.claim_requested === true,
+      decision: intent === "approve" ? "approved" : "rejected",
+      organizationName: String(row.name ?? ""),
+      siteUrl,
+      slug: row.slug ? String(row.slug) : null,
+      submitterId: String(row.submitter_id),
+    });
   }
 }
 

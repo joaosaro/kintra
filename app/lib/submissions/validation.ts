@@ -30,6 +30,7 @@ type RawSubmissionForm = Record<
     | "activities"
     | "category"
     | "categories"
+    | "claimRequested"
     | "latitude"
     | "locationVisibility"
     | "longitude"
@@ -43,6 +44,7 @@ type RawSubmissionForm = Record<
   string
 > & {
   activities?: string;
+  claimRequested?: boolean;
   entranceCriteria: string;
   howToJoin: string;
   categories: string[];
@@ -115,6 +117,7 @@ export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormV
     category,
     categories: additionalCategories,
     city: raw.city.trim(),
+    claimRequested: raw.claimRequested ?? false,
     contactEmail: raw.contactEmail.trim(),
     description: raw.description.trim(),
     entranceCriteria: nullableText(raw.entranceCriteria),
@@ -140,6 +143,7 @@ export function submissionFormFromFormData(formData: FormData) {
     address: value("address"),
     categories: formData.getAll("categories").map(String),
     city: value("city"),
+    claimRequested: formData.get("claimRequest") === "1",
     contactEmail: value("contactEmail"),
     description: value("description"),
     entranceCriteria: value("entranceCriteria"),
@@ -157,19 +161,13 @@ export function submissionFormFromFormData(formData: FormData) {
     websiteUrl: value("websiteUrl"),
   });
 
-  if (formData.get("claimRequest") !== "1") {
+  if (!values.claimRequested) {
     return values;
   }
 
   return {
     ...values,
     submitterRelationship: values.submitterRelationship || "Organization representative",
-    supportingNote: [
-      values.supportingNote,
-      "The submitter requested an ownership claim after approval.",
-    ]
-      .filter(Boolean)
-      .join("\n\n"),
   };
 }
 

@@ -39,12 +39,18 @@ export function SubmissionContactSection({ errors, values }: SubmissionFormSecti
             aria-label={t("I represent this community and want to claim its profile")}
             htmlFor="claim-request"
           >
-            <input id="claim-request" name="claimRequest" type="checkbox" value="1" />
+            <input
+              defaultChecked={values.claimRequested}
+              id="claim-request"
+              name="claimRequest"
+              type="checkbox"
+              value="1"
+            />
             <span>
               <strong>{t("I represent this community and want to claim its profile")}</strong>
               <small>
                 {t(
-                  "Your request will be reviewed after the community is approved. Ownership is not assigned automatically.",
+                  "When the community is approved, an ownership claim is opened for you. Kintrae reviews it before you become the owner.",
                 )}
               </small>
             </span>

@@ -37,6 +37,23 @@ approve, reject, or request more information for the claim. Approval gives the
 claimant management access to that organization and may replace the previous
 owner when the claim challenged existing ownership.
 
+When a submitter ticks "I represent this community" on the submission form,
+approving the submission opens a pending claim for them in this queue. Each
+decision on a submission or claim emails the person it concerns.
+
+## Direct Owner Assignment Journey
+
+The ownership review page lists approved communities without an owner, with a
+search by name. Curators and admins can make an existing Kintrae user the owner
+of one of them without a claim: they enter the exact email of the user's account
+and a required reason. There is no user search or browsing; the form only says
+whether the typed email has an account, so curators can tell a typo from a
+person who has not signed up yet. The new owner's open claims on that community
+close as approved, the assignment is recorded with the curator and reason, and
+the new owner is emailed that they now manage the profile. Communities that
+already have an owner are not listed; changing an existing owner still goes
+through a claim or challenge.
+
 ## Organization Removal Review Journey
 
 Owners can ask for an organization they manage to be removed. Pending removal
