@@ -263,6 +263,7 @@ function mapSummary(row: DatabaseRow): OrganizationSummary {
     updatedAt: row.updated_at ? String(row.updated_at) : undefined,
     location: projection.location,
     locationArea: projection.locationArea,
+    ...(row.connection_count == null ? {} : { connectionCount: Number(row.connection_count) }),
     isUmbrella: row.is_umbrella === true,
     publicPositionStatus: (row.public_position_status as PublicPositionStatus | null) ?? null,
     religiousAffiliationStatus:
@@ -767,7 +768,7 @@ export async function getOrganizationBySlug(
 
   const { data: childData, error: childError } = await supabase
     .from(publicDirectoryEntriesTable)
-    .select(summaryFields)
+    .select(`${summaryFields}, connection_count`)
     .eq("status", "approved")
     .eq("umbrella_organization_id", organizationId)
     .order("umbrella_sort_order")

@@ -17,11 +17,15 @@ export function LocationFilterChip({
   locationFilter,
   allOrganizations,
   onLocationChange,
+  onShowAll,
   inline = false,
 }: {
-  locationFilter: LocationFilter;
+  /** Null shows every place; only meaningful together with `onShowAll`. */
+  locationFilter: LocationFilter | null;
   allOrganizations: LocatedRecord[];
   onLocationChange: (value: LocationFilter) => void;
+  /** Adds an "All places" option, for lists that can show every place at once. */
+  onShowAll?: () => void;
   inline?: boolean;
 }) {
   const { t } = useTranslation();
@@ -54,11 +58,10 @@ export function LocationFilterChip({
   const searchLower = search.toLowerCase();
   const matchingGroups = buildMatchingGroups({ neighborhoodsByCity, searchLower, t });
 
-  const label = getLocationLabel(locationFilter, t);
-  const isNeighborhood = locationFilter.type === "neighborhood";
+  const label = locationFilter ? getLocationLabel(locationFilter, t) : t("All places");
 
   function handleChipClick() {
-    if (isNeighborhood) {
+    if (locationFilter?.type === "neighborhood") {
       onLocationChange({ type: "city", city: locationFilter.city });
 
       return;
@@ -68,7 +71,7 @@ export function LocationFilterChip({
   }
 
   function getChipSuffix() {
-    if (isNeighborhood) {
+    if (locationFilter?.type === "neighborhood") {
       return "×";
     }
 
@@ -79,7 +82,7 @@ export function LocationFilterChip({
     <div className={styles.filterChipWrap}>
       <FilterChipTrigger
         ref={triggerRef}
-        active={isNeighborhood}
+        active={locationFilter?.type === "neighborhood"}
         icon={inline ? <Icon name="map-pin" /> : undefined}
         inline={inline}
         onClick={handleChipClick}
@@ -112,6 +115,18 @@ export function LocationFilterChip({
               onChange={(e) => setSearch(e.target.value)}
             />
             <div className={styles.popoverList}>
+              {onShowAll && !searchLower ? (
+                <button
+                  type="button"
+                  className={`${styles.popoverOption} ${styles.popoverOptionRegion}`}
+                  onClick={() => {
+                    onShowAll();
+                    close();
+                  }}
+                >
+                  {t("All places")}
+                </button>
+              ) : null}
               {matchingGroups.map(({ region, cities: regionCities }) => (
                 <div key={region.key}>
                   <button
