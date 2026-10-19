@@ -73,14 +73,14 @@ export function UmbrellaResultRow({ item, selection }: UmbrellaResultRowProps) {
             }
           >
             <Icon name="map-pin" />
-            {t("Show local spaces")}
+            {t("Show on map")}
           </button>
           <Link
             className={rowStyles.profileLink}
             prefetch="intent"
             to={localizedPath(`/organizations/${item.umbrella.slug}`)}
           >
-            {t("View umbrella")}
+            {t("View profile")}
             <span className={rowStyles.visuallyHidden}> {item.umbrella.name}</span>
             <Icon name="arrow-right" />
           </Link>

@@ -760,8 +760,6 @@ const pt = {
   "View full profile": "Ver perfil completo",
   "View profile": "Ver perfil",
   "Your profile": "O teu perfil",
-  "View umbrella": "Ver organização-mãe",
-  "Show local spaces": "Mostrar espaços locais",
   "View your Kintrae account information.": "Consulta as informações da tua conta Kintrae.",
   "We could not complete your sign-in. Please try again.":
     "Não foi possível concluir o início de sessão. Tenta novamente.",

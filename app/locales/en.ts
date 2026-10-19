@@ -749,8 +749,6 @@ const en = {
   "View full profile": "View full profile",
   "View profile": "View profile",
   "Your profile": "Your profile",
-  "View umbrella": "View umbrella",
-  "Show local spaces": "Show local spaces",
   "View your Kintrae account information.": "View your Kintrae account information.",
   "We could not complete your sign-in. Please try again.":
     "We could not complete your sign-in. Please try again.",
