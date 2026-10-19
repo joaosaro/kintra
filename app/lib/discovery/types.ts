@@ -44,7 +44,6 @@ export type DiscoveryResultItem =
       umbrella: OrganizationUmbrellaSummary;
       organizations: OrganizationSummary[];
       matchingCount: number;
-      matchedAreas: string[];
       isExplicitUmbrellaMatch: boolean;
     };
 

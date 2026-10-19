@@ -190,18 +190,6 @@ export const neighborhood = style({
   fontSize: 14,
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
-  selectors: {
-    "&::after": {
-      content: "''",
-      display: "inline-block",
-      width: 3,
-      height: 3,
-      margin: "0 0 3px 8px",
-      borderRadius: "50%",
-      background: vars.color.muted,
-      opacity: 0.65,
-    },
-  },
 });
 
 export const rowActions = style({

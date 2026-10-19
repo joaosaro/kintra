@@ -1,4 +1,4 @@
-import { globalStyle, style } from "@vanilla-extract/css";
+import { style } from "@vanilla-extract/css";
 
 import { vars } from "~/styles/theme.css";
 
@@ -27,19 +27,6 @@ export const umbrellaRow = style([
   },
 ]);
 
-export const areasLine = style({
-  flexWrap: "wrap",
-  rowGap: 2,
-});
-
-globalStyle(`${areasLine} > span:first-child`, {
-  flex: "0 0 auto",
-});
-
-export const areas = style({
-  display: "-webkit-box",
-  minWidth: 0,
-  overflow: "hidden",
-  WebkitBoxOrient: "vertical",
-  WebkitLineClamp: 2,
+export const countLine = style({
+  marginBottom: 6,
 });
