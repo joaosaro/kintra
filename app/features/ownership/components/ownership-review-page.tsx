@@ -8,7 +8,9 @@ import { useLocalizedPath } from "~/lib/i18n-react";
 
 import { OrganizationRemovalReviewCard } from "./organization-removal-review-card";
 import * as styles from "./ownership-page.css";
+import { UnownedOrganizationsSection } from "./unowned-organizations-section";
 
+import type { OwnerAssignmentResult, UnownedOrganization } from "~/lib/ownership/owner-assignment";
 import type {
   OrganizationClaim,
   OrganizationRemovalRequest,
@@ -18,13 +20,19 @@ import type {
 export type OwnershipReviewPageProps = {
   actionError: OwnershipReviewActionError | null;
   claims: OrganizationClaim[];
+  ownerAssignment: OwnerAssignmentResult | null;
   removalRequests: OrganizationRemovalRequest[];
+  unowned: { organizations: UnownedOrganization[]; total: number };
+  unownedQuery: string;
 };
 
 export function OwnershipReviewPage({
   actionError,
   claims,
+  ownerAssignment,
   removalRequests,
+  unowned,
+  unownedQuery,
 }: OwnershipReviewPageProps) {
   const { t } = useTranslation();
   const actionErrorMessages: Record<OwnershipReviewActionError, string> = {
@@ -130,6 +138,12 @@ export function OwnershipReviewPage({
             </div>
           </section>
         ) : null}
+        <UnownedOrganizationsSection
+          organizations={unowned.organizations}
+          query={unownedQuery}
+          result={ownerAssignment}
+          total={unowned.total}
+        />
       </main>
     </div>
   );

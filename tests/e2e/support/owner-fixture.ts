@@ -191,3 +191,86 @@ export async function createClaimantFixture(
     slug,
   };
 }
+
+export type CuratorFixture = {
+  cookies: Array<{ name: string; url: string; value: string }>;
+  dispose: () => Promise<void>;
+  newOwnerEmail: string;
+  organizationName: string;
+};
+
+// A signed-in curator, an approved organization nobody owns, and a second account the curator
+// can make its owner.
+export async function createCuratorFixture(baseURL: string): Promise<CuratorFixture> {
+  if (!hasLocalSupabase) {
+    throw new Error("Curator fixture only runs against a local Supabase stack.");
+  }
+
+  const id = randomUUID().slice(0, 8);
+  const email = `e2e-curator-${id}@example.test`;
+  const newOwnerEmail = `e2e-assigned-owner-${id}@example.test`;
+  const password = `pw-${randomUUID()}`;
+  const slug = `e2e-assign-org-${id}`;
+  const organizationName = `E2E Assign Org ${id}`;
+  const admin = createClient(url, serviceRoleKey, { auth: { persistSession: false } });
+  const userIds: string[] = [];
+
+  async function createUser(userEmail: string) {
+    const { data: created, error } = await admin.auth.admin.createUser({
+      email: userEmail,
+      email_confirm: true,
+      password,
+    });
+
+    if (error || !created.user) {
+      throw new Error(`Unable to create ${userEmail}: ${error?.message}`);
+    }
+
+    userIds.push(created.user.id);
+
+    return created.user.id;
+  }
+
+  async function deleteUsers() {
+    for (const userId of userIds) {
+      await admin.auth.admin.deleteUser(userId);
+    }
+  }
+
+  const spaceId = randomUUID();
+
+  try {
+    const curatorId = await createUser(email);
+    await createUser(newOwnerEmail);
+
+    runSql(`
+      insert into public.user_roles (user_id, role) values ('${curatorId}', 'curator')
+      on conflict (user_id) do update set role = excluded.role;
+      insert into public.spaces (id, name, slug, status)
+      values ('${spaceId}', '${organizationName}', '${slug}', 'approved');
+    `);
+  } catch (error) {
+    await deleteUsers();
+    throw error;
+  }
+
+  const dispose = async () => {
+    runSql(`
+      delete from public.organization_owner_assignments where organization_id = '${spaceId}';
+      delete from public.spaces where id = '${spaceId}';
+    `);
+    await deleteUsers();
+  };
+
+  try {
+    return {
+      cookies: await signIn(baseURL, email, password),
+      dispose,
+      newOwnerEmail,
+      organizationName,
+    };
+  } catch (error) {
+    await dispose();
+    throw error;
+  }
+}

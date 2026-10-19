@@ -7,10 +7,10 @@
 -- open a pending claim for the submitter in the ownership review queue.
 
 ALTER TABLE "public"."spaces"
-    ADD COLUMN "claim_requested" boolean DEFAULT false NOT NULL;
+    ADD COLUMN IF NOT EXISTS "claim_requested" boolean DEFAULT false NOT NULL;
 
 ALTER TABLE "public"."initiatives"
-    ADD COLUMN "claim_requested" boolean DEFAULT false NOT NULL;
+    ADD COLUMN IF NOT EXISTS "claim_requested" boolean DEFAULT false NOT NULL;
 
 -- Appended last so the view can be replaced in place. Umbrella organizations
 -- are never submitted through the form.

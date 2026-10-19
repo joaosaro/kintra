@@ -1350,6 +1350,33 @@ const pt = {
     "O teu pedido de propriedade de {{name}} não foi aprovado.",
   "Update on your ownership claim: {{name}}":
     "Atualização sobre o teu pedido de propriedade: {{name}}",
+  "The person must already have a Kintrae account.": "A pessoa já tem de ter uma conta no Kintrae.",
+  "Owner's account email": "Email da conta do proprietário",
+  "Assign owner": "Atribuir proprietário",
+  "No Kintrae account uses that email. The person must sign in once first.":
+    "Nenhuma conta do Kintrae usa esse email. A pessoa tem de entrar uma vez primeiro.",
+  "Enter the email of the account to make owner.":
+    "Indica o email da conta que passa a ser proprietária.",
+  "Add a reason for this change.": "Indica o motivo desta alteração.",
+  "A Kintrae curator made you the owner of {{name}}. You can now edit its profile on Kintrae.":
+    "Um curador do Kintrae tornou-te proprietário de {{name}}. Já podes editar o perfil no Kintrae.",
+  "Communities without an owner": "Comunidades sem proprietário",
+  "Make an existing Kintrae user the owner of a community. They can edit its profile right away.":
+    "Torna um utilizador do Kintrae proprietário de uma comunidade. Pode editar o perfil de imediato.",
+  "Search communities without an owner": "Pesquisar comunidades sem proprietário",
+  "Search by name": "Pesquisar por nome",
+  "{{name}} now has an owner.": "{{name}} já tem proprietário.",
+  "Showing {{shown}} of {{total}}. Search to narrow the list.":
+    "A mostrar {{shown}} de {{total}}. Pesquisa para reduzir a lista.",
+  "Communities without an owner: {{total}}": "Comunidades sem proprietário: {{total}}",
+  "No community without an owner matches that name.":
+    "Nenhuma comunidade sem proprietário corresponde a esse nome.",
+  "Every community has an owner.": "Todas as comunidades têm proprietário.",
+  "Kept in the ownership history. Not sent to the new owner.":
+    "Fica no histórico de propriedade. Não é enviado ao novo proprietário.",
+  "This organization already has an owner.": "Esta organização já tem proprietário.",
+  "Could not assign the owner. Please try again.":
+    "Não foi possível atribuir o proprietário. Tenta novamente.",
 } satisfies Record<keyof typeof en, string>;
 
 export default pt;

@@ -1,23 +1,15 @@
 import { Resend } from "resend";
 
-import {
-  defaultLocale,
-  localizePath,
-  normalizeLocale,
-  translate,
-  type SupportedLocale,
-} from "~/lib/i18n";
+import { loadAccountContact } from "~/lib/auth/account-contact.server";
+import { localizePath, translate } from "~/lib/i18n";
 import { getServerEnv } from "~/lib/server-env.server";
-import { createSupabaseAdminClient } from "~/lib/supabase.server";
 
 import type en from "~/locales/en";
 
-type NotificationKind = "organization_claim_review" | "organization_submission_review";
-
-type Recipient = {
-  email: string;
-  locale: SupportedLocale;
-};
+type NotificationKind =
+  | "organization_claim_review"
+  | "organization_owner_assignment"
+  | "organization_submission_review";
 
 type OutcomeEmail = {
   action: { label: keyof typeof en; path: string };
@@ -32,26 +24,6 @@ function escapeText(value: string) {
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
-}
-
-// Reviews run with the curator's client, which cannot read another user's
-// email address or locale, so this narrow read uses the service role.
-async function loadRecipient(userId: string): Promise<Recipient | null> {
-  const admin = createSupabaseAdminClient();
-  const [userResult, profileResult] = await Promise.all([
-    admin.auth.admin.getUserById(userId),
-    admin.from("profiles").select("locale").eq("id", userId).maybeSingle(),
-  ]);
-  const email = userResult.data.user?.email;
-
-  if (userResult.error || !email) {
-    return null;
-  }
-
-  return {
-    email,
-    locale: normalizeLocale(profileResult.data?.locale) ?? defaultLocale,
-  };
 }
 
 async function sendOutcomeEmail(
@@ -72,7 +44,7 @@ async function sendOutcomeEmail(
   }
 
   try {
-    const recipient = await loadRecipient(userId);
+    const recipient = await loadAccountContact(userId);
 
     if (!recipient) {
       return;
@@ -202,4 +174,22 @@ export async function notifyClaimReviewed({
     siteUrl,
     emails[decision],
   );
+}
+
+export async function notifyOwnershipAssigned({
+  newOwnerId,
+  organizationName,
+  siteUrl,
+}: {
+  newOwnerId: string;
+  organizationName: string;
+  siteUrl: string;
+}) {
+  await sendOutcomeEmail("organization_owner_assignment", newOwnerId, organizationName, siteUrl, {
+    action: { label: "Manage your organizations", path: "/profile/organizations" },
+    paragraphs: [
+      "A Kintrae curator made you the owner of {{name}}. You can now edit its profile on Kintrae.",
+    ],
+    subject: "You now manage {{name}} on Kintrae",
+  });
 }

@@ -1326,6 +1326,32 @@ const en = {
   "Your ownership claim for {{name}} was not approved.":
     "Your ownership claim for {{name}} was not approved.",
   "Update on your ownership claim: {{name}}": "Update on your ownership claim: {{name}}",
+  "The person must already have a Kintrae account.":
+    "The person must already have a Kintrae account.",
+  "Owner's account email": "Owner's account email",
+  "Assign owner": "Assign owner",
+  "No Kintrae account uses that email. The person must sign in once first.":
+    "No Kintrae account uses that email. The person must sign in once first.",
+  "Enter the email of the account to make owner.": "Enter the email of the account to make owner.",
+  "Add a reason for this change.": "Add a reason for this change.",
+  "A Kintrae curator made you the owner of {{name}}. You can now edit its profile on Kintrae.":
+    "A Kintrae curator made you the owner of {{name}}. You can now edit its profile on Kintrae.",
+  "Communities without an owner": "Communities without an owner",
+  "Make an existing Kintrae user the owner of a community. They can edit its profile right away.":
+    "Make an existing Kintrae user the owner of a community. They can edit its profile right away.",
+  "Search communities without an owner": "Search communities without an owner",
+  "Search by name": "Search by name",
+  "{{name}} now has an owner.": "{{name}} now has an owner.",
+  "Showing {{shown}} of {{total}}. Search to narrow the list.":
+    "Showing {{shown}} of {{total}}. Search to narrow the list.",
+  "Communities without an owner: {{total}}": "Communities without an owner: {{total}}",
+  "No community without an owner matches that name.":
+    "No community without an owner matches that name.",
+  "Every community has an owner.": "Every community has an owner.",
+  "Kept in the ownership history. Not sent to the new owner.":
+    "Kept in the ownership history. Not sent to the new owner.",
+  "This organization already has an owner.": "This organization already has an owner.",
+  "Could not assign the owner. Please try again.": "Could not assign the owner. Please try again.",
 } as const;
 
 export default en;
