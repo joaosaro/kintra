@@ -478,6 +478,7 @@ const en = {
   "Select {{name}}": "Select {{name}}",
   "Show {{name}} on map": "Show {{name}} on map",
   "Show on map": "Show on map",
+  "Show all": "Show all",
   "Show on this organization": "Show on this organization",
   "Shown on organization": "Shown on organization",
   Share: "Share",

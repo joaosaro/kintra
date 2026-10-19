@@ -50,7 +50,7 @@ export type DiscoveryResultItem =
 export type DiscoveryMapFocus =
   | { type: "none" }
   | { type: "space"; slug: string }
-  | { type: "umbrella_group"; umbrellaId: string; childSlugs: string[] };
+  | { type: "umbrella_group"; umbrellaId: string; umbrellaName: string; childSlugs: string[] };
 
 /** Server-rendered first page, shown until the client has loaded the index. */
 export type DiscoveryInitialView = {

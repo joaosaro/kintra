@@ -483,6 +483,7 @@ const pt = {
   "Select {{name}}": "Selecionar {{name}}",
   "Show {{name}} on map": "Mostrar {{name}} no mapa",
   "Show on map": "Mostrar no mapa",
+  "Show all": "Ver todos",
   "Show on this organization": "Mostrar nesta organização",
   "Shown on organization": "Visível na organização",
   Share: "Partilhar",

@@ -58,12 +58,18 @@ export function UmbrellaResultRow({ item, selection }: UmbrellaResultRowProps) {
           <button
             className={rowStyles.mapActionButton}
             type="button"
+            aria-pressed={isSelected}
             onClick={() =>
-              selection.onFocus({
-                type: "umbrella_group",
-                umbrellaId: item.umbrella.id,
-                childSlugs: item.organizations.map((organization) => organization.slug),
-              })
+              selection.onFocus(
+                isSelected
+                  ? { type: "none" }
+                  : {
+                      type: "umbrella_group",
+                      umbrellaId: item.umbrella.id,
+                      umbrellaName: item.umbrella.name,
+                      childSlugs: item.organizations.map((organization) => organization.slug),
+                    },
+              )
             }
           >
             <Icon name="map-pin" />

@@ -140,8 +140,9 @@ The map should continue to represent actual public locations. Umbrella
 organizations without a public visitor location should not create artificial
 map pins.
 
-When an umbrella result is focused, the map may highlight all matching child
-spaces. Each child marker must still respect its own location visibility:
+When an umbrella result is focused, the map shows only its matching child
+spaces until the focus is cleared. Each child marker must still respect its own
+location visibility:
 
 - exact
 - neighborhood
@@ -244,10 +245,12 @@ Marker behavior:
   active focus states
 
 Focusing a grouped umbrella result should put the map into a grouped focus
-state. In that state, all matching child markers are highlighted, the viewport
-may fit to matching visible markers, and hidden-coordinate children remain
-represented in the list without leaking coordinates. Focusing a child inside the
-group switches focus to that child marker or child location state.
+state. In that state, only matching child markers are drawn (clustering among
+themselves), the viewport fits to them, and hidden-coordinate children remain
+represented in the list without leaking coordinates. If none of the children can
+be mapped, the map keeps showing everything. A "Show all" control on the map, or
+pressing the umbrella's map action again, clears the focus. Focusing a child
+inside the group switches focus to that child marker or child location state.
 
 ### Mobile Behavior
 
@@ -338,8 +341,8 @@ Portuguese:
 - Users can open a local child space directly from a grouped umbrella result.
 - Map does not render artificial umbrella pins for organizations without real
   public visitor locations.
-- Focusing an umbrella or grouped result highlights all matching child markers
-  that are allowed to appear on the map.
+- Focusing an umbrella or grouped result shows only its matching child markers
+  that are allowed to appear on the map, with a way to show everything again.
 - Marker size is not used solely to communicate multi-space membership.
 - Exact, neighborhood, and city location visibility rules are preserved in map
   and list behavior.

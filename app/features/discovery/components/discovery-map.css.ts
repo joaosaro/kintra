@@ -81,3 +81,51 @@ export const zoomDivider = style({
   margin: "0 8px",
   background: vars.color.line,
 });
+
+// Shown while the map is narrowed to one umbrella's spaces.
+export const groupFocus = style({
+  position: "absolute",
+  top: 16,
+  left: 16,
+  zIndex: zIndex.mapOverlay,
+  display: "flex",
+  alignItems: "center",
+  gap: 10,
+  maxWidth: "calc(100% - 88px)",
+  padding: "6px 6px 6px 14px",
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: vars.radius.round,
+  background: vars.color.white,
+  boxShadow: "0 4px 14px rgba(24, 24, 24, 0.1)",
+  fontSize: 13,
+});
+
+export const groupFocusName = style({
+  minWidth: 0,
+  overflow: "hidden",
+  color: vars.color.ink,
+  fontWeight: 750,
+  textOverflow: "ellipsis",
+  whiteSpace: "nowrap",
+});
+
+export const groupFocusClear = style({
+  display: "inline-flex",
+  flex: "0 0 auto",
+  alignItems: "center",
+  gap: 4,
+  padding: "5px 10px",
+  border: 0,
+  borderRadius: vars.radius.round,
+  background: vars.color.soft,
+  color: vars.color.ink,
+  fontFamily: "inherit",
+  fontSize: 13,
+  fontWeight: 700,
+  cursor: "pointer",
+  selectors: {
+    "&:hover": { color: vars.color.accent },
+    "&:focus-visible": { outline: `2px solid ${vars.color.accent}`, outlineOffset: 2 },
+  },
+});
+globalStyle(`${groupFocusClear} svg`, { width: 14, height: 14 });

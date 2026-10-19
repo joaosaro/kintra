@@ -283,6 +283,56 @@ test.describe("public localized pages", () => {
     },
   );
 
+  publicSmokeTest(
+    "brings a selected space into view and narrows the map to an umbrella's spaces",
+    async ({ page }) => {
+      await skipDiscoveryOnboarding(page);
+      await page.goto("/en");
+
+      // The map reports what it draws on its element; the canvas itself can't be read.
+      const map = page.getByTestId("discovery-map");
+      const pointCount = async () => Number(await map.getAttribute("data-point-count"));
+
+      await expect.poll(pointCount).toBeGreaterThan(0);
+      const allPoints = await pointCount();
+
+      const selectSpace = page.getByRole("button", { name: /^Show .+ on map$/ }).first();
+      test.skip((await selectSpace.count()) === 0, "No mapped public organizations are available.");
+
+      await selectSpace.click();
+
+      await expect(map).toHaveAttribute("data-focus", "space");
+      await expect(map).toHaveAttribute("data-focus-in-view", "true");
+      expect(await pointCount()).toBe(allPoints);
+
+      const umbrellaRow = page
+        .locator("article")
+        .filter({ has: page.getByRole("button", { name: "Show on map", exact: true }) })
+        .first();
+      test.skip((await umbrellaRow.count()) === 0, "No umbrella groups are available.");
+
+      const showUmbrella = umbrellaRow.getByRole("button", { name: "Show on map", exact: true });
+      const localSpaces = Number(
+        (await umbrellaRow.getByText(/^\d+ local spaces?$/).textContent())?.match(/\d+/)?.[0],
+      );
+
+      await showUmbrella.click();
+
+      await expect(map).toHaveAttribute("data-focus", "umbrella_group");
+      await expect(map).toHaveAttribute("data-focus-in-view", "true");
+      await expect(showUmbrella).toHaveAttribute("aria-pressed", "true");
+      await expect.poll(pointCount).toBeLessThan(allPoints);
+      expect(await pointCount()).toBeGreaterThan(0);
+      expect(await pointCount()).toBeLessThanOrEqual(localSpaces);
+
+      await page.getByRole("button", { name: "Show all" }).click();
+
+      await expect(map).toHaveAttribute("data-focus", "none");
+      await expect.poll(pointCount).toBe(allPoints);
+      await expect(page.getByRole("button", { name: "Show all" })).toBeHidden();
+    },
+  );
+
   publicSmokeTest("opens the first available public organization profile", async ({ page }) => {
     await skipDiscoveryOnboarding(page);
     await page.goto("/en");

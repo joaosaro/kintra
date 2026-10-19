@@ -8,6 +8,7 @@ import {
   mergeDiscoveryCard,
   mergeResultItemCards,
 } from "~/lib/discovery/index-summaries";
+import { resolveMapFocus } from "~/lib/discovery/map-focus";
 import { getResultCardId, paginateResults } from "~/lib/discovery/pagination";
 import { useHydrated, useIsMobileViewport } from "~/lib/utils/use-hydrated";
 
@@ -39,12 +40,7 @@ import type {
   DiscoveryPublicPositionFilter,
   DiscoveryReligiousAffiliationFilter,
 } from "~/lib/discovery/types";
-import type {
-  CategoryKey,
-  LocationFilter,
-  OrganizationSummary,
-  OrganizationType,
-} from "~/lib/organizations/types";
+import type { CategoryKey, LocationFilter, OrganizationType } from "~/lib/organizations/types";
 
 function shouldAutoFitMapToResults({
   category,
@@ -72,29 +68,6 @@ function shouldAutoFitMapToResults({
     religiousAffiliationStatus !== "all" ||
     umbrellaStructure !== "all"
   );
-}
-
-function getVisibleFocus(
-  focus: DiscoveryMapFocus,
-  organizations: OrganizationSummary[],
-): DiscoveryMapFocus {
-  if (focus.type === "none") {
-    return focus;
-  }
-
-  const visibleSlugs = new Set(organizations.map((organization) => organization.slug));
-
-  if (focus.type === "space") {
-    return visibleSlugs.has(focus.slug) ? focus : { type: "none" };
-  }
-
-  const childSlugs = focus.childSlugs.filter((slug) => visibleSlugs.has(slug));
-
-  if (childSlugs.length === 0) {
-    return { type: "none" };
-  }
-
-  return { ...focus, childSlugs };
 }
 
 export function DiscoveryShell({
@@ -175,7 +148,7 @@ export function DiscoveryShell({
     [discoveryView, initialView, visiblePages],
   );
   const normalizedQuery = query.trim().toLowerCase();
-  const visibleFocus = getVisibleFocus(focus, sorted);
+  const visibleFocus = resolveMapFocus(focus, discoveryView?.results ?? [], sorted);
   const focusedSlug = visibleFocus.type === "space" ? visibleFocus.slug : null;
   const selectedSummary = organizations
     ? getSelectedOrganization(organizations, focusedSlug)
@@ -253,7 +226,8 @@ export function DiscoveryShell({
   function handleFocus(nextFocus: DiscoveryMapFocus) {
     setFocus(nextFocus);
 
-    if (!isMobileViewport) {
+    // Clearing a focus from the list shouldn't pop the map open on phones.
+    if (!isMobileViewport || nextFocus.type === "none") {
       return;
     }
 
