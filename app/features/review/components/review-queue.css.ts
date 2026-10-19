@@ -44,6 +44,7 @@ export const card = style({
   padding: "36px 0",
   borderBottom: `1px solid ${vars.color.line}`,
   display: "grid",
+  gridTemplateColumns: "minmax(0, 1fr)",
   gap: 24,
 });
 
@@ -52,13 +53,17 @@ export const cardHeader = style({
   alignItems: "start",
   justifyContent: "space-between",
   gap: 20,
+  "@media": {
+    "screen and (max-width: 620px)": { flexDirection: "column" },
+  },
 });
 
 export const cardTitle = style({ margin: 0, fontSize: 22, fontWeight: 650 });
 
 export const cardMeta = style({
   display: "flex",
-  gap: 14,
+  flexWrap: "wrap",
+  gap: "4px 14px",
   marginTop: 6,
   color: vars.color.muted,
   fontSize: 13,
@@ -66,6 +71,7 @@ export const cardMeta = style({
 
 export const actions = style({
   display: "flex",
+  flexWrap: "wrap",
   gap: 8,
   flexShrink: 0,
 });
@@ -78,13 +84,16 @@ export const slug = style({
 
 export const fields = style({
   display: "grid",
-  gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+  gridTemplateColumns: "repeat(auto-fill, minmax(min(280px, 100%), 1fr))",
   gap: 0,
 });
 
 export const field = style({
   display: "grid",
   gridTemplateColumns: "minmax(130px, .4fr) minmax(0,1fr)",
+  "@media": {
+    "screen and (max-width: 620px)": { gridTemplateColumns: "minmax(0, 1fr)", gap: 4 },
+  },
   gap: 12,
   padding: "12px 0",
   borderBottom: `1px solid ${vars.color.line}`,

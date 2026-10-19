@@ -113,6 +113,14 @@ export const options = style({
   },
 });
 
+// For bars without overflow handling (the ideas hero): wrap the options onto
+// more lines instead of letting them run off a narrow screen.
+export const optionsWrapping = style({
+  "@media": {
+    "screen and (max-width: 760px)": { flexWrap: "wrap" },
+  },
+});
+
 globalStyle(`${options} > *`, { flexShrink: 0 });
 
 globalStyle(`${options} > :first-child`, { flexShrink: 1 });
@@ -139,4 +147,11 @@ export const optionsDivider = style({
   height: 18,
   background: vars.color.line,
   margin: "0 4px",
+});
+
+// A wrapped row has no neighbour to separate, so the divider would dangle.
+globalStyle(`${optionsWrapping} > ${optionsDivider}`, {
+  "@media": {
+    "screen and (max-width: 760px)": { display: "none" },
+  },
 });

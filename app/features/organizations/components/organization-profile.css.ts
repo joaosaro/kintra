@@ -1099,7 +1099,7 @@ export const info = style({
   gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
   "@media": {
     "screen and (max-width: 800px)": {
-      gridTemplateColumns: "1fr",
+      gridTemplateColumns: "minmax(0, 1fr)",
     },
   },
 });
@@ -1111,7 +1111,7 @@ export const disclosures = style({
   marginTop: 28,
   "@media": {
     "screen and (max-width: 800px)": {
-      gridTemplateColumns: "1fr",
+      gridTemplateColumns: "minmax(0, 1fr)",
     },
   },
 });

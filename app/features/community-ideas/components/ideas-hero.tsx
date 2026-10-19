@@ -70,7 +70,7 @@ export function IdeasHero({ filters, ideas, onChange, onOpenGuide }: IdeasHeroPr
           />
         </div>
         <span className={styles.divider} aria-hidden="true" />
-        <div className={styles.options}>
+        <div className={[styles.options, styles.optionsWrapping].join(" ")}>
           <LocationFilterChip
             allOrganizations={ideas}
             inline

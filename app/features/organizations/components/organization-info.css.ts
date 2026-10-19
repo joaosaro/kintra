@@ -18,4 +18,5 @@ globalStyle(`${infoRow} p`, {
   color: vars.color.muted,
   lineHeight: 1.5,
   whiteSpace: "pre-line",
+  overflowWrap: "anywhere",
 });

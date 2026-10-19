@@ -20,6 +20,11 @@ globalStyle(`${search} > svg`, {
   width: 18,
   height: 18,
   color: vars.color.muted,
+  "@media": {
+    // Follows the form's narrower side padding so the icon stays inside the
+    // input's left padding instead of covering the placeholder.
+    "screen and (max-width: 620px)": { left: 31 },
+  },
 });
 
 globalStyle(`${search} input`, {
@@ -41,6 +46,16 @@ export const modeSwitch = style({
   boxSizing: "border-box",
   borderRadius: vars.radius.round,
   background: vars.color.soft,
+  "@media": {
+    // Three nowrap labels don't fit the narrowest phones; let them share the
+    // row and wrap their text instead of pushing the page sideways.
+    "screen and (max-width: 400px)": {
+      display: "flex",
+      width: "100%",
+      height: "auto",
+      minHeight: vars.control.sm,
+    },
+  },
 });
 
 export const modeOption = style({
@@ -54,6 +69,14 @@ export const modeOption = style({
   whiteSpace: "nowrap",
   cursor: "pointer",
   transition: "background 120ms ease, color 120ms ease, box-shadow 120ms ease",
+  "@media": {
+    "screen and (max-width: 400px)": {
+      flex: "1 1 auto",
+      padding: "4px 8px",
+      whiteSpace: "normal",
+      lineHeight: 1.2,
+    },
+  },
   selectors: {
     "&:hover": { color: vars.color.ink },
     '&[aria-pressed="true"]': {
@@ -75,6 +98,10 @@ export const divider = style({
   height: 20,
   background: vars.color.line,
   margin: "0 2px",
+  "@media": {
+    // The mode switch takes the whole row here, so the divider would start the next one.
+    "screen and (max-width: 400px)": { display: "none" },
+  },
 });
 
 export const filters = style({
