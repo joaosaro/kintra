@@ -32,15 +32,7 @@ export function AccountMenu({ counts, navState, onNavigate, user }: AccountMenuP
         aria-current={navState.profileCurrent ? "page" : undefined}
         onClick={onNavigate}
       >
-        {t("View profile")}
-      </Link>
-      <Link
-        className={styles.accountLink}
-        to={localizedPath("/profile/settings")}
-        aria-current={navState.profileSettingsCurrent ? "page" : undefined}
-        onClick={onNavigate}
-      >
-        {t("Edit profile")}
+        {t("Your profile")}
       </Link>
       <Link
         className={styles.accountLink}

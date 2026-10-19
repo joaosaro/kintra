@@ -759,6 +759,7 @@ const pt = {
   View: "Ver",
   "View full profile": "Ver perfil completo",
   "View profile": "Ver perfil",
+  "Your profile": "O teu perfil",
   "View umbrella": "Ver organização-mãe",
   "Show local spaces": "Mostrar espaços locais",
   "View your Kintrae account information.": "Consulta as informações da tua conta Kintrae.",

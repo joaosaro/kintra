@@ -64,7 +64,6 @@ export function SiteHeader() {
     ownershipReviewCurrent: routePath === "/review/ownership",
     profileCurrent: routePath === "/profile",
     profileIdeasCurrent: routePath === "/profile/ideas",
-    profileSettingsCurrent: routePath === "/profile/settings",
     reviewCurrent:
       routePath === "/review" ||
       (routePath.startsWith("/review/") && routePath !== "/review/ownership"),

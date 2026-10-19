@@ -748,6 +748,7 @@ const en = {
   View: "View",
   "View full profile": "View full profile",
   "View profile": "View profile",
+  "Your profile": "Your profile",
   "View umbrella": "View umbrella",
   "Show local spaces": "Show local spaces",
   "View your Kintrae account information.": "View your Kintrae account information.",

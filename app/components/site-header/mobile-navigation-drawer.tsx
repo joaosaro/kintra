@@ -114,14 +114,7 @@ export function MobileNavigationDrawer({
                 aria-current={navState.profileCurrent ? "page" : undefined}
                 onClick={onClose}
               >
-                {t("View profile")}
-              </Link>
-              <Link
-                to={localizedPath("/profile/settings")}
-                aria-current={navState.profileSettingsCurrent ? "page" : undefined}
-                onClick={onClose}
-              >
-                {t("Edit profile")}
+                {t("Your profile")}
               </Link>
               <Link
                 to={localizedPath("/submissions")}

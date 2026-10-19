@@ -11,7 +11,6 @@ export type HeaderNavState = {
   ownershipReviewCurrent: boolean;
   profileCurrent: boolean;
   profileIdeasCurrent: boolean;
-  profileSettingsCurrent: boolean;
   reviewCurrent: boolean;
   savedCurrent: boolean;
   submissionsCurrent: boolean;
