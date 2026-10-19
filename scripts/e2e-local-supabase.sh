@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Runs the owner media E2E against the local Supabase stack (`supabase start`).
+# Runs the @local-supabase E2E tests (owner media, organization claim) against the local Supabase
+# stack (`supabase start`).
 # Exports the local URL and keys for this run only, so .env / .env.local are untouched.
 set -euo pipefail
 
@@ -17,4 +18,4 @@ eval "$("$supabase_bin" status -o env \
 # Apply any new migrations (e.g. this branch's) to the local database.
 "$supabase_bin" migration up --local >/dev/null
 
-exec npx playwright test tests/e2e/owner-media.spec.ts "$@"
+exec npx playwright test --grep @local-supabase "$@"

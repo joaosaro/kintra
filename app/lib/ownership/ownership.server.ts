@@ -70,6 +70,7 @@ function isMissingOwnershipSchemaError(error: SupabaseQueryError | null) {
     error.code === "42703" ||
     error.code === "PGRST204" ||
     error.code === "PGRST205" ||
+    error.code === "PGRST202" ||
     message.includes("spaces_claims") ||
     message.includes("initiatives_claims") ||
     message.includes("owner_user_id")
@@ -119,17 +120,20 @@ function mapClaim(row: Row, organization: Row | null): OrganizationClaim {
   };
 }
 
-async function attachClaimOrganizations(supabase: SupabaseClient, claims: Row[]) {
+async function attachClaimOrganizations(
+  supabase: SupabaseClient,
+  claims: Row[],
+  // Claimants cannot read directory_entries for organizations they do not own, so their own
+  // claims are named from the public view.
+  table: "directory_entries" | "public_directory_entries" = "directory_entries",
+) {
   const ids = [...new Set(claims.map((claim) => String(claim.entry_id)))];
 
   if (ids.length === 0) {
     return [];
   }
 
-  const { data, error } = await supabase
-    .from("directory_entries")
-    .select("id, name, slug")
-    .in("id", ids);
+  const { data, error } = await supabase.from(table).select("id, name, slug").in("id", ids);
 
   if (error) {
     throw new Error("Unable to load organization claims.");
@@ -249,32 +253,6 @@ async function attachClaimants(
   });
 }
 
-async function getEntryType(
-  supabase: SupabaseClient,
-  id: string,
-): Promise<"space" | "initiative" | null> {
-  const { data, error } = await supabase
-    .from("directory_entries")
-    .select("id, entry_type")
-    .eq("id", id)
-    .eq("status", "approved")
-    .maybeSingle();
-
-  if (error || !data) {
-    return null;
-  }
-
-  return data.entry_type === "space" || data.entry_type === "initiative" ? data.entry_type : null;
-}
-
-function claimsTableForEntryType(type: "space" | "initiative") {
-  return type === "space" ? "spaces_claims" : "initiatives_claims";
-}
-
-function claimEntryIdColumnForEntryType(type: "space" | "initiative") {
-  return type === "space" ? "space_id" : "initiative_id";
-}
-
 function normalizeClaimRow(row: Row, type: "space" | "initiative"): Row {
   return {
     ...row,
@@ -285,7 +263,6 @@ function normalizeClaimRow(row: Row, type: "space" | "initiative"): Row {
 
 export async function createOrganizationClaim(
   supabase: SupabaseClient,
-  userId: string,
   organizationId: string,
   values: {
     organizationEmail: string;
@@ -294,19 +271,14 @@ export async function createOrganizationClaim(
     verificationNote: string;
   },
 ) {
-  const entryType = await getEntryType(supabase, organizationId);
-
-  if (!entryType) {
-    throw new OrganizationClaimSubmissionError("not_claimable");
-  }
-
-  const { error } = await supabase.from(claimsTableForEntryType(entryType)).insert({
-    claimant_user_id: userId,
-    organization_email: values.organizationEmail,
-    [claimEntryIdColumnForEntryType(entryType)]: organizationId,
-    relationship: values.relationship,
-    role_title: values.roleTitle,
-    verification_note: values.verificationNote,
+  // Ordinary users cannot read unowned organizations through RLS, so the database function checks
+  // the organization is approved and unowned and inserts the claim for auth.uid().
+  const { error } = await supabase.rpc("submit_organization_claim", {
+    claim_organization_email: values.organizationEmail,
+    claim_relationship: values.relationship,
+    claim_role_title: values.roleTitle,
+    claim_verification_note: values.verificationNote,
+    org_id: organizationId,
   });
 
   if (error) {
@@ -443,7 +415,11 @@ export async function listOwnOrganizationClaims(supabase: SupabaseClient, userId
     ...((initiativesResult.data ?? []) as Row[]).map((row) => normalizeClaimRow(row, "initiative")),
   ].sort((first, second) => String(second.created_at).localeCompare(String(first.created_at)));
 
-  return attachClaimOrganizations(supabase, await attachClaimants(supabase, claims));
+  return attachClaimOrganizations(
+    supabase,
+    await attachClaimants(supabase, claims),
+    "public_directory_entries",
+  );
 }
 
 export async function listPendingOrganizationClaims(supabase: SupabaseClient) {

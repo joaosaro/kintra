@@ -79,18 +79,18 @@ E2E tests use the configured Supabase instance (no local Docker setup or seeding
 
 **Why:** This keeps the E2E suite lightweight, fast, and safe to run against production-like instances without risking data corruption.
 
-**One local-only exception:** `tests/e2e/owner-media.spec.ts` creates its own organization owner and organization, signs in as that owner, uploads and removes a logo and photo, then deletes everything. It uses the service-role key and `docker exec` into the local database, so it runs only when `VITE_SUPABASE_URL` points at `127.0.0.1` or `localhost` and is skipped otherwise. Never point it at a hosted project.
+**Local-only exceptions (tagged `@local-supabase`):** `tests/e2e/owner-media.spec.ts` creates its own organization owner and organization, signs in as that owner, uploads and removes a logo and photo, then deletes everything. `tests/e2e/organization-claim.spec.ts` creates a user with no roles and an approved organization nobody owns, signs in, submits an ownership claim, checks it appears under the user's organizations, then deletes everything. Both use the service-role key and `docker exec` into the local database, so they run only when `VITE_SUPABASE_URL` points at `127.0.0.1` or `localhost` and is skipped otherwise. Never point it at a hosted project.
 
-To run it locally, start the stack and run the script, which exports the local URL and keys for that run only and applies pending migrations:
+To run them locally, start the stack and run the script, which exports the local URL and keys for that run only and applies pending migrations:
 
 ```bash
 supabase start
 npm run e2e:owner
 ```
 
-`npm run e2e` runs the whole suite: the public tests against your `.env` project, then the owner test against the local stack if it is running (otherwise it prints a skip notice). `npm run e2e:owner` runs only the owner test.
+`npm run e2e` runs the whole suite: the public tests against your `.env` project, then the `@local-supabase` tests against the local stack if it is running (otherwise it prints a skip notice). `npm run e2e:owner` runs only the `@local-supabase` tests.
 
-In GitHub Actions the `E2E` workflow runs it against a fresh local stack on every PR that touches the app, migrations, or E2E tests.
+In GitHub Actions the `E2E` workflow runs them against a fresh local stack on every PR that touches the app, migrations, or E2E tests.
 
 ### Service Role Key Usage
 
@@ -173,7 +173,7 @@ This is optional for lightweight test suites but recommended for large projects 
 The GitHub Actions workflow (`.github/workflows/e2e.yml`) runs on PRs that touch app code, migrations, tests, or configuration. One job runs two passes:
 
 - **Public suite (advisory):** runs against the hosted project in repository secrets. Skipped when the secrets are missing; a failure is reported but does not block merging.
-- **Owner media test (blocking):** starts a throwaway local Supabase stack with `supabase start` and runs `tests/e2e/owner-media.spec.ts` against it. Needs no secrets.
+- **Local Supabase tests (blocking):** starts a throwaway local Supabase stack with `supabase start` and runs the `@local-supabase` tests (owner media, organization claim) against it. Needs no secrets.
 
 To enable the public suite in CI, add `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SERVICE_ROLE_KEY` to the repository secrets.
 
