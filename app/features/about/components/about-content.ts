@@ -85,3 +85,73 @@ export const slackChannels = {
   joinTheTeam: "https://kintrae.slack.com/archives/C0C79EL1M4P",
   reportBugs: "https://kintrae.slack.com/archives/C0C7KGSHGER",
 } as const;
+
+// Plain-language summary of `composeDiscoveryResults` and the
+// `directory_listing_score` SQL function. Update `listOrderReviewedOn` whenever
+// either changes.
+export const listOrderReviewedOn = "2026-10-20";
+
+// `points` mirrors the tier weights in `directory_listing_score`; `upTo` marks
+// criteria that award part of their points.
+export const listOrderCriteria: Array<{
+  title: TKey;
+  body: TKey;
+  points: number;
+  upTo?: boolean;
+  fields?: Array<{ label: TKey; points: number }>;
+}> = [
+  {
+    title: "Transparency order criterion 1 title",
+    body: "Transparency order criterion 1 body",
+    points: 256,
+  },
+  {
+    title: "Transparency order criterion 3 title",
+    body: "Transparency order criterion 3 body",
+    points: 30,
+  },
+  {
+    title: "Transparency order criterion 4 title",
+    body: "Transparency order criterion 4 body",
+    points: 50,
+    upTo: true,
+  },
+  {
+    title: "Transparency order criterion 5 title",
+    body: "Transparency order criterion 5 body",
+    points: 165,
+    upTo: true,
+    fields: [
+      { label: "How to join", points: 100 },
+      { label: "Transparency profile field: entrance criteria", points: 25 },
+      { label: "Transparency profile field: description", points: 5 },
+      { label: "Transparency profile field: short description", points: 5 },
+      { label: "Transparency profile field: logo", points: 5 },
+      { label: "Transparency profile field: photos", points: 5 },
+      { label: "Transparency profile field: public location", points: 5 },
+      { label: "Transparency profile field: website", points: 5 },
+      { label: "Transparency profile field: email", points: 5 },
+      { label: "Transparency profile field: phone", points: 5 },
+    ],
+  },
+];
+
+export const listOrderNotes: TKey[] = [
+  "Transparency order note: search",
+  "Transparency order note: networks",
+  "Transparency order note: Kintrae listings",
+  "Transparency order note: ties",
+  "Transparency order note: refresh",
+];
+
+export const moneyUpdatedOn = "2026-10-19";
+
+export const moneyReceived: Array<{ label: TKey; amountCents: number }> = [];
+
+export const moneySpent: Array<{ label: TKey; detail: TKey; amountCents: number }> = [
+  {
+    label: "Transparency expense: domain",
+    detail: "Transparency expense: domain detail",
+    amountCents: 794,
+  },
+];

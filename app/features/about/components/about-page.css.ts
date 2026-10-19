@@ -1015,3 +1015,170 @@ export const joinBannerPersonThree = style([
     color: vars.color.warning,
   },
 ]);
+
+export const transparencySection = style({
+  display: "grid",
+  gap: 24,
+});
+
+export const transparencyCard = style([
+  faqItem,
+  {
+    gap: 20,
+  },
+]);
+
+export const transparencyHeader = style({
+  display: "grid",
+  gap: 10,
+});
+
+export const transparencyMeta = style({
+  margin: 0,
+  color: vars.color.muted,
+  fontSize: 14,
+});
+
+export const criteriaList = style({
+  display: "grid",
+  gap: 14,
+  margin: 0,
+  paddingLeft: 24,
+});
+
+export const criterion = style({
+  display: "grid",
+  gap: 4,
+  paddingLeft: 4,
+  "::marker": {
+    color: vars.color.info,
+    fontWeight: vars.font.strong,
+  },
+});
+
+export const criterionHeader = style({
+  display: "flex",
+  justifyContent: "space-between",
+  alignItems: "baseline",
+  gap: 12,
+});
+
+export const criterionPoints = style({
+  flexShrink: 0,
+  color: vars.color.info,
+  fontSize: 15,
+  fontWeight: vars.font.strong,
+  fontVariantNumeric: "tabular-nums",
+});
+
+export const criterionFields = style({
+  display: "grid",
+  margin: "6px 0 0",
+  padding: 0,
+  listStyle: "none",
+});
+
+export const criterionField = style({
+  display: "flex",
+  justifyContent: "space-between",
+  alignItems: "baseline",
+  gap: 12,
+  padding: "6px 0",
+  borderTop: `1px solid ${vars.color.line}`,
+  color: vars.color.muted,
+  fontSize: 15,
+});
+
+export const criterionTitle = style({
+  margin: 0,
+  color: vars.color.ink,
+  fontSize: 17,
+  fontWeight: vars.font.label,
+  lineHeight: 1.3,
+});
+
+export const criterionBody = style({
+  margin: 0,
+  color: vars.color.muted,
+  fontSize: 15,
+  lineHeight: 1.6,
+});
+
+export const orderNotes = style({
+  display: "grid",
+  gap: 8,
+  margin: 0,
+  paddingLeft: 20,
+  color: vars.color.muted,
+  fontSize: 15,
+  lineHeight: 1.6,
+});
+
+export const moneyTotals = style({
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 180px), 1fr))",
+  gap: 14,
+  margin: 0,
+});
+
+export const moneyTotal = style({
+  display: "grid",
+  gap: 6,
+  padding: 18,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+  background: vars.color.white,
+});
+
+globalStyle(`${moneyTotal} dt`, {
+  color: vars.color.muted,
+  fontSize: 12,
+  fontWeight: vars.font.strong,
+  letterSpacing: ".08em",
+  textTransform: "uppercase",
+});
+
+globalStyle(`${moneyTotal} dd`, {
+  margin: 0,
+  color: vars.color.ink,
+  fontSize: "clamp(28px, 4vw, 36px)",
+  fontWeight: 560,
+  fontVariantNumeric: "tabular-nums",
+  lineHeight: 1.1,
+});
+
+export const moneyLedger = style({
+  display: "grid",
+  gap: 8,
+});
+
+export const ledgerList = style({
+  display: "grid",
+  margin: 0,
+  padding: 0,
+  listStyle: "none",
+});
+
+export const ledgerRow = style({
+  display: "flex",
+  justifyContent: "space-between",
+  alignItems: "baseline",
+  gap: 16,
+  padding: "10px 0",
+  borderTop: `1px solid ${vars.color.line}`,
+  color: vars.color.ink,
+  fontSize: 15,
+  lineHeight: 1.5,
+});
+
+export const ledgerDetail = style({
+  display: "block",
+  color: vars.color.muted,
+  fontSize: 14,
+});
+
+export const ledgerAmount = style({
+  flexShrink: 0,
+  fontVariantNumeric: "tabular-nums",
+  fontWeight: vars.font.label,
+});

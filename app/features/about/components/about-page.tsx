@@ -10,6 +10,7 @@ import { JoinTeamBanner } from "./join-team-banner";
 import { JoinTeamTab } from "./join-team-tab";
 import { ManifestoTab } from "./manifesto-tab";
 import { SupportTab } from "./support-tab";
+import { TransparencyTab } from "./transparency-tab";
 import { WhatIsItTab } from "./what-is-it-tab";
 
 import type { AboutTab } from "../about-tabs";
@@ -64,6 +65,11 @@ export function AboutPage({ feedback, formToken, tab, teamConnections }: AboutPa
             },
             { id: "faqs", label: t("FAQs"), content: withJoinBanner(<FaqsTab />) },
             { id: "manifesto", label: t("Manifesto"), content: withJoinBanner(<ManifestoTab />) },
+            {
+              id: "transparency",
+              label: t("Transparency"),
+              content: withJoinBanner(<TransparencyTab />),
+            },
             {
               id: "support",
               label: t("Support"),

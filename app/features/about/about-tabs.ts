@@ -6,6 +6,7 @@ export const aboutTabs = [
   { id: "join", label: "Join the team" },
   { id: "faqs", label: "FAQs" },
   { id: "manifesto", label: "Manifesto" },
+  { id: "transparency", label: "Transparency" },
   { id: "support", label: "Support" },
 ] as const satisfies ReadonlyArray<{ id: string; label: keyof typeof en }>;
 
