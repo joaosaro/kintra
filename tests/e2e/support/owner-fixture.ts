@@ -125,7 +125,11 @@ export type ClaimantFixture = {
 };
 
 // A signed-in user with no roles or ownership, next to an approved organization nobody owns yet.
-export async function createClaimantFixture(baseURL: string): Promise<ClaimantFixture> {
+// With `owned`, another user already owns the organization, so the claimant challenges ownership.
+export async function createClaimantFixture(
+  baseURL: string,
+  { owned = false }: { owned?: boolean } = {},
+): Promise<ClaimantFixture> {
   if (!hasLocalSupabase) {
     throw new Error("Claimant fixture only runs against a local Supabase stack.");
   }
@@ -133,30 +137,48 @@ export async function createClaimantFixture(baseURL: string): Promise<ClaimantFi
   const id = randomUUID().slice(0, 8);
   const email = `e2e-claimant-${id}@example.test`;
   const password = `pw-${randomUUID()}`;
-  const slug = `e2e-unowned-org-${id}`;
+  const slug = `e2e-${owned ? "owned" : "unowned"}-org-${id}`;
   const admin = createClient(url, serviceRoleKey, { auth: { persistSession: false } });
+  const userIds: string[] = [];
 
-  const { data: created, error: userError } = await admin.auth.admin.createUser({
-    email,
-    email_confirm: true,
-    password,
-  });
+  async function createUser(userEmail: string) {
+    const { data: created, error } = await admin.auth.admin.createUser({
+      email: userEmail,
+      email_confirm: true,
+      password,
+    });
 
-  if (userError || !created.user) {
-    throw new Error(`Unable to create claimant: ${userError?.message}`);
+    if (error || !created.user) {
+      throw new Error(`Unable to create ${userEmail}: ${error?.message}`);
+    }
+
+    userIds.push(created.user.id);
+
+    return created.user.id;
   }
 
-  const userId = created.user.id;
+  async function deleteUsers() {
+    for (const userId of userIds) {
+      await admin.auth.admin.deleteUser(userId);
+    }
+  }
+
   const spaceId = randomUUID();
 
   try {
-    // No submitter and no owner: the claimant has no row-level link to the organization.
+    await createUser(email);
+    const ownerId = owned
+      ? `'${await createUser(`e2e-current-owner-${id}@example.test`)}'`
+      : "null";
+
+    // No submitter, and the claimant is never the owner: the claimant has no row-level link to the
+    // organization.
     runSql(`
-      insert into public.spaces (id, name, slug, status)
-      values ('${spaceId}', 'E2E Unowned Org ${id}', '${slug}', 'approved')
+      insert into public.spaces (id, name, owner_user_id, slug, status)
+      values ('${spaceId}', 'E2E ${owned ? "Owned" : "Unowned"} Org ${id}', ${ownerId}, '${slug}', 'approved')
     `);
   } catch (error) {
-    await admin.auth.admin.deleteUser(userId);
+    await deleteUsers();
     throw error;
   }
 
@@ -164,7 +186,7 @@ export async function createClaimantFixture(baseURL: string): Promise<ClaimantFi
     cookies: await signIn(baseURL, email, password),
     dispose: async () => {
       runSql(`delete from public.spaces where id = '${spaceId}'`);
-      await admin.auth.admin.deleteUser(userId);
+      await deleteUsers();
     },
     slug,
   };
