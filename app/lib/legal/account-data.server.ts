@@ -1,3 +1,4 @@
+import { AVATAR_BUCKET } from "~/lib/profile/profile-settings";
 import { createSupabaseAdminClient } from "~/lib/supabase.server";
 
 import type { User } from "@supabase/supabase-js";
@@ -139,6 +140,25 @@ async function getDeletionMedia(admin: SupabaseAdminClient, userId: string) {
   );
 }
 
+async function removeAvatarMedia(admin: SupabaseAdminClient, userId: string) {
+  const storage = admin.storage.from(AVATAR_BUCKET);
+  const { data, error } = await storage.list(userId, { limit: 1000 });
+
+  if (error) {
+    throw new Error("Unable to list account avatars.");
+  }
+
+  const paths = (data ?? []).map((object) => `${userId}/${object.name}`);
+
+  if (paths.length > 0) {
+    const { error: removeError } = await storage.remove(paths);
+
+    if (removeError) {
+      throw new Error("Unable to remove account avatars.");
+    }
+  }
+}
+
 export async function deleteMemberAccount(
   userId: string,
   accessToken: string,
@@ -192,6 +212,8 @@ export async function deleteMemberAccount(
       throw new Error("Unable to remove account media.");
     }
   }
+
+  await removeAvatarMedia(admin, userId);
 
   const { error: signOutError } = await admin.auth.admin.signOut(accessToken, "global");
 

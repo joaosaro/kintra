@@ -748,6 +748,7 @@ const en = {
   View: "View",
   "View full profile": "View full profile",
   "View profile": "View profile",
+  "Your profile": "Your profile",
   "View umbrella": "View umbrella",
   "Show local spaces": "Show local spaces",
   "View your Kintrae account information.": "View your Kintrae account information.",
@@ -866,8 +867,6 @@ const en = {
   "Download your data or permanently delete your account.":
     "Download your data or permanently delete your account.",
   "Manage account data": "Manage account data",
-  "Your account information is read-only for now.":
-    "Your account information is read-only for now.",
   "Your contributions": "Your contributions",
   "Your draft has been saved.": "Your draft has been saved.",
   "Your draft was saved, but it could not be submitted. Review it and try again.":
@@ -1353,6 +1352,32 @@ const en = {
     "Kept in the ownership history. Not sent to the new owner.",
   "This organization already has an owner.": "This organization already has an owner.",
   "Could not assign the owner. Please try again.": "Could not assign the owner. Please try again.",
+  "Profile picture": "Profile picture",
+  "Choose an image of 2 MB or less.": "Choose an image of 2 MB or less.",
+  "Change picture": "Change picture",
+  "Upload picture": "Upload picture",
+  "Remove picture": "Remove picture",
+  "JPEG, PNG or WebP up to 2 MB. Cropped to a square.":
+    "JPEG, PNG or WebP up to 2 MB. Cropped to a square.",
+  "Display name": "Display name",
+  "Your sign-in account uses “{{name}}”.": "Your sign-in account uses “{{name}}”.",
+  "Use your sign-in account": "Use your sign-in account",
+  "Go back to the name and picture from the account you signed in with. Any picture you uploaded is deleted.":
+    "Go back to the name and picture from the account you signed in with. Any picture you uploaded is deleted.",
+  "Use sign-in account details": "Use sign-in account details",
+  "Edit profile": "Edit profile",
+  "Edit profile - Kintrae": "Edit profile - Kintrae",
+  "Choose how your name and picture appear to other people on Kintrae.":
+    "Choose how your name and picture appear to other people on Kintrae.",
+  "Your profile now uses your sign-in account details.":
+    "Your profile now uses your sign-in account details.",
+  "Your profile was saved.": "Your profile was saved.",
+  "Choose a JPEG, PNG or WebP image.": "Choose a JPEG, PNG or WebP image.",
+  "We could not read that image. Try a different file.":
+    "We could not read that image. Try a different file.",
+  "Enter a display name.": "Enter a display name.",
+  "Use 80 characters or fewer.": "Use 80 characters or fewer.",
+  "We could not save your profile. Try again.": "We could not save your profile. Try again.",
 } as const;
 
 export default en;
