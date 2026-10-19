@@ -283,9 +283,18 @@ function mapSubmission(row: DatabaseRow): SubmissionRecord {
   };
 }
 
-function submissionPayload(values: SubmissionFormValues, id?: string) {
+// Only the submitter's form has the "claim its profile" checkbox, so the claim
+// request is written on submitter saves and never on curator edits.
+function toSubmitterDatabaseValues(values: SubmissionFormValues) {
   return {
     ...toDatabaseValues(values),
+    claim_requested: values.claimRequested,
+  };
+}
+
+function submissionPayload(values: SubmissionFormValues, id?: string) {
+  return {
+    ...toSubmitterDatabaseValues(values),
     ...(id ? { id } : {}),
     status: "pending_review",
     submitted_at: new Date().toISOString(),
@@ -325,7 +334,6 @@ function toOrganizationDatabaseValues(values: SubmissionFormValues) {
 function toDatabaseValues(values: SubmissionFormValues) {
   return {
     ...toOrganizationDatabaseValues(values),
-    claim_requested: values.claimRequested,
     source_url: values.sourceUrl,
     submitter_relationship: values.submitterRelationship,
     supporting_note: values.supportingNote,
@@ -449,7 +457,7 @@ export async function updateSubmission(
   id: string,
   values: SubmissionFormValues,
 ) {
-  const payload = toDatabaseValues(values);
+  const payload = toSubmitterDatabaseValues(values);
   const current = await getSubmission(supabase, userId, id);
 
   if (!current) {
