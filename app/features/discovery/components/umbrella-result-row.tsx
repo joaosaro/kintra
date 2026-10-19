@@ -3,11 +3,9 @@ import { Link } from "react-router";
 
 import { Icon } from "~/components/icons";
 import { CategoryMark } from "~/components/ui/category-mark";
-import { getResultConnectionCount } from "~/lib/discovery/result-composition";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { getCategory } from "~/lib/organizations/fixtures";
 
-import { ConnectionCount } from "./connection-count";
 import * as rowStyles from "./result-row.css";
 import * as styles from "./umbrella-result-row.css";
 
@@ -46,41 +44,43 @@ export function UmbrellaResultRow({ item, selection }: UmbrellaResultRowProps) {
         </span>
       )}
       <div className={rowStyles.copy}>
-        <div className={rowStyles.heading}>
-          <h2>{item.umbrella.name}</h2>
-        </div>
-        <p className={`${rowStyles.categoryLine} ${styles.areasLine}`}>
+        <div className={`${rowStyles.categoryLine} ${styles.countLine}`}>
           <span className={rowStyles.neighborhood}>
             {t(item.matchingCount === 1 ? "{{count}} local space" : "{{count}} local spaces", {
               count: item.matchingCount,
             })}
           </span>
-          <ConnectionCount count={getResultConnectionCount(item)} />
-          <span className={`${rowStyles.category} ${styles.areas}`} style={{ color: color.text }}>
-            {item.matchedAreas.join(" / ")}
-          </span>
-        </p>
+        </div>
+        <div className={rowStyles.heading}>
+          <h2>{item.umbrella.name}</h2>
+        </div>
         <div className={rowStyles.rowActions}>
           <button
             className={rowStyles.mapActionButton}
             type="button"
+            aria-pressed={isSelected}
             onClick={() =>
-              selection.onFocus({
-                type: "umbrella_group",
-                umbrellaId: item.umbrella.id,
-                childSlugs: item.organizations.map((organization) => organization.slug),
-              })
+              selection.onFocus(
+                isSelected
+                  ? { type: "none" }
+                  : {
+                      type: "umbrella_group",
+                      umbrellaId: item.umbrella.id,
+                      umbrellaName: item.umbrella.name,
+                      childSlugs: item.organizations.map((organization) => organization.slug),
+                    },
+              )
             }
           >
             <Icon name="map-pin" />
-            {t("Show local spaces")}
+            {t("Show on map")}
           </button>
           <Link
             className={rowStyles.profileLink}
             prefetch="intent"
             to={localizedPath(`/organizations/${item.umbrella.slug}`)}
           >
-            {t("View umbrella")}
+            {t("View profile")}
             <span className={rowStyles.visuallyHidden}> {item.umbrella.name}</span>
             <Icon name="arrow-right" />
           </Link>

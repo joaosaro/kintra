@@ -136,6 +136,23 @@ function getFocusedLocatedOrganizations(
   return locatedOrganizations;
 }
 
+/**
+ * The located entries to draw. A focused umbrella shows only its own spaces, so
+ * they cluster among themselves instead of disappearing into mixed clusters;
+ * when none of them can be mapped, everything stays.
+ */
+function getMappedOrganizations(organizations: OrganizationSummary[], focus: DiscoveryMapFocus) {
+  if (focus.type === "umbrella_group") {
+    const members = getFocusedLocatedOrganizations(organizations, focus);
+
+    if (members.length > 0) {
+      return members;
+    }
+  }
+
+  return getLocatedOrganizations(organizations);
+}
+
 function spreadCoordinates(
   organization: LocatedOrganization,
   index: number,
@@ -167,7 +184,7 @@ function organizationsToFeatureCollection(
 ): OrganizationFeatureCollection {
   const duplicates = new Map<string, LocatedOrganization[]>();
 
-  getLocatedOrganizations(organizations).forEach((organization) => {
+  getMappedOrganizations(organizations, focus).forEach((organization) => {
     const key = `${organization.location.latitude}:${organization.location.longitude}`;
     const group = duplicates.get(key);
 
@@ -627,6 +644,45 @@ export function useMapLibreMap({
       organizationsToFeatureCollection(organizations, focus, !compact),
     );
   }, [compact, focus, isReady, organizations]);
+
+  // The canvas can't be inspected, so end-to-end tests read what the map shows
+  // from its element: the focus, how many entries are drawn, and whether every
+  // focused entry is inside the view once the map stops moving.
+  useEffect(() => {
+    const map = mapRef.current;
+    const element = mapElementRef.current;
+
+    if (!isReady || !map || !element) {
+      return;
+    }
+
+    const focused =
+      focus.type === "none" ? [] : getFocusedLocatedOrganizations(organizations, focus);
+
+    function report() {
+      if (!map || !element) {
+        return;
+      }
+
+      const bounds = map.getBounds();
+
+      element.dataset.focus = focus.type;
+      element.dataset.pointCount = String(getMappedOrganizations(organizations, focus).length);
+      element.dataset.focusInView = String(
+        focused.length > 0 &&
+          focused.every((organization) =>
+            bounds.contains([organization.location.longitude, organization.location.latitude]),
+          ),
+      );
+    }
+
+    report();
+    map.on("moveend", report);
+
+    return () => {
+      map.off("moveend", report);
+    };
+  }, [focus, isReady, organizations]);
 
   useEffect(() => {
     if (!isReady || !mapRef.current) {

@@ -107,7 +107,7 @@ export function DiscoveryMap({
 
   return (
     <section className={styles.section} aria-label={t("Map of Lisbon")}>
-      <div className={styles.map} ref={mapElementRef} />
+      <div className={styles.map} ref={mapElementRef} data-testid="discovery-map" />
       {!isReady && !error && (
         <p className={styles.loading} role="status">
           {t("Loading map...")}
@@ -136,6 +136,15 @@ export function DiscoveryMap({
               <Icon name="minus" />
             </button>
           </div>
+        </div>
+      ) : null}
+      {!compact && focus.type === "umbrella_group" ? (
+        <div className={styles.groupFocus}>
+          <span className={styles.groupFocusName}>{focus.umbrellaName}</span>
+          <button type="button" className={styles.groupFocusClear} onClick={closeSelection}>
+            <Icon name="x" />
+            {t("Show all")}
+          </button>
         </div>
       ) : null}
       {error ? (

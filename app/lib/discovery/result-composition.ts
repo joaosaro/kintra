@@ -4,18 +4,6 @@ import { classifyDiscoverySearchIntent, normalizedDiscoveryText } from "./search
 import type { DiscoveryMapFocus, DiscoveryResultItem, DiscoverySearchIntent } from "./types";
 import type { LocationFilter, OrganizationSummary } from "~/lib/organizations/types";
 
-function getMatchedAreas(organizations: OrganizationSummary[]) {
-  return [
-    ...new Set(
-      organizations
-        .map((organization) =>
-          [organization.neighborhood, organization.city].filter(Boolean).join(", "),
-        )
-        .filter(Boolean),
-    ),
-  ].slice(0, 4);
-}
-
 function queryMatchesOrganization(organization: OrganizationSummary, normalizedQuery: string) {
   if (!normalizedQuery) {
     return false;
@@ -394,7 +382,6 @@ export function composeDiscoveryResults({
       umbrella: first.umbrella,
       organizations: sortedSiblings,
       matchingCount: sortedSiblings.length,
-      matchedAreas: getMatchedAreas(sortedSiblings),
       isExplicitUmbrellaMatch,
     });
   }

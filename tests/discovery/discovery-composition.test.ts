@@ -8,6 +8,7 @@ import {
   mergeDiscoveryCard,
   mergeResultItemCards,
 } from "../../app/lib/discovery/index-summaries";
+import { resolveMapFocus } from "../../app/lib/discovery/map-focus";
 import {
   paginateResults,
   parseDiscoveryPage,
@@ -22,7 +23,11 @@ import {
   normalizeSearchRequestQuery,
 } from "../../app/lib/discovery/search-query";
 
-import type { DiscoveryIndexEntry, DiscoveryResultItem } from "../../app/lib/discovery/types";
+import type {
+  DiscoveryIndexEntry,
+  DiscoveryMapFocus,
+  DiscoveryResultItem,
+} from "../../app/lib/discovery/types";
 import type { OrganizationSummary } from "../../app/lib/organizations/types";
 
 function entry(overrides: Partial<DiscoveryIndexEntry> & Pick<DiscoveryIndexEntry, "id" | "name">) {
@@ -274,6 +279,70 @@ test("server-rendered rows drop umbrella group members but keep counts", () => {
   assert.equal(group.type === "umbrella_group" && group.organizations.length, 0);
   assert.equal(group.type === "umbrella_group" && group.matchingCount, 3);
   assert.equal(orphanRow, results[1]);
+});
+
+test("umbrella map focus takes its members from the current results", () => {
+  const { results } = composeDiscoveryResults({ organizations: summaries, query: "" });
+  // A click on a server-rendered row carries no member slugs.
+  const focus: DiscoveryMapFocus = {
+    type: "umbrella_group",
+    umbrellaId: "cne",
+    umbrellaName: "CNE",
+    childSlugs: [],
+  };
+
+  const resolved = resolveMapFocus(focus, results, summaries);
+
+  assert.equal(resolved.type, "umbrella_group");
+  assert.deepEqual(resolved.type === "umbrella_group" && [...resolved.childSlugs].sort(), [
+    "cne-12",
+    "cne-263",
+    "cne-651",
+  ]);
+});
+
+test("umbrella map focus keeps only members still in the results", () => {
+  const visible = summaries.filter((summary) => summary.slug !== "cne-12");
+  // Two members only stay grouped when every umbrella is grouped.
+  const { results } = composeDiscoveryResults({
+    groupAllUmbrellas: true,
+    organizations: visible,
+    query: "",
+  });
+  const focus: DiscoveryMapFocus = {
+    type: "umbrella_group",
+    umbrellaId: "cne",
+    umbrellaName: "CNE",
+    childSlugs: ["cne-12", "cne-263", "cne-651"],
+  };
+
+  const resolved = resolveMapFocus(focus, results, visible);
+
+  assert.deepEqual(resolved.type === "umbrella_group" && [...resolved.childSlugs].sort(), [
+    "cne-263",
+    "cne-651",
+  ]);
+});
+
+test("map focus clears when its umbrella or space is filtered out", () => {
+  const visible = summaries.filter((summary) => !summary.slug.startsWith("cne"));
+  const { results } = composeDiscoveryResults({ organizations: visible, query: "" });
+
+  assert.deepEqual(
+    resolveMapFocus(
+      { type: "umbrella_group", umbrellaId: "cne", umbrellaName: "CNE", childSlugs: ["cne-12"] },
+      results,
+      visible,
+    ),
+    { type: "none" },
+  );
+  assert.deepEqual(resolveMapFocus({ type: "space", slug: "cne-12" }, results, visible), {
+    type: "none",
+  });
+  assert.deepEqual(resolveMapFocus({ type: "space", slug: "horta" }, results, visible), {
+    type: "space",
+    slug: "horta",
+  });
 });
 
 test("browse order puts owners first, then how to join, then recency and completeness", () => {

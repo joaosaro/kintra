@@ -267,77 +267,72 @@ export const childSpacesList = style({
   },
 });
 
-export const childSpaceLink = style({
-  display: "grid",
-  gridTemplateColumns: "40px minmax(0, 1fr)",
-  alignItems: "center",
-  gap: 10,
-  minHeight: 58,
-  padding: 8,
-  border: `1px solid ${vars.color.line}`,
-  borderRadius: 7,
-  background: "#fff",
+export const childSpaceCard = style({
   color: vars.color.ink,
   textDecoration: "none",
-  selectors: {
-    "&:hover": {
-      borderColor: vars.color.lineStrong,
-    },
-  },
 });
 
-export const childSpaceLogo = style({
-  display: "grid",
-  width: 40,
-  height: 40,
-  placeItems: "center",
+export const childSpaceName = style({
+  display: "-webkit-box",
   overflow: "hidden",
-  border: `1px solid ${vars.color.line}`,
-  borderRadius: 7,
-  background: "#fff",
+  WebkitBoxOrient: "vertical",
+  WebkitLineClamp: 2,
 });
 
-globalStyle(`${childSpaceLogo} img`, {
-  width: "100%",
-  height: "100%",
-  padding: 4,
-  boxSizing: "border-box",
-  objectFit: "contain",
+export const childSpacesFilter = style({
+  display: "flex",
 });
 
-export const childSpaceFallback = style({
-  display: "grid",
-  width: 40,
-  height: 40,
-  placeItems: "center",
-  overflow: "hidden",
-  borderRadius: 7,
-});
-
-globalStyle(`${childSpaceFallback} > span`, {
+export const childSpacesShowAll = style({
+  padding: 0,
+  border: 0,
   background: "transparent",
+  color: vars.color.accent,
+  font: "inherit",
+  fontWeight: 700,
+  cursor: "pointer",
+  textDecoration: "underline",
+  textUnderlineOffset: 3,
 });
 
-globalStyle(`${childSpaceLink} strong`, {
-  display: "block",
-  minWidth: 0,
-  overflow: "hidden",
-  fontSize: 14,
+export const childSpacesRegion = style({
+  display: "grid",
+  gap: 12,
+  paddingTop: 12,
+  borderTop: `1px solid ${vars.color.line}`,
+});
+
+globalStyle(`${childSpacesRegion} h3`, {
+  margin: 0,
+  color: vars.color.ink,
+  fontSize: 16,
   lineHeight: 1.25,
-  textOverflow: "ellipsis",
-  whiteSpace: "nowrap",
 });
 
-globalStyle(`${childSpaceLink} small`, {
-  display: "block",
-  minWidth: 0,
-  overflow: "hidden",
-  marginTop: 3,
+export const childSpacesCity = style({
+  display: "grid",
+  gap: 8,
+});
+
+globalStyle(`${childSpacesCity} h4`, {
+  margin: 0,
+  color: vars.color.ink,
+  fontSize: 14,
+  fontWeight: 750,
+  lineHeight: 1.3,
+});
+
+export const childSpacesNeighborhood = style({
+  display: "grid",
+  gap: 6,
+});
+
+globalStyle(`${childSpacesNeighborhood} h5`, {
+  margin: 0,
   color: vars.color.muted,
   fontSize: 12,
-  lineHeight: 1.25,
-  textOverflow: "ellipsis",
-  whiteSpace: "nowrap",
+  fontWeight: 650,
+  lineHeight: 1.3,
 });
 
 export const profileActionsPanel = style({
