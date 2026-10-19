@@ -4,6 +4,9 @@
 # Exports the local URL and keys for this run only, so .env / .env.local are untouched.
 set -euo pipefail
 
+# Test flows must never send real email (see app/lib/email/email-delivery.ts).
+export EMAIL_DELIVERY=disabled
+
 # Prefer the globally installed Supabase CLI over the npm devDependency binary, which npm run puts
 # first on PATH and which can be killed by macOS.
 supabase_bin="$(PATH="$(echo "$PATH" | tr ':' '\n' | grep -v node_modules/.bin | paste -sd: -)" command -v supabase)"

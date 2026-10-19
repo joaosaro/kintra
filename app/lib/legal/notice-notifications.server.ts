@@ -1,5 +1,4 @@
-import { Resend } from "resend";
-
+import { sendEmail } from "~/lib/email/send-email.server";
 import { getServerEnv } from "~/lib/server-env.server";
 
 function escapeText(value: string) {
@@ -32,14 +31,13 @@ export async function notifyLegalNoticeOutcome({
   }
 
   try {
-    const resend = new Resend(apiKey);
     const text = [
       `Kintrae notice outcome — ${reference}`,
       "",
       outcome,
       redress ? `\nRedress: ${redress}` : "",
     ].join("\n");
-    const { error } = await resend.emails.send({
+    const { error } = await sendEmail(apiKey, {
       from,
       html: `<h2>Kintrae notice outcome</h2><p><strong>Reference:</strong> ${escapeText(reference)}</p><p>${escapeText(outcome)}</p>${redress ? `<p><strong>Redress:</strong> ${escapeText(redress)}</p>` : ""}`,
       subject: `Kintrae notice outcome — ${reference}`,

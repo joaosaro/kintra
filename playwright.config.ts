@@ -59,6 +59,8 @@ export default defineConfig({
   webServer: shouldStartServer
     ? {
         command: "HOST=127.0.0.1 npm run dev -- --host 127.0.0.1",
+        // Test flows (claims, sign-ins, support forms) must never email real inboxes.
+        env: { EMAIL_DELIVERY: "disabled" },
         url: readinessURL,
         reuseExistingServer: !process.env.CI,
         timeout: 120_000,

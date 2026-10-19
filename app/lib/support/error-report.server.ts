@@ -1,5 +1,4 @@
-import { Resend } from "resend";
-
+import { sendEmail } from "~/lib/email/send-email.server";
 import { consumeAnonymousFormRateLimit } from "~/lib/security/anonymous-form-rate-limit.server";
 import {
   countLinks,
@@ -152,8 +151,7 @@ export async function sendErrorReport({
   `;
 
   try {
-    const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
+    const { error } = await sendEmail(apiKey, {
       from,
       html,
       replyTo: email || undefined,
