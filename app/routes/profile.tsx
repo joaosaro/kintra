@@ -58,6 +58,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
       organizations,
       locale: normalizeLocale(params.language) ?? "pt",
       profile: {
+        avatarUrl: profile.avatarUrl,
         email: user.email ?? "",
         name: profile.name,
         role: profile.role,

@@ -58,6 +58,7 @@ users, and authenticated E2E cleanup.
 - `/ideas/:slug`: Community idea detail and interaction
 - `/ideas/:slug/edit`: Owner idea editing
 - `/profile/ideas`: Member's started and joined ideas
+- `/profile/settings`: Member display name and profile picture
 - `/submissions/new`: New organization or city presence submission
 - `/submissions/:id`: Submission status and editing
 - `/staff/submissions`: Moderation queue
@@ -77,6 +78,7 @@ graph TD
     lang --> ideaNew["/ideas/new — start idea"]
     lang --> idea["/ideas/:slug — idea detail"]
     lang --> profileIdeas["/profile/ideas — my ideas"]
+    lang --> profileSettings["/profile/settings — edit name and picture"]
     lang --> submNew["/submissions/new — new submission"]
     lang --> submId["/submissions/:id — submission status"]
     lang --> staffQ["/staff/submissions — moderation queue\n🔒 curator only"]
@@ -262,6 +264,17 @@ photo-metadata policies allow contributors to manage media only on their own
 pending submissions, while curators may manage media on pending or approved
 directory entries. Upload paths must begin with the authenticated uploader's
 user ID and the target directory-entry ID.
+
+Member presentation lives in `profiles.display_name` and `profiles.avatar_url`.
+`private.handle_new_user` seeds both from the OAuth identity (`full_name`/`name`,
+`avatar_url`/`picture`), so the sign-in account is the default. Members edit them
+at `/profile/settings` (`app/lib/profile/profile-settings.server.ts`); "use
+sign-in account details" copies the current OAuth values back. Uploaded pictures
+are re-encoded server-side to a 512px WebP square and stored in the public-read
+`avatars` bucket at `<user id>/<uuid>.webp`; only the owner can insert or delete
+in their folder. Replaced uploads are removed, and account deletion removes the
+member's avatar folder. The site header reads name and picture from `profiles`,
+falling back to OAuth metadata only when no profile row exists.
 
 Community Ideas are stored separately from public directory entries:
 

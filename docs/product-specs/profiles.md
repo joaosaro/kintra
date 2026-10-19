@@ -24,6 +24,12 @@ requested route.
 
 ## Signed-In Member Journey
 
+Members start with the name and picture from the account they signed in with.
+From their account profile they can change their display name, upload their own
+picture or remove it, and later switch back to their sign-in account details.
+This name and picture are what other signed-in people see next to connections
+and in the site header.
+
 Members can download a machine-readable JSON copy of account-linked records and
 can permanently delete an ordinary member account after explicit confirmation.
 Published directory facts may remain after the account link and submitted media

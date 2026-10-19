@@ -14,7 +14,15 @@ export type ProcessedImage = {
   mimeType: "image/webp";
 };
 
-export async function processImageUpload(file: File): Promise<ProcessedImage> {
+type ProcessImageOptions = {
+  /** Crop to a centered square of this size, in pixels. */
+  square?: number;
+};
+
+export async function processImageUpload(
+  file: File,
+  { square }: ProcessImageOptions = {},
+): Promise<ProcessedImage> {
   const input = Buffer.from(await file.arrayBuffer());
   let image = sharp(input, { failOn: "error", limitInputPixels: MAX_IMAGE_PIXELS });
   const metadata = await image.metadata();
@@ -33,6 +41,11 @@ export async function processImageUpload(file: File): Promise<ProcessedImage> {
   // Sharp strips EXIF/IPTC/XMP metadata by default. Auto-rotation applies the
   // EXIF orientation to pixels before the source metadata is discarded.
   image = image.rotate();
+
+  if (square) {
+    image = image.resize(square, square, { fit: "cover" });
+  }
+
   const bytes = await image.webp({ effort: 4, quality: 86 }).toBuffer();
 
   return { bytes, extension: "webp", mimeType: "image/webp" };

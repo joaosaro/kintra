@@ -23,14 +23,14 @@ async function getUserRole(supabase: SupabaseClient, userId: string): Promise<Ap
   return isAppRole(roleRecord?.role) ? roleRecord.role : "member";
 }
 
-async function getProfileLocale(supabase: SupabaseClient, userId: string) {
+async function getProfileRecord(supabase: SupabaseClient, userId: string) {
   const { data: profileRecord } = await supabase
     .from("profiles")
-    .select("locale")
+    .select("avatar_url, display_name, locale")
     .eq("id", userId)
     .maybeSingle();
 
-  return profileRecord?.locale;
+  return profileRecord;
 }
 
 export async function loadRootAuthState(request: Request): Promise<{
@@ -60,9 +60,9 @@ export async function loadRootAuthState(request: Request): Promise<{
     };
   }
 
-  const [role, profileLocale, incompleteOwnedProfileCount] = await Promise.all([
+  const [role, profileRecord, incompleteOwnedProfileCount] = await Promise.all([
     getUserRole(supabase, user.id),
-    getProfileLocale(supabase, user.id),
+    getProfileRecord(supabase, user.id),
     countIncompleteManagedOrganizations(supabase, user.id).catch((error) => {
       console.error("Unable to count incomplete owned profiles.", error);
 
@@ -71,7 +71,7 @@ export async function loadRootAuthState(request: Request): Promise<{
   ]);
   const locale = await resolveRequestLocale(request, {
     preferProfileLocale: true,
-    profileLocale,
+    profileLocale: profileRecord?.locale,
   });
 
   let pendingReviewCount: number | null = null;
@@ -102,13 +102,20 @@ export async function loadRootAuthState(request: Request): Promise<{
     pendingOwnershipClaimCount,
     pendingReviewCount,
     pendingTeamJoinRequestCount,
-    user: toAuthUser(user, role, locale),
+    user: toAuthUser(
+      user,
+      role,
+      locale,
+      profileRecord
+        ? { avatarUrl: profileRecord.avatar_url, displayName: profileRecord.display_name }
+        : null,
+    ),
   };
 }
 
 export async function getAuthenticatedProfile(supabase: SupabaseClient, userId: string) {
   const [profileResult, role] = await Promise.all([
-    supabase.from("profiles").select("display_name").eq("id", userId).maybeSingle(),
+    supabase.from("profiles").select("avatar_url, display_name").eq("id", userId).maybeSingle(),
     getUserRole(supabase, userId),
   ]);
 
@@ -117,6 +124,7 @@ export async function getAuthenticatedProfile(supabase: SupabaseClient, userId: 
   }
 
   return {
+    avatarUrl: String(profileResult.data.avatar_url ?? "").trim() || null,
     name: profileResult.data.display_name,
     role,
   };

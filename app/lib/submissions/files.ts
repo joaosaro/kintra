@@ -1,4 +1,4 @@
-function isUploadedFile(value: FormDataEntryValue): value is File {
+export function isUploadedFile(value: FormDataEntryValue): value is File {
   return (
     typeof value !== "string" &&
     typeof value.name === "string" &&

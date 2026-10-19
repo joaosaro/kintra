@@ -1,10 +1,14 @@
 import { useTranslation } from "react-i18next";
 
 import { SiteHeader } from "~/components/site-header";
+import { ButtonLink } from "~/components/ui/button";
+import { useLocalizedPath } from "~/lib/i18n-react";
 
 import { AccountDataActions } from "./account-data-actions";
 import { ManagedOrganizationsList } from "./managed-organizations-list";
 import { MemberAffiliationsList } from "./member-affiliations-list";
+import { ProfileAvatar } from "./profile-avatar";
+import * as settingsStyles from "./profile-settings.css";
 import * as styles from "./user-profile.css";
 
 import type { AppRole } from "~/lib/auth/user";
@@ -15,6 +19,7 @@ type UserProfileProps = {
   organizations: ManagedOrganization[];
   affiliations: MemberAffiliatedOrganization[];
   profile: {
+    avatarUrl: string | null;
     email: string;
     name: string;
     role: AppRole;
@@ -23,6 +28,7 @@ type UserProfileProps = {
 
 export function UserProfile({ affiliations, organizations, profile }: UserProfileProps) {
   const { t } = useTranslation();
+  const localizedPath = useLocalizedPath();
 
   return (
     <div className={styles.page}>
@@ -32,8 +38,12 @@ export function UserProfile({ affiliations, organizations, profile }: UserProfil
           <p className={styles.eyebrow}>{t("Your account")}</p>
           <h1 className={styles.title}>{t("Profile")}</h1>
           <p className={styles.description}>
-            {t("Your account information is read-only for now.")}
+            {t("Choose how your name and picture appear to other people on Kintrae.")}
           </p>
+          <div className={settingsStyles.profileIdentity}>
+            <ProfileAvatar name={profile.name} src={profile.avatarUrl} />
+            <ButtonLink to={localizedPath("/profile/settings")}>{t("Edit profile")}</ButtonLink>
+          </div>
         </header>
 
         <dl className={styles.details}>

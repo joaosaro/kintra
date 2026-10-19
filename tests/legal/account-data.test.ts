@@ -84,8 +84,9 @@ function makeQueryBuilder(table: string, log: QueryLog[], fixtures: Record<strin
   return Object.assign(builder, { selectedColumn });
 }
 
-function makeAdmin(fixtures: Record<string, unknown[]> = {}) {
+function makeAdmin(fixtures: Record<string, unknown[]> = {}, avatarNames: string[] = []) {
   const log: QueryLog[] = [];
+  const removedAvatarPaths: string[][] = [];
   const removedStoragePaths: string[][] = [];
   const authCalls: Array<{ action: string; token?: string; userId?: string }> = [];
 
@@ -110,6 +111,21 @@ function makeAdmin(fixtures: Record<string, unknown[]> = {}) {
       },
       storage: {
         from(bucket: string) {
+          if (bucket === "avatars") {
+            return {
+              list(prefix: string) {
+                assert.equal(prefix, "user-1");
+
+                return { data: avatarNames.map((name) => ({ name })), error: null };
+              },
+              remove(paths: string[]) {
+                removedAvatarPaths.push(paths);
+
+                return { data: [], error: null };
+              },
+            };
+          }
+
           assert.equal(bucket, "submission-photos");
 
           return {
@@ -124,6 +140,7 @@ function makeAdmin(fixtures: Record<string, unknown[]> = {}) {
     },
     authCalls,
     log,
+    removedAvatarPaths,
     removedStoragePaths,
   };
 }
@@ -155,18 +172,22 @@ test("account export returns portable account and linked-record sections", async
 });
 
 test("member account deletion removes media, clears submitted logos, revokes sessions, and deletes auth user", async () => {
-  const { admin, authCalls, removedStoragePaths } = makeAdmin({
-    initiatives: [{ logo_object_path: "user-1/init/logo.webp" }],
-    initiatives_photos: [{ object_path: "user-1/init/photo.webp" }],
-    spaces: [{ logo_object_path: null }],
-    spaces_photos: [{ object_path: "user-1/space/photo.webp" }],
-  });
+  const { admin, authCalls, removedAvatarPaths, removedStoragePaths } = makeAdmin(
+    {
+      initiatives: [{ logo_object_path: "user-1/init/logo.webp" }],
+      initiatives_photos: [{ object_path: "user-1/init/photo.webp" }],
+      spaces: [{ logo_object_path: null }],
+      spaces_photos: [{ object_path: "user-1/space/photo.webp" }],
+    },
+    ["avatar.webp"],
+  );
 
   await deleteMemberAccount("user-1", "access-token", admin as never);
 
   assert.deepEqual(removedStoragePaths, [
     ["user-1/space/photo.webp", "user-1/init/photo.webp", "user-1/init/logo.webp"],
   ]);
+  assert.deepEqual(removedAvatarPaths, [["user-1/avatar.webp"]]);
   assert.deepEqual(authCalls, [
     { action: "signOut", token: "access-token" },
     { action: "deleteUser", userId: "user-1" },

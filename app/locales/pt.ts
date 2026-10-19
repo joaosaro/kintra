@@ -879,8 +879,6 @@ const pt = {
   "Download your data or permanently delete your account.":
     "Transfere os teus dados ou elimina permanentemente a tua conta.",
   "Manage account data": "Gerir dados da conta",
-  "Your account information is read-only for now.":
-    "As informações da tua conta são apenas de leitura por agora.",
   "Your contributions": "As tuas contribuições",
   "Your draft has been saved.": "O teu rascunho foi guardado.",
   "Your draft was saved, but it could not be submitted. Review it and try again.":
@@ -1378,6 +1376,33 @@ const pt = {
   "This organization already has an owner.": "Esta organização já tem proprietário.",
   "Could not assign the owner. Please try again.":
     "Não foi possível atribuir o proprietário. Tenta novamente.",
+  "Profile picture": "Fotografia de perfil",
+  "Choose an image of 2 MB or less.": "Escolhe uma imagem com 2 MB ou menos.",
+  "Change picture": "Alterar fotografia",
+  "Upload picture": "Carregar fotografia",
+  "Remove picture": "Remover fotografia",
+  "JPEG, PNG or WebP up to 2 MB. Cropped to a square.":
+    "JPEG, PNG ou WebP até 2 MB. Recortada em quadrado.",
+  "Display name": "Nome a apresentar",
+  "Your sign-in account uses “{{name}}”.": "A conta com que inicias sessão usa “{{name}}”.",
+  "Use your sign-in account": "Usar a tua conta de início de sessão",
+  "Go back to the name and picture from the account you signed in with. Any picture you uploaded is deleted.":
+    "Volta a usar o nome e a fotografia da conta com que iniciaste sessão. Qualquer fotografia que tenhas carregado é eliminada.",
+  "Use sign-in account details": "Usar dados da conta de início de sessão",
+  "Edit profile": "Editar perfil",
+  "Edit profile - Kintrae": "Editar perfil - Kintrae",
+  "Choose how your name and picture appear to other people on Kintrae.":
+    "Escolhe como o teu nome e a tua fotografia aparecem a outras pessoas no Kintrae.",
+  "Your profile now uses your sign-in account details.":
+    "O teu perfil usa agora os dados da tua conta de início de sessão.",
+  "Your profile was saved.": "O teu perfil foi guardado.",
+  "Choose a JPEG, PNG or WebP image.": "Escolhe uma imagem JPEG, PNG ou WebP.",
+  "We could not read that image. Try a different file.":
+    "Não foi possível ler essa imagem. Experimenta outro ficheiro.",
+  "Enter a display name.": "Indica um nome a apresentar.",
+  "Use 80 characters or fewer.": "Usa 80 caracteres ou menos.",
+  "We could not save your profile. Try again.":
+    "Não foi possível guardar o teu perfil. Tenta novamente.",
 } satisfies Record<keyof typeof en, string>;
 
 export default pt;
