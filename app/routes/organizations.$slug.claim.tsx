@@ -64,7 +64,7 @@ export async function action({ params, request }: Route.ActionArgs) {
   }
 
   try {
-    await createOrganizationClaim(supabase, user.id, organization.id, {
+    await createOrganizationClaim(supabase, organization.id, {
       organizationEmail,
       relationship,
       roleTitle,

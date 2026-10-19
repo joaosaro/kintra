@@ -26,6 +26,28 @@ function runSql(sql: string) {
   );
 }
 
+// Signs in through the same cookie handling the app uses, so the cookie format matches.
+async function signIn(baseURL: string, email: string, password: string) {
+  const jar = new Map<string, string>();
+  const userClient = createServerClient(url, publishableKey, {
+    cookies: {
+      getAll: () => [...jar].map(([name, value]) => ({ name, value })),
+      setAll: (cookiesToSet) => {
+        for (const { name, value } of cookiesToSet) {
+          jar.set(name, value);
+        }
+      },
+    },
+  });
+  const { error } = await userClient.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    throw new Error(`Unable to sign in ${email}: ${error.message}`);
+  }
+
+  return [...jar].map(([name, value]) => ({ name, url: baseURL, value }));
+}
+
 export type OwnerFixture = {
   cookies: Array<{ name: string; url: string; value: string }>;
   dispose: () => Promise<void>;
@@ -68,26 +90,8 @@ export async function createOwnerFixture(baseURL: string): Promise<OwnerFixture>
     throw error;
   }
 
-  // Sign in through the same cookie handling the app uses, so the cookie format matches.
-  const jar = new Map<string, string>();
-  const userClient = createServerClient(url, publishableKey, {
-    cookies: {
-      getAll: () => [...jar].map(([name, value]) => ({ name, value })),
-      setAll: (cookiesToSet) => {
-        for (const { name, value } of cookiesToSet) {
-          jar.set(name, value);
-        }
-      },
-    },
-  });
-  const { error: signInError } = await userClient.auth.signInWithPassword({ email, password });
-
-  if (signInError) {
-    throw new Error(`Unable to sign in owner: ${signInError.message}`);
-  }
-
   return {
-    cookies: [...jar].map(([name, value]) => ({ name, url: baseURL, value })),
+    cookies: await signIn(baseURL, email, password),
     dispose: async () => {
       const { data: photos } = await admin
         .from("spaces_photos")
@@ -107,6 +111,58 @@ export async function createOwnerFixture(baseURL: string): Promise<OwnerFixture>
         await admin.storage.from("submission-photos").remove(paths);
       }
 
+      runSql(`delete from public.spaces where id = '${spaceId}'`);
+      await admin.auth.admin.deleteUser(userId);
+    },
+    slug,
+  };
+}
+
+export type ClaimantFixture = {
+  cookies: Array<{ name: string; url: string; value: string }>;
+  dispose: () => Promise<void>;
+  slug: string;
+};
+
+// A signed-in user with no roles or ownership, next to an approved organization nobody owns yet.
+export async function createClaimantFixture(baseURL: string): Promise<ClaimantFixture> {
+  if (!hasLocalSupabase) {
+    throw new Error("Claimant fixture only runs against a local Supabase stack.");
+  }
+
+  const id = randomUUID().slice(0, 8);
+  const email = `e2e-claimant-${id}@example.test`;
+  const password = `pw-${randomUUID()}`;
+  const slug = `e2e-unowned-org-${id}`;
+  const admin = createClient(url, serviceRoleKey, { auth: { persistSession: false } });
+
+  const { data: created, error: userError } = await admin.auth.admin.createUser({
+    email,
+    email_confirm: true,
+    password,
+  });
+
+  if (userError || !created.user) {
+    throw new Error(`Unable to create claimant: ${userError?.message}`);
+  }
+
+  const userId = created.user.id;
+  const spaceId = randomUUID();
+
+  try {
+    // No submitter and no owner: the claimant has no row-level link to the organization.
+    runSql(`
+      insert into public.spaces (id, name, slug, status)
+      values ('${spaceId}', 'E2E Unowned Org ${id}', '${slug}', 'approved')
+    `);
+  } catch (error) {
+    await admin.auth.admin.deleteUser(userId);
+    throw error;
+  }
+
+  return {
+    cookies: await signIn(baseURL, email, password),
+    dispose: async () => {
       runSql(`delete from public.spaces where id = '${spaceId}'`);
       await admin.auth.admin.deleteUser(userId);
     },
