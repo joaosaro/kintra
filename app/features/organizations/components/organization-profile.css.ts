@@ -342,6 +342,7 @@ globalStyle(`${childSpaceLink} small`, {
 
 export const profileActionsPanel = style({
   display: "grid",
+  gridTemplateColumns: "minmax(0, 1fr)",
   gap: 10,
   padding: 14,
   border: `1px solid ${vars.color.line}`,
@@ -751,6 +752,10 @@ export const profileRail = style({
   top: 112,
   gridColumn: 2,
   display: "grid",
+  // The rail's grids hold max-content buttons; an implicit auto column would
+  // grow to fit them and push the page sideways, so pin each column to the
+  // available width instead.
+  gridTemplateColumns: "minmax(0, 1fr)",
   gap: 14,
   minWidth: 0,
   "@media": {
@@ -765,6 +770,7 @@ export const profileRail = style({
 
 export const connectedPanel = style({
   display: "grid",
+  gridTemplateColumns: "minmax(0, 1fr)",
   gap: 12,
   margin: 0,
   padding: 14,
@@ -829,6 +835,7 @@ globalStyle(`${connectedLead} h2`, {
 
 export const connectedBody = style({
   display: "grid",
+  gridTemplateColumns: "minmax(0, 1fr)",
   gap: 10,
 });
 
@@ -1169,6 +1176,7 @@ export const textBlock = style({
   color: "#30363d",
   lineHeight: 1.7,
   whiteSpace: "pre-line",
+  overflowWrap: "anywhere",
 });
 
 export const mapAddress = style({
