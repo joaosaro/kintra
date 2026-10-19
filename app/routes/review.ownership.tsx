@@ -7,6 +7,7 @@ import { isOwnershipReviewActionError } from "~/lib/ownership/action-errors";
 import { handleOwnershipReviewIntent } from "~/lib/ownership/ownership-review-actions.server";
 import { listPendingOrganizationClaims } from "~/lib/ownership/ownership.server";
 import { listPendingOrganizationRemovalRequests } from "~/lib/ownership/removal-requests.server";
+import { getSiteUrl } from "~/lib/site-url.server";
 
 import type { Route } from "./+types/review.ownership";
 
@@ -30,7 +31,11 @@ export async function action({ params, request }: Route.ActionArgs) {
     request,
     localizePath(locale, "/review/ownership"),
   );
-  const error = await handleOwnershipReviewIntent(supabase, await request.formData());
+  const error = await handleOwnershipReviewIntent(
+    supabase,
+    await request.formData(),
+    getSiteUrl(request),
+  );
 
   if (error) {
     return data({ error }, { headers, status: 400 });

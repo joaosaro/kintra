@@ -532,7 +532,7 @@ export async function reviewOrganizationClaim(
   decision: "approved" | "rejected" | "needs_information",
   reviewNote: string | null,
 ) {
-  const { error } = await supabase.rpc("review_organization_claim", {
+  const { data, error } = await supabase.rpc("review_organization_claim", {
     claim_id: claimId,
     decision,
     reviewer_note: reviewNote,
@@ -541,6 +541,30 @@ export async function reviewOrganizationClaim(
   if (error) {
     throw error;
   }
+
+  return data as { entry_id: string; entry_type: "initiative" | "space" };
+}
+
+/** Claimant and organization name for telling the claimant about a review. */
+export async function getReviewedClaimNotificationDetails(
+  supabase: SupabaseClient,
+  claimId: string,
+  reviewed: { entry_id: string; entry_type: "initiative" | "space" },
+) {
+  const claimsTable = reviewed.entry_type === "space" ? "spaces_claims" : "initiatives_claims";
+  const [claimResult, organizationResult] = await Promise.all([
+    supabase.from(claimsTable).select("claimant_user_id").eq("id", claimId).maybeSingle(),
+    supabase.from("directory_entries").select("name").eq("id", reviewed.entry_id).maybeSingle(),
+  ]);
+
+  if (claimResult.error || organizationResult.error || !claimResult.data) {
+    return null;
+  }
+
+  return {
+    claimantId: String(claimResult.data.claimant_user_id),
+    organizationName: String(organizationResult.data?.name ?? ""),
+  };
 }
 
 export async function relinquishOrganizationOwnership(

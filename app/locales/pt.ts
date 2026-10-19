@@ -614,8 +614,8 @@ const pt = {
   "Reference point": "Ponto de referência",
   "Supporting note": "Nota de suporte",
   "Sources and supporting notes": "Fontes e notas de suporte",
-  "Your request will be reviewed after the community is approved. Ownership is not assigned automatically.":
-    "O teu pedido será analisado depois de a comunidade ser aprovada. A propriedade não é atribuída automaticamente.",
+  "When the community is approved, an ownership claim is opened for you. Kintrae reviews it before you become the owner.":
+    "Quando a comunidade for aprovada, é aberto um pedido de propriedade em teu nome. O Kintrae analisa-o antes de a propriedade te ser atribuída.",
   "Submitter relationship": "Relação do autor da contribuição",
   "This image is too large.": "Esta imagem é demasiado grande.",
   "Added {{count}} photos": "{{count}} fotos adicionadas",
@@ -1327,6 +1327,29 @@ const pt = {
     "Kintrae, o diretório de comunidades locais em Lisboa",
   "Community idea in {{place}} on Kintrae.": "Ideia comunitária em {{place}} na Kintrae.",
   Organizations: "Organizações",
+  "See your submissions": "Ver as tuas contribuições",
+  "View the community": "Ver a comunidade",
+  "Manage your organizations": "Gerir as tuas organizações",
+  "Your submission {{name}} was not approved for the Kintrae directory.":
+    "A tua contribuição {{name}} não foi aprovada para o diretório do Kintrae.",
+  "Update on your Kintrae submission: {{name}}":
+    "Atualização sobre a tua contribuição no Kintrae: {{name}}",
+  "Your submission {{name}} was approved and is now listed on Kintrae.":
+    "A tua contribuição {{name}} foi aprovada e já está listada no Kintrae.",
+  "We opened an ownership claim for you. A curator will review it soon.":
+    "Abrimos um pedido de propriedade em teu nome. Um curador vai analisá-lo em breve.",
+  "{{name}} is now on Kintrae": "{{name}} já está no Kintrae",
+  "Your ownership claim for {{name}} was approved. You can now edit its profile on Kintrae.":
+    "O teu pedido de propriedade de {{name}} foi aprovado. Já podes editar o perfil no Kintrae.",
+  "You now manage {{name}} on Kintrae": "Agora geres {{name}} no Kintrae",
+  "Kintrae needs more information before approving your ownership claim for {{name}}. Reply to this email with the details.":
+    "O Kintrae precisa de mais informação antes de aprovar o teu pedido de propriedade de {{name}}. Responde a este email com os detalhes.",
+  "More information needed for your claim: {{name}}":
+    "Precisamos de mais informação sobre o teu pedido: {{name}}",
+  "Your ownership claim for {{name}} was not approved.":
+    "O teu pedido de propriedade de {{name}} não foi aprovado.",
+  "Update on your ownership claim: {{name}}":
+    "Atualização sobre o teu pedido de propriedade: {{name}}",
 } satisfies Record<keyof typeof en, string>;
 
 export default pt;

@@ -1,4 +1,6 @@
-import { reviewOrganizationClaim } from "./ownership.server";
+import { notifyClaimReviewed } from "~/lib/notifications/review-outcome-notifications.server";
+
+import { getReviewedClaimNotificationDetails, reviewOrganizationClaim } from "./ownership.server";
 import { reviewOrganizationRemovalRequest } from "./removal-requests.server";
 
 import type { OwnershipReviewActionError } from "./types";
@@ -7,6 +9,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 export async function handleOwnershipReviewIntent(
   supabase: SupabaseClient,
   formData: FormData,
+  siteUrl: string,
 ): Promise<OwnershipReviewActionError | null> {
   const decision = String(formData.get("decision") ?? "");
   const reviewNote = String(formData.get("reviewNote") ?? "").trim() || null;
@@ -33,12 +36,13 @@ export async function handleOwnershipReviewIntent(
   }
 
   if (decision === "approved" || decision === "rejected" || decision === "needs_information") {
-    await reviewOrganizationClaim(
-      supabase,
-      String(formData.get("claimId") ?? ""),
-      decision,
-      reviewNote,
-    );
+    const claimId = String(formData.get("claimId") ?? "");
+    const reviewed = await reviewOrganizationClaim(supabase, claimId, decision, reviewNote);
+    const details = await getReviewedClaimNotificationDetails(supabase, claimId, reviewed);
+
+    if (details) {
+      await notifyClaimReviewed({ ...details, decision, reviewNote, siteUrl });
+    }
   }
 
   return null;

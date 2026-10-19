@@ -23,6 +23,7 @@ export type SubmissionFormValues = {
   category: CategoryKey | null;
   categories: string[];
   city: string;
+  claimRequested: boolean;
   contactEmail: string;
   description: string;
   entranceCriteria: string | null;

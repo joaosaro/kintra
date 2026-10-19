@@ -50,6 +50,7 @@ const submissionFields = `
   submitter_relationship,
   source_url,
   supporting_note,
+  claim_requested,
   public_position_status,
   public_position_text,
   religious_affiliation_status,
@@ -89,6 +90,7 @@ const concreteSubmissionFields = `
   submitter_relationship,
   source_url,
   supporting_note,
+  claim_requested,
   public_position_status,
   public_position_text,
   religious_affiliation_status,
@@ -151,6 +153,7 @@ function isMissingSubmissionColumn(error: unknown) {
     typeof error.message === "string" &&
     (error.message.includes("entrance_criteria") ||
       error.message.includes("owner_user_id") ||
+      error.message.includes("claim_requested") ||
       error.message.includes("religious_affiliation_status") ||
       error.message.includes("religious_affiliation_text"))
   );
@@ -175,6 +178,7 @@ function withoutNewerColumns<T extends Record<string, unknown>>(payload: T) {
   const legacyPayload = { ...payload };
 
   for (const key of [
+    "claim_requested",
     "entrance_criteria",
     "religious_affiliation_status",
     "religious_affiliation_text",
@@ -242,6 +246,7 @@ function mapSubmission(row: DatabaseRow): SubmissionRecord {
       ? (row.categories as SubmissionRecord["categories"])
       : [],
     city: String(row.city ?? "Lisbon"),
+    claimRequested: row.claim_requested === true,
     contactEmail: String(row.contact_email ?? ""),
     createdAt: String(row.created_at),
     description: String(row.description ?? ""),
@@ -320,6 +325,7 @@ function toOrganizationDatabaseValues(values: SubmissionFormValues) {
 function toDatabaseValues(values: SubmissionFormValues) {
   return {
     ...toOrganizationDatabaseValues(values),
+    claim_requested: values.claimRequested,
     source_url: values.sourceUrl,
     submitter_relationship: values.submitterRelationship,
     supporting_note: values.supportingNote,
