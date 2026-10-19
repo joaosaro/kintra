@@ -390,6 +390,7 @@ const en = {
     "JPEG, PNG or WebP up to 500 KB each. Drag photos to reorder them.",
   Longitude: "Longitude",
   "Longitude must be between -180 and 180.": "Longitude must be between -180 and 180.",
+  "Loading page": "Loading page",
   "Main navigation": "Main navigation",
   Map: "Map",
   "Map details could not be loaded.": "Map details could not be loaded.",

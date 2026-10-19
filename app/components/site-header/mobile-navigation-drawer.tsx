@@ -63,6 +63,7 @@ export function MobileNavigationDrawer({
 
         <nav className={styles.mobileNav} aria-label={t("Mobile menu")}>
           <Link
+            prefetch="intent"
             to={localizedPath("/")}
             aria-current={navState.mapCurrent ? "page" : undefined}
             onClick={onClose}
@@ -70,6 +71,7 @@ export function MobileNavigationDrawer({
             {t("Communities")}
           </Link>
           <Link
+            prefetch="intent"
             to={paths.ideasPath}
             aria-current={navState.ideasCurrent ? "page" : undefined}
             onClick={onClose}
@@ -77,6 +79,7 @@ export function MobileNavigationDrawer({
             {t("Ideas")}
           </Link>
           <Link
+            prefetch="intent"
             to={localizedPath("/saved")}
             aria-current={navState.savedCurrent ? "page" : undefined}
             onClick={onClose}

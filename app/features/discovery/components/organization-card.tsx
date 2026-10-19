@@ -145,6 +145,7 @@ export function OrganizationCard({
           {categoryLabel ? <span className={styles.tag}>{categoryLabel}</span> : null}
           <Link
             className={styles.profileLink}
+            prefetch="intent"
             to={localizedPath(`/organizations/${organization.slug}`)}
           >
             {t("View community")}

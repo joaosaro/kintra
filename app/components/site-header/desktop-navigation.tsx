@@ -36,6 +36,7 @@ export function DesktopNavigation({
     <nav className={styles.desktopNav} aria-label={t("Main navigation")}>
       <Link
         className={styles.secondary}
+        prefetch="intent"
         to={localizedPath("/")}
         aria-current={navState.mapCurrent ? "page" : undefined}
       >
@@ -43,6 +44,7 @@ export function DesktopNavigation({
       </Link>
       <Link
         className={styles.secondary}
+        prefetch="intent"
         to={paths.ideasPath}
         aria-current={navState.ideasCurrent ? "page" : undefined}
       >
@@ -50,6 +52,7 @@ export function DesktopNavigation({
       </Link>
       <Link
         className={styles.saved}
+        prefetch="intent"
         to={localizedPath("/saved")}
         aria-current={navState.savedCurrent ? "page" : undefined}
       >

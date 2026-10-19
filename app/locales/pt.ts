@@ -395,6 +395,7 @@ const pt = {
     "JPEG, PNG ou WebP até 500 KB cada. Arrasta as fotos para as reordenar.",
   Longitude: "Longitude",
   "Longitude must be between -180 and 180.": "A longitude deve estar entre -180 e 180.",
+  "Loading page": "A carregar a página",
   "Main navigation": "Navegação principal",
   Map: "Mapa",
   "Map details could not be loaded.": "Não foi possível carregar o mapa.",
