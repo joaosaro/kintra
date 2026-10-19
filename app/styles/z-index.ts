@@ -31,4 +31,7 @@ export const zIndex = {
   mapSheet: 1100,
   drawer: 1200,
   onboarding: 1400,
+
+  // Page-load progress bar along the top edge; sits over everything.
+  navigationProgress: 1500,
 } as const;

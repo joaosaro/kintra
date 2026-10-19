@@ -40,6 +40,7 @@ export function PrimaryJourneyNav({ active }: PrimaryJourneyNavProps) {
             aria-current={isActive ? "page" : undefined}
             className={`${styles.link[isActive ? "active" : "inactive"]} ${styles.tone[journey.id]}`}
             key={journey.id}
+            prefetch="intent"
             to={journey.to}
           >
             <span className={styles.icon}>

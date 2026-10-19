@@ -77,6 +77,7 @@ export function UmbrellaResultRow({ item, selection }: UmbrellaResultRowProps) {
           </button>
           <Link
             className={rowStyles.profileLink}
+            prefetch="intent"
             to={localizedPath(`/organizations/${item.umbrella.slug}`)}
           >
             {t("View umbrella")}
