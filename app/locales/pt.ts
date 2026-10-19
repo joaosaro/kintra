@@ -854,6 +854,58 @@ const pt = {
   "Support category: Listing issue": "Problema com uma ficha",
   "Support category: Account": "Conta",
   "Support category: Other": "Outro",
+  "Kintrae is a volunteer project. Here we explain how the community list is ordered and how much money comes in and goes out.":
+    "A Kintrae é um projeto voluntário. Aqui explicamos como é ordenada a lista de comunidades e quanto dinheiro entra e sai.",
+  Algorithm: "Algoritmo",
+  "How the community list is ordered": "Como é ordenada a lista de comunidades",
+  "Last reviewed on {{date}}": "Última revisão a {{date}}",
+  "Without a search, each community gets points for the criteria below, and the list goes from most to fewest points.":
+    "Sem pesquisa, cada comunidade recebe pontos pelos critérios abaixo e a lista vai de mais para menos pontos.",
+  "{{points}} points": "{{points}} pontos",
+  "Up to {{points}} points": "Até {{points}} pontos",
+  "Transparency order strict priority":
+    "Os pontos somam-se, mas um responsável verificado continua a vir primeiro: vale mais do que todos os outros juntos, por isso uma comunidade com responsável aparece sempre acima de uma sem. Abaixo disso, as atualizações recentes, as pessoas ligadas e os campos do perfil somam-se. Qualquer alteração a estes pontos será publicada aqui com uma nova data de revisão.",
+  "Transparency order note: refresh":
+    'Os pontos são recalculados sempre que alguma comunidade do diretório muda, por isso os pontos de "Atualizada recentemente" podem manter-se um pouco depois de passarem os 30 dias.',
+  "Transparency order criterion 1 title": "Responsável verificado",
+  "Transparency order criterion 1 body":
+    "Alguém da comunidade reclamou a ficha e mantém-na atualizada.",
+  "Transparency order criterion 3 title": "Atualizada recentemente",
+  "Transparency order criterion 3 body": "A ficha foi atualizada nos últimos 30 dias.",
+  "Transparency order criterion 4 title": "Pessoas ligadas",
+  "Transparency order criterion 4 body":
+    "5 pontos por cada pessoa ligada, até 50 pontos (10 pessoas). A partir daí, mais pessoas só servem para desempatar.",
+  "Transparency order criterion 5 title": "Perfil completo",
+  "Transparency order criterion 5 body":
+    'Cada campo preenchido soma pontos, e "Como aderir" é o que conta mais. As declarações políticas e religiosas, preenchidas pela curadoria, não contam.',
+  "Transparency profile field: description": "Descrição",
+  "Transparency profile field: short description": "Descrição curta",
+  "Transparency profile field: entrance criteria": "Critérios de entrada",
+  "Transparency profile field: logo": "Logótipo",
+  "Transparency profile field: photos": "Fotografias (pelo menos 2)",
+  "Transparency profile field: public location": "Localização pública",
+  "Transparency profile field: website": "Website",
+  "Transparency profile field: email": "Email",
+  "Transparency profile field: phone": "Telefone",
+  "Transparency order note: search":
+    "Quando pesquisas, a relevância vem primeiro: correspondências no nome, sigla ou local aparecem antes das encontradas apenas na descrição. Os critérios acima ordenam depois os resultados igualmente relevantes.",
+  "Transparency order note: networks":
+    "Redes com três ou mais espaços listados aparecem agrupadas num só resultado, que fica na posição do seu espaço mais bem colocado.",
+  "Transparency order note: Kintrae listings":
+    "As fichas da própria Kintrae aparecem no fim quando não há pesquisa, e depois das três primeiras comunidades numa pesquisa, a não ser que as procures pelo nome.",
+  "Transparency order note: ties":
+    "Os empates restantes vão para a comunidade com mais pessoas ligadas e, depois, para a ordem alfabética.",
+  "Nobody pays for a better position: the order depends only on the criteria above.":
+    "Ninguém paga por uma posição melhor: a ordem depende apenas dos critérios acima.",
+  Money: "Dinheiro",
+  "What Kintrae has received and spent": "O que a Kintrae recebeu e gastou",
+  "Last updated on {{date}}": "Última atualização a {{date}}",
+  Received: "Recebido",
+  Spent: "Gasto",
+  "Kintrae has not received any donations, grants, or payments.":
+    "A Kintrae não recebeu donativos, apoios nem pagamentos.",
+  "Transparency expense: domain": "Domínio kintrae.org",
+  "Transparency expense: domain detail": "Registo por 1 ano",
   "About sections": "Secções sobre",
   "Open FAQ": "Abrir FAQ",
   "Official alignment": "Alinhamento oficial",

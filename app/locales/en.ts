@@ -841,6 +841,58 @@ const en = {
   "Support category: Listing issue": "Problem with a listing",
   "Support category: Account": "Account",
   "Support category: Other": "Other",
+  "Kintrae is a volunteer project. Here we explain how the community list is ordered and how much money comes in and goes out.":
+    "Kintrae is a volunteer project. Here we explain how the community list is ordered and how much money comes in and goes out.",
+  Algorithm: "Algorithm",
+  "How the community list is ordered": "How the community list is ordered",
+  "Last reviewed on {{date}}": "Last reviewed on {{date}}",
+  "Without a search, each community gets points for the criteria below, and the list goes from most to fewest points.":
+    "Without a search, each community gets points for the criteria below, and the list goes from most to fewest points.",
+  "{{points}} points": "{{points}} points",
+  "Up to {{points}} points": "Up to {{points}} points",
+  "Transparency order strict priority":
+    "Points add up, but a verified owner still comes first: it is worth more than everything else combined, so a community with an owner always appears above one without. Below that, recent updates, connected people and profile fields add up together. Any change to these points will be published here with a new review date.",
+  "Transparency order note: refresh":
+    'Points are recalculated whenever any community in the directory changes, so the "Recently updated" points can stay a little after the 30 days have passed.',
+  "Transparency order criterion 1 title": "Verified owner",
+  "Transparency order criterion 1 body":
+    "Someone from the community has claimed the listing and keeps it up to date.",
+  "Transparency order criterion 3 title": "Recently updated",
+  "Transparency order criterion 3 body": "The listing was updated in the last 30 days.",
+  "Transparency order criterion 4 title": "Connected people",
+  "Transparency order criterion 4 body":
+    "5 points per connected person, up to 50 points (10 people). Beyond 10, more people only help to break ties.",
+  "Transparency order criterion 5 title": "Complete profile",
+  "Transparency order criterion 5 body":
+    'Each filled-in field adds points, and "How to join" counts the most. The political and religious disclosures, filled in by curators, do not count.',
+  "Transparency profile field: description": "Description",
+  "Transparency profile field: short description": "Short description",
+  "Transparency profile field: entrance criteria": "Entrance criteria",
+  "Transparency profile field: logo": "Logo",
+  "Transparency profile field: photos": "Photos (at least 2)",
+  "Transparency profile field: public location": "Public location",
+  "Transparency profile field: website": "Website",
+  "Transparency profile field: email": "Email",
+  "Transparency profile field: phone": "Phone",
+  "Transparency order note: search":
+    "When you search, relevance comes first: matches in the name, acronym, or place appear before matches found only in the description. The criteria above then order equally relevant results.",
+  "Transparency order note: networks":
+    "Networks with three or more listed spaces are grouped into one result, which takes the position of its best-placed space.",
+  "Transparency order note: Kintrae listings":
+    "Kintrae's own listings appear last without a search, and after the first three communities in a search, unless you search for them by name.",
+  "Transparency order note: ties":
+    "Remaining ties go to the community with more connected people, then alphabetical order.",
+  "Nobody pays for a better position: the order depends only on the criteria above.":
+    "Nobody pays for a better position: the order depends only on the criteria above.",
+  Money: "Money",
+  "What Kintrae has received and spent": "What Kintrae has received and spent",
+  "Last updated on {{date}}": "Last updated on {{date}}",
+  Received: "Received",
+  Spent: "Spent",
+  "Kintrae has not received any donations, grants, or payments.":
+    "Kintrae has not received any donations, grants, or payments.",
+  "Transparency expense: domain": "kintrae.org domain",
+  "Transparency expense: domain detail": "1-year registration",
   "About sections": "About sections",
   "Open FAQ": "Open FAQ",
   "Official alignment": "Official alignment",

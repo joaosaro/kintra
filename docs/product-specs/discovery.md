@@ -91,14 +91,19 @@ new, gathering interest, active, and completed.
 ### Listing Order
 
 Without a search, community results are ordered by a listing score computed in
-`public_directory_entries` (`listing_score`). Each tier outweighs all lower
-tiers combined:
+`public_directory_entries` (`listing_score`). Points add up:
 
-1. Verified owner (256).
-2. "How to join" filled in: support options or quote (128).
-3. Updated in the last 30 days (64).
-4. People connected: 4 per connection, counting up to 8 people (up to 32).
-5. Description, public location, and contact details (1 each).
+- Verified owner: 256.
+- Updated in the last 30 days: 30.
+- People connected: 5 per connection, counting up to 10 people (up to 50).
+- Profile fields (up to 165): "how to join" filled in, from support options or
+  quote (100); entrance criteria (25); and 5 each for description, short
+  description, logo, 2 or more photos, public location, website, email, phone.
+
+A verified owner still outweighs everything else combined (245); the rest add
+up together. Curator-set disclosures (public position, religious affiliation)
+do not count, because owners cannot edit them. Adding or removing photos bumps
+the directory version like other directory changes.
 
 Ties fall back to the number of people connected (uncapped), then the name. An
 umbrella group ranks by its best member.
@@ -112,6 +117,12 @@ search, relevance decides the order and the listing score only breaks ties, so
 a complete profile never outranks a better match. The score is cached with the
 versioned discovery index, so the recency points refresh on the next directory
 change. Adding, changing, or removing a connection is a directory change.
+
+The About page's Transparency tab (`/about?tab=transparency`) explains this
+order in plain language with a "last reviewed" date. When the order changes,
+update that copy and `listOrderReviewedOn` in
+`app/features/about/components/about-content.ts`. The same tab lists money
+received and spent (`moneyReceived`, `moneySpent`, `moneyUpdatedOn`).
 
 ### Connection Counts
 
