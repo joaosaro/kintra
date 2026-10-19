@@ -74,7 +74,7 @@ E2E tests use the configured Supabase instance (no local Docker setup or seeding
 
 - Tests must not mutate database records
 - Tests must not create Supabase Auth users
-- Tests must not send emails or external notifications
+- Tests must not send emails or external notifications. Every Resend email goes through `sendEmail` (`app/lib/email/send-email.server.ts`), which only logs when `EMAIL_DELIVERY=disabled`. The Playwright dev server and the `npm run e2e` scripts set it. A dev server that is already running is reused as it is, so start it with `EMAIL_DELIVERY=disabled npm run dev` (or set it in `.env.local`) before running E2E against it.
 - Tests skip if `VITE_SUPABASE_URL` or `VITE_SUPABASE_PUBLISHABLE_KEY` are missing
 
 **Why:** This keeps the E2E suite lightweight, fast, and safe to run against production-like instances without risking data corruption.

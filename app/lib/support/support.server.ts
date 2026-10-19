@@ -1,6 +1,6 @@
 import { redirect } from "react-router";
-import { Resend } from "resend";
 
+import { sendEmail } from "~/lib/email/send-email.server";
 import { localizePath, translate } from "~/lib/i18n";
 import { consumeAnonymousFormRateLimit } from "~/lib/security/anonymous-form-rate-limit.server";
 import { countLinks, maximumMessageLinks, verifyFormToken } from "~/lib/security/form-guard.server";
@@ -208,8 +208,7 @@ export async function sendSupportEmail({
   `;
 
   try {
-    const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
+    const { error } = await sendEmail(apiKey, {
       from,
       html,
       replyTo: email,

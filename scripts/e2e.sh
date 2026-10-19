@@ -4,6 +4,9 @@
 # Playwright and skip the owner step.
 set -euo pipefail
 
+# Test flows must never send real email (see app/lib/email/email-delivery.ts).
+export EMAIL_DELIVERY=disabled
+
 if [[ $# -gt 0 ]]; then
   exec npx playwright test "$@"
 fi

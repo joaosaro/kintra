@@ -1,5 +1,4 @@
-import { Resend } from "resend";
-
+import { sendEmail } from "~/lib/email/send-email.server";
 import { getServerEnv } from "~/lib/server-env.server";
 
 import type { User } from "@supabase/supabase-js";
@@ -86,8 +85,7 @@ async function sendAdminNotification(kind: NotificationKind, payload: Notificati
   }
 
   try {
-    const resend = new Resend(config.apiKey);
-    const { error } = await resend.emails.send({
+    const { error } = await sendEmail(config.apiKey, {
       from: config.from,
       html: payload.html,
       replyTo: payload.replyTo,
