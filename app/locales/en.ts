@@ -1356,8 +1356,7 @@ const en = {
   "{{name}} in {{place}} - Kintrae": "{{name}} in {{place}} - Kintrae",
   "{{category}} community in {{place}}, listed on Kintrae.":
     "{{category}} community in {{place}}, listed on Kintrae.",
-  "Kintrae, the directory of local communities in Lisbon":
-    "Kintrae, the directory of local communities in Lisbon",
+  "Kintrae, a public map of community life": "Kintrae, a public map of community life",
   "Community idea in {{place}} on Kintrae.": "Community idea in {{place}} on Kintrae.",
   Organizations: "Organizations",
   "See your submissions": "See your submissions",

@@ -150,7 +150,7 @@ export function meta({ loaderData, location, matches }: Route.MetaArgs) {
         locale,
         "Find associations, cooperatives, collectives, and community spaces near you in Lisbon, and get involved.",
       ),
-      imageAlt: translate(locale, "Kintrae, the directory of local communities in Lisbon"),
+      imageAlt: translate(locale, "Kintrae, a public map of community life"),
       jsonLd: {
         "@context": "https://schema.org",
         "@type": "WebSite",
