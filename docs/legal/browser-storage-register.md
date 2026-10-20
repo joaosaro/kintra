@@ -24,6 +24,15 @@ purpose. Lawful basis: legitimate interest (Art. 6(1)(f)), with no device
 access, so no ePrivacy consent is required. Re-run this assessment before
 enabling replay, autocapture, identification, or persistent storage.
 
+Kintrae also uses Vercel Web Analytics as a redundant page-view count, so
+audience figures survive a PostHog outage or misconfiguration. The script and
+its collection endpoint are served first-party from the Kintrae domain
+(`/_vercel/insights/*`); it sets no cookies and writes nothing to local or
+session storage. Vercel derives a short-lived visitor hash from the request
+that resets daily and is not stored on the device. Only page views are sent (no
+custom events, identifiers, or form data), and it runs in production builds
+only. Lawful basis and ePrivacy position are the same as for PostHog.
+
 | Name                                          | Provider and mechanism    | Purpose                                                           | Duration                                                  | Classification                                           |
 | --------------------------------------------- | ------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------------------- |
 | `kintrae_locale`                              | Kintrae, HTTP-only cookie | Remember the selected language                                    | 1 year                                                    | Strictly necessary for the requested language preference |
@@ -47,8 +56,9 @@ geocoding fields.
 ## Release Gate
 
 `npm run compliance:check` checks dependencies and application source for known
-analytics and cross-site tracking services; PostHog (`posthog-js`) is the one
-assessed exception, described above. It runs automatically before the
+analytics and cross-site tracking services; PostHog (`posthog-js`) and Vercel
+Web Analytics (`@vercel/analytics`) are the assessed exceptions, described
+above. It runs automatically before the
 production build. Adding optional analytics or tracking requires a documented
 purpose, lawful basis, vendor/transfer review, retention period, consent design
 where required, and an update to this register before the gate is changed.
