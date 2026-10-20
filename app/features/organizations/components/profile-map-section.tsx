@@ -4,10 +4,12 @@ import { useTranslation } from "react-i18next";
 import { Icon } from "~/components/icons";
 import { DiscoveryMap } from "~/features/discovery/components/discovery-map";
 import { useInitiativeBoundary } from "~/features/discovery/hooks/use-initiative-boundary";
+import { useLocationAreaBoundary } from "~/features/discovery/hooks/use-location-area-boundary";
 import {
   getInitiativeBoundaryRequest,
   getInitiativeAreaScopeLabel,
 } from "~/lib/organizations/initiative-areas";
+import { getLocationArea } from "~/lib/organizations/location-privacy";
 
 import * as styles from "./organization-profile.css";
 
@@ -29,9 +31,35 @@ export function ProfileMapSection({
   const initiativeBoundaryRequest = isInitiative
     ? getInitiativeBoundaryRequest(organization)
     : null;
-  const initiativeBoundary = useInitiativeBoundary({
-    queries: initiativeBoundaryRequest?.queries ?? [],
+  // A neighborhood-based initiative shows a circle around its neighborhood, as
+  // the main map does, not the whole city.
+  const neighborhoodArea =
+    isInitiative && organization.neighborhood.trim()
+      ? getLocationArea(organization.city, organization.neighborhood)
+      : null;
+  const neighborhoodCenter = neighborhoodArea
+    ? organization.location
+      ? ([organization.location.longitude, organization.location.latitude] as [number, number])
+      : ([neighborhoodArea.center[0], neighborhoodArea.center[1]] as [number, number])
+    : null;
+  const neighborhoodBoundary = useLocationAreaBoundary(
+    neighborhoodArea && neighborhoodCenter
+      ? {
+          location: { longitude: neighborhoodCenter[0], latitude: neighborhoodCenter[1] },
+          // Pinned areas draw as a circle rather than the neighborhood's shape.
+          locationArea: {
+            key: neighborhoodArea.key,
+            level: "neighborhood",
+            pinned: true,
+            radiusMeters: neighborhoodArea.radiusMeters,
+          },
+        }
+      : null,
+  );
+  const cityBoundary = useInitiativeBoundary({
+    queries: neighborhoodArea ? [] : (initiativeBoundaryRequest?.queries ?? []),
   });
+  const initiativeBoundary = neighborhoodArea ? neighborhoodBoundary : cityBoundary;
 
   return (
     <section className={styles.section} id="map">
@@ -123,8 +151,8 @@ export function ProfileMapSection({
                 selectedOrganization={null}
                 focus={{ type: "none" }}
                 onSelect={() => undefined}
-                mapCenter={initiativeBoundaryRequest.mapCenter}
-                mapZoom={initiativeBoundaryRequest.mapZoom}
+                mapCenter={neighborhoodCenter ?? initiativeBoundaryRequest.mapCenter}
+                mapZoom={neighborhoodArea ? 13 : initiativeBoundaryRequest.mapZoom}
                 autoFitBounds={false}
               />
             </div>

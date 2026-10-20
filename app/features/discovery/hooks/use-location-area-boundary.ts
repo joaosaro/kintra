@@ -48,7 +48,9 @@ function toCollection(geometry: AreaGeometry): BoundaryFeatureCollection {
  * circle around its pin when it has one, otherwise its area's shape when
  * Kintrae has one, or a circle at the area's center.
  */
-export function useLocationAreaBoundary(organization: OrganizationSummary | null) {
+export function useLocationAreaBoundary(
+  organization: Pick<OrganizationSummary, "location" | "locationArea"> | null,
+) {
   const area = organization?.locationArea ?? null;
   const location = organization?.location ?? null;
   const areaKey = area?.key ?? null;
