@@ -8,7 +8,6 @@ export type CategoryKey =
   | "environment"
   | "housing"
   | "education"
-  | "boardgames"
   | "mobility"
   | "leisure"
   | "health"
