@@ -1,3 +1,4 @@
+import { inject as injectVercelAnalytics } from "@vercel/analytics";
 import posthog from "posthog-js";
 
 import type { EmailCodeFailureReason } from "~/lib/auth/email-code";
@@ -20,12 +21,20 @@ type AnalyticsEvents = {
 };
 
 /**
- * Cookieless, production-only PostHog setup. Nothing is written to cookies or
- * local storage, visitors are never identified, and autocapture and session
- * replay are off. See docs/legal/browser-storage-register.md.
+ * Cookieless, production-only analytics. Vercel Web Analytics records page
+ * views as a redundant baseline; PostHog adds the outcome events. Nothing is
+ * written to cookies or local storage, visitors are never identified, and
+ * autocapture and session replay are off. See
+ * docs/legal/browser-storage-register.md.
  */
 export function initAnalytics() {
-  if (initialized || !import.meta.env.PROD || !projectToken || !host) {
+  if (!import.meta.env.PROD) {
+    return;
+  }
+
+  injectVercelAnalytics({ framework: "react-router" });
+
+  if (initialized || !projectToken || !host) {
     return;
   }
 

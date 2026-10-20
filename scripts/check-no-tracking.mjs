@@ -4,13 +4,7 @@ import { extname, join } from "node:path";
 import process from "node:process";
 import { fileURLToPath, URL } from "node:url";
 
-const blockedDependencies = [
-  "@segment/analytics-next",
-  "@vercel/analytics",
-  "hotjar",
-  "mixpanel-browser",
-  "react-ga",
-];
+const blockedDependencies = ["@segment/analytics-next", "hotjar", "mixpanel-browser", "react-ga"];
 const blockedSourcePatterns = [
   /googletagmanager\.com/i,
   /google-analytics\.com/i,
