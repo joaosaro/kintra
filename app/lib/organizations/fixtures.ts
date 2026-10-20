@@ -9,7 +9,6 @@ export const categories: Category[] = [
   { key: "environment", label: "Environment", tone: "#a9cfdd", text: "#246d80" },
   { key: "housing", label: "Housing", tone: "#f4cd67", text: "#805900" },
   { key: "education", label: "Education", tone: "#c9abe9", text: "#664299" },
-  { key: "boardgames", label: "Board games", tone: "#f0bf74", text: "#81510c" },
   { key: "mobility", label: "Mobility", tone: "#bfd9b7", text: "#3d7042" },
   { key: "leisure", label: "Leisure", tone: "#f4b6d2", text: "#9b315f" },
   { key: "health", label: "Health", tone: "#ea82a5", text: "#9d294f" },

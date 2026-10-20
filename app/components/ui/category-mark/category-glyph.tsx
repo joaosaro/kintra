@@ -48,14 +48,6 @@ export function CategoryGlyph({ category }: { category: CategoryKey }) {
         <path d="M4 23v-2a5 5 0 0 1 10 0v2M14 23v-2a5 5 0 0 1 10 0v2" />
       </>
     ),
-    boardgames: (
-      <>
-        <rect x="5" y="5" width="18" height="18" rx="3" />
-        <path d="M11 5v18M17 5v18M5 11h18M5 17h18" />
-        <circle cx="8" cy="8" r="1" fill="currentColor" stroke="none" />
-        <circle cx="20" cy="20" r="1" fill="currentColor" stroke="none" />
-      </>
-    ),
     mobility: (
       <>
         <circle cx="8" cy="19" r="4" />

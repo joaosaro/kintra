@@ -100,7 +100,7 @@ declare
     select id from public.umbrella_organizations where slug like 'seed-umbrella-%' order by slug
   );
   categories text[] := array[
-    'food', 'culture', 'environment', 'housing', 'education', 'boardgames',
+    'food', 'culture', 'environment', 'housing', 'education',
     'mobility', 'leisure', 'health', 'sports', 'other'
   ];
   target_table text;
