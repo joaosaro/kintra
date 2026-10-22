@@ -97,7 +97,7 @@ export function OrganizationEditForm({
                     )
               }
             >
-              {submission.ownerUserId ? t("Owned") : t("Kintrae managed")}
+              {submission.ownerUserId ? t("Managed by the organization") : t("Kintrae managed")}
             </span>
           </div>
           <h1>{submission.name || t("Untitled submission")}</h1>

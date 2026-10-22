@@ -61,10 +61,10 @@ export function PeopleConnectedPanel({
       <p className={styles.connectedOwnershipText}>
         {isAuthenticated
           ? t(
-              "No verified owner yet. If you represent this organization, claim the profile or invite the right owner to claim it.",
+              "No verified representative yet. If you represent this organization, claim the profile or invite the right person to claim it.",
             )
           : t(
-              "No verified owner yet. Sign in to claim this profile or invite the right owner to claim it.",
+              "No verified representative yet. Sign in to claim this profile or invite the right person to claim it.",
             )}
       </p>
       <ButtonLink to={isAuthenticated ? claimPath : claimLoginPath} size="sm">
@@ -157,7 +157,7 @@ export function PeopleConnectedPanel({
                         ? t(member)
                         : ""}
                     {authenticatedMember?.connectionRole === "owner" ? (
-                      <small className={styles.connectedOwnerLabel}>{t("Owner")}</small>
+                      <small className={styles.connectedOwnerLabel}>{t("Representative")}</small>
                     ) : null}
                   </span>
                 </span>

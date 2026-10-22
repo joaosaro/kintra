@@ -121,7 +121,7 @@ export async function notifySubmissionReviewed({
     paragraphs: [
       "Your submission {{name}} was approved and is now listed on Kintrae.",
       ...(claimRequested
-        ? (["We opened an ownership claim for you. A curator will review it soon."] as const)
+        ? (["We opened a profile claim for you. A curator will review it soon."] as const)
         : []),
     ],
     subject: "{{name}} is now on Kintrae",
@@ -147,7 +147,7 @@ export async function notifyClaimReviewed({
       action,
       note: reviewNote,
       paragraphs: [
-        "Your ownership claim for {{name}} was approved. You can now edit its profile on Kintrae.",
+        "Your claim for {{name}} was approved. You can now edit its profile on Kintrae.",
       ],
       subject: "You now manage {{name}} on Kintrae",
     },
@@ -155,15 +155,15 @@ export async function notifyClaimReviewed({
       action,
       note: reviewNote,
       paragraphs: [
-        "Kintrae needs more information before approving your ownership claim for {{name}}. Reply to this email with the details.",
+        "Kintrae needs more information before approving your claim for {{name}}. Reply to this email with the details.",
       ],
       subject: "More information needed for your claim: {{name}}",
     },
     rejected: {
       action,
       note: reviewNote,
-      paragraphs: ["Your ownership claim for {{name}} was not approved."],
-      subject: "Update on your ownership claim: {{name}}",
+      paragraphs: ["Your claim for {{name}} was not approved."],
+      subject: "Update on your claim: {{name}}",
     },
   };
 
@@ -188,7 +188,7 @@ export async function notifyOwnershipAssigned({
   await sendOutcomeEmail("organization_owner_assignment", newOwnerId, organizationName, siteUrl, {
     action: { label: "Manage your organizations", path: "/profile/organizations" },
     paragraphs: [
-      "A Kintrae curator made you the owner of {{name}}. You can now edit its profile on Kintrae.",
+      "A Kintrae curator made you the representative of {{name}}. You can now edit its profile on Kintrae.",
     ],
     subject: "You now manage {{name}} on Kintrae",
   });

@@ -433,8 +433,8 @@ const pt = {
   "Organization - Kintrae": "Organização - Kintrae",
   Organization: "Organização",
   "Organization connections": "Ligações a organizações",
-  "Organization owners and staff can see private and public connections.":
-    "Proprietários e equipa da organização podem ver ligações privadas e públicas.",
+  "Organization representatives and staff can see private and public connections.":
+    "Representantes e equipa da organização podem ver ligações privadas e públicas.",
   "Organization results": "Resultados da pesquisa",
   Optional: "Opcional",
   Other: "Outro",
@@ -619,8 +619,8 @@ const pt = {
   "Reference point": "Ponto de referência",
   "Supporting note": "Nota de suporte",
   "Sources and supporting notes": "Fontes e notas de suporte",
-  "When the community is approved, an ownership claim is opened for you. Kintrae reviews it before you become the owner.":
-    "Quando a comunidade for aprovada, é aberto um pedido de propriedade em teu nome. O Kintrae analisa-o antes de a propriedade te ser atribuída.",
+  "When the community is approved, a profile claim is opened for you. Kintrae reviews it before you can manage the profile.":
+    "Quando a comunidade for aprovada, é aberto um pedido de gestão em teu nome. O Kintrae analisa-o antes de poderes gerir o perfil.",
   "Submitter relationship": "Relação do autor da contribuição",
   "This image is too large.": "Esta imagem é demasiado grande.",
   "Added {{count}} photos": "{{count}} fotos adicionadas",
@@ -909,8 +909,8 @@ const pt = {
   "Open FAQ": "Abrir FAQ",
   "Official alignment": "Alinhamento oficial",
   "Official religious affiliation": "Afiliação religiosa oficial",
-  "Open a local profile for address, contact, joining details, and ownership.":
-    "Abre um perfil local para morada, contacto, detalhes de participação e propriedade.",
+  "Open a local profile for address, contact, joining details, and who manages it.":
+    "Abre um perfil local para morada, contacto, detalhes de participação e gestão.",
   "Questions and criteria": "Perguntas e critérios",
   "Read the FAQ for how Kintrae distinguishes communities with and without a fixed space and what kinds of communities fit the platform.":
     "Lê a FAQ para perceber como a Kintrae distingue comunidades com e sem espaço fixo e que tipos de comunidades cabem na plataforma.",
@@ -955,7 +955,7 @@ const pt = {
   "{{distance}} from you": "{{distance}} de ti",
   "{{name}} logo": "Logótipo de {{name}}",
   "Active member or volunteer": "Membro ativo ou voluntário",
-  "Approve ownership": "Aprovar propriedade",
+  "Approve claim": "Aprovar pedido",
   "Choose a relationship": "Escolhe uma relação",
   "Claim {{name}}": "Reivindicar {{name}}",
   "Communications or account administrator": "Responsável de comunicação ou da conta",
@@ -966,33 +966,32 @@ const pt = {
   "Manage organization": "Gerir organização",
   "Organization actions": "Ações da organização",
   Actions: "Ações",
-  "Challenge ownership": "Contestar propriedade",
-  "Challenge ownership of {{name}}": "Contestar propriedade de {{name}}",
-  "Take ownership": "Reivindicar propriedade",
+  "Challenge management": "Contestar gestão",
+  "Challenge who manages {{name}}": "Contestar a gestão de {{name}}",
   "Edit organization": "Editar organização",
-  "If this ownership looks wrong, use Actions to ask Kintrae to review it.":
-    "Se esta propriedade parecer incorreta, usa Ações para pedir revisão à Kintrae.",
+  "If the wrong person manages this profile, use Actions to ask Kintrae to review it.":
+    "Se a pessoa errada estiver a gerir este perfil, usa Ações para pedir revisão à Kintrae.",
   "Managed by Kintrae. Claim this organization.":
     "Gerida pela Kintrae. Reivindica esta organização.",
   "Managed by Kintrae. Sign in to claim this organization.":
     "Gerida pela Kintrae. Inicia sessão para reivindicar esta organização.",
-  "Manage organization profiles you own and follow the status of ownership claims.":
-    "Gere os perfis das organizações que representas e acompanha os pedidos de propriedade.",
+  "Manage the organization profiles you represent and follow the status of your claims.":
+    "Gere os perfis das organizações que representas e acompanha os teus pedidos de gestão.",
   "Claim this profile": "Reivindicar este perfil",
   "My organizations": "As minhas organizações",
   "My organizations - Kintrae": "As minhas organizações - Kintrae",
-  "No verified owner yet. If you represent this organization, claim the profile or invite the right owner to claim it.":
-    "Ainda não há um proprietário verificado. Se representas esta organização, reivindica o perfil ou convida a pessoa certa a reivindicá-lo.",
-  "No verified owner yet. Sign in to claim this profile or invite the right owner to claim it.":
-    "Ainda não há um proprietário verificado. Inicia sessão para reivindicar este perfil ou convida a pessoa certa a reivindicá-lo.",
-  "No ownership claims need review.": "Não há pedidos de propriedade por rever.",
+  "No verified representative yet. If you represent this organization, claim the profile or invite the right person to claim it.":
+    "Ainda não há representante verificado. Se representas esta organização, reivindica o perfil ou convida a pessoa certa a reivindicá-lo.",
+  "No verified representative yet. Sign in to claim this profile or invite the right person to claim it.":
+    "Ainda não há representante verificado. Inicia sessão para reivindicar este perfil ou convida a pessoa certa a reivindicá-lo.",
+  "No profile claims need review.": "Não há pedidos de gestão por rever.",
   "Organization email": "Email da organização",
-  "Organization ownership": "Propriedade da organização",
+  "Profile claim": "Pedido de gestão",
   "Organizations - Kintrae": "Organizações - Kintrae",
   "Organizations you manage": "Organizações que geres",
-  Owner: "Proprietário",
-  Owned: "Com proprietário",
-  "Ownership claims": "Pedidos de propriedade",
+  Representative: "Representante",
+  "Managed by the organization": "Gerido pela organização",
+  "Profile claims": "Pedidos de gestão",
   "Other representative": "Outro representante",
   "Prefer an email address that will remain with the organization.":
     "Dá preferência a um email que permaneça com a organização.",
@@ -1009,12 +1008,12 @@ const pt = {
   "Stop managing": "Deixar de gerir",
   "Submit claim": "Submeter pedido",
   "Submit challenge": "Submeter contestação",
-  "Sign in if this ownership looks wrong and you need Kintrae to review it.":
-    "Inicia sessão se esta propriedade parecer incorreta e precisares que a Kintrae a reveja.",
-  "Tell Kintrae why the current ownership should be reviewed. A curator will check your request before any access changes.":
-    "Explica à Kintrae porque a propriedade atual deve ser revista. Um curador irá verificar o pedido antes de qualquer alteração de acesso.",
-  "Tell Kintrae how you represent this organization. A curator will review your request before ownership is granted.":
-    "Explica como representas esta organização. Um curador irá rever o pedido antes de atribuir a propriedade.",
+  "Sign in if the wrong person manages this profile and you need Kintrae to review it.":
+    "Inicia sessão se a pessoa errada estiver a gerir este perfil e precisares que a Kintrae o reveja.",
+  "Tell Kintrae why the current representative should be reviewed. A curator will check your request before any access changes.":
+    "Explica à Kintrae porque a gestão atual deve ser revista. Um curador irá verificar o pedido antes de qualquer alteração de acesso.",
+  "Tell Kintrae how you represent this organization. A curator will review your request before you can manage the profile.":
+    "Explica como representas esta organização. Um curador irá rever o pedido antes de poderes gerir o perfil.",
   "This claim could not be submitted. You may already have an open claim.":
     "Não foi possível submeter o pedido. Poderás já ter um pedido em aberto.",
   "This claim could not be submitted. Please try again.":
@@ -1029,18 +1028,18 @@ const pt = {
     "Este perfil é mantido pela comunidade Kintrae. Inicia sessão para reivindicá-lo como representante da organização.",
   "This profile is managed by a verified organization representative.":
     "Este perfil é gerido por um representante verificado da organização.",
-  "This umbrella profile is curated by Kintrae. Local spaces keep their own ownership.":
-    "Este perfil agregador é curado pela Kintrae. Os espaços locais mantêm a sua própria propriedade.",
+  "This umbrella profile is curated by Kintrae. Local spaces are managed separately.":
+    "Este perfil agregador é curado pela Kintrae. Os espaços locais são geridos à parte.",
   "Umbrella profile managed by Kintrae": "Perfil agregador gerido pela Kintrae",
-  "Ownership claims are temporarily unavailable.":
-    "Os pedidos de propriedade estão temporariamente indisponíveis.",
+  "Profile claims are temporarily unavailable.":
+    "Os pedidos de gestão estão temporariamente indisponíveis.",
   "Verification note": "Nota de verificação",
-  "Verified owner": "Proprietário verificado",
+  "Verified representative": "Representante verificado",
   "Verify that claimants represent an organization before granting management access.":
     "Confirma que os requerentes representam a organização antes de conceder acesso.",
   "Known local spaces under this umbrella.": "Espaços locais conhecidos sob esta organização-mãe.",
   "You do not manage an organization yet.": "Ainda não geres nenhuma organização.",
-  "You have not submitted any ownership claims.": "Ainda não submeteste pedidos de propriedade.",
+  "You have not submitted any profile claims.": "Ainda não submeteste pedidos de gestão.",
   "Your relationship to the organization": "A tua relação com a organização",
   "Add a title.": "Adiciona um título.",
   "Add a short summary with at least 20 characters.":
@@ -1333,7 +1332,7 @@ const pt = {
     "Confirma que compreendes que a eliminação é permanente.",
   "We could not complete the removal review. Reload and try again.":
     "Não foi possível concluir a revisão da remoção. Recarrega a página e tenta novamente.",
-  "Owners asked for these organizations to be deleted. Check the reason before approving; deletion cannot be undone.":
+  "Representatives asked for these organizations to be deleted. Check the reason before approving; deletion cannot be undone.":
     "As pessoas responsáveis pediram a eliminação destas organizações. Verifica o motivo antes de aprovar; a eliminação não pode ser desfeita.",
   "or use your email": "ou usa o teu email",
   "Continue with email": "Continuar com email",
@@ -1389,47 +1388,46 @@ const pt = {
     "Atualização sobre a tua contribuição no Kintrae: {{name}}",
   "Your submission {{name}} was approved and is now listed on Kintrae.":
     "A tua contribuição {{name}} foi aprovada e já está listada no Kintrae.",
-  "We opened an ownership claim for you. A curator will review it soon.":
-    "Abrimos um pedido de propriedade em teu nome. Um curador vai analisá-lo em breve.",
+  "We opened a profile claim for you. A curator will review it soon.":
+    "Abrimos um pedido de gestão em teu nome. Um curador vai analisá-lo em breve.",
   "{{name}} is now on Kintrae": "{{name}} já está no Kintrae",
-  "Your ownership claim for {{name}} was approved. You can now edit its profile on Kintrae.":
-    "O teu pedido de propriedade de {{name}} foi aprovado. Já podes editar o perfil no Kintrae.",
+  "Your claim for {{name}} was approved. You can now edit its profile on Kintrae.":
+    "O teu pedido de gestão de {{name}} foi aprovado. Já podes editar o perfil no Kintrae.",
   "You now manage {{name}} on Kintrae": "Agora geres {{name}} no Kintrae",
-  "Kintrae needs more information before approving your ownership claim for {{name}}. Reply to this email with the details.":
-    "O Kintrae precisa de mais informação antes de aprovar o teu pedido de propriedade de {{name}}. Responde a este email com os detalhes.",
+  "Kintrae needs more information before approving your claim for {{name}}. Reply to this email with the details.":
+    "O Kintrae precisa de mais informação antes de aprovar o teu pedido de gestão de {{name}}. Responde a este email com os detalhes.",
   "More information needed for your claim: {{name}}":
     "Precisamos de mais informação sobre o teu pedido: {{name}}",
-  "Your ownership claim for {{name}} was not approved.":
-    "O teu pedido de propriedade de {{name}} não foi aprovado.",
-  "Update on your ownership claim: {{name}}":
-    "Atualização sobre o teu pedido de propriedade: {{name}}",
+  "Your claim for {{name}} was not approved.":
+    "O teu pedido de gestão de {{name}} não foi aprovado.",
+  "Update on your claim: {{name}}": "Atualização sobre o teu pedido de gestão: {{name}}",
   "The person must already have a Kintrae account.": "A pessoa já tem de ter uma conta no Kintrae.",
-  "Owner's account email": "Email da conta do proprietário",
-  "Assign owner": "Atribuir proprietário",
+  "Representative's account email": "Email da conta do representante",
+  "Assign representative": "Atribuir representante",
   "No Kintrae account uses that email. The person must sign in once first.":
     "Nenhuma conta do Kintrae usa esse email. A pessoa tem de entrar uma vez primeiro.",
-  "Enter the email of the account to make owner.":
-    "Indica o email da conta que passa a ser proprietária.",
+  "Enter the email of the account that will manage the profile.":
+    "Indica o email da conta que vai gerir o perfil.",
   "Add a reason for this change.": "Indica o motivo desta alteração.",
-  "A Kintrae curator made you the owner of {{name}}. You can now edit its profile on Kintrae.":
-    "Um curador do Kintrae tornou-te proprietário de {{name}}. Já podes editar o perfil no Kintrae.",
-  "Communities without an owner": "Comunidades sem proprietário",
-  "Make an existing Kintrae user the owner of a community. They can edit its profile right away.":
-    "Torna um utilizador do Kintrae proprietário de uma comunidade. Pode editar o perfil de imediato.",
-  "Search communities without an owner": "Pesquisar comunidades sem proprietário",
+  "A Kintrae curator made you the representative of {{name}}. You can now edit its profile on Kintrae.":
+    "Um curador do Kintrae tornou-te representante de {{name}}. Já podes editar o perfil no Kintrae.",
+  "Unclaimed communities": "Comunidades por reivindicar",
+  "Make an existing Kintrae user the representative of a community. They can edit its profile right away.":
+    "Torna um utilizador do Kintrae representante de uma comunidade. Pode editar o perfil de imediato.",
+  "Search unclaimed communities": "Pesquisar comunidades por reivindicar",
   "Search by name": "Pesquisar por nome",
-  "{{name}} now has an owner.": "{{name}} já tem proprietário.",
+  "{{name}} now has a representative.": "{{name}} já tem representante.",
   "Showing {{shown}} of {{total}}. Search to narrow the list.":
     "A mostrar {{shown}} de {{total}}. Pesquisa para reduzir a lista.",
-  "Communities without an owner: {{total}}": "Comunidades sem proprietário: {{total}}",
-  "No community without an owner matches that name.":
-    "Nenhuma comunidade sem proprietário corresponde a esse nome.",
-  "Every community has an owner.": "Todas as comunidades têm proprietário.",
-  "Kept in the ownership history. Not sent to the new owner.":
-    "Fica no histórico de propriedade. Não é enviado ao novo proprietário.",
-  "This organization already has an owner.": "Esta organização já tem proprietário.",
-  "Could not assign the owner. Please try again.":
-    "Não foi possível atribuir o proprietário. Tenta novamente.",
+  "Unclaimed communities: {{total}}": "Comunidades por reivindicar: {{total}}",
+  "No unclaimed community matches that name.":
+    "Nenhuma comunidade por reivindicar corresponde a esse nome.",
+  "Every community has a representative.": "Todas as comunidades têm representante.",
+  "Kept in the profile history. Not sent to the new representative.":
+    "Fica no histórico de gestão. Não é enviado a quem passa a gerir o perfil.",
+  "This organization already has a representative.": "Esta organização já tem representante.",
+  "Could not assign the representative. Please try again.":
+    "Não foi possível atribuir a gestão. Tenta novamente.",
   "Profile picture": "Fotografia de perfil",
   "Choose an image of 2 MB or less.": "Escolhe uma imagem com 2 MB ou menos.",
   "Change picture": "Alterar fotografia",

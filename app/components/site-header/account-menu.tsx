@@ -110,7 +110,7 @@ export function AccountMenu({ counts, navState, onNavigate, user }: AccountMenuP
           aria-current={navState.ownershipReviewCurrent ? "page" : undefined}
           onClick={onNavigate}
         >
-          {t("Ownership claims")}
+          {t("Profile claims")}
           {counts.pendingOwnershipClaimCount > 0 && (
             <span className={styles.reviewPill}>{counts.pendingOwnershipClaimCount}</span>
           )}

@@ -41,12 +41,12 @@ export function OrganizationActionsMenu({
       <div className={styles.actionsMenuPanel}>
         {canClaim ? (
           <Link to={localizedPath(`/organizations/${organization.slug}/claim`)}>
-            {t("Take ownership")}
+            {t("Claim this profile")}
           </Link>
         ) : null}
         {canChallengeOwnership ? (
           <Link to={localizedPath(`/organizations/${organization.slug}/claim`)}>
-            {t("Challenge ownership")}
+            {t("Challenge management")}
           </Link>
         ) : null}
         {canEditProfile ? (

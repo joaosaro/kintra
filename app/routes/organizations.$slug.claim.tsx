@@ -88,7 +88,7 @@ export async function action({ params, request }: Route.ActionArgs) {
       } else if (error.reason === "not_claimable") {
         message = "This organization cannot be claimed right now.";
       } else if (error.reason === "unavailable") {
-        message = "Ownership claims are temporarily unavailable.";
+        message = "Profile claims are temporarily unavailable.";
       }
     } else {
       console.error("Unexpected organization claim submission error.", error);

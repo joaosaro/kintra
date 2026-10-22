@@ -57,7 +57,9 @@ export function MyOrganizationsPage({
           <p className={styles.eyebrow}>{t("Your account")}</p>
           <h1 className={styles.title}>{t("My organizations")}</h1>
           <p className={styles.intro}>
-            {t("Manage organization profiles you own and follow the status of ownership claims.")}
+            {t(
+              "Manage the organization profiles you represent and follow the status of your claims.",
+            )}
           </p>
         </header>
 
@@ -74,7 +76,9 @@ export function MyOrganizationsPage({
                   <div className={styles.cardHeader}>
                     <h3 className={styles.cardTitle}>{organization.name}</h3>
                     <span className={styles.status}>
-                      {pendingRemovalIds.has(organization.id) ? t("Removal requested") : t("Owner")}
+                      {pendingRemovalIds.has(organization.id)
+                        ? t("Removal requested")
+                        : t("Representative")}
                     </span>
                   </div>
                   <ProfileCompletionBadge completion={organization.completion} />
@@ -130,9 +134,9 @@ export function MyOrganizationsPage({
         ) : null}
 
         <section className={styles.section}>
-          <h2>{t("Ownership claims")}</h2>
+          <h2>{t("Profile claims")}</h2>
           {claims.length === 0 ? (
-            <p className={styles.muted}>{t("You have not submitted any ownership claims.")}</p>
+            <p className={styles.muted}>{t("You have not submitted any profile claims.")}</p>
           ) : (
             <div className={styles.list}>
               {claims.map((claim) => (

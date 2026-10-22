@@ -76,8 +76,12 @@ export function ProfileActionsPanel({
       {canChallengeOwnership ? (
         <p className={styles.ownershipChallengeNote}>
           {isAuthenticated
-            ? t("If this ownership looks wrong, use Actions to ask Kintrae to review it.")
-            : t("Sign in if this ownership looks wrong and you need Kintrae to review it.")}
+            ? t(
+                "If the wrong person manages this profile, use Actions to ask Kintrae to review it.",
+              )
+            : t(
+                "Sign in if the wrong person manages this profile and you need Kintrae to review it.",
+              )}
         </p>
       ) : null}
     </section>

@@ -50,7 +50,7 @@ export function SubmissionContactSection({ errors, values }: SubmissionFormSecti
               <strong>{t("I represent this community and want to claim its profile")}</strong>
               <small>
                 {t(
-                  "When the community is approved, an ownership claim is opened for you. Kintrae reviews it before you become the owner.",
+                  "When the community is approved, a profile claim is opened for you. Kintrae reviews it before you can manage the profile.",
                 )}
               </small>
             </span>

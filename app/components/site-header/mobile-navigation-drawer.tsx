@@ -192,7 +192,7 @@ export function MobileNavigationDrawer({
                   aria-current={navState.ownershipReviewCurrent ? "page" : undefined}
                   onClick={onClose}
                 >
-                  {t("Ownership claims")}
+                  {t("Profile claims")}
                   {counts.pendingOwnershipClaimCount > 0 && (
                     <span className={styles.reviewPill}>{counts.pendingOwnershipClaimCount}</span>
                   )}

@@ -58,7 +58,7 @@ export function OwnershipReviewPage({
       <main className={styles.main}>
         <header className={styles.header}>
           <p className={styles.eyebrow}>{t("Curator")}</p>
-          <h1 className={styles.title}>{t("Ownership claims")}</h1>
+          <h1 className={styles.title}>{t("Profile claims")}</h1>
           <p className={styles.intro}>
             {t(
               "Verify that claimants represent an organization before granting management access.",
@@ -67,7 +67,7 @@ export function OwnershipReviewPage({
         </header>
         {actionError ? <Alert tone="error">{actionErrorMessages[actionError]}</Alert> : null}
         {claims.length === 0 ? (
-          <p className={styles.muted}>{t("No ownership claims need review.")}</p>
+          <p className={styles.muted}>{t("No profile claims need review.")}</p>
         ) : (
           <div className={styles.list}>
             {claims.map((claim) => (
@@ -106,7 +106,7 @@ export function OwnershipReviewPage({
                   </label>
                   <div className={styles.actions}>
                     <Button name="decision" type="submit" value="approved" variant="primary">
-                      {t("Approve ownership")}
+                      {t("Approve claim")}
                     </Button>
                     <Button name="decision" type="submit" value="needs_information">
                       {t("Request more information")}
@@ -128,7 +128,7 @@ export function OwnershipReviewPage({
             <h2>{t("Removal requests")}</h2>
             <p className={styles.muted}>
               {t(
-                "Owners asked for these organizations to be deleted. Check the reason before approving; deletion cannot be undone.",
+                "Representatives asked for these organizations to be deleted. Check the reason before approving; deletion cannot be undone.",
               )}
             </p>
             <div className={styles.list}>
