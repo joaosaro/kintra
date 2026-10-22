@@ -62,7 +62,7 @@ test(
     await submitClaim(
       page,
       claimant.slug,
-      /^Challenge ownership of E2E Owned Org/,
+      /^Challenge who manages E2E Owned Org/,
       "Submit challenge",
     );
     await expect(page.getByRole("heading", { level: 3, name: /^E2E Owned Org / })).toBeVisible();

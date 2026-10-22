@@ -23,20 +23,22 @@ test(
     await context.addCookies(curator.cookies);
 
     await page.goto(`/en/review/ownership?q=${encodeURIComponent(curator.organizationName)}`);
-    const section = page.getByRole("region", { name: "Communities without an owner" });
+    const section = page.getByRole("region", { name: "Unclaimed communities" });
     const row = section.getByRole("article").filter({ hasText: curator.organizationName });
     await expect(row).toBeVisible();
 
-    await row.locator("summary", { hasText: "Assign owner" }).click();
-    await row.getByLabel(/Owner's account email/).fill("nobody@example.test");
+    await row.locator("summary", { hasText: "Assign representative" }).click();
+    await row.getByLabel(/Representative's account email/).fill("nobody@example.test");
     await row.getByLabel(/Reason/).fill("Confirmed by phone with the coordinator.");
-    await row.getByRole("button", { name: "Assign owner" }).click();
+    await row.getByRole("button", { name: "Assign representative" }).click();
     await expect(row.getByText(/No Kintrae account uses that email/)).toBeVisible();
 
-    await row.getByLabel(/Owner's account email/).fill(curator.newOwnerEmail);
-    await row.getByRole("button", { name: "Assign owner" }).click();
+    await row.getByLabel(/Representative's account email/).fill(curator.newOwnerEmail);
+    await row.getByRole("button", { name: "Assign representative" }).click();
 
-    await expect(section.getByText(`${curator.organizationName} now has an owner.`)).toBeVisible();
+    await expect(
+      section.getByText(`${curator.organizationName} now has a representative.`),
+    ).toBeVisible();
     await expect(row).toHaveCount(0);
   },
 );
