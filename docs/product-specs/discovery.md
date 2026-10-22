@@ -6,21 +6,23 @@ Discovery is the public front door of Kintrae. It helps users explore community
 organizations through a synchronized map and results list.
 
 The product promise is not just lookup. Discovery should help a person narrow
-the Lisbon metropolitan community landscape until they find organizations
+the community landscape of a supported region until they find organizations
 relevant to a place, interest, or participation need.
 
 ## Location Scope
 
-Discovery is organized around the Área Metropolitana de Lisboa / Lisbon
-Metropolitan Area. Public location filtering uses three levels:
+Discovery is organized around two supported regions: the Área Metropolitana de
+Lisboa / Lisbon Metropolitan Area and Coimbra. Public location filtering uses
+three levels:
 
 1. Region
 2. City or municipality
 3. Neighborhood
 
-The region layer lets visitors browse across the whole Lisbon metropolitan
-area. The city or municipality layer narrows discovery to places such as
-Lisboa, Almada, Oeiras, Sintra, Setúbal, or Vila Franca de Xira. The
+The region layer lets visitors browse across a whole region, such as the Lisbon
+metropolitan area or Coimbra. The city or municipality layer narrows discovery
+to places such as Lisboa, Almada, Oeiras, Sintra, Setúbal, Vila Franca de Xira,
+or Coimbra. The
 neighborhood layer remains the local third-level field already used by the
 product; outside Lisboa, some neighborhood values may represent grouped
 localities broad enough to support useful discovery density.
@@ -28,7 +30,7 @@ localities broad enough to support useful discovery density.
 ## Public Visitor Journey
 
 Discovery begins when a public visitor opens the localized home experience. The
-page presents Lisbon metropolitan organizations through a synchronized map and
+page presents organizations from the supported regions through a synchronized map and
 result list. The visitor may browse spatially first, search by text, or narrow
 the visible organizations by category, legal form, entity type, region, city,
 or neighborhood.
@@ -249,6 +251,6 @@ approved records.
 - Mobile and desktop should both support real browsing.
 - Locale is part of the product experience and should remain consistent during
   discovery.
-- Kintrae is Lisbon metropolitan area-first. Other Portuguese cities should not
-  be treated as mature operating regions until they have real content and
-  operating support.
+- Kintrae is Lisbon metropolitan area-first, with Coimbra as the second
+  supported region. Other Portuguese cities should not be treated as operating
+  regions until they have real content and operating support.

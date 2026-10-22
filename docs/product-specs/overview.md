@@ -3,10 +3,10 @@
 ## Status
 
 - Stage: MVP / implemented product snapshot
-- Initial market: Lisbon Metropolitan Area, Portugal
+- Markets: Lisbon Metropolitan Area (primary) and Coimbra, Portugal
 - Product surface: Responsive bilingual web application
 - Supported UI languages: Portuguese and English
-- Last updated: August 23, 2026
+- Last updated: October 22, 2026
 
 ## Product Summary
 
@@ -40,7 +40,8 @@ contributions, and location-privacy controls.
 
 Kintrae should help people:
 
-- Discover relevant Lisbon metropolitan community organizations by place,
+- Discover relevant community organizations in the Lisbon metropolitan area
+  and Coimbra by place,
   category, and context.
 - Understand whether an organization is relevant, trustworthy, and open to
   participation.
@@ -259,8 +260,9 @@ management begins only after ownership review.
 - Saved organizations are private utility, not public popularity signals.
 - Member affiliations can be visible to signed-in members on organization pages
   by default, but must not become public organization member lists in the MVP.
-- Kintrae remains Lisbon metropolitan area-first until additional regions have
-  real content and operating support.
+- Kintrae remains Lisbon metropolitan area-first. Coimbra is the second
+  supported region; further regions need real content and operating support
+  before they are added.
 
 ## Current Constraints and Gaps
 

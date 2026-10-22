@@ -46,14 +46,16 @@ say "communities".
 
 ## Location Taxonomy
 
-Kintrae uses a three-level public location taxonomy for Lisbon metropolitan
-discovery:
+Kintrae uses a three-level public location taxonomy for discovery:
 
 1. Region
 2. City or municipality
 3. Neighborhood
 
-The initial region is `Área Metropolitana de Lisboa` / `Lisbon Metropolitan
+The supported regions and their cities or municipalities are defined in
+`app/lib/organizations/cities.ts`.
+
+The primary region is `Área Metropolitana de Lisboa` / `Lisbon Metropolitan
 Area`. It contains the supported metropolitan cities and municipalities:
 
 - Alcochete
@@ -74,6 +76,25 @@ Area`. It contains the supported metropolitan cities and municipalities:
 - Setúbal
 - Sintra
 - Vila Franca de Xira
+
+The second region is `Coimbra`. It currently contains a single municipality,
+Coimbra, whose neighborhoods group the city's parishes into recognizable areas:
+
+- Baixa / Centro Histórico
+- Alta / Universidade
+- Celas / Solum / Norton de Matos
+- Olivais / Tovim / Portela
+- Santa Clara / Margem Sul
+- São Martinho / Ribeira de Frades
+- Eiras / Pedrulha / São Paulo de Frades
+- Taveiro / Cernache / Sudoeste
+- Ceira
+- Mondego Este
+- Norte Rural de Coimbra
+
+A test-only `Madeira` region (Ilhas Desertas) exists for trying location
+scenarios. It is shown only in development or when `VITE_SHOW_TEST_LOCATIONS`
+is `"true"`, and must never hold real organizations.
 
 The existing neighborhood field remains the third public location level. In
 Lisboa it can represent familiar city neighborhoods or grouped city areas.
