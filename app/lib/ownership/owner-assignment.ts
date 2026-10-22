@@ -20,7 +20,7 @@ export type UnownedOrganization = {
   slug: string;
 };
 
-/** Reads one row's "Assign owner" form on the ownership review page. */
+/** Reads one row's "Assign representative" form on the ownership review page. */
 export function parseOwnerAssignment(
   formData: FormData,
 ):

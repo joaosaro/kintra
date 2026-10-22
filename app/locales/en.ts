@@ -429,8 +429,8 @@ const en = {
   "Organization - Kintrae": "Organization - Kintrae",
   Organization: "Organization",
   "Organization connections": "Organization connections",
-  "Organization owners and staff can see private and public connections.":
-    "Organization owners and staff can see private and public connections.",
+  "Organization representatives and staff can see private and public connections.":
+    "Organization representatives and staff can see private and public connections.",
   "Organization results": "Organization results",
   Optional: "Optional",
   Other: "Other",
@@ -614,8 +614,8 @@ const en = {
   "Reference point": "Reference point",
   "Supporting note": "Supporting note",
   "Sources and supporting notes": "Sources and supporting notes",
-  "When the community is approved, an ownership claim is opened for you. Kintrae reviews it before you become the owner.":
-    "When the community is approved, an ownership claim is opened for you. Kintrae reviews it before you become the owner.",
+  "When the community is approved, a profile claim is opened for you. Kintrae reviews it before you can manage the profile.":
+    "When the community is approved, a profile claim is opened for you. Kintrae reviews it before you can manage the profile.",
   "Submitter relationship": "Submitter relationship",
   "This image is too large.": "This image is too large.",
   "Added {{count}} photos": "Added {{count}} photos",
@@ -850,10 +850,10 @@ const en = {
   "{{points}} points": "{{points}} points",
   "Up to {{points}} points": "Up to {{points}} points",
   "Transparency order strict priority":
-    "Points add up, but a verified owner still comes first: it is worth more than everything else combined, so a community with an owner always appears above one without. Below that, recent updates, connected people and profile fields add up together. Any change to these points will be published here with a new review date.",
+    "Points add up, but a verified representative still comes first: it is worth more than everything else combined, so a community with a representative always appears above one without. Below that, recent updates, connected people and profile fields add up together. Any change to these points will be published here with a new review date.",
   "Transparency order note: refresh":
     'Points are recalculated whenever any community in the directory changes, so the "Recently updated" points can stay a little after the 30 days have passed.',
-  "Transparency order criterion 1 title": "Verified owner",
+  "Transparency order criterion 1 title": "Verified representative",
   "Transparency order criterion 1 body":
     "Someone from the community has claimed the listing and keeps it up to date.",
   "Transparency order criterion 3 title": "Recently updated",
@@ -896,8 +896,8 @@ const en = {
   "Open FAQ": "Open FAQ",
   "Official alignment": "Official alignment",
   "Official religious affiliation": "Official religious affiliation",
-  "Open a local profile for address, contact, joining details, and ownership.":
-    "Open a local profile for address, contact, joining details, and ownership.",
+  "Open a local profile for address, contact, joining details, and who manages it.":
+    "Open a local profile for address, contact, joining details, and who manages it.",
   "Questions and criteria": "Questions and criteria",
   "Read the FAQ for how Kintrae distinguishes communities with and without a fixed space and what kinds of communities fit the platform.":
     "Read the FAQ for how Kintrae distinguishes communities with and without a fixed space and what kinds of communities fit the platform.",
@@ -942,7 +942,7 @@ const en = {
   "{{distance}} from you": "{{distance}} from you",
   "{{name}} logo": "{{name}} logo",
   "Active member or volunteer": "Active member or volunteer",
-  "Approve ownership": "Approve ownership",
+  "Approve claim": "Approve claim",
   "Choose a relationship": "Choose a relationship",
   "Claim {{name}}": "Claim {{name}}",
   "Communications or account administrator": "Communications or account administrator",
@@ -953,32 +953,31 @@ const en = {
   "Manage organization": "Manage organization",
   "Organization actions": "Organization actions",
   Actions: "Actions",
-  "Challenge ownership": "Challenge ownership",
-  "Challenge ownership of {{name}}": "Challenge ownership of {{name}}",
-  "Take ownership": "Take ownership",
+  "Challenge management": "Challenge management",
+  "Challenge who manages {{name}}": "Challenge who manages {{name}}",
   "Edit organization": "Edit organization",
-  "If this ownership looks wrong, use Actions to ask Kintrae to review it.":
-    "If this ownership looks wrong, use Actions to ask Kintrae to review it.",
+  "If the wrong person manages this profile, use Actions to ask Kintrae to review it.":
+    "If the wrong person manages this profile, use Actions to ask Kintrae to review it.",
   "Managed by Kintrae. Claim this organization.": "Managed by Kintrae. Claim this organization.",
   "Managed by Kintrae. Sign in to claim this organization.":
     "Managed by Kintrae. Sign in to claim this organization.",
-  "Manage organization profiles you own and follow the status of ownership claims.":
-    "Manage organization profiles you own and follow the status of ownership claims.",
+  "Manage the organization profiles you represent and follow the status of your claims.":
+    "Manage the organization profiles you represent and follow the status of your claims.",
   "Claim this profile": "Claim this profile",
   "My organizations": "My organizations",
   "My organizations - Kintrae": "My organizations - Kintrae",
-  "No verified owner yet. If you represent this organization, claim the profile or invite the right owner to claim it.":
-    "No verified owner yet. If you represent this organization, claim the profile or invite the right owner to claim it.",
-  "No verified owner yet. Sign in to claim this profile or invite the right owner to claim it.":
-    "No verified owner yet. Sign in to claim this profile or invite the right owner to claim it.",
-  "No ownership claims need review.": "No ownership claims need review.",
+  "No verified representative yet. If you represent this organization, claim the profile or invite the right person to claim it.":
+    "No verified representative yet. If you represent this organization, claim the profile or invite the right person to claim it.",
+  "No verified representative yet. Sign in to claim this profile or invite the right person to claim it.":
+    "No verified representative yet. Sign in to claim this profile or invite the right person to claim it.",
+  "No profile claims need review.": "No profile claims need review.",
   "Organization email": "Organization email",
-  "Organization ownership": "Organization ownership",
+  "Profile claim": "Profile claim",
   "Organizations - Kintrae": "Organizations - Kintrae",
   "Organizations you manage": "Organizations you manage",
-  Owner: "Owner",
-  Owned: "Owned",
-  "Ownership claims": "Ownership claims",
+  Representative: "Representative",
+  "Managed by the organization": "Managed by the organization",
+  "Profile claims": "Profile claims",
   "Other representative": "Other representative",
   "Prefer an email address that will remain with the organization.":
     "Prefer an email address that will remain with the organization.",
@@ -995,12 +994,12 @@ const en = {
   "Stop managing": "Stop managing",
   "Submit claim": "Submit claim",
   "Submit challenge": "Submit challenge",
-  "Sign in if this ownership looks wrong and you need Kintrae to review it.":
-    "Sign in if this ownership looks wrong and you need Kintrae to review it.",
-  "Tell Kintrae why the current ownership should be reviewed. A curator will check your request before any access changes.":
-    "Tell Kintrae why the current ownership should be reviewed. A curator will check your request before any access changes.",
-  "Tell Kintrae how you represent this organization. A curator will review your request before ownership is granted.":
-    "Tell Kintrae how you represent this organization. A curator will review your request before ownership is granted.",
+  "Sign in if the wrong person manages this profile and you need Kintrae to review it.":
+    "Sign in if the wrong person manages this profile and you need Kintrae to review it.",
+  "Tell Kintrae why the current representative should be reviewed. A curator will check your request before any access changes.":
+    "Tell Kintrae why the current representative should be reviewed. A curator will check your request before any access changes.",
+  "Tell Kintrae how you represent this organization. A curator will review your request before you can manage the profile.":
+    "Tell Kintrae how you represent this organization. A curator will review your request before you can manage the profile.",
   "This claim could not be submitted. You may already have an open claim.":
     "This claim could not be submitted. You may already have an open claim.",
   "This claim could not be submitted. Please try again.":
@@ -1015,17 +1014,17 @@ const en = {
     "This profile is maintained by Kintrae's community. Sign in to claim it as an organization representative.",
   "This profile is managed by a verified organization representative.":
     "This profile is managed by a verified organization representative.",
-  "This umbrella profile is curated by Kintrae. Local spaces keep their own ownership.":
-    "This umbrella profile is curated by Kintrae. Local spaces keep their own ownership.",
+  "This umbrella profile is curated by Kintrae. Local spaces are managed separately.":
+    "This umbrella profile is curated by Kintrae. Local spaces are managed separately.",
   "Umbrella profile managed by Kintrae": "Umbrella profile managed by Kintrae",
-  "Ownership claims are temporarily unavailable.": "Ownership claims are temporarily unavailable.",
+  "Profile claims are temporarily unavailable.": "Profile claims are temporarily unavailable.",
   "Verification note": "Verification note",
-  "Verified owner": "Verified owner",
+  "Verified representative": "Verified representative",
   "Verify that claimants represent an organization before granting management access.":
     "Verify that claimants represent an organization before granting management access.",
   "Known local spaces under this umbrella.": "Known local spaces under this umbrella.",
   "You do not manage an organization yet.": "You do not manage an organization yet.",
-  "You have not submitted any ownership claims.": "You have not submitted any ownership claims.",
+  "You have not submitted any profile claims.": "You have not submitted any profile claims.",
   "Your relationship to the organization": "Your relationship to the organization",
   "Add a title.": "Add a title.",
   "Add a short summary with at least 20 characters.":
@@ -1312,8 +1311,8 @@ const en = {
     "Confirm that you understand deletion is permanent.",
   "We could not complete the removal review. Reload and try again.":
     "We could not complete the removal review. Reload and try again.",
-  "Owners asked for these organizations to be deleted. Check the reason before approving; deletion cannot be undone.":
-    "Owners asked for these organizations to be deleted. Check the reason before approving; deletion cannot be undone.",
+  "Representatives asked for these organizations to be deleted. Check the reason before approving; deletion cannot be undone.":
+    "Representatives asked for these organizations to be deleted. Check the reason before approving; deletion cannot be undone.",
   "or use your email": "or use your email",
   "Continue with email": "Continue with email",
   "6-digit code": "6-digit code",
@@ -1366,45 +1365,46 @@ const en = {
   "Update on your Kintrae submission: {{name}}": "Update on your Kintrae submission: {{name}}",
   "Your submission {{name}} was approved and is now listed on Kintrae.":
     "Your submission {{name}} was approved and is now listed on Kintrae.",
-  "We opened an ownership claim for you. A curator will review it soon.":
-    "We opened an ownership claim for you. A curator will review it soon.",
+  "We opened a profile claim for you. A curator will review it soon.":
+    "We opened a profile claim for you. A curator will review it soon.",
   "{{name}} is now on Kintrae": "{{name}} is now on Kintrae",
-  "Your ownership claim for {{name}} was approved. You can now edit its profile on Kintrae.":
-    "Your ownership claim for {{name}} was approved. You can now edit its profile on Kintrae.",
+  "Your claim for {{name}} was approved. You can now edit its profile on Kintrae.":
+    "Your claim for {{name}} was approved. You can now edit its profile on Kintrae.",
   "You now manage {{name}} on Kintrae": "You now manage {{name}} on Kintrae",
-  "Kintrae needs more information before approving your ownership claim for {{name}}. Reply to this email with the details.":
-    "Kintrae needs more information before approving your ownership claim for {{name}}. Reply to this email with the details.",
+  "Kintrae needs more information before approving your claim for {{name}}. Reply to this email with the details.":
+    "Kintrae needs more information before approving your claim for {{name}}. Reply to this email with the details.",
   "More information needed for your claim: {{name}}":
     "More information needed for your claim: {{name}}",
-  "Your ownership claim for {{name}} was not approved.":
-    "Your ownership claim for {{name}} was not approved.",
-  "Update on your ownership claim: {{name}}": "Update on your ownership claim: {{name}}",
+  "Your claim for {{name}} was not approved.": "Your claim for {{name}} was not approved.",
+  "Update on your claim: {{name}}": "Update on your claim: {{name}}",
   "The person must already have a Kintrae account.":
     "The person must already have a Kintrae account.",
-  "Owner's account email": "Owner's account email",
-  "Assign owner": "Assign owner",
+  "Representative's account email": "Representative's account email",
+  "Assign representative": "Assign representative",
   "No Kintrae account uses that email. The person must sign in once first.":
     "No Kintrae account uses that email. The person must sign in once first.",
-  "Enter the email of the account to make owner.": "Enter the email of the account to make owner.",
+  "Enter the email of the account that will manage the profile.":
+    "Enter the email of the account that will manage the profile.",
   "Add a reason for this change.": "Add a reason for this change.",
-  "A Kintrae curator made you the owner of {{name}}. You can now edit its profile on Kintrae.":
-    "A Kintrae curator made you the owner of {{name}}. You can now edit its profile on Kintrae.",
-  "Communities without an owner": "Communities without an owner",
-  "Make an existing Kintrae user the owner of a community. They can edit its profile right away.":
-    "Make an existing Kintrae user the owner of a community. They can edit its profile right away.",
-  "Search communities without an owner": "Search communities without an owner",
+  "A Kintrae curator made you the representative of {{name}}. You can now edit its profile on Kintrae.":
+    "A Kintrae curator made you the representative of {{name}}. You can now edit its profile on Kintrae.",
+  "Unclaimed communities": "Unclaimed communities",
+  "Make an existing Kintrae user the representative of a community. They can edit its profile right away.":
+    "Make an existing Kintrae user the representative of a community. They can edit its profile right away.",
+  "Search unclaimed communities": "Search unclaimed communities",
   "Search by name": "Search by name",
-  "{{name}} now has an owner.": "{{name}} now has an owner.",
+  "{{name}} now has a representative.": "{{name}} now has a representative.",
   "Showing {{shown}} of {{total}}. Search to narrow the list.":
     "Showing {{shown}} of {{total}}. Search to narrow the list.",
-  "Communities without an owner: {{total}}": "Communities without an owner: {{total}}",
-  "No community without an owner matches that name.":
-    "No community without an owner matches that name.",
-  "Every community has an owner.": "Every community has an owner.",
-  "Kept in the ownership history. Not sent to the new owner.":
-    "Kept in the ownership history. Not sent to the new owner.",
-  "This organization already has an owner.": "This organization already has an owner.",
-  "Could not assign the owner. Please try again.": "Could not assign the owner. Please try again.",
+  "Unclaimed communities: {{total}}": "Unclaimed communities: {{total}}",
+  "No unclaimed community matches that name.": "No unclaimed community matches that name.",
+  "Every community has a representative.": "Every community has a representative.",
+  "Kept in the profile history. Not sent to the new representative.":
+    "Kept in the profile history. Not sent to the new representative.",
+  "This organization already has a representative.":
+    "This organization already has a representative.",
+  "Could not assign the representative. Please try again.":
+    "Could not assign the representative. Please try again.",
   "Profile picture": "Profile picture",
   "Choose an image of 2 MB or less.": "Choose an image of 2 MB or less.",
   "Change picture": "Change picture",

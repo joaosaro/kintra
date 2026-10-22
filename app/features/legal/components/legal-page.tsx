@@ -71,8 +71,8 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           title: "Data we may use",
           bullets: [
             "Account details such as name, email address, profile image, locale, and authentication records.",
-            "Contribution details such as organization information, contact details, source links, location choices, supporting notes, ownership claims, and uploaded media.",
-            "Community participation details such as ideas, replies, memberships, and personal affiliations. Organization connections, including approved owners, are visible to anyone signed in to Kintrae. Signed-out visitors see only a blurred preview without personal details.",
+            "Contribution details such as organization information, contact details, source links, location choices, supporting notes, profile claims, and uploaded media.",
+            "Community participation details such as ideas, replies, memberships, and personal affiliations. Organization connections, including approved representatives, are visible to anyone signed in to Kintrae. Signed-out visitors see only a blurred preview without personal details.",
             "A proportionate age confirmation for public posting. Kintrae does not collect government ID for this check by default.",
             "Messages sent to the team and operational records needed to secure, moderate, troubleshoot, and improve the service.",
             "Public or third-party sources used to verify directory records, including public organization websites and contact pages.",
@@ -187,7 +187,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "service",
           title: "Service description",
           paragraphs: [
-            "Kintrae is a bilingual Lisbon-area community directory and participation service. It publishes reviewed organization records and hosts user contributions such as community ideas, replies, affiliations, ownership claims, and media submissions.",
+            "Kintrae is a bilingual Lisbon-area community directory and participation service. It publishes reviewed organization records and hosts user contributions such as community ideas, replies, affiliations, profile claims, and media submissions.",
           ],
         },
         {

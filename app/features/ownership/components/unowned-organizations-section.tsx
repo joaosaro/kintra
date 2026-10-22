@@ -26,13 +26,13 @@ function errorMessage(t: TFunction, error: OwnerAssignmentError) {
     case "account_not_found":
       return t("No Kintrae account uses that email. The person must sign in once first.");
     case "already_owned":
-      return t("This organization already has an owner.");
+      return t("This organization already has a representative.");
     case "email_required":
-      return t("Enter the email of the account to make owner.");
+      return t("Enter the email of the account that will manage the profile.");
     case "reason_required":
       return t("Add a reason for this change.");
     default:
-      return t("Could not assign the owner. Please try again.");
+      return t("Could not assign the representative. Please try again.");
   }
 }
 
@@ -53,15 +53,15 @@ export function UnownedOrganizationsSection({
 
   return (
     <section aria-labelledby="unowned-organizations-title" className={styles.section}>
-      <h2 id="unowned-organizations-title">{t("Communities without an owner")}</h2>
+      <h2 id="unowned-organizations-title">{t("Unclaimed communities")}</h2>
       <p className={styles.muted}>
         {t(
-          "Make an existing Kintrae user the owner of a community. They can edit its profile right away.",
+          "Make an existing Kintrae user the representative of a community. They can edit its profile right away.",
         )}
       </p>
       <Form className={styles.searchForm} method="get" role="search">
         <input
-          aria-label={t("Search communities without an owner")}
+          aria-label={t("Search unclaimed communities")}
           className={styles.input}
           defaultValue={query}
           name="q"
@@ -72,7 +72,7 @@ export function UnownedOrganizationsSection({
       </Form>
       {result && !result.error && result.organizationName ? (
         <Alert tone="success">
-          {t("{{name}} now has an owner.", { name: result.organizationName })}
+          {t("{{name}} now has a representative.", { name: result.organizationName })}
         </Alert>
       ) : null}
       <p className={styles.muted}>
@@ -81,13 +81,13 @@ export function UnownedOrganizationsSection({
               shown: organizations.length,
               total,
             })
-          : t("Communities without an owner: {{total}}", { total })}
+          : t("Unclaimed communities: {{total}}", { total })}
       </p>
       {organizations.length === 0 ? (
         <p className={styles.muted}>
           {query
-            ? t("No community without an owner matches that name.")
-            : t("Every community has an owner.")}
+            ? t("No unclaimed community matches that name.")
+            : t("Every community has a representative.")}
         </p>
       ) : (
         <div className={styles.list}>
@@ -108,12 +108,14 @@ export function UnownedOrganizationsSection({
                   </div>
                 </div>
                 <details className={styles.disclosure} open={Boolean(rowError)}>
-                  <summary className={styles.disclosureSummary}>{t("Assign owner")}</summary>
+                  <summary className={styles.disclosureSummary}>
+                    {t("Assign representative")}
+                  </summary>
                   <Form className={styles.form} method="post">
                     <input name="intent" type="hidden" value="assign_owner" />
                     <input name="organizationId" type="hidden" value={organization.id} />
                     <label className={styles.field}>
-                      <strong>{t("Owner's account email")}</strong>
+                      <strong>{t("Representative's account email")}</strong>
                       <input
                         autoComplete="off"
                         className={styles.input}
@@ -129,7 +131,7 @@ export function UnownedOrganizationsSection({
                       <strong>{t("Reason")}</strong>
                       <textarea className={styles.textarea} name="ownerReason" required />
                       <span className={styles.muted}>
-                        {t("Kept in the ownership history. Not sent to the new owner.")}
+                        {t("Kept in the profile history. Not sent to the new representative.")}
                       </span>
                     </label>
                     {rowError ? <Alert tone="error">{errorMessage(t, rowError)}</Alert> : null}
@@ -139,7 +141,7 @@ export function UnownedOrganizationsSection({
                         type="submit"
                         variant="primary"
                       >
-                        {t("Assign owner")}
+                        {t("Assign representative")}
                       </Button>
                     </div>
                   </Form>

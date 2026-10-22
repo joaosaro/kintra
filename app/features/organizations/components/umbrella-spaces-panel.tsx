@@ -100,7 +100,9 @@ export function UmbrellaSpacesPanel({ organization }: UmbrellaSpacesPanelProps) 
     <section className={styles.childSpacesPanel} aria-label={t("Local spaces")}>
       <div>
         <h2>{t("Local spaces")}</h2>
-        <p>{t("Open a local profile for address, contact, joining details, and ownership.")}</p>
+        <p>
+          {t("Open a local profile for address, contact, joining details, and who manages it.")}
+        </p>
       </div>
       {cityCount > 1 ? (
         <div className={styles.childSpacesFilter}>

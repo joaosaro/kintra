@@ -14,7 +14,7 @@ type CurrentTeamSectionProps = {
 const relationshipLabels = {
   interested: "Interested",
   member: "Member",
-  owner: "Owner",
+  owner: "Representative",
   supporter: "Supporter",
 } as const satisfies Record<TeamConnectionRelationship, string>;
 
