@@ -26,7 +26,7 @@ curators, and administrators.
 ## Quick Snapshot
 
 - Product: Responsive bilingual web application
-- Market: Lisbon Metropolitan Area, Portugal
+- Markets: Lisbon Metropolitan Area (primary) and Coimbra, Portugal
 - Languages: Portuguese and English
 - Current stage: MVP / implemented product snapshot
 - Core idea: Discover community organizations on a map, inspect profiles, save
@@ -39,8 +39,8 @@ curators, and administrators.
 - [Overview](./overview.md): clients, outcomes, and interaction boundaries
 - [Platform](./platform.md): localization, authentication, and role-aware entry
   points
-- [Discovery](./discovery.md): how public visitors explore Lisbon metropolitan
-  organizations
+- [Discovery](./discovery.md): how public visitors explore organizations in
+  the Lisbon metropolitan area and Coimbra
 - [Profiles](./profiles.md): how visitors, members, representatives, and
   curators use organization pages
 - [Community Ideas](./community-ideas.md): how members propose and join new
