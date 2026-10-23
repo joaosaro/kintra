@@ -40,6 +40,8 @@ Important route families:
 - Submissions: authenticated contribution workflow.
 - Review: curator review workflows.
 - Profile and saved organizations: authenticated member flows.
+- Member profiles: `members/:id`, signed-in only, served by
+  `app/lib/members/member-profile.server.ts`.
 - Admin users: administrator role management.
 - Auth: Google OAuth and callback routes outside the localized layout.
 

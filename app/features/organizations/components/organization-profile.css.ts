@@ -918,7 +918,7 @@ export const connectedMembers = style({
   alignItems: "center",
 });
 
-globalStyle(`${connectedMembers} > span`, {
+globalStyle(`${connectedMembers} > span, ${connectedMembers} > a`, {
   display: "inline-grid",
   gridTemplateColumns: "24px minmax(0, max-content)",
   maxWidth: 190,
@@ -932,6 +932,16 @@ globalStyle(`${connectedMembers} > span`, {
   color: vars.color.ink,
   fontSize: 12,
   fontWeight: 750,
+});
+
+globalStyle(`${connectedMembers} > a`, {
+  textDecoration: "none",
+  transition: "border-color 160ms ease, box-shadow 160ms ease",
+});
+
+globalStyle(`${connectedMembers} > a:hover, ${connectedMembers} > a:focus-visible`, {
+  borderColor: vars.color.lineStrong,
+  boxShadow: "0 4px 12px rgba(24, 24, 24, 0.08)",
 });
 
 globalStyle(`${connectedMembers} strong`, {

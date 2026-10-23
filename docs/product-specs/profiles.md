@@ -188,6 +188,8 @@ information is optional and not set by ordinary contributors.
 - Member affiliations support belonging but are not proof of membership or
   representative status.
 - Organization pages show the full connection list to all signed-in users.
+  Each connected person links to their member profile (see
+  `member-affiliations.md`).
 - Signed-out pages show a blurred illustrative preview without real identities.
 - Representative-managed status should be visible when a profile has an
   approved organization owner.

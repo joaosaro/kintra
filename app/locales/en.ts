@@ -105,6 +105,12 @@ const en = {
   "João is building Kintrae across product, design, engineering, research, content, and curation. Originally from Coimbra and now based in Lisbon, he started the project from a simple need: making community life easier to find, understand, and connect with.":
     "João is building Kintrae across product, design, engineering, research, content, and curation. Originally from Coimbra and now based in Lisbon, he started the project from a simple need: making community life easier to find, understand, and connect with.",
   "Team member details": "Team member details",
+  "Organization representative": "Organization representative",
+  "This is how signed-in people see your profile.":
+    "This is how signed-in people see your profile.",
+  "Edit name and photo": "Edit name and photo",
+  "Member, supporter, and interested connections are self-declared. Representatives are verified by Kintrae.":
+    "Member, supporter, and interested connections are self-declared. Representatives are verified by Kintrae.",
   "Kintrae connections": "Kintrae connections",
   "No Kintrae connections to show yet.": "No Kintrae connections to show yet.",
   "Show {{count}} more": "Show {{count}} more",

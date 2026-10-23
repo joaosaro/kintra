@@ -75,21 +75,25 @@ records are absent from anonymous HTML and loader data.
 
 ## Member Profile Journey
 
-If Kintrae supports public member profiles, affiliations can become part of a
-member's public identity. The member profile should group public affiliations by
-relationship type, for example:
+Signed-in visitors can open a member profile at `/:language/members/:id` by
+selecting a connected person on a space or initiative page. The profile mirrors
+the About team card: picture (or initials), display name, and the member's
+Kintrae connections grouped by Representative, Member, Supporter, and
+Interested, each linking to the organization page.
 
-- Member of
-- Volunteers with
-- Supports
-- Interested in
-
-The display should avoid implying official representation. A public member
-profile may say "Member of Associação X" only as a user-declared relationship,
-not as verified organizational data.
-
-If public member profiles are not enabled, visible-on-profile settings should
-remain unavailable or clearly disabled. The signed-in dashboard lists the member's own connections.
+- Only signed-in visitors can open a member profile. Signed-out visitors are
+  sent to sign in and returned to the profile.
+- A profile exists only for people connected to at least one approved
+  organization (an affiliation or an approved ownership). Other accounts return
+  not found, so the page never widens the audience beyond organization pages.
+- The connection list follows the organization-page audience rule: every
+  affiliation is listed, including legacy `private` rows.
+- The page states that member, supporter, and interested connections are
+  self-declared, while representatives are verified. It never implies official
+  representation from an affiliation.
+- When members view their own profile, it says this is what signed-in people
+  see and links to edit their name and photo.
+- Member profiles are `noindex` and are not in the sitemap.
 
 ## Representative and Ownership Boundary
 
@@ -139,7 +143,6 @@ The first implementation should include:
 
 Future iterations may add:
 
-- public member profile pages with opt-in affiliation display
 - organization-page aggregate signals with privacy thresholds
 - richer relationship metadata such as start date or role notes
 - organization representative confirmation of members or volunteers

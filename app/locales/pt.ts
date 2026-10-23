@@ -108,6 +108,12 @@ const pt = {
   "João is building Kintrae across product, design, engineering, research, content, and curation. Originally from Coimbra and now based in Lisbon, he started the project from a simple need: making community life easier to find, understand, and connect with.":
     "O João está a construir o Kintrae entre produto, design, engenharia, investigação, conteúdo e curadoria. Natural de Coimbra e agora com base em Lisboa, começou o projeto a partir de uma necessidade simples: tornar a vida comunitária mais fácil de encontrar, compreender e contactar.",
   "Team member details": "Detalhes do membro da equipa",
+  "Organization representative": "Representante de organização",
+  "This is how signed-in people see your profile.":
+    "É assim que as pessoas com sessão iniciada veem o teu perfil.",
+  "Edit name and photo": "Editar nome e fotografia",
+  "Member, supporter, and interested connections are self-declared. Representatives are verified by Kintrae.":
+    "As ligações de membro, apoiante e interessado são declaradas pela própria pessoa. Os representantes são verificados pela Kintrae.",
   "Kintrae connections": "Ligações na Kintrae",
   "No Kintrae connections to show yet.": "Ainda não há ligações Kintrae para mostrar.",
   "Show {{count}} more": "Mostrar mais {{count}}",
