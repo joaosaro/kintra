@@ -955,7 +955,8 @@ const en = {
   Actions: "Actions",
   "Challenge management": "Challenge management",
   "Challenge who manages {{name}}": "Challenge who manages {{name}}",
-  "Edit organization": "Edit organization",
+  "Edit as curator": "Edit as curator",
+  "You manage this profile": "You manage this profile",
   "If the wrong person manages this profile, use Actions to ask Kintrae to review it.":
     "If the wrong person manages this profile, use Actions to ask Kintrae to review it.",
   "Managed by Kintrae. Claim this organization.": "Managed by Kintrae. Claim this organization.",

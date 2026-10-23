@@ -13,6 +13,7 @@ export type IconName =
   | "map-pin"
   | "minus"
   | "more-horizontal"
+  | "pencil"
   | "phone"
   | "plus"
   | "search"
@@ -124,6 +125,12 @@ export function Icon({ name, className }: { name: IconName; className?: string }
         <circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none" />
         <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
         <circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none" />
+      </>
+    ),
+    pencil: (
+      <>
+        <path d="M16.9 3.6a2 2 0 0 1 2.9 0l.6.6a2 2 0 0 1 0 2.9L8.5 19 4 20l1-4.5Z" />
+        <path d="m15 5.5 3.5 3.5" />
       </>
     ),
     phone: (

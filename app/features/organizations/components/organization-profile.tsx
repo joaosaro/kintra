@@ -16,6 +16,7 @@ import * as styles from "./organization-profile.css";
 import { PeopleConnectedPanel } from "./people-connected-panel";
 import { ProfileActionsPanel } from "./profile-actions-panel";
 import { ProfileHero } from "./profile-hero";
+import { ProfileManageBar } from "./profile-manage-bar";
 import { ProfileMapSection } from "./profile-map-section";
 import { ProfileTabs } from "./profile-tabs";
 import { SupportSection } from "./support-section";
@@ -56,6 +57,7 @@ export function OrganizationProfile({
             <Icon name="arrow-left" />
             {t("Back to results")}
           </Link>
+          <ProfileManageBar isCurator={isCurator} isOwner={isOwner} organization={organization} />
         </div>
         <ProfileHero areaLabel={areaLabel} isUmbrella={isUmbrella} organization={organization} />
         {!isUmbrella ? (
@@ -86,7 +88,6 @@ export function OrganizationProfile({
                 <ProfileActionsPanel
                   handleShare={handleShare}
                   isAuthenticated={isAuthenticated}
-                  isCurator={isCurator}
                   isOwner={isOwner}
                   isSaved={isSaved}
                   organization={organization}

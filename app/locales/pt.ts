@@ -968,7 +968,8 @@ const pt = {
   Actions: "Ações",
   "Challenge management": "Contestar gestão",
   "Challenge who manages {{name}}": "Contestar a gestão de {{name}}",
-  "Edit organization": "Editar organização",
+  "Edit as curator": "Editar como curador",
+  "You manage this profile": "Geres este perfil",
   "If the wrong person manages this profile, use Actions to ask Kintrae to review it.":
     "Se a pessoa errada estiver a gerir este perfil, usa Ações para pedir revisão à Kintrae.",
   "Managed by Kintrae. Claim this organization.":

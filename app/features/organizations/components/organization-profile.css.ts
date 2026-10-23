@@ -23,9 +23,28 @@ export const main = style({
 export const topBar = style({
   display: "flex",
   alignItems: "center",
+  flexWrap: "wrap",
   justifyContent: "space-between",
   gap: 16,
   marginBottom: 28,
+});
+
+export const manageBar = style({
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  gap: 12,
+});
+
+export const manageBarStatus = style({
+  color: vars.color.muted,
+  fontSize: 13,
+  fontWeight: 650,
+});
+
+globalStyle(`${manageBar} svg`, {
+  width: 16,
+  height: 16,
 });
 
 export const back = style({
