@@ -26,6 +26,7 @@ export default [
       route("profile/ideas", "routes/profile.ideas.tsx"),
       route("profile/settings", "routes/profile.settings.tsx"),
       route("profile/organizations", "routes/profile.organizations.tsx"),
+      route("members/:id", "routes/members.$id.tsx"),
       route("admin/team", "routes/admin.team.tsx"),
       route("admin/users", "routes/admin.users.tsx"),
       route("submissions", "routes/submissions.tsx"),

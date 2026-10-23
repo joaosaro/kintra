@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 
 import { ButtonLink } from "~/components/ui/button";
 import { useLocalizedPath } from "~/lib/i18n-react";
@@ -131,12 +132,8 @@ export function PeopleConnectedPanel({
           >
             {(isAuthenticated ? visibleMembers : anonymousMemberRoles).map((member) => {
               const authenticatedMember = typeof member === "string" ? null : member;
-
-              return (
-                <span
-                  className={!isAuthenticated ? styles.connectedMemberBlurred : undefined}
-                  key={typeof member === "string" ? member : member.userId}
-                >
+              const content = (
+                <>
                   <strong aria-hidden="true">
                     {authenticatedMember?.avatarUrl ? (
                       <img
@@ -160,6 +157,19 @@ export function PeopleConnectedPanel({
                       <small className={styles.connectedOwnerLabel}>{t("Representative")}</small>
                     ) : null}
                   </span>
+                </>
+              );
+
+              return authenticatedMember ? (
+                <Link
+                  key={authenticatedMember.userId}
+                  to={localizedPath(`/members/${authenticatedMember.userId}`)}
+                >
+                  {content}
+                </Link>
+              ) : (
+                <span className={styles.connectedMemberBlurred} key={String(member)}>
+                  {content}
                 </span>
               );
             })}

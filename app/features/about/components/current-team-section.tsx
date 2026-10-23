@@ -1,42 +1,17 @@
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
 
-import { useLocalizedPath } from "~/lib/i18n-react";
+import { MemberConnectionGroups } from "~/features/members/components/member-connection-groups";
 
 import * as styles from "./about-page.css";
 
-import type { TeamConnection, TeamConnectionRelationship } from "~/lib/team/current-team.server";
+import type { TeamConnection } from "~/lib/team/current-team.server";
 
 type CurrentTeamSectionProps = {
   connections: TeamConnection[];
 };
 
-const relationshipLabels = {
-  interested: "Interested",
-  member: "Member",
-  owner: "Representative",
-  supporter: "Supporter",
-} as const satisfies Record<TeamConnectionRelationship, string>;
-
-const visibleConnectionLimit = 3;
-const relationshipOrder: TeamConnectionRelationship[] = [
-  "owner",
-  "member",
-  "supporter",
-  "interested",
-];
-
 export function CurrentTeamSection({ connections }: CurrentTeamSectionProps) {
   const { t } = useTranslation();
-  const localizedPath = useLocalizedPath();
-  const connectionGroups = relationshipOrder
-    .map((relationship) => ({
-      connections: connections.filter((connection) =>
-        connection.relationships.includes(relationship),
-      ),
-      relationship,
-    }))
-    .filter((group) => group.connections.length > 0);
 
   return (
     <section className={styles.teamSection} aria-labelledby="about-team-title">
@@ -77,55 +52,7 @@ export function CurrentTeamSection({ connections }: CurrentTeamSectionProps) {
           </ul>
           <div className={styles.teamConnections}>
             <h4>{t("Kintrae connections")}</h4>
-            {connectionGroups.length === 0 ? (
-              <p>{t("No Kintrae connections to show yet.")}</p>
-            ) : (
-              <div className={styles.teamConnectionGroups}>
-                {connectionGroups.map((group) => {
-                  const visibleConnections = group.connections.slice(0, visibleConnectionLimit);
-                  const hiddenConnections = group.connections.slice(visibleConnectionLimit);
-
-                  return (
-                    <section className={styles.teamConnectionGroup} key={group.relationship}>
-                      <span className={styles.teamConnectionType}>
-                        {t(relationshipLabels[group.relationship])}
-                      </span>
-                      <ul>
-                        {visibleConnections.map((connection) => (
-                          <li key={connection.id}>
-                            <Link to={localizedPath(`/organizations/${connection.slug}`)}>
-                              {connection.name}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                      {hiddenConnections.length > 0 ? (
-                        <details className={styles.teamConnectionsPopover}>
-                          <summary
-                            aria-label={t("Show {{count}} more", {
-                              count: hiddenConnections.length,
-                            })}
-                          >
-                            +{hiddenConnections.length}
-                          </summary>
-                          <div>
-                            <ul>
-                              {hiddenConnections.map((connection) => (
-                                <li key={connection.id}>
-                                  <Link to={localizedPath(`/organizations/${connection.slug}`)}>
-                                    {connection.name}
-                                  </Link>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        </details>
-                      ) : null}
-                    </section>
-                  );
-                })}
-              </div>
-            )}
+            <MemberConnectionGroups connections={connections} />
           </div>
         </div>
       </article>
