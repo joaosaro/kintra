@@ -19,11 +19,22 @@ Runs `scripts/backup-supabase.sh`, which dumps the linked project with the Supab
    Pass a different folder as the first argument if the user asks. The script refuses any path inside the repo.
 
 3. Read the printed `MANIFEST.txt`. Expect `schema.sql`, `data.sql` (public, auth, and storage metadata), `roles.sql`, and `storage/<bucket>/` files. Sanity check: the number of Storage files should match the `storage.objects` row count in `data.sql`.
-4. Report the folder, file sizes, and storage file count. Remind the user to copy the folder to a second encrypted location.
+4. Report the folder, file sizes, and storage file count.
+5. Offer the Drive upload (below). Do not run it yourself.
+
+## Upload to Google Drive (encrypted, keeps 2)
+
+`scripts/upload-backup-drive.sh` tars the newest `~/supabase-backups/kintra-*` folder, encrypts it with `gpg` (AES256, passphrase), uploads it to the Kintrae Drive backup folder via `rclone`, verifies the size, then moves everything but the two newest `kintra-*.tar.gz.gpg` files to the Drive trash. It never touches other files in that folder.
+
+- **The user must run it in their own terminal**, because `gpg` asks for the passphrase. Never ask for, store, or pass the passphrase. Give them the command: `scripts/upload-backup-drive.sh`
+- First time only: `brew install rclone gnupg`, then the `rclone config` steps in the script header (remote `kintra-drive`, scope full access, root folder id of the backup folder). If the script says the remote is missing, point them to that header.
+- `DRY_RUN=1 scripts/upload-backup-drive.sh` shows what would be uploaded and trashed.
+- The passphrase belongs in a password manager. Without it the Drive copy is unreadable.
+- Restore from Drive: download the file, then `gpg -d kintra-YYYY-MM-DD.tar.gz.gpg | tar -xz`.
 
 ## Rules
 
-- **Never commit, paste, or upload the backup.** It holds real emails, sessions, and member photos. Do not print file contents or row data; counts and sizes only.
+- **Never commit, paste, or upload the backup** except through the encrypted Drive script above. It holds real emails, sessions, and member photos. Do not print file contents or row data; counts and sizes only.
 - Do not ask for or handle the database password. The CLI authenticates through `supabase login`; if it prompts, the user types it in their own terminal.
 - `git status` must stay clean afterwards. If dump files appear in the repo, move them out immediately.
 
