@@ -9,11 +9,21 @@ export const hero = style({
   background: vars.color.paper,
 });
 
+// Three columns with equal outer tracks keep the headline on the page's
+// centre line; the guide button sits in the right track instead of pushing
+// the title left.
 export const titleRow = style({
-  display: "flex",
+  display: "grid",
+  gridTemplateColumns: "1fr auto 1fr",
   alignItems: "center",
-  justifyContent: "center",
-  gap: 6,
+  columnGap: 6,
+});
+
+globalStyle(`${titleRow} > h1`, { gridColumn: 2 });
+
+globalStyle(`${titleRow} > :not(h1)`, {
+  gridColumn: 3,
+  justifySelf: "start",
 });
 
 export const title = style({

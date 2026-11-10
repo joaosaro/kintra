@@ -22,13 +22,20 @@ const settle = keyframes({
   "100%": { opacity: 1, transform: "none" },
 });
 
+/** Below this width the headline stacks: rotating word over "near you". */
+const stacked = "screen and (max-width: 560px)";
+
 // Every word shares one grid cell, so the slot keeps the widest word's width
-// and "near you" never moves; words sit flush against it and shorter ones
-// leave room on the left.
+// and "near you" never moves. On one line, words sit flush against it and
+// shorter ones leave room on the left; stacked, the word has its own line and
+// centres on the same axis as "near you".
 export const wordSlot = style({
   display: "inline-grid",
   justifyItems: "end",
   verticalAlign: "bottom",
+  "@media": {
+    [stacked]: { display: "grid", justifyItems: "center" },
+  },
 });
 
 const word = style({
@@ -75,4 +82,7 @@ export const wordTones = [
 // Keeps "near you" together so narrow screens break after the rotating word.
 export const suffix = style({
   whiteSpace: "nowrap",
+  "@media": {
+    [stacked]: { display: "block" },
+  },
 });
