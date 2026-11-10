@@ -40,8 +40,10 @@ trap 'rm -rf "$tmp_dir"' EXIT
 archive="$tmp_dir/$name"
 
 echo "Encrypting $backup_dir -> $name"
-tar -C "$(dirname "$backup_dir")" -czf - "$(basename "$backup_dir")" |
-  gpg --symmetric --cipher-algo AES256 --compress-algo none -o "$archive"
+# tar goes to a file (not a pipe) so gpg can use the terminal to ask for the passphrase.
+tar -C "$(dirname "$backup_dir")" -czf "$tmp_dir/backup.tar.gz" "$(basename "$backup_dir")"
+GPG_TTY="$(tty)" gpg --symmetric --cipher-algo AES256 --compress-algo none -o "$archive" "$tmp_dir/backup.tar.gz"
+rm -f "$tmp_dir/backup.tar.gz"
 local_size="$(stat -f%z "$archive")"
 
 if [ "${DRY_RUN:-}" = "1" ]; then
