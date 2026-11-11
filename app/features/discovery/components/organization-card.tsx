@@ -5,7 +5,7 @@ import { Link } from "react-router";
 import { Icon } from "~/components/icons";
 import { CategoryMark } from "~/components/ui/category-mark";
 import { useLocalizedPath } from "~/lib/i18n-react";
-import { getCategory } from "~/lib/organizations/fixtures";
+import { getCategory, getCategoryLabel } from "~/lib/organizations/fixtures";
 import { getCityLabel } from "~/lib/organizations/location-labels";
 
 import { ConnectionCount } from "./connection-count";
@@ -74,7 +74,9 @@ export function OrganizationCard({
       : organization.organizationType === "initiative"
         ? t("No fixed space")
         : t("Umbrella community");
-  const categoryLabel = organization.categories[0] ?? "";
+  const categoryLabel = organization.categories[0]
+    ? t(getCategoryLabel(organization.categories[0]))
+    : "";
   const cardRef = useRef<HTMLElement>(null);
 
   // Selecting a dot on the map brings its card into view in the list. "nearest"

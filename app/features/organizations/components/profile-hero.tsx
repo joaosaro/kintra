@@ -5,7 +5,7 @@ import { Icon } from "~/components/icons";
 import { CategoryMark } from "~/components/ui/category-mark";
 import { CommunityIllustration } from "~/components/ui/community-illustration";
 import { useLocalizedPath } from "~/lib/i18n-react";
-import { getCategory } from "~/lib/organizations/fixtures";
+import { getCategory, getCategoryLabel } from "~/lib/organizations/fixtures";
 
 import * as styles from "./organization-profile.css";
 import { UmbrellaSpacesPanel } from "./umbrella-spaces-panel";
@@ -65,7 +65,7 @@ export function ProfileHero({ areaLabel, isUmbrella, organization }: ProfileHero
       </div>
       <div className={styles.categoryList}>
         {organization.categories.map((item) => (
-          <span key={item}>{item}</span>
+          <span key={item}>{t(getCategoryLabel(item))}</span>
         ))}
       </div>
       {isUmbrella ? <UmbrellaSpacesPanel organization={organization} /> : null}
