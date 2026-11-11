@@ -1277,6 +1277,24 @@ const pt = {
   "A walking group that changes route": "Um grupo de caminhadas que muda de percurso",
   "A collective that meets in homes or cafés": "Um coletivo que se reúne em casas ou cafés",
   "For example": "Por exemplo",
+  "Disable {{name}}": "Desativar {{name}}",
+  "It disappears from the map, search, its public page, saved lists and member profiles. Its owner can no longer edit it.":
+    "Deixa de aparecer no mapa, na pesquisa, na página pública, nas listas guardadas e nos perfis de membros. Quem a gere deixa de a poder editar.",
+  "Nothing is deleted: photos, claims and connections are kept, so it can be restored later.":
+    "Nada é apagado: fotografias, pedidos de gestão e ligações ficam guardados, por isso pode ser reposta mais tarde.",
+  "Internal only. Not shown to the owner or the public.":
+    "Só para uso interno. Não é mostrado a quem a gere nem ao público.",
+  "I understand {{name}} will no longer appear on Kintrae.":
+    "Compreendo que {{name}} deixa de aparecer na Kintrae.",
+  "Disable organization": "Desativar organização",
+  "Add a reason and confirm before disabling.": "Indica um motivo e confirma antes de desativar.",
+  "Could not disable the organization. Please try again.":
+    "Não foi possível desativar a organização. Tenta novamente.",
+  "Hide it from Kintrae without deleting anything. You will be asked for a reason.":
+    "Esconde-a da Kintrae sem apagar nada. Vais ter de indicar um motivo.",
+  "Disable…": "Desativar…",
+  "Organization disabled. It no longer appears on Kintrae.":
+    "Organização desativada. Já não aparece na Kintrae.",
   "Before you submit images": "Antes de enviares imagens",
   "I have the rights or permission to share these images and let Kintrae use them in the directory. Anyone clearly identifiable agreed to publication; for a child, I have permission from a parent or legal guardian.":
     "Tenho os direitos ou a autorização necessários para partilhar estas imagens e permitir que a Kintrae as use no diretório. Qualquer pessoa claramente identificável concordou com a publicação; no caso de uma criança, tenho autorização do pai, da mãe ou do representante legal.",
@@ -1347,8 +1365,8 @@ const pt = {
   "Optional, but it adds more relevance to the profile.":
     "Opcional, mas dá mais relevância ao perfil.",
   "Request removal": "Pedir remoção",
-  "A curator will review your request. If approved, {{name}} and its photos are permanently deleted from Kintrae.":
-    "Uma pessoa da curadoria vai rever o teu pedido. Se for aprovado, {{name}} e as respetivas fotografias são eliminadas permanentemente da Kintrae.",
+  "A curator will review your request. If approved, {{name}} is removed from Kintrae.":
+    "Uma pessoa da curadoria vai rever o teu pedido. Se for aprovado, {{name}} deixa de aparecer na Kintrae.",
   "Why should this organization be removed?": "Porque deve esta organização ser removida?",
   "Send removal request": "Enviar pedido de remoção",
   "We could not remove you as manager. Try again.":
@@ -1366,16 +1384,18 @@ const pt = {
   "Removal requests": "Pedidos de remoção",
   "Curator note": "Nota da curadoria",
   Reason: "Motivo",
-  "I understand that deleting removes the organization, its photos, claims, connections, and saves permanently.":
-    "Compreendo que a eliminação remove permanentemente a organização, as fotografias, os pedidos de propriedade, as ligações e os guardados.",
-  "Delete organization": "Eliminar organização",
+  "I understand that removing hides the organization from Kintrae. Its data is kept and can be restored.":
+    "Compreendo que a remoção esconde a organização da Kintrae. Os dados ficam guardados e podem ser repostos.",
+  "Remove organization": "Remover organização",
   "Keep organization": "Manter organização",
   "Confirm that you understand deletion is permanent.":
     "Confirma que compreendes que a eliminação é permanente.",
+  "Confirm that you understand the organization will be removed.":
+    "Confirma que compreendes que a organização vai ser removida.",
   "We could not complete the removal review. Reload and try again.":
     "Não foi possível concluir a revisão da remoção. Recarrega a página e tenta novamente.",
-  "Representatives asked for these organizations to be deleted. Check the reason before approving; deletion cannot be undone.":
-    "As pessoas responsáveis pediram a eliminação destas organizações. Verifica o motivo antes de aprovar; a eliminação não pode ser desfeita.",
+  "Representatives asked for these organizations to be removed. Check the reason before approving; approved organizations are hidden from Kintrae, not deleted.":
+    "As pessoas responsáveis pediram a remoção destas organizações. Verifica o motivo antes de aprovar; as organizações aprovadas ficam escondidas da Kintrae, não são eliminadas.",
   "or use your email": "ou usa o teu email",
   "Continue with email": "Continuar com email",
   "6-digit code": "Código de 6 dígitos",

@@ -3,6 +3,7 @@ import { data, redirect } from "react-router";
 import { OrganizationEditForm } from "~/features/review/components/organization-edit-form";
 import { requireUser } from "~/lib/auth/require-user.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
+import { getArchivableOrganization } from "~/lib/organizations/archive.server";
 import { noindexMeta } from "~/lib/seo";
 import {
   loadOrganizationEditState,
@@ -38,8 +39,13 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     throw new Response("Forbidden", { headers, status: 403 });
   }
 
+  // Only spaces and initiatives can be disabled; umbrella organizations share this edit page.
+  const canDisable =
+    result.curatorAccess && (await getArchivableOrganization(supabase, params.slug)) !== null;
+
   return data(
     {
+      canDisable,
       curatorAccess: result.curatorAccess,
       errorMessage: result.errorMessage,
       locale,
@@ -116,6 +122,11 @@ export default function OrganizationEditRoute({ actionData, loaderData }: Route.
       canEditDisclosures
       canEditEntityType={false}
       canEditModeration={loaderData.curatorAccess}
+      disablePath={
+        loaderData.canDisable && loaderData.submission.slug
+          ? `/organizations/${loaderData.submission.slug}/disable`
+          : undefined
+      }
       canManageMedia
       cancelPath={cancelPath}
       errors={{

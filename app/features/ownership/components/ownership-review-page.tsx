@@ -36,7 +36,7 @@ export function OwnershipReviewPage({
 }: OwnershipReviewPageProps) {
   const { t } = useTranslation();
   const actionErrorMessages: Record<OwnershipReviewActionError, string> = {
-    removal_confirmation: t("Confirm that you understand deletion is permanent."),
+    removal_confirmation: t("Confirm that you understand the organization will be removed."),
     removal_failed: t("We could not complete the removal review. Reload and try again."),
   };
   const localizedPath = useLocalizedPath();
@@ -128,7 +128,7 @@ export function OwnershipReviewPage({
             <h2>{t("Removal requests")}</h2>
             <p className={styles.muted}>
               {t(
-                "Representatives asked for these organizations to be deleted. Check the reason before approving; deletion cannot be undone.",
+                "Representatives asked for these organizations to be removed. Check the reason before approving; approved organizations are hidden from Kintrae, not deleted.",
               )}
             </p>
             <div className={styles.list}>

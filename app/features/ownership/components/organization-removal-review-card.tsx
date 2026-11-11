@@ -34,12 +34,12 @@ export function OrganizationRemovalReviewCard({ request }: OrganizationRemovalRe
         <label>
           <input name="confirmDeletion" type="checkbox" value="yes" />{" "}
           {t(
-            "I understand that deleting removes the organization, its photos, claims, connections, and saves permanently.",
+            "I understand that removing hides the organization from Kintrae. Its data is kept and can be restored.",
           )}
         </label>
         <div className={styles.actions}>
           <Button name="decision" type="submit" value="approved" variant="danger">
-            {t("Delete organization")}
+            {t("Remove organization")}
           </Button>
           <Button name="decision" type="submit" value="rejected">
             {t("Keep organization")}

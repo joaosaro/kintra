@@ -54,14 +54,43 @@ the new owner is emailed that they now manage the profile. Communities that
 already have an owner are not listed; changing an existing owner still goes
 through a claim or challenge.
 
+## Organizations Are Never Hard-Deleted From The App
+
+Removing a published organization is always a soft delete: its status becomes
+`archived` and the row, photos, logo, member connections, and saves stay in the
+database. Because public and member views only read approved entries, an
+archived organization disappears from the map, search, its public page, saved
+lists, and member profiles, and its owner can no longer edit it. Archiving also
+frees its public address: the slug gets an `-archived-<id prefix>` suffix, so
+the same group can be submitted and published again under the original address.
+The archive log keeps the original slug. Restoring is a manual change in the
+database: set the status back to `approved` and the slug back to the original,
+if no other organization has taken it since. Permanent deletion is a last resort
+done directly in the database, never from the app.
+
+Every archive is recorded in a separate archive log that only curators can read,
+never the owner: who archived it, when, how (curator disable or removal
+request), and why. Open claims, ownership challenges, and other pending removal
+requests for the organization are closed as rejected, so they leave the review
+queues. Umbrella organizations cannot be archived from the app.
+
 ## Organization Removal Review Journey
 
 Owners can ask for an organization they manage to be removed. Pending removal
 requests appear on the ownership review page with the owner's reason. A curator
-can keep the organization or delete it. Deletion requires an explicit
-confirmation, cannot be undone, and permanently removes the organization with
-its photos, logo, claims, member connections, and saves. The request record
-keeps the organization name, reason, decision, and reviewer for audit.
+can keep the organization or remove it. Removing requires an explicit
+confirmation and archives the organization; the owner's reason is copied to the
+archive log. The request record keeps the organization name, reason, decision,
+and reviewer for audit.
+
+## Curator Disable Journey
+
+Curators and admins can also disable a published organization on their own
+initiative, for example a duplicate, a closed group, or an entry that no longer
+meets the criteria. The organization edit page shows curators a "Disable
+organization" panel that opens a confirmation page asking for an internal reason
+and an explicit confirmation. Disabling archives the organization as described
+above, with the curator's reason in the archive log.
 
 ## Media Behavior
 

@@ -332,3 +332,23 @@ export const saveBtn = style({
 export const errorMessage = style({
   marginBlockStart: 8,
 });
+
+export const dangerZone = style({
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: 16,
+  marginTop: 48,
+  padding: "20px 22px",
+  border: `1px solid ${vars.color.danger}`,
+  borderRadius: vars.radius.control,
+  background: vars.color.dangerSoft,
+});
+globalStyle(`${dangerZone} h2`, { margin: 0, fontSize: 18 });
+globalStyle(`${dangerZone} p`, {
+  margin: "6px 0 0",
+  color: vars.color.muted,
+  fontSize: 14,
+  lineHeight: 1.5,
+});
