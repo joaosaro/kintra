@@ -1,4 +1,5 @@
 export const maxSearchQueryLength = 100;
+
 export const maxCardIds = 24;
 
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

@@ -67,8 +67,16 @@ export const formActions = style({
 });
 
 export const avatarSizes = styleVariants({
-  md: { width: 56, height: 56, fontSize: 22 },
-  lg: { width: 96, height: 96, fontSize: 38 },
+  md: {
+    width: 56,
+    height: 56,
+    fontSize: 22,
+  },
+  lg: {
+    width: 96,
+    height: 96,
+    fontSize: 38,
+  },
 });
 
 export const avatar = style({

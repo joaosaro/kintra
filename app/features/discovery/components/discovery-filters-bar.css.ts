@@ -23,7 +23,9 @@ globalStyle(`${search} > svg`, {
   "@media": {
     // Follows the form's narrower side padding so the icon stays inside the
     // input's left padding instead of covering the placeholder.
-    "screen and (max-width: 620px)": { left: 31 },
+    "screen and (max-width: 620px)": {
+      left: 31,
+    },
   },
 });
 
@@ -78,7 +80,9 @@ export const modeOption = style({
     },
   },
   selectors: {
-    "&:hover": { color: vars.color.ink },
+    "&:hover": {
+      color: vars.color.ink,
+    },
     '&[aria-pressed="true"]': {
       background: vars.color.white,
       color: vars.color.ink,
@@ -100,7 +104,9 @@ export const divider = style({
   margin: "0 2px",
   "@media": {
     // The mode switch takes the whole row here, so the divider would start the next one.
-    "screen and (max-width: 400px)": { display: "none" },
+    "screen and (max-width: 400px)": {
+      display: "none",
+    },
   },
 });
 

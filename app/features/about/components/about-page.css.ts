@@ -739,7 +739,12 @@ export const joinBandAction = style({
   marginTop: 8,
 });
 
-export const joinBandKicker = style([kicker, { color: vars.color.accent }]);
+export const joinBandKicker = style([
+  kicker,
+  {
+    color: vars.color.accent,
+  },
+]);
 
 export const joinBandTitle = style({
   margin: 0,

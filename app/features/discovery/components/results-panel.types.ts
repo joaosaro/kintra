@@ -43,4 +43,5 @@ export type DiscoveryPagination = {
 };
 
 export type DiscoverySelection = ResultsPanelProps["selection"];
+
 export type DiscoveryViewer = ResultsPanelProps["viewer"];

@@ -10,8 +10,12 @@ export const save = style({
   padding: 0,
 });
 
-globalStyle(`${save} svg`, { width: 18 });
+globalStyle(`${save} svg`, {
+  width: 18,
+});
 
 export const saveActive = style({});
 
-globalStyle(`${saveActive} svg`, { fill: "currentColor" });
+globalStyle(`${saveActive} svg`, {
+  fill: "currentColor",
+});

@@ -61,7 +61,9 @@ export const layout = style({
   gap: "clamp(28px, 6vw, 64px)",
   alignItems: "start",
   "@media": {
-    "(max-width: 680px)": { gridTemplateColumns: "1fr" },
+    "(max-width: 680px)": {
+      gridTemplateColumns: "1fr",
+    },
   },
 });
 
@@ -86,7 +88,10 @@ export const navigationLink = style({
   fontSize: 14,
   fontWeight: 650,
   selectors: {
-    "&:hover": { background: vars.color.soft, color: vars.color.ink },
+    "&:hover": {
+      background: vars.color.soft,
+      color: vars.color.ink,
+    },
   },
 });
 

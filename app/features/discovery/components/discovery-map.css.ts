@@ -9,14 +9,24 @@ export const section = style({
   height: "100%",
   overflow: "hidden",
   background: vars.color.soft,
-  "@media": { "screen and (max-width: 900px)": { height: "calc(100svh - 70px)" } },
+  "@media": {
+    "screen and (max-width: 900px)": {
+      height: "calc(100svh - 70px)",
+    },
+  },
 });
-export const map = style({ position: "absolute", inset: 0 });
+
+export const map = style({
+  position: "absolute",
+  inset: 0,
+});
+
 globalStyle(`${map}.maplibregl-map`, {
   width: "100%",
   height: "100%",
   background: vars.color.soft,
 });
+
 export const loading = style({
   position: "absolute",
   inset: 0,
@@ -25,6 +35,7 @@ export const loading = style({
   placeItems: "center",
   background: vars.color.soft,
 });
+
 export const error = style({
   position: "absolute",
   inset: 0,
@@ -70,11 +81,21 @@ export const zoomButton = style({
   cursor: "pointer",
   transition: "background 120ms ease, color 120ms ease",
   selectors: {
-    "&:hover": { background: vars.color.soft, color: vars.color.accent },
-    "&:focus-visible": { outline: `2px solid ${vars.color.accent}`, outlineOffset: -2 },
+    "&:hover": {
+      background: vars.color.soft,
+      color: vars.color.accent,
+    },
+    "&:focus-visible": {
+      outline: `2px solid ${vars.color.accent}`,
+      outlineOffset: -2,
+    },
   },
 });
-globalStyle(`${zoomButton} svg`, { width: 18, height: 18 });
+
+globalStyle(`${zoomButton} svg`, {
+  width: 18,
+  height: 18,
+});
 
 export const zoomDivider = style({
   height: 1,
@@ -124,8 +145,17 @@ export const groupFocusClear = style({
   fontWeight: 700,
   cursor: "pointer",
   selectors: {
-    "&:hover": { color: vars.color.accent },
-    "&:focus-visible": { outline: `2px solid ${vars.color.accent}`, outlineOffset: 2 },
+    "&:hover": {
+      color: vars.color.accent,
+    },
+    "&:focus-visible": {
+      outline: `2px solid ${vars.color.accent}`,
+      outlineOffset: 2,
+    },
   },
 });
-globalStyle(`${groupFocusClear} svg`, { width: 14, height: 14 });
+
+globalStyle(`${groupFocusClear} svg`, {
+  width: 14,
+  height: 14,
+});

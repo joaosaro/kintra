@@ -47,6 +47,7 @@ export function meta({ loaderData, location, matches }: Route.MetaArgs) {
 }
 
 export const headers = getDiscoveryDocumentHeaders;
+
 export const shouldRevalidate = shouldRevalidateDiscovery;
 
 export async function loader({ params, request }: Route.LoaderArgs) {

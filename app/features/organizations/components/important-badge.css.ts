@@ -41,6 +41,8 @@ export const badge = style({
       textTransform: "none",
       whiteSpace: "normal",
     },
-    "&:hover::after, &:focus-visible::after": { display: "block" },
+    "&:hover::after, &:focus-visible::after": {
+      display: "block",
+    },
   },
 });

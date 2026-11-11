@@ -34,10 +34,16 @@ export const toggle = style({
 
 export const title = style({
   fontWeight: vars.font.strong,
-  "@media": { "screen and (max-width: 560px)": { display: "none" } },
+  "@media": {
+    "screen and (max-width: 560px)": {
+      display: "none",
+    },
+  },
 });
 
-export const percent = style({ fontWeight: vars.font.strong });
+export const percent = style({
+  fontWeight: vars.font.strong,
+});
 
 export const next = style({
   minWidth: 0,
@@ -46,16 +52,26 @@ export const next = style({
   fontSize: 13,
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
-  "@media": { "screen and (max-width: 760px)": { display: "none" } },
+  "@media": {
+    "screen and (max-width: 760px)": {
+      display: "none",
+    },
+  },
 });
 
 export const chevron = style({
   color: vars.color.muted,
   transition: "transform 160ms ease",
-  "@media": { "(prefers-reduced-motion: reduce)": { transition: "none" } },
+  "@media": {
+    "(prefers-reduced-motion: reduce)": {
+      transition: "none",
+    },
+  },
 });
 
-export const chevronOpen = style({ transform: "rotate(180deg)" });
+export const chevronOpen = style({
+  transform: "rotate(180deg)",
+});
 
 export const track = style({
   display: "block",
@@ -73,10 +89,16 @@ export const fill = style({
   borderRadius: vars.radius.round,
   background: vars.color.accent,
   transition: "width 240ms ease",
-  "@media": { "(prefers-reduced-motion: reduce)": { transition: "none" } },
+  "@media": {
+    "(prefers-reduced-motion: reduce)": {
+      transition: "none",
+    },
+  },
 });
 
-export const fillComplete = style({ background: vars.color.positive });
+export const fillComplete = style({
+  background: vars.color.positive,
+});
 
 export const list = style({
   display: "grid",
@@ -101,10 +123,16 @@ export const item = style({
 });
 
 export const itemTodo = style({
-  selectors: { "a&:hover": { background: vars.color.soft } },
+  selectors: {
+    "a&:hover": {
+      background: vars.color.soft,
+    },
+  },
 });
 
-export const itemNext = style({ background: vars.color.accentSoft });
+export const itemNext = style({
+  background: vars.color.accentSoft,
+});
 
 export const check = style({
   display: "inline-flex",
@@ -125,8 +153,14 @@ export const checkDone = style({
   color: vars.color.white,
 });
 
-export const itemLabel = style({ fontWeight: vars.font.label });
-export const itemLabelDone = style({ color: vars.color.muted, textDecoration: "line-through" });
+export const itemLabel = style({
+  fontWeight: vars.font.label,
+});
+
+export const itemLabelDone = style({
+  color: vars.color.muted,
+  textDecoration: "line-through",
+});
 
 export const importantChip = style({
   padding: "2px 8px",
@@ -151,7 +185,11 @@ export const visuallyHidden = style({
   whiteSpace: "nowrap",
 });
 
-export const badge = style({ display: "grid", gap: 6, minWidth: 0 });
+export const badge = style({
+  display: "grid",
+  gap: 6,
+  minWidth: 0,
+});
 
 export const badgeRow = style({
   display: "flex",
@@ -162,4 +200,8 @@ export const badgeRow = style({
   fontWeight: vars.font.label,
 });
 
-export const badgeNext = style({ margin: 0, color: vars.color.muted, fontSize: 13 });
+export const badgeNext = style({
+  margin: 0,
+  color: vars.color.muted,
+  fontSize: 13,
+});

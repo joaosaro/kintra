@@ -10,9 +10,13 @@ export const root = style({
   whiteSpace: "nowrap",
 });
 
-export const toneInk = style({ color: vars.color.ink });
+export const toneInk = style({
+  color: vars.color.ink,
+});
 
-export const toneInverse = style({ color: vars.color.paper });
+export const toneInverse = style({
+  color: vars.color.paper,
+});
 
 /** The coral `e` tucked over the `a` — common ground, built into the name. */
 export const accent = style({

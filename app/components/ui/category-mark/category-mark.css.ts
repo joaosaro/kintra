@@ -10,4 +10,8 @@ export const mark = style({
   color: "var(--category-fg)",
   background: "var(--category-bg)",
 });
-export const glyph = style({ width: "28px", height: "28px" });
+
+export const glyph = style({
+  width: "28px",
+  height: "28px",
+});

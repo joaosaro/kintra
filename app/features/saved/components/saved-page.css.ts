@@ -2,12 +2,17 @@ import { globalStyle, style } from "@vanilla-extract/css";
 
 import { vars } from "~/styles/theme.css";
 
-export const page = style({ minHeight: "100vh", background: vars.color.paper });
+export const page = style({
+  minHeight: "100vh",
+  background: vars.color.paper,
+});
+
 export const main = style({
   width: "min(100% - 36px, 860px)",
   margin: "0 auto",
   padding: "clamp(48px, 7vw, 80px) 0 96px",
 });
+
 export const eyebrow = style({
   margin: "0 0 14px",
   color: vars.color.accent,
@@ -16,6 +21,7 @@ export const eyebrow = style({
   letterSpacing: ".12em",
   textTransform: "uppercase",
 });
+
 export const title = style({
   margin: "0 0 40px",
   fontSize: "clamp(38px, 6vw, 68px)",
@@ -23,6 +29,7 @@ export const title = style({
   letterSpacing: "-.055em",
   lineHeight: 0.98,
 });
+
 export const empty = style({
   padding: "56px 0",
   color: vars.color.muted,
@@ -30,10 +37,12 @@ export const empty = style({
   lineHeight: 1.6,
   borderTop: `1px solid ${vars.color.line}`,
 });
+
 export const list = style({
   display: "grid",
   borderTop: `1px solid ${vars.color.line}`,
 });
+
 export const item = style({
   display: "grid",
   gridTemplateColumns: "minmax(0,1fr) auto",
@@ -41,13 +50,19 @@ export const item = style({
   alignItems: "center",
   padding: "20px 0",
   borderBottom: `1px solid ${vars.color.line}`,
-  "@media": { "screen and (max-width: 560px)": { gridTemplateColumns: "1fr" } },
+  "@media": {
+    "screen and (max-width: 560px)": {
+      gridTemplateColumns: "1fr",
+    },
+  },
 });
+
 export const itemLink = style({
   display: "block",
   textDecoration: "none",
   color: "inherit",
 });
+
 export const itemCategory = style({
   margin: "0 0 4px",
   color: vars.color.accent,
@@ -56,12 +71,24 @@ export const itemCategory = style({
   letterSpacing: ".1em",
   textTransform: "uppercase",
 });
-export const itemName = style({ margin: "0 0 4px", fontSize: 20, fontWeight: 550 });
-globalStyle(`${itemLink}:hover ${itemName}`, { textDecoration: "underline" });
+
+export const itemName = style({
+  margin: "0 0 4px",
+  fontSize: 20,
+  fontWeight: 550,
+});
+
+globalStyle(`${itemLink}:hover ${itemName}`, {
+  textDecoration: "underline",
+});
+
 export const itemMeta = style({
   margin: 0,
   color: vars.color.muted,
   fontSize: 14,
   lineHeight: 1.5,
 });
-export const unsaveForm = style({ flexShrink: 0 });
+
+export const unsaveForm = style({
+  flexShrink: 0,
+});

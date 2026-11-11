@@ -9,8 +9,13 @@ export const alert = style({
   fontSize: 14,
   lineHeight: 1.5,
 });
+
 export const tones = styleVariants({
-  info: { color: vars.color.info, background: vars.color.infoSoft, borderColor: vars.color.info },
+  info: {
+    color: vars.color.info,
+    background: vars.color.infoSoft,
+    borderColor: vars.color.info,
+  },
   success: {
     color: vars.color.positive,
     background: vars.color.positiveSoft,

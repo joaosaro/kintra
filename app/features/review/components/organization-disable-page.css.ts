@@ -8,6 +8,7 @@ export const form = style({
   maxWidth: 640,
   paddingTop: 36,
 });
+
 export const explanation = style({
   display: "grid",
   gap: 8,
@@ -19,7 +20,11 @@ export const explanation = style({
   fontSize: 15,
   lineHeight: 1.55,
 });
-globalStyle(`${explanation} p`, { margin: 0 });
+
+globalStyle(`${explanation} p`, {
+  margin: 0,
+});
+
 export const confirm = style({
   display: "flex",
   alignItems: "flex-start",
@@ -27,5 +32,14 @@ export const confirm = style({
   fontSize: 15,
   lineHeight: 1.5,
 });
-globalStyle(`${confirm} input`, { marginTop: 4 });
-export const actions = style({ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 });
+
+globalStyle(`${confirm} input`, {
+  marginTop: 4,
+});
+
+export const actions = style({
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  gap: 12,
+});

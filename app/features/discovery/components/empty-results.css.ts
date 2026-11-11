@@ -12,5 +12,12 @@ export const empty = style({
   color: vars.color.muted,
 });
 
-globalStyle(`${empty} svg`, { width: 28, opacity: 0.4, marginBottom: 4 });
-globalStyle(`${empty} p`, { margin: 0, lineHeight: 1.5 });
+globalStyle(`${empty} svg`, {
+  width: 28,
+  opacity: 0.4,
+  marginBottom: 4,
+});
+globalStyle(`${empty} p`, {
+  margin: 0,
+  lineHeight: 1.5,
+});

@@ -174,6 +174,7 @@ export function meta({ loaderData, location, matches }: Route.MetaArgs) {
 }
 
 export const headers = getDiscoveryDocumentHeaders;
+
 export const shouldRevalidate = shouldRevalidateDiscovery;
 
 // Signed-in state comes from the root loader and saved slugs from a private

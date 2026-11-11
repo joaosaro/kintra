@@ -13,7 +13,10 @@ export const connectionCount = style({
   fontVariantNumeric: "tabular-nums",
 });
 
-globalStyle(`${connectionCount} svg`, { width: 15, height: 15 });
+globalStyle(`${connectionCount} svg`, {
+  width: 15,
+  height: 15,
+});
 
 export const visuallyHidden = style({
   position: "absolute",

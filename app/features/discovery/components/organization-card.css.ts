@@ -12,7 +12,9 @@ export const card = style({
   borderRadius: 14,
   transition: "border-color 140ms ease, box-shadow 140ms ease",
   selectors: {
-    "&:hover": { borderColor: vars.color.lineStrong },
+    "&:hover": {
+      borderColor: vars.color.lineStrong,
+    },
   },
 });
 
@@ -31,7 +33,10 @@ export const select = style({
   cursor: "pointer",
   borderRadius: 14,
   selectors: {
-    "&:focus-visible": { outline: `2px solid ${vars.color.accent}`, outlineOffset: 2 },
+    "&:focus-visible": {
+      outline: `2px solid ${vars.color.accent}`,
+      outlineOffset: 2,
+    },
   },
 });
 
@@ -71,7 +76,9 @@ export const body = style({
   pointerEvents: "none",
 });
 
-globalStyle(`${body} a, ${body} button`, { pointerEvents: "auto" });
+globalStyle(`${body} a, ${body} button`, {
+  pointerEvents: "auto",
+});
 
 export const meta = style({
   display: "flex",
@@ -102,7 +109,11 @@ export const location = style({
   whiteSpace: "nowrap",
 });
 
-globalStyle(`${location} svg`, { width: 12, height: 12, flex: "0 0 12px" });
+globalStyle(`${location} svg`, {
+  width: 12,
+  height: 12,
+  flex: "0 0 12px",
+});
 
 export const title = style({
   margin: 0,
@@ -145,7 +156,10 @@ export const profileLink = style({
   fontWeight: 700,
 });
 
-globalStyle(`${profileLink} svg`, { width: 14, height: 14 });
+globalStyle(`${profileLink} svg`, {
+  width: 14,
+  height: 14,
+});
 
 export const saveSlot = style({
   position: "relative",

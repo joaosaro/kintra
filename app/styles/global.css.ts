@@ -24,8 +24,13 @@ globalStyle("button, input, textarea, select", {
   font: "inherit",
 });
 
-globalStyle("a", { color: "inherit", textDecoration: "none" });
-globalStyle("button", { cursor: "pointer" });
+globalStyle("a", {
+  color: "inherit",
+  textDecoration: "none",
+});
+globalStyle("button", {
+  cursor: "pointer",
+});
 globalStyle(":focus-visible", {
   outline: `3px solid color-mix(in srgb, ${vars.color.accent} 55%, transparent)`,
   outlineOffset: "3px",

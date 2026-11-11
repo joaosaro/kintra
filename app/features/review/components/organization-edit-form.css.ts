@@ -3,7 +3,11 @@ import { globalStyle, style } from "@vanilla-extract/css";
 import { vars } from "~/styles/theme.css";
 import { zIndex } from "~/styles/z-index";
 
-export const page = style({ minHeight: "100vh", background: vars.color.paper });
+export const page = style({
+  minHeight: "100vh",
+  background: vars.color.paper,
+});
+
 export const main = style({
   width: "min(100% - 36px, 820px)",
   margin: "0 auto",
@@ -72,7 +76,11 @@ globalStyle(`${header} h1`, {
   lineHeight: 1.1,
 });
 
-export const form = style({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 0 });
+export const form = style({
+  display: "grid",
+  gridTemplateColumns: "minmax(0, 1fr)",
+  gap: 0,
+});
 
 export const formError = style({
   padding: 14,
@@ -99,7 +107,10 @@ export const sectionTitle = style({
   color: vars.color.muted,
 });
 
-export const fields = style({ display: "grid", gap: 16 });
+export const fields = style({
+  display: "grid",
+  gap: 16,
+});
 
 export const columns = style({
   display: "grid",
@@ -111,6 +122,7 @@ export const columns = style({
     },
   },
 });
+
 export const identityRow = style({
   display: "grid",
   gridTemplateColumns: "minmax(0,1fr) 148px",
@@ -174,7 +186,10 @@ export const error = style({
   color: vars.color.danger,
 });
 
-export const radioGroup = style({ display: "grid", gap: 8 });
+export const radioGroup = style({
+  display: "grid",
+  gap: 8,
+});
 
 export const fieldLabel = style({
   fontSize: 13,
@@ -190,9 +205,16 @@ export const fieldset = style({
   border: 0,
 });
 
-export const combobox = style({ display: "grid", gap: 10 });
+export const combobox = style({
+  display: "grid",
+  gap: 10,
+});
 
-export const chips = style({ display: "flex", flexWrap: "wrap", gap: 8 });
+export const chips = style({
+  display: "flex",
+  flexWrap: "wrap",
+  gap: 8,
+});
 
 export const chip = style({
   display: "inline-flex",
@@ -220,10 +242,16 @@ export const chipRemove = style({
   lineHeight: 1,
   color: vars.color.muted,
   padding: 0,
-  selectors: { "&:hover": { color: vars.color.ink } },
+  selectors: {
+    "&:hover": {
+      color: vars.color.ink,
+    },
+  },
 });
 
-export const comboboxControl = style({ position: "relative" });
+export const comboboxControl = style({
+  position: "relative",
+});
 
 export const comboboxInput = style({
   display: "block",
@@ -265,7 +293,11 @@ export const comboboxOption = style({
   fontSize: 14,
   cursor: "pointer",
   color: vars.color.ink,
-  selectors: { "&:hover": { background: vars.color.soft } },
+  selectors: {
+    "&:hover": {
+      background: vars.color.soft,
+    },
+  },
 });
 
 export const comboboxOptionCustom = style({
@@ -292,7 +324,10 @@ export const locationMap = style({
   border: `1px solid ${vars.color.line}`,
 });
 
-globalStyle(`${locationMap} .maplibregl-map`, { width: "100%", height: "100%" });
+globalStyle(`${locationMap} .maplibregl-map`, {
+  width: "100%",
+  height: "100%",
+});
 
 export const mapHint = style({
   margin: 0,
@@ -326,7 +361,11 @@ export const saveBtn = style({
   fontWeight: 650,
   fontSize: 15,
   cursor: "pointer",
-  selectors: { "&:hover": { opacity: 0.9 } },
+  selectors: {
+    "&:hover": {
+      opacity: 0.9,
+    },
+  },
 });
 
 export const errorMessage = style({
@@ -345,7 +384,11 @@ export const dangerZone = style({
   borderRadius: vars.radius.control,
   background: vars.color.dangerSoft,
 });
-globalStyle(`${dangerZone} h2`, { margin: 0, fontSize: 18 });
+
+globalStyle(`${dangerZone} h2`, {
+  margin: 0,
+  fontSize: 18,
+});
 globalStyle(`${dangerZone} p`, {
   margin: "6px 0 0",
   color: vars.color.muted,

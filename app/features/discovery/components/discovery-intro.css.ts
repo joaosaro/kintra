@@ -72,13 +72,23 @@ globalStyle(`${trustLine} svg`, {
 });
 
 const pinPulse = keyframes({
-  "0%, 100%": { opacity: 0.45, transform: "translateY(0) scale(0.88)" },
-  "45%": { opacity: 1, transform: "translateY(-4px) scale(1)" },
+  "0%, 100%": {
+    opacity: 0.45,
+    transform: "translateY(0) scale(0.88)",
+  },
+  "45%": {
+    opacity: 1,
+    transform: "translateY(-4px) scale(1)",
+  },
 });
 
 const routeDraw = keyframes({
-  "0%": { transform: "scaleX(0.18)" },
-  "55%, 100%": { transform: "scaleX(1)" },
+  "0%": {
+    transform: "scaleX(0.18)",
+  },
+  "55%, 100%": {
+    transform: "scaleX(1)",
+  },
 });
 
 export const contributeCallout = style({

@@ -4,9 +4,16 @@ import { vars } from "~/styles/theme.css";
 import { zIndex } from "~/styles/z-index";
 
 const enter = keyframes({
-  from: { opacity: 0, transform: "translateY(8px)" },
-  to: { opacity: 1, transform: "translateY(0)" },
+  from: {
+    opacity: 0,
+    transform: "translateY(8px)",
+  },
+  to: {
+    opacity: 1,
+    transform: "translateY(0)",
+  },
 });
+
 export const preview = style({
   position: "absolute",
   left: 24,
@@ -35,12 +42,14 @@ export const preview = style({
     },
   },
 });
+
 export const closeSlot = style({
   position: "absolute",
   top: 8,
   right: 8,
   zIndex: 1,
 });
+
 export const media = style({
   display: "grid",
   minHeight: 150,
@@ -49,8 +58,13 @@ export const media = style({
   borderRadius: 6,
   border: `1px solid ${vars.color.line}`,
   background: vars.color.white,
-  "@media": { "screen and (max-width: 720px)": { minHeight: 110 } },
+  "@media": {
+    "screen and (max-width: 720px)": {
+      minHeight: 110,
+    },
+  },
 });
+
 globalStyle(`${media} img`, {
   width: "100%",
   height: "100%",
@@ -59,28 +73,71 @@ globalStyle(`${media} img`, {
   boxSizing: "border-box",
   objectFit: "contain",
 });
-export const mediaFallback = style([media, { position: "relative" }]);
-export const copy = style({ minWidth: 0, padding: "6px 34px 6px 0" });
-globalStyle(`${copy} h2`, { margin: "3px 0 5px", fontSize: 20, lineHeight: 1.15 });
-globalStyle(`${copy} > p`, { margin: "5px 0", fontSize: 13, lineHeight: 1.4 });
-export const description = style({ whiteSpace: "pre-line" });
-export const category = style({ margin: "0 !important", fontWeight: 700 });
+
+export const mediaFallback = style([
+  media,
+  {
+    position: "relative",
+  },
+]);
+
+export const copy = style({
+  minWidth: 0,
+  padding: "6px 34px 6px 0",
+});
+
+globalStyle(`${copy} h2`, {
+  margin: "3px 0 5px",
+  fontSize: 20,
+  lineHeight: 1.15,
+});
+globalStyle(`${copy} > p`, {
+  margin: "5px 0",
+  fontSize: 13,
+  lineHeight: 1.4,
+});
+
+export const description = style({
+  whiteSpace: "pre-line",
+});
+
+export const category = style({
+  margin: "0 !important",
+  fontWeight: 700,
+});
+
 export const meta = style({
   display: "flex",
   gap: 5,
   alignItems: "center",
   color: vars.color.muted,
 });
-globalStyle(`${meta} svg`, { width: 17 });
+
+globalStyle(`${meta} svg`, {
+  width: 17,
+});
+
 export const status = style({});
-globalStyle(`${status} strong`, { color: vars.color.accent });
+
+globalStyle(`${status} strong`, {
+  color: vars.color.accent,
+});
+
 export const actions = style({
   display: "flex",
   gap: 8,
   marginTop: 8,
-  "@media": { "screen and (max-width: 620px)": { flexDirection: "column" } },
+  "@media": {
+    "screen and (max-width: 620px)": {
+      flexDirection: "column",
+    },
+  },
 });
-globalStyle(`${actions} svg`, { width: 16, height: 16 });
+
+globalStyle(`${actions} svg`, {
+  width: 16,
+  height: 16,
+});
 
 /** Compact card anchored to the selected map dot (see OrganizationMapPopup). */
 export const popupCard = style({
@@ -95,6 +152,7 @@ export const popupCard = style({
   boxShadow: vars.shadow.floating,
   animation: `${enter} 200ms ease both`,
 });
+
 globalStyle(`${popupCard} ${media}`, {
   minHeight: 112,
   height: 112,
@@ -102,18 +160,36 @@ globalStyle(`${popupCard} ${media}`, {
   borderRadius: 0,
   borderBottom: `1px solid ${vars.color.line}`,
 });
-globalStyle(`${popupCard} ${media} img`, { maxHeight: 112 });
-globalStyle(`${popupCard} ${copy}`, { padding: "10px 14px 14px" });
-globalStyle(`${popupCard} ${copy} h2`, { fontSize: 16, margin: "2px 0 4px" });
-globalStyle(`${popupCard} ${copy} > p`, { fontSize: 12.5, margin: "3px 0" });
-globalStyle(`${popupCard} ${actions}`, { flexDirection: "row", marginTop: 10 });
+globalStyle(`${popupCard} ${media} img`, {
+  maxHeight: 112,
+});
+globalStyle(`${popupCard} ${copy}`, {
+  padding: "10px 14px 14px",
+});
+globalStyle(`${popupCard} ${copy} h2`, {
+  fontSize: 16,
+  margin: "2px 0 4px",
+});
+globalStyle(`${popupCard} ${copy} > p`, {
+  fontSize: 12.5,
+  margin: "3px 0",
+});
+globalStyle(`${popupCard} ${actions}`, {
+  flexDirection: "row",
+  marginTop: 10,
+});
 
 /** Strips MapLibre's default popup chrome — the card draws its own. */
-export const popupShell = style({ zIndex: zIndex.mapPopup });
+export const popupShell = style({
+  zIndex: zIndex.mapPopup,
+});
+
 globalStyle(`${popupShell} .maplibregl-popup-content`, {
   padding: 0,
   background: "transparent",
   boxShadow: "none",
   borderRadius: 0,
 });
-globalStyle(`${popupShell} .maplibregl-popup-tip`, { display: "none" });
+globalStyle(`${popupShell} .maplibregl-popup-tip`, {
+  display: "none",
+});

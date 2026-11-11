@@ -1,4 +1,5 @@
 import js from "@eslint/js";
+import stylistic from "@stylistic/eslint-plugin";
 import prettier from "eslint-config-prettier";
 import importPlugin from "eslint-plugin-import";
 import jsxA11y from "eslint-plugin-jsx-a11y";
@@ -18,16 +19,27 @@ export default tseslint.config(
   prettier,
 
   {
+    // Style rules are errors, not warnings, so they hold for people and AI agents alike
+    // (`npm run lint` allows zero warnings). ESLint 9 deprecated its built-in formatting rules;
+    // the @stylistic versions are the maintained replacements.
     files: ["**/*.{js,jsx,ts,tsx}"],
+    plugins: { "@stylistic": stylistic },
     rules: {
       curly: ["error", "all"],
-      "brace-style": ["error", "1tbs", { allowSingleLine: false }],
+      "@stylistic/brace-style": ["error", "1tbs", { allowSingleLine: false }],
       "nonblock-statement-body-position": ["error", "below"],
-      "padding-line-between-statements": [
-        "warn",
+      "@stylistic/lines-between-class-members": [
+        "error",
+        "always",
+        { exceptAfterSingleLine: true },
+      ],
+      "@stylistic/padding-line-between-statements": [
+        "error",
         { blankLine: "always", prev: "import", next: "*" },
         { blankLine: "any", prev: "import", next: "import" },
         { blankLine: "always", prev: "*", next: "return" },
+        { blankLine: "always", prev: "*", next: "export" },
+        { blankLine: "always", prev: "export", next: "*" },
         {
           blankLine: "always",
           prev: ["const", "let", "var"],
@@ -44,6 +56,18 @@ export default tseslint.config(
           next: ["const", "let", "var"],
         },
       ],
+    },
+  },
+
+  {
+    // vanilla-extract styles: one CSS property per line, even when the object would fit on one.
+    files: ["**/*.css.ts"],
+    rules: {
+      "@stylistic/object-curly-newline": [
+        "error",
+        { ObjectExpression: { minProperties: 1, consistent: true } },
+      ],
+      "@stylistic/object-property-newline": ["error", { allowAllPropertiesOnSameLine: false }],
     },
   },
 

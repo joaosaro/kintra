@@ -53,6 +53,7 @@ const meta = {
 } satisfies Meta<typeof SiteHeader>;
 
 export default meta;
+
 type Story = StoryObj<typeof meta>;
 
 export const SignedOut: Story = {
