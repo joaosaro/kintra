@@ -25,6 +25,7 @@ export type ProfileHeroProps = {
 export type ProfileActionsPanelProps = {
   handleShare: () => void;
   isAuthenticated: boolean;
+  isCurator: boolean;
   isOwner: boolean;
   isSaved: boolean;
   organization: OrganizationDetail;

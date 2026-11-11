@@ -88,6 +88,7 @@ export function OrganizationProfile({
                 <ProfileActionsPanel
                   handleShare={handleShare}
                   isAuthenticated={isAuthenticated}
+                  isCurator={isCurator}
                   isOwner={isOwner}
                   isSaved={isSaved}
                   organization={organization}

@@ -13,6 +13,7 @@ import type { ProfileActionsPanelProps } from "./organization-profile.types";
 export function ProfileActionsPanel({
   handleShare,
   isAuthenticated,
+  isCurator,
   isOwner,
   isSaved,
   organization,
@@ -68,6 +69,7 @@ export function ProfileActionsPanel({
       </span>
       <OrganizationActionsMenu
         isAuthenticated={isAuthenticated}
+        isCurator={isCurator}
         isOwner={isOwner}
         organization={organization}
       />
