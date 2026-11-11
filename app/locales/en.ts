@@ -1255,6 +1255,24 @@ const en = {
   "A walking group that changes route": "A walking group that changes route",
   "A collective that meets in homes or cafés": "A collective that meets in homes or cafés",
   "For example": "For example",
+  "Disable {{name}}": "Disable {{name}}",
+  "It disappears from the map, search, its public page, saved lists and member profiles. Its owner can no longer edit it.":
+    "It disappears from the map, search, its public page, saved lists and member profiles. Its owner can no longer edit it.",
+  "Nothing is deleted: photos, claims and connections are kept, so it can be restored later.":
+    "Nothing is deleted: photos, claims and connections are kept, so it can be restored later.",
+  "Internal only. Not shown to the owner or the public.":
+    "Internal only. Not shown to the owner or the public.",
+  "I understand {{name}} will no longer appear on Kintrae.":
+    "I understand {{name}} will no longer appear on Kintrae.",
+  "Disable organization": "Disable organization",
+  "Add a reason and confirm before disabling.": "Add a reason and confirm before disabling.",
+  "Could not disable the organization. Please try again.":
+    "Could not disable the organization. Please try again.",
+  "Hide it from Kintrae without deleting anything. You will be asked for a reason.":
+    "Hide it from Kintrae without deleting anything. You will be asked for a reason.",
+  "Disable…": "Disable…",
+  "Organization disabled. It no longer appears on Kintrae.":
+    "Organization disabled. It no longer appears on Kintrae.",
   "Before you submit images": "Before you submit images",
   "I have the rights or permission to share these images and let Kintrae use them in the directory. Anyone clearly identifiable agreed to publication; for a child, I have permission from a parent or legal guardian.":
     "I have the rights or permission to share these images and let Kintrae use them in the directory. Anyone clearly identifiable agreed to publication; for a child, I have permission from a parent or legal guardian.",
@@ -1325,8 +1343,8 @@ const en = {
   "Optional, but it adds more relevance to the profile.":
     "Optional, but it adds more relevance to the profile.",
   "Request removal": "Request removal",
-  "A curator will review your request. If approved, {{name}} and its photos are permanently deleted from Kintrae.":
-    "A curator will review your request. If approved, {{name}} and its photos are permanently deleted from Kintrae.",
+  "A curator will review your request. If approved, {{name}} is removed from Kintrae.":
+    "A curator will review your request. If approved, {{name}} is removed from Kintrae.",
   "Why should this organization be removed?": "Why should this organization be removed?",
   "Send removal request": "Send removal request",
   "We could not remove you as manager. Try again.":
@@ -1344,16 +1362,18 @@ const en = {
   "Removal requests": "Removal requests",
   "Curator note": "Curator note",
   Reason: "Reason",
-  "I understand that deleting removes the organization, its photos, claims, connections, and saves permanently.":
-    "I understand that deleting removes the organization, its photos, claims, connections, and saves permanently.",
-  "Delete organization": "Delete organization",
+  "I understand that removing hides the organization from Kintrae. Its data is kept and can be restored.":
+    "I understand that removing hides the organization from Kintrae. Its data is kept and can be restored.",
+  "Remove organization": "Remove organization",
   "Keep organization": "Keep organization",
   "Confirm that you understand deletion is permanent.":
     "Confirm that you understand deletion is permanent.",
+  "Confirm that you understand the organization will be removed.":
+    "Confirm that you understand the organization will be removed.",
   "We could not complete the removal review. Reload and try again.":
     "We could not complete the removal review. Reload and try again.",
-  "Representatives asked for these organizations to be deleted. Check the reason before approving; deletion cannot be undone.":
-    "Representatives asked for these organizations to be deleted. Check the reason before approving; deletion cannot be undone.",
+  "Representatives asked for these organizations to be removed. Check the reason before approving; approved organizations are hidden from Kintrae, not deleted.":
+    "Representatives asked for these organizations to be removed. Check the reason before approving; approved organizations are hidden from Kintrae, not deleted.",
   "or use your email": "or use your email",
   "Continue with email": "Continue with email",
   "6-digit code": "6-digit code",

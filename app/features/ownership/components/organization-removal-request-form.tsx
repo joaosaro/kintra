@@ -27,10 +27,9 @@ export function OrganizationRemovalRequestForm({
       <Form className={styles.form} method="post">
         <input name="organizationId" type="hidden" value={organizationId} />
         <p className={styles.muted}>
-          {t(
-            "A curator will review your request. If approved, {{name}} and its photos are permanently deleted from Kintrae.",
-            { name: organizationName },
-          )}
+          {t("A curator will review your request. If approved, {{name}} is removed from Kintrae.", {
+            name: organizationName,
+          })}
         </p>
         <label className={styles.field}>
           <strong>{t("Why should this organization be removed?")}</strong>

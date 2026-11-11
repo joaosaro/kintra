@@ -1,5 +1,3 @@
-import { createSupabaseAdminClient } from "~/lib/supabase.server";
-
 import type { OrganizationRemovalRequest } from "./types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
@@ -105,31 +103,15 @@ export async function reviewOrganizationRemovalRequest(
   decision: "approved" | "rejected",
   reviewNote: string | null,
 ) {
-  const { data, error } = await supabase.rpc("review_organization_removal_request", {
+  const { error } = await supabase.rpc("review_organization_removal_request", {
     decision,
     request_id: requestId,
     reviewer_note: reviewNote,
   });
 
+  // Approving archives (soft-deletes) the organization; its photos and logo are kept so it can be
+  // restored. Permanent deletion only happens directly in the database.
   if (error) {
     throw error;
-  }
-
-  const objectPaths = Array.isArray(data)
-    ? data.filter((path): path is string => typeof path === "string" && path.length > 0)
-    : [];
-
-  if (objectPaths.length === 0) {
-    return;
-  }
-
-  // The organization is already deleted; a storage failure leaves orphaned
-  // files, not a visible record, so log it instead of failing the review.
-  const { error: storageError } = await createSupabaseAdminClient()
-    .storage.from("submission-photos")
-    .remove(Array.from(new Set(objectPaths)));
-
-  if (storageError) {
-    console.error("Unable to remove media for a deleted organization.", storageError);
   }
 }

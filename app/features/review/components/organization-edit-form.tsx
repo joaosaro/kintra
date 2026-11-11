@@ -30,6 +30,8 @@ type OrganizationEditFormProps = {
   canEditDisclosures?: boolean;
   canEditEntityType?: boolean;
   canEditModeration?: boolean;
+  /** Curator-only link to disable (archive) the organization. */
+  disablePath?: string;
   canManageMedia?: boolean;
   cancelPath?: string;
   errors?: OrganizationEditErrors;
@@ -42,6 +44,7 @@ type OrganizationEditFormProps = {
 export function OrganizationEditForm({
   canEditEntityType = true,
   canEditModeration = true,
+  disablePath,
   canEditDisclosures = canEditModeration,
   canManageMedia = true,
   cancelPath = "/review",
@@ -173,6 +176,22 @@ export function OrganizationEditForm({
             </Alert>
           ) : null}
         </Form>
+
+        {disablePath ? (
+          <section className={styles.dangerZone} aria-labelledby="disable-organization-heading">
+            <div>
+              <h2 id="disable-organization-heading">{t("Disable organization")}</h2>
+              <p>
+                {t(
+                  "Hide it from Kintrae without deleting anything. You will be asked for a reason.",
+                )}
+              </p>
+            </div>
+            <ButtonLink to={localizedPath(disablePath)} variant="danger">
+              {t("Disable…")}
+            </ButtonLink>
+          </section>
+        ) : null}
 
         {showCompletion ? (
           <ProfileCompletionCard completion={completion} fieldIds={profileCompletionFieldIds} />

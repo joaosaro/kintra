@@ -21,7 +21,9 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const { headers, supabase } = await requireCurator(request, localizePath(locale, "/review"));
   const { photosBySubmission, submissions } = await listPendingSubmissionsWithPhotos(supabase);
 
-  return data({ submissions, photosBySubmission }, { headers });
+  const disabled = new URL(request.url).searchParams.has("disabled");
+
+  return data({ disabled, submissions, photosBySubmission }, { headers });
 }
 
 export async function action({ params, request }: Route.ActionArgs) {
@@ -35,6 +37,7 @@ export async function action({ params, request }: Route.ActionArgs) {
 export default function Review({ loaderData }: Route.ComponentProps) {
   return (
     <ReviewQueue
+      disabled={loaderData.disabled}
       submissions={loaderData.submissions}
       photosBySubmission={loaderData.photosBySubmission}
     />
