@@ -93,6 +93,9 @@ checkboxes, so no extra attestation). Kintrae lists communities that are:
 - meant to last, held together by a shared sense of belonging rather than a
   one-off project or a single material goal.
 
+Each criterion shows two short example lists, "We list" (✓) and "We don't
+list" (✗), side by side (stacked on narrow screens).
+
 Moderation remains the enforcement point.
 
 ## Lifecycle

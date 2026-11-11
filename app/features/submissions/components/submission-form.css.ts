@@ -70,25 +70,56 @@ export const eligibility = style({
 });
 globalStyle(`${eligibility} h3`, { margin: 0, fontSize: 18 });
 globalStyle(`${eligibility} p`, { margin: 0, color: vars.color.muted, fontSize: 15 });
-globalStyle(`${eligibility} ul`, {
+export const eligibilityCriteria = style({
   display: "grid",
-  gap: 10,
+  gap: 14,
   margin: 0,
   padding: 0,
   listStyle: "none",
 });
-globalStyle(`${eligibility} li`, {
-  position: "relative",
-  paddingLeft: 28,
+export const eligibilityCriterion = style({
+  display: "grid",
+  gap: 10,
+  paddingTop: 14,
+  borderTop: `1px solid ${vars.color.line}`,
+});
+export const eligibilityCriterionText = style({
+  margin: 0,
   fontSize: 15,
   lineHeight: 1.55,
 });
-globalStyle(`${eligibility} li::before`, {
-  content: '"✓"',
-  position: "absolute",
-  left: 0,
-  color: vars.color.accent,
-  fontWeight: 750,
+globalStyle(`${eligibility} ${eligibilityCriterionText}`, { color: "inherit" });
+export const eligibilityExamples = style({
+  display: "grid",
+  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+  gap: 10,
+  "@media": {
+    "screen and (max-width: 560px)": { gridTemplateColumns: "1fr" },
+  },
+});
+const eligibilityExamplesHeading = style({
+  display: "flex",
+  gap: 6,
+  margin: "0 0 4px",
+  fontSize: 13,
+  fontWeight: 700,
+});
+export const eligibilityFitsHeading = style([
+  eligibilityExamplesHeading,
+  { color: vars.color.positive },
+]);
+export const eligibilityExcludesHeading = style([
+  eligibilityExamplesHeading,
+  { color: vars.color.danger },
+]);
+export const eligibilityExampleList = style({
+  display: "grid",
+  gap: 4,
+  margin: 0,
+  paddingLeft: 18,
+  color: vars.color.muted,
+  fontSize: 14,
+  lineHeight: 1.45,
 });
 export const privacyNote = style({
   margin: "22px 0 0",

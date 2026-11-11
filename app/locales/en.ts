@@ -1221,6 +1221,24 @@ const en = {
   "Meant to last.": "Meant to last.",
   "More than a one-off project or a single material goal: people share a sense of belonging and keep it going together.":
     "More than a one-off project or a single material goal: people share a sense of belonging and keep it going together.",
+  "We list": "We list",
+  "We don't list": "We don't list",
+  "A residents' association anyone in the neighbourhood can join":
+    "A residents' association anyone in the neighbourhood can join",
+  "A running club that welcomes new people": "A running club that welcomes new people",
+  "A private group of friends": "A private group of friends",
+  "A club you can only join by invitation": "A club you can only join by invitation",
+  "A volunteer food bank with a paid coordinator": "A volunteer food bank with a paid coordinator",
+  "An association whose fees only cover its costs":
+    "An association whose fees only cover its costs",
+  "A shop, studio or paid class": "A shop, studio or paid class",
+  "A “community” that mainly exists to sell courses or products":
+    "A “community” that mainly exists to sell courses or products",
+  "A community garden looked after year after year":
+    "A community garden looked after year after year",
+  "A collective that meets regularly": "A collective that meets regularly",
+  "A one-off event or fundraiser": "A one-off event or fundraiser",
+  "A campaign that ends once its goal is reached": "A campaign that ends once its goal is reached",
   "Before you submit images": "Before you submit images",
   "I have the rights or permission to share these images and let Kintrae use them in the directory. Anyone clearly identifiable agreed to publication; for a child, I have permission from a parent or legal guardian.":
     "I have the rights or permission to share these images and let Kintrae use them in the directory. Anyone clearly identifiable agreed to publication; for a child, I have permission from a parent or legal guardian.",
