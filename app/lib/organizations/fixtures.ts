@@ -19,6 +19,9 @@ export const categories: Category[] = [
 export const getCategory = (key: CategoryKey) =>
   categories.find((category) => category.key === key) ?? categories[categories.length - 1];
 
+/** Translation key for a stored category value (organizations store keys like "education"). */
+export const getCategoryLabel = (value: string) => getCategory(value as CategoryKey).label;
+
 export const predefinedTags: Array<{
   key: TagKey;
   label: TranslationKey;

@@ -4,6 +4,7 @@ import { Link, useFetcher } from "react-router";
 import { Icon } from "~/components/icons";
 import { Button } from "~/components/ui/button";
 import { useLocalizedPath } from "~/lib/i18n-react";
+import { getCategoryLabel } from "~/lib/organizations/fixtures";
 
 import * as styles from "./saved-page.css";
 
@@ -19,7 +20,9 @@ export function SavedItem({ org }: { org: SavedOrganization }) {
   return (
     <div className={styles.item}>
       <Link to={localizedPath(`/organizations/${org.slug}`)} className={styles.itemLink}>
-        <p className={styles.itemCategory}>{org.categories[0] ?? org.primaryCategory}</p>
+        <p className={styles.itemCategory}>
+          {t(getCategoryLabel(org.categories[0] ?? org.primaryCategory))}
+        </p>
         <h2 className={styles.itemName}>{org.name}</h2>
         <p className={styles.itemMeta}>
           {[org.neighborhood, org.city].filter(Boolean).join(", ")}

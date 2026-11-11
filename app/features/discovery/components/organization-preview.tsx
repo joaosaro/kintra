@@ -4,7 +4,7 @@ import { Icon } from "~/components/icons";
 import { Button, ButtonLink, IconButton } from "~/components/ui/button";
 import { CommunityIllustration } from "~/components/ui/community-illustration";
 import { useLocalizedPath } from "~/lib/i18n-react";
-import { getCategory } from "~/lib/organizations/fixtures";
+import { getCategory, getCategoryLabel } from "~/lib/organizations/fixtures";
 
 import * as styles from "./organization-preview.css";
 
@@ -47,7 +47,7 @@ export function OrganizationPreview({
       )}
       <div className={styles.copy}>
         <p className={styles.category} style={{ color: category.text }}>
-          {organization.categories.join(" / ")}
+          {organization.categories.map((item) => t(getCategoryLabel(item))).join(" / ")}
         </p>
         <h2>{organization.name}</h2>
         <p className={styles.meta}>

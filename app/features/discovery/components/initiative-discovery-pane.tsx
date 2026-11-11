@@ -4,6 +4,7 @@ import { Icon } from "~/components/icons";
 import { Button } from "~/components/ui/button";
 import { DiscoveryMap } from "~/features/discovery/components/discovery-map";
 import { useInitiativeBoundary } from "~/features/discovery/hooks/use-initiative-boundary";
+import { getCategoryLabel } from "~/lib/organizations/fixtures";
 import {
   getInitiativeBoundaryRequest,
   getInitiativeAreaScopeLabel,
@@ -103,7 +104,7 @@ export function InitiativeDiscoveryPane({
           <h3>{t("Categories")}</h3>
           <div className={styles.initiativeChips}>
             {visibleTopics.length > 0 ? (
-              visibleTopics.map((topic) => <span key={topic}>{topic}</span>)
+              visibleTopics.map((topic) => <span key={topic}>{t(getCategoryLabel(topic))}</span>)
             ) : (
               <span>{t("No topics found")}</span>
             )}

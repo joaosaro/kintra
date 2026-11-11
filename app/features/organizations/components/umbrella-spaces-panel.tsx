@@ -9,7 +9,7 @@ import { LocationFilterChip } from "~/features/discovery/components/location-fil
 import * as cardStyles from "~/features/discovery/components/organization-card.css";
 import { organizationMatchesLocationFilter } from "~/lib/discovery/location-filtering";
 import { useLocalizedPath } from "~/lib/i18n-react";
-import { getCategory } from "~/lib/organizations/fixtures";
+import { getCategory, getCategoryLabel } from "~/lib/organizations/fixtures";
 import { getPlace, groupByLocation } from "~/lib/organizations/group-by-location";
 import {
   getCityLabel,
@@ -30,7 +30,7 @@ function ChildSpaceList({ spaces }: { spaces: OrganizationSummary[] }) {
     <div className={styles.childSpacesList}>
       {spaces.map((space) => {
         const spaceCategory = getCategory(space.primaryCategory);
-        const categoryLabel = space.categories[0] ?? "";
+        const categoryLabel = space.categories[0] ? t(getCategoryLabel(space.categories[0])) : "";
 
         return (
           <Link
