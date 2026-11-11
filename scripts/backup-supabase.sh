@@ -3,6 +3,8 @@
 # schema, all data (public + auth + storage metadata), roles, and every Storage file.
 # Read-only against Supabase. Needs the Supabase CLI, Docker running, and `supabase login` + `supabase link`.
 #
+# When run in a terminal it then calls scripts/upload-backup-drive.sh to upload an encrypted copy to Drive.
+#
 # Usage: scripts/backup-supabase.sh [output-dir]
 #   default output-dir: ~/supabase-backups/kintra-YYYY-MM-DD
 # The dumps contain real user data: never commit them or put them in a shared folder.
@@ -62,4 +64,13 @@ chmod -R go-rwx "$out_dir"
 
 echo
 echo "Done: $out_dir"
-echo "Next: copy this folder to a second encrypted location. It contains real user data."
+
+# Hand off to the encrypted Drive upload. gpg needs a terminal for the passphrase, so only chain it
+# when run interactively; otherwise (e.g. run by an agent) print the command for the user to run.
+if [ -t 0 ] && [ -t 1 ]; then
+  echo
+  "$repo_root/scripts/upload-backup-drive.sh" "$out_dir"
+else
+  echo "Next: upload an encrypted copy to Google Drive by running, in your own terminal:"
+  echo "  scripts/upload-backup-drive.sh \"$out_dir\""
+fi
