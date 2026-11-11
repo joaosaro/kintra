@@ -20,7 +20,7 @@ Runs `scripts/backup-supabase.sh`, which dumps the linked project with the Supab
 
 3. Read the printed `MANIFEST.txt`. Expect `schema.sql`, `data.sql` (public, auth, and storage metadata), `roles.sql`, and `storage/<bucket>/` files. Sanity check: the number of Storage files should match the `storage.objects` row count in `data.sql`.
 4. Report the folder, file sizes, and storage file count.
-5. Offer the Drive upload (below). Do not run it yourself.
+5. Finish with the Drive upload (below): the script prints the exact `scripts/upload-backup-drive.sh` command for the backup it just made. Give the user that command to run in their own terminal. Do not run it yourself. (When the user runs `scripts/backup-supabase.sh` in their own terminal, it chains into the upload automatically.)
 
 ## Upload to Google Drive (encrypted, keeps 2)
 
@@ -44,4 +44,4 @@ Auth provider settings (Google OAuth client id and secret, redirect URLs, email 
 
 ## Restoring (not yet tested end to end)
 
-Create a new Supabase project, apply `roles.sql`, `schema.sql`, then `data.sql` (e.g. `psql "$DB_URL" -f ...`), then re-upload `storage/<bucket>` with `supabase --experimental storage cp -r`. Offer to rehearse this against a local Supabase (`supabase start`) before relying on it, and fix this section with whatever that turns up.
+If restoring from Drive, first download the newest `kintra-YYYY-MM-DD.tar.gz.gpg` from the backup folder and unpack it with `gpg -d kintra-YYYY-MM-DD.tar.gz.gpg | tar -xz` (needs the passphrase). Then create a new Supabase project, apply `roles.sql`, `schema.sql`, then `data.sql` (e.g. `psql "$DB_URL" -f ...`), then re-upload `storage/<bucket>` with `supabase --experimental storage cp -r`. Offer to rehearse this against a local Supabase (`supabase start`) before relying on it, and fix this section with whatever that turns up.
