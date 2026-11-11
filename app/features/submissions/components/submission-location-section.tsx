@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Field, Select } from "~/components/ui/field";
 import { LocationVisibilityOptions } from "~/features/organizations/components/location-visibility-options";
 import { cities } from "~/lib/organizations/cities";
+import { getMapStartView } from "~/lib/organizations/map-start-view";
 
 import { AddressAutocomplete } from "./address-autocomplete";
 import { ErrorText } from "./error-text";
@@ -23,6 +25,7 @@ export function SubmissionLocationSection({
   values,
 }: SubmissionLocationSectionProps) {
   const { t } = useTranslation();
+  const [neighborhood, setNeighborhood] = useState(values.neighborhood);
 
   return (
     <section className={styles.section}>
@@ -50,7 +53,11 @@ export function SubmissionLocationSection({
         </Field>
         <div className={styles.fieldset}>
           <span className={styles.fieldLabel}>{t("Neighborhood")}</span>
-          <NeighborhoodCombobox city={selectedCity} initialValue={values.neighborhood} />
+          <NeighborhoodCombobox
+            city={selectedCity}
+            initialValue={values.neighborhood}
+            onChange={setNeighborhood}
+          />
           <ErrorText>{errors.neighborhood}</ErrorText>
         </div>
         <AddressAutocomplete
@@ -58,6 +65,7 @@ export function SubmissionLocationSection({
           initialLat={values.latitude}
           initialLng={values.longitude}
           latError={errors.latitude}
+          mapStartView={getMapStartView(selectedCity, neighborhood)}
         />
         <fieldset className={styles.fieldset}>
           <legend>{t("Location privacy")}</legend>

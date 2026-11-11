@@ -43,7 +43,7 @@ export function SubmissionEligibilityChecklist() {
 
   return (
     <section aria-labelledby="eligibility-heading" className={styles.eligibility}>
-      <h3 id="eligibility-heading">{t("Before you submit")}</h3>
+      <h2 id="eligibility-heading">{t("Before you submit")}</h2>
       <p>{t("Kintrae lists communities that are:")}</p>
       <ul className={styles.eligibilityCriteria}>
         {criteria.map((criterion) => (

@@ -528,8 +528,6 @@ const en = {
     "You control whether each connection is visible on the organization page.",
   "This is self-declared. It does not verify membership or give management access.":
     "This is self-declared. It does not verify membership or give management access.",
-  "Has a space: centered on a permanent venue, such as a cultural association or cooperative bookstore. No fixed space: not tied to one venue, such as a mutual-aid network or regular board game group.":
-    "Has a space: centered on a permanent venue, such as a cultural association or cooperative bookstore. No fixed space: not tied to one venue, such as a mutual-aid network or regular board game group.",
   "Find local communities in Lisbon": "Find local communities in Lisbon",
   "Find local communities in {{location}}": "Find local communities in {{location}}",
   "Find local communities near {{location}}": "Find local communities near {{location}}",
@@ -1239,6 +1237,24 @@ const en = {
   "A collective that meets regularly": "A collective that meets regularly",
   "A one-off event or fundraiser": "A one-off event or fundraiser",
   "A campaign that ends once its goal is reached": "A campaign that ends once its goal is reached",
+  "Submission progress": "Submission progress",
+  Criteria: "Criteria",
+  "Takes about {{minutes}} min": "Takes about {{minutes}} min",
+  "About {{minutes}} min left": "About {{minutes}} min left",
+  "Step {{current}} of {{total}}": "Step {{current}} of {{total}}",
+  Place: "Place",
+  "Next: {{step}}": "Next: {{step}}",
+  "Centred on a permanent venue that people can visit.":
+    "Centred on a permanent venue that people can visit.",
+  "Not tied to one venue: it meets in different places or online.":
+    "Not tied to one venue: it meets in different places or online.",
+  "A cultural association with its own premises": "A cultural association with its own premises",
+  "A cooperative bookshop": "A cooperative bookshop",
+  "A neighbourhood community centre": "A neighbourhood community centre",
+  "A mutual-aid network": "A mutual-aid network",
+  "A walking group that changes route": "A walking group that changes route",
+  "A collective that meets in homes or cafés": "A collective that meets in homes or cafés",
+  "For example": "For example",
   "Before you submit images": "Before you submit images",
   "I have the rights or permission to share these images and let Kintrae use them in the directory. Anyone clearly identifiable agreed to publication; for a child, I have permission from a parent or legal guardian.":
     "I have the rights or permission to share these images and let Kintrae use them in the directory. Anyone clearly identifiable agreed to publication; for a child, I have permission from a parent or legal guardian.",
