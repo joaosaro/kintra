@@ -234,7 +234,11 @@ export const addMenu = style({
   top: "calc(100% + 12px)",
   right: 0,
   zIndex: zIndex.popover,
-  width: 260,
+  // Size to the longest description so short and long locales both sit on
+  // one line, capped so the menu never overflows a narrow viewport.
+  width: "max-content",
+  minWidth: 240,
+  maxWidth: "min(340px, calc(100vw - 32px))",
   display: "grid",
   gap: 4,
   padding: 8,
@@ -279,6 +283,7 @@ globalStyle(`${addMenuItem} strong + span`, {
   color: vars.color.muted,
   fontSize: 13,
   lineHeight: 1.4,
+  textWrap: "balance",
 });
 
 export const menuIcon = style({
