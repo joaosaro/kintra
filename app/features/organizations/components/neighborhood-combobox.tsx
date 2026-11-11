@@ -7,9 +7,11 @@ import { cities } from "~/lib/organizations/cities";
 export function NeighborhoodCombobox({
   city,
   initialValue,
+  onChange,
 }: {
   city: string;
   initialValue: string;
+  onChange?: (neighborhood: string) => void;
 }) {
   const { t } = useTranslation();
   const [selected, setSelected] = useState(initialValue);
@@ -24,7 +26,10 @@ export function NeighborhoodCombobox({
         allowCustomValue
         createLabel={(value) => t('Add "{{value}}"', { value })}
         inputLabel={t("Neighborhood")}
-        onChange={(value) => setSelected(value as string)}
+        onChange={(value) => {
+          setSelected(value as string);
+          onChange?.(value as string);
+        }}
         options={neighborhoods.map((neighborhood) => ({
           label: neighborhood,
           value: neighborhood,

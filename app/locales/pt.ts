@@ -532,8 +532,6 @@ const pt = {
     "Controlas se cada ligação fica visível na página da organização.",
   "This is self-declared. It does not verify membership or give management access.":
     "Isto é autodeclarado. Não verifica a pertença nem concede acesso de gestão.",
-  "Has a space: centered on a permanent venue, such as a cultural association or cooperative bookstore. No fixed space: not tied to one venue, such as a mutual-aid network or regular board game group.":
-    "Com espaço próprio: centrada num local permanente, como uma associação cultural ou livraria cooperativa. Sem espaço fixo: não está ligada a um único local, como uma rede de apoio mútuo ou um grupo regular de jogos de tabuleiro.",
   "Find local communities in Lisbon": "Descobre comunidades em Lisboa",
   "Find local communities in {{location}}": "Descobre comunidades em {{location}}",
   "Find local communities near {{location}}": "Descobre comunidades perto de {{location}}",
@@ -1242,6 +1240,43 @@ const pt = {
   "Meant to last.": "Feitas para durar.",
   "More than a one-off project or a single material goal: people share a sense of belonging and keep it going together.":
     "Mais do que um projeto pontual ou um único objetivo material: as pessoas partilham um sentimento de pertença e mantêm-na viva em conjunto.",
+  "We list": "Listamos",
+  "We don't list": "Não listamos",
+  "A residents' association anyone in the neighbourhood can join":
+    "Uma associação de moradores aberta a quem vive no bairro",
+  "A running club that welcomes new people": "Um clube de corrida que recebe pessoas novas",
+  "A private group of friends": "Um grupo privado de amigos",
+  "A club you can only join by invitation": "Um clube onde só se entra por convite",
+  "A volunteer food bank with a paid coordinator":
+    "Um banco alimentar de voluntários com uma pessoa remunerada a coordenar",
+  "An association whose fees only cover its costs":
+    "Uma associação cujas quotas só cobrem as despesas",
+  "A shop, studio or paid class": "Uma loja, um estúdio ou uma aula paga",
+  "A “community” that mainly exists to sell courses or products":
+    "Uma “comunidade” que existe sobretudo para vender cursos ou produtos",
+  "A community garden looked after year after year": "Uma horta comunitária cuidada ano após ano",
+  "A collective that meets regularly": "Um coletivo que se reúne com regularidade",
+  "A one-off event or fundraiser": "Um evento pontual ou uma angariação de fundos",
+  "A campaign that ends once its goal is reached":
+    "Uma campanha que termina quando atinge o objetivo",
+  "Submission progress": "Progresso da submissão",
+  Criteria: "Critérios",
+  "Takes about {{minutes}} min": "Demora cerca de {{minutes}} min",
+  "About {{minutes}} min left": "Faltam cerca de {{minutes}} min",
+  "Step {{current}} of {{total}}": "Passo {{current}} de {{total}}",
+  Place: "Local",
+  "Next: {{step}}": "Seguinte: {{step}}",
+  "Centred on a permanent venue that people can visit.":
+    "Centrada num local permanente que as pessoas podem visitar.",
+  "Not tied to one venue: it meets in different places or online.":
+    "Não está ligada a um único local: reúne-se em sítios diferentes ou online.",
+  "A cultural association with its own premises": "Uma associação cultural com sede própria",
+  "A cooperative bookshop": "Uma livraria cooperativa",
+  "A neighbourhood community centre": "Um centro comunitário de bairro",
+  "A mutual-aid network": "Uma rede de apoio mútuo",
+  "A walking group that changes route": "Um grupo de caminhadas que muda de percurso",
+  "A collective that meets in homes or cafés": "Um coletivo que se reúne em casas ou cafés",
+  "For example": "Por exemplo",
   "Before you submit images": "Antes de enviares imagens",
   "I have the rights or permission to share these images and let Kintrae use them in the directory. Anyone clearly identifiable agreed to publication; for a child, I have permission from a parent or legal guardian.":
     "Tenho os direitos ou a autorização necessários para partilhar estas imagens e permitir que a Kintrae as use no diretório. Qualquer pessoa claramente identificável concordou com a publicação; no caso de uma criança, tenho autorização do pai, da mãe ou do representante legal.",

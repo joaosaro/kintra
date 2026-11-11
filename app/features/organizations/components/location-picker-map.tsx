@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { palette } from "~/styles/theme.css";
 
 import type { Map as MapLibreMap, Marker as MapLibreMarker } from "maplibre-gl";
+import type { MapStartView } from "~/lib/organizations/map-start-view";
 
 const LISBON: [number, number] = [-9.1393, 38.7223];
 const MAP_STYLE = "https://tiles.openfreemap.org/styles/liberty";
@@ -13,11 +14,14 @@ export function LocationPickerMap({
   lat,
   lng,
   onChange,
+  startView = null,
 }: {
   className: string;
   lat: string;
   lng: string;
   onChange: (lat: string, lng: string) => void;
+  /** Where to open when there are no coordinates yet, e.g. the chosen neighborhood. */
+  startView?: MapStartView | null;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
@@ -30,7 +34,9 @@ export function LocationPickerMap({
 
   useEffect(() => {
     let cancelled = false;
-    const center: [number, number] = hasCoords ? [parsedLng, parsedLat] : LISBON;
+    const center: [number, number] = hasCoords
+      ? [parsedLng, parsedLat]
+      : (startView?.center ?? LISBON);
 
     async function mount() {
       if (!containerRef.current) {
@@ -48,7 +54,7 @@ export function LocationPickerMap({
         center,
         container: containerRef.current,
         style: MAP_STYLE,
-        zoom: hasCoords ? 15 : 13,
+        zoom: hasCoords ? 15 : (startView?.zoom ?? 13),
       });
       const marker = new Marker({ color: MARKER_COLOR, draggable: true })
         .setLngLat(center)
@@ -99,6 +105,28 @@ export function LocationPickerMap({
     markerRef.current.setLngLat(center);
     mapRef.current.flyTo({ center, zoom: 15, duration: 600 });
   }, [isLoaded, parsedLat, parsedLng, hasCoords]);
+
+  // With no coordinates yet, follow the neighborhood or city as the user changes it.
+  const startLng = startView?.center[0];
+  const startLat = startView?.center[1];
+  const startZoom = startView?.zoom;
+
+  useEffect(() => {
+    if (
+      !isLoaded ||
+      hasCoords ||
+      startLng === undefined ||
+      startLat === undefined ||
+      !mapRef.current ||
+      !markerRef.current
+    ) {
+      return;
+    }
+
+    const center: [number, number] = [startLng, startLat];
+    markerRef.current.setLngLat(center);
+    mapRef.current.flyTo({ center, zoom: startZoom, duration: 600 });
+  }, [isLoaded, hasCoords, startLng, startLat, startZoom]);
 
   return <div ref={containerRef} className={className} />;
 }

@@ -82,16 +82,32 @@ not be silently treated as though the contributor removed the logo.
   curator-only classification fields, public publication controls, or hidden
   safety data
 
+## Multi-step Submission
+
+The new-community form shows one section at a time. Step 0 is the eligibility
+criteria (see below), then Type, About, Place, Contact, Photos. A progress
+indicator names the current step ("Step 2 of 5"), estimates the time left (about
+8 minutes in total, most of it in About) and lets
+people go back to any step they have reached. Next checks the current
+step's required fields before moving on. If the server returns errors, the form
+reopens the first step with a problem. Everything stays in one form and one
+submission, so nothing is saved between steps. Without JavaScript, and when
+editing a submission, all sections show on one page.
+
 ## Eligibility Guide
 
-The submission form shows a short, read-only "Before you submit" checklist (not
-checkboxes, so no extra attestation). Kintrae lists communities that are:
+The submission form opens with a short, read-only "Before you submit" checklist
+(not checkboxes, so no extra attestation). In the multi-step form it is step 0,
+so it doesn't count as a step to fill in; on the edit page it sits at the top. Kintrae lists communities that are:
 
 - open to others who fit their criteria, manifesto or rules, to take part, help out and grow;
 - not run for profit, including disguised profit. Paid staff are fine, but the
   group itself rests on community and volunteers;
 - meant to last, held together by a shared sense of belonging rather than a
   one-off project or a single material goal.
+
+Each criterion shows two short example lists, "We list" (✓) and "We don't
+list" (✗), side by side (stacked on narrow screens).
 
 Moderation remains the enforcement point.
 

@@ -81,6 +81,7 @@ export async function action({ params, request }: Route.ActionArgs) {
 export default function NewSubmission({ actionData, loaderData }: Route.ComponentProps) {
   return (
     <SubmissionForm
+      stepped
       errors={actionData?.errors as SubmissionErrors | undefined}
       submitted={loaderData.submitted}
       values={actionData?.values}

@@ -11,16 +11,21 @@ import { ErrorText } from "./error-text";
 import { LocationPickerMap } from "./location-picker-map";
 import * as styles from "./submission-form.css";
 
+import type { MapStartView } from "~/lib/organizations/map-start-view";
+
 export function AddressAutocomplete({
   initialAddress,
   initialLat,
   initialLng,
   latError,
+  mapStartView,
 }: {
   initialAddress: string;
   initialLat: number | null;
   initialLng: number | null;
   latError?: string;
+  /** Where the map opens when no coordinates are set yet. */
+  mapStartView?: MapStartView | null;
 }) {
   const { t } = useTranslation();
   const autocomplete = useAddressAutocomplete({ initialAddress, initialLat, initialLng });
@@ -103,6 +108,7 @@ export function AddressAutocomplete({
               autocomplete.setLat(newLat);
               autocomplete.setLng(newLng);
             }}
+            startView={mapStartView}
           />
         </>
       ) : null}
