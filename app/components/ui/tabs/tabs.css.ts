@@ -27,9 +27,13 @@ export const listRow = style({
 });
 
 // Lets the list shrink and scroll so the item beside it stays in view.
-globalStyle(`${listRow} > ${list}`, { minWidth: 0 });
+globalStyle(`${listRow} > ${list}`, {
+  minWidth: 0,
+});
 
-export const listSmall = style({ padding: 2 });
+export const listSmall = style({
+  padding: 2,
+});
 
 export const trigger = style({
   minHeight: 38,
@@ -82,7 +86,9 @@ export const panel = style({
 
 // Underline variant — content-section tabs (e.g. inside a popover): a quiet
 // row on a hairline, the active tab marked by an ink rule instead of a pill.
-export const rootUnderline = style({ gap: 0 });
+export const rootUnderline = style({
+  gap: 0,
+});
 
 export const listUnderline = style({
   display: "flex",

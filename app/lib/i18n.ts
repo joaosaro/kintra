@@ -6,6 +6,7 @@ import en from "~/locales/en";
 import pt from "~/locales/pt";
 
 export const supportedLocales = ["pt", "en"] as const;
+
 export type SupportedLocale = (typeof supportedLocales)[number];
 
 export const defaultLocale: SupportedLocale = "pt";

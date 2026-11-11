@@ -9,6 +9,7 @@ import type {
 } from "~/lib/members/member-connections";
 
 export type TeamConnectionRelationship = MemberConnectionRelationship;
+
 export type TeamConnection = MemberConnection;
 
 export async function listPublicTeamMemberConnections(userId: string): Promise<TeamConnection[]> {

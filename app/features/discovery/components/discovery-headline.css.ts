@@ -11,15 +11,33 @@ const swapShare = 0.14;
 const percent = (share: number) => `${Number((share * 100).toFixed(3))}%`;
 
 const cycle = keyframes({
-  "0%": { opacity: 0, transform: "translateY(0.35em)" },
-  [percent(swapShare)]: { opacity: 1, transform: "none" },
-  [percent(1 - swapShare)]: { opacity: 1, transform: "none" },
-  "100%": { opacity: 0, transform: "translateY(-0.35em)" },
+  "0%": {
+    opacity: 0,
+    transform: "translateY(0.35em)",
+  },
+  [percent(swapShare)]: {
+    opacity: 1,
+    transform: "none",
+  },
+  [percent(1 - swapShare)]: {
+    opacity: 1,
+    transform: "none",
+  },
+  "100%": {
+    opacity: 0,
+    transform: "translateY(-0.35em)",
+  },
 });
 
 const settle = keyframes({
-  "0%": { opacity: 0, transform: "translateY(0.35em)" },
-  "100%": { opacity: 1, transform: "none" },
+  "0%": {
+    opacity: 0,
+    transform: "translateY(0.35em)",
+  },
+  "100%": {
+    opacity: 1,
+    transform: "none",
+  },
 });
 
 /** Below this width the headline stacks: rotating word over "near you". */
@@ -34,7 +52,10 @@ export const wordSlot = style({
   justifyItems: "end",
   verticalAlign: "bottom",
   "@media": {
-    [stacked]: { display: "grid", justifyItems: "center" },
+    [stacked]: {
+      display: "grid",
+      justifyItems: "center",
+    },
   },
 });
 
@@ -51,10 +72,14 @@ export const passingWord = style([
     opacity: 0,
     animation: `${cycle} ${wordStepMs}ms ease both`,
     selectors: {
-      "&::before": { content: "attr(data-word)" },
+      "&::before": {
+        content: "attr(data-word)",
+      },
     },
     "@media": {
-      "(prefers-reduced-motion: reduce)": { display: "none" },
+      "(prefers-reduced-motion: reduce)": {
+        display: "none",
+      },
     },
   },
 ]);
@@ -64,7 +89,9 @@ export const finalWord = style([
   {
     animation: `${settle} 300ms ease both`,
     "@media": {
-      "(prefers-reduced-motion: reduce)": { animation: "none" },
+      "(prefers-reduced-motion: reduce)": {
+        animation: "none",
+      },
     },
   },
 ]);
@@ -77,12 +104,18 @@ export const wordTones = [
   vars.color.positive,
   vars.color.warning,
   vars.color.accent,
-].map((color) => style({ color }));
+].map((color) =>
+  style({
+    color,
+  }),
+);
 
 // Keeps "near you" together so narrow screens break after the rotating word.
 export const suffix = style({
   whiteSpace: "nowrap",
   "@media": {
-    [stacked]: { display: "block" },
+    [stacked]: {
+      display: "block",
+    },
   },
 });

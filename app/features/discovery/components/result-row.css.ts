@@ -51,7 +51,12 @@ export const rowLogo = style({
   ...rowVisual,
   border: `1px solid ${vars.color.line}`,
   background: vars.color.white,
-  "@media": { "screen and (max-width: 620px)": { width: 56, height: 56 } },
+  "@media": {
+    "screen and (max-width: 620px)": {
+      width: 56,
+      height: 56,
+    },
+  },
 });
 
 globalStyle(`${rowLogo} img`, {
@@ -64,7 +69,12 @@ globalStyle(`${rowLogo} img`, {
 
 export const rowFallback = style({
   ...rowVisual,
-  "@media": { "screen and (max-width: 620px)": { width: 56, height: 56 } },
+  "@media": {
+    "screen and (max-width: 620px)": {
+      width: 56,
+      height: 56,
+    },
+  },
 });
 
 globalStyle(`${rowFallback} > span`, {
@@ -80,7 +90,9 @@ export const select = style({
   fontSize: 0,
   cursor: "pointer",
   selectors: {
-    "&:hover": { background: `color-mix(in srgb, ${vars.color.accent} 4.5%, transparent)` },
+    "&:hover": {
+      background: `color-mix(in srgb, ${vars.color.accent} 4.5%, transparent)`,
+    },
     "&:focus-visible": {
       outline: `2px solid ${vars.color.accent}`,
       outlineOffset: -3,
@@ -95,8 +107,13 @@ export const copy = style({
   pointerEvents: "none",
 });
 
-globalStyle(`${copy} a`, { pointerEvents: "auto" });
-globalStyle(`${copy} p`, { margin: "4px 0 0", lineHeight: 1.4 });
+globalStyle(`${copy} a`, {
+  pointerEvents: "auto",
+});
+globalStyle(`${copy} p`, {
+  margin: "4px 0 0",
+  lineHeight: 1.4,
+});
 
 export const heading = style({
   minWidth: 0,
@@ -109,7 +126,10 @@ globalStyle(`${heading} h2`, {
   fontWeight: 750,
 });
 
-export const category = style({ fontSize: 14, fontWeight: 500 });
+export const category = style({
+  fontSize: 14,
+  fontWeight: 500,
+});
 
 export const badges = style({
   display: "flex",
@@ -140,7 +160,11 @@ export const locationLine = style({
   whiteSpace: "nowrap",
 });
 
-globalStyle(`${locationLine} svg`, { width: 12, height: 12, flex: "0 0 12px" });
+globalStyle(`${locationLine} svg`, {
+  width: 12,
+  height: 12,
+  flex: "0 0 12px",
+});
 
 export const description = style({
   display: "-webkit-box",
@@ -216,7 +240,10 @@ export const mapAction = style({
   fontWeight: 700,
 });
 
-globalStyle(`${mapAction} svg`, { width: 14, height: 14 });
+globalStyle(`${mapAction} svg`, {
+  width: 14,
+  height: 14,
+});
 
 export const mapActionButton = style([
   mapAction,
@@ -240,7 +267,10 @@ export const profileLink = style({
   textUnderlineOffset: 3,
 });
 
-globalStyle(`${profileLink} svg`, { width: 14, height: 14 });
+globalStyle(`${profileLink} svg`, {
+  width: 14,
+  height: 14,
+});
 
 export const visuallyHidden = style({
   position: "absolute",

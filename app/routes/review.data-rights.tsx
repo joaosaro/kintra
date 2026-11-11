@@ -21,6 +21,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 
   return data({ locale, requests: await listDataRightsRequests(supabase) }, { headers });
 }
+
 export async function action({ params, request }: Route.ActionArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
   const { headers, supabase, user } = await requireCurator(
@@ -38,6 +39,7 @@ export async function action({ params, request }: Route.ActionArgs) {
 
   return data({ ok: true }, { headers });
 }
+
 export default function ReviewDataRights({ loaderData }: Route.ComponentProps) {
   return (
     <div className={styles.page}>

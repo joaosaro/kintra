@@ -8,6 +8,7 @@ import type { CategoryKey, OrganizationSummary } from "~/lib/organizations/types
 export const memberAffiliationRelationships = ["member", "supporter", "interested"] as const;
 
 export type MemberAffiliationRelationship = (typeof memberAffiliationRelationships)[number];
+
 export type MemberAffiliationVisibility = "private" | "organization_page";
 
 export type MemberAffiliation = {

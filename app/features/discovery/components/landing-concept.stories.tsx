@@ -487,6 +487,7 @@ const meta = {
 } satisfies Meta;
 
 export default meta;
+
 type Story = StoryObj;
 
 export const CurrentPalette: Story = {

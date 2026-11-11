@@ -23,6 +23,7 @@ import type { CategoryKey, OrganizationType } from "~/lib/organizations/types";
 export type CommunityIdeaFormErrors = Partial<
   Record<keyof CommunityIdeaFormValues | "ageConfirmation" | "form", string>
 >;
+
 export type CommunityIdeaJoinErrors = Partial<
   Record<keyof CommunityIdeaJoinValues | "ageConfirmation" | "form", string>
 >;

@@ -2,8 +2,8 @@ import { useTranslation } from "react-i18next";
 import { Form, Link } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
-import { locationVisibilityLabels } from "~/features/organizations/components/location-visibility-labels";
 import { Button, ButtonLink } from "~/components/ui/button";
+import { locationVisibilityLabels } from "~/features/organizations/components/location-visibility-labels";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { categories } from "~/lib/organizations/fixtures";
 import { getSubmissionStatusLabel } from "~/lib/submissions/validation";

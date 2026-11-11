@@ -1,4 +1,5 @@
 export const lisbonMetropolitanArea = "lisbon-metropolitan-area";
+
 const coimbraRegion = "coimbra-region";
 const madeiraRegion = "madeira";
 
@@ -328,11 +329,14 @@ function isVisible(place: object) {
 }
 
 export const locationRegions = allLocationRegions.filter((region) => isVisible(region));
+
 export const cities = allCities.filter((city) => isVisible(city));
+
 /** Every city, including test ones; for build scripts that generate areas. */
 export { allCities };
 
 export type CityKey = (typeof allCities)[number]["key"];
+
 export type LocationRegionKey = (typeof allLocationRegions)[number]["key"];
 
 export function getCity(key: CityKey | string) {

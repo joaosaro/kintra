@@ -31,7 +31,9 @@ export const brand = style({
   gap: 20,
   color: vars.color.ink,
   "@media": {
-    "screen and (max-width: 900px)": { gridColumn: "1 / -1" },
+    "screen and (max-width: 900px)": {
+      gridColumn: "1 / -1",
+    },
   },
 });
 
@@ -66,8 +68,13 @@ export const link = style({
   fontSize: 14,
   fontWeight: 600,
   selectors: {
-    "&:hover": { color: vars.color.accent },
-    '&[aria-current="page"]': { color: vars.color.ink, fontWeight: 750 },
+    "&:hover": {
+      color: vars.color.accent,
+    },
+    '&[aria-current="page"]': {
+      color: vars.color.ink,
+      fontWeight: 750,
+    },
   },
 });
 

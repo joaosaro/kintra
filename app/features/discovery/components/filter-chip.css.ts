@@ -75,7 +75,9 @@ export const popoverOption = style({
   cursor: "pointer",
   color: vars.color.ink,
   selectors: {
-    "&:hover": { background: vars.color.soft },
+    "&:hover": {
+      background: vars.color.soft,
+    },
   },
 });
 
@@ -93,7 +95,9 @@ export const popoverOptionNeighborhood = style({
   fontSize: 13,
   color: vars.color.muted,
   selectors: {
-    "&:hover": { color: vars.color.ink },
+    "&:hover": {
+      color: vars.color.ink,
+    },
   },
 });
 
@@ -115,7 +119,10 @@ export const inlineTrigger = style({
   cursor: "pointer",
   transition: "background 120ms ease, color 120ms ease",
   selectors: {
-    "&:hover": { background: vars.color.soft, color: vars.color.ink },
+    "&:hover": {
+      background: vars.color.soft,
+      color: vars.color.ink,
+    },
     "&:focus-visible": {
       outline: `2px solid ${vars.color.accent}`,
       outlineOffset: 1,
@@ -144,7 +151,9 @@ export const inlineTriggerProminent = style({
   fontWeight: 600,
 });
 
-globalStyle(`${inlineTriggerProminent} svg`, { color: vars.color.accent });
+globalStyle(`${inlineTriggerProminent} svg`, {
+  color: vars.color.accent,
+});
 
 // Long neighborhood names (parish unions) would otherwise crowd out the other
 // options in the search bar; the full name is in the trigger's title.
@@ -157,6 +166,9 @@ export const inlineTriggerActive = style({
   color: vars.color.accentStrong,
   fontWeight: 650,
   selectors: {
-    "&:hover": { background: vars.color.accentSoft, color: vars.color.accentStrong },
+    "&:hover": {
+      background: vars.color.accentSoft,
+      color: vars.color.accentStrong,
+    },
   },
 });

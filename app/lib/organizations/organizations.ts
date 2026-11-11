@@ -335,7 +335,9 @@ async function fetchLogoObjectPaths(
   admin: SupabaseClient,
   ids: string[],
 ): Promise<Map<string, string>> {
-  if (ids.length === 0) return new Map();
+  if (ids.length === 0) {
+    return new Map();
+  }
 
   try {
     const [spacesResult, initiativesResult, umbrellaResult] = await Promise.all([
@@ -345,6 +347,7 @@ async function fetchLogoObjectPaths(
     ]);
 
     const map = new Map<string, string>();
+
     for (const row of [
       ...(spacesResult.data ?? []),
       ...(initiativesResult.data ?? []),
@@ -354,8 +357,9 @@ async function fetchLogoObjectPaths(
         map.set(String(row.id), String(row.logo_object_path));
       }
     }
+
     return map;
-  } catch (error) {
+  } catch {
     // If admin client fails (missing service role key), return empty map and continue without logos
     return new Map();
   }
@@ -592,7 +596,9 @@ export async function listOrganizations(
   const rows = data ? await attachUmbrellaRows(supabase, data) : [];
   const organizations = rows.map(mapSummary);
 
-  if (!admin) return organizations;
+  if (!admin) {
+    return organizations;
+  }
 
   const allIds = [
     ...new Set([
@@ -601,6 +607,7 @@ export async function listOrganizations(
     ]),
   ];
   const logoPaths = await fetchLogoObjectPaths(admin, allIds);
+
   return attachPublicLogoUrls(organizations, logoPaths);
 }
 

@@ -15,7 +15,9 @@ import type {
 export type DiscoverySearchIntent = "broad_family" | "umbrella" | "local" | "generic";
 
 export type DiscoveryOrganizationLegalFormFilter = OrganizationLegalForm | "not_specified" | "all";
+
 export type DiscoveryPublicPositionFilter = PublicPositionStatus | "undisclosed" | "all";
+
 export type DiscoveryReligiousAffiliationFilter =
   | ReligiousAffiliationStatus
   | "undisclosed"

@@ -9,7 +9,10 @@ export const panel = style({
   height: "100%",
   overflowY: "auto",
   "@media": {
-    "screen and (max-width: 900px)": { height: "auto", overflowY: "visible" },
+    "screen and (max-width: 900px)": {
+      height: "auto",
+      overflowY: "visible",
+    },
   },
 });
 

@@ -44,7 +44,9 @@ export const variants = styleVariants({
     background: vars.color.ink,
     color: vars.color.white,
     selectors: {
-      "&:not(:disabled):not([aria-disabled='true']):hover": { background: vars.color.accent },
+      "&:not(:disabled):not([aria-disabled='true']):hover": {
+        background: vars.color.accent,
+      },
       "&:not(:disabled):not([aria-disabled='true']):active": {
         background: vars.color.accentStrong,
       },
@@ -83,20 +85,43 @@ export const variants = styleVariants({
     background: vars.color.danger,
     color: vars.color.white,
     selectors: {
-      "&:not(:disabled):not([aria-disabled='true']):hover": { background: "#7f2d1b" },
-      "&:not(:disabled):not([aria-disabled='true']):active": { background: "#662314" },
+      "&:not(:disabled):not([aria-disabled='true']):hover": {
+        background: "#7f2d1b",
+      },
+      "&:not(:disabled):not([aria-disabled='true']):active": {
+        background: "#662314",
+      },
     },
   },
 });
 
 export const sizes = styleVariants({
-  sm: { minHeight: vars.control.sm, padding: "0 12px", fontSize: 13 },
-  md: { minHeight: vars.control.md, padding: "0 16px", fontSize: 14 },
-  lg: { minHeight: vars.control.lg, padding: "0 20px", fontSize: 15 },
+  sm: {
+    minHeight: vars.control.sm,
+    padding: "0 12px",
+    fontSize: 13,
+  },
+  md: {
+    minHeight: vars.control.md,
+    padding: "0 16px",
+    fontSize: 14,
+  },
+  lg: {
+    minHeight: vars.control.lg,
+    padding: "0 20px",
+    fontSize: 15,
+  },
 });
 
-export const fullWidth = style({ width: "100%" });
-export const iconOnly = style({ width: vars.control.md, padding: 0 });
+export const fullWidth = style({
+  width: "100%",
+});
+
+export const iconOnly = style({
+  width: vars.control.md,
+  padding: 0,
+});
+
 export const spinner = style({
   width: 14,
   height: 14,

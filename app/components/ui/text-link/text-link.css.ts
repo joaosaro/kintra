@@ -13,7 +13,12 @@ export const textLink = style({
   borderRadius: 2,
   transition: "text-decoration-thickness 120ms ease",
   selectors: {
-    "&:hover": { textDecorationThickness: 2 },
-    "&:focus-visible": { outline: `2px solid ${vars.color.accent}`, outlineOffset: 2 },
+    "&:hover": {
+      textDecorationThickness: 2,
+    },
+    "&:focus-visible": {
+      outline: `2px solid ${vars.color.accent}`,
+      outlineOffset: 2,
+    },
   },
 });

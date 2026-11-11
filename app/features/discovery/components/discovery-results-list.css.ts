@@ -8,7 +8,9 @@ export const list = style({
   gap: 12,
   padding: "4px 20px 80px",
   "@media": {
-    "screen and (max-width: 620px)": { padding: "4px 14px 80px" },
+    "screen and (max-width: 620px)": {
+      padding: "4px 14px 80px",
+    },
   },
 });
 

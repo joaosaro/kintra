@@ -63,10 +63,25 @@ export const illustrationTones = {
  */
 export const vars = createGlobalTheme(":root", {
   color: palette,
-  radius: { control: "8px", round: "999px" },
-  shadow: { floating: "0 18px 50px rgba(24, 24, 24, 0.12)" },
-  space: { xs: "4px", sm: "8px", md: "16px", lg: "24px", xl: "40px" },
-  control: { sm: "34px", md: "42px", lg: "48px" },
+  radius: {
+    control: "8px",
+    round: "999px",
+  },
+  shadow: {
+    floating: "0 18px 50px rgba(24, 24, 24, 0.12)",
+  },
+  space: {
+    xs: "4px",
+    sm: "8px",
+    md: "16px",
+    lg: "24px",
+    xl: "40px",
+  },
+  control: {
+    sm: "34px",
+    md: "42px",
+    lg: "48px",
+  },
   font: {
     label: "650",
     strong: "750",

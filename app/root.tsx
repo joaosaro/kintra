@@ -22,6 +22,7 @@ export const links: Route.LinksFunction = () => [
 ];
 
 export const Layout = RootLayout;
+
 export const ErrorBoundary = RootErrorBoundary;
 
 export function headers({ loaderHeaders }: Route.HeadersArgs) {

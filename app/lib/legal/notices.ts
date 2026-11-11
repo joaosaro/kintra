@@ -1,4 +1,5 @@
 export const legalNoticeKinds = ["illegal_content", "copyright", "image_rights"] as const;
+
 export const legalNoticeStatuses = [
   "received",
   "assessing",
@@ -8,6 +9,7 @@ export const legalNoticeStatuses = [
 ] as const;
 
 export type LegalNoticeKind = (typeof legalNoticeKinds)[number];
+
 export type LegalNoticeStatus = (typeof legalNoticeStatuses)[number];
 
 export type LegalNotice = {

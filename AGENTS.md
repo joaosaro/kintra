@@ -36,9 +36,16 @@ npm run dev          # Start development server at http://localhost:5173
 npm run build        # Production build
 npm run start        # Serve production build
 npm run typecheck    # Generate route types and run tsc
-npm run lint         # ESLint
+npm run lint         # ESLint, zero warnings allowed
+npm run lint:fix     # Apply ESLint fixes
+npm run format       # Prettier write
 npm run format:check # Prettier check
 ```
+
+Code style is enforced by tools, not prose: ESLint (`eslint.config.js`, including
+blank-line and one-CSS-property-per-line rules) and Prettier. A `lefthook`
+pre-commit hook fixes staged files and blocks commits with remaining errors, and
+the `Checks` workflow runs format, lint, typecheck, and unit tests on every PR.
 
 Environment variables are documented in `.env.example`.
 

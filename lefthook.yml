@@ -1,0 +1,14 @@
+# Pre-commit: lint and format only the staged files, fix what can be fixed, and re-stage it.
+# ESLint runs first (its fixes can expand objects), then Prettier tidies the result. Anything
+# ESLint can't fix blocks the commit. CI runs the full checks. Skip once with `LEFTHOOK=0 git commit`.
+pre-commit:
+  piped: true
+  commands:
+    1_eslint:
+      glob: "*.{js,jsx,ts,tsx,mjs,cjs}"
+      run: npx eslint --fix --max-warnings 0 --no-warn-ignored {staged_files}
+      stage_fixed: true
+    2_prettier:
+      glob: "*.{js,jsx,ts,tsx,mjs,cjs,json,css,md,yml,yaml,html}"
+      run: npx prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true

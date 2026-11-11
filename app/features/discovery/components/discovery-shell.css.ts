@@ -10,9 +10,14 @@ export const page = style({
   flexDirection: "column",
   overflow: "hidden",
   "@media": {
-    "screen and (max-width: 900px)": { height: "auto", minHeight: "100svh", overflow: "visible" },
+    "screen and (max-width: 900px)": {
+      height: "auto",
+      minHeight: "100svh",
+      overflow: "visible",
+    },
   },
 });
+
 export const shell = style({
   flex: 1,
   minHeight: 0,
@@ -27,6 +32,7 @@ export const shell = style({
     },
   },
 });
+
 /**
  * Landing variants (home route): the page is exactly one viewport — header,
  * hero, then list + map filling whatever height is left, so the map always ends
@@ -35,14 +41,18 @@ export const shell = style({
 export const pageLanding = style({
   height: ["100svh", "100dvh"],
   "@media": {
-    "screen and (max-width: 900px)": { height: "auto" },
+    "screen and (max-width: 900px)": {
+      height: "auto",
+    },
   },
 });
 
 export const shellLanding = style({
   gridTemplateColumns: "minmax(340px, 34%) minmax(0, 1fr)",
   "@media": {
-    "screen and (max-width: 900px)": { gridTemplateColumns: "1fr" },
+    "screen and (max-width: 900px)": {
+      gridTemplateColumns: "1fr",
+    },
   },
 });
 
@@ -64,7 +74,9 @@ export const heroSlot = style({
 export const heroSlotCollapsed = style({
   gridTemplateRows: "0fr",
   "@media": {
-    "screen and (max-width: 900px)": { gridTemplateRows: "1fr" },
+    "screen and (max-width: 900px)": {
+      gridTemplateRows: "1fr",
+    },
   },
 });
 
@@ -73,7 +85,9 @@ export const heroSlotInner = style({
   // Clip only while collapsed — when open, the filter dropdowns must be able to
   // overflow the hero onto the list and map below.
   selectors: {
-    [`${heroSlotCollapsed} > &`]: { overflow: "hidden" },
+    [`${heroSlotCollapsed} > &`]: {
+      overflow: "hidden",
+    },
   },
 });
 
@@ -108,7 +122,9 @@ export const mapFab = style({
     },
   },
   selectors: {
-    "&[hidden]": { display: "none" },
+    "&[hidden]": {
+      display: "none",
+    },
   },
 });
 
@@ -130,7 +146,10 @@ export const mapBackdrop = style({
 
 export const mapBackdropOpen = style({
   "@media": {
-    [mobile]: { opacity: 1, pointerEvents: "auto" },
+    [mobile]: {
+      opacity: 1,
+      pointerEvents: "auto",
+    },
   },
 });
 
@@ -209,20 +228,37 @@ export const mapSheetClose = style({
   color: vars.color.ink,
   cursor: "pointer",
   selectors: {
-    "&:focus-visible": { outline: `2px solid ${vars.color.accent}`, outlineOffset: 2 },
+    "&:focus-visible": {
+      outline: `2px solid ${vars.color.accent}`,
+      outlineOffset: 2,
+    },
   },
 });
-globalStyle(`${mapSheetClose} svg`, { width: 18, height: 18 });
+
+globalStyle(`${mapSheetClose} svg`, {
+  width: 18,
+  height: 18,
+});
 
 export const mapSheetBody = style({
   display: "contents",
   "@media": {
-    [mobile]: { position: "relative", display: "block", flex: 1, minHeight: 0 },
+    [mobile]: {
+      position: "relative",
+      display: "block",
+      flex: 1,
+      minHeight: 0,
+    },
   },
 });
+
 globalStyle(`${mapSheetBody} > section`, {
   "@media": {
-    [mobile]: { position: "absolute", inset: 0, height: "auto" },
+    [mobile]: {
+      position: "absolute",
+      inset: 0,
+      height: "auto",
+    },
   },
 });
 
@@ -235,12 +271,16 @@ export const expandRail = style({
   height: 0,
   zIndex: zIndex.expandHandle,
   "@media": {
-    "screen and (max-width: 900px)": { display: "none" },
+    "screen and (max-width: 900px)": {
+      display: "none",
+    },
   },
 });
 
 // Hero collapsed: the tab sits against the header, so it has to clear it.
-export const expandRailCollapsed = style({ zIndex: zIndex.expandHandleCollapsed });
+export const expandRailCollapsed = style({
+  zIndex: zIndex.expandHandleCollapsed,
+});
 
 export const expandTab = style({
   position: "absolute",
@@ -268,7 +308,10 @@ export const expandTab = style({
       transform: "translate(-50%, calc(-50% - 1px))",
       boxShadow: "0 12px 28px rgba(24, 24, 24, 0.2), 0 1px 2px rgba(24, 24, 24, 0.08)",
     },
-    "&:focus-visible": { outline: `2px solid ${vars.color.accent}`, outlineOffset: 3 },
+    "&:focus-visible": {
+      outline: `2px solid ${vars.color.accent}`,
+      outlineOffset: 3,
+    },
   },
 });
 
@@ -282,11 +325,21 @@ export const expandBadge = style({
   color: vars.color.white,
   transition: "background 160ms ease",
   selectors: {
-    [`${expandTab}:hover &`]: { background: vars.color.accentStrong },
+    [`${expandTab}:hover &`]: {
+      background: vars.color.accentStrong,
+    },
   },
 });
-globalStyle(`${expandBadge} svg`, { width: 16, height: 16, transition: "transform 240ms ease" });
+
+globalStyle(`${expandBadge} svg`, {
+  width: 16,
+  height: 16,
+  transition: "transform 240ms ease",
+});
 
 // Points up while the hero is open (pull it away), down once it is collapsed.
 export const expandBadgeUp = style({});
-globalStyle(`${expandBadgeUp} svg`, { transform: "rotate(180deg)" });
+
+globalStyle(`${expandBadgeUp} svg`, {
+  transform: "rotate(180deg)",
+});

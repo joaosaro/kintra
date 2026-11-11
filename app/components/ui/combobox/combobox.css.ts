@@ -5,10 +5,23 @@ import { zIndex } from "~/styles/z-index";
 
 import { control } from "../field/field.css";
 
-export const root = style({ display: "grid", gap: 10 });
-export const chips = style({ display: "flex", flexWrap: "wrap", gap: 8 });
-export const controlWrap = style({ position: "relative" });
+export const root = style({
+  display: "grid",
+  gap: 10,
+});
+
+export const chips = style({
+  display: "flex",
+  flexWrap: "wrap",
+  gap: 8,
+});
+
+export const controlWrap = style({
+  position: "relative",
+});
+
 export const input = style([control]);
+
 export const list = style({
   position: "absolute",
   top: "calc(100% + 4px)",
@@ -25,6 +38,7 @@ export const list = style({
   boxShadow: "0 4px 16px rgba(0,0,0,.10)",
   listStyle: "none",
 });
+
 export const option = style({
   display: "block",
   width: "100%",
@@ -36,17 +50,27 @@ export const option = style({
   fontSize: 14,
   textAlign: "left",
   selectors: {
-    "&:hover": { background: vars.color.soft },
-    '&[data-highlighted="true"]': { background: vars.color.soft },
+    "&:hover": {
+      background: vars.color.soft,
+    },
+    '&[data-highlighted="true"]': {
+      background: vars.color.soft,
+    },
   },
 });
+
 export const optionDescription = style({
   display: "block",
   marginTop: 3,
   color: vars.color.muted,
   fontSize: 12,
 });
-export const create = style({ color: vars.color.muted, fontStyle: "italic" });
+
+export const create = style({
+  color: vars.color.muted,
+  fontStyle: "italic",
+});
+
 export const empty = style({
   margin: 0,
   padding: "12px 14px",

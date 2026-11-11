@@ -3,13 +3,22 @@ import { globalStyle, style, styleVariants } from "@vanilla-extract/css";
 import { vars } from "~/styles/theme.css";
 import { zIndex } from "~/styles/z-index";
 
-export const page = style({ minHeight: "100vh", background: vars.color.paper });
+export const page = style({
+  minHeight: "100vh",
+  background: vars.color.paper,
+});
+
 export const main = style({
   width: "min(100% - 36px, 980px)",
   margin: "0 auto",
   padding: "clamp(48px, 7vw, 92px) 0 96px",
 });
-export const intro = style({ maxWidth: 760, marginBottom: 40 });
+
+export const intro = style({
+  maxWidth: 760,
+  marginBottom: 40,
+});
+
 export const eyebrow = style({
   margin: "0 0 14px",
   color: vars.color.accent,
@@ -18,6 +27,7 @@ export const eyebrow = style({
   letterSpacing: ".12em",
   textTransform: "uppercase",
 });
+
 export const title = style({
   margin: 0,
   fontSize: "clamp(42px, 7vw, 76px)",
@@ -25,6 +35,7 @@ export const title = style({
   letterSpacing: "-.055em",
   lineHeight: 0.98,
 });
+
 export const description = style({
   maxWidth: 610,
   margin: "24px 0 0",
@@ -32,16 +43,43 @@ export const description = style({
   fontSize: 18,
   lineHeight: 1.65,
 });
-export const form = style({ display: "grid", gap: 0 });
-export const stepperAnchor = style({ scrollMarginTop: 104, paddingTop: 8 });
-export const stepper = style({ display: "grid", gap: 14, paddingBottom: 8 });
-export const stepperStatus = style({ margin: 0, color: vars.color.muted, fontSize: 14 });
+
+export const form = style({
+  display: "grid",
+  gap: 0,
+});
+
+export const stepperAnchor = style({
+  scrollMarginTop: 104,
+  paddingTop: 8,
+});
+
+export const stepper = style({
+  display: "grid",
+  gap: 14,
+  paddingBottom: 8,
+});
+
+export const stepperStatus = style({
+  margin: 0,
+  color: vars.color.muted,
+  fontSize: 14,
+});
+
 export const stepperTime = style({
-  "::before": { content: '" · "' },
+  "::before": {
+    content: '" · "',
+  },
   "@media": {
-    "screen and (max-width: 560px)": { display: "block", "::before": { content: "none" } },
+    "screen and (max-width: 560px)": {
+      display: "block",
+      "::before": {
+        content: "none",
+      },
+    },
   },
 });
+
 export const stepperList = style({
   display: "grid",
   gridTemplateColumns: "repeat(6, minmax(0, 1fr))",
@@ -50,6 +88,7 @@ export const stepperList = style({
   padding: 0,
   listStyle: "none",
 });
+
 const stepperItemBase = style({
   display: "grid",
   justifyItems: "start",
@@ -65,18 +104,35 @@ const stepperItemBase = style({
   textAlign: "left",
   cursor: "pointer",
   selectors: {
-    "&:disabled": { cursor: "default" },
-    "&:focus-visible": { outline: `2px solid ${vars.color.accent}`, outlineOffset: 3 },
+    "&:disabled": {
+      cursor: "default",
+    },
+    "&:focus-visible": {
+      outline: `2px solid ${vars.color.accent}`,
+      outlineOffset: 3,
+    },
   },
 });
+
 export const stepperItem = styleVariants({
-  done: [stepperItemBase, { borderTopColor: vars.color.accent, color: vars.color.ink }],
+  done: [
+    stepperItemBase,
+    {
+      borderTopColor: vars.color.accent,
+      color: vars.color.ink,
+    },
+  ],
   current: [
     stepperItemBase,
-    { borderTopColor: vars.color.accent, color: vars.color.ink, fontWeight: 700 },
+    {
+      borderTopColor: vars.color.accent,
+      color: vars.color.ink,
+      fontWeight: 700,
+    },
   ],
   upcoming: [stepperItemBase],
 });
+
 export const stepperMarker = style({
   display: "inline-grid",
   placeItems: "center",
@@ -87,11 +143,13 @@ export const stepperMarker = style({
   fontSize: 12,
   fontWeight: 700,
 });
+
 globalStyle(`${stepperItem.done} ${stepperMarker}, ${stepperItem.current} ${stepperMarker}`, {
   borderColor: vars.color.accent,
   background: vars.color.accent,
   color: vars.color.white,
 });
+
 export const stepperLabel = style({
   "@media": {
     // On phones the status line names the current step; keep the row to markers only.
@@ -105,6 +163,7 @@ export const stepperLabel = style({
     },
   },
 });
+
 export const rightsConfirmation = style({
   display: "grid",
   gap: 12,
@@ -113,10 +172,17 @@ export const rightsConfirmation = style({
   borderRadius: vars.radius.control,
   background: `color-mix(in srgb, ${vars.color.accent} 2.5%, transparent)`,
   selectors: {
-    "&:focus": { outline: `2px solid ${vars.color.accent}`, outlineOffset: 3 },
+    "&:focus": {
+      outline: `2px solid ${vars.color.accent}`,
+      outlineOffset: 3,
+    },
   },
 });
-globalStyle(`${rightsConfirmation} h2`, { margin: 0, fontSize: 18 });
+
+globalStyle(`${rightsConfirmation} h2`, {
+  margin: 0,
+  fontSize: 18,
+});
 globalStyle(`${rightsConfirmation} label`, {
   display: "flex",
   gap: 12,
@@ -124,14 +190,21 @@ globalStyle(`${rightsConfirmation} label`, {
   lineHeight: 1.55,
   fontWeight: 500,
 });
-globalStyle(`${rightsConfirmation} input`, { marginTop: 5, flex: "0 0 auto" });
+globalStyle(`${rightsConfirmation} input`, {
+  marginTop: 5,
+  flex: "0 0 auto",
+});
 globalStyle(`${rightsConfirmation} p`, {
   margin: 0,
   color: vars.color.muted,
   fontSize: 14,
   lineHeight: 1.5,
 });
-export const rightsError = style({ color: `${vars.color.danger} !important` });
+
+export const rightsError = style({
+  color: `${vars.color.danger} !important`,
+});
+
 export const eligibility = style({
   display: "grid",
   gap: 12,
@@ -141,8 +214,17 @@ export const eligibility = style({
   background: `color-mix(in srgb, ${vars.color.accent} 2.5%, transparent)`,
   marginBottom: 32,
 });
-globalStyle(`${eligibility} h2`, { margin: 0, fontSize: 18 });
-globalStyle(`${eligibility} p`, { margin: 0, color: vars.color.muted, fontSize: 15 });
+
+globalStyle(`${eligibility} h2`, {
+  margin: 0,
+  fontSize: 18,
+});
+globalStyle(`${eligibility} p`, {
+  margin: 0,
+  color: vars.color.muted,
+  fontSize: 15,
+});
+
 export const eligibilityCriteria = style({
   display: "grid",
   gap: 14,
@@ -150,26 +232,35 @@ export const eligibilityCriteria = style({
   padding: 0,
   listStyle: "none",
 });
+
 export const eligibilityCriterion = style({
   display: "grid",
   gap: 10,
   paddingTop: 14,
   borderTop: `1px solid ${vars.color.line}`,
 });
+
 export const eligibilityCriterionText = style({
   margin: 0,
   fontSize: 15,
   lineHeight: 1.55,
 });
-globalStyle(`${eligibility} ${eligibilityCriterionText}`, { color: "inherit" });
+
+globalStyle(`${eligibility} ${eligibilityCriterionText}`, {
+  color: "inherit",
+});
+
 export const eligibilityExamples = style({
   display: "grid",
   gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
   gap: 10,
   "@media": {
-    "screen and (max-width: 560px)": { gridTemplateColumns: "1fr" },
+    "screen and (max-width: 560px)": {
+      gridTemplateColumns: "1fr",
+    },
   },
 });
+
 const eligibilityExamplesHeading = style({
   display: "flex",
   gap: 6,
@@ -177,14 +268,21 @@ const eligibilityExamplesHeading = style({
   fontSize: 13,
   fontWeight: 700,
 });
+
 export const eligibilityFitsHeading = style([
   eligibilityExamplesHeading,
-  { color: vars.color.positive },
+  {
+    color: vars.color.positive,
+  },
 ]);
+
 export const eligibilityExcludesHeading = style([
   eligibilityExamplesHeading,
-  { color: vars.color.danger },
+  {
+    color: vars.color.danger,
+  },
 ]);
+
 export const eligibilityExampleList = style({
   display: "grid",
   gap: 4,
@@ -194,17 +292,20 @@ export const eligibilityExampleList = style({
   fontSize: 14,
   lineHeight: 1.45,
 });
+
 export const privacyNote = style({
   margin: "22px 0 0",
   color: vars.color.muted,
   fontSize: 14,
   lineHeight: 1.55,
 });
+
 export const formError = style({
   padding: 16,
   border: `1px solid ${vars.color.danger}`,
   color: vars.color.danger,
 });
+
 export const section = style({
   display: "grid",
   gridTemplateColumns: "minmax(220px,.42fr) minmax(0,1fr)",
@@ -218,24 +319,34 @@ export const section = style({
     },
   },
 });
+
 export const sectionHeading = style({
   display: "grid",
   gridTemplateColumns: "32px minmax(0,1fr)",
   gap: 14,
   alignContent: "start",
 });
+
 globalStyle(`${sectionHeading} > span`, {
   color: vars.color.accent,
   fontSize: 13,
   fontWeight: 750,
 });
-globalStyle(`${sectionHeading} h2`, { margin: 0, fontSize: 22 });
+globalStyle(`${sectionHeading} h2`, {
+  margin: 0,
+  fontSize: 22,
+});
 globalStyle(`${sectionHeading} p`, {
   margin: "8px 0 0",
   color: vars.color.muted,
   lineHeight: 1.5,
 });
-export const fields = style({ display: "grid", gap: 22 });
+
+export const fields = style({
+  display: "grid",
+  gap: 22,
+});
+
 export const columns = style({
   display: "grid",
   gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
@@ -246,6 +357,7 @@ export const columns = style({
     },
   },
 });
+
 export const identityRow = style({
   display: "grid",
   gridTemplateColumns: "minmax(0,1fr) 148px",
@@ -257,7 +369,13 @@ export const identityRow = style({
     },
   },
 });
-export const field = style({ display: "grid", gap: 8, fontWeight: 650 });
+
+export const field = style({
+  display: "grid",
+  gap: 8,
+  fontWeight: 650,
+});
+
 globalStyle(`${field} input, ${field} textarea, ${field} select`, {
   width: "100%",
   padding: "13px 14px",
@@ -268,11 +386,15 @@ globalStyle(`${field} input, ${field} textarea, ${field} select`, {
   font: "inherit",
   fontWeight: 450,
 });
-globalStyle(`${field} textarea`, { resize: "vertical", lineHeight: 1.55 });
+globalStyle(`${field} textarea`, {
+  resize: "vertical",
+  lineHeight: 1.55,
+});
 globalStyle(`${field} select`, {
   maxHeight: "clamp(200px, 50vh, 400px)",
   overflowY: "auto",
 });
+
 export const fieldset = style({
   display: "grid",
   gap: 12,
@@ -280,7 +402,11 @@ export const fieldset = style({
   padding: 0,
   border: 0,
 });
-globalStyle(`${fieldset} legend`, { marginBottom: 10, fontWeight: 650 });
+
+globalStyle(`${fieldset} legend`, {
+  marginBottom: 10,
+  fontWeight: 650,
+});
 globalStyle(`${fieldset} label`, {
   display: "flex",
   alignItems: "center",
@@ -293,6 +419,7 @@ export const entityTypeFieldset = style([
     alignContent: "start",
   },
 ]);
+
 globalStyle(`${entityTypeFieldset} legend`, {
   marginBottom: 8,
   fontWeight: 650,
@@ -300,14 +427,18 @@ globalStyle(`${entityTypeFieldset} legend`, {
 globalStyle(`${entityTypeFieldset} legend span`, {
   color: vars.color.accent,
 });
+
 export const entityTypeOptions = style({
   display: "grid",
   gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
   gap: 12,
   "@media": {
-    "screen and (max-width: 560px)": { gridTemplateColumns: "1fr" },
+    "screen and (max-width: 560px)": {
+      gridTemplateColumns: "1fr",
+    },
   },
 });
+
 // Each option is a card like the criteria step; the label stretches over the whole card so any
 // click on it picks the option.
 export const entityTypeOption = style({
@@ -330,14 +461,29 @@ export const entityTypeOption = style({
     },
   },
 });
+
 export const entityTypeOptionLabel = style({
   fontSize: 16,
   fontWeight: 700,
   cursor: "pointer",
-  "::after": { content: '""', position: "absolute", inset: 0 },
+  "::after": {
+    content: '""',
+    position: "absolute",
+    inset: 0,
+  },
 });
-export const entityTypeOptionDetails = style({ display: "grid", gap: 6 });
-export const entityTypeOptionDescription = style({ margin: 0, fontSize: 15, lineHeight: 1.5 });
+
+export const entityTypeOptionDetails = style({
+  display: "grid",
+  gap: 6,
+});
+
+export const entityTypeOptionDescription = style({
+  margin: 0,
+  fontSize: 15,
+  lineHeight: 1.5,
+});
+
 export const entityTypeExamplesHeading = style({
   margin: "4px 0 0",
   color: vars.color.muted,
@@ -399,14 +545,20 @@ globalStyle(`${sourceFieldset} legend`, {
   color: vars.color.ink,
 });
 
-export const fieldLabel = style({ fontWeight: 650 });
+export const fieldLabel = style({
+  fontWeight: 650,
+});
+
 export const fieldHint = style({
   color: vars.color.muted,
   fontSize: 14,
   lineHeight: 1.5,
 });
 
-export const combobox = style({ display: "grid", gap: 10 });
+export const combobox = style({
+  display: "grid",
+  gap: 10,
+});
 
 export const chips = style({
   display: "flex",
@@ -441,11 +593,15 @@ export const chipRemove = style({
   color: vars.color.muted,
   padding: 0,
   selectors: {
-    "&:hover": { color: vars.color.ink },
+    "&:hover": {
+      color: vars.color.ink,
+    },
   },
 });
 
-export const comboboxControl = style({ position: "relative" });
+export const comboboxControl = style({
+  position: "relative",
+});
 
 export const comboboxInput = style({
   width: "100%",
@@ -487,7 +643,9 @@ export const comboboxOption = style({
   cursor: "pointer",
   color: vars.color.ink,
   selectors: {
-    "&:hover": { background: vars.color.soft },
+    "&:hover": {
+      background: vars.color.soft,
+    },
   },
 });
 
@@ -495,30 +653,48 @@ export const comboboxOptionCustom = style({
   color: vars.color.muted,
   fontStyle: "italic",
 });
+
 export const coordinates = style({
   display: "grid",
   gridTemplateColumns: "1fr 1fr",
   gap: 16,
-  "@media": { "screen and (max-width: 520px)": { gridTemplateColumns: "1fr" } },
+  "@media": {
+    "screen and (max-width: 520px)": {
+      gridTemplateColumns: "1fr",
+    },
+  },
 });
+
 export const pinActions = style({
   display: "flex",
   flexWrap: "wrap",
   gap: 8,
 });
+
 export const locationMap = style({
   height: 280,
   borderRadius: vars.radius.control,
   overflow: "hidden",
   border: `1px solid ${vars.color.lineStrong}`,
 });
-globalStyle(`${locationMap} .maplibregl-map`, { width: "100%", height: "100%" });
+
+globalStyle(`${locationMap} .maplibregl-map`, {
+  width: "100%",
+  height: "100%",
+});
+
 export const mapHint = style({
   margin: 0,
   color: vars.color.muted,
   fontSize: 13,
 });
-export const error = style({ color: vars.color.danger, fontSize: 13, fontWeight: 600 });
+
+export const error = style({
+  color: vars.color.danger,
+  fontSize: 13,
+  fontWeight: 600,
+});
+
 export const actions = style({
   display: "flex",
   flexWrap: "wrap",
@@ -531,12 +707,19 @@ export const actions = style({
 // In steps mode the progress indicator already numbers the sections, so each section drops its
 // number and side column and its heading sits right under the "Step 2 of 5" line.
 export const formStepped = style({});
+
 globalStyle(`${formStepped} ${section}`, {
   gridTemplateColumns: "1fr",
   gap: 28,
   paddingTop: 20,
   borderTop: 0,
 });
-globalStyle(`${formStepped} ${sectionHeading}`, { gridTemplateColumns: "1fr" });
-globalStyle(`${formStepped} ${sectionHeading} > span`, { display: "none" });
-globalStyle(`${formStepped} ${eligibility}`, { marginTop: 20 });
+globalStyle(`${formStepped} ${sectionHeading}`, {
+  gridTemplateColumns: "1fr",
+});
+globalStyle(`${formStepped} ${sectionHeading} > span`, {
+  display: "none",
+});
+globalStyle(`${formStepped} ${eligibility}`, {
+  marginTop: 20,
+});

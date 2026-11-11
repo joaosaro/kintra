@@ -1,4 +1,5 @@
 export const errorReportMessageMinLength = 10;
+
 export const errorReportMessageMaxLength = 2000;
 
 const maximumPathLength = 300;

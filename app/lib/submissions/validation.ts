@@ -15,9 +15,13 @@ import {
 } from "./types";
 
 export const MAX_SUBMISSION_PHOTOS = 2;
+
 export const MAX_SUBMISSION_PHOTO_BYTES = 500 * 1024;
+
 export const SUBMISSION_PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
+
 export const MAX_ORGANIZATION_LOGO_BYTES = 100 * 1024;
+
 export const ORGANIZATION_LOGO_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 
 export type SubmissionErrors = Partial<

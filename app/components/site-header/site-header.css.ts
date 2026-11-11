@@ -50,7 +50,11 @@ export const tagline = style({
   color: vars.color.muted,
   fontSize: 14,
   whiteSpace: "nowrap",
-  "@media": { "screen and (max-width: 1050px)": { display: "none" } },
+  "@media": {
+    "screen and (max-width: 1050px)": {
+      display: "none",
+    },
+  },
 });
 
 export const desktopNav = style({
@@ -58,7 +62,11 @@ export const desktopNav = style({
   alignItems: "center",
   gap: 22,
   whiteSpace: "nowrap",
-  "@media": { "screen and (max-width: 900px)": { display: "none" } },
+  "@media": {
+    "screen and (max-width: 900px)": {
+      display: "none",
+    },
+  },
 });
 
 export const secondary = style({
@@ -66,8 +74,12 @@ export const secondary = style({
   fontSize: 14,
   fontWeight: 600,
   selectors: {
-    '&[aria-current="page"]': { color: vars.color.accent },
-    "&:hover": { color: vars.color.accent },
+    '&[aria-current="page"]': {
+      color: vars.color.accent,
+    },
+    "&:hover": {
+      color: vars.color.accent,
+    },
   },
 });
 
@@ -78,7 +90,11 @@ export const saved = style({
   color: vars.color.ink,
   fontSize: 14,
   fontWeight: 600,
-  selectors: { "&:hover": { color: vars.color.accent } },
+  selectors: {
+    "&:hover": {
+      color: vars.color.accent,
+    },
+  },
 });
 
 export const language = style({
@@ -138,7 +154,11 @@ export const accountName = style({
   fontWeight: 650,
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
-  "@media": { "screen and (max-width: 1120px)": { display: "none" } },
+  "@media": {
+    "screen and (max-width: 1120px)": {
+      display: "none",
+    },
+  },
 });
 
 export const accountMenu = style({
@@ -176,7 +196,9 @@ export const accountLink = style({
   borderRadius: 8,
   fontWeight: 650,
   selectors: {
-    "&:hover": { background: vars.color.soft },
+    "&:hover": {
+      background: vars.color.soft,
+    },
     '&[aria-current="page"]': {
       background: vars.color.soft,
       color: vars.color.accent,
@@ -222,7 +244,11 @@ export const menuButtonSlot = style({
   display: "none",
   alignItems: "center",
   gap: 8,
-  "@media": { "screen and (max-width: 900px)": { display: "inline-flex" } },
+  "@media": {
+    "screen and (max-width: 900px)": {
+      display: "inline-flex",
+    },
+  },
 });
 
 export const addMenuAnchor = style({
@@ -257,7 +283,9 @@ export const addMenuItem = style({
   borderRadius: 8,
   color: vars.color.ink,
   selectors: {
-    "&:hover, &:focus-visible": { background: vars.color.soft },
+    "&:hover, &:focus-visible": {
+      background: vars.color.soft,
+    },
   },
 });
 
@@ -303,7 +331,11 @@ export const mobileLayer = style({
   inset: 0,
   zIndex: zIndex.drawer,
   display: "none",
-  "@media": { "screen and (max-width: 900px)": { display: "block" } },
+  "@media": {
+    "screen and (max-width: 900px)": {
+      display: "block",
+    },
+  },
 });
 
 export const backdrop = style({

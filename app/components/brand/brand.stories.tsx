@@ -28,6 +28,7 @@ const meta = {
 } satisfies Meta;
 
 export default meta;
+
 type Story = StoryObj;
 
 function Label({ children }: { children: string }) {

@@ -85,7 +85,9 @@ export const icon = style({
   "@media": {
     // Two tiles side by side leave too little room for icon and title on the
     // narrowest phones; drop the icon so the title is not clipped.
-    "screen and (max-width: 400px)": { display: "none" },
+    "screen and (max-width: 400px)": {
+      display: "none",
+    },
   },
 });
 

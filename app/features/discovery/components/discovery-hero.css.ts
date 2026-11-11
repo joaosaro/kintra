@@ -19,7 +19,9 @@ export const titleRow = style({
   columnGap: 6,
 });
 
-globalStyle(`${titleRow} > h1`, { gridColumn: 2 });
+globalStyle(`${titleRow} > h1`, {
+  gridColumn: 2,
+});
 
 globalStyle(`${titleRow} > :not(h1)`, {
   gridColumn: 3,
@@ -71,7 +73,9 @@ export const searchField = style({
   minWidth: 0,
   minHeight: 40,
   "@media": {
-    "screen and (max-width: 760px)": { paddingLeft: 10 },
+    "screen and (max-width: 760px)": {
+      paddingLeft: 10,
+    },
   },
 });
 
@@ -90,7 +94,9 @@ export const searchInput = style({
   fontSize: 15,
   color: vars.color.ink,
   marginLeft: 10,
-  "::placeholder": { color: vars.color.muted },
+  "::placeholder": {
+    color: vars.color.muted,
+  },
 });
 
 export const divider = style({
@@ -119,7 +125,9 @@ export const options = style({
     // Stacked bar: one line of options under the search field. Chips that
     // don't fit move into More filters (see useOverflowingFilters); the
     // location label truncates if even that isn't enough.
-    "screen and (max-width: 760px)": { flexWrap: "nowrap" },
+    "screen and (max-width: 760px)": {
+      flexWrap: "nowrap",
+    },
   },
 });
 
@@ -127,13 +135,19 @@ export const options = style({
 // more lines instead of letting them run off a narrow screen.
 export const optionsWrapping = style({
   "@media": {
-    "screen and (max-width: 760px)": { flexWrap: "wrap" },
+    "screen and (max-width: 760px)": {
+      flexWrap: "wrap",
+    },
   },
 });
 
-globalStyle(`${options} > *`, { flexShrink: 0 });
+globalStyle(`${options} > *`, {
+  flexShrink: 0,
+});
 
-globalStyle(`${options} > :first-child`, { flexShrink: 1 });
+globalStyle(`${options} > :first-child`, {
+  flexShrink: 1,
+});
 
 export const option = style({
   display: "flex",
@@ -162,6 +176,8 @@ export const optionsDivider = style({
 // A wrapped row has no neighbour to separate, so the divider would dangle.
 globalStyle(`${optionsWrapping} > ${optionsDivider}`, {
   "@media": {
-    "screen and (max-width: 760px)": { display: "none" },
+    "screen and (max-width: 760px)": {
+      display: "none",
+    },
   },
 });

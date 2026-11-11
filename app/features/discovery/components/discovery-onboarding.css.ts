@@ -4,27 +4,51 @@ import { vars } from "~/styles/theme.css";
 import { zIndex } from "~/styles/z-index";
 
 const riseIn = keyframes({
-  from: { opacity: 0, transform: "translateY(12px) scale(.985)" },
-  to: { opacity: 1, transform: "translateY(0) scale(1)" },
+  from: {
+    opacity: 0,
+    transform: "translateY(12px) scale(.985)",
+  },
+  to: {
+    opacity: 1,
+    transform: "translateY(0) scale(1)",
+  },
 });
 
 const copyIn = keyframes({
-  from: { opacity: 0, transform: "translateY(8px)" },
-  to: { opacity: 1, transform: "translateY(0)" },
+  from: {
+    opacity: 0,
+    transform: "translateY(8px)",
+  },
+  to: {
+    opacity: 1,
+    transform: "translateY(0)",
+  },
 });
 
 const float = keyframes({
-  "0%, 100%": { transform: "translateY(0)" },
-  "50%": { transform: "translateY(-7px)" },
+  "0%, 100%": {
+    transform: "translateY(0)",
+  },
+  "50%": {
+    transform: "translateY(-7px)",
+  },
 });
 
 const linkFlow = keyframes({
-  to: { strokeDashoffset: -20 },
+  to: {
+    strokeDashoffset: -20,
+  },
 });
 
 const pulse = keyframes({
-  "0%, 100%": { opacity: 0.55, transform: "scale(.88)" },
-  "50%": { opacity: 1, transform: "scale(1.08)" },
+  "0%, 100%": {
+    opacity: 0.55,
+    transform: "scale(.88)",
+  },
+  "50%": {
+    opacity: 1,
+    transform: "scale(1.08)",
+  },
 });
 
 export const dialog = style({
@@ -53,7 +77,9 @@ export const dialog = style({
       borderRadius: "22px 22px 16px 16px",
       overflowY: "auto",
     },
-    "(prefers-reduced-motion: reduce)": { animation: "none" },
+    "(prefers-reduced-motion: reduce)": {
+      animation: "none",
+    },
   },
 });
 
@@ -168,7 +194,9 @@ export const content = style({
   flexDirection: "column",
   padding: "24px 28px 28px",
   "@media": {
-    "screen and (max-width: 700px)": { padding: "18px 20px 20px" },
+    "screen and (max-width: 700px)": {
+      padding: "18px 20px 20px",
+    },
   },
 });
 
@@ -201,8 +229,19 @@ const progressSegment = style({
   transition: "background 180ms ease",
 });
 
-export const progressActive = style([progressSegment, { background: vars.color.accent }]);
-export const progressInactive = style([progressSegment, { background: vars.color.lineStrong }]);
+export const progressActive = style([
+  progressSegment,
+  {
+    background: vars.color.accent,
+  },
+]);
+
+export const progressInactive = style([
+  progressSegment,
+  {
+    background: vars.color.lineStrong,
+  },
+]);
 
 export const copy = style({
   display: "grid",
@@ -211,8 +250,12 @@ export const copy = style({
   padding: "44px 0 36px",
   animation: `${copyIn} 220ms ease both`,
   "@media": {
-    "screen and (max-width: 700px)": { padding: "28px 0 26px" },
-    "(prefers-reduced-motion: reduce)": { animation: "none" },
+    "screen and (max-width: 700px)": {
+      padding: "28px 0 26px",
+    },
+    "(prefers-reduced-motion: reduce)": {
+      animation: "none",
+    },
   },
 });
 
@@ -249,7 +292,9 @@ export const actions = style({
   alignItems: "flex-end",
   gap: 8,
   "@media": {
-    "screen and (max-width: 420px)": { alignItems: "stretch" },
+    "screen and (max-width: 420px)": {
+      alignItems: "stretch",
+    },
   },
 });
 
@@ -273,7 +318,11 @@ export const overlayLink = style({
   strokeDasharray: "2 8",
   strokeLinecap: "round",
   animation: `${linkFlow} 1400ms linear infinite`,
-  "@media": { "(prefers-reduced-motion: reduce)": { animation: "none" } },
+  "@media": {
+    "(prefers-reduced-motion: reduce)": {
+      animation: "none",
+    },
+  },
 });
 
 export const overlayHouse = style({
@@ -293,11 +342,19 @@ export const overlayHubHalo = style({
   transformBox: "fill-box",
   transformOrigin: "center",
   animation: `${pulse} 1600ms ease-in-out infinite`,
-  "@media": { "(prefers-reduced-motion: reduce)": { animation: "none" } },
+  "@media": {
+    "(prefers-reduced-motion: reduce)": {
+      animation: "none",
+    },
+  },
 });
 
 export const overlayBadge = style({
   filter: "drop-shadow(0 6px 10px rgba(24, 24, 24, .18))",
   animation: `${float} 2200ms ease-in-out infinite`,
-  "@media": { "(prefers-reduced-motion: reduce)": { animation: "none" } },
+  "@media": {
+    "(prefers-reduced-motion: reduce)": {
+      animation: "none",
+    },
+  },
 });

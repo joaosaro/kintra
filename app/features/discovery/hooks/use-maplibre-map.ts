@@ -633,6 +633,9 @@ export function useMapLibreMap({
       setIsReady(false);
       setReadyMap(null);
     };
+    // Mount MapLibre once per layout. The boundary and reference points only seed the first render;
+    // the effect that syncs them below keeps them up to date.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [compact]);
 
   useEffect(() => {

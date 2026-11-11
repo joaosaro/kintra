@@ -17,7 +17,13 @@ const base = style({
 
 // Loading creeps towards 80% and slows down; done snaps to full and fades out.
 export const bar = styleVariants({
-  idle: [base, { opacity: 0, transform: "scaleX(0)" }],
+  idle: [
+    base,
+    {
+      opacity: 0,
+      transform: "scaleX(0)",
+    },
+  ],
   loading: [
     base,
     {
@@ -25,7 +31,10 @@ export const bar = styleVariants({
       transform: "scaleX(0.8)",
       transition: "transform 8s cubic-bezier(0.1, 0.7, 0.2, 1)",
       "@media": {
-        "(prefers-reduced-motion: reduce)": { transform: "scaleX(1)", transition: "none" },
+        "(prefers-reduced-motion: reduce)": {
+          transform: "scaleX(1)",
+          transition: "none",
+        },
       },
     },
   ],
@@ -35,7 +44,11 @@ export const bar = styleVariants({
       opacity: 0,
       transform: "scaleX(1)",
       transition: "transform 200ms ease-out, opacity 300ms ease 200ms",
-      "@media": { "(prefers-reduced-motion: reduce)": { transition: "none" } },
+      "@media": {
+        "(prefers-reduced-motion: reduce)": {
+          transition: "none",
+        },
+      },
     },
   ],
 });
