@@ -1,5 +1,7 @@
 import { useTranslation } from "react-i18next";
 
+import { TextLink } from "~/components/ui/text-link";
+
 import { Info } from "./organization-info";
 import {
   organizationLegalFormLabels,
@@ -52,13 +54,23 @@ export function AboutSection({ areaLabel, isInitiative, organization }: AboutSec
             </Info>
           ) : null}
           <Info icon="world" title={t("Website")}>
-            <a href={organization.websiteUrl}>{organization.websiteUrl.replace("https://", "")}</a>
+            {organization.websiteUrl ? (
+              <TextLink external to={organization.websiteUrl}>
+                {organization.websiteUrl.replace("https://", "")}
+              </TextLink>
+            ) : null}
           </Info>
           <Info icon="mail" title={t("Email")}>
-            {organization.email}
+            {organization.email ? (
+              <TextLink to={`mailto:${organization.email}`}>{organization.email}</TextLink>
+            ) : null}
           </Info>
           <Info icon="phone" title={t("Phone")}>
-            {organization.phone}
+            {organization.phone ? (
+              <TextLink to={`tel:${organization.phone.replace(/\s+/g, "")}`}>
+                {organization.phone}
+              </TextLink>
+            ) : null}
           </Info>
         </div>
       </div>

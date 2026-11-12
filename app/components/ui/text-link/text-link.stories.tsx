@@ -31,3 +31,7 @@ export const InSentence: Story = {
     </p>
   ),
 };
+
+export const External: Story = {
+  args: { children: "kintrae.org", external: true, to: "https://kintrae.org" },
+};

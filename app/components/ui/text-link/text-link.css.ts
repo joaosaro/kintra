@@ -22,3 +22,24 @@ export const textLink = style({
     },
   },
 });
+
+// Decorative cue for links that open a new tab; the announcement is in visuallyHidden text.
+export const externalIcon = style({
+  display: "inline-block",
+  width: "0.85em",
+  height: "0.85em",
+  marginInlineStart: "0.25em",
+  verticalAlign: "-0.05em",
+});
+
+export const visuallyHidden = style({
+  position: "absolute",
+  width: 1,
+  height: 1,
+  margin: -1,
+  padding: 0,
+  overflow: "hidden",
+  border: 0,
+  clip: "rect(0 0 0 0)",
+  whiteSpace: "nowrap",
+});

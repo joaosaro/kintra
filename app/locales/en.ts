@@ -7,6 +7,7 @@ const en = {
   "Visible to signed-in users": "Visible to signed-in users",
 
   About: "About",
+  "(opens in a new tab)": "(opens in a new tab)",
   "Contact Kintrae through About": "Contact Kintrae through About",
   "Please review before continuing": "Please review before continuing",
   "Related information": "Related information",

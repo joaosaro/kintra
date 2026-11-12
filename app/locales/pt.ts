@@ -10,6 +10,7 @@ const pt = {
   "Visible to signed-in users": "Visível para pessoas com sessão iniciada",
 
   About: "Sobre",
+  "(opens in a new tab)": "(abre num novo separador)",
   "Contact Kintrae through About": "Contacta a Kintrae através da página Sobre",
   "Please review before continuing": "Consulta antes de continuar",
   "Related information": "Informação relacionada",
