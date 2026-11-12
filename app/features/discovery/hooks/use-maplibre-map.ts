@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 
-import { getCategory } from "~/lib/organizations/fixtures";
+import { useCategories } from "~/lib/categories/use-categories";
 import { palette } from "~/styles/theme.css";
 
 import type { BoundaryFeatureCollection } from "./use-initiative-boundary";
 import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
+import type { CategoryCatalog } from "~/lib/categories/catalog";
 import type { DiscoveryMapFocus } from "~/lib/discovery/types";
 import type { InitiativeReferencePoint } from "~/lib/organizations/initiative-areas";
 import type { OrganizationSummary } from "~/lib/organizations/types";
@@ -181,6 +182,7 @@ function organizationsToFeatureCollection(
   organizations: OrganizationSummary[],
   focus: DiscoveryMapFocus,
   ringAreaPins: boolean,
+  getCategory: CategoryCatalog["get"],
 ): OrganizationFeatureCollection {
   const duplicates = new Map<string, LocatedOrganization[]>();
 
@@ -488,6 +490,8 @@ export function useMapLibreMap({
   focusOffset?: [number, number];
 }) {
   const mapElementRef = useRef<HTMLDivElement>(null);
+  const categories = useCategories();
+  const getCategoryRef = useRef(categories.get);
   const mapRef = useRef<MapLibreMap | null>(null);
   const initialOrganizationsRef = useRef(organizations);
   const initialMapCenterRef = useRef(mapCenter);
@@ -552,6 +556,7 @@ export function useMapLibreMap({
               initialOrganizationsRef.current,
               { type: "none" },
               !compact,
+              getCategoryRef.current,
             ),
           );
 
@@ -644,9 +649,9 @@ export function useMapLibreMap({
     }
 
     getOrganizationsSource(mapRef.current)?.setData(
-      organizationsToFeatureCollection(organizations, focus, !compact),
+      organizationsToFeatureCollection(organizations, focus, !compact, categories.get),
     );
-  }, [compact, focus, isReady, organizations]);
+  }, [categories.get, compact, focus, isReady, organizations]);
 
   // The canvas can't be inspected, so end-to-end tests read what the map shows
   // from its element: the focus, how many entries are drawn, and whether every

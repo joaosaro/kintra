@@ -1,9 +1,10 @@
 import { redirect } from "react-router";
 
+import { listCategoryKeys } from "~/lib/categories/categories.server";
+import { categoryKeyPattern } from "~/lib/categories/validation";
 import { localizePath } from "~/lib/i18n";
 import { listLocationCityOptions } from "~/lib/locations/location-taxonomy.server";
 import { notifyCommunityIdeaCreated } from "~/lib/notifications/admin-notifications.server";
-import { categories } from "~/lib/organizations/fixtures";
 import { slugify } from "~/lib/utils/slugify";
 
 import {
@@ -73,7 +74,7 @@ function isDuplicateSlug(error: unknown) {
 }
 
 function getCategory(value: unknown): CategoryKey {
-  return categories.some((category) => category.key === value) ? (value as CategoryKey) : "other";
+  return typeof value === "string" && value ? value : "other";
 }
 
 function getParticipationNeeds(value: unknown): CommunityIdeaParticipationType[] {
@@ -232,7 +233,7 @@ export function parseCommunityIdeaFilters(request: Request): CommunityIdeaFilter
 
   return {
     category:
-      category === "all" || categories.some((candidate) => candidate.key === category)
+      category === "all" || categoryKeyPattern.test(category)
         ? (category as CommunityIdeaFilters["category"])
         : "all",
     ideaType:
@@ -468,8 +469,11 @@ export async function createCommunityIdea({
   supabase: SupabaseClient;
   user: User;
 }) {
-  const locationOptions = await listLocationCityOptions(supabase);
-  const parsed = parseCommunityIdeaForm(formData, locationOptions);
+  const [locationOptions, categoryKeys] = await Promise.all([
+    listLocationCityOptions(supabase),
+    listCategoryKeys(supabase),
+  ]);
+  const parsed = parseCommunityIdeaForm(formData, locationOptions, categoryKeys);
 
   if (Object.keys(parsed.errors).length > 0) {
     return { errors: parsed.errors, values: parsed.values };
@@ -572,8 +576,11 @@ export async function updateCommunityIdea({
   locale: SupportedLocale;
   supabase: SupabaseClient;
 }) {
-  const locationOptions = await listLocationCityOptions(supabase);
-  const parsed = parseCommunityIdeaForm(formData, locationOptions);
+  const [locationOptions, categoryKeys] = await Promise.all([
+    listLocationCityOptions(supabase),
+    listCategoryKeys(supabase),
+  ]);
+  const parsed = parseCommunityIdeaForm(formData, locationOptions, categoryKeys);
 
   if (Object.keys(parsed.errors).length > 0) {
     return { errors: parsed.errors, values: parsed.values };

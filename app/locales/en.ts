@@ -162,7 +162,6 @@ const en = {
   Acronym: "Acronym",
   Approved: "Approved",
   Archived: "Archived",
-  "Art and Culture": "Art and Culture",
   "Back to map": "Back to map",
   "Back to profile": "Back to profile",
   "Back to my submissions": "Back to my submissions",
@@ -260,14 +259,12 @@ const en = {
   "Edit religious affiliation": "Edit religious affiliation",
   "Edit submission": "Edit submission",
   "Edit submission - Kintrae": "Edit submission - Kintrae",
-  Education: "Education",
   Email: "Email",
   "Enter a source beginning with http:// or https://.":
     "Enter a source beginning with http:// or https://.",
   "Enter a valid email address.": "Enter a valid email address.",
   "Enter a website beginning with http:// or https://.":
     "Enter a website beginning with http:// or https://.",
-  Environment: "Environment",
   Explanation: "Explanation",
   "Explanation (English)": "Explanation (English)",
   "Explanation (Portuguese)": "Explanation (Portuguese)",
@@ -313,19 +310,16 @@ const en = {
   "Frequently asked questions about how Kintrae classifies organizations.":
     "Frequently asked questions about how Kintrae classifies organizations.",
   Association: "Association",
-  Food: "Food",
   "We did not receive the information needed to sign you in. Please try again.":
     "We did not receive the information needed to sign you in. Please try again.",
   "Sign-in is not available right now. Please try again later.":
     "Sign-in is not available right now. Please try again later.",
   "Sign-in was cancelled. Choose an account to continue.":
     "Sign-in was cancelled. Choose an account to continue.",
-  Health: "Health",
   "Help reviewers verify the information.": "Help reviewers verify the information.",
   "Has stated public position": "Has stated public position",
   "Let others spot a familiar face": "Let others spot a familiar face",
   Hours: "Hours",
-  Housing: "Housing",
   "How to help": "How to help",
   "How are you connected?": "How are you connected?",
   "How to join": "How to join",
@@ -354,7 +348,6 @@ const en = {
     "We'll email you a 6-digit code. No password needed. Kintrae receives only your email address.",
   Language: "Language",
   Latitude: "Latitude",
-  Leisure: "Leisure",
   "Legal form": "Legal form",
   List: "List",
   "Latitude must be between -90 and 90.": "Latitude must be between -90 and 90.",
@@ -1492,6 +1485,48 @@ const en = {
   "Enter a display name.": "Enter a display name.",
   "Use 80 characters or fewer.": "Use 80 characters or fewer.",
   "We could not save your profile. Try again.": "We could not save your profile. Try again.",
+  "Another category already uses this key.": "Another category already uses this key.",
+  "Use 2–40 lowercase letters, numbers or hyphens, starting with a letter.":
+    "Use 2–40 lowercase letters, numbers or hyphens, starting with a letter.",
+  "Choose an icon.": "Choose an icon.",
+  "Choose a colour.": "Choose a colour.",
+  "Use up to 60 characters.": "Use up to 60 characters.",
+  "This field is required.": "This field is required.",
+  "Category name": "Category name",
+  "Edit category": "Edit category",
+  "Add category": "Add category",
+  "Name in Portuguese": "Name in Portuguese",
+  "Name in English": "Name in English",
+  "The key can't change once created.": "The key can't change once created.",
+  Key: "Key",
+  "Stored on every community and idea in this category. It can't change later.":
+    "Stored on every community and idea in this category. It can't change later.",
+  "Save category": "Save category",
+  Icon: "Icon",
+  Colour: "Colour",
+  "Categories group communities and ideas on the map, in filters and in forms. The order here is the order people see.":
+    "Categories group communities and ideas on the map, in filters and in forms. The order here is the order people see.",
+  "Category saved.": "Category saved.",
+  "Category deleted. {{count}} communities and ideas moved to the replacement.":
+    "Category deleted. {{count}} communities and ideas moved to the replacement.",
+  "{{organizations}} communities, {{ideas}} ideas":
+    "{{organizations}} communities, {{ideas}} ideas",
+  "Move {{name}} up": "Move {{name}} up",
+  "Move {{name}} down": "Move {{name}} down",
+  "Delete {{name}}": "Delete {{name}}",
+  "{{organizations}} communities and {{ideas}} ideas use this category.":
+    "{{organizations}} communities and {{ideas}} ideas use this category.",
+  "They all move to the category you choose below, as their main or extra category. This can't be undone.":
+    "They all move to the category you choose below, as their main or extra category. This can't be undone.",
+  "Move them to": "Move them to",
+  "I understand {{name}} will be deleted.": "I understand {{name}} will be deleted.",
+  "Delete category": "Delete category",
+  "Choose a replacement category and confirm before deleting.":
+    "Choose a replacement category and confirm before deleting.",
+  "Could not delete the category. Please try again.":
+    "Could not delete the category. Please try again.",
+  "Could not save the category. Please try again.":
+    "Could not save the category. Please try again.",
 } as const;
 
 export default en;

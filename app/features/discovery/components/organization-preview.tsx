@@ -3,8 +3,8 @@ import { useTranslation } from "react-i18next";
 import { Icon } from "~/components/icons";
 import { Button, ButtonLink, IconButton } from "~/components/ui/button";
 import { CommunityIllustration } from "~/components/ui/community-illustration";
+import { useCategories } from "~/lib/categories/use-categories";
 import { useLocalizedPath } from "~/lib/i18n-react";
-import { getCategory, getCategoryLabel } from "~/lib/organizations/fixtures";
 
 import * as styles from "./organization-preview.css";
 
@@ -22,7 +22,8 @@ export function OrganizationPreview({
 }) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
-  const category = getCategory(organization.primaryCategory);
+  const categories = useCategories();
+  const category = categories.get(organization.primaryCategory);
   const isPopup = variant === "popup";
 
   return (
@@ -42,12 +43,12 @@ export function OrganizationPreview({
           data-testid="preview-category-fallback"
           aria-hidden="true"
         >
-          <CommunityIllustration category={organization.primaryCategory} seed={organization.slug} />
+          <CommunityIllustration colors={category} seed={organization.slug} />
         </div>
       )}
       <div className={styles.copy}>
         <p className={styles.category} style={{ color: category.text }}>
-          {organization.categories.map((item) => t(getCategoryLabel(item))).join(" / ")}
+          {organization.categories.map((item) => categories.label(item)).join(" / ")}
         </p>
         <h2>{organization.name}</h2>
         <p className={styles.meta}>

@@ -2,12 +2,12 @@ import { data } from "react-router";
 
 import { OrganizationProfile } from "~/features/organizations/components/organization-profile";
 import { isCurator } from "~/lib/auth/require-curator.server";
+import { categoryRecordsFromMatches, createCategoryCatalog } from "~/lib/categories/catalog";
 import { normalizeLocale, translate } from "~/lib/i18n";
 import {
   getMemberAffiliation,
   getOrganizationConnections,
 } from "~/lib/member-affiliations/member-affiliations.server";
-import { getCategory } from "~/lib/organizations/fixtures";
 import { getOrganizationBySlug } from "~/lib/organizations/organizations";
 import { handleOrganizationProfileAction } from "~/lib/organizations/profile-actions.server";
 import {
@@ -120,7 +120,9 @@ export function meta({ loaderData, location, matches }: Route.MetaArgs) {
   const pageUrl = `${siteUrl}${location.pathname}`;
   const place = getOrganizationPlace(organization);
   const titlePlace = getOrganizationTitlePlace(organization);
-  const category = translate(locale, getCategory(organization.primaryCategory).label);
+  const category = createCategoryCatalog(categoryRecordsFromMatches(matches), locale).get(
+    organization.primaryCategory,
+  ).label;
 
   return seoMeta(
     { location, matches },

@@ -1,18 +1,6 @@
-import type en from "~/locales/en";
+import type { CategoryKey } from "~/lib/categories/types";
 
-type TranslationKey = keyof typeof en;
-
-export type CategoryKey =
-  | "food"
-  | "culture"
-  | "environment"
-  | "housing"
-  | "education"
-  | "mobility"
-  | "leisure"
-  | "health"
-  | "sports"
-  | "other";
+export type { CategoryKey };
 
 export type TagKey =
   | "volunteering"
@@ -39,13 +27,6 @@ export type TagKey =
   | "cultural"
   | "sports"
   | "mobility";
-
-export type Category = {
-  key: CategoryKey;
-  label: TranslationKey;
-  tone: string;
-  text: string;
-};
 
 export const publicPositionStatuses = [
   "neutral",

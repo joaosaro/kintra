@@ -4,8 +4,8 @@ import { Form, Link } from "react-router";
 import { SiteHeader } from "~/components/site-header";
 import { Button, ButtonLink } from "~/components/ui/button";
 import { locationVisibilityLabels } from "~/features/organizations/components/location-visibility-labels";
+import { useCategories } from "~/lib/categories/use-categories";
 import { useLocalizedPath } from "~/lib/i18n-react";
-import { categories } from "~/lib/organizations/fixtures";
 import { getSubmissionStatusLabel } from "~/lib/submissions/validation";
 
 import * as styles from "./submissions.css";
@@ -37,7 +37,8 @@ export function SubmissionDetail({
 }) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
-  const category = categories.find((item) => item.key === submission.category);
+  const categories = useCategories();
+  const category = submission.category ? categories.label(submission.category) : null;
 
   function display(value: string | number | null | undefined) {
     return value === null || value === undefined || value === "" ? t("Not added") : value;
@@ -87,7 +88,7 @@ export function SubmissionDetail({
           </div>
           <div>
             <dt>{t("Category")}</dt>
-            <dd>{display(category ? t(category.label) : null)}</dd>
+            <dd>{display(category)}</dd>
           </div>
           <div>
             <dt>{t("Legal form")}</dt>

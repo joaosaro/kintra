@@ -1,3 +1,4 @@
+import { listCategoryKeys } from "~/lib/categories/categories.server";
 import { publicPositionStatuses, religiousAffiliationStatuses } from "~/lib/organizations/types";
 
 import { getLogoFile, getOrderedPhotoUpload } from "./files";
@@ -113,7 +114,7 @@ export async function saveOrganizationEditState({
     };
   }
 
-  const values = submissionFormFromFormData(formData);
+  const values = submissionFormFromFormData(formData, await listCategoryKeys(supabase));
   const slugValue =
     String(formData.get("slug") ?? "")
       .trim()
@@ -234,7 +235,7 @@ export async function saveCuratorSubmissionEditState({
     };
   }
 
-  const values = submissionFormFromFormData(formData);
+  const values = submissionFormFromFormData(formData, await listCategoryKeys(supabase));
   const validationErrors = validateSubmission(values, {
     organizationLegalForm: String(formData.get("organizationLegalForm") ?? ""),
     organizationType: String(formData.get("organizationType") ?? ""),

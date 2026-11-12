@@ -4,8 +4,8 @@ import { Link } from "react-router";
 import { Icon } from "~/components/icons";
 import { CategoryMark } from "~/components/ui/category-mark";
 import { CommunityIllustration } from "~/components/ui/community-illustration";
+import { useCategories } from "~/lib/categories/use-categories";
 import { useLocalizedPath } from "~/lib/i18n-react";
-import { getCategory, getCategoryLabel } from "~/lib/organizations/fixtures";
 
 import * as styles from "./organization-profile.css";
 import { UmbrellaSpacesPanel } from "./umbrella-spaces-panel";
@@ -15,7 +15,8 @@ import type { ProfileHeroProps } from "./organization-profile.types";
 export function ProfileHero({ areaLabel, isUmbrella, organization }: ProfileHeroProps) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
-  const category = getCategory(organization.primaryCategory);
+  const categories = useCategories();
+  const category = categories.get(organization.primaryCategory);
   const isInitiative = organization.organizationType === "initiative";
   // The second photo is shown at the end of the profile, in OrganizationProfile.
   const [heroImage] = organization.heroImageUrls;
@@ -35,7 +36,7 @@ export function ProfileHero({ areaLabel, isUmbrella, organization }: ProfileHero
             aria-hidden="true"
             style={{ background: category.tone }}
           >
-            <CategoryMark category={organization.primaryCategory} />
+            <CategoryMark category={category} />
           </div>
         )}
         <div>
@@ -65,7 +66,7 @@ export function ProfileHero({ areaLabel, isUmbrella, organization }: ProfileHero
       </div>
       <div className={styles.categoryList}>
         {organization.categories.map((item) => (
-          <span key={item}>{t(getCategoryLabel(item))}</span>
+          <span key={item}>{categories.label(item)}</span>
         ))}
       </div>
       {isUmbrella ? <UmbrellaSpacesPanel organization={organization} /> : null}
@@ -73,7 +74,7 @@ export function ProfileHero({ areaLabel, isUmbrella, organization }: ProfileHero
         <img className={styles.heroImage} src={heroImage} alt={organization.name} />
       ) : (
         <div className={styles.heroFallback} aria-hidden="true">
-          <CommunityIllustration category={organization.primaryCategory} seed={organization.slug} />
+          <CommunityIllustration colors={category} seed={organization.slug} />
         </div>
       )}
     </section>

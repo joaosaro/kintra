@@ -8,8 +8,10 @@ import { RootApp } from "~/components/root/root-app";
 import { RootErrorBoundary } from "~/components/root/root-error-boundary";
 import { RootLayout } from "~/components/root/root-layout";
 import { loadRootAuthState } from "~/lib/auth/session.server";
+import { listCategories } from "~/lib/categories/categories.server";
 import { applySecurityHeaders } from "~/lib/security/security-headers.server";
 import { getSiteUrl } from "~/lib/site-url.server";
+import { createSupabasePublicClient } from "~/lib/supabase.server";
 
 import type { Route } from "./+types/root";
 import "./styles/global.css";
@@ -30,18 +32,30 @@ export function headers({ loaderHeaders }: Route.HeadersArgs) {
 }
 
 export async function loader({ request }: Route.LoaderArgs) {
-  const {
-    headers,
-    incompleteOwnedProfileCount,
-    locale,
-    pendingOwnershipClaimCount,
-    pendingReviewCount,
-    pendingTeamJoinRequestCount,
-    user,
-  } = await loadRootAuthState(request);
+  const [
+    {
+      headers,
+      incompleteOwnedProfileCount,
+      locale,
+      pendingOwnershipClaimCount,
+      pendingReviewCount,
+      pendingTeamJoinRequestCount,
+      user,
+    },
+    categories,
+  ] = await Promise.all([
+    loadRootAuthState(request),
+    // Public data: read without the session so it never depends on who is signed in.
+    listCategories(createSupabasePublicClient()).catch((error) => {
+      console.error("Unable to load categories.", error);
+
+      return [];
+    }),
+  ]);
 
   return data(
     {
+      categories,
       incompleteOwnedProfileCount,
       locale,
       pendingOwnershipClaimCount,

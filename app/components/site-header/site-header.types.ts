@@ -4,6 +4,7 @@ export type HeaderNavState = {
   accountOrganizationsCurrent: boolean;
   adminTeamCurrent: boolean;
   adminUsersCurrent: boolean;
+  categoriesCurrent: boolean;
   contributeCurrent: boolean;
   discoveryCurrent: boolean;
   ideasCurrent: boolean;

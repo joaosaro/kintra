@@ -92,6 +92,16 @@ organization" panel that opens a confirmation page asking for an internal reason
 and an explicit confirmation. Disabling archives the organization as described
 above, with the curator's reason in the archive log.
 
+## Category Management Journey
+
+Curators and admins manage the category list from Curator → Categories. They
+can add a category (Portuguese and English names, key, preset icon and colour,
+with a live preview), rename it or change its icon and colour, move it up or
+down, and delete it. The list shows how many communities and ideas use each
+category. Deleting opens a confirmation page that shows that usage and requires
+choosing a replacement category and confirming; everything using the deleted
+category moves to the replacement. See `taxonomy-and-safety.md` for the rules.
+
 ## Media Behavior
 
 Curators review submitted media as part of public record quality. They may keep,

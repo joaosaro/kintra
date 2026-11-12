@@ -57,6 +57,8 @@ export function SiteHeader() {
     accountOrganizationsCurrent: routePath === "/profile/organizations",
     adminTeamCurrent: routePath === "/admin/team",
     adminUsersCurrent: routePath === "/admin/users",
+    categoriesCurrent:
+      routePath === "/review/categories" || routePath.startsWith("/review/categories/"),
     contributeCurrent: routePath === "/submissions/new" || routePath === "/ideas/new",
     discoveryCurrent: routePath === "/" || routePath === "/ideas",
     ideasCurrent: routePath === "/ideas" || routePath.startsWith("/ideas/"),
@@ -66,7 +68,9 @@ export function SiteHeader() {
     profileIdeasCurrent: routePath === "/profile/ideas",
     reviewCurrent:
       routePath === "/review" ||
-      (routePath.startsWith("/review/") && routePath !== "/review/ownership"),
+      (routePath.startsWith("/review/") &&
+        routePath !== "/review/ownership" &&
+        !routePath.startsWith("/review/categories")),
     savedCurrent: routePath === "/saved",
     submissionsCurrent: routePath === "/submissions" || routePath.startsWith("/submissions/"),
   };

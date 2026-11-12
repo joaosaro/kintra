@@ -4,8 +4,8 @@ import { Link } from "react-router";
 
 import { Icon } from "~/components/icons";
 import { CategoryMark } from "~/components/ui/category-mark";
+import { useCategories } from "~/lib/categories/use-categories";
 import { useLocalizedPath } from "~/lib/i18n-react";
-import { getCategory, getCategoryLabel } from "~/lib/organizations/fixtures";
 import { getCityLabel } from "~/lib/organizations/location-labels";
 
 import { ConnectionCount } from "./connection-count";
@@ -60,7 +60,8 @@ export function OrganizationCard({
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   const organization = item.organization;
-  const color = getCategory(organization.primaryCategory);
+  const categories = useCategories();
+  const color = categories.get(organization.primaryCategory);
   const isInitiative = organization.organizationType === "initiative";
   const canSave = organization.organizationType !== "umbrella_organization";
   const isSelected =
@@ -75,7 +76,7 @@ export function OrganizationCard({
         ? t("No fixed space")
         : t("Umbrella community");
   const categoryLabel = organization.categories[0]
-    ? t(getCategoryLabel(organization.categories[0]))
+    ? categories.label(organization.categories[0])
     : "";
   const cardRef = useRef<HTMLElement>(null);
 
@@ -120,7 +121,7 @@ export function OrganizationCard({
           aria-hidden="true"
           style={{ background: color.tone }}
         >
-          <CategoryMark category={organization.primaryCategory} />
+          <CategoryMark category={color} />
         </span>
       )}
 

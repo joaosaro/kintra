@@ -3,6 +3,7 @@ import { data } from "react-router";
 import { JoinTeamBanner } from "~/features/about/components/join-team-banner";
 import { DiscoveryShell } from "~/features/discovery/components/discovery-shell";
 import { useSavedSlugs } from "~/features/discovery/hooks/use-saved-slugs";
+import { categoryKeyPattern } from "~/lib/categories/validation";
 import {
   getDiscoveryDocumentHeaders,
   getDiscoveryLoaderHeaders,
@@ -12,7 +13,6 @@ import { loadDiscovery } from "~/lib/discovery/discovery.server";
 import { defaultLocationFilter } from "~/lib/discovery/location-filtering";
 import { parseDiscoveryPage } from "~/lib/discovery/pagination";
 import { normalizeLocale, translate } from "~/lib/i18n";
-import { categories } from "~/lib/organizations/fixtures";
 import {
   organizationLegalForms,
   organizationTypes,
@@ -41,7 +41,8 @@ function parseCategory(value: string | null): CategoryKey | "all" {
     return "all";
   }
 
-  return categories.some((category) => category.key === value) ? (value as CategoryKey) : "all";
+  // Unknown keys simply match nothing; categories are checked against the list client-side.
+  return categoryKeyPattern.test(value) ? value : "all";
 }
 
 function parseOrganizationLegalForm(value: string | null): DiscoveryOrganizationLegalFormFilter {

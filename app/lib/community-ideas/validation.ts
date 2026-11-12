@@ -1,5 +1,4 @@
 import { cityExists, neighborhoodExists } from "~/lib/locations/location-taxonomy";
-import { categories } from "~/lib/organizations/fixtures";
 import { organizationTypes } from "~/lib/organizations/types";
 
 import {
@@ -54,10 +53,6 @@ export function isCommunityIdeaOrganizerVisibility(
   return communityIdeaOrganizerVisibilities.includes(value as CommunityIdeaOrganizerVisibility);
 }
 
-export function isCommunityIdeaCategory(value: string): value is CategoryKey {
-  return categories.some((category) => category.key === value);
-}
-
 export function isCommunityIdeaType(value: string): value is OrganizationType {
   return organizationTypes.includes(value as OrganizationType);
 }
@@ -65,6 +60,7 @@ export function isCommunityIdeaType(value: string): value is OrganizationType {
 export function parseCommunityIdeaForm(
   formData: FormData,
   locationOptions: LocationCityOption[],
+  categoryKeys: ReadonlySet<CategoryKey>,
 ): {
   errors: CommunityIdeaFormErrors;
   values: CommunityIdeaFormValues;
@@ -90,7 +86,7 @@ export function parseCommunityIdeaForm(
   const participationNeeds = [...new Set(formData.getAll("participationNeeds").map(String))].filter(
     isCommunityIdeaParticipationType,
   );
-  const category = isCommunityIdeaCategory(categoryValue) ? categoryValue : "other";
+  const category = categoryKeys.has(categoryValue) ? categoryValue : "other";
   const ideaType = isCommunityIdeaType(ideaTypeValue) ? ideaTypeValue : "initiative";
   const organizerVisibility = isCommunityIdeaOrganizerVisibility(visibilityValue)
     ? visibilityValue

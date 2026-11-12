@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/icons";
 import { IconButton } from "~/components/ui/button";
-import { categories, getCategory } from "~/lib/organizations/fixtures";
+import { useCategories } from "~/lib/categories/use-categories";
 
 import { CategoryFilterChip } from "./category-filter-chip";
 import { DiscoveryHeadline } from "./discovery-headline";
@@ -34,10 +34,6 @@ const overflowableFilters = ["category", "type", "structure"] as const;
 
 type OverflowableFilter = (typeof overflowableFilters)[number];
 
-const categoryOptions: Array<CategoryKey | "all"> = [
-  "all",
-  ...categories.map((category) => category.key),
-];
 const organizationTypeOptions: Array<OrganizationType | "all"> = ["all", "space", "initiative"];
 
 /**
@@ -53,6 +49,11 @@ export function DiscoveryHero({
   onOpenGuide,
 }: DiscoveryHeroProps) {
   const { t } = useTranslation();
+  const categories = useCategories();
+  const categoryOptions: Array<CategoryKey | "all"> = [
+    "all",
+    ...categories.list.map((category) => category.key),
+  ];
   const translateLabel = t as TranslateLabel;
   const optionsRef = useRef<HTMLDivElement>(null);
   // Matches the search bar's stacked layout in discovery-hero.css.ts: keep the
@@ -74,9 +75,7 @@ export function DiscoveryHero({
           options={categoryOptions}
           selected={filters.category}
           onChange={filterActions.setCategory}
-          getLabel={(value) =>
-            value === "all" ? t("All categories") : t(getCategory(value).label)
-          }
+          getLabel={(value) => (value === "all" ? t("All categories") : categories.label(value))}
         />
       ),
     },

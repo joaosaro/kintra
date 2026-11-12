@@ -1,4 +1,3 @@
-import { categories } from "~/lib/organizations/fixtures";
 import {
   organizationLegalForms,
   organizationTypes,
@@ -102,10 +101,17 @@ function isEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormValues {
-  const validKeys = new Set<string>(categories.map((c) => c.key));
+/**
+ * `categoryKeys` are the managed category keys: the first selected one becomes the
+ * primary category, other values are kept as secondary categories or free-text tags.
+ */
+export function normalizeSubmissionForm(
+  raw: RawSubmissionForm,
+  categoryKeys: ReadonlySet<CategoryKey>,
+): SubmissionFormValues {
+  const validKeys = categoryKeys;
   const uniqueCategories = [...new Set(raw.categories)];
-  const predefined = uniqueCategories.filter((k) => validKeys.has(k)) as CategoryKey[];
+  const predefined = uniqueCategories.filter((k) => validKeys.has(k));
   const custom = uniqueCategories.filter((k) => !validKeys.has(k) && k.trim().length > 0);
   const category = predefined[0] ?? "other";
   const additionalCategories = [...predefined.slice(1), ...custom];
@@ -140,30 +146,36 @@ export function normalizeSubmissionForm(raw: RawSubmissionForm): SubmissionFormV
   };
 }
 
-export function submissionFormFromFormData(formData: FormData) {
+export function submissionFormFromFormData(
+  formData: FormData,
+  categoryKeys: ReadonlySet<CategoryKey>,
+) {
   const value = (name: string) => String(formData.get(name) ?? "");
-  const values = normalizeSubmissionForm({
-    ...(formData.has("activities") ? { activities: value("activities") } : {}),
-    address: value("address"),
-    categories: formData.getAll("categories").map(String),
-    city: value("city"),
-    claimRequested: formData.get("claimRequest") === "1",
-    contactEmail: value("contactEmail"),
-    description: value("description"),
-    entranceCriteria: value("entranceCriteria"),
-    howToJoin: value("howToJoin"),
-    latitude: value("latitude"),
-    locationVisibility: value("locationVisibility"),
-    longitude: value("longitude"),
-    name: value("name"),
-    neighborhood: value("neighborhood"),
-    organizationLegalForm: value("organizationLegalForm"),
-    organizationType: value("organizationType"),
-    sourceUrl: value("sourceUrl"),
-    submitterRelationship: value("submitterRelationship"),
-    supportingNote: value("supportingNote"),
-    websiteUrl: value("websiteUrl"),
-  });
+  const values = normalizeSubmissionForm(
+    {
+      ...(formData.has("activities") ? { activities: value("activities") } : {}),
+      address: value("address"),
+      categories: formData.getAll("categories").map(String),
+      city: value("city"),
+      claimRequested: formData.get("claimRequest") === "1",
+      contactEmail: value("contactEmail"),
+      description: value("description"),
+      entranceCriteria: value("entranceCriteria"),
+      howToJoin: value("howToJoin"),
+      latitude: value("latitude"),
+      locationVisibility: value("locationVisibility"),
+      longitude: value("longitude"),
+      name: value("name"),
+      neighborhood: value("neighborhood"),
+      organizationLegalForm: value("organizationLegalForm"),
+      organizationType: value("organizationType"),
+      sourceUrl: value("sourceUrl"),
+      submitterRelationship: value("submitterRelationship"),
+      supportingNote: value("supportingNote"),
+      websiteUrl: value("websiteUrl"),
+    },
+    categoryKeys,
+  );
 
   if (!values.claimRequested) {
     return values;

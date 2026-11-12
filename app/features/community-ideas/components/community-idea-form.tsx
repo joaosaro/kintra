@@ -5,6 +5,7 @@ import { Form } from "react-router";
 import { SiteHeader } from "~/components/site-header";
 import { Button, ButtonLink } from "~/components/ui/button";
 import { LegalLinks } from "~/features/legal/components/legal-links";
+import { useCategories } from "~/lib/categories/use-categories";
 import {
   communityIdeaOrganizerVisibilities,
   communityIdeaParticipationTypes,
@@ -14,7 +15,6 @@ import {
   getCommunityIdeaTypeLabel,
 } from "~/lib/community-ideas/validation";
 import { useLocalizedPath } from "~/lib/i18n-react";
-import { categories } from "~/lib/organizations/fixtures";
 import { organizationTypes } from "~/lib/organizations/types";
 
 import * as styles from "./community-ideas.css";
@@ -50,6 +50,7 @@ export function CommunityIdeaForm({
   values?: CommunityIdeaFormValues;
 }) {
   const { t } = useTranslation();
+  const categories = useCategories();
   const localizedPath = useLocalizedPath();
   const formValues = values ?? defaultValues;
   const [selectedCity, setSelectedCity] = useState(formValues.city);
@@ -127,9 +128,9 @@ export function CommunityIdeaForm({
           <div className={styles.field}>
             <label htmlFor="category">{t("Category")}</label>
             <select id="category" name="category" defaultValue={formValues.category}>
-              {categories.map((category) => (
+              {categories.list.map((category) => (
                 <option key={category.key} value={category.key}>
-                  {t(category.label)}
+                  {category.label}
                 </option>
               ))}
             </select>

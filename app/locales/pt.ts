@@ -166,7 +166,6 @@ const pt = {
   Acronym: "Sigla",
   Approved: "Aprovado",
   Archived: "Arquivado",
-  "Art and Culture": "Arte e Cultura",
   "Back to map": "Voltar ao mapa",
   "Back to profile": "Voltar ao perfil",
   "Back to my submissions": "Voltar às minhas contribuições",
@@ -265,14 +264,12 @@ const pt = {
   "Edit religious affiliation": "Editar afiliação religiosa",
   "Edit submission": "Editar contribuição",
   "Edit submission - Kintrae": "Editar contribuição - Kintrae",
-  Education: "Educação",
   Email: "Email",
   "Enter a source beginning with http:// or https://.":
     "Introduz uma fonte que comece por http:// ou https://.",
   "Enter a valid email address.": "Introduz um endereço de email válido.",
   "Enter a website beginning with http:// or https://.":
     "Introduz um site que comece por http:// ou https://.",
-  Environment: "Ambiente",
   Explanation: "Explicação",
   "Explanation (English)": "Explicação (inglês)",
   "Explanation (Portuguese)": "Explicação (português)",
@@ -318,19 +315,16 @@ const pt = {
   "Frequently asked questions about how Kintrae classifies organizations.":
     "Perguntas frequentes sobre como a Kintrae classifica organizações.",
   Association: "Associação",
-  Food: "Alimentação",
   "We did not receive the information needed to sign you in. Please try again.":
     "Não recebemos a informação necessária para iniciar sessão. Tenta novamente.",
   "Sign-in is not available right now. Please try again later.":
     "O início de sessão não está disponível neste momento. Tenta novamente mais tarde.",
   "Sign-in was cancelled. Choose an account to continue.":
     "O início de sessão foi cancelado. Escolhe uma conta para continuar.",
-  Health: "Saúde",
   "Help reviewers verify the information.": "Ajuda os revisores a verificar a informação.",
   "Has stated public position": "Tem posição pública declarada",
   "Let others spot a familiar face": "Deixa outras pessoas reconhecerem uma cara familiar",
   Hours: "Horário",
-  Housing: "Habitação",
   "How to help": "Como ajudar",
   "How are you connected?": "Como estás ligado?",
   "How to join": "Como aderir",
@@ -359,7 +353,6 @@ const pt = {
     "Enviamos-te um código de 6 dígitos por email. Não precisas de palavra-passe. A Kintrae recebe apenas o teu endereço de email.",
   Language: "Idioma",
   Latitude: "Latitude",
-  Leisure: "Lazer",
   "Legal form": "Forma jurídica",
   List: "Lista",
   "Latitude must be between -90 and 90.": "A latitude deve estar entre -90 e 90.",
@@ -1517,6 +1510,48 @@ const pt = {
   "Use 80 characters or fewer.": "Usa 80 caracteres ou menos.",
   "We could not save your profile. Try again.":
     "Não foi possível guardar o teu perfil. Tenta novamente.",
+  "Another category already uses this key.": "Outra categoria já usa esta chave.",
+  "Use 2–40 lowercase letters, numbers or hyphens, starting with a letter.":
+    "Usa 2 a 40 letras minúsculas, números ou hífenes, a começar por uma letra.",
+  "Choose an icon.": "Escolhe um ícone.",
+  "Choose a colour.": "Escolhe uma cor.",
+  "Use up to 60 characters.": "Usa até 60 caracteres.",
+  "This field is required.": "Este campo é obrigatório.",
+  "Category name": "Nome da categoria",
+  "Edit category": "Editar categoria",
+  "Add category": "Adicionar categoria",
+  "Name in Portuguese": "Nome em português",
+  "Name in English": "Nome em inglês",
+  "The key can't change once created.": "A chave não pode mudar depois de criada.",
+  Key: "Chave",
+  "Stored on every community and idea in this category. It can't change later.":
+    "Fica guardada em cada comunidade e ideia desta categoria. Não pode mudar depois.",
+  "Save category": "Guardar categoria",
+  Icon: "Ícone",
+  Colour: "Cor",
+  "Categories group communities and ideas on the map, in filters and in forms. The order here is the order people see.":
+    "As categorias agrupam comunidades e ideias no mapa, nos filtros e nos formulários. A ordem aqui é a ordem que as pessoas veem.",
+  "Category saved.": "Categoria guardada.",
+  "Category deleted. {{count}} communities and ideas moved to the replacement.":
+    "Categoria eliminada. {{count}} comunidades e ideias passaram para a categoria escolhida.",
+  "{{organizations}} communities, {{ideas}} ideas":
+    "{{organizations}} comunidades, {{ideas}} ideias",
+  "Move {{name}} up": "Subir {{name}}",
+  "Move {{name}} down": "Descer {{name}}",
+  "Delete {{name}}": "Eliminar {{name}}",
+  "{{organizations}} communities and {{ideas}} ideas use this category.":
+    "{{organizations}} comunidades e {{ideas}} ideias usam esta categoria.",
+  "They all move to the category you choose below, as their main or extra category. This can't be undone.":
+    "Todas passam para a categoria que escolheres abaixo, como categoria principal ou adicional. Isto não pode ser desfeito.",
+  "Move them to": "Passar para",
+  "I understand {{name}} will be deleted.": "Compreendo que {{name}} vai ser eliminada.",
+  "Delete category": "Eliminar categoria",
+  "Choose a replacement category and confirm before deleting.":
+    "Escolhe uma categoria de substituição e confirma antes de eliminar.",
+  "Could not delete the category. Please try again.":
+    "Não foi possível eliminar a categoria. Tenta novamente.",
+  "Could not save the category. Please try again.":
+    "Não foi possível guardar a categoria. Tenta novamente.",
 } satisfies Record<keyof typeof en, string>;
 
 export default pt;
