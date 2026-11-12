@@ -198,7 +198,7 @@ export function MobileNavigationDrawer({
                   )}
                 </Link>
               )}
-              {counts.pendingReviewCount !== null && (
+              {(user.role === "curator" || user.role === "admin") && (
                 <Link
                   to={localizedPath("/review/categories")}
                   aria-current={navState.categoriesCurrent ? "page" : undefined}

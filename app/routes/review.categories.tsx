@@ -12,6 +12,12 @@ export function meta() {
   return [{ title: "Categories - Kintrae" }, noindexMeta];
 }
 
+function parseMovedCount(value: string | null) {
+  const count = Number(value ?? 0);
+
+  return Number.isSafeInteger(count) && count >= 0 ? count : 0;
+}
+
 export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
   const { headers, supabase } = await requireCurator(
@@ -26,7 +32,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
       categories,
       notice: {
         deleted: searchParams.get("deleted"),
-        moved: Number(searchParams.get("moved") ?? 0),
+        moved: parseMovedCount(searchParams.get("moved")),
         saved: searchParams.get("saved"),
       },
     },

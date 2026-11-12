@@ -3,6 +3,7 @@ import { useFetcher } from "react-router";
 
 import { ButtonLink, IconButton } from "~/components/ui/button";
 import { CategoryMark } from "~/components/ui/category-mark";
+import { fallbackCategoryKey } from "~/lib/categories/catalog";
 import { categoryPalettes } from "~/lib/categories/presets";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
@@ -68,13 +69,15 @@ export function CategoryListRow({ category, isFirst, isLast }: CategoryListRowPr
         >
           {t("Edit")}
         </ButtonLink>
-        <ButtonLink
-          size="sm"
-          to={localizedPath(`/review/categories/${category.key}/delete`)}
-          variant="quiet"
-        >
-          {t("Delete")}
-        </ButtonLink>
+        {category.key === fallbackCategoryKey ? null : (
+          <ButtonLink
+            size="sm"
+            to={localizedPath(`/review/categories/${category.key}/delete`)}
+            variant="quiet"
+          >
+            {t("Delete")}
+          </ButtonLink>
+        )}
       </div>
     </li>
   );

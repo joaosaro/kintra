@@ -1,6 +1,7 @@
 import { data } from "react-router";
 
 import { CommunityIdeasPage } from "~/features/community-ideas/components/community-ideas-page";
+import { categoryKeySet, loadPublicCategories } from "~/lib/categories/categories.server";
 import {
   listCommunityIdeas,
   parseCommunityIdeaFilters,
@@ -30,7 +31,10 @@ export function meta({ loaderData, location, matches }: Route.MetaArgs) {
 export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
   const { headers, supabase } = createSupabaseServerClient(request);
-  const filters = parseCommunityIdeaFilters(request);
+  const filters = parseCommunityIdeaFilters(
+    request,
+    categoryKeySet(await loadPublicCategories().catch(() => [])),
+  );
   const ideas = await listCommunityIdeas(supabase, {
     category: "all",
     ideaType: "all",

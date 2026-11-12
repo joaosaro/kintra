@@ -1,8 +1,9 @@
+import { createSupabasePublicClient } from "~/lib/supabase.server";
+
 import {
   categoryRecordFromRow,
   orderAfterInsert,
   orderAfterMove,
-  positionsForOrder,
   sortCategoryRecords,
 } from "./catalog";
 
@@ -27,10 +28,54 @@ export async function listCategories(supabase: SupabaseClient): Promise<Category
   return sortCategoryRecords((data ?? []).map(categoryRecordFromRow));
 }
 
-export async function listCategoryKeys(supabase: SupabaseClient): Promise<Set<CategoryKey>> {
-  const records = await listCategories(supabase);
-
+export function categoryKeySet(records: readonly CategoryRecord[]): Set<CategoryKey> {
   return new Set(records.map((record) => record.key));
+}
+
+export async function listCategoryKeys(supabase: SupabaseClient): Promise<Set<CategoryKey>> {
+  return categoryKeySet(await listCategories(supabase));
+}
+
+// Categories change rarely but every page needs them, so public reads are cached per server
+// instance for a short time. Mutations on this instance clear the cache straight away; other
+// instances pick changes up within the TTL.
+const publicCategoriesTtlMs = 60_000;
+let publicCategoriesCache: { expiresAt: number; records: CategoryRecord[] } | null = null;
+let publicCategoriesRequest: Promise<CategoryRecord[]> | null = null;
+
+export function invalidatePublicCategories() {
+  publicCategoriesCache = null;
+}
+
+/**
+ * Every category, read without a session and cached briefly. When the read fails, the last list
+ * that loaded is returned instead; it throws only when nothing has loaded yet.
+ */
+export async function loadPublicCategories(): Promise<CategoryRecord[]> {
+  if (publicCategoriesCache && publicCategoriesCache.expiresAt > Date.now()) {
+    return publicCategoriesCache.records;
+  }
+
+  publicCategoriesRequest ??= listCategories(createSupabasePublicClient())
+    .then((records) => {
+      publicCategoriesCache = { expiresAt: Date.now() + publicCategoriesTtlMs, records };
+
+      return records;
+    })
+    .catch((error: unknown) => {
+      if (publicCategoriesCache) {
+        console.error("Unable to refresh categories; using the last loaded list.", error);
+
+        return publicCategoriesCache.records;
+      }
+
+      throw error;
+    })
+    .finally(() => {
+      publicCategoriesRequest = null;
+    });
+
+  return publicCategoriesRequest;
 }
 
 /** How many organizations and community ideas use each category. Curators only. */
@@ -50,26 +95,37 @@ export async function getCategoryUsage(
   );
 }
 
+export class CategoryKeyUsedAsTagError extends Error {
+  constructor(key: CategoryKey) {
+    super(`Category key "${key}" is already used as a free-text tag.`);
+    this.name = "CategoryKeyUsedAsTagError";
+  }
+}
+
+/** Inserts the category just before "other" and renumbers the list, in one transaction. */
 export async function createCategory(
   supabase: SupabaseClient,
   input: ValidCategoryInput,
   existing: readonly CategoryRecord[],
 ) {
-  const positions = positionsForOrder(orderAfterInsert(existing, input.key));
-  const { error } = await supabase.from("categories").insert({
+  const { error } = await supabase.rpc("create_category", {
+    category_key: input.key,
     icon: input.icon,
-    key: input.key,
     name_en: input.nameEn,
     name_pt: input.namePt,
+    ordered_keys: orderAfterInsert(existing, input.key),
     palette: input.palette,
-    position: positions.get(input.key),
   });
+
+  if (error?.hint === "used_as_tag") {
+    throw new CategoryKeyUsedAsTagError(input.key);
+  }
 
   if (error) {
     throw new Error("Unable to create category.", { cause: error });
   }
 
-  await applyPositions(supabase, existing, positions);
+  invalidatePublicCategories();
 }
 
 export async function updateCategory(supabase: SupabaseClient, input: ValidCategoryInput) {
@@ -86,30 +142,11 @@ export async function updateCategory(supabase: SupabaseClient, input: ValidCateg
   if (error) {
     throw new Error("Unable to update category.", { cause: error });
   }
+
+  invalidatePublicCategories();
 }
 
-/** Writes only the positions that changed. */
-async function applyPositions(
-  supabase: SupabaseClient,
-  records: readonly CategoryRecord[],
-  positions: ReadonlyMap<CategoryKey, number>,
-) {
-  for (const record of records) {
-    const position = positions.get(record.key);
-
-    if (position === undefined || position === record.position) {
-      continue;
-    }
-
-    const { error } = await supabase.from("categories").update({ position }).eq("key", record.key);
-
-    if (error) {
-      throw new Error("Unable to reorder categories.", { cause: error });
-    }
-  }
-}
-
-/** Moves a category one step up or down and renumbers the list. */
+/** Moves a category one step up or down; the whole list is renumbered in one statement. */
 export async function moveCategory(
   supabase: SupabaseClient,
   records: readonly CategoryRecord[],
@@ -118,9 +155,17 @@ export async function moveCategory(
 ) {
   const order = orderAfterMove(records, key, direction);
 
-  if (order) {
-    await applyPositions(supabase, records, positionsForOrder(order));
+  if (!order) {
+    return;
   }
+
+  const { error } = await supabase.rpc("reorder_categories", { ordered_keys: order });
+
+  if (error) {
+    throw new Error("Unable to reorder categories.", { cause: error });
+  }
+
+  invalidatePublicCategories();
 }
 
 /** Moves every organization and idea to `replacement`, then deletes the category. */
@@ -141,6 +186,8 @@ export async function deleteCategory(
   const row = (Array.isArray(data) ? data[0] : data) as
     | { ideas_moved: number; organizations_moved: number }
     | undefined;
+
+  invalidatePublicCategories();
 
   return { ideas: row?.ideas_moved ?? 0, organizations: row?.organizations_moved ?? 0 };
 }

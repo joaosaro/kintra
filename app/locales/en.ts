@@ -1485,6 +1485,8 @@ const en = {
   "Enter a display name.": "Enter a display name.",
   "Use 80 characters or fewer.": "Use 80 characters or fewer.",
   "We could not save your profile. Try again.": "We could not save your profile. Try again.",
+  "Some communities already use this word as a free-text tag. Choose a different key.":
+    "Some communities already use this word as a free-text tag. Choose a different key.",
   "Another category already uses this key.": "Another category already uses this key.",
   "Use 2–40 lowercase letters, numbers or hyphens, starting with a letter.":
     "Use 2–40 lowercase letters, numbers or hyphens, starting with a letter.",

@@ -116,7 +116,7 @@ export function AccountMenu({ counts, navState, onNavigate, user }: AccountMenuP
           )}
         </Link>
       )}
-      {counts.pendingReviewCount !== null && (
+      {(user.role === "curator" || user.role === "admin") && (
         <Link
           className={styles.accountLink}
           to={localizedPath("/review/categories")}

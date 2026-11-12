@@ -1510,6 +1510,8 @@ const pt = {
   "Use 80 characters or fewer.": "Usa 80 caracteres ou menos.",
   "We could not save your profile. Try again.":
     "Não foi possível guardar o teu perfil. Tenta novamente.",
+  "Some communities already use this word as a free-text tag. Choose a different key.":
+    "Algumas comunidades já usam esta palavra como etiqueta livre. Escolhe outra chave.",
   "Another category already uses this key.": "Outra categoria já usa esta chave.",
   "Use 2–40 lowercase letters, numbers or hyphens, starting with a letter.":
     "Usa 2 a 40 letras minúsculas, números ou hífenes, a começar por uma letra.",

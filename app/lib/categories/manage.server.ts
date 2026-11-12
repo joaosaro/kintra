@@ -1,8 +1,12 @@
+import { fallbackCategoryKey } from "./catalog";
 import {
+  CategoryKeyUsedAsTagError,
+  categoryKeySet,
   createCategory,
   deleteCategory,
   getCategoryUsage,
   listCategories,
+  listCategoryKeys,
   moveCategory,
   updateCategory,
 } from "./categories.server";
@@ -50,17 +54,20 @@ export type CategoryFormResult =
   | { kind: "saved"; key: CategoryKey }
   | { kind: "invalid"; errors: CategoryFormErrors; values: CategoryFormValues };
 
-/** Creates a category, or updates `editingKey` when given. */
+/**
+ * Creates a category, or updates `editingKey` when given. Pass `records` when the caller already
+ * loaded the category list.
+ */
 export async function saveCategoryForm(
   supabase: SupabaseClient,
   formData: FormData,
-  editingKey?: CategoryKey,
+  { editingKey, records }: { editingKey?: CategoryKey; records?: readonly CategoryRecord[] } = {},
 ): Promise<CategoryFormResult> {
-  const records = await listCategories(supabase);
+  const categories = records ?? (await listCategories(supabase));
   const values = categoryFormFromFormData(formData);
   const result = validateCategoryForm(values, {
     editingKey,
-    existingKeys: new Set(records.map((record) => record.key)),
+    existingKeys: categoryKeySet(categories),
   });
 
   if ("errors" in result) {
@@ -70,14 +77,31 @@ export async function saveCategoryForm(
   if (editingKey) {
     await updateCategory(supabase, result.input);
   } else {
-    await createCategory(supabase, result.input, records);
+    try {
+      await createCategory(supabase, result.input, categories);
+    } catch (error) {
+      if (error instanceof CategoryKeyUsedAsTagError) {
+        return { errors: { key: "used_as_tag" }, kind: "invalid", values };
+      }
+
+      throw error;
+    }
   }
 
   return { key: result.input.key, kind: "saved" };
 }
 
+/** Whether a category can be deleted; "other" is the fallback the app writes, so it stays. */
+export function isDeletableCategory(key: CategoryKey) {
+  return key !== fallbackCategoryKey;
+}
+
 /** The category being deleted, its usage, and the categories it can move to. */
 export async function loadCategoryDeletion(supabase: SupabaseClient, key: CategoryKey) {
+  if (!isDeletableCategory(key)) {
+    return null;
+  }
+
   const rows = await loadCategoryList(supabase);
   const category = rows.find((row) => row.key === key);
 
@@ -98,10 +122,9 @@ export async function deleteCategoryWithReplacement(
   key: CategoryKey,
   formData: FormData,
 ): Promise<CategoryDeletionResult> {
-  const records = await listCategories(supabase);
-  const existingKeys = new Set(records.map((record) => record.key));
+  const existingKeys = await listCategoryKeys(supabase);
 
-  if (!existingKeys.has(key)) {
+  if (!isDeletableCategory(key) || !existingKeys.has(key)) {
     return { kind: "not_found" };
   }
 

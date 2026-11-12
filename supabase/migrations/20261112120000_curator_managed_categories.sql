@@ -141,6 +141,11 @@ begin
     raise exception 'Choose a different replacement category';
   end if;
 
+  -- The app falls back to 'other' whenever a submission or idea has no managed category.
+  if category_key = 'other' then
+    raise exception 'The fallback category cannot be deleted';
+  end if;
+
   perform 1 from public.categories where key = category_key for update;
 
   if not found then
@@ -206,6 +211,107 @@ REVOKE ALL ON FUNCTION "public"."delete_category"("category_key" "text", "replac
 GRANT ALL ON FUNCTION "public"."delete_category"("category_key" "text", "replacement_key" "text") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."delete_category"("category_key" "text", "replacement_key" "text") TO "service_role";
 
+
+
+-- Renumbers every category to match ordered_keys in one statement (one directory version bump).
+-- ordered_keys must list exactly the current categories, so an order computed from a stale list is
+-- rejected instead of half-applied. Callers lock the table first.
+CREATE OR REPLACE FUNCTION "private"."apply_category_order"("ordered_keys" "text"[])
+RETURNS void
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+begin
+  if pg_catalog.cardinality(ordered_keys) is distinct from (select pg_catalog.count(*) from public.categories)
+    or exists (
+      select 1 from public.categories where not (categories.key = any (ordered_keys))
+    )
+    or (select pg_catalog.count(distinct entry) from pg_catalog.unnest(ordered_keys) as entry)
+      <> pg_catalog.cardinality(ordered_keys)
+  then
+    raise exception 'Categories changed, reload and try again';
+  end if;
+
+  update public.categories
+  set position = ordered.position * 10
+  from pg_catalog.unnest(ordered_keys) with ordinality as ordered(key, position)
+  where categories.key = ordered.key
+    and categories.position is distinct from (ordered.position * 10)::integer;
+end;
+$$;
+
+ALTER FUNCTION "private"."apply_category_order"("text"[]) OWNER TO "postgres";
+
+REVOKE ALL ON FUNCTION "private"."apply_category_order"("text"[]) FROM PUBLIC;
+
+
+-- Creates a category and applies the new display order atomically. Curators only.
+-- Rejects keys already used as free-text secondary tags, which would otherwise silently become
+-- managed categories (and be rewritten if the category were deleted later).
+CREATE OR REPLACE FUNCTION "public"."create_category"(
+    "category_key" "text",
+    "name_pt" "text",
+    "name_en" "text",
+    "icon" "text",
+    "palette" "text",
+    "ordered_keys" "text"[]
+) RETURNS void
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if not (select private.has_role('curator'::public.app_role)) then
+    raise exception 'Insufficient permissions';
+  end if;
+
+  lock table public.categories in share row exclusive mode;
+
+  if exists (select 1 from public.spaces where category_key = any (spaces.categories))
+    or exists (select 1 from public.initiatives where category_key = any (initiatives.categories))
+    or exists (
+      select 1 from public.umbrella_organizations
+      where category_key = any (umbrella_organizations.categories)
+    )
+  then
+    raise exception 'Category key is already used as a tag' using errcode = 'P0001', hint = 'used_as_tag';
+  end if;
+
+  insert into public.categories (key, name_pt, name_en, icon, palette, position)
+  values (category_key, name_pt, name_en, icon, palette, 0);
+
+  perform private.apply_category_order(ordered_keys);
+end;
+$$;
+
+ALTER FUNCTION "public"."create_category"("text", "text", "text", "text", "text", "text"[]) OWNER TO "postgres";
+
+REVOKE ALL ON FUNCTION "public"."create_category"("text", "text", "text", "text", "text", "text"[]) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."create_category"("text", "text", "text", "text", "text", "text"[]) TO "authenticated";
+GRANT ALL ON FUNCTION "public"."create_category"("text", "text", "text", "text", "text", "text"[]) TO "service_role";
+
+
+-- Sets the display order of every category atomically. Curators only.
+CREATE OR REPLACE FUNCTION "public"."reorder_categories"("ordered_keys" "text"[])
+RETURNS void
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if not (select private.has_role('curator'::public.app_role)) then
+    raise exception 'Insufficient permissions';
+  end if;
+
+  lock table public.categories in share row exclusive mode;
+
+  perform private.apply_category_order(ordered_keys);
+end;
+$$;
+
+ALTER FUNCTION "public"."reorder_categories"("text"[]) OWNER TO "postgres";
+
+REVOKE ALL ON FUNCTION "public"."reorder_categories"("text"[]) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."reorder_categories"("text"[]) TO "authenticated";
+GRANT ALL ON FUNCTION "public"."reorder_categories"("text"[]) TO "service_role";
 
 -- How many organizations (any status) and community ideas use each category. Curators only.
 CREATE OR REPLACE FUNCTION "public"."category_usage_counts"()

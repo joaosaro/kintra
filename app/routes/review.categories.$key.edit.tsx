@@ -19,15 +19,14 @@ async function requireCategory(request: Request, params: Route.LoaderArgs["param
     request,
     localizePath(locale, `/review/categories/${params.key}/edit`),
   );
-  const category = (await listCategories(session.supabase)).find(
-    (record) => record.key === params.key,
-  );
+  const records = await listCategories(session.supabase);
+  const category = records.find((record) => record.key === params.key);
 
   if (!category) {
     throw new Response("Not found", { headers: session.headers, status: 404 });
   }
 
-  return { ...session, category, locale };
+  return { ...session, category, locale, records };
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {
@@ -37,10 +36,13 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 }
 
 export async function action({ params, request }: Route.ActionArgs) {
-  const { category, headers, locale, supabase } = await requireCategory(request, params);
+  const { category, headers, locale, records, supabase } = await requireCategory(request, params);
 
   try {
-    const result = await saveCategoryForm(supabase, await request.formData(), category.key);
+    const result = await saveCategoryForm(supabase, await request.formData(), {
+      editingKey: category.key,
+      records,
+    });
 
     if (result.kind === "invalid") {
       return data({ errors: result.errors, values: result.values }, { headers, status: 400 });

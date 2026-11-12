@@ -1,7 +1,6 @@
 import { redirect } from "react-router";
 
 import { listCategoryKeys } from "~/lib/categories/categories.server";
-import { categoryKeyPattern } from "~/lib/categories/validation";
 import { localizePath } from "~/lib/i18n";
 import { listLocationCityOptions } from "~/lib/locations/location-taxonomy.server";
 import { notifyCommunityIdeaCreated } from "~/lib/notifications/admin-notifications.server";
@@ -225,17 +224,18 @@ function filterIdeas(ideas: CommunityIdeaSummary[], filters: CommunityIdeaFilter
   });
 }
 
-export function parseCommunityIdeaFilters(request: Request): CommunityIdeaFilters {
+/** `categoryKeys` are the managed categories; unknown or deleted keys fall back to "all". */
+export function parseCommunityIdeaFilters(
+  request: Request,
+  categoryKeys: ReadonlySet<CategoryKey>,
+): CommunityIdeaFilters {
   const searchParams = new URL(request.url).searchParams;
   const category = searchParams.get("category") ?? "all";
   const ideaType = searchParams.get("type") ?? "all";
   const status = searchParams.get("status") ?? "all";
 
   return {
-    category:
-      category === "all" || categoryKeyPattern.test(category)
-        ? (category as CommunityIdeaFilters["category"])
-        : "all",
+    category: categoryKeys.has(category) ? (category as CommunityIdeaFilters["category"]) : "all",
     ideaType:
       ideaType === "all" || isCommunityIdeaType(ideaType)
         ? (ideaType as CommunityIdeaFilters["ideaType"])

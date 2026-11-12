@@ -117,8 +117,3 @@ export function orderAfterInsert(records: readonly CategoryRecord[], key: Catego
 
   return keys;
 }
-
-/** Evenly spaced positions for an order, so earlier gaps and ties never matter. */
-export function positionsForOrder(keys: readonly CategoryKey[]) {
-  return new Map(keys.map((key, index) => [key, (index + 1) * 10]));
-}

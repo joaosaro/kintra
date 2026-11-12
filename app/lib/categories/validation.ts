@@ -19,7 +19,7 @@ export type CategoryFormField = keyof CategoryFormValues;
 
 export type CategoryFormErrors = Partial<Record<CategoryFormField, CategoryFormError>>;
 
-export type CategoryFormError = "required" | "too_long" | "invalid" | "taken";
+export type CategoryFormError = "required" | "too_long" | "invalid" | "taken" | "used_as_tag";
 
 export type ValidCategoryInput = {
   key: CategoryKey;

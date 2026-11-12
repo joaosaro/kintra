@@ -16,6 +16,12 @@ export function categoryFormErrorMessage(
       return t("Another category already uses this key.");
     }
 
+    if (error === "used_as_tag") {
+      return t(
+        "Some communities already use this word as a free-text tag. Choose a different key.",
+      );
+    }
+
     if (error === "invalid") {
       return t("Use 2–40 lowercase letters, numbers or hyphens, starting with a letter.");
     }

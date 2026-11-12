@@ -1,3 +1,4 @@
+import { fallbackCategoryKey } from "~/lib/categories/catalog";
 import {
   organizationLegalForms,
   organizationTypes,
@@ -109,11 +110,10 @@ export function normalizeSubmissionForm(
   raw: RawSubmissionForm,
   categoryKeys: ReadonlySet<CategoryKey>,
 ): SubmissionFormValues {
-  const validKeys = categoryKeys;
   const uniqueCategories = [...new Set(raw.categories)];
-  const predefined = uniqueCategories.filter((k) => validKeys.has(k));
-  const custom = uniqueCategories.filter((k) => !validKeys.has(k) && k.trim().length > 0);
-  const category = predefined[0] ?? "other";
+  const predefined = uniqueCategories.filter((k) => categoryKeys.has(k));
+  const custom = uniqueCategories.filter((k) => !categoryKeys.has(k) && k.trim().length > 0);
+  const category = predefined[0] ?? fallbackCategoryKey;
   const additionalCategories = [...predefined.slice(1), ...custom];
   const locationVisibility = locationVisibilities.includes(
     raw.locationVisibility as LocationVisibility,

@@ -11,8 +11,13 @@ import type { CategoryRecord } from "./types";
 /** Categories loaded by the root loader, localized for the current page. */
 export function useCategories(): CategoryCatalog {
   const rootData = useRouteLoaderData("root") as { categories?: CategoryRecord[] } | undefined;
-  const records = rootData?.categories;
   const locale = useLocale();
+  // Root revalidates after every action, returning an equal but new array; keying on the content
+  // keeps the catalog (and everything depending on it, like map layers) stable.
+  const signature = JSON.stringify(rootData?.categories ?? []);
 
-  return useMemo(() => createCategoryCatalog(records ?? [], locale), [records, locale]);
+  return useMemo(
+    () => createCategoryCatalog(JSON.parse(signature) as CategoryRecord[], locale),
+    [signature, locale],
+  );
 }
