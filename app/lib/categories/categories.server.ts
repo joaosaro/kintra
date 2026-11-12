@@ -1,11 +1,6 @@
 import { createSupabasePublicClient } from "~/lib/supabase.server";
 
-import {
-  categoryRecordFromRow,
-  orderAfterInsert,
-  orderAfterMove,
-  sortCategoryRecords,
-} from "./catalog";
+import { categoryRecordFromRow } from "./catalog";
 
 import type { CategoryKey, CategoryRecord, CategoryUsage } from "./types";
 import type { ValidCategoryInput } from "./validation";
@@ -18,14 +13,31 @@ export async function listCategories(supabase: SupabaseClient): Promise<Category
   const { data, error } = await supabase
     .from("categories")
     .select(categoryColumns)
-    .order("position")
-    .order("key");
+    .order("position");
 
   if (error) {
     throw new Error("Unable to load categories.", { cause: error });
   }
 
-  return sortCategoryRecords((data ?? []).map(categoryRecordFromRow));
+  return (data ?? []).map(categoryRecordFromRow);
+}
+
+/** One category by key, or null. */
+export async function getCategory(
+  supabase: SupabaseClient,
+  key: CategoryKey,
+): Promise<CategoryRecord | null> {
+  const { data, error } = await supabase
+    .from("categories")
+    .select(categoryColumns)
+    .eq("key", key)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error("Unable to load category.", { cause: error });
+  }
+
+  return data ? categoryRecordFromRow(data) : null;
 }
 
 export function categoryKeySet(records: readonly CategoryRecord[]): Set<CategoryKey> {
@@ -40,11 +52,20 @@ export async function listCategoryKeys(supabase: SupabaseClient): Promise<Set<Ca
 // instance for a short time. Mutations on this instance clear the cache straight away; other
 // instances pick changes up within the TTL.
 const publicCategoriesTtlMs = 60_000;
+const publicCategoriesRetryMs = 10_000;
 let publicCategoriesCache: { expiresAt: number; records: CategoryRecord[] } | null = null;
 let publicCategoriesRequest: Promise<CategoryRecord[]> | null = null;
+// Bumped on every invalidation, so a read that started before a change can't cache its old list.
+let publicCategoriesGeneration = 0;
 
 export function invalidatePublicCategories() {
-  publicCategoriesCache = null;
+  publicCategoriesGeneration += 1;
+  publicCategoriesRequest = null;
+
+  // Expire rather than drop, so the list stays available as the fallback if the next read fails.
+  if (publicCategoriesCache) {
+    publicCategoriesCache = { ...publicCategoriesCache, expiresAt: 0 };
+  }
 }
 
 /**
@@ -56,9 +77,16 @@ export async function loadPublicCategories(): Promise<CategoryRecord[]> {
     return publicCategoriesCache.records;
   }
 
-  publicCategoriesRequest ??= listCategories(createSupabasePublicClient())
+  if (publicCategoriesRequest) {
+    return publicCategoriesRequest;
+  }
+
+  const generation = publicCategoriesGeneration;
+  const request = listCategories(createSupabasePublicClient())
     .then((records) => {
-      publicCategoriesCache = { expiresAt: Date.now() + publicCategoriesTtlMs, records };
+      if (generation === publicCategoriesGeneration) {
+        publicCategoriesCache = { expiresAt: Date.now() + publicCategoriesTtlMs, records };
+      }
 
       return records;
     })
@@ -66,16 +94,29 @@ export async function loadPublicCategories(): Promise<CategoryRecord[]> {
       if (publicCategoriesCache) {
         console.error("Unable to refresh categories; using the last loaded list.", error);
 
+        // Back off briefly so an outage doesn't cost one failing query per request, but only if
+        // nothing changed meanwhile: an invalidated list may serve as a fallback, never be re-armed.
+        if (generation === publicCategoriesGeneration) {
+          publicCategoriesCache = {
+            expiresAt: Date.now() + publicCategoriesRetryMs,
+            records: publicCategoriesCache.records,
+          };
+        }
+
         return publicCategoriesCache.records;
       }
 
       throw error;
     })
     .finally(() => {
-      publicCategoriesRequest = null;
+      if (publicCategoriesRequest === request) {
+        publicCategoriesRequest = null;
+      }
     });
 
-  return publicCategoriesRequest;
+  publicCategoriesRequest = request;
+
+  return request;
 }
 
 /** How many organizations and community ideas use each category. Curators only. */
@@ -95,30 +136,26 @@ export async function getCategoryUsage(
   );
 }
 
-export class CategoryKeyUsedAsTagError extends Error {
-  constructor(key: CategoryKey) {
-    super(`Category key "${key}" is already used as a free-text tag.`);
-    this.name = "CategoryKeyUsedAsTagError";
-  }
-}
+export type CreateCategoryResult =
+  | { ok: true }
+  /** taken: the key exists. used_as_tag: organizations use the key as a free-text tag. */
+  | { ok: false; reason: "taken" | "used_as_tag" };
 
-/** Inserts the category just before "other" and renumbers the list, in one transaction. */
+/** Inserts the category just before "other"; the database works out the order under a lock. */
 export async function createCategory(
   supabase: SupabaseClient,
   input: ValidCategoryInput,
-  existing: readonly CategoryRecord[],
-) {
+): Promise<CreateCategoryResult> {
   const { error } = await supabase.rpc("create_category", {
     category_key: input.key,
     icon: input.icon,
     name_en: input.nameEn,
     name_pt: input.namePt,
-    ordered_keys: orderAfterInsert(existing, input.key),
     palette: input.palette,
   });
 
-  if (error?.hint === "used_as_tag") {
-    throw new CategoryKeyUsedAsTagError(input.key);
+  if (error?.hint === "taken" || error?.hint === "used_as_tag") {
+    return { ok: false, reason: error.hint };
   }
 
   if (error) {
@@ -126,10 +163,16 @@ export async function createCategory(
   }
 
   invalidatePublicCategories();
+
+  return { ok: true };
 }
 
-export async function updateCategory(supabase: SupabaseClient, input: ValidCategoryInput) {
-  const { error } = await supabase
+/** Saves names, icon and palette. Returns false when the category no longer exists. */
+export async function updateCategory(
+  supabase: SupabaseClient,
+  input: ValidCategoryInput,
+): Promise<boolean> {
+  const { data, error } = await supabase
     .from("categories")
     .update({
       icon: input.icon,
@@ -137,35 +180,47 @@ export async function updateCategory(supabase: SupabaseClient, input: ValidCateg
       name_pt: input.namePt,
       palette: input.palette,
     })
-    .eq("key", input.key);
+    .eq("key", input.key)
+    .select("key");
 
   if (error) {
     throw new Error("Unable to update category.", { cause: error });
   }
 
-  invalidatePublicCategories();
-}
-
-/** Moves a category one step up or down; the whole list is renumbered in one statement. */
-export async function moveCategory(
-  supabase: SupabaseClient,
-  records: readonly CategoryRecord[],
-  key: CategoryKey,
-  direction: "up" | "down",
-) {
-  const order = orderAfterMove(records, key, direction);
-
-  if (!order) {
-    return;
+  if (!data?.length) {
+    return false;
   }
 
-  const { error } = await supabase.rpc("reorder_categories", { ordered_keys: order });
+  invalidatePublicCategories();
+
+  return true;
+}
+
+export type MoveCategoryResult = "moved" | "unchanged" | "missing";
+
+/**
+ * Swaps a category with its neighbour in the current order: "unchanged" when it is already at that
+ * end, "missing" when it no longer exists.
+ */
+export async function moveCategory(
+  supabase: SupabaseClient,
+  key: CategoryKey,
+  direction: "up" | "down",
+): Promise<MoveCategoryResult> {
+  const { data, error } = await supabase.rpc("move_category", {
+    category_key: key,
+    direction,
+  });
 
   if (error) {
     throw new Error("Unable to reorder categories.", { cause: error });
   }
 
-  invalidatePublicCategories();
+  if (data === "moved") {
+    invalidatePublicCategories();
+  }
+
+  return data === "moved" || data === "missing" ? data : "unchanged";
 }
 
 /** Moves every organization and idea to `replacement`, then deletes the category. */
@@ -173,11 +228,15 @@ export async function deleteCategory(
   supabase: SupabaseClient,
   key: CategoryKey,
   replacement: CategoryKey,
-): Promise<CategoryUsage> {
+): Promise<CategoryUsage | "category_missing" | "replacement_missing"> {
   const { data, error } = await supabase.rpc("delete_category", {
     category_key: key,
     replacement_key: replacement,
   });
+
+  if (error?.hint === "category_missing" || error?.hint === "replacement_missing") {
+    return error.hint;
+  }
 
   if (error) {
     throw new Error("Unable to delete category.", { cause: error });

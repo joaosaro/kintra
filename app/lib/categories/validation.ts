@@ -65,12 +65,12 @@ function validateName(value: string): CategoryFormError | undefined {
 }
 
 /**
- * Validates the create/edit form. `existingKeys` are the keys already in use; pass
- * `editingKey` when editing, since the key cannot change then.
+ * Validates the create/edit form. Pass `editingKey` when editing, since the key cannot change
+ * then. Whether a new key is taken is checked by the database when the category is created.
  */
 export function validateCategoryForm(
   values: CategoryFormValues,
-  { editingKey, existingKeys }: { editingKey?: CategoryKey; existingKeys: ReadonlySet<string> },
+  { editingKey }: { editingKey?: CategoryKey } = {},
 ): { errors: CategoryFormErrors } | { input: ValidCategoryInput } {
   const errors: CategoryFormErrors = {};
   const key = editingKey ?? values.key;
@@ -80,8 +80,6 @@ export function validateCategoryForm(
       errors.key = "required";
     } else if (!categoryKeyPattern.test(key)) {
       errors.key = "invalid";
-    } else if (existingKeys.has(key)) {
-      errors.key = "taken";
     }
   }
 

@@ -2,8 +2,9 @@ import { data, redirect } from "react-router";
 
 import { CategoryFormPage } from "~/features/categories/components/category-form-page";
 import { requireCurator } from "~/lib/auth/require-curator.server";
-import { listCategories } from "~/lib/categories/categories.server";
-import { saveCategoryForm } from "~/lib/categories/manage.server";
+import { getCategory } from "~/lib/categories/categories.server";
+import { updateCategoryFromForm } from "~/lib/categories/manage.server";
+import { categoryKeyPattern } from "~/lib/categories/validation";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
 import { noindexMeta } from "~/lib/seo";
 
@@ -13,39 +14,47 @@ export function meta() {
   return [{ title: "Edit category - Kintrae" }, noindexMeta];
 }
 
-async function requireCategory(request: Request, params: Route.LoaderArgs["params"]) {
+export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
-  const session = await requireCurator(
+  const { headers, supabase } = await requireCurator(
     request,
     localizePath(locale, `/review/categories/${params.key}/edit`),
   );
-  const records = await listCategories(session.supabase);
-  const category = records.find((record) => record.key === params.key);
+  const category = await getCategory(supabase, params.key);
 
   if (!category) {
-    throw new Response("Not found", { headers: session.headers, status: 404 });
+    throw new Response("Not found", { headers, status: 404 });
   }
-
-  return { ...session, category, locale, records };
-}
-
-export async function loader({ params, request }: Route.LoaderArgs) {
-  const { category, headers } = await requireCategory(request, params);
 
   return data({ category }, { headers });
 }
 
 export async function action({ params, request }: Route.ActionArgs) {
-  const { category, headers, locale, records, supabase } = await requireCategory(request, params);
+  const locale = normalizeLocale(params.language) ?? "pt";
+  const { headers, supabase } = await requireCurator(
+    request,
+    localizePath(locale, `/review/categories/${params.key}/edit`),
+  );
+
+  // A key that could never exist is a bad URL, not a category someone deleted.
+  if (!categoryKeyPattern.test(params.key)) {
+    throw new Response("Not found", { headers, status: 404 });
+  }
 
   try {
-    const result = await saveCategoryForm(supabase, await request.formData(), {
-      editingKey: category.key,
-      records,
-    });
+    const result = await updateCategoryFromForm(supabase, await request.formData(), params.key);
 
     if (result.kind === "invalid") {
       return data({ errors: result.errors, values: result.values }, { headers, status: 400 });
+    }
+
+    // Deleted while the form was open. Redirect rather than re-render: the edit page can't load a
+    // missing category, with or without JavaScript.
+    if (result.kind === "deleted") {
+      return redirect(
+        `${localizePath(locale, "/review/categories")}?missing=${encodeURIComponent(params.key)}`,
+        { headers },
+      );
     }
 
     return redirect(`${localizePath(locale, "/review/categories")}?saved=${result.key}`, {

@@ -5,8 +5,6 @@ import {
   categoryRecordFromRow,
   categoryRecordsFromMatches,
   createCategoryCatalog,
-  orderAfterInsert,
-  orderAfterMove,
 } from "../../app/lib/categories/catalog";
 
 import type { CategoryRecord } from "../../app/lib/categories/types";
@@ -83,15 +81,4 @@ test("reads categories from the root match in meta functions", () => {
     3,
   );
   assert.deepEqual(categoryRecordsFromMatches([{ id: "root", loaderData: {} }]), []);
-});
-
-test("new categories go just before other, whatever their key", () => {
-  assert.deepEqual(orderAfterInsert(records, "pets"), ["food", "animals", "pets", "other"]);
-});
-
-test("moving swaps neighbours and stops at the ends", () => {
-  assert.deepEqual(orderAfterMove(records, "animals", "up"), ["animals", "food", "other"]);
-  assert.equal(orderAfterMove(records, "food", "up"), null);
-  assert.equal(orderAfterMove(records, "other", "down"), null);
-  assert.equal(orderAfterMove(records, "missing", "up"), null);
 });

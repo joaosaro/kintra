@@ -14,7 +14,9 @@ export function useCategories(): CategoryCatalog {
   const locale = useLocale();
   // Root revalidates after every action, returning an equal but new array; keying on the content
   // keeps the catalog (and everything depending on it, like map layers) stable.
-  const signature = JSON.stringify(rootData?.categories ?? []);
+  const records = rootData?.categories;
+  // Serialize only when root data changes, not on every render of every consumer.
+  const signature = useMemo(() => JSON.stringify(records ?? []), [records]);
 
   return useMemo(
     () => createCategoryCatalog(JSON.parse(signature) as CategoryRecord[], locale),

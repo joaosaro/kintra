@@ -58,8 +58,9 @@ const unknownCategory = (locale: SupportedLocale): Category =>
     locale,
   );
 
+/** Curator order. Positions are unique in the database (categories_position_key). */
 export function sortCategoryRecords(records: readonly CategoryRecord[]) {
-  return [...records].sort((a, b) => a.position - b.position || a.key.localeCompare(b.key));
+  return [...records].sort((a, b) => a.position - b.position);
 }
 
 export function createCategoryCatalog(
@@ -87,33 +88,4 @@ export function categoryRecordsFromMatches(
     | undefined;
 
   return Array.isArray(rootData?.categories) ? (rootData.categories as CategoryRecord[]) : [];
-}
-
-/** Keys in display order after moving `key` one step up or down; null when it can't move. */
-export function orderAfterMove(
-  records: readonly CategoryRecord[],
-  key: CategoryKey,
-  direction: "up" | "down",
-): CategoryKey[] | null {
-  const keys = sortCategoryRecords(records).map((record) => record.key);
-  const index = keys.indexOf(key);
-  const target = direction === "up" ? index - 1 : index + 1;
-
-  if (index < 0 || target < 0 || target >= keys.length) {
-    return null;
-  }
-
-  [keys[index], keys[target]] = [keys[target], keys[index]];
-
-  return keys;
-}
-
-/** Keys in display order with a new category added just before "other" (or last). */
-export function orderAfterInsert(records: readonly CategoryRecord[], key: CategoryKey) {
-  const keys = sortCategoryRecords(records).map((record) => record.key);
-  const otherIndex = keys.indexOf(fallbackCategoryKey);
-
-  keys.splice(otherIndex < 0 ? keys.length : otherIndex, 0, key);
-
-  return keys;
 }

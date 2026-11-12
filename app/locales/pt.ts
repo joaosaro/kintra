@@ -1512,6 +1512,10 @@ const pt = {
     "Não foi possível guardar o teu perfil. Tenta novamente.",
   "Some communities already use this word as a free-text tag. Choose a different key.":
     "Algumas comunidades já usam esta palavra como etiqueta livre. Escolhe outra chave.",
+  "Could not reorder the categories. Reload the page and try again.":
+    "Não foi possível reordenar as categorias. Recarrega a página e tenta novamente.",
+  "Someone deleted the category {{key}} while you were editing it, so your changes were not saved.":
+    "Alguém apagou a categoria {{key}} enquanto a estavas a editar, por isso as tuas alterações não foram guardadas.",
   "Another category already uses this key.": "Outra categoria já usa esta chave.",
   "Use 2–40 lowercase letters, numbers or hyphens, starting with a letter.":
     "Usa 2 a 40 letras minúsculas, números ou hífenes, a começar por uma letra.",

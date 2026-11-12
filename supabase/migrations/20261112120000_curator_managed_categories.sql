@@ -70,7 +70,62 @@ GRANT UPDATE ("name_pt", "name_en", "icon", "palette", "position") ON TABLE "pub
 GRANT ALL ON TABLE "public"."categories" TO "service_role";
 
 
--- Fixed CHECK lists become foreign keys to the managed table.
+-- Fixed CHECK lists become foreign keys to the managed table. community_ideas.category never had
+-- a CHECK, so values that differ from a key only in case or spacing are normalized first; anything
+-- still unknown moves to 'other' so the constraints can apply. Every original value that changes is
+-- kept in private.category_backfill so curators can review or re-map it later.
+-- Organization primary categories were already limited by CHECK lists, so in practice only
+-- community ideas can appear here; the other tables are included as a safety net for the FKs.
+CREATE TABLE IF NOT EXISTS "private"."category_backfill" (
+    "source_table" "text" NOT NULL,
+    "row_id" "text" NOT NULL,
+    "original_value" "text" NOT NULL,
+    "recorded_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "category_backfill_pkey" PRIMARY KEY ("source_table", "row_id")
+);
+
+ALTER TABLE "private"."category_backfill" OWNER TO "postgres";
+
+COMMENT ON TABLE "private"."category_backfill" IS 'One-off record of category values rewritten by the curator-managed categories migration. Review, then drop; it is not kept in sync with later deletions.';
+
+INSERT INTO "private"."category_backfill" ("source_table", "row_id", "original_value")
+SELECT 'community_ideas', "id"::"text", "category" FROM "public"."community_ideas"
+  WHERE "category" IS NOT NULL AND "category" NOT IN (SELECT "key" FROM "public"."categories")
+UNION ALL
+SELECT 'spaces', "id"::"text", "primary_category" FROM "public"."spaces"
+  WHERE "primary_category" NOT IN (SELECT "key" FROM "public"."categories")
+UNION ALL
+SELECT 'initiatives', "id"::"text", "primary_category" FROM "public"."initiatives"
+  WHERE "primary_category" NOT IN (SELECT "key" FROM "public"."categories")
+UNION ALL
+SELECT 'umbrella_organizations', "id"::"text", "primary_category" FROM "public"."umbrella_organizations"
+  WHERE "primary_category" NOT IN (SELECT "key" FROM "public"."categories");
+
+-- A data fix, not an edit by the owner: keep updated_at as it was.
+ALTER TABLE "public"."community_ideas" DISABLE TRIGGER "community_ideas_set_updated_at";
+ALTER TABLE "public"."spaces" DISABLE TRIGGER "spaces_set_updated_at";
+ALTER TABLE "public"."initiatives" DISABLE TRIGGER "initiatives_set_updated_at";
+ALTER TABLE "public"."umbrella_organizations" DISABLE TRIGGER "umbrella_organizations_set_updated_at";
+
+UPDATE "public"."community_ideas"
+  SET "category" = COALESCE(
+    (SELECT "key" FROM "public"."categories" WHERE "key" = lower(btrim("community_ideas"."category"))),
+    'other'
+  )
+  WHERE "category" IS NOT NULL
+    AND "category" NOT IN (SELECT "key" FROM "public"."categories");
+UPDATE "public"."spaces" SET "primary_category" = 'other'
+  WHERE "primary_category" NOT IN (SELECT "key" FROM "public"."categories");
+UPDATE "public"."initiatives" SET "primary_category" = 'other'
+  WHERE "primary_category" NOT IN (SELECT "key" FROM "public"."categories");
+UPDATE "public"."umbrella_organizations" SET "primary_category" = 'other'
+  WHERE "primary_category" NOT IN (SELECT "key" FROM "public"."categories");
+
+ALTER TABLE "public"."community_ideas" ENABLE TRIGGER "community_ideas_set_updated_at";
+ALTER TABLE "public"."spaces" ENABLE TRIGGER "spaces_set_updated_at";
+ALTER TABLE "public"."initiatives" ENABLE TRIGGER "initiatives_set_updated_at";
+ALTER TABLE "public"."umbrella_organizations" ENABLE TRIGGER "umbrella_organizations_set_updated_at";
+
 ALTER TABLE "public"."spaces"
   DROP CONSTRAINT IF EXISTS "spaces_primary_category_check",
   ADD CONSTRAINT "spaces_primary_category_fkey" FOREIGN KEY ("primary_category") REFERENCES "public"."categories"("key") ON DELETE RESTRICT;

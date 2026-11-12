@@ -30,7 +30,6 @@ test("suggests a key from a name", () => {
 test("accepts a complete new category", () => {
   const result = validateCategoryForm(
     form({ icon: "paw", key: "Animals ", nameEn: " Animals", namePt: "Animais", palette: "tan" }),
-    { existingKeys },
   );
 
   assert.deepEqual(result, {
@@ -38,16 +37,14 @@ test("accepts a complete new category", () => {
   });
 });
 
-test("rejects taken or malformed keys and unknown presets", () => {
+test("rejects malformed keys and unknown presets", () => {
   const result = validateCategoryForm(
     form({ icon: "unicorn", key: "food", nameEn: "", namePt: "x".repeat(61), palette: "" }),
-    { existingKeys },
   );
 
   assert.deepEqual(result, {
     errors: {
       icon: "invalid",
-      key: "taken",
       nameEn: "required",
       namePt: "too_long",
       palette: "required",
@@ -56,9 +53,6 @@ test("rejects taken or malformed keys and unknown presets", () => {
   assert.deepEqual(
     validateCategoryForm(
       form({ icon: "paw", key: "1-bad", nameEn: "A", namePt: "A", palette: "tan" }),
-      {
-        existingKeys,
-      },
     ),
     { errors: { key: "invalid" } },
   );
@@ -67,7 +61,7 @@ test("rejects taken or malformed keys and unknown presets", () => {
 test("editing keeps the existing key and ignores a posted one", () => {
   const result = validateCategoryForm(
     form({ icon: "sprout", key: "hacked", nameEn: "Food", namePt: "Comida", palette: "green" }),
-    { editingKey: "food", existingKeys },
+    { editingKey: "food" },
   );
 
   assert.ok("input" in result);

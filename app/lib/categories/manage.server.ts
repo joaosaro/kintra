@@ -1,7 +1,6 @@
 import { fallbackCategoryKey } from "./catalog";
 import {
-  CategoryKeyUsedAsTagError,
-  categoryKeySet,
+  getCategory,
   createCategory,
   deleteCategory,
   getCategoryUsage,
@@ -40,52 +39,68 @@ export async function handleCategoryListAction(supabase: SupabaseClient, formDat
   const key = String(formData.get("key") ?? "");
 
   if (intent !== "move-up" && intent !== "move-down") {
-    return { ok: false as const };
+    return { ok: false as const, reason: "bad_request" as const };
   }
 
-  const records = await listCategories(supabase);
+  // The database swaps with the current neighbour under a lock.
+  const result = await moveCategory(supabase, key, intent === "move-up" ? "up" : "down");
 
-  await moveCategory(supabase, records, key, intent === "move-up" ? "up" : "down");
-
-  return { ok: true as const };
+  return result === "missing"
+    ? { ok: false as const, reason: "missing" as const }
+    : { moved: result === "moved", ok: true as const };
 }
 
 export type CategoryFormResult =
   | { kind: "saved"; key: CategoryKey }
   | { kind: "invalid"; errors: CategoryFormErrors; values: CategoryFormValues };
 
-/**
- * Creates a category, or updates `editingKey` when given. Pass `records` when the caller already
- * loaded the category list.
- */
-export async function saveCategoryForm(
+/** Editing can also find the category gone: someone deleted it while the form was open. */
+export type CategoryEditResult = CategoryFormResult | { kind: "deleted" };
+
+export async function createCategoryFromForm(
   supabase: SupabaseClient,
   formData: FormData,
-  { editingKey, records }: { editingKey?: CategoryKey; records?: readonly CategoryRecord[] } = {},
 ): Promise<CategoryFormResult> {
-  const categories = records ?? (await listCategories(supabase));
   const values = categoryFormFromFormData(formData);
-  const result = validateCategoryForm(values, {
-    editingKey,
-    existingKeys: categoryKeySet(categories),
-  });
+  const result = validateCategoryForm(values);
 
   if ("errors" in result) {
-    return { errors: result.errors, kind: "invalid", values };
+    // Report a taken key alongside the other errors, so the curator fixes everything at once.
+    // When the form is valid, the database checks this under the same lock as the insert.
+    const keyTaken = !result.errors.key && (await getCategory(supabase, values.key)) !== null;
+
+    return {
+      errors: keyTaken ? { ...result.errors, key: "taken" } : result.errors,
+      kind: "invalid",
+      values,
+    };
   }
 
-  if (editingKey) {
-    await updateCategory(supabase, result.input);
-  } else {
-    try {
-      await createCategory(supabase, result.input, categories);
-    } catch (error) {
-      if (error instanceof CategoryKeyUsedAsTagError) {
-        return { errors: { key: "used_as_tag" }, kind: "invalid", values };
-      }
+  const created = await createCategory(supabase, result.input);
 
-      throw error;
-    }
+  return created.ok
+    ? { key: result.input.key, kind: "saved" }
+    : { errors: { key: created.reason }, kind: "invalid", values };
+}
+
+/** Updates `editingKey`, reporting "deleted" when the category no longer exists. */
+export async function updateCategoryFromForm(
+  supabase: SupabaseClient,
+  formData: FormData,
+  editingKey: CategoryKey,
+): Promise<CategoryEditResult> {
+  const values = categoryFormFromFormData(formData);
+  const result = validateCategoryForm(values, { editingKey });
+
+  if ("errors" in result) {
+    // An invalid form re-renders the edit page, which can't load a deleted category.
+    return (await getCategory(supabase, editingKey)) !== null
+      ? { errors: result.errors, kind: "invalid", values }
+      : { kind: "deleted" };
+  }
+
+  if (!(await updateCategory(supabase, result.input))) {
+    return { kind: "deleted" };
   }
 
   return { key: result.input.key, kind: "saved" };
@@ -115,6 +130,8 @@ export async function loadCategoryDeletion(supabase: SupabaseClient, key: Catego
 export type CategoryDeletionResult =
   | { kind: "deleted"; moved: CategoryUsage }
   | { kind: "missing_replacement" }
+  /** Someone else deleted it first. */
+  | { kind: "already_deleted" }
   | { kind: "not_found" };
 
 export async function deleteCategoryWithReplacement(
@@ -124,8 +141,12 @@ export async function deleteCategoryWithReplacement(
 ): Promise<CategoryDeletionResult> {
   const existingKeys = await listCategoryKeys(supabase);
 
-  if (!isDeletableCategory(key) || !existingKeys.has(key)) {
+  if (!isDeletableCategory(key)) {
     return { kind: "not_found" };
+  }
+
+  if (!existingKeys.has(key)) {
+    return { kind: "already_deleted" };
   }
 
   const replacement = parseCategoryReplacement(formData.get("replacement"), {
@@ -137,5 +158,16 @@ export async function deleteCategoryWithReplacement(
     return { kind: "missing_replacement" };
   }
 
-  return { kind: "deleted", moved: await deleteCategory(supabase, key, replacement) };
+  const moved = await deleteCategory(supabase, key, replacement);
+
+  if (moved === "category_missing") {
+    return { kind: "already_deleted" };
+  }
+
+  // The replacement was deleted after the form loaded; ask for another.
+  if (moved === "replacement_missing") {
+    return { kind: "missing_replacement" };
+  }
+
+  return { kind: "deleted", moved };
 }

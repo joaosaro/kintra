@@ -1487,6 +1487,10 @@ const en = {
   "We could not save your profile. Try again.": "We could not save your profile. Try again.",
   "Some communities already use this word as a free-text tag. Choose a different key.":
     "Some communities already use this word as a free-text tag. Choose a different key.",
+  "Could not reorder the categories. Reload the page and try again.":
+    "Could not reorder the categories. Reload the page and try again.",
+  "Someone deleted the category {{key}} while you were editing it, so your changes were not saved.":
+    "Someone deleted the category {{key}} while you were editing it, so your changes were not saved.",
   "Another category already uses this key.": "Another category already uses this key.",
   "Use 2–40 lowercase letters, numbers or hyphens, starting with a letter.":
     "Use 2–40 lowercase letters, numbers or hyphens, starting with a letter.",

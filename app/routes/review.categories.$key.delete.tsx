@@ -48,6 +48,11 @@ export async function action({ params, request }: Route.ActionArgs) {
       throw new Response("Not found", { headers, status: 404 });
     }
 
+    // Someone else deleted it first: the curator's goal is met, so just go back to the list.
+    if (result.kind === "already_deleted") {
+      return redirect(localizePath(locale, "/review/categories"), { headers });
+    }
+
     if (result.kind === "missing_replacement") {
       return data(
         { error: translate(locale, "Choose a replacement category and confirm before deleting.") },

@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import { useFetcher } from "react-router";
 
 import { ButtonLink, IconButton } from "~/components/ui/button";
 import { CategoryMark } from "~/components/ui/category-mark";
@@ -9,19 +8,29 @@ import { useLocalizedPath } from "~/lib/i18n-react";
 
 import * as styles from "./categories.css";
 
-import type { CategoryListRow as CategoryListRowData } from "~/lib/categories/manage.server";
+import type { FetcherWithComponents } from "react-router";
+import type {
+  CategoryListRow as CategoryListRowData,
+  handleCategoryListAction,
+} from "~/lib/categories/manage.server";
+
+/** The list page's reorder fetcher, typed by the action that answers it. */
+export type CategoryReorderFetcher = FetcherWithComponents<
+  Awaited<ReturnType<typeof handleCategoryListAction>>
+>;
 
 export type CategoryListRowProps = {
   category: CategoryListRowData;
   isFirst: boolean;
   isLast: boolean;
+  /** Shared by every row, so only one move runs at a time and its outcome is list-wide. */
+  reorder: CategoryReorderFetcher;
 };
 
-export function CategoryListRow({ category, isFirst, isLast }: CategoryListRowProps) {
+export function CategoryListRow({ category, isFirst, isLast, reorder }: CategoryListRowProps) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
-  const fetcher = useFetcher();
-  const isMoving = fetcher.state !== "idle";
+  const isMoving = reorder.state !== "idle";
   const { ideas, organizations } = category.usage;
 
   return (
@@ -37,7 +46,7 @@ export function CategoryListRow({ category, isFirst, isLast }: CategoryListRowPr
         </p>
       </div>
       <div className={styles.rowActions}>
-        <fetcher.Form method="post" className={styles.reorderForm}>
+        <reorder.Form method="post" className={styles.reorderForm}>
           <input type="hidden" name="key" value={category.key} />
           <IconButton
             aria-label={t("Move {{name}} up", { name: category.names.pt })}
@@ -61,7 +70,7 @@ export function CategoryListRow({ category, isFirst, isLast }: CategoryListRowPr
           >
             ↓
           </IconButton>
-        </fetcher.Form>
+        </reorder.Form>
         <ButtonLink
           size="sm"
           to={localizedPath(`/review/categories/${category.key}/edit`)}

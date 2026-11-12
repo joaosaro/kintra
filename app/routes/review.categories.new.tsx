@@ -2,7 +2,7 @@ import { data, redirect } from "react-router";
 
 import { CategoryFormPage } from "~/features/categories/components/category-form-page";
 import { requireCurator } from "~/lib/auth/require-curator.server";
-import { saveCategoryForm } from "~/lib/categories/manage.server";
+import { createCategoryFromForm } from "~/lib/categories/manage.server";
 import { localizePath, normalizeLocale, translate } from "~/lib/i18n";
 import { noindexMeta } from "~/lib/seo";
 
@@ -27,7 +27,7 @@ export async function action({ params, request }: Route.ActionArgs) {
   );
 
   try {
-    const result = await saveCategoryForm(supabase, await request.formData());
+    const result = await createCategoryFromForm(supabase, await request.formData());
 
     if (result.kind === "invalid") {
       return data({ errors: result.errors, values: result.values }, { headers, status: 400 });
