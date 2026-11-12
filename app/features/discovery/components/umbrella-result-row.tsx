@@ -3,8 +3,8 @@ import { Link } from "react-router";
 
 import { Icon } from "~/components/icons";
 import { CategoryMark } from "~/components/ui/category-mark";
+import { useCategories } from "~/lib/categories/use-categories";
 import { useLocalizedPath } from "~/lib/i18n-react";
-import { getCategory } from "~/lib/organizations/fixtures";
 
 import * as rowStyles from "./result-row.css";
 import * as styles from "./umbrella-result-row.css";
@@ -20,7 +20,7 @@ type UmbrellaResultRowProps = {
 export function UmbrellaResultRow({ item, selection }: UmbrellaResultRowProps) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
-  const color = getCategory(item.umbrella.primaryCategory);
+  const color = useCategories().get(item.umbrella.primaryCategory);
   const isSelected =
     selection.focus.type === "umbrella_group" && selection.focus.umbrellaId === item.umbrella.id;
 
@@ -40,7 +40,7 @@ export function UmbrellaResultRow({ item, selection }: UmbrellaResultRowProps) {
           aria-hidden="true"
           style={{ background: color.tone }}
         >
-          <CategoryMark category={item.umbrella.primaryCategory} />
+          <CategoryMark category={color} />
         </span>
       )}
       <div className={rowStyles.copy}>

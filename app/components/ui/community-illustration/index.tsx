@@ -1,11 +1,9 @@
 import { useId } from "react";
 
-import { getCategory } from "~/lib/organizations/fixtures";
-
 import * as styles from "./community-illustration.css";
 
 import type { CSSProperties } from "react";
-import type { CategoryKey } from "~/lib/organizations/types";
+import type { CategoryColors } from "~/lib/categories/presets";
 
 const WIDTH = 1200;
 const HEIGHT = 400;
@@ -125,13 +123,12 @@ function personPath(centerX: number, scale: number) {
  * the slug) varies the colours so neighbouring profiles do not look identical.
  */
 export function CommunityIllustration({
-  category,
+  colors: color,
   seed = "",
 }: {
-  category: CategoryKey;
+  colors: CategoryColors;
   seed?: string;
 }) {
-  const color = getCategory(category);
   const clipId = `ci-${useId().replace(/:/g, "")}`;
   const offset = hash(seed);
   const center = WIDTH / 2 + ((offset % 5) - 2) * 6;

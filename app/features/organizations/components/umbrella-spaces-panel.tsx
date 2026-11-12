@@ -7,9 +7,9 @@ import { ConnectionCount } from "~/features/discovery/components/connection-coun
 import { readStoredLocationFilter } from "~/features/discovery/components/discovery-filtering";
 import { LocationFilterChip } from "~/features/discovery/components/location-filter-chip";
 import * as cardStyles from "~/features/discovery/components/organization-card.css";
+import { useCategories } from "~/lib/categories/use-categories";
 import { organizationMatchesLocationFilter } from "~/lib/discovery/location-filtering";
 import { useLocalizedPath } from "~/lib/i18n-react";
-import { getCategory, getCategoryLabel } from "~/lib/organizations/fixtures";
 import { getPlace, groupByLocation } from "~/lib/organizations/group-by-location";
 import {
   getCityLabel,
@@ -25,12 +25,13 @@ import type { LocationFilter, OrganizationSummary } from "~/lib/organizations/ty
 function ChildSpaceList({ spaces }: { spaces: OrganizationSummary[] }) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
+  const categories = useCategories();
 
   return (
     <div className={styles.childSpacesList}>
       {spaces.map((space) => {
-        const spaceCategory = getCategory(space.primaryCategory);
-        const categoryLabel = space.categories[0] ? t(getCategoryLabel(space.categories[0])) : "";
+        const spaceCategory = categories.get(space.primaryCategory);
+        const categoryLabel = space.categories[0] ? categories.label(space.categories[0]) : "";
 
         return (
           <Link
@@ -48,7 +49,7 @@ function ChildSpaceList({ spaces }: { spaces: OrganizationSummary[] }) {
                 style={{ background: spaceCategory.tone }}
                 aria-hidden="true"
               >
-                <CategoryMark category={space.primaryCategory} />
+                <CategoryMark category={spaceCategory} />
               </span>
             )}
             <span className={cardStyles.body}>

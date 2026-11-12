@@ -116,6 +116,16 @@ export function AccountMenu({ counts, navState, onNavigate, user }: AccountMenuP
           )}
         </Link>
       )}
+      {(user.role === "curator" || user.role === "admin") && (
+        <Link
+          className={styles.accountLink}
+          to={localizedPath("/review/categories")}
+          aria-current={navState.categoriesCurrent ? "page" : undefined}
+          onClick={onNavigate}
+        >
+          {t("Categories")}
+        </Link>
+      )}
       <Form action="/logout" method="post">
         <Button fullWidth type="submit" variant="quiet">
           {t("Sign out")}

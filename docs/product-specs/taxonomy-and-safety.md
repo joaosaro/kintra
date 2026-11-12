@@ -7,16 +7,30 @@ for understanding what kind of organization they are looking at or submitting.
 Curators use the same taxonomy to keep public records consistent across
 discovery, profiles, and moderation.
 
-Primary category keys:
+Categories are managed by curators and admins in the app (Curator → Categories,
+`/review/categories`), not in code. Each category has:
 
-- Food
-- Culture
-- Environment
-- Housing
-- Education
-- Mobility
-- Health
-- Other
+- a **key**, the stable id stored on organizations and community ideas
+  (lowercase letters, numbers and hyphens, 2–40 characters). It cannot change
+  after the category is created.
+- a **Portuguese and an English name**, shown everywhere the category appears.
+- an **icon and a colour**, chosen from preset sets defined in the app, so map
+  pins, marks and illustrations stay readable and consistent.
+- a **position**: the order curators set is the order people see in filters,
+  forms and pickers. New categories go just before "Other".
+
+Organizations have one primary category (which drives map pin colour and the
+category mark) and may list extra categories or free-text tags. Community ideas
+have one category.
+
+Deleting a category always asks for a replacement. Every organization and
+community idea that uses the deleted category moves to the replacement in one
+step: as its primary category if that was the deleted one, or in its extra
+categories (without duplicates). Deletion cannot be undone. Moved organizations
+count as recently updated for the listing order.
+
+"Other" is the fallback: if a stored key is ever unknown, it renders as "Other".
+Keep an "Other" category; it is seeded with the key `other`.
 
 ## Organization Legal Form
 

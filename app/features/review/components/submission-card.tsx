@@ -2,8 +2,8 @@ import { Form } from "react-router";
 
 import { Button, ButtonLink } from "~/components/ui/button";
 import { locationVisibilityLabels } from "~/features/organizations/components/location-visibility-labels";
+import { useCategories } from "~/lib/categories/use-categories";
 import { useLocalizedPath } from "~/lib/i18n-react";
-import { categories } from "~/lib/organizations/fixtures";
 
 import * as styles from "./review-queue.css";
 
@@ -26,7 +26,8 @@ export function SubmissionCard({
   photos: SubmissionPhoto[];
 }) {
   const localizedPath = useLocalizedPath();
-  const category = categories.find((c) => c.key === submission.category);
+  const categories = useCategories();
+  const category = submission.category ? categories.label(submission.category) : null;
   const submittedAt = submission.submittedAt
     ? new Date(submission.submittedAt).toLocaleDateString("en-GB", {
         day: "numeric",
@@ -41,7 +42,7 @@ export function SubmissionCard({
         <div>
           <h2 className={styles.cardTitle}>{submission.name || "Untitled"}</h2>
           <div className={styles.cardMeta}>
-            <span>{category?.label ?? submission.category ?? "No category"}</span>
+            <span>{category ?? "No category"}</span>
             <span>·</span>
             <span>{submission.city}</span>
             {submission.neighborhood ? (

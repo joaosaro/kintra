@@ -198,6 +198,15 @@ export function MobileNavigationDrawer({
                   )}
                 </Link>
               )}
+              {(user.role === "curator" || user.role === "admin") && (
+                <Link
+                  to={localizedPath("/review/categories")}
+                  aria-current={navState.categoriesCurrent ? "page" : undefined}
+                  onClick={onClose}
+                >
+                  {t("Categories")}
+                </Link>
+              )}
               <Form action="/logout" method="post">
                 <Button fullWidth type="submit" variant="quiet">
                   {t("Sign out")}

@@ -4,7 +4,7 @@ import { Icon } from "~/components/icons";
 import { Button } from "~/components/ui/button";
 import { DiscoveryMap } from "~/features/discovery/components/discovery-map";
 import { useInitiativeBoundary } from "~/features/discovery/hooks/use-initiative-boundary";
-import { getCategoryLabel } from "~/lib/organizations/fixtures";
+import { useCategories } from "~/lib/categories/use-categories";
 import {
   getInitiativeBoundaryRequest,
   getInitiativeAreaScopeLabel,
@@ -47,6 +47,7 @@ export function InitiativeDiscoveryPane({
   onSelect,
 }: InitiativeDiscoveryPaneProps) {
   const { t } = useTranslation();
+  const categories = useCategories();
   const featured = selectedOrganization ?? organizations[0] ?? null;
   const visibleTopics = [
     ...new Set(organizations.flatMap((organization) => organization.categories)),
@@ -104,7 +105,7 @@ export function InitiativeDiscoveryPane({
           <h3>{t("Categories")}</h3>
           <div className={styles.initiativeChips}>
             {visibleTopics.length > 0 ? (
-              visibleTopics.map((topic) => <span key={topic}>{t(getCategoryLabel(topic))}</span>)
+              visibleTopics.map((topic) => <span key={topic}>{categories.label(topic)}</span>)
             ) : (
               <span>{t("No topics found")}</span>
             )}

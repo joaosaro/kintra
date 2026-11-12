@@ -3,6 +3,7 @@ import { data } from "react-router";
 import { JoinTeamBanner } from "~/features/about/components/join-team-banner";
 import { DiscoveryShell } from "~/features/discovery/components/discovery-shell";
 import { useSavedSlugs } from "~/features/discovery/hooks/use-saved-slugs";
+import { categoryKeySet, loadPublicCategories } from "~/lib/categories/categories.server";
 import {
   getDiscoveryDocumentHeaders,
   getDiscoveryLoaderHeaders,
@@ -12,7 +13,6 @@ import { loadDiscovery } from "~/lib/discovery/discovery.server";
 import { defaultLocationFilter } from "~/lib/discovery/location-filtering";
 import { parseDiscoveryPage } from "~/lib/discovery/pagination";
 import { normalizeLocale, translate } from "~/lib/i18n";
-import { categories } from "~/lib/organizations/fixtures";
 import {
   organizationLegalForms,
   organizationTypes,
@@ -36,12 +36,12 @@ import type {
   UmbrellaStructureFilter,
 } from "~/lib/organizations/types";
 
-function parseCategory(value: string | null): CategoryKey | "all" {
-  if (!value || value === "all") {
-    return "all";
-  }
-
-  return categories.some((category) => category.key === value) ? (value as CategoryKey) : "all";
+function parseCategory(
+  value: string | null,
+  categoryKeys: ReadonlySet<CategoryKey>,
+): CategoryKey | "all" {
+  // Unknown or deleted keys (old shared links) fall back to every category.
+  return value && categoryKeys.has(value) ? value : "all";
 }
 
 function parseOrganizationLegalForm(value: string | null): DiscoveryOrganizationLegalFormFilter {
@@ -120,12 +120,15 @@ function parseLocationFilter(searchParams: URLSearchParams): LocationFilter {
   return defaultLocationFilter;
 }
 
-function parseDiscoveryFilters(request: Request): DiscoveryFilters {
+function parseDiscoveryFilters(
+  request: Request,
+  categoryKeys: ReadonlySet<CategoryKey>,
+): DiscoveryFilters {
   const searchParams = new URL(request.url).searchParams;
 
   return {
     query: searchParams.get("q")?.trim() ?? "",
-    category: parseCategory(searchParams.get("category")),
+    category: parseCategory(searchParams.get("category"), categoryKeys),
     organizationLegalForm: parseOrganizationLegalForm(searchParams.get("legalForm")),
     organizationType: parseOrganizationType(searchParams.get("type")),
     umbrellaStructure: parseUmbrellaStructure(searchParams.get("umbrellaStructure")),
@@ -181,7 +184,8 @@ export const shouldRevalidate = shouldRevalidateDiscovery;
 // route, so this loader holds no personal data and anonymous HTML is cacheable.
 export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
-  const filters = parseDiscoveryFilters(request);
+  const categoryKeys = categoryKeySet(await loadPublicCategories().catch(() => []));
+  const filters = parseDiscoveryFilters(request, categoryKeys);
   const page = parseDiscoveryPage(new URL(request.url).searchParams.get("page"));
   const discovery = await loadDiscovery(request, filters, page);
 

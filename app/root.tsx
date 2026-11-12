@@ -8,6 +8,7 @@ import { RootApp } from "~/components/root/root-app";
 import { RootErrorBoundary } from "~/components/root/root-error-boundary";
 import { RootLayout } from "~/components/root/root-layout";
 import { loadRootAuthState } from "~/lib/auth/session.server";
+import { loadPublicCategories } from "~/lib/categories/categories.server";
 import { applySecurityHeaders } from "~/lib/security/security-headers.server";
 import { getSiteUrl } from "~/lib/site-url.server";
 
@@ -30,18 +31,31 @@ export function headers({ loaderHeaders }: Route.HeadersArgs) {
 }
 
 export async function loader({ request }: Route.LoaderArgs) {
-  const {
-    headers,
-    incompleteOwnedProfileCount,
-    locale,
-    pendingOwnershipClaimCount,
-    pendingReviewCount,
-    pendingTeamJoinRequestCount,
-    user,
-  } = await loadRootAuthState(request);
+  const [
+    {
+      headers,
+      incompleteOwnedProfileCount,
+      locale,
+      pendingOwnershipClaimCount,
+      pendingReviewCount,
+      pendingTeamJoinRequestCount,
+      user,
+    },
+    categories,
+  ] = await Promise.all([
+    loadRootAuthState(request),
+    // Public data, cached per instance and read without the session. Falls back to an empty list
+    // only when categories have never loaded on this instance.
+    loadPublicCategories().catch((error: unknown) => {
+      console.error("Unable to load categories.", error);
+
+      return [];
+    }),
+  ]);
 
   return data(
     {
+      categories,
       incompleteOwnedProfileCount,
       locale,
       pendingOwnershipClaimCount,

@@ -1,5 +1,6 @@
 import { data, redirect } from "react-router";
 
+import { listCategoryKeys } from "~/lib/categories/categories.server";
 import { localizePath, type SupportedLocale } from "~/lib/i18n";
 import { notifyOrganizationSubmission } from "~/lib/notifications/admin-notifications.server";
 
@@ -32,7 +33,7 @@ export async function handleSubmissionAction({
   locale: SupportedLocale;
 }) {
   const value = (name: string) => String(formData.get(name) ?? "");
-  const values = submissionFormFromFormData(formData);
+  const values = submissionFormFromFormData(formData, await listCategoryKeys(supabase));
 
   if (!user) {
     return data(

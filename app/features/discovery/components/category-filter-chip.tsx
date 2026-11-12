@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { useAnchoredPopover } from "~/components/ui/popover/use-anchored-popover";
 import { useDismissablePopover } from "~/components/ui/popover/use-dismissable-popover";
-import { categories } from "~/lib/organizations/fixtures";
+import { useCategories } from "~/lib/categories/use-categories";
 
 import { FilterChipTrigger } from "./filter-chip-trigger";
 import * as styles from "./filter-chip.css";
@@ -20,14 +20,15 @@ export function CategoryFilterChip({
   inline?: boolean;
 }) {
   const { t } = useTranslation();
+  const categories = useCategories();
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
-  const selectedCat = category !== "all" ? categories.find((c) => c.key === category) : null;
-  const filtered = categories.filter((c) =>
-    t(c.label).toLowerCase().includes(search.toLowerCase()),
+  const selectedCat = category !== "all" ? categories.list.find((c) => c.key === category) : null;
+  const filtered = categories.list.filter((c) =>
+    c.label.toLowerCase().includes(search.toLowerCase()),
   );
 
   const close = useCallback(() => {
@@ -58,7 +59,7 @@ export function CategoryFilterChip({
           inline={inline}
           onClick={() => onCategoryChange("all")}
         >
-          {t(selectedCat.label)} ×
+          {selectedCat.label} ×
         </FilterChipTrigger>
       ) : (
         <FilterChipTrigger ref={triggerRef} inline={inline} onClick={() => setOpen((v) => !v)}>
@@ -99,7 +100,7 @@ export function CategoryFilterChip({
                   close();
                 }}
               >
-                {t(item.label)}
+                {item.label}
               </button>
             ))}
           </div>

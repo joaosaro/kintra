@@ -1,4 +1,4 @@
-import { categories } from "~/lib/organizations/fixtures";
+import { categoryPaletteIds, categoryPalettes } from "~/lib/categories/presets";
 
 import { CommunityIllustration } from ".";
 
@@ -7,7 +7,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 const meta = {
   title: "Design System/Community Illustration",
   component: CommunityIllustration,
-  args: { category: "culture", seed: "renovar-a-mouraria" },
+  args: { colors: categoryPalettes.coral, seed: "renovar-a-mouraria" },
   parameters: { layout: "padded" },
   decorators: [
     (Story) => (
@@ -24,17 +24,17 @@ type Story = StoryObj<typeof meta>;
 
 export const Hero: Story = {};
 
-export const AllCategories: Story = {
+export const AllPalettes: Story = {
   decorators: [],
   parameters: { layout: "padded" },
   render: () => (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, 280px)", gap: 16 }}>
-      {categories.map((category) => (
+      {categoryPaletteIds.map((palette) => (
         <div
-          key={category.key}
+          key={palette}
           style={{ position: "relative", height: 150, borderRadius: 6, overflow: "hidden" }}
         >
-          <CommunityIllustration category={category.key} seed={category.key} />
+          <CommunityIllustration colors={categoryPalettes[palette]} seed={palette} />
         </div>
       ))}
     </div>

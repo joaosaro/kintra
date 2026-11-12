@@ -1,5 +1,5 @@
 import { CategoryMark } from "~/components/ui/category-mark";
-import { getCategory } from "~/lib/organizations/fixtures";
+import { useCategories } from "~/lib/categories/use-categories";
 
 import * as styles from "./community-ideas.css";
 
@@ -7,7 +7,7 @@ import type { CSSProperties } from "react";
 import type { CategoryKey } from "~/lib/organizations/types";
 
 export function CommunityIdeaCategoryIllustration({ category }: { category: CategoryKey }) {
-  const color = getCategory(category);
+  const color = useCategories().get(category);
 
   return (
     <div
@@ -27,7 +27,7 @@ export function CommunityIdeaCategoryIllustration({ category }: { category: Cate
         <i />
       </span>
       <span className={styles.categoryIllustrationMark}>
-        <CategoryMark category={category} />
+        <CategoryMark category={color} />
       </span>
     </div>
   );

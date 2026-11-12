@@ -1,22 +1,23 @@
-import { getCategory } from "~/lib/organizations/fixtures";
-
 import { CategoryGlyph } from "./category-glyph";
 import { mark } from "./category-mark.css";
 
 import type { CSSProperties } from "react";
-import type { CategoryKey } from "~/lib/organizations/types";
+import type { CategoryColors, CategoryIcon } from "~/lib/categories/presets";
 
-export function CategoryMark({ category, label }: { category: CategoryKey; label?: string }) {
-  const color = getCategory(category);
+export type CategoryMarkProps = {
+  category: CategoryColors & { icon: CategoryIcon };
+  label?: string;
+};
 
+export function CategoryMark({ category, label }: CategoryMarkProps) {
   return (
     <span
       className={mark}
       role={label ? "img" : undefined}
       aria-label={label}
-      style={{ "--category-bg": color.tone, "--category-fg": color.text } as CSSProperties}
+      style={{ "--category-bg": category.tone, "--category-fg": category.text } as CSSProperties}
     >
-      <CategoryGlyph category={category} />
+      <CategoryGlyph icon={category.icon} />
     </span>
   );
 }

@@ -403,6 +403,27 @@ Initial taxonomy tables:
 Categories drive primary filtering and marker styling. Tags provide more
 specific descriptors.
 
+**Categories (implemented).** `public.categories` (`key` primary key, `name_pt`,
+`name_en`, `icon`, `palette`, `position`) is curator-managed:
+
+- `primary_category` on `spaces`, `initiatives` and `umbrella_organizations`,
+  and `community_ideas.category`, are foreign keys to `categories(key)`
+  (`ON DELETE RESTRICT`). The secondary `categories text[]` arrays can also hold
+  free-text tags, so they have no foreign key.
+- RLS: everyone can read; curators can insert and update (`key` is not
+  updatable). There is no delete policy: `public.delete_category(key,
+replacement)` (security definer, curator-only) moves primary categories,
+  arrays (deduplicated, primary removed) and community ideas to the
+  replacement, then deletes the row in one transaction.
+  `public.category_usage_counts()` returns per-category usage for curators.
+- `icon` and `palette` are ids of presets in `app/lib/categories/presets.ts`;
+  unknown ids render with the fallback preset.
+- A statement trigger bumps the directory version on any category change.
+- The root loader reads the list with the public client and returns it;
+  components use `useCategories()` (localized catalog with `get`, `label`,
+  `list`), and `meta` functions use `categoryRecordsFromMatches()`. Server
+  validation gets valid keys from `listCategoryKeys()`.
+
 ### Entity Relationships
 
 ```mermaid
@@ -589,8 +610,8 @@ about 10k entries. It is a hybrid: a cached client-side index for instant
 structured filters, server-side text search, and paged card details.
 
 - **Directory version.** `public.directory_meta.version` is bumped by
-  statement triggers on `spaces`, `initiatives`, and
-  `umbrella_organizations`. Every public discovery data URL carries `?v=` and
+  statement triggers on `spaces`, `initiatives`,
+  `umbrella_organizations`, and `categories`. Every public discovery data URL carries `?v=` and
   is immutable for that version. A missing or stale `v` redirects (302, 5 s
   cache) to the current one.
 - **Index** (`/api/discovery/index`): a compact projection of every approved
