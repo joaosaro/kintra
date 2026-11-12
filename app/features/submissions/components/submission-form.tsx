@@ -268,12 +268,14 @@ export function SubmissionForm({
                 {t("Back")}
               </Button>
             ) : null}
+            {/* Distinct keys keep React from turning the clicked "Next" button into the submit
+                button mid-click, which made the browser submit as soon as the last step opened. */}
             {stepped && step.current < lastStep ? (
-              <Button type="button" variant="primary" onClick={goNext}>
+              <Button key="next" type="button" variant="primary" onClick={goNext}>
                 {t("Next: {{step}}", { step: t(submissionSteps[step.current + 1].label) })}
               </Button>
             ) : (
-              <Button type="submit" variant="primary">
+              <Button key="submit" type="submit" variant="primary">
                 {t("Submit for review")}
               </Button>
             )}
