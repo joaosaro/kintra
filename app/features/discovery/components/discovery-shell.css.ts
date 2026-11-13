@@ -1,8 +1,80 @@
-import { globalStyle, style } from "@vanilla-extract/css";
+import { globalStyle, keyframes, style } from "@vanilla-extract/css";
 
 import * as siteFooterStyles from "~/components/site-footer/site-footer.css";
 import { vars } from "~/styles/theme.css";
 import { zIndex } from "~/styles/z-index";
+
+import * as heroStyles from "./discovery-hero.css";
+import * as resultsPanelStyles from "./results-panel.css";
+
+import type { CSSProperties } from "@vanilla-extract/css";
+
+/**
+ * Scroll-linked landing (desktop, browsers with scroll-driven animations): the
+ * page scrolls as a document instead of the list scrolling in its column. The
+ * hero's title scrolls away while the search bar sticks under the header, and
+ * the map sticks beside the list, growing as the title leaves so its bottom
+ * edge always sits on the bottom of the window. Other browsers keep the
+ * one-viewport layout below with the "Expand list" tab.
+ *
+ * Sticky offsets need real heights, so the hero's vertical rhythm is pinned
+ * here. Keep these in sync with site-header.css.ts and discovery-hero.css.ts.
+ */
+const headerHeight = 82;
+const heroPaddingTop = 40;
+const heroTitleHeight = 50;
+const heroTitleGap = 24;
+const heroSearchBarHeight = 54;
+const heroPaddingBottom = 18;
+const heroBorder = 1;
+// Space left above the search bar once the hero is stuck under the header.
+const heroStuckGap = 14;
+
+const heroHeight =
+  heroPaddingTop +
+  heroTitleHeight +
+  heroTitleGap +
+  heroSearchBarHeight +
+  heroPaddingBottom +
+  heroBorder;
+// How far the page scrolls before the hero sticks; the map grows by as much.
+const heroCollapseDistance = heroPaddingTop + heroTitleHeight + heroTitleGap - heroStuckGap;
+const stuckChromeHeight = headerHeight + heroHeight - heroCollapseDistance;
+
+const mapRestingHeight = `calc(100dvh - ${headerHeight + heroHeight}px)`;
+const mapExpandedHeight = `calc(100dvh - ${stuckChromeHeight}px)`;
+
+function scrollLinked(rules: CSSProperties) {
+  return {
+    "@supports": {
+      "(animation-timeline: scroll())": {
+        "@media": {
+          "screen and (min-width: 901px)": rules,
+        },
+      },
+    },
+  };
+}
+
+const growMap = keyframes({
+  from: {
+    height: mapRestingHeight,
+  },
+  to: {
+    height: mapExpandedHeight,
+  },
+});
+
+const fadeTitle = keyframes({
+  from: {
+    opacity: 1,
+    visibility: "visible",
+  },
+  to: {
+    opacity: 0,
+    visibility: "hidden",
+  },
+});
 
 export const page = style({
   height: "100svh",
@@ -45,6 +117,11 @@ export const pageLanding = style({
       height: "auto",
     },
   },
+  ...scrollLinked({
+    height: "auto",
+    minHeight: "100dvh",
+    overflow: "visible",
+  }),
 });
 
 export const shellLanding = style({
@@ -54,7 +131,47 @@ export const shellLanding = style({
       gridTemplateColumns: "1fr",
     },
   },
+  // At least a viewport tall below the stuck hero, so even a short list leaves
+  // enough page to scroll the title away and expand the map.
+  ...scrollLinked({
+    flex: "none",
+    minHeight: mapExpandedHeight,
+    overflow: "visible",
+  }),
 });
+
+globalStyle(
+  `${shellLanding} ${resultsPanelStyles.panel}`,
+  scrollLinked({
+    height: "auto",
+    overflowY: "visible",
+  }),
+);
+
+globalStyle(
+  `${shellLanding} > * > * > section`,
+  scrollLinked({
+    position: "sticky",
+    top: stuckChromeHeight,
+    alignSelf: "start",
+    height: mapExpandedHeight,
+    animationName: growMap,
+    animationTimingFunction: "linear",
+    animationFillMode: "both",
+    animationTimeline: "scroll(root block)",
+    animationRange: `0px ${heroCollapseDistance}px`,
+  }),
+);
+
+// Cards scrolled into view (selecting a pin) must clear the stuck chrome. A
+// scroll margin on the cards, not scroll padding on the page: padding would also
+// apply to the stuck search bar and jump the page to the top when it is focused.
+globalStyle(
+  `${shellLanding} article`,
+  scrollLinked({
+    scrollMarginTop: stuckChromeHeight + 12,
+  }),
+);
 
 /**
  * Collapsible hero slot: animates the hero's height to zero (grid-rows 1fr →
@@ -69,7 +186,34 @@ export const heroSlot = style({
   gridTemplateRows: "1fr",
   flex: "none",
   transition: "grid-template-rows 260ms ease",
+  // A negative offset lets the title scroll off before the search bar sticks.
+  ...scrollLinked({
+    position: "sticky",
+    top: headerHeight - heroCollapseDistance,
+    zIndex: zIndex.stickyBar,
+  }),
 });
+
+globalStyle(
+  `${heroSlot} ${heroStyles.hero}`,
+  scrollLinked({
+    paddingBottom: heroPaddingBottom,
+  }),
+);
+
+// The title ends up behind the translucent header; fade it out on the way so
+// it neither shows through nor keeps its guide button focusable.
+globalStyle(
+  `${heroSlot} ${heroStyles.titleRow}`,
+  scrollLinked({
+    height: heroTitleHeight,
+    animationName: fadeTitle,
+    animationTimingFunction: "linear",
+    animationFillMode: "both",
+    animationTimeline: "scroll(root block)",
+    animationRange: `0px ${heroCollapseDistance}px`,
+  }),
+);
 
 export const heroSlotCollapsed = style({
   gridTemplateRows: "0fr",
@@ -275,6 +419,10 @@ export const expandRail = style({
       display: "none",
     },
   },
+  // Scrolling collapses the hero there, so the tab has nothing to do.
+  ...scrollLinked({
+    display: "none",
+  }),
 });
 
 // Hero collapsed: the tab sits against the header, so it has to clear it.
