@@ -12,13 +12,6 @@ export const multiline = style({
   whiteSpace: "pre-line",
 });
 
-export const refinementSortControls = style({
-  display: "flex",
-  flexShrink: 0,
-  gap: 6,
-  marginLeft: "auto",
-});
-
 export const resultsHeader = style({
   minHeight: 58,
   display: "flex",
@@ -31,18 +24,6 @@ export const resultsHeader = style({
     "screen and (max-width: 620px)": {
       display: "grid",
       padding: "8px 0",
-    },
-  },
-});
-
-export const resultsHeaderActions = style({
-  display: "flex",
-  alignItems: "center",
-  gap: 4,
-  "@media": {
-    "screen and (max-width: 620px)": {
-      width: "100%",
-      justifyContent: "space-between",
     },
   },
 });
@@ -260,195 +241,6 @@ export const grid = style({
   },
 });
 
-export const card = style({
-  display: "grid",
-  gridTemplateColumns: "minmax(0, 1fr) 84px",
-  gap: 10,
-  alignContent: "start",
-  minHeight: 0,
-  padding: 16,
-  border: `1px solid ${vars.color.line}`,
-  borderRadius: 12,
-  background: vars.color.white,
-  overflow: "hidden",
-});
-
-export const cardTop = style({
-  display: "contents",
-});
-
-export const cardMeta = style({
-  display: "flex",
-  flexWrap: "wrap",
-  alignItems: "center",
-  gap: 8,
-  gridColumn: 1,
-  color: vars.color.muted,
-  fontSize: 11,
-});
-
-export const categoryIllustration = style({
-  position: "relative",
-  gridColumn: 2,
-  gridRow: "1 / span 3",
-  width: 78,
-  height: 78,
-  alignSelf: "start",
-  justifySelf: "end",
-  color: "var(--idea-category-fg)",
-  "@media": {
-    "screen and (max-width: 520px)": {
-      justifySelf: "end",
-    },
-  },
-});
-
-export const categoryIllustrationHalo = style({
-  position: "absolute",
-  inset: 0,
-  borderRadius: 8,
-  background:
-    "linear-gradient(135deg, color-mix(in srgb, var(--idea-category-bg) 85%, white), rgba(255, 255, 255, 0.72))",
-});
-
-export const categoryIllustrationPanel = style({
-  display: "none",
-  border: "1px solid color-mix(in srgb, var(--idea-category-fg) 30%, transparent)",
-  borderRadius: 8,
-  background: `color-mix(in srgb, ${vars.color.white} 74%, transparent)`,
-  boxShadow: "0 16px 28px rgba(24, 24, 24, 0.12)",
-  overflow: "hidden",
-});
-
-globalStyle(`${categoryIllustrationPanel} i`, {
-  position: "absolute",
-  display: "block",
-  borderRadius: 8,
-  background: "color-mix(in srgb, var(--idea-category-fg) 18%, transparent)",
-});
-globalStyle(`${categoryIllustrationPanel} i:nth-child(1)`, {
-  left: 14,
-  top: 14,
-  width: 58,
-  height: 8,
-});
-globalStyle(`${categoryIllustrationPanel} i:nth-child(2)`, {
-  left: 14,
-  top: 32,
-  width: 76,
-  height: 8,
-});
-globalStyle(`${categoryIllustrationPanel} i:nth-child(3)`, {
-  left: 14,
-  top: 50,
-  width: 42,
-  height: 8,
-});
-
-export const categoryIllustrationMark = style({
-  position: "absolute",
-  inset: 8,
-  display: "grid",
-  width: "auto",
-  height: "auto",
-  placeItems: "center",
-  borderRadius: 8,
-  background: vars.color.white,
-  boxShadow: "0 8px 20px rgba(24, 24, 24, 0.10)",
-});
-
-globalStyle(`${categoryIllustrationMark} > span`, {
-  width: 54,
-  height: 54,
-});
-globalStyle(`${categoryIllustrationMark} svg`, {
-  width: 30,
-  height: 30,
-});
-
-export const pill = style({
-  display: "inline-flex",
-  alignItems: "center",
-  minHeight: 28,
-  padding: "0 10px",
-  borderRadius: vars.radius.round,
-  background: vars.color.accentSoft,
-  color: vars.color.accent,
-  fontSize: 13,
-  fontWeight: 750,
-});
-
-globalStyle(`${card} > div:nth-child(2)`, {
-  gridColumn: 1,
-});
-globalStyle(`${card} h2`, {
-  margin: 0,
-  fontSize: 18,
-  lineHeight: 1.2,
-});
-globalStyle(`${card} p`, {
-  display: "-webkit-box",
-  margin: "5px 0 0",
-  overflow: "hidden",
-  color: vars.color.muted,
-  fontSize: 13,
-  lineHeight: 1.45,
-  WebkitBoxOrient: "vertical",
-  WebkitLineClamp: 2,
-});
-
-export const needs = style({
-  display: "flex",
-  flexWrap: "wrap",
-  gap: 8,
-});
-
-export const stagePill = style([
-  pill,
-  {
-    minHeight: 24,
-    padding: "0 8px",
-    fontSize: 11,
-  },
-]);
-
-export const locationMeta = style({
-  display: "inline-flex",
-  minWidth: 0,
-  alignItems: "center",
-  gap: 4,
-  overflow: "hidden",
-  textOverflow: "ellipsis",
-  whiteSpace: "nowrap",
-});
-
-globalStyle(`${locationMeta} svg`, {
-  width: 12,
-  height: 12,
-  flex: "0 0 12px",
-});
-
-export const ideaSignals = style({
-  gridColumn: 1,
-  display: "flex",
-  flexWrap: "wrap",
-  alignItems: "center",
-  gap: 8,
-  color: vars.color.muted,
-  fontSize: 12,
-});
-
-globalStyle(`${ideaSignals} strong`, {
-  display: "inline-flex",
-  alignItems: "center",
-  gap: 5,
-  color: vars.color.accent,
-});
-globalStyle(`${ideaSignals} svg`, {
-  width: 14,
-  height: 14,
-});
-
 export const actions = style({
   gridColumn: "1 / -1",
   display: "flex",
@@ -457,10 +249,26 @@ export const actions = style({
   gap: 8,
 });
 
-export const updatedMeta = style({
-  marginLeft: "auto",
+/** Review queue entry. Public idea cards are styled in community-idea-card.css.ts. */
+export const card = style({
+  display: "grid",
+  gap: 10,
+  padding: 16,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 12,
+  background: vars.color.white,
+});
+
+globalStyle(`${card} h2`, {
+  margin: 0,
+  fontSize: 18,
+  lineHeight: 1.2,
+});
+globalStyle(`${card} > div > p`, {
+  margin: "5px 0 0",
   color: vars.color.muted,
-  fontSize: 11,
+  fontSize: 13,
+  lineHeight: 1.45,
 });
 
 export const empty = style({
@@ -579,18 +387,6 @@ globalStyle(`${checkbox} input`, {
   padding: 0,
 });
 
-export const detailLayout = style({
-  display: "grid",
-  gridTemplateColumns: "minmax(0, 1fr) minmax(280px, 340px)",
-  gap: 28,
-  paddingTop: 28,
-  "@media": {
-    "screen and (max-width: 860px)": {
-      gridTemplateColumns: "1fr",
-    },
-  },
-});
-
 export const section = style({
   padding: "24px 0",
   borderBottom: `1px solid ${vars.color.line}`,
@@ -605,40 +401,9 @@ globalStyle(`${section} p`, {
   lineHeight: 1.6,
 });
 
-export const sidePanel = style({
-  display: "grid",
-  alignContent: "start",
-  gap: 18,
-});
-
-export const panel = style({
-  padding: 18,
-  border: `1px solid ${vars.color.line}`,
-  borderRadius: 8,
-  background: vars.color.white,
-});
-
-globalStyle(`${panel} h2`, {
-  margin: "0 0 14px",
-  fontSize: 20,
-});
-
 export const stack = style({
   display: "grid",
   gap: 12,
-});
-
-export const timelineItem = style({
-  padding: "0 0 16px",
-  borderBottom: `1px solid ${vars.color.line}`,
-});
-
-globalStyle(`${timelineItem} p`, {
-  margin: "6px 0 0",
-  color: vars.color.ink,
-});
-globalStyle(`${timelineItem} small`, {
-  color: vars.color.muted,
 });
 
 export const notice = style({
@@ -653,57 +418,4 @@ export const dangerNotice = style({
   padding: "13px 15px",
   borderLeft: `3px solid ${vars.color.danger}`,
   background: vars.color.dangerSoft,
-});
-
-export const memberRow = style({
-  display: "grid",
-  gridTemplateColumns: "36px minmax(0, 1fr)",
-  gap: 10,
-  alignItems: "start",
-});
-
-export const memberAvatar = style({
-  display: "grid",
-  width: 36,
-  height: 36,
-  placeItems: "center",
-  borderRadius: vars.radius.round,
-  background: vars.color.accent,
-  color: "white",
-  fontSize: 12,
-  fontWeight: 800,
-  overflow: "hidden",
-});
-
-globalStyle(`${memberAvatar} img`, {
-  width: "100%",
-  height: "100%",
-  objectFit: "cover",
-});
-
-export const hiddenAvatars = style({
-  display: "flex",
-  paddingLeft: 8,
-  filter: "blur(4px)",
-  userSelect: "none",
-});
-
-globalStyle(`${hiddenAvatars} span`, {
-  width: 32,
-  height: 32,
-  marginLeft: -8,
-  border: `2px solid ${vars.color.paper}`,
-  borderRadius: vars.radius.round,
-  background: vars.color.accent,
-});
-
-globalStyle(`${hiddenAvatars} span:nth-child(2n)`, {
-  background: vars.color.ink,
-});
-
-export const hiddenMembers = style({
-  display: "flex",
-  flexWrap: "wrap",
-  gap: 10,
-  alignItems: "center",
 });

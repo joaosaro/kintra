@@ -10,9 +10,11 @@ import { ideaStageOptions } from "../idea-stage";
 import type { IdeaStage } from "../idea-stage";
 
 export function IdeaStageFilterChip({
+  inline = false,
   stage,
   onStageChange,
 }: {
+  inline?: boolean;
   stage: IdeaStage;
   onStageChange: (value: IdeaStage) => void;
 }) {
@@ -29,7 +31,7 @@ export function IdeaStageFilterChip({
       <FilterChipTrigger
         ref={triggerRef}
         active={stage !== "all"}
-        inline
+        inline={inline}
         onClick={() => setOpen((value) => !value)}
       >
         {t(selected?.label ?? "All stages")} ▾

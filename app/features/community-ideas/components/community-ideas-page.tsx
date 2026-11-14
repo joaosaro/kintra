@@ -4,13 +4,11 @@ import { useLocation, useNavigation } from "react-router";
 
 import { Icon } from "~/components/icons";
 import { SiteHeader } from "~/components/site-header";
-import { Button, ButtonLink, IconButton } from "~/components/ui/button";
+import { Button, ButtonLink } from "~/components/ui/button";
 import {
   readStoredLocationFilter,
   writeStoredLocationFilter,
 } from "~/features/discovery/components/discovery-filtering";
-import { DiscoveryOnboarding } from "~/features/discovery/components/discovery-onboarding";
-import { useDiscoveryOnboarding } from "~/features/discovery/hooks/use-discovery-onboarding";
 import {
   defaultLocationFilter,
   organizationMatchesLocationFilter,
@@ -22,11 +20,17 @@ import { getLocationLabel } from "~/lib/organizations/location-labels";
 import { ideaMatchesStage } from "../idea-stage";
 import { CommunityIdeaCard } from "./community-idea-card";
 import * as styles from "./community-ideas.css";
+import { IdeasGuide } from "./ideas-guide";
 import { IdeasHero } from "./ideas-hero";
+import * as listStyles from "./ideas-list.css";
+import { IdeasSortControl } from "./ideas-sort-control";
 
 import type { IdeasHeroFilters } from "./ideas-hero";
+import type { IdeasSort } from "./ideas-sort-control";
 import type { CommunityIdeaFilters, CommunityIdeaSummary } from "~/lib/community-ideas/types";
 import type { LocationFilter } from "~/lib/organizations/types";
+
+const ideasPageSize = 24;
 
 export function CommunityIdeasPage({
   filters: initialFilters,
@@ -39,16 +43,22 @@ export function CommunityIdeasPage({
   const location = useLocation();
   const navigation = useNavigation();
   const localizedPath = useLocalizedPath();
-  const onboarding = useDiscoveryOnboarding(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [filters, setFilters] = useState<IdeasHeroFilters>({
     category: initialFilters.category,
     ideaType: initialFilters.ideaType,
     locationFilter: defaultLocationFilter,
+    need: "all",
     query: initialFilters.query,
     stage: "all",
   });
   const [locationRestored, setLocationRestored] = useState(false);
-  const [sort, setSort] = useState<"supporters" | "recent">("supporters");
+  const [sort, setSort] = useState<IdeasSort>("joined");
+  // Cumulative "Show more" pages, like Communities; they reset when the
+  // filters or the sort change.
+  const pagesKey = JSON.stringify([filters, sort]);
+  const [pageState, setPageState] = useState({ key: pagesKey, pages: 1 });
+  const visiblePages = pageState.key === pagesKey ? pageState.pages : 1;
 
   // Share the visitor's place with the Communities journey (same storage key).
   useEffect(() => {
@@ -89,6 +99,7 @@ export function CommunityIdeasPage({
         organizationMatchesLocationFilter(idea, filters.locationFilter) &&
         (filters.category === "all" || idea.category === filters.category) &&
         (filters.ideaType === "all" || idea.ideaType === filters.ideaType) &&
+        (filters.need === "all" || idea.participationNeeds.includes(filters.need)) &&
         ideaMatchesStage(idea, filters.stage)
       );
     });
@@ -102,6 +113,9 @@ export function CommunityIdeasPage({
     });
   }, [filters, ideas, sort]);
 
+  const visibleIdeas = filteredIdeas.slice(0, visiblePages * ideasPageSize);
+  const hasMore = filteredIdeas.length > visibleIdeas.length;
+
   // Leaving for an idea page should keep the list in place; only same-page reloads load.
   const isLoading =
     navigation.state === "loading" && navigation.location.pathname === location.pathname;
@@ -113,6 +127,7 @@ export function CommunityIdeasPage({
     filters.query.trim() !== "" ||
     filters.category !== "all" ||
     filters.ideaType !== "all" ||
+    filters.need !== "all" ||
     filters.stage !== "all";
 
   function updateFilters(patch: Partial<IdeasHeroFilters>) {
@@ -124,7 +139,7 @@ export function CommunityIdeasPage({
   }
 
   function clearFilters() {
-    updateFilters({ category: "all", ideaType: "all", query: "", stage: "all" });
+    updateFilters({ category: "all", ideaType: "all", need: "all", query: "", stage: "all" });
   }
 
   return (
@@ -135,7 +150,7 @@ export function CommunityIdeasPage({
           filters={filters}
           ideas={ideas}
           onChange={updateFilters}
-          onOpenGuide={onboarding.open}
+          onOpenGuide={() => setGuideOpen(true)}
         />
 
         <section className={styles.ideasBody} aria-label={t("Idea results")}>
@@ -150,42 +165,7 @@ export function CommunityIdeasPage({
                 )}
               </strong>
             </div>
-            <div className={styles.resultsHeaderActions}>
-              <div
-                aria-label={t("Sort results")}
-                className={styles.refinementSortControls}
-                role="group"
-              >
-                <IconButton
-                  aria-label={t("Most supporters")}
-                  aria-pressed={sort === "supporters"}
-                  onClick={() => setSort("supporters")}
-                  size="sm"
-                  title={t("Most supporters")}
-                  variant={sort === "supporters" ? "primary" : "secondary"}
-                >
-                  <Icon name="users" />
-                </IconButton>
-                <IconButton
-                  aria-label={t("Recently active")}
-                  aria-pressed={sort === "recent"}
-                  onClick={() => setSort("recent")}
-                  size="sm"
-                  title={t("Recently active")}
-                  variant={sort === "recent" ? "primary" : "secondary"}
-                >
-                  <Icon name="clock" />
-                </IconButton>
-              </div>
-              <ButtonLink
-                leadingIcon={<Icon name="spark" />}
-                size="sm"
-                to={localizedPath("/ideas/new")}
-                variant="quiet"
-              >
-                {t("Start an idea")}
-              </ButtonLink>
-            </div>
+            <IdeasSortControl onSortChange={setSort} sort={sort} />
           </div>
 
           {isLoading ? (
@@ -196,16 +176,31 @@ export function CommunityIdeasPage({
               <strong>{t("Loading local results…")}</strong>
             </div>
           ) : filteredIdeas.length > 0 ? (
-            <div className={styles.ideaList}>
-              {filteredIdeas.map((idea) => (
-                <CommunityIdeaCard idea={idea} key={idea.id} />
-              ))}
-            </div>
+            <>
+              <div className={styles.ideaList}>
+                {visibleIdeas.map((idea) => (
+                  <CommunityIdeaCard idea={idea} key={idea.id} />
+                ))}
+              </div>
+              {hasMore ? (
+                <div className={listStyles.showMore}>
+                  <Button onClick={() => setPageState({ key: pagesKey, pages: visiblePages + 1 })}>
+                    {t("Show more ideas")}
+                  </Button>
+                  <span>
+                    {t("Showing {{shown}} of {{total}}", {
+                      shown: visibleIdeas.length,
+                      total: filteredIdeas.length,
+                    })}
+                  </span>
+                </div>
+              ) : null}
+            </>
           ) : hasNarrowFilters ? (
             <div className={styles.empty}>
               <Icon name="search" />
               <h2>{t("No ideas match these filters")}</h2>
-              <p>{t("Try a broader place, stage, or interest.")}</p>
+              <p>{t("Try a broader place, need, or interest.")}</p>
               <Button onClick={clearFilters} variant="primary">
                 {t("Clear filters")}
               </Button>
@@ -230,7 +225,7 @@ export function CommunityIdeasPage({
         </section>
       </main>
 
-      {onboarding.isOpen ? <DiscoveryOnboarding onDismiss={onboarding.dismiss} /> : null}
+      {guideOpen ? <IdeasGuide onDismiss={() => setGuideOpen(false)} /> : null}
     </div>
   );
 }
