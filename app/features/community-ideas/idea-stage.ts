@@ -29,3 +29,20 @@ export function ideaMatchesStage(idea: CommunityIdeaSummary, stage: IdeaStage) {
 
   return idea.status === "open" && idea.memberCount === 0 && idea.updateCount === 0;
 }
+
+/** The stage shown on an idea card. */
+export function getIdeaStageLabel(idea: CommunityIdeaSummary) {
+  if (idea.status === "launched" || idea.status === "closed") {
+    return "Completed" as const;
+  }
+
+  if (idea.updateCount > 0 || idea.memberCount >= 5) {
+    return "Active" as const;
+  }
+
+  if (idea.memberCount > 0) {
+    return "Gathering interest" as const;
+  }
+
+  return "New" as const;
+}

@@ -1094,7 +1094,6 @@ const pt = {
   "Start the first practical idea for your area.":
     "Começa a primeira ideia prática para a tua zona.",
   "No ideas match these filters": "Nenhuma ideia corresponde a estes filtros",
-  "Try a broader place, stage, or interest.": "Experimenta um lugar, fase ou interesse mais amplo.",
   "Map of ideas": "Mapa de ideias",
   "Refine ideas by type, topic, or stage.": "Filtra ideias por tipo, tema ou fase.",
   Stage: "Fase",
@@ -1104,10 +1103,7 @@ const pt = {
   Completed: "Concluída",
   "Show {{count}} ideas": "Mostrar {{count}} ideias",
   "Show {{count}} idea": "Mostrar {{count}} ideia",
-  "{{count}} supporters": "{{count}} apoiantes",
-  "{{count}} supporter": "{{count}} apoiante",
   "By {{name}}": "Por {{name}}",
-  "Open idea": "Abrir ideia",
   "Selected idea": "Ideia selecionada",
   "Lisbon Metropolitan Area": "Área Metropolitana de Lisboa",
   "Explore Kintrae": "Explorar a Kintrae",
@@ -1131,6 +1127,57 @@ const pt = {
   "View idea": "Ver ideia",
   "{{count}} joined": "{{count}} pessoas inscritas",
   "What this idea needs": "O que esta ideia precisa",
+  "Show more ideas": "Mostrar mais ideias",
+  "Showing {{shown}} of {{total}}": "A mostrar {{shown}} de {{total}}",
+  Needs: "Precisa de",
+  "Be the first to join": "Sê a primeira pessoa a juntar-se",
+  "I can": "Posso",
+  "Sort by": "Ordenar por",
+  "Most joined": "Mais pessoas inscritas",
+  "Try a broader place, need, or interest.":
+    "Experimenta um lugar, necessidade ou interesse mais amplo.",
+  "Practical ideas from neighbours that need people, skills, or a space. Join one that needs you, or start your own.":
+    "Ideias práticas de vizinhos que precisam de pessoas, competências ou um espaço. Junta-te a uma que precise de ti ou começa a tua.",
+  "How Community Ideas work": "Como funcionam as Ideias Comunitárias",
+  "A place to gather people around something that does not exist yet.":
+    "Um lugar para juntar pessoas à volta de algo que ainda não existe.",
+  "Find an idea near you": "Encontra uma ideia perto de ti",
+  "Ideas are practical proposals from neighbours. They are not organizations yet, and they need people to get going.":
+    "As ideias são propostas práticas de vizinhos. Ainda não são organizações e precisam de pessoas para arrancar.",
+  "Choose how you can help": "Escolhe como podes ajudar",
+  "Each idea says what it needs: people to attend, organize or volunteer, a space, or a skill. Choose one to join.":
+    "Cada ideia diz o que precisa: pessoas para participar, organizar ou fazer voluntariado, um espaço ou uma competência. Escolhe uma para te juntares.",
+  "Meet the others who joined": "Conhece quem também se juntou",
+  "People who join an idea can see each other and reply to the organizer's updates. Who joined is never shown publicly.":
+    "Quem se junta a uma ideia pode ver as outras pessoas e responder às atualizações de quem organiza. Quem se juntou nunca é mostrado publicamente.",
+  "Browse ideas": "Ver ideias",
+  "Manage idea": "Gerir ideia",
+  "Started by {{name}}": "Iniciada por {{name}}",
+  "About this idea": "Sobre esta ideia",
+  You: "Tu",
+  "Come along and take part.": "Aparece e participa.",
+  "Help plan and run it.": "Ajuda a planear e a pôr em prática.",
+  "Give some time when help is needed.": "Dá algum tempo quando for preciso ajuda.",
+  "Lend or suggest a place to meet.": "Empresta ou sugere um local de encontro.",
+  "Share something you know how to do.": "Partilha algo que sabes fazer.",
+  "Join another way": "Juntar-me de outra forma",
+  "Choose how you can help to join.": "Escolhe como podes ajudar para te juntares.",
+  "Sign in to join": "Entrar para me juntar",
+  "{{count}} person joined": "{{count}} pessoa inscrita",
+  "See who joined": "Ver quem se juntou",
+  Updates: "Atualizações",
+  Organizer: "Pessoa organizadora",
+  "Share an update": "Partilhar uma atualização",
+  "Next steps, meeting plans, or what you still need.":
+    "Próximos passos, planos de encontro ou o que ainda falta.",
+  "Ask a question or say how you can help.": "Faz uma pergunta ou diz como podes ajudar.",
+  "Nothing here yet. Post a first update so people know what happens next.":
+    "Ainda não há nada aqui. Publica uma primeira atualização para que as pessoas saibam o que se segue.",
+  "Nothing here yet. Ask a question or say how you can help.":
+    "Ainda não há nada aqui. Faz uma pergunta ou diz como podes ajudar.",
+  "Nothing here yet. Join this idea to follow along and reply.":
+    "Ainda não há nada aqui. Junta-te a esta ideia para acompanhar e responder.",
+  "Join this idea to reply.": "Junta-te a esta ideia para responder.",
   "Start a community idea - Kintrae": "Iniciar ideia comunitária - Kintrae",
   "Edit community idea - Kintrae": "Editar ideia comunitária - Kintrae",
   "Edit community idea": "Editar ideia comunitária",
@@ -1167,7 +1214,6 @@ const pt = {
   "Sign in to join, offer help, or interact with this idea.":
     "Inicia sessão para te juntares, ofereceres ajuda ou interagires com esta ideia.",
   "You joined this idea": "Juntaste-te a esta ideia",
-  Participation: "Participação",
   "Leave idea": "Sair da ideia",
   "How can you participate?": "Como podes participar?",
   "Optional intro": "Introdução opcional",
@@ -1177,15 +1223,9 @@ const pt = {
   "Delete this idea? This cannot be undone.":
     "Eliminar esta ideia? Esta ação não pode ser desfeita.",
   "You are the organizer": "És a pessoa organizadora",
-  "Updates and interaction": "Atualizações e interação",
-  "No organizer updates yet.": "Ainda não há atualizações de organização.",
-  "Post organizer update": "Publicar atualização de organização",
   "Post update": "Publicar atualização",
-  "Member replies": "Respostas dos membros",
-  "No member replies yet.": "Ainda não há respostas dos membros.",
   Reply: "Responder",
   "Post reply": "Publicar resposta",
-  "Joined members": "Membros inscritos",
   "Other people who joined can see you here.":
     "As outras pessoas que se juntaram podem ver-te aqui.",
   "You are hidden from other people who joined.":
@@ -1194,7 +1234,6 @@ const pt = {
   "Show me to other joiners": "Mostrar-me às outras pessoas",
   "Show my name, photo, and intro to other people who joined, so we can connect. It is never shown publicly.":
     "Mostrar o meu nome, fotografia e introdução às outras pessoas que se juntaram, para nos podermos ligar. Nunca é mostrado publicamente.",
-  "No one has joined yet.": "Ainda ninguém se juntou.",
   "Sign in and join to see who is here.": "Inicia sessão e junta-te para veres quem está aqui.",
   "Join to see who is here.": "Junta-te para veres quem está aqui.",
   "{{count}} person joined privately.": "{{count}} pessoa juntou-se em privado.",
@@ -1327,7 +1366,6 @@ const pt = {
   "Show search": "Mostrar pesquisa",
   "Search communities": "Procurar comunidades",
   "Search by name or interest": "Procurar por nome ou interesse",
-  "Most supporters": "Mais apoiantes",
   "{{count}} idea in {{location}}": "{{count}} ideia em {{location}}",
   "{{count}} ideas in {{location}}": "{{count}} ideias em {{location}}",
   "No ideas in {{location}} yet": "Ainda não há ideias em {{location}}",

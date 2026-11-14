@@ -25,9 +25,12 @@ around participation, location scope, safety, and moderation.
 ## Public Visitor Journey
 
 A public visitor can browse approved community ideas as a card list scoped to a
-place (region, city, or neighbourhood), search by title or place, filter by idea
-type, category, or stage, sort by supporters or recent activity, and open idea
-detail pages. Ideas have no map: they are placed only by city and neighbourhood,
+place (region, city, or neighbourhood), search by title or place, filter first
+by what an idea needs (attend, organize, volunteer, offer space, offer skills)
+and then by idea type, category, or stage, sort by joined count or recent
+activity, and open idea detail pages. Each card shows the idea's top needs and
+how many people joined; it names the organizer only when the organizer chose to
+be public. Ideas have no map: they are placed only by city and neighbourhood,
 so no exact location is shown. The chosen place is shared with Communities
 discovery.
 
@@ -45,7 +48,9 @@ A signed-in member can:
 - Choose whether the idea **has a space** or has **no fixed space**.
 - Join an approved idea.
 - Choose how they can participate: attend, organize, volunteer, offer space, or
-  offer skills.
+  offer skills. The idea detail page presents what the idea needs as the way to
+  join: picking a need starts the join, and the other participation types stay
+  available under "Join another way".
 - Add an optional intro note.
 - Choose whether other people who joined can see them (shown by default).
 - Reply to ideas they joined.
@@ -62,7 +67,9 @@ adds up without revealing who they are.
 
 Idea organizer visibility is not private. An idea can show organizer context to
 joined members only or publicly, but the idea itself must keep a responsible
-owner. Seeded or imported ideas without a human owner are owned by Kintrae.
+owner. On the idea detail page, an organizer who chose joined members only is
+named ("Started by") only to people who joined; other viewers see organizer
+updates attributed to "Organizer". Seeded or imported ideas without a human owner are owned by Kintrae.
 
 ## Organizer Journey
 
@@ -72,6 +79,10 @@ the idea and post organizer updates after it is approved.
 Organizer updates are for practical progress, such as next steps, meeting
 plans, open needs, or a launch decision. They are not intended to become an
 unbounded discussion feed.
+
+Updates and replies share one timeline on the idea detail page. Replies are
+shown under the latest organizer update posted before them, newest update
+first. Organizers post updates and can reply; people who joined can reply.
 
 ## Curator Journey
 

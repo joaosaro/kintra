@@ -1,22 +1,29 @@
 import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/icons";
-import { IconButton } from "~/components/ui/button";
+import { Button, ButtonLink } from "~/components/ui/button";
 import { CategoryFilterChip } from "~/features/discovery/components/category-filter-chip";
-import * as styles from "~/features/discovery/components/discovery-hero.css";
+import * as searchStyles from "~/features/discovery/components/discovery-hero.css";
 import { LocationFilterChip } from "~/features/discovery/components/location-filter-chip";
 import { OrganizationTypeFilterChip } from "~/features/discovery/components/organization-type-filter-chip";
+import { useLocalizedPath } from "~/lib/i18n-react";
 
 import { IdeaStageFilterChip } from "./idea-stage-filter-chip";
+import * as styles from "./ideas-list.css";
+import { IdeasNeedsFilter } from "./ideas-needs-filter";
 
 import type { IdeaStage } from "../idea-stage";
-import type { CommunityIdeaSummary } from "~/lib/community-ideas/types";
+import type {
+  CommunityIdeaParticipationType,
+  CommunityIdeaSummary,
+} from "~/lib/community-ideas/types";
 import type { CategoryKey, LocationFilter, OrganizationType } from "~/lib/organizations/types";
 
 export type IdeasHeroFilters = {
   category: CategoryKey | "all";
   ideaType: OrganizationType | "all";
   locationFilter: LocationFilter;
+  need: CommunityIdeaParticipationType | "all";
   query: string;
   stage: IdeaStage;
 };
@@ -29,39 +36,59 @@ type IdeasHeroProps = {
 };
 
 /**
- * Ideas counterpart of `DiscoveryHero`: same title + single search bar, so both
- * journeys read as one product. Shares the hero styles rather than copying them.
+ * Ideas intro: says what ideas are, makes starting one the main action, and
+ * filters by what an idea needs first. Type, category and stage are secondary.
+ * The search bar itself is shared with Communities so the place carries over.
  */
 export function IdeasHero({ filters, ideas, onChange, onOpenGuide }: IdeasHeroProps) {
   const { t } = useTranslation();
+  const localizedPath = useLocalizedPath();
+  const hasMoreFilters =
+    filters.ideaType !== "all" || filters.category !== "all" || filters.stage !== "all";
 
   return (
     <section className={styles.hero}>
-      <div className={styles.titleRow}>
-        <h1 className={styles.title}>{t("Ideas people are building nearby")}</h1>
-        <IconButton
-          aria-label={t("How it works")}
-          onClick={onOpenGuide}
-          size="sm"
-          title={t("How it works")}
-          variant="quiet"
+      <h1 className={styles.title}>{t("Ideas people are building nearby")}</h1>
+      <p className={styles.intro}>
+        {t(
+          "Practical ideas from neighbours that need people, skills, or a space. Join one that needs you, or start your own.",
+        )}
+      </p>
+      <div className={styles.introActions}>
+        <ButtonLink
+          leadingIcon={<Icon name="spark" />}
+          size="lg"
+          to={localizedPath("/ideas/new")}
+          variant="primary"
         >
-          <Icon name="spark" />
-        </IconButton>
+          {t("Start an idea")}
+        </ButtonLink>
+        <Button onClick={onOpenGuide} size="lg" variant="quiet">
+          {t("How it works")}
+        </Button>
       </div>
 
       <form
-        className={styles.searchBar}
+        className={searchStyles.searchBar}
         role="search"
         aria-label={t("Search community ideas")}
         onSubmit={(event) => event.preventDefault()}
       >
-        <div className={styles.searchField}>
-          <span className={styles.searchIcon} aria-hidden="true">
+        <div className={`${searchStyles.options} ${styles.placeOption}`}>
+          <LocationFilterChip
+            allOrganizations={ideas}
+            inline
+            locationFilter={filters.locationFilter}
+            onLocationChange={(locationFilter) => onChange({ locationFilter })}
+          />
+        </div>
+        <span className={searchStyles.divider} aria-hidden="true" />
+        <div className={searchStyles.searchField}>
+          <span className={searchStyles.searchIcon} aria-hidden="true">
             <Icon name="search" />
           </span>
           <input
-            className={styles.searchInput}
+            className={searchStyles.searchInput}
             type="search"
             aria-label={t("Search community ideas")}
             placeholder={t("Search by name or interest")}
@@ -69,23 +96,19 @@ export function IdeasHero({ filters, ideas, onChange, onOpenGuide }: IdeasHeroPr
             onChange={(event) => onChange({ query: event.target.value })}
           />
         </div>
-        <span className={styles.divider} aria-hidden="true" />
-        <div className={[styles.options, styles.optionsWrapping].join(" ")}>
-          <LocationFilterChip
-            allOrganizations={ideas}
-            inline
-            locationFilter={filters.locationFilter}
-            onLocationChange={(locationFilter) => onChange({ locationFilter })}
-          />
-          <span className={styles.optionsDivider} aria-hidden="true" />
+      </form>
+
+      <IdeasNeedsFilter need={filters.need} onNeedChange={(need) => onChange({ need })} />
+
+      <details className={styles.moreFilters} open={hasMoreFilters || undefined}>
+        <summary>{t("More filters")}</summary>
+        <div className={styles.moreFiltersRow}>
           <OrganizationTypeFilterChip
-            inline
             organizationType={filters.ideaType}
             onOrganizationTypeChange={(ideaType) => onChange({ ideaType })}
           />
           <CategoryFilterChip
             category={filters.category}
-            inline
             onCategoryChange={(category) => onChange({ category })}
           />
           <IdeaStageFilterChip
@@ -93,7 +116,7 @@ export function IdeasHero({ filters, ideas, onChange, onOpenGuide }: IdeasHeroPr
             onStageChange={(stage) => onChange({ stage })}
           />
         </div>
-      </form>
+      </details>
     </section>
   );
 }

@@ -61,6 +61,7 @@ export type CommunityIdeaMember = {
 export type CommunityIdeaUpdate = {
   id: string;
   body: string;
+  /** Empty when the viewer may not see who the organizer is. */
   authorDisplayName: string;
   createdAt: string;
 };
@@ -75,6 +76,7 @@ export type CommunityIdeaReply = {
 export type CommunityIdeaDetail = CommunityIdeaSummary & {
   description: string;
   createdBy: string;
+  /** Empty when the organizer is visible to joined members only and the viewer has not joined. */
   creatorDisplayName: string;
   organizerVisibility: CommunityIdeaOrganizerVisibility;
   viewerMembership: CommunityIdeaMember | null;

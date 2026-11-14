@@ -101,7 +101,12 @@ function mapIdeaSummary(row: DatabaseRow, memberCount: number): CommunityIdeaSum
     category: getCategory(row.category),
     city: String(row.city ?? ""),
     createdAt: String(row.created_at),
-    creatorDisplayName: String(row.creator_display_name ?? "Kintrae Community"),
+    // Organizers who chose "members" are named only to people who joined, which
+    // the idea detail resolves per viewer. Lists never name them.
+    creatorDisplayName:
+      getOrganizerVisibility(row.organizer_visibility) === "public"
+        ? String(row.creator_display_name ?? "Kintrae Community")
+        : "",
     ideaType: getIdeaType(row.idea_type),
     id: String(row.id),
     memberCount,
@@ -436,20 +441,32 @@ export async function getCommunityIdeaDetail(
   const visibleMembers = memberRows.map((row) =>
     mapMember(row, avatarsByUserId.get(String(row.user_id)) ?? null),
   );
+  const createdBy = String(detailBase.created_by ?? "");
+  const organizerVisibility = getOrganizerVisibility(detailBase.organizer_visibility);
+  // "members" organizer visibility keeps the organizer's name to people who
+  // joined; everyone else gets an empty name and the UI shows a neutral label.
+  const canSeeOrganizer =
+    organizerVisibility === "public" ||
+    Boolean(membershipResult.data) ||
+    (Boolean(userId) && createdBy === userId);
 
   return {
     ...idea,
-    createdBy: String(detailBase.created_by ?? ""),
-    creatorDisplayName: String(detailBase.creator_display_name ?? "Organizer"),
+    createdBy,
+    creatorDisplayName: canSeeOrganizer ? String(detailBase.creator_display_name ?? "") : "",
     description: String(detailBase.description ?? ""),
     hiddenMemberCount: Math.max(idea.memberCount - visibleMembers.length, 0),
     members: visibleMembers,
     moderationDecision: moderationDecisionResult.data
       ? mapModerationDecision(moderationDecisionResult.data as DatabaseRow)
       : null,
-    organizerVisibility: getOrganizerVisibility(detailBase.organizer_visibility),
+    organizerVisibility,
     replies: (replies ?? []).map((row) => mapReply(row as DatabaseRow)),
-    updates: (updates ?? []).map((row) => mapUpdate(row as DatabaseRow)),
+    updates: (updates ?? []).map((row) => {
+      const update = mapUpdate(row as DatabaseRow);
+
+      return canSeeOrganizer ? update : { ...update, authorDisplayName: "" };
+    }),
     viewerMembership: membershipResult.data
       ? mapMember(membershipResult.data as DatabaseRow)
       : null,
