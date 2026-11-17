@@ -13,6 +13,7 @@ import { AccountTrigger } from "./account-trigger";
 import { AddMenu } from "./add-menu";
 import { DesktopNavigation } from "./desktop-navigation";
 import { MobileNavigationDrawer } from "./mobile-navigation-drawer";
+import { ProfileNudge } from "./profile-nudge";
 import * as styles from "./site-header.css";
 
 import type { AuthUser } from "~/lib/auth/user";
@@ -167,6 +168,7 @@ export function SiteHeader() {
             </span>
             {t("Menu")}
           </Button>
+          {user ? <ProfileNudge placement="menu" user={user} /> : null}
         </div>
       </header>
       {menuOpen ? (

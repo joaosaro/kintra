@@ -30,6 +30,13 @@ picture or remove it, and later switch back to their sign-in account details.
 This name and picture are what other signed-in people see next to connections
 and in the site header.
 
+Signed-in members see a small tip once per browser, hanging from their picture
+in the header (or from the Menu button on small screens). It shows the name and
+picture they appear with, links to edit them, and says how to find Your profile
+later. Closing the tip, following its link, or opening profile settings hides it
+for good in that browser. Existing members see it too, so they also learn they
+can change these details.
+
 Members can download a machine-readable JSON copy of account-linked records and
 can permanently delete an ordinary member account after explicit confirmation.
 Published directory facts may remain after the account link and submitted media

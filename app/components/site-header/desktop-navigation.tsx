@@ -7,6 +7,7 @@ import { useLocalizedPath } from "~/lib/i18n-react";
 
 import { AddMenu } from "./add-menu";
 import { LanguageSwitcher } from "./language-switcher";
+import { ProfileNudge } from "./profile-nudge";
 import * as styles from "./site-header.css";
 
 import type { HeaderNavState, HeaderPaths, HeaderUser } from "./site-header.types";
@@ -63,7 +64,8 @@ export function DesktopNavigation({
       {user ? (
         <div className={styles.account}>
           {accountTrigger}
-          {accountMenu}
+          {/* The tip steps aside while the account menu it points to is open. */}
+          {accountMenu ?? <ProfileNudge placement="account" user={user} />}
         </div>
       ) : (
         <ButtonLink to={paths.loginPath} rel="nofollow" variant="primary">

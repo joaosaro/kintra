@@ -1,7 +1,7 @@
 # Browser Storage Register
 
 Status: implemented inventory
-Version: 2026-09-23
+Version: 2026-11-17
 Owner: engineering and privacy
 Review: before every production release that changes browser storage or third-party scripts
 
@@ -39,8 +39,9 @@ only. Lawful basis and ePrivacy position are the same as for PostHog.
 | `sb-<project>-auth-token` and numbered chunks | Supabase, cookies         | Maintain and refresh a signed-in session                          | Up to 400 days, refreshed during use; removed on sign-out | Strictly necessary when the visitor requests sign-in     |
 | `kintra.discovery.locationFilter.v2`          | Kintrae, local storage    | Restore the last selected discovery region, city, or neighborhood | Until browser data is cleared or the key changes          | User-requested preference                                |
 | `kintrae:discovery-intro:v1`                  | Kintrae, local storage    | Remember that the discovery introduction was dismissed            | Until browser data is cleared or the key changes          | User-requested preference                                |
+| `kintrae:profile-nudge:v1`                    | Kintrae, local storage    | Remember that the profile name and picture tip was closed         | Until browser data is cleared or the key changes          | User-requested preference                                |
 
-The two local-storage records contain no account identifier and are not sent to
+The three local-storage records contain no account identifier and are not sent to
 Kintrae. The location preference is a named public area, not precise device
 location. Kintrae does not request browser geolocation permission.
 

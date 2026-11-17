@@ -254,6 +254,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
             "sb-<project>-auth-token (sometimes split into numbered cookies) — Supabase; maintains and refreshes a signed-in session for up to 400 days, or until sign-out; strictly necessary when you choose to sign in.",
             "kintra.discovery.locationFilter.v2 — Kintrae local storage; remembers your last discovery area until you clear browser data; a user-requested preference and not used for tracking.",
             "kintrae:discovery-intro:v1 — Kintrae local storage; remembers that you dismissed the discovery introduction until you clear browser data; a user-requested interface preference.",
+            "kintrae:profile-nudge:v1 — Kintrae local storage; remembers that you closed the tip about your name and picture until you clear browser data; a user-requested interface preference.",
           ],
         },
         {
@@ -621,6 +622,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
             "sb-<project>-auth-token (por vezes dividido em cookies numerados) — Supabase; mantém e renova a sessão iniciada por até 400 dias, ou até terminares a sessão; estritamente necessário quando escolhes iniciar sessão.",
             "kintra.discovery.locationFilter.v2 — armazenamento local da Kintrae; recorda a última área de pesquisa até limpares os dados do navegador; preferência pedida por ti, não usada para rastreamento.",
             "kintrae:discovery-intro:v1 — armazenamento local da Kintrae; recorda que fechaste a introdução à pesquisa até limpares os dados do navegador; preferência de interface pedida por ti.",
+            "kintrae:profile-nudge:v1 — armazenamento local da Kintrae; recorda que fechaste a sugestão sobre o teu nome e fotografia até limpares os dados do navegador; preferência de interface pedida por ti.",
           ],
         },
         {

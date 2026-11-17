@@ -1520,6 +1520,13 @@ const pt = {
   "Edit profile - Kintrae": "Editar perfil - Kintrae",
   "Choose how your name and picture appear to other people on Kintrae.":
     "Escolhe como o teu nome e a tua fotografia aparecem a outras pessoas no Kintrae.",
+  "You appear as {{name}}": "Apareces como {{name}}",
+  "This is how your name and picture appear to other people on Kintrae.":
+    "É assim que o teu nome e a tua fotografia aparecem a outras pessoas no Kintrae.",
+  "To change them later, select your picture at the top and choose Your profile.":
+    "Para os alterares mais tarde, seleciona a tua fotografia no topo e escolhe O teu perfil.",
+  "To change them later, open Menu and choose Your profile.":
+    "Para os alterares mais tarde, abre o Menu e escolhe O teu perfil.",
   "Your profile now uses your sign-in account details.":
     "O teu perfil usa agora os dados da tua conta de início de sessão.",
   "Your profile was saved.": "O teu perfil foi guardado.",
