@@ -1495,6 +1495,13 @@ const en = {
   "Edit profile - Kintrae": "Edit profile - Kintrae",
   "Choose how your name and picture appear to other people on Kintrae.":
     "Choose how your name and picture appear to other people on Kintrae.",
+  "You appear as {{name}}": "You appear as {{name}}",
+  "This is how your name and picture appear to other people on Kintrae.":
+    "This is how your name and picture appear to other people on Kintrae.",
+  "To change them later, select your picture at the top and choose Your profile.":
+    "To change them later, select your picture at the top and choose Your profile.",
+  "To change them later, open Menu and choose Your profile.":
+    "To change them later, open Menu and choose Your profile.",
   "Your profile now uses your sign-in account details.":
     "Your profile now uses your sign-in account details.",
   "Your profile was saved.": "Your profile was saved.",

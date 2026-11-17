@@ -15,6 +15,9 @@ export const zIndex = {
   // Idle "Expand list" tab on the hero/list seam. Must stay below popovers and
   // form dropdowns so open menus cover it.
   expandHandle: 650,
+  // One-time tips anchored to a header control. Below popovers so open menus
+  // still cover them.
+  nudge: 660,
 
   // Popups anchored to a control
   popoverBackdrop: 690,

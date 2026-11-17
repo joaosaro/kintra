@@ -241,6 +241,8 @@ export const menuLinkWithPill = style({
 });
 
 export const menuButtonSlot = style({
+  // Anchors the mobile profile tip under the menu button.
+  position: "relative",
   display: "none",
   alignItems: "center",
   gap: 8,
