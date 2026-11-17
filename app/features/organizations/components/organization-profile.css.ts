@@ -570,11 +570,9 @@ globalStyle(`${visibilityChoiceGroup} small`, {
 });
 
 export const affiliationFormActions = style({
-  display: "flex",
-});
-
-export const affiliationRemoveForm = style({
-  marginTop: 0,
+  display: "grid",
+  gap: vars.space.sm,
+  paddingTop: vars.space.xs,
 });
 
 export const connectionComposer = style({
