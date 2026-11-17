@@ -32,10 +32,6 @@ export type PublicMemberAffiliationStats = {
     userId: string;
     visibility: MemberAffiliationVisibility;
   }>;
-  relationships: Array<{
-    count: number;
-    relationship: MemberAffiliationRelationship;
-  }>;
 };
 
 type EntryType = "space" | "initiative";
@@ -373,13 +369,13 @@ export async function getOrganizationConnections(
   } = await supabase.auth.getUser();
 
   if (authError || !user) {
-    return { members: [], relationships: [], total: 0 };
+    return { members: [], total: 0 };
   }
 
   const entryType = await getEntryType(supabase, organizationId);
 
   if (!entryType) {
-    return { members: [], relationships: [], total: 0 };
+    return { members: [], total: 0 };
   }
 
   const rows: Array<{
@@ -484,9 +480,6 @@ export async function getOrganizationConnections(
 
   return {
     members,
-    relationships: [...summary.relationships.entries()]
-      .map(([relationship, count]) => ({ count, relationship }))
-      .sort((first, second) => second.count - first.count),
     total: summary.total,
   };
 }

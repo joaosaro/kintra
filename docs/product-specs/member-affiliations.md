@@ -57,8 +57,15 @@ actual connection count and full list.
 
 All signed-in visitors see the full list of connections for spaces and initiatives,
 including the approved owner. No existing connection, ownership, or curator role
-is required. A person who is both owner and affiliate appears once, with an Owner
-label. Pending and rejected ownership claims are excluded.
+is required. A person who is both owner and affiliate appears once, under
+Verified representative. Pending and rejected ownership claims are excluded.
+
+The list groups people by how they are connected, in the same order as member
+profiles: Verified representative, Members, Supporters, Interested. Each group
+heading shows its count, so the counts add up to the total; empty groups are
+hidden. Interested is the weakest tie, so three or more interested people fold
+behind a short preview (avatars and the first two names) that expands to the
+full list.
 
 ## Display Rules
 

@@ -30,7 +30,7 @@ export function OrganizationProfile({
   isSaved = false,
   memberAffiliation = null,
   organization,
-  publicAffiliationStats = { members: [], relationships: [], total: 0 },
+  publicAffiliationStats = { members: [], total: 0 },
 }: OrganizationProfileProps) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();

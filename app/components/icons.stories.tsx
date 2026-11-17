@@ -6,6 +6,7 @@ const iconNames: IconName[] = [
   "arrow-left",
   "arrow-right",
   "bookmark",
+  "check-circle",
   "chevron-down",
   "clock",
   "collapse",
