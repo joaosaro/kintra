@@ -570,11 +570,9 @@ globalStyle(`${visibilityChoiceGroup} small`, {
 });
 
 export const affiliationFormActions = style({
-  display: "flex",
-});
-
-export const affiliationRemoveForm = style({
-  marginTop: 0,
+  display: "grid",
+  gap: vars.space.sm,
+  paddingTop: vars.space.xs,
 });
 
 export const connectionComposer = style({
@@ -880,25 +878,6 @@ export const connectedOwnershipText = style({
   color: `${vars.color.ink} !important`,
 });
 
-export const connectedChips = style({
-  display: "flex",
-  flexWrap: "wrap",
-  gap: 8,
-});
-
-globalStyle(`${connectedChips} span`, {
-  display: "inline-flex",
-  minHeight: 28,
-  alignItems: "center",
-  padding: "0 10px",
-  border: `1px solid ${vars.color.line}`,
-  borderRadius: vars.radius.round,
-  background: "white",
-  color: vars.color.ink,
-  fontSize: 12,
-  fontWeight: 750,
-});
-
 globalStyle(`${connectedBody} > p`, {
   margin: 0,
   color: vars.color.muted,
@@ -911,14 +890,72 @@ export const connectedStatus = style({
   color: `${vars.color.accent} !important`,
 });
 
+export const connectedGroups = style({
+  display: "grid",
+  gridTemplateColumns: "minmax(0, 1fr)",
+  gap: 12,
+});
+
+export const connectedGroup = style({
+  display: "grid",
+  gridTemplateColumns: "minmax(0, 1fr)",
+  gap: 8,
+  paddingTop: 12,
+  borderTop: `1px solid ${vars.color.line}`,
+});
+
+export const connectedGroupHeading = style({
+  display: "flex",
+  alignItems: "baseline",
+  justifyContent: "space-between",
+  gap: 8,
+  margin: 0,
+  color: vars.color.muted,
+  fontSize: 11,
+  fontWeight: 800,
+  letterSpacing: ".08em",
+  lineHeight: 1.3,
+  textTransform: "uppercase",
+});
+
+export const connectedGroupCount = style({
+  fontVariantNumeric: "tabular-nums",
+  letterSpacing: 0,
+});
+
+export const connectedVerifiedHeading = style({
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 5,
+  color: vars.color.accentStrong,
+});
+
+globalStyle(`${connectedVerifiedHeading} svg`, {
+  flexShrink: 0,
+  width: 15,
+  height: 15,
+});
+
 export const connectedMembers = style({
   display: "flex",
   flexWrap: "wrap",
   gap: 8,
   alignItems: "center",
+  margin: 0,
+  padding: 0,
+  listStyle: "none",
 });
 
-globalStyle(`${connectedMembers} > span, ${connectedMembers} > a`, {
+export const connectedRepresentativeList = style({
+  display: "grid",
+  gridTemplateColumns: "minmax(0, 1fr)",
+  gap: 8,
+  margin: 0,
+  padding: 0,
+  listStyle: "none",
+});
+
+export const connectedPerson = style({
   display: "inline-grid",
   gridTemplateColumns: "24px minmax(0, max-content)",
   maxWidth: 190,
@@ -928,63 +965,136 @@ globalStyle(`${connectedMembers} > span, ${connectedMembers} > a`, {
   padding: "3px 9px 3px 3px",
   border: `1px solid ${vars.color.line}`,
   borderRadius: vars.radius.round,
-  background: "white",
+  background: vars.color.white,
   color: vars.color.ink,
   fontSize: 12,
   fontWeight: 750,
-});
-
-globalStyle(`${connectedMembers} > a`, {
   textDecoration: "none",
   transition: "border-color 160ms ease, box-shadow 160ms ease",
+  selectors: {
+    "&:is(a):hover, &:is(a):focus-visible": {
+      borderColor: vars.color.lineStrong,
+      boxShadow: "0 4px 12px rgba(24, 24, 24, 0.08)",
+    },
+  },
 });
 
-globalStyle(`${connectedMembers} > a:hover, ${connectedMembers} > a:focus-visible`, {
-  borderColor: vars.color.lineStrong,
-  boxShadow: "0 4px 12px rgba(24, 24, 24, 0.08)",
+export const connectedRepresentative = style({
+  display: "grid",
+  gridTemplateColumns: "30px minmax(0, 1fr)",
+  alignItems: "center",
+  gap: 9,
+  minHeight: 40,
+  padding: "4px 12px 4px 4px",
+  border: `1px solid color-mix(in srgb, ${vars.color.accent} 35%, transparent)`,
+  borderRadius: vars.radius.round,
+  background: vars.color.accentSoft,
+  color: vars.color.ink,
+  fontSize: 13,
+  fontWeight: 750,
+  textDecoration: "none",
+  transition: "border-color 160ms ease, box-shadow 160ms ease",
+  selectors: {
+    "&:hover, &:focus-visible": {
+      borderColor: vars.color.accent,
+      boxShadow: "0 4px 12px rgba(24, 24, 24, 0.08)",
+    },
+  },
 });
 
-globalStyle(`${connectedMembers} strong`, {
+export const connectedPersonAvatar = style({
   display: "grid",
   width: 24,
   height: 24,
   placeItems: "center",
   borderRadius: vars.radius.round,
   background: vars.color.ink,
-  color: "white",
+  color: vars.color.white,
   fontSize: 10,
+  fontWeight: 800,
   lineHeight: 1,
   overflow: "hidden",
 });
 
-globalStyle(`${connectedMembers} strong img`, {
-  width: "100%",
-  height: "100%",
-  objectFit: "cover",
+export const connectedRepresentativeAvatar = style([
+  connectedPersonAvatar,
+  {
+    width: 30,
+    height: 30,
+    background: vars.color.accent,
+    fontSize: 11,
+  },
+]);
+
+export const connectedMiniAvatar = style([
+  connectedPersonAvatar,
+  {
+    width: 24,
+    height: 24,
+    marginLeft: -7,
+    border: `2px solid ${vars.color.paper}`,
+    background: vars.color.muted,
+    fontSize: 9,
+  },
+]);
+
+globalStyle(
+  `${connectedPersonAvatar} img, ${connectedRepresentativeAvatar} img, ${connectedMiniAvatar} img`,
+  {
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+  },
+);
+
+export const connectedInterested = style({
+  display: "grid",
+  gridTemplateColumns: "minmax(0, 1fr)",
+  gap: 8,
+});
+
+globalStyle(`${connectedInterested} > summary`, {
+  display: "flex",
+  alignItems: "center",
+  gap: 8,
+  minHeight: 32,
+  borderRadius: vars.radius.control,
+  color: vars.color.muted,
+  cursor: "pointer",
+  fontSize: 12,
+  fontWeight: 650,
+  listStyle: "none",
+});
+
+globalStyle(`${connectedInterested} > summary::-webkit-details-marker`, {
+  display: "none",
+});
+
+globalStyle(`${connectedInterested} > summary:hover`, {
+  color: vars.color.ink,
+});
+
+globalStyle(`${connectedInterested} > summary svg`, {
+  flexShrink: 0,
+  width: 14,
+  height: 14,
+  marginLeft: "auto",
+  transition: "transform 160ms ease",
+});
+
+globalStyle(`${connectedInterested}[open] > summary svg`, {
+  transform: "rotate(180deg)",
+});
+
+export const connectedMiniAvatars = style({
+  display: "flex",
+  flexShrink: 0,
+  paddingLeft: 7,
 });
 
 export const connectedMemberBlurred = style({
   filter: "blur(5px)",
   userSelect: "none",
-});
-
-globalStyle(`${connectedMembers} small`, {
-  display: "inline-block",
-  marginLeft: 5,
-  color: vars.color.muted,
-  fontSize: 11,
-  fontWeight: 650,
-});
-
-export const connectedOwnerLabel = style({
-  color: `${vars.color.accent} !important`,
-});
-
-globalStyle(`${connectedMembers} em`, {
-  color: vars.color.muted,
-  fontSize: 12,
-  fontStyle: "normal",
-  fontWeight: 750,
 });
 
 export const tabs = style({

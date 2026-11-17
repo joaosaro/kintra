@@ -2,6 +2,7 @@ export type IconName =
   | "arrow-left"
   | "arrow-right"
   | "bookmark"
+  | "check-circle"
   | "chevron-down"
   | "clipboard"
   | "clock"
@@ -57,6 +58,12 @@ export function Icon({ name, className }: { name: IconName; className?: string }
       </>
     ),
     bookmark: <path d="M7 4.8A1.8 1.8 0 0 1 8.8 3h6.4A1.8 1.8 0 0 1 17 4.8V21l-5-3-5 3Z" />,
+    "check-circle": (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="m8.5 12.2 2.4 2.4 4.6-4.9" />
+      </>
+    ),
     "chevron-down": <path d="m6 9 6 6 6-6" />,
     clipboard: (
       <>

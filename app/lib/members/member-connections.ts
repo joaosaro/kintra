@@ -1,6 +1,16 @@
-import type { MemberAffiliationRelationship } from "~/lib/member-affiliations/member-affiliations.server";
+import type {
+  MemberAffiliationRelationship,
+  PublicMemberAffiliationStats,
+} from "~/lib/member-affiliations/member-affiliations.server";
 
 export type MemberConnectionRelationship = MemberAffiliationRelationship | "owner";
+
+export type ConnectedPerson = PublicMemberAffiliationStats["members"][number];
+
+export type ConnectedPeopleGroup = {
+  people: ConnectedPerson[];
+  relationship: MemberConnectionRelationship;
+};
 
 export type MemberConnection = {
   id: string;
@@ -65,4 +75,19 @@ export function mergeMemberConnections(
   return [...connectionsById.values()].sort((first, second) =>
     first.name.localeCompare(second.name),
   );
+}
+
+// Groups the people connected to an organization in member-profile order. A
+// representative appears once, under Representative, whatever they declared.
+export function groupConnectedPeople(people: ConnectedPerson[]): ConnectedPeopleGroup[] {
+  return memberConnectionRelationshipOrder
+    .map((relationship) => ({
+      people: people.filter((person) =>
+        person.connectionRole === "owner"
+          ? relationship === "owner"
+          : person.relationship === relationship,
+      ),
+      relationship,
+    }))
+    .filter((group) => group.people.length > 0);
 }

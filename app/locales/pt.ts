@@ -5,8 +5,11 @@ const pt = {
     "O teu nome, fotografia e ligação são visíveis a qualquer pessoa com sessão iniciada no Kintrae.",
   "Sign in to see who is connected here":
     "Inicia sessão para ver quem está ligado a esta organização",
-  "Connection types": "Tipos de ligação",
   "Kintrae member": "Membro da Kintrae",
+  Members: "Membros",
+  Supporters: "Apoiantes",
+  "Interested people": "Interessados",
+  "{{first}}, {{second}} and {{count}} more": "{{first}}, {{second}} e mais {{count}}",
   "Visible to signed-in users": "Visível para pessoas com sessão iniciada",
 
   About: "Sobre",
@@ -444,7 +447,6 @@ const pt = {
   "Photo order updated.": "Ordem das fotos atualizada.",
   "Place and privacy": "Local e privacidade",
   "People connected here": "Pessoas ligadas aqui",
-  "Visible member profiles": "Perfis de membros visíveis",
   "Practical information": "Informação prática",
   "Publication settings": "Definições de publicação",
   "Profile sections": "Secções do perfil",

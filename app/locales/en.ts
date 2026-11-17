@@ -2,8 +2,11 @@ const en = {
   "Your name, photo and connection are visible to anyone signed in to Kintrae.":
     "Your name, photo and connection are visible to anyone signed in to Kintrae.",
   "Sign in to see who is connected here": "Sign in to see who is connected here",
-  "Connection types": "Connection types",
   "Kintrae member": "Kintrae member",
+  Members: "Members",
+  Supporters: "Supporters",
+  "Interested people": "Interested",
+  "{{first}}, {{second}} and {{count}} more": "{{first}}, {{second}} and {{count}} more",
   "Visible to signed-in users": "Visible to signed-in users",
 
   About: "About",
@@ -440,7 +443,6 @@ const en = {
   "Photo order updated.": "Photo order updated.",
   "Place and privacy": "Place and privacy",
   "People connected here": "People connected here",
-  "Visible member profiles": "Visible member profiles",
   "Practical information": "Practical information",
   "Publication settings": "Publication settings",
   "Profile sections": "Profile sections",

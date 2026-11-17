@@ -87,7 +87,6 @@ export function MemberAffiliationControl({ affiliation }: MemberAffiliationContr
           <Icon name="chevron-down" />
         </summary>
         <fetcher.Form method="post" className={styles.affiliationForm}>
-          <input type="hidden" name="intent" value="set-affiliation" />
           <fieldset className={styles.affiliationChoiceGroup}>
             <legend>{t("Relationship")}</legend>
             <div className={styles.affiliationChoiceGrid}>
@@ -106,19 +105,23 @@ export function MemberAffiliationControl({ affiliation }: MemberAffiliationContr
           </fieldset>
           <LegalLinks pages={["privacy", "terms", "data-rights"]} />
           <div className={styles.affiliationFormActions}>
-            <Button type="submit" variant="primary">
+            {/* The first submit button is the form's default, so Enter saves rather than removes. */}
+            <Button fullWidth type="submit" name="intent" value="set-affiliation" variant="primary">
               {optimisticAffiliation ? t("Update my connection") : t("Add me here")}
             </Button>
+            {optimisticAffiliation ? (
+              <Button
+                fullWidth
+                type="submit"
+                name="intent"
+                value="remove-affiliation"
+                variant="danger"
+              >
+                {t("Remove connection")}
+              </Button>
+            ) : null}
           </div>
         </fetcher.Form>
-        {optimisticAffiliation ? (
-          <fetcher.Form method="post" className={styles.affiliationRemoveForm}>
-            <input type="hidden" name="intent" value="remove-affiliation" />
-            <Button type="submit" variant="danger">
-              {t("Remove connection")}
-            </Button>
-          </fetcher.Form>
-        ) : null}
       </details>
     </section>
   );
