@@ -1103,20 +1103,6 @@ export const body = style({
   whiteSpace: "pre-line",
 });
 
-export const tags = style({
-  display: "flex",
-  flexWrap: "wrap",
-  gap: 8,
-  marginTop: 20,
-});
-
-globalStyle(`${tags} span`, {
-  padding: "7px 11px",
-  border: `1px solid color-mix(in srgb, ${vars.color.accent} 22%, transparent)`,
-  borderRadius: 999,
-  color: vars.color.accentStrong,
-});
-
 export const info = style({
   display: "grid",
   gap: 16,

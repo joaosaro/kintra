@@ -2,32 +2,6 @@ import type { CategoryKey } from "~/lib/categories/types";
 
 export type { CategoryKey };
 
-export type TagKey =
-  | "volunteering"
-  | "family-friendly"
-  | "children"
-  | "elderly"
-  | "accessible"
-  | "lgbtqia-plus"
-  | "migrant-friendly"
-  | "english-speaking"
-  | "portuguese-speaking"
-  | "women-led"
-  | "open-to-new-members"
-  | "recurring-events"
-  | "mutual-aid"
-  | "workshops"
-  | "advocacy"
-  | "political"
-  | "faith-based"
-  | "cooperative"
-  | "informal-collective"
-  | "registered-association"
-  | "nature"
-  | "cultural"
-  | "sports"
-  | "mobility";
-
 export const publicPositionStatuses = [
   "neutral",
   "unofficial_tendency",
@@ -131,7 +105,6 @@ export type OrganizationDetail = OrganizationSummary & {
   websiteUrl: string;
   email: string;
   phone: string;
-  tags: string[];
   quote: string;
   publicPositionStatus: PublicPositionStatus | null;
   publicPositionText: string | null;
