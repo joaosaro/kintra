@@ -25,11 +25,6 @@ export function AboutSection({ areaLabel, isInitiative, organization }: AboutSec
       {organization.description && organization.description !== "-" ? (
         <p className={styles.body}>{organization.description}</p>
       ) : null}
-      <div className={styles.tags}>
-        {organization.tags.map((tag) => (
-          <span key={tag}>{tag}</span>
-        ))}
-      </div>
       <div className={styles.infoSection}>
         <div className={styles.sectionHeader}>
           <h3 className={styles.subheading}>{t("Practical information")}</h3>
