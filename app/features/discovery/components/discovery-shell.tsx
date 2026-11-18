@@ -33,6 +33,7 @@ import { useDiscoveryCards } from "../hooks/use-discovery-cards";
 import { useDiscoveryFilters } from "../hooks/use-discovery-filters";
 import { useDiscoveryIndex } from "../hooks/use-discovery-index";
 import { useDiscoveryOnboarding } from "../hooks/use-discovery-onboarding";
+import { useResultsScrollReset } from "../hooks/use-results-scroll-reset";
 
 import type { DiscoveryMapFocus, DiscoveryPayload } from "~/lib/discovery/types";
 import type {
@@ -136,6 +137,7 @@ export function DiscoveryShell({
   const filtersKey = JSON.stringify(filters);
   const [pageState, setPageState] = useState({ filtersKey, pages: discovery.page });
   const visiblePages = pageState.filtersKey === filtersKey ? pageState.pages : 1;
+  useResultsScrollReset(filtersKey, enableLandingHero);
   const resultsPage = useMemo(
     () =>
       discoveryView
