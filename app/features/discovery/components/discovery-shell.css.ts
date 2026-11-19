@@ -5,6 +5,16 @@ import { vars } from "~/styles/theme.css";
 import { zIndex } from "~/styles/z-index";
 
 import * as heroStyles from "./discovery-hero.css";
+import {
+  headerHeight,
+  heroCollapseDistance,
+  heroPaddingBottom,
+  heroTitleHeight,
+  restingChromeHeight,
+  scrollLinkedMediaQuery,
+  scrollLinkedSupportsQuery,
+  stuckChromeHeight,
+} from "./landing-scroll-layout";
 import * as resultsPanelStyles from "./results-panel.css";
 
 import type { CSSProperties } from "@vanilla-extract/css";
@@ -15,41 +25,18 @@ import type { CSSProperties } from "@vanilla-extract/css";
  * hero's title scrolls away while the search bar sticks under the header, and
  * the map sticks beside the list, growing as the title leaves so its bottom
  * edge always sits on the bottom of the window. Other browsers keep the
- * one-viewport layout below with the "Expand list" tab.
- *
- * Sticky offsets need real heights, so the hero's vertical rhythm is pinned
- * here. Keep these in sync with site-header.css.ts and discovery-hero.css.ts.
+ * one-viewport layout below with the "Expand list" tab. Its pinned heights
+ * live in landing-scroll-layout.ts.
  */
-const headerHeight = 82;
-const heroPaddingTop = 40;
-const heroTitleHeight = 50;
-const heroTitleGap = 24;
-const heroSearchBarHeight = 54;
-const heroPaddingBottom = 18;
-const heroBorder = 1;
-// Space left above the search bar once the hero is stuck under the header.
-const heroStuckGap = 14;
-
-const heroHeight =
-  heroPaddingTop +
-  heroTitleHeight +
-  heroTitleGap +
-  heroSearchBarHeight +
-  heroPaddingBottom +
-  heroBorder;
-// How far the page scrolls before the hero sticks; the map grows by as much.
-const heroCollapseDistance = heroPaddingTop + heroTitleHeight + heroTitleGap - heroStuckGap;
-const stuckChromeHeight = headerHeight + heroHeight - heroCollapseDistance;
-
-const mapRestingHeight = `calc(100dvh - ${headerHeight + heroHeight}px)`;
+const mapRestingHeight = `calc(100dvh - ${restingChromeHeight}px)`;
 const mapExpandedHeight = `calc(100dvh - ${stuckChromeHeight}px)`;
 
 function scrollLinked(rules: CSSProperties) {
   return {
     "@supports": {
-      "(animation-timeline: scroll())": {
+      [scrollLinkedSupportsQuery]: {
         "@media": {
-          "screen and (min-width: 901px)": rules,
+          [scrollLinkedMediaQuery]: rules,
         },
       },
     },

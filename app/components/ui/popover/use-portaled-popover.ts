@@ -3,6 +3,7 @@ import { useLayoutEffect, useState, type CSSProperties, type RefObject } from "r
 import { useHydrated } from "~/lib/utils/use-hydrated";
 
 import { useDismissablePopover } from "./use-dismissable-popover";
+import { usePageWheelLock } from "./use-page-wheel-lock";
 
 type PopoverFrame = Pick<
   CSSProperties,
@@ -45,6 +46,9 @@ export function usePortaledPopover({
     open,
     refs: [dialogRef, triggerRef],
   });
+  // The popover is modal: scrolling over it or its backdrop must not scroll the
+  // page, where it would e.g. collapse the landing hero underneath.
+  usePageWheelLock({ containerRef: dialogRef, open });
 
   useLayoutEffect(() => {
     if (!open) {
@@ -118,7 +122,9 @@ export function usePortaledPopover({
     window.addEventListener("resize", updateFrame);
     window.addEventListener("scroll", updateFrame, true);
     window.addEventListener("keydown", handleKeyDown);
-    dialogRef.current?.focus();
+    // The frame above lands on the next render, so the dialog may still sit at
+    // its unpositioned spot below the fold; focusing must not scroll to it.
+    dialogRef.current?.focus({ preventScroll: true });
 
     return () => {
       window.removeEventListener("resize", updateFrame);
