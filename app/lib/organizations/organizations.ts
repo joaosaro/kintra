@@ -649,7 +649,11 @@ export async function listOrganizationSummariesByIds(
   return attachPublicLogoUrls(organizations, logoPaths);
 }
 
-async function getOrganizationHeroImageUrls(supabase: SupabaseClient, organizationId: string) {
+async function getOrganizationHeroImageUrls(
+  supabase: SupabaseClient,
+  organizationId: string,
+  admin?: SupabaseClient,
+) {
   const entryTable = await findEntryTable(supabase, organizationId);
 
   if (!entryTable) {
@@ -659,7 +663,7 @@ async function getOrganizationHeroImageUrls(supabase: SupabaseClient, organizati
   const photoTable = entryTable === "spaces" ? "spaces_photos" : "initiatives_photos";
   const photoColumn = entryTable === "spaces" ? "space_id" : "initiative_id";
 
-  const { data, error } = await supabase
+  const { data, error } = await (admin ?? supabase)
     .from(photoTable)
     .select("object_path")
     .eq(photoColumn, organizationId)
@@ -743,7 +747,7 @@ export async function getOrganizationBySlug(
   const row = data;
   const organizationId = String(row.id);
   const [heroImageUrls, logoPaths] = await Promise.all([
-    getOrganizationHeroImageUrls(supabase, organizationId),
+    getOrganizationHeroImageUrls(supabase, organizationId, admin),
     admin
       ? fetchLogoObjectPaths(admin, [organizationId])
       : Promise.resolve(new Map<string, string>()),
