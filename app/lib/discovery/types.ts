@@ -34,25 +34,20 @@ export type DiscoveryFilters = {
   locationFilter: LocationFilter;
 };
 
-export type DiscoveryResultItem =
-  | {
-      type: "space";
-      organization: OrganizationSummary;
-      umbrellaContext: OrganizationUmbrellaSummary | null;
-      rankReason: "local_match" | "umbrella_match" | "text_match" | "filter_match";
-    }
-  | {
-      type: "umbrella_group";
-      umbrella: OrganizationUmbrellaSummary;
-      organizations: OrganizationSummary[];
-      matchingCount: number;
-      isExplicitUmbrellaMatch: boolean;
-    };
+export type DiscoveryResultItem = {
+  type: "space";
+  organization: OrganizationSummary;
+  umbrellaContext: OrganizationUmbrellaSummary | null;
+  rankReason: "local_match" | "umbrella_match" | "text_match" | "filter_match";
+  /** The query names this umbrella entry, or this member's umbrella. */
+  isExplicitUmbrellaMatch: boolean;
+};
 
 export type DiscoveryMapFocus =
   | { type: "none" }
   | { type: "space"; slug: string }
-  | { type: "umbrella_group"; umbrellaId: string; umbrellaName: string; childSlugs: string[] };
+  /** One umbrella's members. `childSlugs` is filled in from the filtered entries. */
+  | { type: "umbrella"; umbrellaId: string; umbrellaName: string; childSlugs: string[] };
 
 /** Server-rendered first page, shown until the client has loaded the index. */
 export type DiscoveryInitialView = {
@@ -61,7 +56,7 @@ export type DiscoveryInitialView = {
   /** Cards for `results` (see `getResultCardId`). */
   cards: OrganizationSummary[];
   hasMore: boolean;
-  /** Entries matching the filters, before umbrella grouping. */
+  /** Entries matching the filters, across all pages. */
   organizationsCount: number;
   /** All approved entries in the directory. */
   directorySize: number;

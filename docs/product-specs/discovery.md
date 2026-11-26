@@ -107,8 +107,16 @@ up together. Curator-set disclosures (public position, religious affiliation)
 do not count, because owners cannot edit them. Adding or removing photos bumps
 the directory version like other directory changes.
 
-Ties fall back to the number of people connected (uncapped), then the name. An
-umbrella group ranks by its best member.
+Ties fall back to the number of people connected (uncapped), then the name.
+
+Every community is its own result, including each umbrella community; the list
+does not group them. Without a text search (filters included), members of one
+umbrella and its own entry are spaced out: each position takes the best-ranked
+result whose umbrella is not among the previous 3 cards. When every remaining
+umbrella is, the one shown longest ago goes next, so a large umbrella can fill
+the end of the list on its own. Kintrae listings take no part in the spacing.
+Searches keep pure relevance order; an umbrella-name search lists that
+umbrella, then its members, then everything else.
 
 Kintrae's own listings never take one of the first three places: they move
 below the third community result, or after the last one when there are fewer.
@@ -129,8 +137,7 @@ received and spent (`moneyReceived`, `moneySpent`, `moneyUpdatedOn`).
 ### Connection Counts
 
 Each community in the result list shows a people icon with the
-number of people connected to it, for every visitor. An umbrella row shows the
-total of its listed local spaces. Nothing is shown when nobody is connected.
+number of people connected to it, for every visitor. Nothing is shown when nobody is connected.
 The number is the same total as the profile's "People connected here" panel:
 every member affiliation plus the approved owner. Only the aggregate is public;
 who is connected stays behind sign-in (see `member-affiliations.md`).

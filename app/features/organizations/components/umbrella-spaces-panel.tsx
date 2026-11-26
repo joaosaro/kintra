@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
+import { Icon } from "~/components/icons";
+import { ButtonLink } from "~/components/ui/button";
 import { CategoryMark } from "~/components/ui/category-mark";
 import { ConnectionCount } from "~/features/discovery/components/connection-count";
 import { readStoredLocationFilter } from "~/features/discovery/components/discovery-filtering";
@@ -9,6 +11,7 @@ import { LocationFilterChip } from "~/features/discovery/components/location-fil
 import * as cardStyles from "~/features/discovery/components/organization-card.css";
 import { useCategories } from "~/lib/categories/use-categories";
 import { organizationMatchesLocationFilter } from "~/lib/discovery/location-filtering";
+import { getUmbrellaMapSearch } from "~/lib/discovery/map-focus";
 import { useLocalizedPath } from "~/lib/i18n-react";
 import { getPlace, groupByLocation } from "~/lib/organizations/group-by-location";
 import {
@@ -77,6 +80,8 @@ function ChildSpaceList({ spaces }: { spaces: OrganizationSummary[] }) {
 
 export function UmbrellaSpacesPanel({ organization }: UmbrellaSpacesPanelProps) {
   const { t } = useTranslation();
+  const localizedPath = useLocalizedPath();
+  const membersMapSearch = getUmbrellaMapSearch(organization.slug, organization.childSpaces);
   const [locationFilter, setLocationFilter] = useState<LocationFilter | null>(null);
   const places = useMemo(() => organization.childSpaces.map(getPlace), [organization.childSpaces]);
   const cityCount = new Set(places.map((place) => place.city)).size;
@@ -105,6 +110,14 @@ export function UmbrellaSpacesPanel({ organization }: UmbrellaSpacesPanelProps) 
           {t("Open a local profile for address, contact, joining details, and who manages it.")}
         </p>
       </div>
+      {membersMapSearch ? (
+        <div>
+          <ButtonLink size="sm" to={`${localizedPath("/")}${membersMapSearch}`}>
+            <Icon name="map-pin" />
+            {t("Show members on map")}
+          </ButtonLink>
+        </div>
+      ) : null}
       {cityCount > 1 ? (
         <div className={styles.childSpacesFilter}>
           <LocationFilterChip

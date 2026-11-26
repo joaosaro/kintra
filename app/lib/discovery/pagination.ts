@@ -13,14 +13,14 @@ export function parseDiscoveryPage(value: string | null) {
   return Math.min(Math.max(Number(value), 1), maxDiscoveryPage);
 }
 
-/** The id whose card a result row needs: the entry itself, or the group's umbrella. */
+/** The id whose card a result row needs. */
 export function getResultCardId(item: DiscoveryResultItem) {
-  return item.type === "umbrella_group" ? item.umbrella.id : item.organization.id;
+  return item.organization.id;
 }
 
 /**
  * Pages are cumulative ("Show more"): page N shows the first N × pageSize
- * results. An umbrella group counts as one result.
+ * results.
  */
 export function paginateResults(
   results: DiscoveryResultItem[],
@@ -36,14 +36,4 @@ export function paginateResults(
     hasMore: results.length > visibleCount,
     total: results.length,
   };
-}
-
-/**
- * Drops umbrella group member lists from server-rendered rows. A group row
- * only needs its members for map focus, which waits for the client index (it
- * rebuilds full groups); sending them would put every member of a large
- * umbrella (about 1,500 at 10k entries) into the HTML.
- */
-export function withoutGroupMembers(item: DiscoveryResultItem): DiscoveryResultItem {
-  return item.type === "umbrella_group" ? { ...item, organizations: [] } : item;
 }

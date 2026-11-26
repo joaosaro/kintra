@@ -487,6 +487,7 @@ const pt = {
   "Search communities...": "Pesquisar comunidades...",
   "Select {{name}}": "Selecionar {{name}}",
   "Show {{name}} on map": "Mostrar {{name}} no mapa",
+  "Show members on map": "Mostrar membros no mapa",
   "Show on map": "Mostrar no mapa",
   "Show all": "Ver todos",
   "Show on this organization": "Mostrar nesta organização",
@@ -868,7 +869,7 @@ const pt = {
   "Transparency order note: search":
     "Quando pesquisas, a relevância vem primeiro: correspondências no nome, sigla ou local aparecem antes das encontradas apenas na descrição. Os critérios acima ordenam depois os resultados igualmente relevantes.",
   "Transparency order note: networks":
-    "Redes com três ou mais espaços listados aparecem agrupadas num só resultado, que fica na posição do seu espaço mais bem colocado.",
+    "Sem pesquisa, os membros da mesma rede ficam distribuídos: há pelo menos três outros resultados entre eles sempre que existem outros suficientes, por isso alguns aparecem mais abaixo do que os seus pontos indicariam. Quando pesquisas, não há este espaçamento.",
   "Transparency order note: Kintrae listings":
     "As fichas da própria Kintrae aparecem no fim quando não há pesquisa, e depois das três primeiras comunidades numa pesquisa, a não ser que as procures pelo nome.",
   "Transparency order note: ties":
@@ -926,8 +927,6 @@ const pt = {
     "Este manifesto é um rascunho provisório, co-redigido com apoio de IA no âmbito do MVP.",
   "{{count}} result": "{{count}} resultado",
   "{{count}} results": "{{count}} resultados",
-  "{{count}} local space": "{{count}} espaço local",
-  "{{count}} local spaces": "{{count}} espaços locais",
   "{{count}} person connected": "{{count}} pessoa ligada",
   "{{count}} people connected": "{{count}} pessoas ligadas",
   "{{distance}} from the city center": "{{distance}} do centro da cidade",

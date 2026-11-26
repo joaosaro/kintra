@@ -90,23 +90,6 @@ export function mergeResultItemCards(
   item: DiscoveryResultItem,
   cards: ReadonlyMap<string, OrganizationSummary>,
 ): DiscoveryResultItem {
-  if (item.type === "umbrella_group") {
-    const umbrellaCard = cards.get(item.umbrella.id);
-
-    if (!umbrellaCard) {
-      return item;
-    }
-
-    return {
-      ...item,
-      umbrella: {
-        ...item.umbrella,
-        description: umbrellaCard.description,
-        logoUrl: umbrellaCard.logoUrl,
-      },
-    };
-  }
-
   const card = cards.get(item.organization.id);
 
   if (!card) {

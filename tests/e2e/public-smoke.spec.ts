@@ -305,30 +305,32 @@ test.describe("public localized pages", () => {
       await expect(map).toHaveAttribute("data-focus-in-view", "true");
       expect(await pointCount()).toBe(allPoints);
 
-      const umbrellaRow = page
-        .locator("article")
-        .filter({ has: page.getByRole("button", { name: "Show on map", exact: true }) })
-        .first();
-      test.skip((await umbrellaRow.count()) === 0, "No umbrella groups are available.");
+      // Searching for a network puts its own card, with the members button, first.
+      await page.goto("/en?q=CNE");
+      await expect.poll(pointCount).toBeGreaterThan(0);
+      const matchingPoints = await pointCount();
 
-      const showUmbrella = umbrellaRow.getByRole("button", { name: "Show on map", exact: true });
-      const localSpaces = Number(
-        (await umbrellaRow.getByText(/^\d+ local spaces?$/).textContent())?.match(/\d+/)?.[0],
+      const showUmbrella = page.getByRole("button", { name: /^Show on map / }).first();
+      test.skip(
+        !(await showUmbrella.waitFor({ timeout: 10_000 }).then(
+          () => true,
+          () => false,
+        )),
+        "No umbrella with mapped members is available.",
       );
 
       await showUmbrella.click();
 
-      await expect(map).toHaveAttribute("data-focus", "umbrella_group");
+      await expect(map).toHaveAttribute("data-focus", "umbrella");
       await expect(map).toHaveAttribute("data-focus-in-view", "true");
       await expect(showUmbrella).toHaveAttribute("aria-pressed", "true");
-      await expect.poll(pointCount).toBeLessThan(allPoints);
-      expect(await pointCount()).toBeGreaterThan(0);
-      expect(await pointCount()).toBeLessThanOrEqual(localSpaces);
+      await expect.poll(pointCount).toBeGreaterThan(0);
+      expect(await pointCount()).toBeLessThanOrEqual(matchingPoints);
 
       await page.getByRole("button", { name: "Show all" }).click();
 
       await expect(map).toHaveAttribute("data-focus", "none");
-      await expect.poll(pointCount).toBe(allPoints);
+      await expect.poll(pointCount).toBe(matchingPoints);
       await expect(page.getByRole("button", { name: "Show all" })).toBeHidden();
     },
   );

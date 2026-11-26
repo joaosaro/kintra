@@ -47,7 +47,6 @@ export function composeDiscoveryView({
     }),
   );
   const { results } = composeDiscoveryResults({
-    groupAllUmbrellas: filters.umbrellaStructure === "part_of_umbrella",
     locationFilter: filters.locationFilter,
     organizations: matching,
     query: filters.query,

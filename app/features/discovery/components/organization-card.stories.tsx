@@ -12,6 +12,7 @@ import type { OrganizationSummary } from "~/lib/organizations/types";
 const anonViewer: DiscoveryViewer = { isAuthenticated: false, savedSlugs: [] };
 const baseSelection: DiscoverySelection = {
   focus: { type: "none" },
+  mappableUmbrellaIds: new Set<string>(),
   onFocus: () => {},
   onSelect: () => {},
 };
@@ -22,6 +23,7 @@ function toItem(org: OrganizationSummary) {
     organization: org,
     umbrellaContext: null,
     rankReason: "filter_match" as const,
+    isExplicitUmbrellaMatch: false,
   };
 }
 

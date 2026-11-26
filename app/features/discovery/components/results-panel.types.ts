@@ -11,7 +11,7 @@ export type ResultsPanelProps = {
     /** Every directory entry, for filter options; empty until the index loads. */
     allOrganizations: OrganizationSummary[];
     directorySize: number;
-    /** Entries matching the filters, before umbrella grouping. */
+    /** Entries matching the filters, across all pages. */
     organizationsCount: number;
     pagination: DiscoveryPagination;
     /** Visible result rows (the current "Show more" pages). */
@@ -25,6 +25,8 @@ export type ResultsPanelProps = {
   onOpenGuide?: () => void;
   selection: {
     focus: DiscoveryMapFocus;
+    /** Umbrellas whose members can be shown on the map; empty until the index loads. */
+    mappableUmbrellaIds: ReadonlySet<string>;
     onFocus: (focus: DiscoveryMapFocus) => void;
     onSelect: (slug: string) => void;
   };

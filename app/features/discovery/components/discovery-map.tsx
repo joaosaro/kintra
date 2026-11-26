@@ -138,7 +138,7 @@ export function DiscoveryMap({
           </div>
         </div>
       ) : null}
-      {!compact && focus.type === "umbrella_group" ? (
+      {!compact && focus.type === "umbrella" ? (
         <div className={styles.groupFocus}>
           <span className={styles.groupFocusName}>{focus.umbrellaName}</span>
           <button type="button" className={styles.groupFocusClear} onClick={closeSelection}>

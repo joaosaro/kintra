@@ -8,7 +8,7 @@ import {
   mergeDiscoveryCard,
   mergeResultItemCards,
 } from "~/lib/discovery/index-summaries";
-import { resolveMapFocus } from "~/lib/discovery/map-focus";
+import { getMappableUmbrellaIds, resolveMapFocus } from "~/lib/discovery/map-focus";
 import { getResultCardId, paginateResults } from "~/lib/discovery/pagination";
 import { useHydrated, useIsMobileViewport } from "~/lib/utils/use-hydrated";
 
@@ -96,13 +96,18 @@ export function DiscoveryShell({
     () => preloadedOrganizations ?? (indexEntries ? indexEntriesToSummaries(indexEntries) : null),
     [indexEntries, preloadedOrganizations],
   );
-  const [mapSheetOpen, setMapSheetOpen] = useState(false);
+  // A link to an umbrella's members opens the map, which is a sheet on phones.
+  const opensOnMap = discovery.focus.type === "umbrella";
+  const [mapSheetOpen, setMapSheetOpen] = useState(opensOnMap);
   // Once opened, the mobile map stays mounted so reopening the sheet is instant.
-  const [mapSheetRequested, setMapSheetRequested] = useState(false);
+  const [mapSheetRequested, setMapSheetRequested] = useState(opensOnMap);
   const closeMapSheet = useCallback(() => setMapSheetOpen(false), []);
   const [listExpanded, setListExpanded] = useState(false);
   const onboarding = useDiscoveryOnboarding(enableFirstRunGuide);
-  const { actions: filterActions, filters } = useDiscoveryFilters(discovery.filters);
+  const { actions: filterActions, filters } = useDiscoveryFilters(discovery.filters, {
+    // The linked members are in the URL's region, not necessarily the saved one.
+    restoreStoredLocation: !opensOnMap,
+  });
   const [focus, setFocus] = useState<DiscoveryMapFocus>(discovery.focus);
   const {
     category,
@@ -150,7 +155,8 @@ export function DiscoveryShell({
     [discoveryView, initialView, visiblePages],
   );
   const normalizedQuery = query.trim().toLowerCase();
-  const visibleFocus = resolveMapFocus(focus, discoveryView?.results ?? [], sorted);
+  const visibleFocus = resolveMapFocus(focus, sorted);
+  const mappableUmbrellaIds = useMemo(() => getMappableUmbrellaIds(sorted), [sorted]);
   const focusedSlug = visibleFocus.type === "space" ? visibleFocus.slug : null;
   const selectedSummary = organizations
     ? getSelectedOrganization(organizations, focusedSlug)
@@ -306,6 +312,7 @@ export function DiscoveryShell({
             }}
             selection={{
               focus: visibleFocus,
+              mappableUmbrellaIds,
               onFocus: handleFocus,
               onSelect: handleSelect,
             }}

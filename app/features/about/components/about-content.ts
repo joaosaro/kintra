@@ -89,7 +89,7 @@ export const slackChannels = {
 // Plain-language summary of `composeDiscoveryResults` and the
 // `directory_listing_score` SQL function. Update `listOrderReviewedOn` whenever
 // either changes.
-export const listOrderReviewedOn = "2026-10-20";
+export const listOrderReviewedOn = "2026-11-26";
 
 // `points` mirrors the tier weights in `directory_listing_score`; `upTo` marks
 // criteria that award part of their points.

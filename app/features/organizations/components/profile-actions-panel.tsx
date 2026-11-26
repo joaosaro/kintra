@@ -67,6 +67,12 @@ export function ProfileActionsPanel({
             ? t("Could not copy link")
             : ""}
       </span>
+      {organization.umbrella ? (
+        <ButtonLink fullWidth to={localizedPath(`/organizations/${organization.umbrella.slug}`)}>
+          <Icon name="users" />
+          {t("Part of {{name}}", { name: organization.umbrella.name })}
+        </ButtonLink>
+      ) : null}
       <OrganizationActionsMenu
         isAuthenticated={isAuthenticated}
         isCurator={isCurator}
