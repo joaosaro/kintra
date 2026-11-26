@@ -276,6 +276,12 @@ globalStyle(`${profileActionGroup} svg`, {
   height: 18,
 });
 
+// The umbrella link carries a full organization name, which wraps in the rail.
+globalStyle(`${profileActionsPanel} > a`, {
+  paddingBlock: 12,
+  lineHeight: 1.35,
+});
+
 globalStyle(`${profileActionsPanel} ${actionsMenu}`, {
   width: "100%",
 });
