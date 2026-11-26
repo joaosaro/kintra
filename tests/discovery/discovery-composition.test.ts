@@ -8,12 +8,7 @@ import {
   mergeDiscoveryCard,
   mergeResultItemCards,
 } from "../../app/lib/discovery/index-summaries";
-import {
-  getLinkedUmbrellaFocus,
-  getMappableUmbrellaIds,
-  getUmbrellaMapSearch,
-  resolveMapFocus,
-} from "../../app/lib/discovery/map-focus";
+import { getMappableUmbrellaIds, resolveMapFocus } from "../../app/lib/discovery/map-focus";
 import { paginateResults, parseDiscoveryPage } from "../../app/lib/discovery/pagination";
 import { composeDiscoveryResults } from "../../app/lib/discovery/result-composition";
 import {
@@ -21,6 +16,7 @@ import {
   normalizeSearchRequestQuery,
 } from "../../app/lib/discovery/search-query";
 
+import type { DiscoveryMapFocus } from "../../app/lib/discovery/types";
 import type { DiscoveryIndexEntry, DiscoveryResultItem } from "../../app/lib/discovery/types";
 import type { OrganizationSummary } from "../../app/lib/organizations/types";
 
@@ -365,18 +361,16 @@ test("sends only searchable queries to the server, normalized", () => {
   assert.equal(normalizeSearchRequestQuery("  Associação   CULTURAL "), "associacao cultural");
 });
 
+const cneFocus: DiscoveryMapFocus = {
+  type: "umbrella",
+  umbrellaId: "cne",
+  umbrellaName: "CNE",
+  childSlugs: [],
+};
+
 test("umbrella map focus takes its members from the filtered entries", () => {
-  const focus = getLinkedUmbrellaFocus("cne", summaries);
-
-  assert.deepEqual(focus, {
-    type: "umbrella",
-    umbrellaId: "cne",
-    umbrellaName: "CNE — Corpo Nacional de Escuta",
-    childSlugs: [],
-  });
-
   const visible = summaries.filter((summary) => summary.slug !== "cne-12");
-  const resolved = resolveMapFocus(focus, visible);
+  const resolved = resolveMapFocus(cneFocus, visible);
 
   assert.deepEqual(resolved.type === "umbrella" && [...resolved.childSlugs].sort(), [
     "cne-263",
@@ -384,16 +378,10 @@ test("umbrella map focus takes its members from the filtered entries", () => {
   ]);
 });
 
-test("a map link that names no umbrella focuses nothing", () => {
-  for (const slug of [null, "horta", "unknown"]) {
-    assert.deepEqual(getLinkedUmbrellaFocus(slug, summaries), { type: "none" });
-  }
-});
-
 test("map focus clears when its umbrella or space is filtered out", () => {
   const visible = summaries.filter((summary) => !summary.slug.startsWith("cne-"));
 
-  assert.deepEqual(resolveMapFocus(getLinkedUmbrellaFocus("cne", summaries), visible), {
+  assert.deepEqual(resolveMapFocus(cneFocus, visible), {
     type: "none",
   });
   assert.deepEqual(resolveMapFocus({ type: "space", slug: "cne-12" }, visible), { type: "none" });
@@ -409,19 +397,6 @@ test("only umbrellas with a mapped member can show members on the map", () => {
     getMappableUmbrellaIds(summaries.map((summary) => ({ ...summary, location: null }))).size,
     0,
   );
-});
-
-test("the members map link picks the region with the most mapped members", () => {
-  const children = indexEntriesToSummaries([
-    entry({ id: "a", name: "A", city: "Coimbra" }),
-    entry({ id: "b", name: "B", city: "Coimbra" }),
-    entry({ id: "c", name: "C", city: "Lisbon" }),
-    entry({ id: "d", name: "D", city: "Lisbon", location: null }),
-    entry({ id: "e", name: "E", city: "Lisbon", location: null }),
-  ]);
-
-  assert.equal(getUmbrellaMapSearch("rede", children), "?region=coimbra-region&mapUmbrella=rede");
-  assert.equal(getUmbrellaMapSearch("rede", children.slice(3)), null);
 });
 
 test("browse order puts owners first, then how to join, then recency and completeness", () => {

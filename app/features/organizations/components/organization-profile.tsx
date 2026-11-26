@@ -20,6 +20,7 @@ import { ProfileManageBar } from "./profile-manage-bar";
 import { ProfileMapSection } from "./profile-map-section";
 import { ProfileTabs } from "./profile-tabs";
 import { SupportSection } from "./support-section";
+import { UmbrellaProfile } from "./umbrella-profile";
 
 import type { OrganizationProfileProps } from "./organization-profile.types";
 
@@ -48,6 +49,18 @@ export function OrganizationProfile({
       : t("{{city}}-wide", { city: cityLabel })
     : [organization.neighborhood, organization.city].filter(Boolean).join(", ");
 
+  if (isUmbrella) {
+    return (
+      <UmbrellaProfile
+        areaLabel={areaLabel}
+        isAuthenticated={isAuthenticated}
+        isCurator={isCurator}
+        isOwner={isOwner}
+        organization={organization}
+      />
+    );
+  }
+
   return (
     <main className={styles.page}>
       <SiteHeader />
@@ -59,56 +72,52 @@ export function OrganizationProfile({
           </Link>
           <ProfileManageBar isCurator={isCurator} isOwner={isOwner} organization={organization} />
         </div>
-        <ProfileHero areaLabel={areaLabel} isUmbrella={isUmbrella} organization={organization} />
-        {!isUmbrella ? (
-          <div className={styles.profileBody}>
-            <ProfileTabs
-              activeSection={activeSection}
-              isInitiative={isInitiative}
-              isUmbrella={isUmbrella}
-              onSectionClick={handleSectionClick}
-            />
-            <div className={styles.profileContent}>
-              <div className={styles.sections}>
-                <AboutSection
-                  areaLabel={areaLabel}
-                  isInitiative={isInitiative}
-                  organization={organization}
-                />
-                <SupportSection text={helpText} />
-                <ActivitiesSection text={activitiesText} />
-                <ProfileMapSection
-                  areaLabel={areaLabel}
-                  isInitiative={isInitiative}
-                  isUmbrella={isUmbrella}
-                  organization={organization}
-                />
-              </div>
-              <aside className={styles.profileRail} aria-label={t("Profile sidebar")}>
-                <ProfileActionsPanel
-                  handleShare={handleShare}
-                  isAuthenticated={isAuthenticated}
-                  isCurator={isCurator}
-                  isOwner={isOwner}
-                  isSaved={isSaved}
-                  organization={organization}
-                  shareStatus={shareStatus}
-                />
-                <PeopleConnectedPanel
-                  isAuthenticated={isAuthenticated}
-                  memberAffiliation={memberAffiliation}
-                  organization={organization}
-                  stats={publicAffiliationStats}
-                />
-                {isAuthenticated ? (
-                  <>
-                    <MemberAffiliationControl affiliation={memberAffiliation} />
-                  </>
-                ) : null}
-              </aside>
+        <ProfileHero areaLabel={areaLabel} organization={organization} />
+        <div className={styles.profileBody}>
+          <ProfileTabs
+            activeSection={activeSection}
+            isInitiative={isInitiative}
+            onSectionClick={handleSectionClick}
+          />
+          <div className={styles.profileContent}>
+            <div className={styles.sections}>
+              <AboutSection
+                areaLabel={areaLabel}
+                isInitiative={isInitiative}
+                organization={organization}
+              />
+              <SupportSection text={helpText} />
+              <ActivitiesSection text={activitiesText} />
+              <ProfileMapSection
+                areaLabel={areaLabel}
+                isInitiative={isInitiative}
+                organization={organization}
+              />
             </div>
+            <aside className={styles.profileRail} aria-label={t("Profile sidebar")}>
+              <ProfileActionsPanel
+                handleShare={handleShare}
+                isAuthenticated={isAuthenticated}
+                isCurator={isCurator}
+                isOwner={isOwner}
+                isSaved={isSaved}
+                organization={organization}
+                shareStatus={shareStatus}
+              />
+              <PeopleConnectedPanel
+                isAuthenticated={isAuthenticated}
+                memberAffiliation={memberAffiliation}
+                organization={organization}
+                stats={publicAffiliationStats}
+              />
+              {isAuthenticated ? (
+                <>
+                  <MemberAffiliationControl affiliation={memberAffiliation} />
+                </>
+              ) : null}
+            </aside>
           </div>
-        ) : null}
+        </div>
         {closingImage ? (
           <img className={styles.closingImage} src={closingImage} alt={organization.name} />
         ) : null}

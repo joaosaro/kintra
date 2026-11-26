@@ -79,19 +79,11 @@ function discoveryFiltersReducer(
   }
 }
 
-export function useDiscoveryFilters(
-  initialFilters: DiscoveryFilters,
-  { restoreStoredLocation = true }: { restoreStoredLocation?: boolean } = {},
-) {
+export function useDiscoveryFilters(initialFilters: DiscoveryFilters) {
   const [filters, dispatch] = useReducer(discoveryFiltersReducer, initialFilters);
   const [locationFilterRestored, setLocationFilterRestored] = useState(false);
 
   useEffect(() => {
-    // A linked place is shown without replacing the saved one.
-    if (!restoreStoredLocation) {
-      return;
-    }
-
     const restoreTimer = window.setTimeout(() => {
       const storedLocationFilter = readStoredLocationFilter(window.localStorage);
 
@@ -103,7 +95,7 @@ export function useDiscoveryFilters(
     }, 0);
 
     return () => window.clearTimeout(restoreTimer);
-  }, [restoreStoredLocation]);
+  }, []);
 
   useEffect(() => {
     if (!locationFilterRestored) {
@@ -116,11 +108,7 @@ export function useDiscoveryFilters(
   const actions = useMemo(
     () => ({
       setCategory: (value: CategoryKey | "all") => dispatch({ type: "setCategory", value }),
-      setLocationFilter: (value: LocationFilter) => {
-        // A place the visitor picks is saved, even after arriving by a link.
-        setLocationFilterRestored(true);
-        dispatch({ type: "setLocationFilter", value });
-      },
+      setLocationFilter: (value: LocationFilter) => dispatch({ type: "setLocationFilter", value }),
       setOrganizationLegalForm: (value: DiscoveryOrganizationLegalFormFilter) =>
         dispatch({ type: "setOrganizationLegalForm", value }),
       setOrganizationType: (value: OrganizationType | "all") =>

@@ -8,7 +8,6 @@ import type { OrganizationDetail } from "~/lib/organizations/types";
 export type ProfileTabsProps = {
   activeSection: string;
   isInitiative: boolean;
-  isUmbrella: boolean;
   onSectionClick: ReturnType<typeof useProfileSectionNav>["handleSectionClick"];
 };
 
@@ -18,7 +17,6 @@ export type EditableProfileSectionProps = {
 
 export type ProfileHeroProps = {
   areaLabel: string;
-  isUmbrella: boolean;
   organization: OrganizationDetail;
 };
 
@@ -41,11 +39,6 @@ export type AboutSectionProps = {
 export type ProfileMapSectionProps = {
   areaLabel: string;
   isInitiative: boolean;
-  isUmbrella: boolean;
-  organization: OrganizationDetail;
-};
-
-export type UmbrellaSpacesPanelProps = {
   organization: OrganizationDetail;
 };
 

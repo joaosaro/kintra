@@ -11,7 +11,6 @@ import {
 } from "~/lib/discovery/discovery-http";
 import { loadDiscovery } from "~/lib/discovery/discovery.server";
 import { defaultLocationFilter } from "~/lib/discovery/location-filtering";
-import { mapUmbrellaParam } from "~/lib/discovery/map-focus";
 import { parseDiscoveryPage } from "~/lib/discovery/pagination";
 import { normalizeLocale, translate } from "~/lib/i18n";
 import {
@@ -187,11 +186,8 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const locale = normalizeLocale(params.language) ?? "pt";
   const categoryKeys = categoryKeySet(await loadPublicCategories().catch(() => []));
   const filters = parseDiscoveryFilters(request, categoryKeys);
-  const { searchParams } = new URL(request.url);
-  const page = parseDiscoveryPage(searchParams.get("page"));
-  const discovery = await loadDiscovery(request, filters, page, {
-    mapUmbrellaSlug: searchParams.get(mapUmbrellaParam),
-  });
+  const page = parseDiscoveryPage(new URL(request.url).searchParams.get("page"));
+  const discovery = await loadDiscovery(request, filters, page);
 
   return data({ locale, discovery }, { headers: getDiscoveryLoaderHeaders(request) });
 }

@@ -14,9 +14,11 @@ export function OrganizationPreview({
   organization,
   onClose,
   variant = "overlay",
+  hideSave = false,
 }: {
   organization: OrganizationSummary;
   onClose: () => void;
+  hideSave?: boolean;
   /** "popup" is the compact card anchored to the map dot. */
   variant?: "overlay" | "popup";
 }) {
@@ -69,9 +71,11 @@ export function OrganizationPreview({
           >
             {t("View profile")}
           </ButtonLink>
-          <Button size="sm" type="button">
-            <Icon name="bookmark" /> {t("Save")}
-          </Button>
+          {hideSave ? null : (
+            <Button size="sm" type="button">
+              <Icon name="bookmark" /> {t("Save")}
+            </Button>
+          )}
         </div>
       </div>
     </article>

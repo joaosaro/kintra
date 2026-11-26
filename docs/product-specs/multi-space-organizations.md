@@ -92,8 +92,8 @@ group them. The relationship is shown through links:
 - an umbrella card has "Show on map" when at least one matching space has a map
   pin
 - a space profile links to its umbrella under the title and in the sidebar
-- an umbrella profile lists its spaces, and that list links to discovery with
-  those spaces focused on the map
+- an umbrella profile shows its spaces as a list beside a map (see "Umbrella
+  Profile")
 
 While browsing, spaces of one umbrella are spaced apart (see "Listing Order" in
 `discovery.md`).
@@ -197,14 +197,9 @@ without leaking coordinates. A "Show all" control on the map, or pressing the
 card's map action again, clears the focus. Selecting a child switches focus to
 that child.
 
-The umbrella profile's "Show members on map" link opens discovery in the same
-focus state (`?region=…&mapUmbrella={slug}`). Discovery shows one region at a
-time, so the link picks the region with the most mapped spaces.
-
 ### Mobile Behavior
 
 - an umbrella card's map action opens the map sheet with its spaces focused
-- the profile's members map link opens discovery with the map sheet open
 - switching between map and list keeps the active query and filters
 - location-privacy wording remains available when a child has neighborhood or
   city visibility
@@ -232,7 +227,6 @@ English:
 
 - "Part of {umbrella}"
 - "Show on map"
-- "Show members on map"
 - "Exact address not shared"
 - "No public map pin for this organization"
 
@@ -240,7 +234,6 @@ Portuguese:
 
 - "Parte de {umbrella}"
 - "Mostrar no mapa"
-- "Mostrar membros no mapa"
 - "Localização aproximada"
 - "Apenas bairro/freguesia"
 - "Sem pin público no mapa para esta organização"
@@ -271,6 +264,19 @@ Portuguese:
 ## Profile Behavior
 
 ### Umbrella Profile
+
+The page is a short introduction (name, categories, description, website,
+email, share, and the rest under "More about this community") over a list and
+map of the umbrella's spaces:
+
+- the list uses discovery cards, including save, grouped by region, city, and
+  neighborhood
+- a search by name or place and a place filter narrow both list and map; it
+  starts on the visitor's saved place when the umbrella has spaces there, and
+  otherwise shows all places
+- the map covers every region at once; selecting a card or a pin selects the
+  other
+- on phones the map is a bottom sheet opened by a "Map" button or a card
 
 An umbrella profile explains the larger organization and lists public spaces
 known to Kintrae.

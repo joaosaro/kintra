@@ -8,11 +8,10 @@ import { useCategories } from "~/lib/categories/use-categories";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
 import * as styles from "./organization-profile.css";
-import { UmbrellaSpacesPanel } from "./umbrella-spaces-panel";
 
 import type { ProfileHeroProps } from "./organization-profile.types";
 
-export function ProfileHero({ areaLabel, isUmbrella, organization }: ProfileHeroProps) {
+export function ProfileHero({ areaLabel, organization }: ProfileHeroProps) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   const categories = useCategories();
@@ -69,7 +68,6 @@ export function ProfileHero({ areaLabel, isUmbrella, organization }: ProfileHero
           <span key={item}>{categories.label(item)}</span>
         ))}
       </div>
-      {isUmbrella ? <UmbrellaSpacesPanel organization={organization} /> : null}
       {heroImage ? (
         <img className={styles.heroImage} src={heroImage} alt={organization.name} />
       ) : (

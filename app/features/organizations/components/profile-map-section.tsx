@@ -18,16 +18,10 @@ import type { ProfileMapSectionProps } from "./organization-profile.types";
 export function ProfileMapSection({
   areaLabel,
   isInitiative,
-  isUmbrella,
   organization,
 }: ProfileMapSectionProps) {
   const { t } = useTranslation();
-  const mapOrganizations = useMemo(
-    () =>
-      isUmbrella && organization.childSpaces.length > 0 ? organization.childSpaces : [organization],
-    [isUmbrella, organization],
-  );
-  const firstMappableOrganization = mapOrganizations.find((item) => item.location) ?? null;
+  const mapOrganizations = useMemo(() => [organization], [organization]);
   const initiativeBoundaryRequest = isInitiative
     ? getInitiativeBoundaryRequest(organization)
     : null;
@@ -64,44 +58,9 @@ export function ProfileMapSection({
   return (
     <section className={styles.section} id="map">
       <div className={styles.sectionHeader}>
-        <h2 className={styles.heading}>
-          {isUmbrella ? t("Local spaces") : isInitiative ? t("Area") : t("Map")}
-        </h2>
+        <h2 className={styles.heading}>{isInitiative ? t("Area") : t("Map")}</h2>
       </div>
-      {isUmbrella ? (
-        organization.childSpaces.length > 0 ? (
-          <>
-            <div className={styles.mapAddress}>
-              <Icon name="map-pin" />
-              <p>{t("Known local spaces under this umbrella.")}</p>
-            </div>
-            <div className={styles.mapSection}>
-              <DiscoveryMap
-                compact
-                organizations={mapOrganizations}
-                selectedOrganization={firstMappableOrganization}
-                focus={
-                  firstMappableOrganization
-                    ? { type: "space", slug: firstMappableOrganization.slug }
-                    : { type: "none" }
-                }
-                onSelect={() => undefined}
-                mapCenter={
-                  firstMappableOrganization?.location
-                    ? [
-                        firstMappableOrganization.location.longitude,
-                        firstMappableOrganization.location.latitude,
-                      ]
-                    : undefined
-                }
-                mapZoom={12}
-              />
-            </div>
-          </>
-        ) : (
-          <p className={styles.body}>{t("No local spaces linked yet.")}</p>
-        )
-      ) : isInitiative ? (
+      {isInitiative ? (
         <div className={styles.areaPanel}>
           <div>
             <span className={styles.areaIcon}>

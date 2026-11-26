@@ -411,7 +411,6 @@ const en = {
   "No organizations found here yet.": "No organizations found here yet.",
   "No local spaces linked yet.": "No local spaces linked yet.",
   "All places": "All places",
-  "No local spaces in this place.": "No local spaces in this place.",
   "Show all places": "Show all places",
   "Other places": "Other places",
   "No stated public position": "No stated public position",
@@ -482,7 +481,12 @@ const en = {
   "Search communities...": "Search communities...",
   "Select {{name}}": "Select {{name}}",
   "Show {{name}} on map": "Show {{name}} on map",
-  "Show members on map": "Show members on map",
+  "{{count}} local space": "{{count}} local space",
+  "{{count}} local spaces": "{{count}} local spaces",
+  "Search by name or place": "Search by name or place",
+  "No local spaces match.": "No local spaces match.",
+  "Map of {{name}} spaces": "Map of {{name}} spaces",
+  "More about this community": "More about this community",
   "Show on map": "Show on map",
   "Show all": "Show all",
   "Show on this organization": "Show on this organization",
@@ -876,8 +880,6 @@ const en = {
   "Open FAQ": "Open FAQ",
   "Official alignment": "Official alignment",
   "Official religious affiliation": "Official religious affiliation",
-  "Open a local profile for address, contact, joining details, and who manages it.":
-    "Open a local profile for address, contact, joining details, and who manages it.",
   "Questions and criteria": "Questions and criteria",
   "Read the FAQ for how Kintrae distinguishes communities with and without a fixed space and what kinds of communities fit the platform.":
     "Read the FAQ for how Kintrae distinguishes communities with and without a fixed space and what kinds of communities fit the platform.",
@@ -1001,7 +1003,6 @@ const en = {
   "Verified representative": "Verified representative",
   "Verify that claimants represent an organization before granting management access.":
     "Verify that claimants represent an organization before granting management access.",
-  "Known local spaces under this umbrella.": "Known local spaces under this umbrella.",
   "You do not manage an organization yet.": "You do not manage an organization yet.",
   "You have not submitted any profile claims.": "You have not submitted any profile claims.",
   "Your relationship to the organization": "Your relationship to the organization",

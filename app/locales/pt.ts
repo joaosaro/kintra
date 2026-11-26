@@ -416,7 +416,6 @@ const pt = {
   "No organizations found here yet.": "Ainda não há comunidades nesta zona.",
   "No local spaces linked yet.": "Ainda não há espaços locais associados.",
   "All places": "Todos os locais",
-  "No local spaces in this place.": "Nenhum espaço local neste local.",
   "Show all places": "Ver todos os locais",
   "Other places": "Outros locais",
   "No stated public position": "Sem posição pública declarada",
@@ -487,7 +486,12 @@ const pt = {
   "Search communities...": "Pesquisar comunidades...",
   "Select {{name}}": "Selecionar {{name}}",
   "Show {{name}} on map": "Mostrar {{name}} no mapa",
-  "Show members on map": "Mostrar membros no mapa",
+  "{{count}} local space": "{{count}} espaço local",
+  "{{count}} local spaces": "{{count}} espaços locais",
+  "Search by name or place": "Pesquisar por nome ou local",
+  "No local spaces match.": "Nenhum espaço local corresponde.",
+  "Map of {{name}} spaces": "Mapa dos espaços de {{name}}",
+  "More about this community": "Mais sobre esta comunidade",
   "Show on map": "Mostrar no mapa",
   "Show all": "Ver todos",
   "Show on this organization": "Mostrar nesta organização",
@@ -889,8 +893,6 @@ const pt = {
   "Open FAQ": "Abrir FAQ",
   "Official alignment": "Alinhamento oficial",
   "Official religious affiliation": "Afiliação religiosa oficial",
-  "Open a local profile for address, contact, joining details, and who manages it.":
-    "Abre um perfil local para morada, contacto, detalhes de participação e gestão.",
   "Questions and criteria": "Perguntas e critérios",
   "Read the FAQ for how Kintrae distinguishes communities with and without a fixed space and what kinds of communities fit the platform.":
     "Lê a FAQ para perceber como a Kintrae distingue comunidades com e sem espaço fixo e que tipos de comunidades cabem na plataforma.",
@@ -1016,7 +1018,6 @@ const pt = {
   "Verified representative": "Representante verificado",
   "Verify that claimants represent an organization before granting management access.":
     "Confirma que os requerentes representam a organização antes de conceder acesso.",
-  "Known local spaces under this umbrella.": "Espaços locais conhecidos sob esta organização-mãe.",
   "You do not manage an organization yet.": "Ainda não geres nenhuma organização.",
   "You have not submitted any profile claims.": "Ainda não submeteste pedidos de gestão.",
   "Your relationship to the organization": "A tua relação com a organização",

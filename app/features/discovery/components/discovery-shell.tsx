@@ -96,18 +96,13 @@ export function DiscoveryShell({
     () => preloadedOrganizations ?? (indexEntries ? indexEntriesToSummaries(indexEntries) : null),
     [indexEntries, preloadedOrganizations],
   );
-  // A link to an umbrella's members opens the map, which is a sheet on phones.
-  const opensOnMap = discovery.focus.type === "umbrella";
-  const [mapSheetOpen, setMapSheetOpen] = useState(opensOnMap);
+  const [mapSheetOpen, setMapSheetOpen] = useState(false);
   // Once opened, the mobile map stays mounted so reopening the sheet is instant.
-  const [mapSheetRequested, setMapSheetRequested] = useState(opensOnMap);
+  const [mapSheetRequested, setMapSheetRequested] = useState(false);
   const closeMapSheet = useCallback(() => setMapSheetOpen(false), []);
   const [listExpanded, setListExpanded] = useState(false);
   const onboarding = useDiscoveryOnboarding(enableFirstRunGuide);
-  const { actions: filterActions, filters } = useDiscoveryFilters(discovery.filters, {
-    // The linked members are in the URL's region, not necessarily the saved one.
-    restoreStoredLocation: !opensOnMap,
-  });
+  const { actions: filterActions, filters } = useDiscoveryFilters(discovery.filters);
   const [focus, setFocus] = useState<DiscoveryMapFocus>(discovery.focus);
   const {
     category,

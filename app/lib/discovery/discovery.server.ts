@@ -5,7 +5,6 @@ import { getDirectoryVersion, loadDiscoveryIndexEntries } from "./discovery-inde
 import { searchDirectory } from "./discovery-search.server";
 import { composeDiscoveryView, toSearchMatches } from "./discovery-view";
 import { indexEntriesToSummaries } from "./index-summaries";
-import { getLinkedUmbrellaFocus } from "./map-focus";
 import { paginateResults } from "./pagination";
 import { isServerSearchable } from "./search-query";
 
@@ -62,7 +61,6 @@ export async function loadDiscovery(
   request: Request,
   filters: DiscoveryFilters,
   page: number,
-  { mapUmbrellaSlug = null }: { mapUmbrellaSlug?: string | null } = {},
 ): Promise<DiscoveryPayload> {
   const supabase = createSupabasePublicClient();
   const admin = createSupabaseAdminClient();
@@ -84,7 +82,7 @@ export async function loadDiscovery(
     version,
     filters,
     page,
-    focus: getLinkedUmbrellaFocus(mapUmbrellaSlug, organizations),
+    focus: { type: "none" },
     initialView: {
       results: items,
       cards,
