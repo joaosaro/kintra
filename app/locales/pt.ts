@@ -935,6 +935,17 @@ const pt = {
   "{{distance}} from you": "{{distance}} de ti",
   "{{name}} logo": "Logótipo de {{name}}",
   "Active member or volunteer": "Membro ativo ou voluntário",
+  "Add as representative": "Adicionar como representante",
+  "Approve and replace": "Aprovar e substituir",
+  "Approved claim": "Pedido aprovado",
+  "Assigned by a curator": "Atribuído pela curadoria",
+  "Current representatives": "Representantes atuais",
+  "Had access before multiple representatives": "Tinha acesso antes de haver vários representantes",
+  "Invited by a representative": "Convidado por um representante",
+  "Select at least one representative to replace.":
+    "Seleciona pelo menos um representante a substituir.",
+  "To replace access, select who to remove. Otherwise, everyone keeps it.":
+    "Para substituir o acesso, seleciona quem remover. Caso contrário, todos o mantêm.",
   "Approve claim": "Aprovar pedido",
   "Choose a relationship": "Escolhe uma relação",
   "Claim {{name}}": "Reivindicar {{name}}",

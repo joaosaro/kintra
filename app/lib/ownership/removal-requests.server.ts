@@ -50,11 +50,22 @@ export async function requestOrganizationRemoval(
   }
 }
 
-export async function listOwnOrganizationRemovalRequests(supabase: SupabaseClient, userId: string) {
+/** The user's own requests, plus colleagues' requests for organizations they represent. */
+export async function listOwnOrganizationRemovalRequests(
+  supabase: SupabaseClient,
+  userId: string,
+  representedIds: string[],
+) {
+  const filters = [`requester_user_id.eq.${userId}`];
+
+  if (representedIds.length > 0) {
+    filters.push(`organization_id.in.(${representedIds.join(",")})`);
+  }
+
   const { data, error } = await supabase
     .from("organization_removal_requests")
     .select(removalRequestColumns)
-    .eq("requester_user_id", userId)
+    .or(filters.join(","))
     .order("created_at", { ascending: false });
 
   if (error) {

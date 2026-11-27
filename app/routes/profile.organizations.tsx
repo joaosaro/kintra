@@ -26,11 +26,15 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     request,
     localizePath(locale, "/profile/organizations"),
   );
-  const [organizations, claims, removalRequests] = await Promise.all([
+  const [organizations, claims] = await Promise.all([
     listManagedOrganizations(supabase, user.id),
     listOwnOrganizationClaims(supabase, user.id),
-    listOwnOrganizationRemovalRequests(supabase, user.id),
   ]);
+  const removalRequests = await listOwnOrganizationRemovalRequests(
+    supabase,
+    user.id,
+    organizations.map((organization) => organization.id),
+  );
 
   return data({ claims, locale, organizations, removalRequests }, { headers });
 }

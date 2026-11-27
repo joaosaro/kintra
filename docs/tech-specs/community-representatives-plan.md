@@ -1,6 +1,7 @@
 # Community Representatives: Implementation Plan
 
-Status: phase 0 implemented on 2026-11-27. Phases 1 to 4 are proposed.
+Status: phases 0 and 1 implemented on 2026-11-27. Phases 2 to 4 are
+proposed.
 
 Phases 0 and 1 are released in three pull requests. See the
 [release plan](./community-representatives-release-plan.md).

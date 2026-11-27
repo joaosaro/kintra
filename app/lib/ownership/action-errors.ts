@@ -10,5 +10,7 @@ export function isMyOrganizationsActionError(value: unknown): value is MyOrganiz
 }
 
 export function isOwnershipReviewActionError(value: unknown): value is OwnershipReviewActionError {
-  return value === "removal_confirmation" || value === "removal_failed";
+  return (
+    value === "removal_confirmation" || value === "removal_failed" || value === "replace_selection"
+  );
 }

@@ -32,6 +32,18 @@ const exportQueries: readonly ExportQuery[] = [
     column: "claimant_user_id",
   },
   {
+    name: "space_representations",
+    table: "spaces_representatives",
+    select: "space_id, source, created_at",
+    column: "user_id",
+  },
+  {
+    name: "initiative_representations",
+    table: "initiatives_representatives",
+    select: "initiative_id, source, created_at",
+    column: "user_id",
+  },
+  {
     name: "space_affiliations",
     table: "spaces_member_affiliations",
     select: "*",
