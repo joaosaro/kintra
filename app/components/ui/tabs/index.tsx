@@ -15,6 +15,9 @@ type TabItem = {
 export type TabsProps = {
   tabs: TabItem[];
   defaultValue?: string;
+  /** Controls the active tab; pair with `onValueChange`. */
+  value?: string;
+  onValueChange?: (value: string) => void;
   label: string;
   className?: string;
   panelClassName?: string;
@@ -32,6 +35,8 @@ function classNames(...names: Array<string | undefined>) {
 export function Tabs({
   tabs,
   defaultValue,
+  value,
+  onValueChange,
   label,
   className,
   panelClassName,
@@ -73,6 +78,8 @@ export function Tabs({
     <RadixTabs.Root
       className={classNames(styles.root, isUnderline ? styles.rootUnderline : undefined, className)}
       defaultValue={initialTab}
+      onValueChange={onValueChange}
+      value={value}
     >
       {listEnd ? (
         <div className={styles.listRow}>

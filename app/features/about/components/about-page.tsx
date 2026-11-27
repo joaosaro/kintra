@@ -1,9 +1,12 @@
 import { useTranslation } from "react-i18next";
+import { useLocation, useNavigate, useNavigation } from "react-router";
 
 import { SiteHeader } from "~/components/site-header";
 import { Alert } from "~/components/ui/alert";
 import { Tabs } from "~/components/ui/tabs";
+import { useLocalizedPath } from "~/lib/i18n-react";
 
+import { getAboutTabPath, parseAboutTab } from "../about-tabs";
 import * as styles from "./about-page.css";
 import { FaqsTab } from "./faqs-tab";
 import { JoinTeamBanner } from "./join-team-banner";
@@ -37,6 +40,24 @@ function withJoinBanner(content: ReactNode) {
 
 export function AboutPage({ feedback, formToken, tab, teamConnections }: AboutPageProps) {
   const { t } = useTranslation();
+  const localizedPath = useLocalizedPath();
+  const navigate = useNavigate();
+  const navigation = useNavigation();
+  const { pathname } = useLocation();
+  // Show the chosen tab while its navigation loads. Form submissions keep the current one.
+  const pending =
+    !navigation.formMethod && navigation.location?.pathname === pathname
+      ? navigation.location
+      : null;
+  const activeTab = pending ? parseAboutTab(new URLSearchParams(pending.search).get("tab")) : tab;
+
+  // Replaces the history entry so Back leaves the page instead of replaying tabs.
+  function selectTab(value: string) {
+    void navigate(localizedPath(getAboutTabPath(parseAboutTab(value))), {
+      preventScrollReset: true,
+      replace: true,
+    });
+  }
 
   return (
     <div className={styles.page}>
@@ -53,8 +74,8 @@ export function AboutPage({ feedback, formToken, tab, teamConnections }: AboutPa
           </div>
         ) : null}
         <Tabs
-          defaultValue={tab}
-          key={tab}
+          onValueChange={selectTab}
+          value={activeTab}
           label={t("About sections")}
           tabs={[
             { id: "what-is-it", label: t("What is it?"), content: withJoinBanner(<WhatIsItTab />) },
