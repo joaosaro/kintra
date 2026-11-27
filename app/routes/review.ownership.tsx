@@ -11,6 +11,7 @@ import {
 import { handleOwnershipReviewIntent } from "~/lib/ownership/ownership-review-actions.server";
 import { listPendingOrganizationClaims } from "~/lib/ownership/ownership.server";
 import { listPendingOrganizationRemovalRequests } from "~/lib/ownership/removal-requests.server";
+import { listRepresentativesByEntry } from "~/lib/ownership/representatives.server";
 import { getSiteUrl } from "~/lib/site-url.server";
 
 import type { Route } from "./+types/review.ownership";
@@ -28,7 +29,11 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     listUnownedOrganizations(supabase, unownedQuery),
   ]);
 
-  return data({ claims, removalRequests, unowned, unownedQuery }, { headers });
+  const representatives = await listRepresentativesByEntry(supabase, [
+    ...new Set(claims.map((claim) => claim.organizationId)),
+  ]);
+
+  return data({ claims, removalRequests, representatives, unowned, unownedQuery }, { headers });
 }
 
 export async function action({ params, request }: Route.ActionArgs) {
@@ -71,6 +76,7 @@ export default function OwnershipReview({ actionData, loaderData }: Route.Compon
         actionData && "ownerAssignment" in actionData ? actionData.ownerAssignment : null
       }
       removalRequests={loaderData.removalRequests}
+      representatives={loaderData.representatives}
       unowned={loaderData.unowned}
       unownedQuery={loaderData.unownedQuery}
     />

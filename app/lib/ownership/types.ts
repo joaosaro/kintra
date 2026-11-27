@@ -51,4 +51,15 @@ export type MyOrganizationsActionError =
   | "removal_failed"
   | "removal_reason";
 
-export type OwnershipReviewActionError = "removal_confirmation" | "removal_failed";
+export type OwnershipReviewActionError =
+  | "removal_confirmation"
+  | "removal_failed"
+  | "replace_selection";
+
+export type RepresentativeSource = "assignment" | "claim" | "invitation" | "legacy";
+
+export type ClaimRepresentative = {
+  displayName: string;
+  source: RepresentativeSource;
+  userId: string;
+};

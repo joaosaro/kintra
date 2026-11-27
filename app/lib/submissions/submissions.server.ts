@@ -263,7 +263,8 @@ function mapSubmission(row: DatabaseRow): SubmissionRecord {
     organizationLegalForm:
       (row.organization_legal_form as SubmissionRecord["organizationLegalForm"]) ?? null,
     organizationType: organizationTypeFromRow(row),
-    ownerUserId: row.owner_user_id ? String(row.owner_user_id) : null,
+    // Mirrors the earliest representative until the column is dropped.
+    hasRepresentative: Boolean(row.owner_user_id),
     slug: row.slug ? String(row.slug) : null,
     sourceUrl: row.source_url ? String(row.source_url) : null,
     status: row.status as SubmissionStatus,

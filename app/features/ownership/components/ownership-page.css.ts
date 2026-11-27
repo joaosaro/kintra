@@ -151,3 +151,23 @@ export const disclosureSummary = style({
   cursor: "pointer",
   fontWeight: 700,
 });
+
+export const fieldset = style({
+  display: "grid",
+  gap: 10,
+  margin: 0,
+  padding: 14,
+  border: `1px solid ${vars.color.line}`,
+  borderRadius: 8,
+});
+
+export const legend = style({
+  padding: "0 6px",
+  fontWeight: 700,
+});
+
+export const checkboxRow = style({
+  display: "flex",
+  alignItems: "start",
+  gap: 8,
+});
