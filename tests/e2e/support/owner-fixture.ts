@@ -82,8 +82,10 @@ export async function createOwnerFixture(baseURL: string): Promise<OwnerFixture>
     // The service role cannot run the table triggers (they call into the private schema), so the
     // organization is seeded as the database owner with psql in the local database container.
     runSql(`
-      insert into public.spaces (id, name, owner_user_id, slug, status, submitter_id)
-      values ('${spaceId}', 'E2E Owner Org ${id}', '${userId}', '${slug}', 'approved', '${userId}')
+      insert into public.spaces (id, name, slug, status, submitter_id)
+      values ('${spaceId}', 'E2E Owner Org ${id}', '${slug}', 'approved', '${userId}');
+      insert into public.spaces_representatives (space_id, user_id, source)
+      values ('${spaceId}', '${userId}', 'assignment');
     `);
   } catch (error) {
     await admin.auth.admin.deleteUser(userId);
@@ -167,15 +169,18 @@ export async function createClaimantFixture(
 
   try {
     await createUser(email);
-    const ownerId = owned
-      ? `'${await createUser(`e2e-current-owner-${id}@example.test`)}'`
-      : "null";
+    const ownerId = owned ? await createUser(`e2e-current-owner-${id}@example.test`) : null;
+    const addOwner = ownerId
+      ? `insert into public.spaces_representatives (space_id, user_id, source)
+         values ('${spaceId}', '${ownerId}', 'assignment');`
+      : "";
 
     // No submitter, and the claimant is never the owner: the claimant has no row-level link to the
     // organization.
     runSql(`
-      insert into public.spaces (id, name, owner_user_id, slug, status)
-      values ('${spaceId}', 'E2E ${owned ? "Owned" : "Unowned"} Org ${id}', ${ownerId}, '${slug}', 'approved')
+      insert into public.spaces (id, name, slug, status)
+      values ('${spaceId}', 'E2E ${owned ? "Owned" : "Unowned"} Org ${id}', '${slug}', 'approved');
+      ${addOwner}
     `);
   } catch (error) {
     await deleteUsers();
