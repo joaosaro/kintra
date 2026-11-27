@@ -1,6 +1,5 @@
-import { Resend } from "resend";
-
 import { loadAccountContact } from "~/lib/auth/account-contact.server";
+import { sendEmail } from "~/lib/email/send-email.server";
 import { localizePath, translate } from "~/lib/i18n";
 import { getServerEnv } from "~/lib/server-env.server";
 
@@ -65,8 +64,7 @@ async function sendOutcomeEmail(
       `<p><a href="${escapeText(actionUrl)}">${escapeText(t(email.action.label))}</a></p>`,
     ].join("");
 
-    const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
+    const { error } = await sendEmail(apiKey, {
       from,
       html,
       replyTo: getServerEnv("ADMIN_NOTIFICATION_EMAIL"),
