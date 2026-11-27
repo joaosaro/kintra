@@ -111,7 +111,7 @@ function getFocusedMarkerState(focus: DiscoveryMapFocus, slug: string) {
     return "selected";
   }
 
-  if (focus.type === "umbrella_group" && focus.childSlugs.includes(slug)) {
+  if (focus.type === "umbrella" && focus.childSlugs.includes(slug)) {
     return "grouped";
   }
 
@@ -128,7 +128,7 @@ function getFocusedLocatedOrganizations(
     return locatedOrganizations.filter((organization) => organization.slug === focus.slug);
   }
 
-  if (focus.type === "umbrella_group") {
+  if (focus.type === "umbrella") {
     const childSlugs = new Set(focus.childSlugs);
 
     return locatedOrganizations.filter((organization) => childSlugs.has(organization.slug));
@@ -143,7 +143,7 @@ function getFocusedLocatedOrganizations(
  * when none of them can be mapped, everything stays.
  */
 function getMappedOrganizations(organizations: OrganizationSummary[], focus: DiscoveryMapFocus) {
-  if (focus.type === "umbrella_group") {
+  if (focus.type === "umbrella") {
     const members = getFocusedLocatedOrganizations(organizations, focus);
 
     if (members.length > 0) {

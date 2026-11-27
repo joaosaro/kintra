@@ -129,6 +129,41 @@ export const umbrella = style({
   color: vars.color.muted,
 });
 
+export const umbrellaLink = style({
+  color: "inherit",
+  textDecoration: "underline",
+  textUnderlineOffset: 2,
+  selectors: {
+    "&:hover": {
+      color: vars.color.accent,
+    },
+  },
+});
+
+export const membersButton = style({
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 4,
+  padding: 0,
+  border: 0,
+  background: "transparent",
+  color: vars.color.accent,
+  fontFamily: "inherit",
+  fontSize: 12.5,
+  fontWeight: 700,
+  cursor: "pointer",
+  selectors: {
+    '&[aria-pressed="true"]': {
+      textDecoration: "underline",
+    },
+  },
+});
+
+globalStyle(`${membersButton} svg`, {
+  width: 14,
+  height: 14,
+});
+
 export const footer = style({
   display: "flex",
   alignItems: "center",

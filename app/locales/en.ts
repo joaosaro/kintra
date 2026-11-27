@@ -411,7 +411,6 @@ const en = {
   "No organizations found here yet.": "No organizations found here yet.",
   "No local spaces linked yet.": "No local spaces linked yet.",
   "All places": "All places",
-  "No local spaces in this place.": "No local spaces in this place.",
   "Show all places": "Show all places",
   "Other places": "Other places",
   "No stated public position": "No stated public position",
@@ -482,6 +481,12 @@ const en = {
   "Search communities...": "Search communities...",
   "Select {{name}}": "Select {{name}}",
   "Show {{name}} on map": "Show {{name}} on map",
+  "{{count}} local space": "{{count}} local space",
+  "{{count}} local spaces": "{{count}} local spaces",
+  "Search by name or place": "Search by name or place",
+  "No local spaces match.": "No local spaces match.",
+  "Map of {{name}} spaces": "Map of {{name}} spaces",
+  "More about this community": "More about this community",
   "Show on map": "Show on map",
   "Show all": "Show all",
   "Show on this organization": "Show on this organization",
@@ -855,7 +860,7 @@ const en = {
   "Transparency order note: search":
     "When you search, relevance comes first: matches in the name, acronym, or place appear before matches found only in the description. The criteria above then order equally relevant results.",
   "Transparency order note: networks":
-    "Networks with three or more listed spaces are grouped into one result, which takes the position of its best-placed space.",
+    "Without a search, members of the same network are spread out: at least three other results separate them whenever there are enough others, so some appear lower than their points alone would place them. When you search, there is no such spacing.",
   "Transparency order note: Kintrae listings":
     "Kintrae's own listings appear last without a search, and after the first three communities in a search, unless you search for them by name.",
   "Transparency order note: ties":
@@ -875,8 +880,6 @@ const en = {
   "Open FAQ": "Open FAQ",
   "Official alignment": "Official alignment",
   "Official religious affiliation": "Official religious affiliation",
-  "Open a local profile for address, contact, joining details, and who manages it.":
-    "Open a local profile for address, contact, joining details, and who manages it.",
   "Questions and criteria": "Questions and criteria",
   "Read the FAQ for how Kintrae distinguishes communities with and without a fixed space and what kinds of communities fit the platform.":
     "Read the FAQ for how Kintrae distinguishes communities with and without a fixed space and what kinds of communities fit the platform.",
@@ -913,8 +916,6 @@ const en = {
     "This manifesto is a working draft, co-written with AI assistance as part of the MVP.",
   "{{count}} result": "{{count}} result",
   "{{count}} results": "{{count}} results",
-  "{{count}} local space": "{{count}} local space",
-  "{{count}} local spaces": "{{count}} local spaces",
   "{{count}} person connected": "{{count}} person connected",
   "{{count}} people connected": "{{count}} people connected",
   "{{distance}} from the city center": "{{distance}} from the city center",
@@ -1002,7 +1003,6 @@ const en = {
   "Verified representative": "Verified representative",
   "Verify that claimants represent an organization before granting management access.":
     "Verify that claimants represent an organization before granting management access.",
-  "Known local spaces under this umbrella.": "Known local spaces under this umbrella.",
   "You do not manage an organization yet.": "You do not manage an organization yet.",
   "You have not submitted any profile claims.": "You have not submitted any profile claims.",
   "Your relationship to the organization": "Your relationship to the organization",

@@ -99,6 +99,7 @@ export const WithActiveFilters: Story = {
         organization: org,
         umbrellaContext: null,
         rankReason: "filter_match" as const,
+        isExplicitUmbrellaMatch: false,
       })),
       { ...mockFilters, category: "food" },
     );
@@ -117,6 +118,7 @@ export const InitiativeMode: Story = {
         organization: org,
         umbrellaContext: null,
         rankReason: "filter_match" as const,
+        isExplicitUmbrellaMatch: false,
       })),
       { ...mockFilters, organizationType: "initiative" },
     );

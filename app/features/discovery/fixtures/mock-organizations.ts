@@ -125,6 +125,7 @@ export const mockResults: DiscoveryResultItem[] = mockOrganizations.map((org) =>
   organization: org,
   umbrellaContext: null,
   rankReason: "filter_match" as const,
+  isExplicitUmbrellaMatch: false,
 }));
 
 /** Story payload: preloaded summaries stand in for the index the client would fetch. */

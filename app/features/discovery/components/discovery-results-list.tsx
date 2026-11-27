@@ -5,7 +5,6 @@ import { ButtonLink } from "~/components/ui/button";
 import * as styles from "./discovery-results-list.css";
 import { EmptyResults } from "./empty-results";
 import { OrganizationCard } from "./organization-card";
-import { UmbrellaResultRow } from "./umbrella-result-row";
 
 import type {
   DiscoveryPagination,
@@ -64,23 +63,15 @@ export function DiscoveryResultsList({
 
   return (
     <div className={styles.list}>
-      {results.map((item) =>
-        item.type === "umbrella_group" ? (
-          <UmbrellaResultRow
-            item={item}
-            key={`umbrella-${item.umbrella.id}`}
-            selection={selection}
-          />
-        ) : (
-          <OrganizationCard
-            isInitiativeMode={isInitiativeMode}
-            item={item}
-            key={item.organization.slug}
-            selection={selection}
-            viewer={viewer}
-          />
-        ),
-      )}
+      {results.map((item) => (
+        <OrganizationCard
+          isInitiativeMode={isInitiativeMode}
+          item={item}
+          key={item.organization.slug}
+          selection={selection}
+          viewer={viewer}
+        />
+      ))}
       {pagination.hasMore ? (
         <div className={styles.showMore}>
           <ButtonLink

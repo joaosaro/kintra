@@ -5,12 +5,7 @@ import * as styles from "./organization-profile.css";
 
 import type { ProfileTabsProps } from "./organization-profile.types";
 
-export function ProfileTabs({
-  activeSection,
-  isInitiative,
-  isUmbrella,
-  onSectionClick,
-}: ProfileTabsProps) {
+export function ProfileTabs({ activeSection, isInitiative, onSectionClick }: ProfileTabsProps) {
   const { t } = useTranslation();
 
   return (
@@ -22,13 +17,7 @@ export function ProfileTabs({
           key={section.id}
           onClick={(event) => onSectionClick(event, section.id)}
         >
-          <span>
-            {section.id === "map" && isUmbrella
-              ? t("Local spaces")
-              : section.id === "map" && isInitiative
-                ? t("Area")
-                : t(section.label)}
-          </span>
+          <span>{section.id === "map" && isInitiative ? t("Area") : t(section.label)}</span>
         </a>
       ))}
     </nav>

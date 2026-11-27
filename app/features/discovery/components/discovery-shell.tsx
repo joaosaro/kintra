@@ -8,7 +8,7 @@ import {
   mergeDiscoveryCard,
   mergeResultItemCards,
 } from "~/lib/discovery/index-summaries";
-import { resolveMapFocus } from "~/lib/discovery/map-focus";
+import { getMappableUmbrellaIds, resolveMapFocus } from "~/lib/discovery/map-focus";
 import { getResultCardId, paginateResults } from "~/lib/discovery/pagination";
 import { useHydrated, useIsMobileViewport } from "~/lib/utils/use-hydrated";
 
@@ -150,7 +150,8 @@ export function DiscoveryShell({
     [discoveryView, initialView, visiblePages],
   );
   const normalizedQuery = query.trim().toLowerCase();
-  const visibleFocus = resolveMapFocus(focus, discoveryView?.results ?? [], sorted);
+  const visibleFocus = resolveMapFocus(focus, sorted);
+  const mappableUmbrellaIds = useMemo(() => getMappableUmbrellaIds(sorted), [sorted]);
   const focusedSlug = visibleFocus.type === "space" ? visibleFocus.slug : null;
   const selectedSummary = organizations
     ? getSelectedOrganization(organizations, focusedSlug)
@@ -306,6 +307,7 @@ export function DiscoveryShell({
             }}
             selection={{
               focus: visibleFocus,
+              mappableUmbrellaIds,
               onFocus: handleFocus,
               onSelect: handleSelect,
             }}

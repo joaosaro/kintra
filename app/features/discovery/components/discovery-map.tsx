@@ -70,6 +70,8 @@ export function DiscoveryMap({
   mapCenter,
   mapZoom,
   autoFitBounds,
+  label,
+  hideSave = false,
 }: {
   initiativeBoundary?: BoundaryFeatureCollection | null;
   initiativeReferencePoints?: InitiativeReferencePoint[];
@@ -82,6 +84,10 @@ export function DiscoveryMap({
   mapCenter?: [number, number];
   mapZoom?: number;
   autoFitBounds?: boolean;
+  /** Names the map for screen readers; defaults to the Lisbon directory map. */
+  label?: string;
+  /** Leaves the save action out of the selected entry's preview. */
+  hideSave?: boolean;
 }) {
   const { t } = useTranslation();
   // Profile maps draw the area's real shape; the main map a labelled circle.
@@ -106,7 +112,7 @@ export function DiscoveryMap({
   const closeSelection = onCloseSelection ?? (() => undefined);
 
   return (
-    <section className={styles.section} aria-label={t("Map of Lisbon")}>
+    <section className={styles.section} aria-label={label ?? t("Map of Lisbon")}>
       <div className={styles.map} ref={mapElementRef} data-testid="discovery-map" />
       {!isReady && !error && (
         <p className={styles.loading} role="status">
@@ -138,7 +144,7 @@ export function DiscoveryMap({
           </div>
         </div>
       ) : null}
-      {!compact && focus.type === "umbrella_group" ? (
+      {!compact && focus.type === "umbrella" ? (
         <div className={styles.groupFocus}>
           <span className={styles.groupFocusName}>{focus.umbrellaName}</span>
           <button type="button" className={styles.groupFocusClear} onClick={closeSelection}>
@@ -158,10 +164,15 @@ export function DiscoveryMap({
           map={map}
           organization={selectedOrganization}
           onClose={closeSelection}
+          hideSave={hideSave}
         />
       ) : null}
       {!compact && selectedOrganization && !selectedOrganization.location ? (
-        <OrganizationPreview organization={selectedOrganization} onClose={closeSelection} />
+        <OrganizationPreview
+          organization={selectedOrganization}
+          onClose={closeSelection}
+          hideSave={hideSave}
+        />
       ) : null}
     </section>
   );

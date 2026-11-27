@@ -744,7 +744,7 @@ export async function getOrganizationBySlug(
     return null;
   }
 
-  const row = data;
+  const [row] = await attachUmbrellaRows(supabase, [data]);
   const organizationId = String(row.id);
   const [heroImageUrls, logoPaths] = await Promise.all([
     getOrganizationHeroImageUrls(supabase, organizationId, admin),

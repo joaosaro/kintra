@@ -16,10 +16,12 @@ export function OrganizationMapPopup({
   map,
   organization,
   onClose,
+  hideSave,
 }: {
   map: MapLibreMap;
   organization: OrganizationSummary;
   onClose: () => void;
+  hideSave?: boolean;
 }) {
   const [container] = useState(() =>
     typeof document === "undefined" ? null : document.createElement("div"),
@@ -64,7 +66,12 @@ export function OrganizationMapPopup({
   }
 
   return createPortal(
-    <OrganizationPreview organization={organization} onClose={onClose} variant="popup" />,
+    <OrganizationPreview
+      organization={organization}
+      onClose={onClose}
+      hideSave={hideSave}
+      variant="popup"
+    />,
     container,
   );
 }

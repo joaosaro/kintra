@@ -68,6 +68,11 @@ export function OrganizationCard({
     (isInitiativeMode || Boolean(organization.location)) &&
     selection.focus.type === "space" &&
     selection.focus.slug === organization.slug;
+  // The umbrella's own card can show where its members are.
+  const canShowMembers =
+    organization.isUmbrella && selection.mappableUmbrellaIds.has(organization.id);
+  const showsMembers =
+    selection.focus.type === "umbrella" && selection.focus.umbrellaId === organization.id;
   const areaLabel = getOrganizationAreaLabel({ isInitiative, organization, t });
   const typeLabel =
     organization.organizationType === "space"
@@ -140,12 +145,41 @@ export function OrganizationCard({
         <h2 className={styles.title}>{organization.name}</h2>
         {organization.umbrella ? (
           <p className={styles.umbrella}>
-            {t("Part of {{name}}", { name: organization.umbrella.name })}
+            <Link
+              className={styles.umbrellaLink}
+              prefetch="intent"
+              to={localizedPath(`/organizations/${organization.umbrella.slug}`)}
+            >
+              {t("Part of {{name}}", { name: organization.umbrella.name })}
+            </Link>
           </p>
         ) : null}
 
         <div className={styles.footer}>
           {categoryLabel ? <span className={styles.tag}>{categoryLabel}</span> : null}
+          {canShowMembers ? (
+            <button
+              className={styles.membersButton}
+              type="button"
+              aria-pressed={showsMembers}
+              onClick={() =>
+                selection.onFocus(
+                  showsMembers
+                    ? { type: "none" }
+                    : {
+                        type: "umbrella",
+                        umbrellaId: organization.id,
+                        umbrellaName: organization.name,
+                        childSlugs: [],
+                      },
+                )
+              }
+            >
+              <Icon name="map-pin" />
+              {t("Show on map")}
+              <span className={styles.visuallyHidden}> {organization.name}</span>
+            </button>
+          ) : null}
           <Link
             className={styles.profileLink}
             prefetch="intent"

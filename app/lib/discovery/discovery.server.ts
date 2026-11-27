@@ -5,7 +5,7 @@ import { getDirectoryVersion, loadDiscoveryIndexEntries } from "./discovery-inde
 import { searchDirectory } from "./discovery-search.server";
 import { composeDiscoveryView, toSearchMatches } from "./discovery-view";
 import { indexEntriesToSummaries } from "./index-summaries";
-import { paginateResults, withoutGroupMembers } from "./pagination";
+import { paginateResults } from "./pagination";
 import { isServerSearchable } from "./search-query";
 
 import type {
@@ -84,7 +84,7 @@ export async function loadDiscovery(
     page,
     focus: { type: "none" },
     initialView: {
-      results: items.map(withoutGroupMembers),
+      results: items,
       cards,
       hasMore,
       organizationsCount: view.organizations.length,

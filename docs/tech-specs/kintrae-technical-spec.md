@@ -636,9 +636,10 @@ structured filters, server-side text search, and paged card details.
 - **Composition.** `composeDiscoveryView` is the single filter, sort and
   compose pipeline used by both the server (first page) and the client
   (instant filtering). Server search ranks boost ordering but never outrank a
-  name match.
-- **Pages.** Loaders render only the requested cumulative page (24 rows, an
-  umbrella group counts as one). They read the index through the CDN-cached
+  name match. Without a query it spaces members of one umbrella apart
+  (`spaceUmbrellaFamilies`).
+- **Pages.** Loaders render only the requested cumulative page (24 rows, one per
+  entry). They read the index through the CDN-cached
   route and fall back to the database. The client loads the index after
   hydration. "Show more" is a real `?page=N+1` link.
 - **Public clients.** Public data routes use `createSupabasePublicClient()`: a

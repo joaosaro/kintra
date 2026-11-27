@@ -8,26 +8,16 @@ import {
   mergeDiscoveryCard,
   mergeResultItemCards,
 } from "../../app/lib/discovery/index-summaries";
-import { resolveMapFocus } from "../../app/lib/discovery/map-focus";
-import {
-  paginateResults,
-  parseDiscoveryPage,
-  withoutGroupMembers,
-} from "../../app/lib/discovery/pagination";
-import {
-  composeDiscoveryResults,
-  getResultConnectionCount,
-} from "../../app/lib/discovery/result-composition";
+import { getMappableUmbrellaIds, resolveMapFocus } from "../../app/lib/discovery/map-focus";
+import { paginateResults, parseDiscoveryPage } from "../../app/lib/discovery/pagination";
+import { composeDiscoveryResults } from "../../app/lib/discovery/result-composition";
 import {
   isServerSearchable,
   normalizeSearchRequestQuery,
 } from "../../app/lib/discovery/search-query";
 
-import type {
-  DiscoveryIndexEntry,
-  DiscoveryMapFocus,
-  DiscoveryResultItem,
-} from "../../app/lib/discovery/types";
+import type { DiscoveryMapFocus } from "../../app/lib/discovery/types";
+import type { DiscoveryIndexEntry, DiscoveryResultItem } from "../../app/lib/discovery/types";
 import type { OrganizationSummary } from "../../app/lib/organizations/types";
 
 function entry(overrides: Partial<DiscoveryIndexEntry> & Pick<DiscoveryIndexEntry, "id" | "name">) {
@@ -78,10 +68,46 @@ const orphan = entry({ id: "orphan", name: "Grupo sem federação", umbrellaId: 
 const summaries = indexEntriesToSummaries([umbrella, ...members, independent, orphan]);
 const byId = new Map(summaries.map((summary) => [summary.id, summary]));
 
-function names(results: DiscoveryResultItem[]) {
-  return results.map((item) =>
-    item.type === "umbrella_group" ? `group:${item.umbrella.name}` : item.organization.name,
+function ids(results: DiscoveryResultItem[]) {
+  return results.map((item) => item.organization.id);
+}
+
+/** Members of `umbrellaId`, ranked in the order given. */
+function family(umbrellaId: string, count: number, topScore: number) {
+  return Array.from({ length: count }, (_, index) =>
+    entry({
+      id: `${umbrellaId}${index + 1}`,
+      name: `${umbrellaId} ${index + 1}`,
+      umbrellaId,
+      listingScore: topScore - index,
+    }),
   );
+}
+
+function parent(id: string, listingScore = 0) {
+  return entry({
+    id,
+    name: `Rede ${id}`,
+    organizationType: "umbrella_organization",
+    isUmbrella: true,
+    location: null,
+    listingScore,
+  });
+}
+
+function independents(count: number, topScore: number) {
+  return Array.from({ length: count }, (_, index) =>
+    entry({ id: `i${index + 1}`, name: `Solo ${index + 1}`, listingScore: topScore - index }),
+  );
+}
+
+function browse(entries: DiscoveryIndexEntry[]) {
+  return composeDiscoveryResults({ organizations: indexEntriesToSummaries(entries), query: "" })
+    .results;
+}
+
+function names(results: DiscoveryResultItem[]) {
+  return results.map((item) => item.organization.name);
 }
 
 test("builds summaries with umbrella context from the index", () => {
@@ -116,21 +142,83 @@ test("merges a loaded card's description and logos", () => {
   assert.equal(mergeDiscoveryCard(byId.get("horta")!, undefined), byId.get("horta"));
 });
 
-test("groups umbrella members from index summaries as before", () => {
+test("lists every member and umbrella as its own result", () => {
   const { results } = composeDiscoveryResults({ organizations: summaries, query: "" });
 
-  assert.deepEqual(names(results), [
-    "group:CNE — Corpo Nacional de Escuta",
-    "Grupo sem federação",
-    "Horta do Monte",
+  assert.deepEqual(ids(results).sort(), summaries.map((summary) => summary.id).sort());
+});
+
+test("browsing keeps three cards between members of one umbrella", () => {
+  const results = browse([parent("a"), ...family("a", 3, 100), ...independents(7, 50)]);
+
+  assert.deepEqual(ids(results), [
+    ...["a1", "i1", "i2", "i3"],
+    ...["a2", "i4", "i5", "i6"],
+    ...["a3", "i7", "a"],
+  ]);
+});
+
+test("an umbrella's own entry is spaced like its members", () => {
+  const results = browse([parent("a", 200), ...family("a", 1, 100), ...independents(3, 50)]);
+
+  assert.deepEqual(ids(results), ["a", "i1", "i2", "i3", "a1"]);
+});
+
+test("when no umbrella can wait, the one shown longest ago goes next", () => {
+  const results = browse([parent("a"), parent("b"), ...family("a", 4, 100), ...family("b", 3, 50)]);
+
+  // The two umbrella entries rank last; neither umbrella is ever listed twice in a row early on.
+  assert.deepEqual(ids(results), ["a1", "b1", "a2", "b2", "a3", "b3", "a4", "b", "a"]);
+});
+
+test("one umbrella on its own keeps its ranking", () => {
+  const results = browse([parent("a"), ...family("a", 4, 100)]);
+
+  assert.deepEqual(ids(results), ["a1", "a2", "a3", "a4", "a"]);
+});
+
+test("searches keep relevance order without spacing", () => {
+  const { results } = composeDiscoveryResults({
+    organizations: indexEntriesToSummaries([
+      parent("a"),
+      ...family("a", 3, 100),
+      entry({ id: "other", name: "a outra" }),
+    ]),
+    query: "a",
+  });
+
+  assert.deepEqual(
+    ids(results).filter((id) => /^a\d$/.test(id)),
+    ["a1", "a2", "a3"],
+  );
+  assert.equal(ids(results).indexOf("a2"), ids(results).indexOf("a1") + 1);
+});
+
+test("an umbrella search lists the umbrella, then its members, then the rest", () => {
+  const { intent, results } = composeDiscoveryResults({
+    organizations: indexEntriesToSummaries([
+      umbrella,
+      ...members,
+      entry({ id: "other", name: "CNE", listingScore: 500 }),
+    ]),
+    query: "CNE",
+  });
+
+  assert.equal(intent, "umbrella");
+  assert.equal(ids(results)[0], "cne");
+  assert.deepEqual(ids(results).slice(1, 4).sort(), ["cne-12", "cne-263", "cne-651"]);
+  assert.equal(ids(results)[4], "other");
+});
+
+test("spacing does not move Kintrae up from last when browsing", () => {
+  const results = browse([
+    parent("a"),
+    ...family("a", 4, 100),
+    entry({ id: "site", name: "Kintrae", listingScore: 500 }),
+    ...independents(2, 50),
   ]);
 
-  const group = results[0];
-  assert.equal(group.type, "umbrella_group");
-  assert.deepEqual(
-    group.type === "umbrella_group" ? group.organizations.map((item) => item.id) : [],
-    ["cne-12", "cne-263", "cne-651"],
-  );
+  assert.equal(ids(results).at(-1), "site");
 });
 
 test("search ranks order description-only matches without outranking name matches", () => {
@@ -207,12 +295,13 @@ test("paginates cumulatively and asks for the cards each row needs", () => {
 
   assert.deepEqual(paginateResults(results, 1, 2), {
     items: results.slice(0, 2),
-    cardIds: ["cne", "orphan"],
+    cardIds: ids(results).slice(0, 2),
     hasMore: true,
-    total: 3,
+    total: summaries.length,
   });
-  assert.equal(paginateResults(results, 2, 2).items.length, 3);
-  assert.equal(paginateResults(results, 2, 2).hasMore, false);
+  assert.deepEqual(paginateResults(results, 2, 2).items, results.slice(0, 4));
+  assert.equal(paginateResults(results, 3, 2).items.length, summaries.length);
+  assert.equal(paginateResults(results, 3, 2).hasMore, false);
 });
 
 test("parses page params defensively", () => {
@@ -225,19 +314,19 @@ test("parses page params defensively", () => {
   assert.equal(parseDiscoveryPage("9999"), 200);
 });
 
-test("merges cards into result rows, using the umbrella's card for groups", () => {
+test("merges cards into result rows", () => {
   const { results } = composeDiscoveryResults({ organizations: summaries, query: "" });
+  const first = results[0]!;
+  const id = first.organization.id;
   const cards = new Map([
-    ["cne", { ...byId.get("cne")!, description: "Escutismo católico", logoUrl: "cne.png" }],
-    ["orphan", { ...byId.get("orphan")!, description: "Sem federação", logoUrl: "orphan.png" }],
+    [id, { ...byId.get(id)!, description: "Descrição", logoUrl: "logo.png" }],
   ]);
-  const [group, orphanRow, hortaRow] = results.map((item) => mergeResultItemCards(item, cards));
+  const [merged, untouched] = results.map((item) => mergeResultItemCards(item, cards));
 
-  assert.equal(group.type === "umbrella_group" && group.umbrella.logoUrl, "cne.png");
-  assert.equal(group.type === "umbrella_group" && group.umbrella.description, "Escutismo católico");
-  assert.equal(orphanRow.type === "space" && orphanRow.organization.description, "Sem federação");
+  assert.equal(merged!.organization.description, "Descrição");
+  assert.equal(merged!.organization.logoUrl, "logo.png");
   // Rows without a loaded card are unchanged.
-  assert.equal(hortaRow, results[2]);
+  assert.equal(untouched, results[1]);
 });
 
 test("composes the same view on server and client from filters and search", () => {
@@ -254,7 +343,7 @@ test("composes the same view on server and client from filters and search", () =
 
   const all = composeDiscoveryView({ filters, organizations: summaries, search: null });
   assert.equal(all.organizations.length, summaries.length);
-  assert.equal(all.results.length, 3);
+  assert.equal(all.results.length, summaries.length);
 
   const searched = composeDiscoveryView({
     filters: { ...filters, query: "monte" },
@@ -272,77 +361,42 @@ test("sends only searchable queries to the server, normalized", () => {
   assert.equal(normalizeSearchRequestQuery("  Associação   CULTURAL "), "associacao cultural");
 });
 
-test("server-rendered rows drop umbrella group members but keep counts", () => {
-  const { results } = composeDiscoveryResults({ organizations: summaries, query: "" });
-  const [group, orphanRow] = results.map(withoutGroupMembers);
+const cneFocus: DiscoveryMapFocus = {
+  type: "umbrella",
+  umbrellaId: "cne",
+  umbrellaName: "CNE",
+  childSlugs: [],
+};
 
-  assert.equal(group.type === "umbrella_group" && group.organizations.length, 0);
-  assert.equal(group.type === "umbrella_group" && group.matchingCount, 3);
-  assert.equal(orphanRow, results[1]);
-});
-
-test("umbrella map focus takes its members from the current results", () => {
-  const { results } = composeDiscoveryResults({ organizations: summaries, query: "" });
-  // A click on a server-rendered row carries no member slugs.
-  const focus: DiscoveryMapFocus = {
-    type: "umbrella_group",
-    umbrellaId: "cne",
-    umbrellaName: "CNE",
-    childSlugs: [],
-  };
-
-  const resolved = resolveMapFocus(focus, results, summaries);
-
-  assert.equal(resolved.type, "umbrella_group");
-  assert.deepEqual(resolved.type === "umbrella_group" && [...resolved.childSlugs].sort(), [
-    "cne-12",
-    "cne-263",
-    "cne-651",
-  ]);
-});
-
-test("umbrella map focus keeps only members still in the results", () => {
+test("umbrella map focus takes its members from the filtered entries", () => {
   const visible = summaries.filter((summary) => summary.slug !== "cne-12");
-  // Two members only stay grouped when every umbrella is grouped.
-  const { results } = composeDiscoveryResults({
-    groupAllUmbrellas: true,
-    organizations: visible,
-    query: "",
-  });
-  const focus: DiscoveryMapFocus = {
-    type: "umbrella_group",
-    umbrellaId: "cne",
-    umbrellaName: "CNE",
-    childSlugs: ["cne-12", "cne-263", "cne-651"],
-  };
+  const resolved = resolveMapFocus(cneFocus, visible);
 
-  const resolved = resolveMapFocus(focus, results, visible);
-
-  assert.deepEqual(resolved.type === "umbrella_group" && [...resolved.childSlugs].sort(), [
+  assert.deepEqual(resolved.type === "umbrella" && [...resolved.childSlugs].sort(), [
     "cne-263",
     "cne-651",
   ]);
 });
 
 test("map focus clears when its umbrella or space is filtered out", () => {
-  const visible = summaries.filter((summary) => !summary.slug.startsWith("cne"));
-  const { results } = composeDiscoveryResults({ organizations: visible, query: "" });
+  const visible = summaries.filter((summary) => !summary.slug.startsWith("cne-"));
 
-  assert.deepEqual(
-    resolveMapFocus(
-      { type: "umbrella_group", umbrellaId: "cne", umbrellaName: "CNE", childSlugs: ["cne-12"] },
-      results,
-      visible,
-    ),
-    { type: "none" },
-  );
-  assert.deepEqual(resolveMapFocus({ type: "space", slug: "cne-12" }, results, visible), {
+  assert.deepEqual(resolveMapFocus(cneFocus, visible), {
     type: "none",
   });
-  assert.deepEqual(resolveMapFocus({ type: "space", slug: "horta" }, results, visible), {
+  assert.deepEqual(resolveMapFocus({ type: "space", slug: "cne-12" }, visible), { type: "none" });
+  assert.deepEqual(resolveMapFocus({ type: "space", slug: "horta" }, visible), {
     type: "space",
     slug: "horta",
   });
+});
+
+test("only umbrellas with a mapped member can show members on the map", () => {
+  assert.deepEqual([...getMappableUmbrellaIds(summaries)], ["cne"]);
+  assert.equal(
+    getMappableUmbrellaIds(summaries.map((summary) => ({ ...summary, location: null }))).size,
+    0,
+  );
 });
 
 test("browse order puts owners first, then how to join, then recency and completeness", () => {
@@ -378,20 +432,6 @@ test("more connected people break ties the capped listing score leaves", () => {
   });
 
   assert.deepEqual(names(results), ["Bairro Gerido", "Zona Cheia", "Alfama Viva"]);
-});
-
-test("a group's connection count adds up its listed spaces", () => {
-  const { results } = composeDiscoveryResults({
-    organizations: indexEntriesToSummaries([
-      umbrella,
-      ...members.map((member, index) => ({ ...member, connectionCount: index + 1 })),
-    ]),
-    query: "",
-  });
-  const group = results.find((item) => item.type === "umbrella_group");
-
-  assert.ok(group);
-  assert.equal(getResultConnectionCount(group), 1 + 2 + 3);
 });
 
 test("Kintrae listings stay out of the top three when browsing", () => {
@@ -450,21 +490,6 @@ test("only an exact search of three or more characters can put Kintrae on top", 
     names(composeDiscoveryResults({ organizations, query: "Kintrae Lab" }).results)[0],
     "Kintrae Lab",
   );
-});
-
-test("a group ranks by its best member", () => {
-  const { results } = composeDiscoveryResults({
-    organizations: indexEntriesToSummaries([
-      umbrella,
-      ...members.map((member) =>
-        member.id === "cne-651" ? { ...member, listingScore: 16 } : member,
-      ),
-      entry({ id: "join", name: "Associação Aberta", listingScore: 8 }),
-    ]),
-    query: "",
-  });
-
-  assert.deepEqual(names(results), ["group:CNE — Corpo Nacional de Escuta", "Associação Aberta"]);
 });
 
 test("listing score never outranks a better search match", () => {

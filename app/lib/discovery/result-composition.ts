@@ -108,66 +108,31 @@ function getSpaceUmbrellaScore(organization: OrganizationSummary, normalizedQuer
   );
 }
 
-function sortSpaces(a: OrganizationSummary, b: OrganizationSummary) {
-  const sortDelta = (a.umbrella?.sortOrder ?? 0) - (b.umbrella?.sortOrder ?? 0);
-
-  return (
-    sortDelta ||
-    (b.listingScore ?? 0) - (a.listingScore ?? 0) ||
-    (b.connectionCount ?? 0) - (a.connectionCount ?? 0) ||
-    a.name.localeCompare(b.name)
-  );
-}
-
-/** People connected to a result; an umbrella group adds up its listed spaces. */
-export function getResultConnectionCount(item: DiscoveryResultItem) {
-  if (item.type === "umbrella_group") {
-    return item.organizations.reduce(
-      (total, organization) => total + (organization.connectionCount ?? 0),
-      0,
-    );
-  }
-
-  return item.organization.connectionCount ?? 0;
-}
-
 // Browse priority from the public view: verified owner, how to join, recent
-// update, connections (capped), then profile completeness. A group ranks by its
-// best member.
+// update, connections (capped), then profile completeness.
 function getListingScore(item: DiscoveryResultItem) {
-  if (item.type === "umbrella_group") {
-    return Math.max(0, ...item.organizations.map((organization) => organization.listingScore ?? 0));
-  }
-
   return item.organization.listingScore ?? 0;
-}
-
-function getItemName(item: DiscoveryResultItem) {
-  return item.type === "umbrella_group" ? item.umbrella.name : item.organization.name;
 }
 
 function getRankBucket(item: DiscoveryResultItem, intent: DiscoverySearchIntent) {
   if (intent === "local") {
-    return item.type === "space" && item.rankReason === "local_match" ? 0 : 1;
+    return item.rankReason === "local_match" ? 0 : 1;
   }
 
+  // The umbrella searched for comes first, then its members.
   if (intent === "umbrella") {
-    if (item.type === "umbrella_group" && item.isExplicitUmbrellaMatch) {
+    if (item.organization.isUmbrella && item.isExplicitUmbrellaMatch) {
       return 0;
     }
 
-    return item.type === "space" && item.rankReason === "umbrella_match" ? 1 : 2;
+    return item.isExplicitUmbrellaMatch ? 1 : 2;
   }
 
   if (intent === "broad_family") {
-    return item.type === "umbrella_group" ? 0 : 1;
-  }
-
-  if (item.type === "space" && item.rankReason === "umbrella_match") {
     return 0;
   }
 
-  return 1;
+  return item.rankReason === "umbrella_match" ? 0 : 1;
 }
 
 type SearchRanks = ReadonlyMap<string, number>;
@@ -185,25 +150,13 @@ const siteNamePenalty = 1000;
 const siteListingProtectedSlots = 3;
 const siteListingExactMatchMinLength = 3;
 
-function getSearchRankBoost(ids: string[], searchRanks: SearchRanks | undefined) {
-  if (!searchRanks) {
-    return 0;
-  }
-
-  const bestRank = Math.max(0, ...ids.map((id) => searchRanks.get(id) ?? 0));
-
-  return Math.min(maxSearchRankBoost, Math.round(bestRank * 10));
+function getSearchRankBoost(id: string, searchRanks: SearchRanks | undefined) {
+  return Math.min(maxSearchRankBoost, Math.round((searchRanks?.get(id) ?? 0) * 10));
 }
 
-function getItemOrganizations(item: DiscoveryResultItem) {
-  return item.type === "umbrella_group" ? item.organizations : [item.organization];
-}
-
-function isSiteListing(item: DiscoveryResultItem) {
-  return getItemOrganizations(item).some((organization) =>
-    [organization.name, organization.acronym].some((value) =>
-      normalizedDiscoveryText(value ?? "").includes(siteName),
-    ),
+function isSiteListing({ organization }: DiscoveryResultItem) {
+  return [organization.name, organization.acronym].some((value) =>
+    normalizedDiscoveryText(value ?? "").includes(siteName),
   );
 }
 
@@ -220,10 +173,8 @@ function isExactSiteListingMatch(item: DiscoveryResultItem, normalizedQuery: str
 
   return (
     normalizedQuery === siteName ||
-    getItemOrganizations(item).some((organization) =>
-      [organization.name, organization.acronym].some(
-        (value) => normalizedDiscoveryText(value ?? "") === normalizedQuery,
-      ),
+    [item.organization.name, item.organization.acronym].some(
+      (value) => normalizedDiscoveryText(value ?? "") === normalizedQuery,
     )
   );
 }
@@ -275,30 +226,9 @@ function getResultScore(
     return 0;
   }
 
-  if (item.type === "umbrella_group") {
-    const rankBoost = getSearchRankBoost(
-      [item.umbrella.id, ...item.organizations.map((organization) => organization.id)],
-      searchRanks,
-    );
-
-    return (
-      rankBoost +
-      getBestTermScore(
-        [
-          item.umbrella.name,
-          item.umbrella.acronym,
-          item.umbrella.description,
-          ...item.umbrella.aliases,
-        ],
-        normalizedQuery,
-      ) +
-      item.matchingCount * 5
-    );
-  }
-
   const directScore =
     getSpaceDirectScore(item.organization, normalizedQuery) +
-    getSearchRankBoost([item.organization.id], searchRanks);
+    getSearchRankBoost(item.organization.id, searchRanks);
   const umbrellaScore = getSpaceUmbrellaScore(item.organization, normalizedQuery);
   const umbrellaBoost = item.organization.isUmbrella ? 25 : 0;
 
@@ -313,15 +243,78 @@ function getResultScore(
   return directScore + Math.floor(umbrellaScore / 2) + umbrellaBoost;
 }
 
+// While browsing, members of one umbrella (and its own entry) keep at least
+// this many other cards between them, as long as there are others to place.
+const familySpacingGap = 3;
+
+function getFamilyId({ organization }: DiscoveryResultItem) {
+  return organization.umbrella?.id ?? (organization.isUmbrella ? organization.id : null);
+}
+
+/**
+ * Fills each position with the best-ranked result whose umbrella is not among
+ * the previous `familySpacingGap` cards. When every remaining umbrella is, the
+ * one shown longest ago goes next. Keeps one queue per umbrella, so the cost
+ * grows with the number of umbrellas rather than of their members.
+ */
+function spaceUmbrellaFamilies(results: DiscoveryResultItem[]) {
+  const queues = new Map<string | null, Array<{ item: DiscoveryResultItem; rank: number }>>();
+
+  results.forEach((item, rank) => {
+    const familyId = getFamilyId(item);
+    const queue = queues.get(familyId);
+
+    if (queue) {
+      queue.push({ item, rank });
+    } else {
+      queues.set(familyId, [{ item, rank }]);
+    }
+  });
+
+  const nextIndexes = new Map<string | null, number>();
+  const lastPositions = new Map<string | null, number>();
+  const spaced: DiscoveryResultItem[] = [];
+
+  while (spaced.length < results.length) {
+    const position = spaced.length;
+    let best: { familyId: string | null; rank: number; shownAt: number } | null = null;
+
+    for (const [familyId, queue] of queues) {
+      const next = queue[nextIndexes.get(familyId) ?? 0];
+
+      if (!next) {
+        continue;
+      }
+
+      const lastPosition = familyId === null ? undefined : lastPositions.get(familyId);
+      // -1 means free to place; otherwise where the umbrella last appeared.
+      const shownAt =
+        lastPosition === undefined || position - lastPosition > familySpacingGap
+          ? -1
+          : lastPosition;
+
+      if (!best || shownAt < best.shownAt || (shownAt === best.shownAt && next.rank < best.rank)) {
+        best = { familyId, rank: next.rank, shownAt };
+      }
+    }
+
+    const { familyId } = best!;
+    const index = nextIndexes.get(familyId) ?? 0;
+
+    spaced.push(queues.get(familyId)![index]!.item);
+    nextIndexes.set(familyId, index + 1);
+    lastPositions.set(familyId, position);
+  }
+
+  return spaced;
+}
+
 export function composeDiscoveryResults({
-  groupAllUmbrellas = false,
   locationFilter,
   organizations,
   query,
   searchRanks,
 }: {
-  /** Always collapse members under their umbrella (e.g. the "Multi-space" filter). */
-  groupAllUmbrellas?: boolean;
   locationFilter?: LocationFilter;
   organizations: OrganizationSummary[];
   query: string;
@@ -335,86 +328,21 @@ export function composeDiscoveryResults({
       )
     : organizations;
   const intent = classifyDiscoverySearchIntent(query, scopedOrganizations);
-  const grouped = new Map<string, OrganizationSummary[]>();
-  const groupedSlugs = new Set<string>();
-  const groupedUmbrellaIds = new Set<string>();
-  const results: DiscoveryResultItem[] = [];
-
-  for (const organization of scopedOrganizations) {
-    if (!organization.umbrella) {
-      continue;
-    }
-
-    const siblings = grouped.get(organization.umbrella.id) ?? [];
-    siblings.push(organization);
-    grouped.set(organization.umbrella.id, siblings);
-  }
-
-  for (const siblings of grouped.values()) {
-    const [first] = siblings;
-
-    if (!first?.umbrella) {
-      continue;
-    }
-
-    const sortedSiblings = [...siblings].sort(sortSpaces);
-    const isExplicitUmbrellaMatch = sortedSiblings.some((organization) =>
-      queryMatchesUmbrella(organization, normalizedQuery),
-    );
-    const shouldGroup =
-      groupAllUmbrellas ||
-      (intent !== "local" &&
-        (sortedSiblings.length >= 3 ||
-          intent === "broad_family" ||
-          (intent === "umbrella" && isExplicitUmbrellaMatch)));
-
-    if (!shouldGroup) {
-      continue;
-    }
-
-    for (const organization of sortedSiblings) {
-      groupedSlugs.add(organization.slug);
-    }
-
-    groupedUmbrellaIds.add(first.umbrella.id);
-    results.push({
-      type: "umbrella_group",
-      umbrella: first.umbrella,
-      organizations: sortedSiblings,
-      matchingCount: sortedSiblings.length,
-      isExplicitUmbrellaMatch,
-    });
-  }
-
-  for (const organization of scopedOrganizations) {
-    if (groupedSlugs.has(organization.slug)) {
-      continue;
-    }
-
-    const directUmbrellaMatch =
-      organization.isUmbrella && getSpaceUmbrellaScore(organization, normalizedQuery) > 0;
-
-    if (
-      organization.isUmbrella &&
-      groupedUmbrellaIds.has(organization.id) &&
-      (intent === "broad_family" || !directUmbrellaMatch)
-    ) {
-      continue;
-    }
-
-    results.push({
-      type: "space",
-      organization,
-      umbrellaContext: organization.umbrella,
-      rankReason: queryMatchesOrganization(organization, normalizedQuery)
-        ? "local_match"
-        : getSpaceUmbrellaScore(organization, normalizedQuery) > 0
-          ? "umbrella_match"
-          : normalizedQuery
-            ? "text_match"
-            : "filter_match",
-    });
-  }
+  const results: DiscoveryResultItem[] = scopedOrganizations.map((organization) => ({
+    type: "space",
+    organization,
+    umbrellaContext: organization.umbrella,
+    rankReason: queryMatchesOrganization(organization, normalizedQuery)
+      ? "local_match"
+      : getSpaceUmbrellaScore(organization, normalizedQuery) > 0
+        ? "umbrella_match"
+        : normalizedQuery
+          ? "text_match"
+          : "filter_match",
+    isExplicitUmbrellaMatch: organization.isUmbrella
+      ? getSpaceUmbrellaScore(organization, normalizedQuery) > 0
+      : queryMatchesUmbrella(organization, normalizedQuery),
+  }));
 
   // Scores normalize text, so compute them once per item rather than in every
   // comparison (the sort compares ~n log n pairs).
@@ -425,7 +353,7 @@ export function composeDiscoveryResults({
         bucket: getRankBucket(item, intent),
         score: getResultScore(item, normalizedQuery, searchRanks),
         listing: getListingScore(item) - (normalizedQuery ? 0 : getSiteNamePenalty(item)),
-        connections: getResultConnectionCount(item),
+        connections: item.organization.connectionCount ?? 0,
       },
     ]),
   );
@@ -459,14 +387,19 @@ export function composeDiscoveryResults({
       return connectionDelta;
     }
 
-    if (a.type === "umbrella_group" && b.type === "umbrella_group") {
-      return b.matchingCount - a.matchingCount || getItemName(a).localeCompare(getItemName(b));
-    }
-
-    return getItemName(a).localeCompare(getItemName(b));
+    return a.organization.name.localeCompare(b.organization.name);
   });
 
-  return { intent, results: keepSiteListingsOutOfTop(results, normalizedQuery) };
+  // Searches stay in relevance order. Site listings are left out of the spacing,
+  // so they never move up to separate two members.
+  const ordered = normalizedQuery
+    ? results
+    : [
+        ...spaceUmbrellaFamilies(results.filter((item) => !isSiteListing(item))),
+        ...results.filter(isSiteListing),
+      ];
+
+  return { intent, results: keepSiteListingsOutOfTop(ordered, normalizedQuery) };
 }
 
 export function getInitialDiscoveryFocus(results: DiscoveryResultItem[]): DiscoveryMapFocus {
