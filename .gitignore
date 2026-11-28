@@ -17,3 +17,8 @@
 .env*.local
 /test-results-owner/
 /playwright-report-owner/
+
+# Local backups (never commit: they hold real user data)
+/kintrae-backup-*/
+/kintra-backup-*/
+*.dump
