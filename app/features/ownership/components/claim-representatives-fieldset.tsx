@@ -30,8 +30,9 @@ export function ClaimRepresentativesFieldset({
         <label className={styles.checkboxRow} key={representative.userId}>
           <input name="replaceUserId" type="checkbox" value={representative.userId} />
           <span>
-            {representative.displayName || t("Registered user")} (
-            {sourceLabels[representative.source]})
+            {representative.displayName || t("Registered user")} ·{" "}
+            {/* The account id keeps rows distinct if the email cannot be loaded. */}
+            {representative.email ?? representative.userId} ({sourceLabels[representative.source]})
           </span>
         </label>
       ))}
