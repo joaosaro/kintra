@@ -131,3 +131,13 @@ begin
   );
 end;
 $$;
+
+-- The server's admin client updates spaces and initiatives, for example to clear
+-- logos when an account is deleted, which runs the protection triggers. They
+-- call into the private schema. Production already lets service_role use the
+-- schema and run has_role, but the repository did not, so account deletion failed
+-- on databases built from it. has_representative_row was granted to neither, so
+-- a server update of a protected field failed in production.
+GRANT USAGE ON SCHEMA "private" TO "service_role";
+GRANT EXECUTE ON FUNCTION "private"."has_role"("public"."app_role") TO "service_role";
+GRANT EXECUTE ON FUNCTION "private"."has_representative_row"("uuid") TO "service_role";
