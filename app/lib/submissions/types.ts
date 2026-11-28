@@ -47,7 +47,7 @@ export type SubmissionRecord = Omit<SubmissionFormValues, "organizationType"> & 
   id: string;
   logo: SubmissionLogo | null;
   organizationType: OrganizationType;
-  ownerUserId: string | null;
+  hasRepresentative: boolean;
   publicPositionStatus: PublicPositionStatus | null;
   publicPositionText: string | null;
   religiousAffiliationStatus: ReligiousAffiliationStatus | null;

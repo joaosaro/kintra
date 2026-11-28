@@ -1,5 +1,6 @@
 import { listMemberAffiliations } from "~/lib/member-affiliations/member-affiliations.server";
 import { mergeMemberConnections } from "~/lib/members/member-connections";
+import { listRepresentedEntryIds } from "~/lib/ownership/ownership.server";
 import { createSupabaseAdminClient } from "~/lib/supabase.server";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -41,14 +42,15 @@ export async function getMemberProfile(
   // profile mirrors that audience rule through the request client's RLS.
   const affiliations = await listMemberAffiliations(supabase, memberId);
 
-  // Owners without an affiliation are outside the profiles RLS policy. These
+  // Representatives without an affiliation are outside the profiles RLS policy. These
   // narrow server-only reads follow the viewer check above.
   const admin = createSupabaseAdminClient();
+  const representedIds = await listRepresentedEntryIds(admin, memberId);
   const [ownedResult, profileResult] = await Promise.all([
     admin
       .from("directory_entries")
       .select("id, name, slug")
-      .eq("owner_user_id", memberId)
+      .in("id", representedIds)
       .eq("status", "approved"),
     admin.from("profiles").select("avatar_url, display_name").eq("id", memberId).maybeSingle(),
   ]);

@@ -71,15 +71,19 @@ another signed-in representative can challenge that ownership from the same
 claim flow. The claim asks for relationship, organization email, role title when
 available, and verification notes. Once a curator accepts the claim, the
 representative can manage the organization from their profile area and the
-profile shows representative-managed status.
+profile shows representative-managed status. A community can have several
+representatives with the same rights. Any of them can edit the profile and ask
+for removal, and all of them see removal requests. See
+[Community Representatives](./community-representatives.md).
 
 The account profile lists the approved spaces and initiatives the signed-in
 member manages, with links to view and edit them. The dedicated My organizations
 page also shows their ownership claims. These lists are personal, even for
 curators and administrators.
 
-From My organizations, an owner can stop managing an organization, which returns
-it to Kintrae management without changing the public record. An owner can also
+From My organizations, a representative can stop managing an organization. Other
+representatives keep their access. When the last one leaves, it returns to
+Kintrae management without changing the public record. An owner can also
 ask for the organization to be removed by giving a reason. Removal is never
 immediate: a curator reviews the request, and only an approved request deletes
 the organization. The owner sees each request's status and any curator note.

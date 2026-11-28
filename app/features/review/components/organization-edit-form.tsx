@@ -91,16 +91,18 @@ export function OrganizationEditForm({
           <div className={styles.headerMeta}>
             <p className={styles.eyebrow}>{t("Curator")}</p>
             <span
-              className={submission.ownerUserId ? styles.ownerBadge : styles.kintraeBadge}
+              className={submission.hasRepresentative ? styles.ownerBadge : styles.kintraeBadge}
               title={
-                submission.ownerUserId
+                submission.hasRepresentative
                   ? t("This profile is managed by a verified organization representative.")
                   : t(
                       "This profile is maintained by Kintrae's community. Organization representatives can claim it.",
                     )
               }
             >
-              {submission.ownerUserId ? t("Managed by the organization") : t("Kintrae managed")}
+              {submission.hasRepresentative
+                ? t("Managed by the organization")
+                : t("Kintrae managed")}
             </span>
           </div>
           <h1>{submission.name || t("Untitled submission")}</h1>

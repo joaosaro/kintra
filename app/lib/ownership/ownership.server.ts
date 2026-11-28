@@ -286,40 +286,87 @@ export async function createOrganizationClaim(
   }
 }
 
-export async function isOrganizationOwner(
+/** Ids of the spaces and initiatives a user represents, whatever their status. */
+export async function listRepresentedEntryIds(supabase: SupabaseClient, userId: string) {
+  // Representatives can read their colleagues' rows, so always filter by user.
+  const [spaces, initiatives] = await Promise.all([
+    supabase.from("spaces_representatives").select("space_id").eq("user_id", userId),
+    supabase.from("initiatives_representatives").select("initiative_id").eq("user_id", userId),
+  ]);
+  const error = spaces.error ?? initiatives.error;
+
+  if (error) {
+    throw new Error("Unable to load represented organizations.", { cause: error });
+  }
+
+  return [
+    ...(spaces.data ?? []).map((row) => String(row.space_id)),
+    ...(initiatives.data ?? []).map((row) => String(row.initiative_id)),
+  ];
+}
+
+export async function isRepresentative(
   supabase: SupabaseClient,
   userId: string,
   organizationId: string,
 ): Promise<boolean> {
+  const entryIds = await listRepresentedEntryIds(supabase, userId);
+
+  if (!entryIds.includes(organizationId)) {
+    return false;
+  }
+
   const { data, error } = await supabase
     .from("directory_entries")
     .select("id")
     .eq("id", organizationId)
-    .eq("owner_user_id", userId)
     .eq("status", "approved")
     .maybeSingle();
 
   if (error) {
-    throw new Error("Unable to check organization ownership.", { cause: error });
+    throw new Error("Unable to check organization access.", { cause: error });
   }
 
   return data !== null;
 }
 
-export async function getOrganizationOwnerUserId(organizationId: string): Promise<string | null> {
+/** Server-only: callers must check the viewer first and never expose the ids publicly. */
+export async function getRepresentativeUserIds(organizationId: string): Promise<string[]> {
   const admin = createSupabaseAdminClient();
-  const { data, error } = await admin
+  const entry = await admin
     .from("directory_entries")
-    .select("owner_user_id")
+    .select("id")
     .eq("id", organizationId)
     .eq("status", "approved")
     .maybeSingle();
 
-  if (error) {
-    throw new Error("Unable to load organization ownership.", { cause: error });
+  if (entry.error) {
+    throw new Error("Unable to load organization representatives.", { cause: entry.error });
   }
 
-  return typeof data?.owner_user_id === "string" ? data.owner_user_id : null;
+  if (!entry.data) {
+    return [];
+  }
+
+  const [spaces, initiatives] = await Promise.all([
+    admin
+      .from("spaces_representatives")
+      .select("user_id")
+      .eq("space_id", organizationId)
+      .order("created_at"),
+    admin
+      .from("initiatives_representatives")
+      .select("user_id")
+      .eq("initiative_id", organizationId)
+      .order("created_at"),
+  ]);
+  const error = spaces.error ?? initiatives.error;
+
+  if (error) {
+    throw new Error("Unable to load organization representatives.", { cause: error });
+  }
+
+  return [...(spaces.data ?? []), ...(initiatives.data ?? [])].map((row) => String(row.user_id));
 }
 
 function nullableText(value: unknown) {
@@ -336,22 +383,36 @@ export async function countIncompleteManagedOrganizations(
 }
 
 export async function listManagedOrganizations(supabase: SupabaseClient, userId: string) {
+  let entryIds: string[];
+
+  try {
+    entryIds = await listRepresentedEntryIds(supabase, userId);
+  } catch (error) {
+    const cause = error instanceof Error ? (error.cause as SupabaseQueryError) : null;
+
+    if (isMissingOwnershipSchemaError(cause)) {
+      console.warn("Ownership schema is unavailable; managed organizations will be hidden.", cause);
+
+      return [];
+    }
+
+    throw error;
+  }
+
+  if (entryIds.length === 0) {
+    return [];
+  }
+
   const { data, error } = await supabase
     .from("directory_entries")
     .select(
       "id, name, slug, updated_at, description, entrance_criteria, support_options, city, contact_email, website_url, logo_object_path",
     )
-    .eq("owner_user_id", userId)
+    .in("id", entryIds)
     .eq("status", "approved")
     .order("name");
 
   if (error) {
-    if (isMissingOwnershipSchemaError(error)) {
-      console.warn("Ownership schema is unavailable; managed organizations will be hidden.", error);
-
-      return [];
-    }
-
     throw new Error("Unable to load managed organizations.");
   }
 
@@ -531,10 +592,12 @@ export async function reviewOrganizationClaim(
   claimId: string,
   decision: "approved" | "rejected" | "needs_information",
   reviewNote: string | null,
+  replaceUserIds: string[] = [],
 ) {
   const { data, error } = await supabase.rpc("review_organization_claim", {
     claim_id: claimId,
     decision,
+    replace_user_ids: replaceUserIds,
     reviewer_note: reviewNote,
   });
 

@@ -64,7 +64,25 @@ function makeQueryBuilder(table: string, log: QueryLog[], fixtures: Record<strin
             };
           }
 
-          return queryResult(fixtures[table] ?? []);
+          // Submitted-logo reads filter further with not().
+          return {
+            ...queryResult(fixtures[table] ?? []),
+            not() {
+              const rows = (fixtures[table] ?? []) as Array<{ logo_object_path: string | null }>;
+
+              return queryResult(rows.filter((row) => row.logo_object_path));
+            },
+          };
+        },
+        // Other representatives of the submitted entries.
+        in() {
+          return {
+            neq(column: string, value: unknown) {
+              log.push({ column, operation: "neq", table, value });
+
+              return queryResult(fixtures[table] ?? []);
+            },
+          };
         },
       };
     },
@@ -72,8 +90,8 @@ function makeQueryBuilder(table: string, log: QueryLog[], fixtures: Record<strin
       log.push({ operation: "update", table, value });
 
       return {
-        eq(column: string, value: unknown) {
-          log.push({ column, operation: "eq", table, value });
+        in(column: string, value: unknown) {
+          log.push({ column, operation: "in", table, value });
 
           return { data: null, error: null };
         },
@@ -174,9 +192,9 @@ test("account export returns portable account and linked-record sections", async
 test("member account deletion removes media, clears submitted logos, revokes sessions, and deletes auth user", async () => {
   const { admin, authCalls, removedAvatarPaths, removedStoragePaths } = makeAdmin(
     {
-      initiatives: [{ logo_object_path: "user-1/init/logo.webp" }],
+      initiatives: [{ id: "init-1", logo_object_path: "user-1/init/logo.webp" }],
       initiatives_photos: [{ object_path: "user-1/init/photo.webp" }],
-      spaces: [{ logo_object_path: null }],
+      spaces: [{ id: "space-1", logo_object_path: null }],
       spaces_photos: [{ object_path: "user-1/space/photo.webp" }],
     },
     ["avatar.webp"],
@@ -192,6 +210,24 @@ test("member account deletion removes media, clears submitted logos, revokes ses
     { action: "signOut", token: "access-token" },
     { action: "deleteUser", userId: "user-1" },
   ]);
+});
+
+test("member account deletion keeps logos of entries someone else represents", async () => {
+  const { admin, log, removedStoragePaths } = makeAdmin({
+    spaces: [
+      { id: "shared", logo_object_path: "user-1/shared/logo.webp" },
+      { id: "sole", logo_object_path: "user-1/sole/logo.webp" },
+    ],
+    spaces_representatives: [{ entry_id: "shared" }],
+  });
+
+  await deleteMemberAccount("user-1", "access-token", admin as never);
+
+  assert.deepEqual(removedStoragePaths, [["user-1/sole/logo.webp"]]);
+  assert.deepEqual(
+    log.find((entry) => entry.operation === "in" && entry.table === "spaces")?.value,
+    ["sole"],
+  );
 });
 
 test("privileged or audited accounts require assisted deletion review", async () => {

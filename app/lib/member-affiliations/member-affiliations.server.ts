@@ -1,5 +1,5 @@
 import { projectPublicLocation } from "~/lib/organizations/location-privacy";
-import { getOrganizationOwnerUserId } from "~/lib/ownership/ownership.server";
+import { getRepresentativeUserIds } from "~/lib/ownership/ownership.server";
 import { createSupabaseAdminClient } from "~/lib/supabase.server";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -72,7 +72,7 @@ type SupabaseQueryError = {
 
 export function summarizeAffiliationConnections(
   rows: Array<{ relationship: MemberAffiliationRelationship; userId: string }>,
-  ownerUserId: string | null,
+  representativeUserIds: string[],
 ) {
   const counts = new Map<MemberAffiliationRelationship, number>();
 
@@ -80,16 +80,18 @@ export function summarizeAffiliationConnections(
     counts.set(row.relationship, (counts.get(row.relationship) ?? 0) + 1);
   }
 
-  if (ownerUserId && !rows.some((row) => row.userId === ownerUserId)) {
-    counts.set("member", (counts.get("member") ?? 0) + 1);
+  // A representative who also declared a connection is already counted.
+  const affiliatedUserIds = new Set(rows.map((row) => row.userId));
+  const additionalRepresentatives = representativeUserIds.filter(
+    (userId) => !affiliatedUserIds.has(userId),
+  ).length;
+
+  if (additionalRepresentatives > 0) {
+    counts.set("member", (counts.get("member") ?? 0) + additionalRepresentatives);
   }
 
-  const ownerIsAdditionalConnection = Boolean(
-    ownerUserId && !rows.some((row) => row.userId === ownerUserId),
-  );
-
   return {
-    total: rows.length + (ownerIsAdditionalConnection ? 1 : 0),
+    total: rows.length + additionalRepresentatives,
     relationships: counts,
   };
 }
@@ -412,10 +414,11 @@ export async function getOrganizationConnections(
     }
   }
 
-  // Ownership is separate from self-declared affiliations. Resolve only the
-  // approved entry's owner, and project only the identity fields needed here.
-  const ownerUserId = await getOrganizationOwnerUserId(organizationId);
-  const summary = summarizeAffiliationConnections(rows, ownerUserId);
+  // Representation is separate from self-declared affiliations. Resolve only the
+  // approved entry's representatives, and project only the identity fields needed here.
+  const representativeUserIds = await getRepresentativeUserIds(organizationId);
+  const representatives = new Set(representativeUserIds);
+  const summary = summarizeAffiliationConnections(rows, representativeUserIds);
   const profileIds = [...new Set(rows.map((row) => row.userId))];
   const profilesById = new Map<string, { avatarUrl: string | null; displayName: string }>();
 
@@ -437,46 +440,48 @@ export async function getOrganizationConnections(
     }
   }
 
-  if (ownerUserId) {
-    // RLS for affiliation profiles does not cover owners without an affiliation.
+  if (representativeUserIds.length > 0) {
+    // RLS for affiliation profiles does not cover representatives without an affiliation.
     // This narrow server-only read follows the auth and approved-entry checks.
-    const { data: owner, error } = await createSupabaseAdminClient()
+    const { data: representativeProfiles, error } = await createSupabaseAdminClient()
       .from("profiles")
-      .select("avatar_url, display_name")
-      .eq("id", ownerUserId)
-      .maybeSingle();
+      .select("id, avatar_url, display_name")
+      .in("id", representativeUserIds);
 
     if (error) {
-      throw new Error("Unable to load organization owner.", { cause: error });
+      throw new Error("Unable to load organization representatives.", { cause: error });
     }
 
-    if (owner) {
-      profilesById.set(ownerUserId, {
-        avatarUrl: String(owner.avatar_url ?? "").trim() || null,
-        displayName: String(owner.display_name ?? "").trim(),
+    for (const profile of representativeProfiles ?? []) {
+      profilesById.set(String(profile.id), {
+        avatarUrl: String(profile.avatar_url ?? "").trim() || null,
+        displayName: String(profile.display_name ?? "").trim(),
       });
     }
   }
 
   const members: PublicMemberAffiliationStats["members"] = rows.map((row) => ({
     avatarUrl: profilesById.get(row.userId)?.avatarUrl ?? null,
-    connectionRole: row.userId === ownerUserId ? "owner" : undefined,
+    connectionRole: representatives.has(row.userId) ? "owner" : undefined,
     displayName: profilesById.get(row.userId)?.displayName ?? "",
     relationship: row.relationship,
     userId: row.userId,
     visibility: row.visibility,
   }));
+  const affiliatedUserIds = new Set(members.map((member) => member.userId));
 
-  if (ownerUserId && !members.some((row) => row.userId === ownerUserId)) {
-    members.unshift({
-      avatarUrl: profilesById.get(ownerUserId)?.avatarUrl ?? null,
-      connectionRole: "owner",
-      displayName: profilesById.get(ownerUserId)?.displayName ?? "",
-      relationship: "member",
-      userId: ownerUserId,
-      visibility: "organization_page",
-    });
-  }
+  members.unshift(
+    ...representativeUserIds
+      .filter((userId) => !affiliatedUserIds.has(userId))
+      .map((userId) => ({
+        avatarUrl: profilesById.get(userId)?.avatarUrl ?? null,
+        connectionRole: "owner" as const,
+        displayName: profilesById.get(userId)?.displayName ?? "",
+        relationship: "member" as const,
+        userId,
+        visibility: "organization_page" as const,
+      })),
+  );
 
   return {
     members,

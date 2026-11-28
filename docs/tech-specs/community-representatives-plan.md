@@ -1,6 +1,7 @@
 # Community Representatives: Implementation Plan
 
-Status: phase 0 implemented on 2026-11-27. Phases 1 to 4 are proposed.
+Status: phases 0 and 1 implemented on 2026-11-27. Phases 2 to 4 are
+proposed.
 
 Phases 0 and 1 are released in three pull requests. See the
 [release plan](./community-representatives-release-plan.md).
@@ -228,9 +229,9 @@ representative or curator. This follows the connected-people pattern.
   invitations sent. Export and delete invitations addressed to the account's
   confirmed email, matched by email rather than user ID.
 
-Account deletion also clears logos on entries the person submitted, even when
-others manage them. Change this to skip entries that still have another
-representative, subject to the spec's open question on media.
+Account deletion keeps the logo of a submitted entry that someone else still
+represents. Photos the person uploaded are still removed (spec open question
+4), and the kept logo needs the same privacy and media-rights review.
 
 ### Routes and UI
 

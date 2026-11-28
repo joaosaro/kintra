@@ -1,6 +1,7 @@
 import { isCurator } from "~/lib/auth/require-curator.server";
 import { notifySubmissionReviewed } from "~/lib/notifications/review-outcome-notifications.server";
 import { howToJoinFromSupportOptions } from "~/lib/organizations/how-to-join";
+import { isRepresentative } from "~/lib/ownership/ownership.server";
 
 import { listSubmissionPhotosByOrganization } from "./media.server";
 import {
@@ -37,7 +38,7 @@ export async function getApprovedOrganizationEditorState(
 
   return {
     curatorAccess,
-    ownerAccess: submission.ownerUserId === userId,
+    ownerAccess: await isRepresentative(supabase, userId, submission.id),
     submission,
   };
 }
@@ -126,7 +127,7 @@ export async function listPendingSubmissions(supabase: SupabaseClient) {
     organizationLegalForm: row.organization_legal_form ?? null,
     organizationType:
       row.entry_type === "space" || row.entry_type === "initiative" ? row.entry_type : "initiative",
-    ownerUserId: row.owner_user_id ? String(row.owner_user_id) : null,
+    hasRepresentative: Boolean(row.owner_user_id),
     publicPositionStatus: row.public_position_status ?? null,
     publicPositionText: row.public_position_text ? String(row.public_position_text) : null,
     religiousAffiliationStatus: row.religious_affiliation_status ?? null,

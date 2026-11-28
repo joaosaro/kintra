@@ -6,12 +6,14 @@ import { Alert } from "~/components/ui/alert";
 import { Button, ButtonLink } from "~/components/ui/button";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
+import { ClaimRepresentativesFieldset } from "./claim-representatives-fieldset";
 import { OrganizationRemovalReviewCard } from "./organization-removal-review-card";
 import * as styles from "./ownership-page.css";
 import { UnownedOrganizationsSection } from "./unowned-organizations-section";
 
 import type { OwnerAssignmentResult, UnownedOrganization } from "~/lib/ownership/owner-assignment";
 import type {
+  ClaimRepresentative,
   OrganizationClaim,
   OrganizationRemovalRequest,
   OwnershipReviewActionError,
@@ -22,6 +24,7 @@ export type OwnershipReviewPageProps = {
   claims: OrganizationClaim[];
   ownerAssignment: OwnerAssignmentResult | null;
   removalRequests: OrganizationRemovalRequest[];
+  representatives: Record<string, ClaimRepresentative[]>;
   unowned: { organizations: UnownedOrganization[]; total: number };
   unownedQuery: string;
 };
@@ -31,6 +34,7 @@ export function OwnershipReviewPage({
   claims,
   ownerAssignment,
   removalRequests,
+  representatives,
   unowned,
   unownedQuery,
 }: OwnershipReviewPageProps) {
@@ -38,6 +42,7 @@ export function OwnershipReviewPage({
   const actionErrorMessages: Record<OwnershipReviewActionError, string> = {
     removal_confirmation: t("Confirm that you understand the organization will be removed."),
     removal_failed: t("We could not complete the removal review. Reload and try again."),
+    replace_selection: t("Select at least one representative to replace."),
   };
   const localizedPath = useLocalizedPath();
   const getClaimantLabel = (claim: OrganizationClaim) => {
@@ -70,57 +75,72 @@ export function OwnershipReviewPage({
           <p className={styles.muted}>{t("No profile claims need review.")}</p>
         ) : (
           <div className={styles.list}>
-            {claims.map((claim) => (
-              <article className={styles.card} key={claim.id}>
-                <div className={styles.cardHeader}>
-                  <div>
-                    <h2 className={styles.cardTitle}>{claim.organizationName}</h2>
-                    <p className={styles.muted}>{claim.organizationEmail}</p>
+            {claims.map((claim) => {
+              // The claimant is never one of the people a claim can replace.
+              const current = (representatives[claim.organizationId] ?? []).filter(
+                (representative) => representative.userId !== claim.claimantUserId,
+              );
+
+              return (
+                <article className={styles.card} key={claim.id}>
+                  <div className={styles.cardHeader}>
+                    <div>
+                      <h2 className={styles.cardTitle}>{claim.organizationName}</h2>
+                      <p className={styles.muted}>{claim.organizationEmail}</p>
+                    </div>
+                    <span className={styles.status}>{claim.status.replace("_", " ")}</span>
                   </div>
-                  <span className={styles.status}>{claim.status.replace("_", " ")}</span>
-                </div>
-                <p>
-                  <strong>{t("Requested by")}:</strong> {getClaimantLabel(claim)}
-                </p>
-                {claim.claimantEmail ? (
                   <p>
-                    <strong>{t("Email")}:</strong> {claim.claimantEmail}
+                    <strong>{t("Requested by")}:</strong> {getClaimantLabel(claim)}
                   </p>
-                ) : null}
-                <p>
-                  <strong>{t("Relationship")}:</strong> {claim.relationship.replaceAll("_", " ")}
-                </p>
-                {claim.roleTitle ? (
+                  {claim.claimantEmail ? (
+                    <p>
+                      <strong>{t("Email")}:</strong> {claim.claimantEmail}
+                    </p>
+                  ) : null}
                   <p>
-                    <strong>{t("Role or title")}:</strong> {claim.roleTitle}
+                    <strong>{t("Relationship")}:</strong> {claim.relationship.replaceAll("_", " ")}
                   </p>
-                ) : null}
-                <p className={styles.multiline}>
-                  <strong>{t("Verification note")}:</strong> {claim.verificationNote}
-                </p>
-                <Form className={styles.form} method="post" reloadDocument>
-                  <input name="claimId" type="hidden" value={claim.id} />
-                  <label className={styles.field}>
-                    <strong>{t("Review note")}</strong>
-                    <textarea className={styles.textarea} name="reviewNote" />
-                  </label>
-                  <div className={styles.actions}>
-                    <Button name="decision" type="submit" value="approved" variant="primary">
-                      {t("Approve claim")}
-                    </Button>
-                    <Button name="decision" type="submit" value="needs_information">
-                      {t("Request more information")}
-                    </Button>
-                    <Button name="decision" type="submit" value="rejected" variant="danger">
-                      {t("Reject claim")}
-                    </Button>
-                    <ButtonLink to={localizedPath(`/organizations/${claim.organizationSlug}`)}>
-                      {t("View profile")}
-                    </ButtonLink>
-                  </div>
-                </Form>
-              </article>
-            ))}
+                  {claim.roleTitle ? (
+                    <p>
+                      <strong>{t("Role or title")}:</strong> {claim.roleTitle}
+                    </p>
+                  ) : null}
+                  <p className={styles.multiline}>
+                    <strong>{t("Verification note")}:</strong> {claim.verificationNote}
+                  </p>
+                  <Form className={styles.form} method="post" reloadDocument>
+                    <input name="claimId" type="hidden" value={claim.id} />
+                    {current.length > 0 ? (
+                      <ClaimRepresentativesFieldset representatives={current} />
+                    ) : null}
+                    <label className={styles.field}>
+                      <strong>{t("Review note")}</strong>
+                      <textarea className={styles.textarea} name="reviewNote" />
+                    </label>
+                    <div className={styles.actions}>
+                      <Button name="decision" type="submit" value="approved" variant="primary">
+                        {current.length > 0 ? t("Add as representative") : t("Approve claim")}
+                      </Button>
+                      {current.length > 0 ? (
+                        <Button name="decision" type="submit" value="approved_replace">
+                          {t("Approve and replace")}
+                        </Button>
+                      ) : null}
+                      <Button name="decision" type="submit" value="needs_information">
+                        {t("Request more information")}
+                      </Button>
+                      <Button name="decision" type="submit" value="rejected" variant="danger">
+                        {t("Reject claim")}
+                      </Button>
+                      <ButtonLink to={localizedPath(`/organizations/${claim.organizationSlug}`)}>
+                        {t("View profile")}
+                      </ButtonLink>
+                    </div>
+                  </Form>
+                </article>
+              );
+            })}
           </div>
         )}
         {removalRequests.length > 0 ? (

@@ -922,6 +922,17 @@ const en = {
   "{{distance}} from you": "{{distance}} from you",
   "{{name}} logo": "{{name}} logo",
   "Active member or volunteer": "Active member or volunteer",
+  "Add as representative": "Add as representative",
+  "Approve and replace": "Approve and replace",
+  "Approved claim": "Approved claim",
+  "Assigned by a curator": "Assigned by a curator",
+  "Current representatives": "Current representatives",
+  "Had access before multiple representatives": "Had access before multiple representatives",
+  "Invited by a representative": "Invited by a representative",
+  "Select at least one representative to replace.":
+    "Select at least one representative to replace.",
+  "To replace access, select who to remove. Otherwise, everyone keeps it.":
+    "To replace access, select who to remove. Otherwise, everyone keeps it.",
   "Approve claim": "Approve claim",
   "Choose a relationship": "Choose a relationship",
   "Claim {{name}}": "Claim {{name}}",
