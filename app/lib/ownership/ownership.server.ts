@@ -72,7 +72,6 @@ function isMissingOwnershipSchemaError(error: SupabaseQueryError | null) {
     error.code === "PGRST205" ||
     error.code === "PGRST202" ||
     message.includes("spaces_claims") ||
-    message.includes("_representatives") ||
     message.includes("initiatives_claims") ||
     message.includes("owner_user_id")
   );

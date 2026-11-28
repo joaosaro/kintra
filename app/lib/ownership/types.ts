@@ -60,6 +60,8 @@ export type RepresentativeSource = "assignment" | "claim" | "invitation" | "lega
 
 export type ClaimRepresentative = {
   displayName: string;
+  /** Account email, for curators only. Null when it could not be loaded. */
+  email: string | null;
   source: RepresentativeSource;
   userId: string;
 };

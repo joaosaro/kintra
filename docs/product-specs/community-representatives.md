@@ -135,7 +135,9 @@ Kintrae-managed. The public record does not change.
 Any representative can ask for the community to be removed. Curator approval is
 still required, and approval still archives rather than deletes. There is one
 pending request per community. All representatives see it, with its reason and
-status, and the others are emailed when it is filed and when it is decided.
+status, and the others are emailed when it is filed and when it is decided. If a curator replaces the
+person who filed it, a pending request is closed. If that person leaves
+voluntarily, it stays pending.
 
 ### Claims
 
@@ -215,6 +217,9 @@ All are in English or Portuguese, and none include private claim details.
   account.
 - Account data export includes representative access and invitations sent and
   received.
+- Deleting an account removes the logos of communities it submitted, except
+  where someone else still represents the community. This needs the privacy and
+  media-rights review in open question 4.
 - Deleting an account removes its representative access and cancels its pending
   invitations. If it was the only representative, the community becomes
   Kintrae-managed.

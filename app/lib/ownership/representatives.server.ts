@@ -1,3 +1,4 @@
+import { loadAccountContact } from "~/lib/auth/account-contact.server";
 import { createSupabaseAdminClient } from "~/lib/supabase.server";
 
 import type { ClaimRepresentative, RepresentativeSource } from "./types";
@@ -12,7 +13,7 @@ type RepresentativeRow = {
 
 /**
  * Current representatives of each entry, for curator claim review. Callers must
- * require a curator first: names come from a service-role profile read.
+ * require a curator first: names and account emails come from service-role reads.
  */
 export async function listRepresentativesByEntry(
   supabase: SupabaseClient,
@@ -44,10 +45,12 @@ export async function listRepresentativesByEntry(
     return {};
   }
 
-  const profiles = await createSupabaseAdminClient()
-    .from("profiles")
-    .select("id, display_name")
-    .in("id", [...new Set(rows.map((row) => row.user_id))]);
+  const userIds = [...new Set(rows.map((row) => row.user_id))];
+  const [profiles, contacts] = await Promise.all([
+    createSupabaseAdminClient().from("profiles").select("id, display_name").in("id", userIds),
+    Promise.all(userIds.map(async (id) => [id, await loadAccountContact(id)] as const)),
+  ]);
+  const emailsById = new Map(contacts.map(([id, contact]) => [id, contact?.email ?? null]));
 
   if (profiles.error) {
     throw new Error("Unable to load representative names.", { cause: profiles.error });
@@ -63,6 +66,7 @@ export async function listRepresentativesByEntry(
   )) {
     (byEntry[row.entry_id] ??= []).push({
       displayName: namesById.get(row.user_id) ?? "",
+      email: emailsById.get(row.user_id) ?? null,
       source: row.source,
       userId: row.user_id,
     });
