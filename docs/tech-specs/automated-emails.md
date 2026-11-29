@@ -4,7 +4,7 @@ As of 2026-10-19.
 
 ## Overview
 
-Kintrae sends 16 kinds of automated email: 8 to the Kintrae team and 8 to users. All of them except sign-in codes go through [Resend](https://resend.com) from the app server. Sign-in codes are sent by Supabase Auth from its own templates.
+Kintrae sends 17 kinds of automated email: 8 to the Kintrae team and 9 to users. All of them except sign-in codes go through [Resend](https://resend.com) from the app server. Sign-in codes are sent by Supabase Auth from its own templates.
 
 Every app email is sent during the request that triggers it. If Resend is not configured or the send fails, the action still succeeds and the error is only logged. Team emails set Reply-To to the person who triggered them, so the team can answer by replying.
 
@@ -27,7 +27,7 @@ The collaboration, support and error-report forms are rate limited per sender an
 
 ## Emails to users
 
-Eight emails go to the person a decision or sign-in is about. Review outcomes are written in the recipient's profile language (Portuguese or English). Sign-in codes are bilingual in one email.
+Nine emails go to the person a decision or sign-in is about. Review outcomes are written in the recipient's profile language (Portuguese or English). Sign-in codes are bilingual in one email.
 
 | Email                   | Sent when                                                                                             | Subject (English)                                 | Link in email                               | Code                                                                                                       |
 | ----------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
@@ -38,6 +38,7 @@ Eight emails go to the person a decision or sign-in is about. Review outcomes ar
 | Claim needs information | A curator asks a claimant for more information                                                        | More information needed for your claim: {name}    | My organizations; Reply-To goes to the team | `notifyClaimReviewed` (same file)                                                                          |
 | Claim rejected          | A curator rejects an ownership claim                                                                  | Update on your ownership claim: {name}            | My organizations                            | `notifyClaimReviewed` (same file)                                                                          |
 | Owner assigned          | A curator makes an existing user the owner of a community without one, from the ownership review page | You now manage {name} on Kintrae                  | My organizations                            | `notifyOwnershipAssigned` (same file)                                                                      |
+| Representative added    | A representative or curator adds a person on the representatives page                                 | You now manage {name} on Kintrae                  | My organizations                            | `notifyRepresentativeAdded` (`review-outcome-notifications.server.ts`)                                     |
 | Legal notice outcome    | A moderator records a decision on a legal notice (content report)                                     | Kintrae notice outcome — {reference}              | None; includes outcome and redress          | `notifyLegalNoticeOutcome` in `app/lib/legal/notice-notifications.server.ts`                               |
 
 The community-approved email also says an ownership claim was opened when the submitter ticked "I represent this community". Claim emails include the curator's note when there is one.

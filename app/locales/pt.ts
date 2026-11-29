@@ -941,11 +941,45 @@ const pt = {
   "Assigned by a curator": "Atribuído pela curadoria",
   "Current representatives": "Representantes atuais",
   "Had access before multiple representatives": "Tinha acesso antes de haver vários representantes",
-  "Invited by a representative": "Convidado por um representante",
   "Select at least one representative to replace.":
     "Seleciona pelo menos um representante a substituir.",
   "To replace access, select who to remove. Otherwise, everyone keeps it.":
     "Para substituir o acesso, seleciona quem remover. Caso contrário, todos o mantêm.",
+  "Add representative": "Adicionar representante",
+  "Add representatives": "Adicionar representantes",
+  "Added by a representative": "Adicionado por um representante",
+  "As a curator, you can add or remove who manages this profile.":
+    "Como curador, podes adicionar ou remover quem gere este perfil.",
+  "Confirm and stop managing": "Confirmar e deixar de gerir",
+  "Confirm removal": "Confirmar remoção",
+  "Enter the person's account email.": "Indica o email da conta da pessoa.",
+  "Everyone here has the same access to this profile.":
+    "Todas as pessoas aqui têm o mesmo acesso a este perfil.",
+  "No Kintrae account uses that email. Ask the person to sign in to Kintrae once, then add them.":
+    "Nenhuma conta Kintrae usa esse email. Pede à pessoa que inicie sessão na Kintrae uma vez e depois adiciona-a.",
+  "No one represents this organization yet.": "Ainda ninguém representa esta organização.",
+  "Person's account email": "Email da conta da pessoa",
+  "Representative added.": "Representante adicionado.",
+  Representatives: "Representantes",
+  "Representatives - Kintrae": "Representantes - Kintrae",
+  "Signed-in Kintrae users can see your name and picture as its representative. If you do not want this, open My organizations and choose Stop managing.":
+    "As pessoas com sessão iniciada na Kintrae podem ver o teu nome e fotografia como representante. Se não quiseres isto, abre As minhas organizações e escolhe deixar de gerir.",
+  "That person is already a representative.": "Essa pessoa já é representante.",
+  "They get access right away, with the same rights as you: they can edit the profile and add other representatives. Only Kintrae can remove them.":
+    "Fica com acesso de imediato e com os mesmos direitos que tu: pode editar o perfil e adicionar outros representantes. Só a Kintrae a pode remover.",
+  "We could not add this person. Try again.":
+    "Não foi possível adicionar esta pessoa. Tenta novamente.",
+  "We could not remove this representative. Reload and try again.":
+    "Não foi possível remover este representante. Recarrega e tenta novamente.",
+  "With no representatives left, Kintrae manages the profile.":
+    "Sem representantes, a Kintrae passa a gerir o perfil.",
+  "You have reached the daily limit for adding people. Try again tomorrow.":
+    "Atingiste o limite diário para adicionar pessoas. Tenta novamente amanhã.",
+  "You were added as a representative of {{name}}. You can now edit its profile and add other representatives.":
+    "Foste adicionado como representante de {{name}}. Já podes editar o perfil e adicionar outros representantes.",
+  "You will no longer be able to edit this profile.": "Vais deixar de poder editar este perfil.",
+  "{{name}} will no longer be able to edit this profile.":
+    "{{name}} vai deixar de poder editar este perfil.",
   "Approve claim": "Aprovar pedido",
   "Choose a relationship": "Escolhe uma relação",
   "Claim {{name}}": "Reivindicar {{name}}",

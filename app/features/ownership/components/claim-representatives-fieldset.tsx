@@ -16,7 +16,7 @@ export function ClaimRepresentativesFieldset({
   const sourceLabels: Record<RepresentativeSource, string> = {
     assignment: t("Assigned by a curator"),
     claim: t("Approved claim"),
-    invitation: t("Invited by a representative"),
+    invitation: t("Added by a representative"),
     legacy: t("Had access before multiple representatives"),
   };
 

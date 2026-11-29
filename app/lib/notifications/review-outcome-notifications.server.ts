@@ -8,6 +8,7 @@ import type en from "~/locales/en";
 type NotificationKind =
   | "organization_claim_review"
   | "organization_owner_assignment"
+  | "organization_representative_added"
   | "organization_submission_review";
 
 type OutcomeEmail = {
@@ -187,6 +188,25 @@ export async function notifyOwnershipAssigned({
     action: { label: "Manage your organizations", path: "/profile/organizations" },
     paragraphs: [
       "A Kintrae curator made you the representative of {{name}}. You can now edit its profile on Kintrae.",
+    ],
+    subject: "You now manage {{name}} on Kintrae",
+  });
+}
+
+export async function notifyRepresentativeAdded({
+  organizationName,
+  siteUrl,
+  userId,
+}: {
+  organizationName: string;
+  siteUrl: string;
+  userId: string;
+}) {
+  await sendOutcomeEmail("organization_representative_added", userId, organizationName, siteUrl, {
+    action: { label: "Manage your organizations", path: "/profile/organizations" },
+    paragraphs: [
+      "You were added as a representative of {{name}}. You can now edit its profile and add other representatives.",
+      "Signed-in Kintrae users can see your name and picture as its representative. If you do not want this, open My organizations and choose Stop managing.",
     ],
     subject: "You now manage {{name}} on Kintrae",
   });

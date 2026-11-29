@@ -37,6 +37,15 @@ export function ProfileManageBar({ isCurator, isOwner, organization }: ProfileMa
         <Icon name="pencil" />
         {isOwner ? t("Edit profile") : t("Edit as curator")}
       </ButtonLink>
+      {organization.isUmbrella ? null : (
+        <ButtonLink
+          size="sm"
+          to={localizedPath(`/organizations/${organization.slug}/representatives`)}
+          variant="secondary"
+        >
+          {t("Representatives")}
+        </ButtonLink>
+      )}
     </div>
   );
 }

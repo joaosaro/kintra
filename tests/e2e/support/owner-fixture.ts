@@ -279,3 +279,94 @@ export async function createCuratorFixture(baseURL: string): Promise<CuratorFixt
     throw error;
   }
 }
+
+export type TeamMember = {
+  cookies: Array<{ name: string; url: string; value: string }>;
+  email: string;
+};
+
+export type TeamFixture = {
+  curator: TeamMember;
+  dispose: () => Promise<void>;
+  first: TeamMember;
+  second: TeamMember;
+  slug: string;
+};
+
+// An approved organization with one representative, a colleague who is not one
+// yet, and a curator.
+export async function createTeamFixture(baseURL: string): Promise<TeamFixture> {
+  if (!hasLocalSupabase) {
+    throw new Error("Team fixture only runs against a local Supabase stack.");
+  }
+
+  const id = randomUUID().slice(0, 8);
+  const password = `pw-${randomUUID()}`;
+  const slug = `e2e-team-org-${id}`;
+  const spaceId = randomUUID();
+  const admin = createClient(url, serviceRoleKey, { auth: { persistSession: false } });
+  const userIds: string[] = [];
+  const emails = {
+    curator: `e2e-team-curator-${id}@example.test`,
+    first: `e2e-team-first-${id}@example.test`,
+    second: `e2e-team-second-${id}@example.test`,
+  };
+
+  async function createUser(email: string) {
+    const { data: created, error } = await admin.auth.admin.createUser({
+      email,
+      email_confirm: true,
+      password,
+    });
+
+    if (error || !created.user) {
+      throw new Error(`Unable to create ${email}: ${error?.message}`);
+    }
+
+    userIds.push(created.user.id);
+
+    return created.user.id;
+  }
+
+  const dispose = async () => {
+    runSql(`
+      delete from public.organization_representative_events where organization_id = '${spaceId}';
+      delete from public.spaces where id = '${spaceId}';
+    `);
+
+    for (const userId of userIds) {
+      await admin.auth.admin.deleteUser(userId);
+    }
+  };
+
+  try {
+    const firstId = await createUser(emails.first);
+    await createUser(emails.second);
+    const curatorId = await createUser(emails.curator);
+
+    runSql(`
+      insert into public.user_roles (user_id, role) values ('${curatorId}', 'curator')
+      on conflict (user_id) do update set role = excluded.role;
+      insert into public.spaces (id, name, slug, status)
+      values ('${spaceId}', 'E2E Team Org ${id}', '${slug}', 'approved');
+      insert into public.spaces_representatives (space_id, user_id, source)
+      values ('${spaceId}', '${firstId}', 'assignment');
+    `);
+
+    const member = async (email: string) => ({
+      cookies: await signIn(baseURL, email, password),
+      email,
+    });
+
+    return {
+      curator: await member(emails.curator),
+      dispose,
+      first: await member(emails.first),
+      second: await member(emails.second),
+      slug,
+    };
+  } catch (error) {
+    await dispose();
+    throw error;
+  }
+}

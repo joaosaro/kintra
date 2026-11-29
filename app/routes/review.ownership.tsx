@@ -29,9 +29,11 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     listUnownedOrganizations(supabase, unownedQuery),
   ]);
 
-  const representatives = await listRepresentativesByEntry(supabase, [
-    ...new Set(claims.map((claim) => claim.organizationId)),
-  ]);
+  const representatives = await listRepresentativesByEntry(
+    supabase,
+    [...new Set(claims.map((claim) => claim.organizationId))],
+    { includeEmails: true },
+  );
 
   return data({ claims, removalRequests, representatives, unowned, unownedQuery }, { headers });
 }
