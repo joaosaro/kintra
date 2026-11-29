@@ -3,13 +3,36 @@ export const lisbonMetropolitanArea = "lisbon-metropolitan-area";
 const coimbraRegion = "coimbra-region";
 const madeiraRegion = "madeira";
 
+/** localStorage key that turns test-only places on in one browser. */
+export const testLocationsStorageKey = "kintrae:show-test-locations";
+
 /**
- * Test-only places, for trying location scenarios. Shown in development, and
- * elsewhere only when VITE_SHOW_TEST_LOCATIONS is "true", so they never reach
+ * Test-only places, for trying location scenarios. Shown in development, when
+ * VITE_SHOW_TEST_LOCATIONS is "true" at build time, or in a browser where
+ * localStorage holds `kintrae:show-test-locations = "true"`. They never reach
  * the public directory by accident.
  */
-export const showTestLocations =
+const showTestLocationsInBuild =
   import.meta.env.DEV || import.meta.env.VITE_SHOW_TEST_LOCATIONS === "true";
+
+function readBrowserFlag() {
+  if (typeof window === "undefined") {
+    return false;
+  }
+
+  try {
+    return window.localStorage.getItem(testLocationsStorageKey) === "true";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The server can't read localStorage, so a browser-only opt-in is true here
+ * but false in the server render. UI rendered on the server should use
+ * useCityOptions to avoid a hydration mismatch.
+ */
+export const showTestLocations = showTestLocationsInBuild || readBrowserFlag();
 
 const allLocationRegions = [
   {
@@ -324,13 +347,22 @@ const allCities = [
   },
 ] as const;
 
+function isTestOnly(place: object) {
+  return "testOnly" in place && place.testOnly === true;
+}
+
 function isVisible(place: object) {
-  return showTestLocations || !("testOnly" in place && place.testOnly);
+  return showTestLocations || !isTestOnly(place);
 }
 
 export const locationRegions = allLocationRegions.filter((region) => isVisible(region));
 
 export const cities = allCities.filter((city) => isVisible(city));
+
+/** The cities the server renders: test cities only when the build turns them on. */
+export const serverRenderedCities = allCities.filter(
+  (city) => showTestLocationsInBuild || !isTestOnly(city),
+);
 
 /** Every city, including test ones; for build scripts that generate areas. */
 export { allCities };

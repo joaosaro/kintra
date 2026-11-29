@@ -3,8 +3,8 @@ import { useTranslation } from "react-i18next";
 
 import { Field, Select } from "~/components/ui/field";
 import { LocationVisibilityOptions } from "~/features/organizations/components/location-visibility-options";
-import { cities } from "~/lib/organizations/cities";
 import { getMapStartView } from "~/lib/organizations/map-start-view";
+import { useCityOptions } from "~/lib/organizations/use-city-options";
 
 import { AddressAutocomplete } from "./address-autocomplete";
 import { ErrorText } from "./error-text";
@@ -25,6 +25,7 @@ export function SubmissionLocationSection({
   values,
 }: SubmissionLocationSectionProps) {
   const { t } = useTranslation();
+  const cityOptions = useCityOptions();
   const [neighborhood, setNeighborhood] = useState(values.neighborhood);
 
   return (
@@ -44,7 +45,7 @@ export function SubmissionLocationSection({
             onChange={(event) => onCityChange(event.target.value)}
           >
             <option value="">{t("Not specified")}</option>
-            {cities.map((city) => (
+            {cityOptions.map((city) => (
               <option key={city.key} value={city.key}>
                 {city.label}
               </option>
