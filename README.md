@@ -103,6 +103,41 @@ Do not set `TEAM_JOIN_FROM_EMAIL` to a Gmail address. Resend requires the
 have verified in Resend. User replies are handled through the form submitter's
 email as the reply-to address.
 
+## Test Locations
+
+Madeira › Ilhas Desertas is a test-only place: an uninhabited nature reserve,
+so no real community can be listed there. Use it to try location scenarios
+(exact pins, neighborhood and city areas, several entries in one area).
+
+It always shows in `npm run dev`. On a deployed site (production or a Vercel
+preview) it's hidden unless one of these is true:
+
+- **Your browser only:** open the browser's developer tools (right-click the
+  page › **Inspect**, or `Cmd+Option+I` on macOS / `Ctrl+Shift+I` on Windows
+  and Linux), go to the **Console** tab, and run:
+
+  ```js
+  localStorage.setItem("kintrae:show-test-locations", "true");
+  location.reload();
+  ```
+
+  To hide it again:
+
+  ```js
+  localStorage.removeItem("kintrae:show-test-locations");
+  location.reload();
+  ```
+
+  The setting is saved per browser and per site, so it doesn't affect anyone
+  else. It doesn't carry over to a private window or another browser.
+
+- **Everyone on a deployment:** set `VITE_SHOW_TEST_LOCATIONS=true` in that
+  environment and redeploy. The value is read at build time.
+
+Vercel previews use the production Supabase project, so test entries you create
+anywhere except local development land in the production database. Delete them
+when you're done.
+
 ## Project Structure
 
 - `app/routes.ts`: React Router route configuration.

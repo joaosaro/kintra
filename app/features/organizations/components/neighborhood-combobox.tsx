@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Combobox } from "~/components/ui/combobox";
-import { cities } from "~/lib/organizations/cities";
+import { allCities } from "~/lib/organizations/cities";
 
 export function NeighborhoodCombobox({
   city,
@@ -16,7 +16,9 @@ export function NeighborhoodCombobox({
   const { t } = useTranslation();
   const [selected, setSelected] = useState(initialValue);
 
-  const cityData = cities.find((item) => item.key === city);
+  // Look up every city so the server and browser render the same list for a
+  // saved test city, whether or not this browser shows test places.
+  const cityData = allCities.find((item) => item.key === city);
   const neighborhoods = (cityData?.neighborhoods as string[] | undefined) ?? [];
 
   return (
