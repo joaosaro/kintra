@@ -77,9 +77,11 @@ E2E tests use the configured Supabase instance (no local Docker setup or seeding
 - Tests must not send emails or external notifications. Every Resend email goes through `sendEmail` (`app/lib/email/send-email.server.ts`), which only logs when `EMAIL_DELIVERY=disabled`. The Playwright dev server and the `npm run e2e` scripts set it. A dev server that is already running is reused as it is, so start it with `EMAIL_DELIVERY=disabled npm run dev` (or set it in `.env.local`) before running E2E against it.
 - Tests skip if `VITE_SUPABASE_URL` or `VITE_SUPABASE_PUBLISHABLE_KEY` are missing
 
+Never run a throwaway test that creates data without the same local-only guard (`hasLocalSupabase`): without local variables, Playwright loads `.env`, which may point to production.
+
 **Why:** This keeps the E2E suite lightweight, fast, and safe to run against production-like instances without risking data corruption.
 
-**Local-only exceptions (tagged `@local-supabase`):** `tests/e2e/owner-media.spec.ts` creates its own organization owner and organization, signs in as that owner, uploads and removes a logo and photo, then deletes everything. `tests/e2e/organization-claim.spec.ts` creates a user with no roles and an approved organization nobody owns, signs in, submits an ownership claim, checks it appears under the user's organizations, then deletes everything. Both use the service-role key and `docker exec` into the local database, so they run only when `VITE_SUPABASE_URL` points at `127.0.0.1` or `localhost` and is skipped otherwise. Never point it at a hosted project.
+**Local-only exceptions (tagged `@local-supabase`):** `tests/e2e/owner-media.spec.ts` creates its own organization owner and organization, signs in as that owner, uploads and removes a logo and photo, then deletes everything. `tests/e2e/organization-claim.spec.ts` creates a user with no roles and an approved organization nobody owns, signs in, submits an ownership claim, checks it appears under the user's organizations, then deletes everything. `tests/e2e/organization-representatives.spec.ts` creates a representative, a colleague, a curator and an organization, adds the colleague, removes and leaves, then deletes everything. They use the service-role key and `docker exec` into the local database, so they run only when `VITE_SUPABASE_URL` points at `127.0.0.1` or `localhost` and is skipped otherwise. Never point it at a hosted project.
 
 To run them locally, start the stack and run the script, which exports the local URL and keys for that run only and applies pending migrations:
 

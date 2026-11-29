@@ -89,6 +89,11 @@ export function MyOrganizationsPage({
                     >
                       {t("Manage organization")}
                     </ButtonLink>
+                    <ButtonLink
+                      to={localizedPath(`/organizations/${organization.slug}/representatives`)}
+                    >
+                      {t("Add representatives")}
+                    </ButtonLink>
                     <ButtonLink to={localizedPath(`/organizations/${organization.slug}`)}>
                       {t("View profile")}
                     </ButtonLink>

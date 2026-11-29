@@ -44,6 +44,18 @@ const exportQueries: readonly ExportQuery[] = [
     column: "user_id",
   },
   {
+    name: "representative_changes_made",
+    table: "organization_representative_events",
+    select: "organization_id, event, created_at",
+    column: "actor_user_id",
+  },
+  {
+    name: "representative_changes_about_you",
+    table: "organization_representative_events",
+    select: "organization_id, event, created_at",
+    column: "subject_user_id",
+  },
+  {
     name: "space_affiliations",
     table: "spaces_member_affiliations",
     select: "*",

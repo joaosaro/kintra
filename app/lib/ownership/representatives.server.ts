@@ -12,12 +12,15 @@ type RepresentativeRow = {
 };
 
 /**
- * Current representatives of each entry, for curator claim review. Callers must
- * require a curator first: names and account emails come from service-role reads.
+ * Current representatives of each entry. Callers must first check that the viewer
+ * is a curator, or represents the entry: names come from a service-role read.
+ * Account emails are for curators only, so representatives pass includeEmails
+ * false.
  */
 export async function listRepresentativesByEntry(
   supabase: SupabaseClient,
   entryIds: string[],
+  { includeEmails }: { includeEmails: boolean },
 ): Promise<Record<string, ClaimRepresentative[]>> {
   if (entryIds.length === 0) {
     return {};
@@ -48,7 +51,9 @@ export async function listRepresentativesByEntry(
   const userIds = [...new Set(rows.map((row) => row.user_id))];
   const [profiles, contacts] = await Promise.all([
     createSupabaseAdminClient().from("profiles").select("id, display_name").in("id", userIds),
-    Promise.all(userIds.map(async (id) => [id, await loadAccountContact(id)] as const)),
+    Promise.all(
+      (includeEmails ? userIds : []).map(async (id) => [id, await loadAccountContact(id)] as const),
+    ),
   ]);
   const emailsById = new Map(contacts.map(([id, contact]) => [id, contact?.email ?? null]));
 

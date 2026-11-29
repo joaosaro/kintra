@@ -928,11 +928,45 @@ const en = {
   "Assigned by a curator": "Assigned by a curator",
   "Current representatives": "Current representatives",
   "Had access before multiple representatives": "Had access before multiple representatives",
-  "Invited by a representative": "Invited by a representative",
   "Select at least one representative to replace.":
     "Select at least one representative to replace.",
   "To replace access, select who to remove. Otherwise, everyone keeps it.":
     "To replace access, select who to remove. Otherwise, everyone keeps it.",
+  "Add representative": "Add representative",
+  "Add representatives": "Add representatives",
+  "Added by a representative": "Added by a representative",
+  "As a curator, you can add or remove who manages this profile.":
+    "As a curator, you can add or remove who manages this profile.",
+  "Confirm and stop managing": "Confirm and stop managing",
+  "Confirm removal": "Confirm removal",
+  "Enter the person's account email.": "Enter the person's account email.",
+  "Everyone here has the same access to this profile.":
+    "Everyone here has the same access to this profile.",
+  "No Kintrae account uses that email. Ask the person to sign in to Kintrae once, then add them.":
+    "No Kintrae account uses that email. Ask the person to sign in to Kintrae once, then add them.",
+  "No one represents this organization yet.": "No one represents this organization yet.",
+  "Person's account email": "Person's account email",
+  "Representative added.": "Representative added.",
+  Representatives: "Representatives",
+  "Representatives - Kintrae": "Representatives - Kintrae",
+  "Signed-in Kintrae users can see your name and picture as its representative. If you do not want this, open My organizations and choose Stop managing.":
+    "Signed-in Kintrae users can see your name and picture as its representative. If you do not want this, open My organizations and choose Stop managing.",
+  "That person is already a representative.": "That person is already a representative.",
+  "They get access right away, with the same rights as you: they can edit the profile and add other representatives. Only Kintrae can remove them.":
+    "They get access right away, with the same rights as you: they can edit the profile and add other representatives. Only Kintrae can remove them.",
+  "We could not add this person. Try again.": "We could not add this person. Try again.",
+  "We could not remove this representative. Reload and try again.":
+    "We could not remove this representative. Reload and try again.",
+  "With no representatives left, Kintrae manages the profile.":
+    "With no representatives left, Kintrae manages the profile.",
+  "You have reached the daily limit for adding people. Try again tomorrow.":
+    "You have reached the daily limit for adding people. Try again tomorrow.",
+  "You were added as a representative of {{name}}. You can now edit its profile and add other representatives.":
+    "You were added as a representative of {{name}}. You can now edit its profile and add other representatives.",
+  "You will no longer be able to edit this profile.":
+    "You will no longer be able to edit this profile.",
+  "{{name}} will no longer be able to edit this profile.":
+    "{{name}} will no longer be able to edit this profile.",
   "Approve claim": "Approve claim",
   "Choose a relationship": "Choose a relationship",
   "Claim {{name}}": "Claim {{name}}",

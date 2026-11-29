@@ -73,7 +73,8 @@ available, and verification notes. Once a curator accepts the claim, the
 representative can manage the organization from their profile area and the
 profile shows representative-managed status. A community can have several
 representatives with the same rights. Any of them can edit the profile and ask
-for removal, and all of them see removal requests. See
+for removal, and all of them see removal requests. Only the first needs a
+curator; any representative can then add others by account email. See
 [Community Representatives](./community-representatives.md).
 
 The account profile lists the approved spaces and initiatives the signed-in
