@@ -45,6 +45,10 @@ jobs:
         run: npx --yes vercel@latest pull --yes --environment=preview --token=${{ secrets.VERCEL_TOKEN }}
 
       - name: Build
+        env:
+          # Uploads source maps to Sentry; without the secret the build skips them.
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ENVIRONMENT: preview
         run: npx --yes vercel@latest build --token=${{ secrets.VERCEL_TOKEN }}
 
       - name: Deploy
@@ -108,6 +112,10 @@ jobs:
         run: npx --yes vercel@latest pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
 
       - name: Build
+        env:
+          # Uploads source maps to Sentry; without the secret the build skips them.
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ENVIRONMENT: production
         run: npx --yes vercel@latest build --prod --token=${{ secrets.VERCEL_TOKEN }}
 
       - name: Deploy
