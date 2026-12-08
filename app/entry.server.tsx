@@ -10,16 +10,14 @@ import { renderToPipeableStream } from "react-dom/server";
 import { ServerRouter } from "react-router";
 
 import type { RenderToPipeableStreamOptions } from "react-dom/server";
-import type { EntryContext, HandleErrorFunction } from "react-router";
+import type { EntryContext } from "react-router";
 
 // React Router's default server entry, revealed so the HTML response declares
 // its charset (`text/html; charset=utf-8`) and so Sentry can report server
 // errors, trace requests, and link browser traces to them.
 export const streamTimeout = 5_000;
 
-export const handleError: HandleErrorFunction = Sentry.createSentryHandleError({
-  logErrors: true,
-});
+export { handleError } from "~/lib/monitoring/handle-error.server";
 
 export const instrumentations = [Sentry.createSentryServerInstrumentation()];
 
