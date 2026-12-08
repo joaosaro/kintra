@@ -50,7 +50,11 @@ location. Kintrae does not request browser geolocation permission.
 OpenFreeMap/Cloudflare receives map requests; Photon receives typed address
 queries; OpenStreetMap Nominatim receives boundary queries; Supabase receives
 authentication, database, and storage requests; Google receives OAuth requests
-only when that sign-in method is selected. These requests may expose ordinary
+only when that sign-in method is selected. Sentry (EU region) receives error
+reports and sampled performance traces from the browser when a DSN is
+configured; the SDK sets no cookies, writes nothing to local or session storage,
+sends no user identity, and Session Replay is off. Re-run this assessment before
+enabling Replay, the feedback widget, or user identification. These requests may expose ordinary
 network metadata. Sensitive or confidential addresses must not be entered into
 geocoding fields.
 
