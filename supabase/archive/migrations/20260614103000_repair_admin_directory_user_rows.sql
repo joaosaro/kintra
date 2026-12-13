@@ -38,7 +38,7 @@ insert into public.user_roles (
 select
   users.id,
   case
-    when lower(coalesce(users.email, '')) = 'joaovlsaro@gmail.com'
+    when lower(coalesce(users.email, '')) = 'admin@example.com'
       then 'admin'::public.app_role
     else 'member'::public.app_role
   end,
@@ -56,7 +56,7 @@ set
 from auth.users
 where
   auth.users.id = public.user_roles.user_id
-  and lower(coalesce(auth.users.email, '')) = 'joaovlsaro@gmail.com';
+  and lower(coalesce(auth.users.email, '')) = 'admin@example.com';
 
 create or replace function private.admin_list_users(
   search_query text default null,
