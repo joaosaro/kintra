@@ -48,6 +48,14 @@ export function initAnalytics() {
   posthog.init(projectToken, {
     api_host: host,
     autocapture: false,
+    // Page titles can hold a member's name or an unpublished title.
+    before_send: (event) => {
+      if (event) {
+        delete event.properties.title;
+      }
+
+      return event;
+    },
     capture_pageview: "history_change",
     // Searches can hold a name or email, and `next` can carry a search along.
     custom_personal_data_properties: ["q", "next"],

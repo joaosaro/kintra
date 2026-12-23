@@ -63,3 +63,20 @@ test("page views keep the address but not the search text", () => {
     "https://kintrae.org/en/login?next=<masked>",
   );
 });
+
+test("replay hides page metadata and preloaded images", () => {
+  const image = {
+    ...element({ tagName: "LINK" }),
+    getAttribute: (name: string) => (name === "as" ? "image" : null),
+  } as unknown as Element;
+
+  assert.equal(
+    maskReplayAttribute("content", "Sofia Almeida - Kintrae", element({ tagName: "META" })),
+    "",
+  );
+  assert.equal(maskReplayAttribute("href", "https://example.org/avatar.png", image), "");
+  assert.equal(
+    maskReplayAttribute("href", "/assets/app.css", element({ tagName: "LINK" })),
+    "/assets/app.css",
+  );
+});

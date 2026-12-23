@@ -42,7 +42,7 @@ export function IdeaReviewQueue({ ideas }: { ideas: CommunityIdeaSummary[] }) {
                   </p>
                 </div>
                 <div className={styles.actions}>
-                  <ButtonLink to={localizedPath(`/ideas/${idea.slug}`)}>
+                  <ButtonLink data-replay="mask" to={localizedPath(`/ideas/${idea.slug}`)}>
                     {t("View idea")}
                   </ButtonLink>
                 </div>

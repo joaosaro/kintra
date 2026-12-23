@@ -18,7 +18,7 @@ and sign-in steps). PostHog is configured with `persistence: "memory"`,
 so it sets no cookies and writes nothing to local or session storage; a visitor
 is not recognised across page loads. Visitors and accounts are never identified
 (no `identify`, email, name, or user id), autocapture and surveys
-are disabled, search text (`q`, `next`) is masked in page addresses, and it runs in production builds only. Retention follows
+are disabled, search text (`q`, `next`) is masked in page addresses, page titles are not sent, and it runs in production builds only. Retention follows
 the PostHog project setting; keep it at the shortest period that serves the
 purpose. Lawful basis: legitimate interest (Art. 6(1)(f)), with no device
 access, so no ePrivacy consent is required. Re-run this assessment before

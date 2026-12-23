@@ -17,6 +17,19 @@ const revealingAttributes = new Set(["alt", "aria-label", "href", "src", "title"
 const linkAttributes = new Set(["action", "formaction", "href"]);
 const linkTags = new Set(["a", "button", "form"]);
 
+/** Page metadata repeats names and titles that are masked in the page itself. */
+function isRevealingMetadata(name: string, element: ReplayElement) {
+  const tagName = element.tagName.toLowerCase();
+
+  return (
+    (tagName === "meta" && name === "content") ||
+    // React preloads images from the head, outside the element that hides them.
+    (tagName === "link" &&
+      (name === "href" || name === "imagesrcset") &&
+      element.getAttribute("as") === "image")
+  );
+}
+
 type ReplayElement = Pick<Element, "closest" | "getAttribute" | "tagName">;
 
 export function maskReplayAttribute(name: string, value: string, element?: ReplayElement) {
@@ -33,7 +46,10 @@ export function maskReplayAttribute(name: string, value: string, element?: Repla
     return "";
   }
 
-  if (revealingAttributes.has(name) && element.closest(maskSelector)) {
+  if (
+    isRevealingMetadata(name, element) ||
+    (revealingAttributes.has(name) && element.closest(maskSelector))
+  ) {
     return "";
   }
 
@@ -66,5 +82,6 @@ export const replayPrivacyOptions = {
     responseBody: undefined,
     responseHeaders: undefined,
   }),
-  maskTextSelector: maskSelector,
+  // Page titles can hold a member's name or an unpublished title.
+  maskTextSelector: `${maskSelector}, title`,
 };
