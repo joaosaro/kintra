@@ -226,8 +226,14 @@ Shared columns:
 Future feature-specific fields should prefer the dedicated concrete table
 instead of adding more nullable shared columns to both entry kinds.
 
+Representatives are stored in `spaces_representatives` and
+`initiatives_representatives`; all have the same rights. Access rules use
+`private.is_representative`. Only security definer functions write these tables.
+`owner_user_id` is a temporary read-only copy of the earliest representative,
+kept by a trigger until it is dropped.
+
 Public profile ownership uses `public_directory_entries.has_verified_owner`, a
-boolean derived from an assigned owner for approved spaces and initiatives
+boolean derived from having a representative for approved spaces and initiatives
 (always false for umbrella organizations). Public profile payloads do not expose
 owner account IDs. Viewer ownership is checked separately through the
 request-scoped client and RLS, filtered by the authenticated user and entry ID.
@@ -251,9 +257,10 @@ audit row outlives the deleted entry. Owners create requests only through
 `request_organization_removal`; curators decide through
 `review_organization_removal_request`, which deletes the entry in the same
 transaction and returns its storage object paths for server-side cleanup with the
-admin client. `relinquish_organization_ownership` sets
-`kintrae.ownership_operation` so `protect_owner_managed_fields` allows the owner
-to clear their own `owner_user_id`.
+admin client. `relinquish_organization_ownership` removes
+only the caller's representative row. The mirror trigger sets
+`kintrae.ownership_operation` so `protect_owner_managed_fields` allows its update
+of `owner_user_id`.
 
 Authenticated organization viewers can read all member-affiliation rows and
 their connected member profiles. Anonymous viewers do not receive affiliation

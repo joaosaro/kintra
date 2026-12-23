@@ -32,6 +32,30 @@ const exportQueries: readonly ExportQuery[] = [
     column: "claimant_user_id",
   },
   {
+    name: "space_representations",
+    table: "spaces_representatives",
+    select: "space_id, source, created_at",
+    column: "user_id",
+  },
+  {
+    name: "initiative_representations",
+    table: "initiatives_representatives",
+    select: "initiative_id, source, created_at",
+    column: "user_id",
+  },
+  {
+    name: "representative_changes_made",
+    table: "organization_representative_events",
+    select: "organization_id, event, created_at",
+    column: "actor_user_id",
+  },
+  {
+    name: "representative_changes_about_you",
+    table: "organization_representative_events",
+    select: "organization_id, event, created_at",
+    column: "subject_user_id",
+  },
+  {
     name: "space_affiliations",
     table: "spaces_member_affiliations",
     select: "*",
@@ -114,30 +138,87 @@ export async function exportAccountData(
   };
 }
 
+/**
+ * Submitted entries whose logo goes with the account. An entry that someone else
+ * still represents keeps its logo.
+ */
+async function listUnsharedSubmittedLogos(
+  admin: SupabaseAdminClient,
+  userId: string,
+  kind: { column: string; representatives: string; table: "initiatives" | "spaces" },
+) {
+  const entries = await admin
+    .from(kind.table)
+    .select("id, logo_object_path")
+    .eq("submitter_id", userId)
+    .not("logo_object_path", "is", null);
+
+  if (entries.error) {
+    throw entries.error;
+  }
+
+  const rows = (entries.data ?? []) as Array<{ id: string; logo_object_path: string }>;
+
+  if (rows.length === 0) {
+    return [];
+  }
+
+  const others = await admin
+    .from(kind.representatives)
+    .select(`entry_id:${kind.column}`)
+    .in(
+      kind.column,
+      rows.map((row) => row.id),
+    )
+    .neq("user_id", userId);
+
+  if (others.error) {
+    throw others.error;
+  }
+
+  const sharedIds = new Set(
+    ((others.data ?? []) as unknown as Array<{ entry_id: string }>).map((row) => row.entry_id),
+  );
+
+  return rows.filter((row) => !sharedIds.has(row.id));
+}
+
 async function getDeletionMedia(admin: SupabaseAdminClient, userId: string) {
   const [spacePhotos, initiativePhotos, spaces, initiatives] = await Promise.all([
     admin.from("spaces_photos").select("object_path").eq("submitter_id", userId),
     admin.from("initiatives_photos").select("object_path").eq("submitter_id", userId),
-    admin.from("spaces").select("logo_object_path").eq("submitter_id", userId),
-    admin.from("initiatives").select("logo_object_path").eq("submitter_id", userId),
+    listUnsharedSubmittedLogos(admin, userId, {
+      column: "space_id",
+      representatives: "spaces_representatives",
+      table: "spaces",
+    }),
+    listUnsharedSubmittedLogos(admin, userId, {
+      column: "initiative_id",
+      representatives: "initiatives_representatives",
+      table: "initiatives",
+    }),
   ]);
 
-  for (const result of [spacePhotos, initiativePhotos, spaces, initiatives]) {
+  for (const result of [spacePhotos, initiativePhotos]) {
     if (result.error) {
       throw result.error;
     }
   }
 
-  return Array.from(
-    new Set(
-      [
-        ...(spacePhotos.data ?? []).map((row) => row.object_path),
-        ...(initiativePhotos.data ?? []).map((row) => row.object_path),
-        ...(spaces.data ?? []).map((row) => row.logo_object_path),
-        ...(initiatives.data ?? []).map((row) => row.logo_object_path),
-      ].filter((path): path is string => Boolean(path)),
+  return {
+    initiativeIdsWithLogo: initiatives.map((row) => row.id),
+    paths: Array.from(
+      new Set(
+        [
+          ...(spacePhotos.data ?? []).map((row) => row.object_path),
+          ...(initiativePhotos.data ?? []).map((row) => row.object_path),
+          ...spaces.map((row) => row.logo_object_path),
+          ...initiatives.map((row) => row.logo_object_path),
+        ].filter((path): path is string => Boolean(path)),
+      ),
     ),
-  );
+    spaceIdsWithLogo: spaces.map((row) => row.id),
+  };
 }
 
 async function removeAvatarMedia(admin: SupabaseAdminClient, userId: string) {
@@ -188,7 +269,7 @@ export async function deleteMemberAccount(
     throw new Error("assisted_deletion_required");
   }
 
-  const mediaPaths = await getDeletionMedia(admin, userId);
+  const media = await getDeletionMedia(admin, userId);
 
   const clearedLogo = {
     logo_byte_size: null,
@@ -197,16 +278,16 @@ export async function deleteMemberAccount(
     logo_original_name: null,
   };
   const [spacesResult, initiativesResult] = await Promise.all([
-    admin.from("spaces").update(clearedLogo).eq("submitter_id", userId),
-    admin.from("initiatives").update(clearedLogo).eq("submitter_id", userId),
+    admin.from("spaces").update(clearedLogo).in("id", media.spaceIdsWithLogo),
+    admin.from("initiatives").update(clearedLogo).in("id", media.initiativeIdsWithLogo),
   ]);
 
   if (spacesResult.error || initiativesResult.error) {
     throw new Error("Unable to anonymize contributed media.");
   }
 
-  if (mediaPaths.length > 0) {
-    const { error } = await admin.storage.from("submission-photos").remove(mediaPaths);
+  if (media.paths.length > 0) {
+    const { error } = await admin.storage.from("submission-photos").remove(media.paths);
 
     if (error) {
       throw new Error("Unable to remove account media.");

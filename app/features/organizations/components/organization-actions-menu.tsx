@@ -44,6 +44,11 @@ export function OrganizationActionsMenu({
             {isOwner ? t("Edit profile") : t("Edit as curator")}
           </Link>
         ) : null}
+        {canEditProfile && !organization.isUmbrella ? (
+          <Link to={localizedPath(`/organizations/${organization.slug}/representatives`)}>
+            {t("Representatives")}
+          </Link>
+        ) : null}
         {canClaim ? (
           <Link to={localizedPath(`/organizations/${organization.slug}/claim`)}>
             {t("Claim this profile")}

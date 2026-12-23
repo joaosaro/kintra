@@ -34,8 +34,11 @@ Curators also review organization representative claims, including challenges to
 an already-owned profile. A claim contains the claimant's relationship,
 organization email, optional role title, and verification note. The curator can
 approve, reject, or request more information for the claim. Approval gives the
-claimant management access to that organization and may replace the previous
-owner when the claim challenged existing ownership.
+claimant management access to that organization. On a community that already
+has representatives, the curator sees who they are and how each got access, and
+chooses "Add as representative", which keeps everyone's access, or "Approve and
+replace", which also removes the representatives the curator selects. Nobody is
+selected by default.
 
 When a submitter ticks "I represent this community" on the submission form,
 approving the submission opens a pending claim for them in this queue. Each
@@ -51,7 +54,7 @@ whether the typed email has an account, so curators can tell a typo from a
 person who has not signed up yet. The new owner's open claims on that community
 close as approved, the assignment is recorded with the curator and reason, and
 the new owner is emailed that they now manage the profile. Communities that
-already have an owner are not listed; changing an existing owner still goes
+already have a representative are not listed; changing their access still goes
 through a claim or challenge.
 
 ## Organizations Are Never Hard-Deleted From The App

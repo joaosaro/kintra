@@ -19,6 +19,10 @@ export default [
       route("organizations", "routes/organizations.tsx"),
       route("organizations/:slug", "routes/organizations.$slug.tsx"),
       route("organizations/:slug/claim", "routes/organizations.$slug.claim.tsx"),
+      route(
+        "organizations/:slug/representatives",
+        "routes/organizations.$slug.representatives.tsx",
+      ),
       route("organizations/:slug/edit", "routes/organizations.$slug.edit.tsx"),
       route("organizations/:slug/disable", "routes/organizations.$slug.disable.tsx"),
       route("profile", "routes/profile.tsx"),

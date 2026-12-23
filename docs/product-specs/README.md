@@ -49,8 +49,8 @@ curators, and administrators.
   privately or selectively present personal relationships with organizations
 - [Multi-Space Organizations](./multi-space-organizations.md): how umbrella
   organizations with multiple local spaces appear in discovery and profiles
-- [Community Representatives](./community-representatives.md) (proposed): how
-  several people share management of one community and invite each other
+- [Community Representatives](./community-representatives.md): how several
+  people share management of one community and add each other
 - [Contributions](./contributions.md): how signed-in contributors propose new
   or corrected organization records
 - [Moderation](./moderation.md): how curators turn community input into public

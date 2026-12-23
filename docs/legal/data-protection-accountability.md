@@ -23,6 +23,7 @@ flowchart LR
   V[Visitor/member/contributor] -->|account, submissions, ideas, notices| K[Kintrae — controller]
   K -->|auth, DB, storage| S[Supabase — processor]
   K -->|transactional email| R[Resend — processor]
+  K -->|error reports, traces| E[Sentry — processor]
   V -->|OAuth| G[Google — independent controller / processor role to confirm]
   V -->|map tiles/IP| O[OpenFreeMap + Cloudflare — role to confirm]
   V -->|address and boundary queries| P[Photon / Nominatim — independent services; role to confirm]
@@ -120,14 +121,15 @@ GDPR Article 36 prior consultation with CNPD before processing begins.
 
 ## Vendor and transfer register
 
-| Vendor/service           | Data and role                                                   | Region/transfer mechanism                                                                                  | Contract/evidence                                                  | Status/owner               |
-| ------------------------ | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------- |
-| Supabase                 | Auth, database, files; processor                                | Confirm project region, subprocessors, and any third-country support; document adequacy/SCCs as applicable | DPA, TOMs, subprocessor list, deletion/backup terms                | Open — engineering/privacy |
-| Resend                   | Names, emails, minimized workflow mail; processor               | Confirm sending/log region and transfers                                                                   | DPA, SCC/adequacy basis, subprocessor and retention settings       | Open — operations          |
-| Google OAuth             | Login identifiers; role depends on configuration                | Confirm regional/transfer terms                                                                            | OAuth terms, privacy notice, controller/processor analysis         | Open — privacy             |
-| OpenFreeMap / Cloudflare | IP, referer, map requests; role to confirm                      | Confirm edge processing/transfers                                                                          | Terms, privacy, attribution, retention                             | Open — engineering         |
-| Photon                   | Typed geocoding queries and network data; role to confirm       | Public service deployment must be identified                                                               | Policy/terms, rate limits, no sensitive data; proxy decision       | Open — engineering         |
-| OpenStreetMap Nominatim  | Boundary/location queries and network data; independent service | Provider infrastructure; confirm                                                                           | Usage policy, attribution, identifying request, query minimization | Open — engineering         |
+| Vendor/service           | Data and role                                                                         | Region/transfer mechanism                                                                                  | Contract/evidence                                                  | Status/owner               |
+| ------------------------ | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------- |
+| Supabase                 | Auth, database, files; processor                                                      | Confirm project region, subprocessors, and any third-country support; document adequacy/SCCs as applicable | DPA, TOMs, subprocessor list, deletion/backup terms                | Open — engineering/privacy |
+| Resend                   | Names, emails, minimized workflow mail; processor                                     | Confirm sending/log region and transfers                                                                   | DPA, SCC/adequacy basis, subprocessor and retention settings       | Open — operations          |
+| Google OAuth             | Login identifiers; role depends on configuration                                      | Confirm regional/transfer terms                                                                            | OAuth terms, privacy notice, controller/processor analysis         | Open — privacy             |
+| OpenFreeMap / Cloudflare | IP, referer, map requests; role to confirm                                            | Confirm edge processing/transfers                                                                          | Terms, privacy, attribution, retention                             | Open — engineering         |
+| Photon                   | Typed geocoding queries and network data; role to confirm                             | Public service deployment must be identified                                                               | Policy/terms, rate limits, no sensitive data; proxy decision       | Open — engineering         |
+| OpenStreetMap Nominatim  | Boundary/location queries and network data; independent service                       | Provider infrastructure; confirm                                                                           | Usage policy, attribution, identifying request, query minimization | Open — engineering         |
+| Sentry                   | Error reports, traces, server warning/error logs, pseudonymous account IDs; processor | EU data region (`de.sentry.io`, Frankfurt); confirm subprocessors and any third-country support            | DPA, subprocessor list, event retention; IP storage disabled       | Open — engineering/privacy |
 
 No vendor is approved merely by appearing here. Launch evidence must include the
 contract/terms version, region, subprocessor list, deletion/return terms,

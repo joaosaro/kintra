@@ -8,6 +8,7 @@ import { handleMyOrganizationsIntent } from "~/lib/ownership/my-organizations-ac
 import {
   listManagedOrganizations,
   listOwnOrganizationClaims,
+  listRepresentedEntryIds,
 } from "~/lib/ownership/ownership.server";
 import { listOwnOrganizationRemovalRequests } from "~/lib/ownership/removal-requests.server";
 import { noindexMeta } from "~/lib/seo";
@@ -26,11 +27,17 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     request,
     localizePath(locale, "/profile/organizations"),
   );
-  const [organizations, claims, removalRequests] = await Promise.all([
+  const [organizations, representedIds, claims] = await Promise.all([
     listManagedOrganizations(supabase, user.id),
+    // Includes archived organizations, whose removal requests stay visible.
+    listRepresentedEntryIds(supabase, user.id),
     listOwnOrganizationClaims(supabase, user.id),
-    listOwnOrganizationRemovalRequests(supabase, user.id),
   ]);
+  const removalRequests = await listOwnOrganizationRemovalRequests(
+    supabase,
+    user.id,
+    representedIds,
+  );
 
   return data({ claims, locale, organizations, removalRequests }, { headers });
 }

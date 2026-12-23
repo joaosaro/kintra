@@ -17,7 +17,7 @@ import {
   getOrganizationShareImage,
   getOrganizationTitlePlace,
 } from "~/lib/organizations/structured-data";
-import { isOrganizationOwner } from "~/lib/ownership/ownership.server";
+import { isRepresentative } from "~/lib/ownership/ownership.server";
 import { isOrganizationSaved } from "~/lib/saved/saved.server";
 import { getSiteUrlFromMatches, seoMeta, siteName } from "~/lib/seo";
 import { createSupabaseAdminClient, createSupabaseServerClient } from "~/lib/supabase.server";
@@ -47,7 +47,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     user && organization.organizationType !== "umbrella_organization"
       ? await getMemberAffiliation(supabase, user.id, organization.id)
       : null;
-  const isOwner = user ? await isOrganizationOwner(supabase, user.id, organization.id) : false;
+  const isOwner = user ? await isRepresentative(supabase, user.id, organization.id) : false;
   const publicAffiliationStats =
     user && organization.organizationType !== "umbrella_organization"
       ? await getOrganizationConnections(supabase, organization.id)

@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Field, Select } from "~/components/ui/field";
 import { LocationVisibilityOptions } from "~/features/organizations/components/location-visibility-options";
 import { profileCompletionFieldIds } from "~/features/organizations/components/profile-completion-field-ids";
-import { cities } from "~/lib/organizations/cities";
+import { useCityOptions } from "~/lib/organizations/use-city-options";
 
 import { AddressAutocomplete } from "./address-autocomplete";
 import { NeighborhoodCombobox } from "./neighborhood-combobox";
@@ -25,6 +25,7 @@ export function OrganizationLocationSection({
   submission,
 }: OrganizationLocationSectionProps) {
   const { t } = useTranslation();
+  const cityOptions = useCityOptions();
 
   return (
     <section className={styles.section}>
@@ -38,7 +39,7 @@ export function OrganizationLocationSection({
             onChange={(event) => onCityChange(event.target.value)}
           >
             <option value="">{t("Not specified")}</option>
-            {cities.map((city) => (
+            {cityOptions.map((city) => (
               <option key={city.key} value={city.key}>
                 {city.label}
               </option>

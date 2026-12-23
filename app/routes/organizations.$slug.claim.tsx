@@ -8,7 +8,7 @@ import { notifyOrganizationClaim } from "~/lib/notifications/admin-notifications
 import { getOrganizationBySlug } from "~/lib/organizations/organizations";
 import {
   createOrganizationClaim,
-  isOrganizationOwner,
+  isRepresentative,
   OrganizationClaimSubmissionError,
 } from "~/lib/ownership/ownership.server";
 
@@ -26,7 +26,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     throw new Response("Not found", { headers, status: 404 });
   }
 
-  if (organization.isUmbrella || (await isOrganizationOwner(supabase, user.id, organization.id))) {
+  if (organization.isUmbrella || (await isRepresentative(supabase, user.id, organization.id))) {
     return redirect(localizePath(locale, `/organizations/${params.slug}`), { headers });
   }
 
@@ -43,7 +43,7 @@ export async function action({ params, request }: Route.ActionArgs) {
     throw new Response("Not found", { headers, status: 404 });
   }
 
-  if (organization.isUmbrella || (await isOrganizationOwner(supabase, user.id, organization.id))) {
+  if (organization.isUmbrella || (await isRepresentative(supabase, user.id, organization.id))) {
     return redirect(localizePath(locale, `/organizations/${params.slug}`), { headers });
   }
 

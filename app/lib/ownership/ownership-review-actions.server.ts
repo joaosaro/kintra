@@ -1,5 +1,6 @@
 import { notifyClaimReviewed } from "~/lib/notifications/review-outcome-notifications.server";
 
+import { parseClaimDecision } from "./claim-decision";
 import { getReviewedClaimNotificationDetails, reviewOrganizationClaim } from "./ownership.server";
 import { reviewOrganizationRemovalRequest } from "./removal-requests.server";
 
@@ -35,13 +36,30 @@ export async function handleOwnershipReviewIntent(
     return null;
   }
 
-  if (decision === "approved" || decision === "rejected" || decision === "needs_information") {
+  const claimDecision = parseClaimDecision(formData);
+
+  if (claimDecision && "error" in claimDecision) {
+    return claimDecision.error;
+  }
+
+  if (claimDecision) {
     const claimId = String(formData.get("claimId") ?? "");
-    const reviewed = await reviewOrganizationClaim(supabase, claimId, decision, reviewNote);
+    const reviewed = await reviewOrganizationClaim(
+      supabase,
+      claimId,
+      claimDecision.decision,
+      reviewNote,
+      claimDecision.replaceUserIds,
+    );
     const details = await getReviewedClaimNotificationDetails(supabase, claimId, reviewed);
 
     if (details) {
-      await notifyClaimReviewed({ ...details, decision, reviewNote, siteUrl });
+      await notifyClaimReviewed({
+        ...details,
+        decision: claimDecision.decision,
+        reviewNote,
+        siteUrl,
+      });
     }
   }
 

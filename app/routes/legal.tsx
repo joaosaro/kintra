@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { SiteHeader } from "~/components/site-header";
 import { ButtonLink } from "~/components/ui/button";
 import { localizePath, normalizeLocale } from "~/lib/i18n";
+import { seoMeta } from "~/lib/seo";
 
 import * as styles from "./legal.css";
 
@@ -48,6 +49,16 @@ const copy = {
     report: "Enviar uma denúncia jurídica",
   },
 } as const;
+
+export function meta({ loaderData, location, matches }: Route.MetaArgs) {
+  const locale = normalizeLocale(loaderData?.locale) ?? "pt";
+  const content = copy[locale];
+
+  return seoMeta(
+    { location, matches },
+    { locale, title: `${content.title} - Kintrae`, description: content.lead },
+  );
+}
 
 export function loader({ params }: Route.LoaderArgs) {
   return { locale: normalizeLocale(params.language) ?? "pt" };

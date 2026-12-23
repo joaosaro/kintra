@@ -1,6 +1,10 @@
+// Must stay the first import so Sentry starts before the app modules load.
+import "./instrument.server";
+
 import { PassThrough } from "node:stream";
 
 import { createReadableStreamFromReadable } from "@react-router/node";
+import * as Sentry from "@sentry/react-router";
 import { isbot } from "isbot";
 import { renderToPipeableStream } from "react-dom/server";
 import { ServerRouter } from "react-router";
@@ -8,11 +12,16 @@ import { ServerRouter } from "react-router";
 import type { RenderToPipeableStreamOptions } from "react-dom/server";
 import type { EntryContext } from "react-router";
 
-// React Router's default server entry, revealed only so the HTML response
-// declares its charset (`text/html; charset=utf-8`).
+// React Router's default server entry, revealed so the HTML response declares
+// its charset (`text/html; charset=utf-8`) and so Sentry can report server
+// errors, trace requests, and link browser traces to them.
 export const streamTimeout = 5_000;
 
-export default function handleRequest(
+export { handleError } from "~/lib/monitoring/handle-error.server";
+
+export const instrumentations = [Sentry.createSentryServerInstrumentation()];
+
+function handleRequest(
   request: Request,
   responseStatusCode: number,
   responseHeaders: Headers,
@@ -20,10 +29,12 @@ export default function handleRequest(
 ) {
   // https://httpwg.org/specs/rfc9110.html#HEAD
   if (request.method.toUpperCase() === "HEAD") {
-    return new Response(null, {
-      status: responseStatusCode,
-      headers: responseHeaders,
-    });
+    return Promise.resolve(
+      new Response(null, {
+        status: responseStatusCode,
+        headers: responseHeaders,
+      }),
+    );
   }
 
   return new Promise((resolve, reject) => {
@@ -59,7 +70,8 @@ export default function handleRequest(
 
           responseHeaders.set("Content-Type", "text/html; charset=utf-8");
 
-          pipe(body);
+          // Adds Sentry trace meta tags so browser traces join the server's.
+          pipe(Sentry.getMetaTagTransformer(body));
 
           resolve(
             new Response(stream, {
@@ -84,3 +96,5 @@ export default function handleRequest(
     );
   });
 }
+
+export default Sentry.wrapSentryHandleRequest(handleRequest);
