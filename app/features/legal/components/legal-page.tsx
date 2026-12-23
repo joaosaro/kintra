@@ -56,8 +56,8 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
       description:
         "A plain-language overview of the data used to operate a bilingual community directory.",
       notice:
-        "Controller identity, physical address, direct contact, and registration or tax identifiers must be confirmed by Portuguese counsel before launch. The current product owner should replace this notice with the verified details before collecting production data.",
-      version: "Version 0.1 · 10 September 2026 · Review before public launch",
+        "Kintrae is live, but the controller's legal identity, physical address, direct contact, and registration or tax identifiers are not published yet. Until they are, use the data-rights request form for any question about your data.",
+      version: "Version 0.2 · 23 December 2026 · Controller identity pending",
       sections: [
         {
           id: "controller",
@@ -75,6 +75,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
             "Community participation details such as ideas, replies, memberships, and personal affiliations. Organization connections, including approved representatives, are visible to anyone signed in to Kintrae. Signed-out visitors see only a blurred preview without personal details.",
             "A proportionate age confirmation for public posting. Kintrae does not collect government ID for this check by default.",
             "Messages sent to the team and operational records needed to secure, moderate, troubleshoot, and improve the service.",
+            "Technical data about errors and use, such as error reports, page-load timings, browser type, and cookieless page views.",
             "Public or third-party sources used to verify directory records, including public organization websites and contact pages.",
           ],
         },
@@ -82,14 +83,16 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "purposes",
           title: "Purposes and lawful bases",
           paragraphs: [
-            "Kintrae uses data to provide requested account and directory features, review and publish community records, handle ownership and safety reports, respond to contact requests, protect users and the service, and meet legal obligations. The applicable basis may be performance of a requested service, legitimate interests, consent, or a legal obligation, depending on the feature and the final legal assessment. Special-category data is not requested as a requirement for ordinary directory use and must not be inferred or published without a documented lawful basis and appropriate safeguards.",
+            "Kintrae uses data to provide requested account and directory features, review and publish community records, handle ownership and safety reports, respond to contact requests, find and fix errors, measure overall use, protect users and the service, and meet legal obligations. The applicable basis may be performance of a requested service, legitimate interests, consent, or a legal obligation, depending on the feature and the final legal assessment. Special-category data is not requested as a requirement for ordinary directory use and must not be inferred or published without a documented lawful basis and appropriate safeguards.",
           ],
         },
         {
           id: "sharing",
           title: "Recipients and transfers",
           paragraphs: [
-            "Data may be processed by service providers used for authentication, hosting and database operations, email delivery, maps, geocoding, and security. Current architecture references email-code, Google, and Discord sign-in, Supabase, Resend (including sign-in code emails), OpenFreeMap, Photon, and Nominatim. The final provider list, roles, regions, transfer safeguards, and contract disclosures must be verified before launch.",
+            "Kintrae uses these service providers: Vercel for hosting and page-view counts, Supabase for sign-in, database, and files, Resend for email (including sign-in codes), Google or Discord if you choose to sign in with them, OpenFreeMap and Cloudflare for map tiles, Photon and Nominatim for location search, PostHog for usage statistics, and Sentry for error monitoring.",
+            "Sentry receives error reports, server warnings, and a sample of performance measurements, stored in the European Union (Frankfurt). They can include your browser type, the address of a page that was not found, and, for some errors while you are signed in, your internal account number. Kintrae sets Sentry up not to collect names, email addresses, cookies, or form contents, not to store IP addresses, and not to record your screen.",
+            "PostHog also stores its data in the European Union (Frankfurt). Resend stores email data in the United States. Kintrae is still confirming the contract terms, retention periods, and transfer safeguards of some providers.",
           ],
         },
         {
@@ -103,7 +106,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "rights",
           title: "Your rights and complaints",
           paragraphs: [
-            "Depending on the circumstances, you may request access, correction, deletion, restriction, portability, or object to processing. You may withdraw consent where processing relies on consent. Contact the verified privacy address listed in the final controller notice. You may also complain to the Portuguese data protection authority, CNPD.",
+            "Depending on the circumstances, you may request access, correction, deletion, restriction, portability, or object to processing. You may withdraw consent where processing relies on consent. Use the data-rights request form to send your request. You may also complain to the Portuguese data protection authority, CNPD.",
           ],
         },
       ],
@@ -169,8 +172,8 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
       title: "Who operates Kintrae",
       description: "Provider identification and direct contact information for the service.",
       notice:
-        "This page is intentionally marked for completion. Portuguese counsel must confirm the controller or provider's legal name, address, direct email, and applicable registration or tax identifiers before launch.",
-      version: "Version 0.1 · 10 September 2026 · Identity details pending confirmation",
+        "Kintrae is live, but this page is incomplete. The provider's legal name, address, direct email, and applicable registration or tax identifiers are not published yet.",
+      version: "Version 0.2 · 23 December 2026 · Identity details pending confirmation",
       sections: [
         {
           id: "provider",
@@ -180,7 +183,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
             "Physical address: pending confirmation.",
             "Direct email for legal and privacy matters: pending confirmation.",
             "Registration and tax identifiers: pending confirmation, where applicable.",
-            "Data protection officer: none appointed or confirmed in the current repository.",
+            "Data protection officer: none appointed.",
           ],
         },
         {
@@ -194,7 +197,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "contact",
           title: "Contact routes",
           paragraphs: [
-            "For now, use the team contact route on the About page for a general project message. A dedicated verified legal and privacy address must replace this interim route before public launch.",
+            "Use the team contact route on the About page for a general message, and the data-rights request form for questions about your data. A dedicated legal and privacy address is not available yet.",
           ],
         },
       ],
@@ -243,8 +246,8 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
       description:
         "A short notice about authentication, language preference, and external requests.",
       notice:
-        "Kintrae does not currently use analytics, advertising, or cross-site tracking. A release check blocks known trackers until a separate consent and vendor assessment is completed.",
-      version: "Version 0.2 · 23 September 2026",
+        "Kintrae counts page views and a few actions without cookies. It does not use advertising or cross-site tracking, and a release check blocks known trackers until a separate consent and vendor assessment is completed.",
+      version: "Version 0.3 · 23 December 2026",
       sections: [
         {
           id: "essential",
@@ -262,6 +265,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           title: "External requests",
           paragraphs: [
             "Map tiles use OpenFreeMap and Cloudflare. Address and boundary searches pass through Kintrae to Photon or OpenStreetMap Nominatim, which receive the search text but not your browser's network address. Sign-in and data hosting use Supabase. Email sign-in codes are sent through Resend, and Google or Discord OAuth is used when you choose it. Do not enter a confidential address in location search.",
+            "Vercel Web Analytics and PostHog count page views, and PostHog also counts a few actions, such as sharing an organization or signing in. Sentry receives error reports and a sample of performance measurements. None of them stores anything in your browser, and Kintrae sets them up not to collect your name or email address.",
           ],
         },
         {
@@ -429,8 +433,8 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
       description:
         "Uma visão clara dos dados usados para operar um diretório comunitário bilingue.",
       notice:
-        "A identidade do responsável, morada física, contacto direto e identificadores de registo ou fiscais têm de ser confirmados por assessoria jurídica portuguesa antes do lançamento. Os dados verificados devem substituir este aviso antes da recolha de dados em produção.",
-      version: "Versão 0.1 · 10 de setembro de 2026 · Rever antes do lançamento",
+        "A Kintrae já está disponível ao público, mas a identidade legal do responsável, a morada física, o contacto direto e os identificadores de registo ou fiscais ainda não estão publicados. Até lá, utilize o formulário de direitos sobre os dados para qualquer questão sobre os seus dados.",
+      version: "Versão 0.2 · 23 de dezembro de 2026 · Identidade do responsável pendente",
       sections: [
         {
           id: "controller",
@@ -448,6 +452,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
             "Dados de participação comunitária, como ideias, respostas, membros e afiliações pessoais. As ligações a organizações, incluindo representantes aprovados, são visíveis a qualquer pessoa com sessão iniciada no Kintrae. Quem não tem sessão iniciada vê apenas uma pré-visualização desfocada, sem dados pessoais.",
             "Uma confirmação proporcional de idade para publicação pública. A Kintrae não recolhe documento de identificação para esta verificação por defeito.",
             "Mensagens enviadas à equipa e registos operacionais necessários para segurança, moderação, suporte e melhoria do serviço.",
+            "Dados técnicos sobre erros e utilização, como relatórios de erros, tempos de carregamento, tipo de navegador e visualizações de página sem cookies.",
             "Fontes públicas ou de terceiros usadas para verificar registos do diretório, incluindo sites e páginas de contacto de organizações.",
           ],
         },
@@ -455,14 +460,16 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "purposes",
           title: "Finalidades e bases legais",
           paragraphs: [
-            "A Kintrae utiliza dados para disponibilizar funcionalidades de conta e diretório, rever e publicar registos, tratar pedidos de representação e denúncias, responder a contactos, proteger pessoas e cumprir obrigações legais. A base aplicável pode ser a execução de um serviço pedido, interesses legítimos, consentimento ou obrigação legal, consoante a funcionalidade e a avaliação jurídica final. Dados de categorias especiais não são necessários para o uso normal do diretório e não devem ser inferidos ou publicados sem base legal documentada e salvaguardas adequadas.",
+            "A Kintrae utiliza dados para disponibilizar funcionalidades de conta e diretório, rever e publicar registos, tratar pedidos de representação e denúncias, responder a contactos, encontrar e corrigir erros, medir a utilização geral, proteger pessoas e cumprir obrigações legais. A base aplicável pode ser a execução de um serviço pedido, interesses legítimos, consentimento ou obrigação legal, consoante a funcionalidade e a avaliação jurídica final. Dados de categorias especiais não são necessários para o uso normal do diretório e não devem ser inferidos ou publicados sem base legal documentada e salvaguardas adequadas.",
           ],
         },
         {
           id: "sharing",
           title: "Destinatários e transferências",
           paragraphs: [
-            "Os dados podem ser tratados por prestadores usados para autenticação, alojamento e base de dados, envio de email, mapas, geocodificação e segurança. A arquitetura atual referencia o início de sessão por código de email, Google e Discord, Supabase, Resend (incluindo os emails com códigos de acesso), OpenFreeMap, Photon e Nominatim. A lista final, funções, regiões, salvaguardas de transferência e contratos devem ser verificados antes do lançamento.",
+            "A Kintrae usa estes prestadores: Vercel para alojamento e contagem de visualizações de página, Supabase para início de sessão, base de dados e ficheiros, Resend para email (incluindo os códigos de acesso), Google ou Discord se escolher iniciar sessão com eles, OpenFreeMap e Cloudflare para os mapas, Photon e Nominatim para a pesquisa de locais, PostHog para estatísticas de utilização e Sentry para monitorização de erros.",
+            "O Sentry recebe relatórios de erros, avisos do servidor e uma amostra de medições de desempenho, guardados na União Europeia (Frankfurt). Podem incluir o tipo de navegador, o endereço de uma página que não foi encontrada e, em alguns erros com sessão iniciada, o número interno da sua conta. A Kintrae configura o Sentry para não recolher nomes, emails, cookies nem o conteúdo de formulários, não guardar endereços IP e não gravar o ecrã.",
+            "O PostHog também guarda os dados na União Europeia (Frankfurt). A Resend guarda os dados de email nos Estados Unidos. A Kintrae ainda está a confirmar os termos contratuais, os prazos de conservação e as salvaguardas de transferência de alguns prestadores.",
           ],
         },
         {
@@ -476,7 +483,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "rights",
           title: "Direitos e reclamações",
           paragraphs: [
-            "Consoante o caso, pode pedir acesso, retificação, eliminação, limitação, portabilidade ou opor-se ao tratamento. Pode retirar o consentimento quando o tratamento depender dele. Contacte o endereço verificado indicado no aviso final. Pode também apresentar reclamação à CNPD.",
+            "Consoante o caso, pode pedir acesso, retificação, eliminação, limitação, portabilidade ou opor-se ao tratamento. Pode retirar o consentimento quando o tratamento depender dele. Utilize o formulário de direitos sobre os dados para enviar o seu pedido. Pode também apresentar reclamação à CNPD.",
           ],
         },
       ],
@@ -541,8 +548,8 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
       title: "Quem opera a Kintrae",
       description: "Identificação do prestador e contacto direto do serviço.",
       notice:
-        "Esta página está intencionalmente marcada para completar. A assessoria jurídica portuguesa deve confirmar o nome legal, morada, email direto e identificadores de registo ou fiscais antes do lançamento.",
-      version: "Versão 0.1 · 10 de setembro de 2026 · Dados de identidade pendentes",
+        "A Kintrae já está disponível ao público, mas esta página está incompleta. O nome legal, a morada, o email direto e os identificadores de registo ou fiscais do prestador ainda não estão publicados.",
+      version: "Versão 0.2 · 23 de dezembro de 2026 · Dados de identidade pendentes",
       sections: [
         {
           id: "provider",
@@ -552,7 +559,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
             "Morada física: confirmação pendente.",
             "Email direto para assuntos legais e de privacidade: confirmação pendente.",
             "Identificadores de registo e fiscais: confirmação pendente, quando aplicável.",
-            "Encarregado de proteção de dados: não nomeado ou confirmado no repositório atual.",
+            "Encarregado de proteção de dados: não nomeado.",
           ],
         },
         {
@@ -566,7 +573,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "contact",
           title: "Contactos",
           paragraphs: [
-            "Por agora, utiliza o contacto da equipa na página Sobre para uma mensagem geral. Um endereço legal e de privacidade verificado deve substituir este canal antes do lançamento público.",
+            "Utiliza o contacto da equipa na página Sobre para uma mensagem geral e o formulário de direitos sobre os dados para questões sobre os teus dados. Ainda não existe um endereço próprio para assuntos legais e de privacidade.",
           ],
         },
       ],
@@ -611,8 +618,8 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
       title: "O que o navegador guarda",
       description: "Um aviso breve sobre autenticação, idioma e pedidos externos.",
       notice:
-        "A Kintrae não utiliza atualmente análise de utilização, publicidade nem rastreamento entre sites. Uma verificação de lançamento bloqueia rastreadores conhecidos até existir uma avaliação própria de consentimento e prestadores.",
-      version: "Versão 0.2 · 23 de setembro de 2026",
+        "A Kintrae conta visualizações de página e algumas ações sem usar cookies. Não utiliza publicidade nem rastreamento entre sites, e uma verificação de lançamento bloqueia rastreadores conhecidos até existir uma avaliação própria de consentimento e prestadores.",
+      version: "Versão 0.3 · 23 de dezembro de 2026",
       sections: [
         {
           id: "essential",
@@ -630,6 +637,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           title: "Pedidos externos",
           paragraphs: [
             "Os mapas usam OpenFreeMap e Cloudflare. As pesquisas de morada e limites geográficos passam pela Kintrae para o Photon ou OpenStreetMap Nominatim, que recebem o texto pesquisado mas não o endereço de rede do teu navegador. O início de sessão e o alojamento de dados usam Supabase. Os códigos de acesso por email são enviados através da Resend, e Google ou Discord OAuth são usados quando os escolhes. Não introduzas uma morada confidencial na pesquisa.",
+            "O Vercel Web Analytics e o PostHog contam visualizações de página, e o PostHog conta também algumas ações, como partilhar uma organização ou iniciar sessão. O Sentry recebe relatórios de erros e uma amostra de medições de desempenho. Nenhum deles guarda dados no teu navegador, e a Kintrae configura-os para não recolherem o teu nome nem o teu email.",
           ],
         },
         {

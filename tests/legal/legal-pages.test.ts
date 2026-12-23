@@ -127,3 +127,18 @@ test("outreach register records recipient classification and suppression shape",
     assert.match(suppressionTemplate.split("\n")[0], new RegExp(`(^|,)${column}(,|$)`));
   }
 });
+
+test("privacy page names the monitoring and analytics providers in both languages", async () => {
+  const component = await readFile(legalPagePath, "utf8");
+  const [english, portuguese] = component.split("\n  pt: {\n");
+
+  assert.ok(portuguese, "the Portuguese copy should follow the English copy");
+
+  for (const copy of [english, portuguese]) {
+    const privacy = copy.slice(copy.indexOf("privacy: {"), copy.indexOf("terms: {"));
+
+    for (const provider of ["Sentry", "PostHog", "Vercel"]) {
+      assert.match(privacy, new RegExp(provider));
+    }
+  }
+});
