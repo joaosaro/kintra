@@ -65,20 +65,23 @@ export default function ReviewLegalNotices({ loaderData }: Route.ComponentProps)
                 <p className={styles.metadata}>
                   {notice.id} · {notice.status} · {new Date(notice.createdAt).toLocaleString()}
                 </p>
-                <p>
+                <p data-replay="mask">
                   <a href={notice.contentUrl} rel="noreferrer" target="_blank">
                     {notice.contentUrl}
                   </a>
                 </p>
-                <p>{notice.explanation}</p>
+                <p data-replay="mask">{notice.explanation}</p>
                 {notice.allegedLegalGround ? (
                   <p>
-                    <strong>Alleged ground:</strong> {notice.allegedLegalGround}
+                    <strong>Alleged ground:</strong>{" "}
+                    <span data-replay="mask">{notice.allegedLegalGround}</span>
                   </p>
                 ) : null}
                 <p>
-                  <strong>Reporter:</strong> {notice.reporterName ?? "Not supplied"} ·{" "}
-                  {notice.reporterEmail}
+                  <strong>Reporter:</strong>{" "}
+                  <span data-replay="mask">
+                    {notice.reporterName ?? "Not supplied"} · {notice.reporterEmail}
+                  </span>
                 </p>
                 <Form method="post" className={styles.decisionGrid}>
                   <input type="hidden" name="noticeId" value={notice.id} />

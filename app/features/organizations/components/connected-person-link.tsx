@@ -22,6 +22,7 @@ export function ConnectedPersonLink({
 
   return (
     <Link
+      data-replay="mask"
       className={isRepresentative ? styles.connectedRepresentative : styles.connectedPerson}
       to={localizedPath(`/members/${person.userId}`)}
     >

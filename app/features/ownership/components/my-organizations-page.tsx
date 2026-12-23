@@ -121,10 +121,13 @@ export function MyOrganizationsPage({
                     <h3 className={styles.cardTitle}>{request.organizationName}</h3>
                     <span className={styles.status}>{removalStatusLabels[request.status]}</span>
                   </div>
-                  <p className={styles.muted}>{request.reason}</p>
+                  <p className={styles.muted} data-replay="mask">
+                    {request.reason}
+                  </p>
                   {request.reviewNote ? (
                     <p className={styles.multiline}>
-                      <strong>{t("Curator note")}:</strong> {request.reviewNote}
+                      <strong>{t("Curator note")}:</strong>{" "}
+                      <span data-replay="mask">{request.reviewNote}</span>
                     </p>
                   ) : null}
                 </article>
@@ -145,7 +148,11 @@ export function MyOrganizationsPage({
                     <h3 className={styles.cardTitle}>{claim.organizationName}</h3>
                     <span className={styles.status}>{claim.status.replace("_", " ")}</span>
                   </div>
-                  {claim.reviewNote ? <p className={styles.muted}>{claim.reviewNote}</p> : null}
+                  {claim.reviewNote ? (
+                    <p className={styles.muted} data-replay="mask">
+                      {claim.reviewNote}
+                    </p>
+                  ) : null}
                   <ButtonLink to={localizedPath(`/organizations/${claim.organizationSlug}`)}>
                     {t("View profile")}
                   </ButtonLink>

@@ -36,7 +36,7 @@ export function MemberProfilePage({ isOwnProfile, profile }: MemberProfilePagePr
       <SiteHeader />
       <main className={styles.main}>
         <article className={styles.card} aria-labelledby="member-profile-name">
-          <div className={styles.photo} aria-hidden="true">
+          <div data-replay="hide" className={styles.photo} aria-hidden="true">
             {profile.avatarUrl ? (
               <img
                 alt=""
@@ -51,7 +51,7 @@ export function MemberProfilePage({ isOwnProfile, profile }: MemberProfilePagePr
           </div>
           <div className={styles.bio}>
             <div>
-              <h1 className={styles.name} id="member-profile-name">
+              <h1 data-replay="mask" className={styles.name} id="member-profile-name">
                 {displayName}
               </h1>
               <p className={styles.role}>

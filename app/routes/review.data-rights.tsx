@@ -61,10 +61,10 @@ export default function ReviewDataRights({ loaderData }: Route.ComponentProps) {
                 {request.id} · {request.status} · due {new Date(request.dueAt).toLocaleDateString()}{" "}
                 · updated {new Date(request.updatedAt).toLocaleDateString()}
               </p>
-              <p>
+              <p data-replay="mask">
                 <strong>{request.requesterName ?? "No name"}</strong> · {request.requesterEmail}
               </p>
-              <p>{request.description}</p>
+              <p data-replay="mask">{request.description}</p>
               <Form method="post" className={styles.decisionGrid}>
                 <input type="hidden" name="requestId" value={request.id} />
                 <Field label="Status" required>

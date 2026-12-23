@@ -89,7 +89,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "sharing",
           title: "Recipients and transfers",
           paragraphs: [
-            "Data may be processed by service providers used for authentication, hosting and database operations, email delivery, maps, geocoding, and security. Current architecture references email-code, Google, and Discord sign-in, Supabase, Resend (including sign-in code emails), OpenFreeMap, Photon, and Nominatim. The final provider list, roles, regions, transfer safeguards, and contract disclosures must be verified before launch.",
+            "Data may be processed by service providers used for authentication, hosting and database operations, email delivery, maps, geocoding, and security. Current architecture references email-code, Google, and Discord sign-in, Supabase, Resend (including sign-in code emails), OpenFreeMap, Photon, Nominatim, Vercel, and PostHog (usage statistics and, if you allow it, session recording). The final provider list, roles, regions, transfer safeguards, and contract disclosures must be verified before launch.",
           ],
         },
         {
@@ -241,10 +241,10 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
       eyebrow: "Storage and cookies",
       title: "What the browser stores",
       description:
-        "A short notice about authentication, language preference, and external requests.",
+        "A short notice about sign-in, preferences, usage statistics, and session recording.",
       notice:
-        "Kintrae does not currently use analytics, advertising, or cross-site tracking. A release check blocks known trackers until a separate consent and vendor assessment is completed.",
-      version: "Version 0.2 · 23 September 2026",
+        "Kintrae counts page views and a few actions without cookies. It records visits only if you allow it, and does not use advertising or cross-site tracking.",
+      version: "Version 0.3 · 23 December 2026",
       sections: [
         {
           id: "essential",
@@ -255,6 +255,23 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
             "kintra.discovery.locationFilter.v2 — Kintrae local storage; remembers your last discovery area until you clear browser data; a user-requested preference and not used for tracking.",
             "kintrae:discovery-intro:v1 — Kintrae local storage; remembers that you dismissed the discovery introduction until you clear browser data; a user-requested interface preference.",
             "kintrae:profile-nudge:v1 — Kintrae local storage; remembers that you closed the tip about your name and picture until you clear browser data; a user-requested interface preference.",
+            "kintrae:replay-choice:v1 — Kintrae local storage; remembers whether you allowed session recording until you change your answer or clear browser data; needed to respect your choice.",
+          ],
+        },
+        {
+          id: "statistics",
+          title: "Usage statistics",
+          paragraphs: [
+            "Kintrae uses PostHog, hosted in the EU, and Vercel Web Analytics to count page views. PostHog also counts a few actions, such as signing in, sharing an organization, or sending a submission. Neither uses cookies or browser storage, and we do not send them your name, email, or account.",
+          ],
+        },
+        {
+          id: "recording",
+          title: "Session recording",
+          paragraphs: [
+            "If you choose Allow, PostHog records the pages you see, your clicks, and your scrolling, so we can find what is confusing and fix it. Recording covers every page, including account pages. The basis is your consent, and Kintrae works the same if you say no.",
+            "What you type is hidden, and so are the emails, member names, private messages, and unpublished details shown on the page. Recordings are stored in the EU and are not linked to your account.",
+            "To change your answer, select Recording choice at the bottom of any page. Recording stops as soon as you choose No thanks.",
           ],
         },
         {
@@ -268,7 +285,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "choices",
           title: "Your choices",
           paragraphs: [
-            "You can clear the two saved preferences in your browser without losing your account or public access. Blocking authentication cookies prevents sign-in. Because Kintrae currently uses no optional tracking storage, it does not show a cookie-consent banner.",
+            "You can clear the saved preferences in your browser without losing your account or public access. If you clear your recording choice, we will ask again. Blocking authentication cookies prevents sign-in.",
           ],
         },
       ],
@@ -462,7 +479,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "sharing",
           title: "Destinatários e transferências",
           paragraphs: [
-            "Os dados podem ser tratados por prestadores usados para autenticação, alojamento e base de dados, envio de email, mapas, geocodificação e segurança. A arquitetura atual referencia o início de sessão por código de email, Google e Discord, Supabase, Resend (incluindo os emails com códigos de acesso), OpenFreeMap, Photon e Nominatim. A lista final, funções, regiões, salvaguardas de transferência e contratos devem ser verificados antes do lançamento.",
+            "Os dados podem ser tratados por prestadores usados para autenticação, alojamento e base de dados, envio de email, mapas, geocodificação e segurança. A arquitetura atual referencia o início de sessão por código de email, Google e Discord, Supabase, Resend (incluindo os emails com códigos de acesso), OpenFreeMap, Photon, Nominatim, Vercel e PostHog (estatísticas de utilização e, se o permitires, gravação de sessões). A lista final, funções, regiões, salvaguardas de transferência e contratos devem ser verificados antes do lançamento.",
           ],
         },
         {
@@ -609,10 +626,11 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
     cookies: {
       eyebrow: "Armazenamento e cookies",
       title: "O que o navegador guarda",
-      description: "Um aviso breve sobre autenticação, idioma e pedidos externos.",
+      description:
+        "Um aviso breve sobre início de sessão, preferências, estatísticas de utilização e gravação de sessões.",
       notice:
-        "A Kintrae não utiliza atualmente análise de utilização, publicidade nem rastreamento entre sites. Uma verificação de lançamento bloqueia rastreadores conhecidos até existir uma avaliação própria de consentimento e prestadores.",
-      version: "Versão 0.2 · 23 de setembro de 2026",
+        "A Kintrae conta visualizações de página e algumas ações sem usar cookies. Só grava visitas se o permitires e não usa publicidade nem rastreamento entre sites.",
+      version: "Versão 0.3 · 23 de dezembro de 2026",
       sections: [
         {
           id: "essential",
@@ -623,6 +641,23 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
             "kintra.discovery.locationFilter.v2 — armazenamento local da Kintrae; recorda a última área de pesquisa até limpares os dados do navegador; preferência pedida por ti, não usada para rastreamento.",
             "kintrae:discovery-intro:v1 — armazenamento local da Kintrae; recorda que fechaste a introdução à pesquisa até limpares os dados do navegador; preferência de interface pedida por ti.",
             "kintrae:profile-nudge:v1 — armazenamento local da Kintrae; recorda que fechaste a sugestão sobre o teu nome e fotografia até limpares os dados do navegador; preferência de interface pedida por ti.",
+            "kintrae:replay-choice:v1 — armazenamento local da Kintrae; recorda se permitiste a gravação de sessões até mudares a resposta ou limpares os dados do navegador; necessário para respeitar a tua escolha.",
+          ],
+        },
+        {
+          id: "statistics",
+          title: "Estatísticas de utilização",
+          paragraphs: [
+            "A Kintrae usa o PostHog, alojado na UE, e o Vercel Web Analytics para contar visualizações de página. O PostHog também conta algumas ações, como iniciar sessão, partilhar uma organização ou enviar uma contribuição. Nenhum usa cookies ou armazenamento do navegador, e não lhes enviamos o teu nome, email ou conta.",
+          ],
+        },
+        {
+          id: "recording",
+          title: "Gravação de sessões",
+          paragraphs: [
+            "Se escolheres Permitir, o PostHog grava as páginas que vês, os teus cliques e o deslocamento na página, para percebermos o que causa confusão e o corrigirmos. A gravação abrange todas as páginas, incluindo as da conta. A base legal é o teu consentimento, e a Kintrae funciona da mesma forma se não permitires.",
+            "O que escreves fica oculto, tal como os emails, nomes de membros, mensagens privadas e dados não publicados que aparecem na página. As gravações são guardadas na UE e não são associadas à tua conta.",
+            "Para mudares a resposta, seleciona Escolha de gravação no fundo de qualquer página. A gravação para assim que escolhes Não permitir.",
           ],
         },
         {
@@ -636,7 +671,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "choices",
           title: "As tuas escolhas",
           paragraphs: [
-            "Podes limpar as duas preferências guardadas no navegador sem perder a conta nem o acesso público. Bloquear os cookies de autenticação impede o início de sessão. Como a Kintrae não usa armazenamento opcional de rastreamento, não apresenta um banner de consentimento de cookies.",
+            "Podes limpar as preferências guardadas no navegador sem perder a conta nem o acesso público. Se limpares a escolha de gravação, voltamos a perguntar. Bloquear os cookies de autenticação impede o início de sessão.",
           ],
         },
       ],

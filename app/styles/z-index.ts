@@ -18,6 +18,8 @@ export const zIndex = {
   // One-time tips anchored to a header control. Below popovers so open menus
   // still cover them.
   nudge: 660,
+  // Bottom notices that wait for an answer.
+  notice: 670,
 
   // Popups anchored to a control
   popoverBackdrop: 690,

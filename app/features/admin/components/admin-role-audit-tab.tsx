@@ -33,14 +33,14 @@ export function AdminRoleAuditTab({ auditEntries, locale }: AdminRoleAuditTabPro
           {auditEntries.map((entry) => (
             <article className={styles.auditItem} key={entry.id}>
               <p className={styles.auditHeadline}>
-                <strong>{entry.changedByDisplayName}</strong> {t("changed")}{" "}
-                <strong>{entry.targetDisplayName}</strong> {t("from")}{" "}
+                <strong data-replay="mask">{entry.changedByDisplayName}</strong> {t("changed")}{" "}
+                <strong data-replay="mask">{entry.targetDisplayName}</strong> {t("from")}{" "}
                 <span className={styles.code}>{t(roleTranslationKey(entry.previousRole))}</span>{" "}
                 {t("to")}{" "}
                 <span className={styles.code}>{t(roleTranslationKey(entry.newRole))}</span>
               </p>
               <p className={styles.auditMeta}>
-                {entry.targetEmail}
+                <span data-replay="mask">{entry.targetEmail}</span>
                 <br />
                 {formatDate(locale, entry.createdAt, true)}
               </p>

@@ -253,6 +253,10 @@ export const mapFab = style({
     },
   },
   selectors: {
+    // Clears the session replay question while it waits for an answer.
+    "body:has([data-replay-banner]) &": {
+      bottom: "calc(170px + env(safe-area-inset-bottom))",
+    },
     "&[hidden]": {
       display: "none",
     },

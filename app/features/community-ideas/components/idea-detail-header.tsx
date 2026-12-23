@@ -56,7 +56,7 @@ export function IdeaDetailHeader({ canDelete, canEdit, idea }: Props) {
           {t(getCommunityIdeaTypeLabel(idea.ideaType) as TKey)}
         </span>
         {idea.creatorDisplayName ? (
-          <span className={styles.metaItem}>
+          <span className={styles.metaItem} data-replay="mask">
             {t("Started by {{name}}", { name: idea.creatorDisplayName })}
           </span>
         ) : null}

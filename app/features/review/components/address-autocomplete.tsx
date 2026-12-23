@@ -42,7 +42,7 @@ export function AddressAutocomplete({
             onBlur={() => setTimeout(() => autocomplete.setOpen(false), 150)}
           />
           {autocomplete.open && autocomplete.suggestions.length > 0 ? (
-            <ul className={styles.comboboxDropdown} role="listbox">
+            <ul data-replay="mask" className={styles.comboboxDropdown} role="listbox">
               {autocomplete.suggestions.map((feature) => (
                 <li key={getSuggestionKey(feature)} role="option" aria-selected={false}>
                   <button

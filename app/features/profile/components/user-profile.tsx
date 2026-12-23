@@ -49,11 +49,15 @@ export function UserProfile({ affiliations, organizations, profile }: UserProfil
         <dl className={styles.details}>
           <div className={styles.row}>
             <dt className={styles.label}>{t("Name")}</dt>
-            <dd className={styles.value}>{profile.name}</dd>
+            <dd className={styles.value} data-replay="mask">
+              {profile.name}
+            </dd>
           </div>
           <div className={styles.row}>
             <dt className={styles.label}>{t("Email")}</dt>
-            <dd className={styles.value}>{profile.email}</dd>
+            <dd className={styles.value} data-replay="mask">
+              {profile.email}
+            </dd>
           </div>
           <div className={styles.row}>
             <dt className={styles.label}>{t("Role")}</dt>

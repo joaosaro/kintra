@@ -19,7 +19,7 @@ export function ConnectedPersonAvatar({
   displayName,
 }: ConnectedPersonAvatarProps) {
   return (
-    <span className={className} aria-hidden="true">
+    <span data-replay="hide" className={className} aria-hidden="true">
       {avatarUrl ? (
         <img src={avatarUrl} alt="" referrerPolicy="no-referrer" />
       ) : (

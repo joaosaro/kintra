@@ -126,7 +126,7 @@ export function PhotoDropzone({ existingPhotos, onNewMediaChange }: Props) {
           {t(error as TKey)}
         </p>
       ) : null}
-      <p className={styles.visuallyHidden} aria-live="polite">
+      <p data-replay="mask" className={styles.visuallyHidden} aria-live="polite">
         {announcement}
       </p>
     </div>

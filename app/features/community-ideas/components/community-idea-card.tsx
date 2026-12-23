@@ -78,7 +78,7 @@ export function CommunityIdeaCard({ idea }: Props) {
           </span>
         )}
         {idea.creatorDisplayName ? (
-          <span>{t("By {{name}}", { name: idea.creatorDisplayName })}</span>
+          <span data-replay="mask">{t("By {{name}}", { name: idea.creatorDisplayName })}</span>
         ) : null}
       </div>
     </article>

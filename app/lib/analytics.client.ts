@@ -1,6 +1,9 @@
 import { inject as injectVercelAnalytics } from "@vercel/analytics";
 import posthog from "posthog-js";
 
+import { readReplayChoice, subscribeReplayChoice } from "~/lib/replay-choice";
+import { redactSearch, replayPrivacyOptions } from "~/lib/replay-privacy";
+
 import type { EmailCodeFailureReason } from "~/lib/auth/email-code";
 
 const projectToken = import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN;
@@ -23,16 +26,19 @@ type AnalyticsEvents = {
 /**
  * Cookieless, production-only analytics. Vercel Web Analytics records page
  * views as a redundant baseline; PostHog adds the outcome events. Nothing is
- * written to cookies or local storage, visitors are never identified, and
- * autocapture and session replay are off. See
- * docs/legal/browser-storage-register.md.
+ * written to cookies or local storage by either, visitors are never identified,
+ * and autocapture is off. Session replay runs only while the visitor allows it.
+ * See docs/legal/browser-storage-register.md.
  */
 export function initAnalytics() {
   if (!import.meta.env.PROD) {
     return;
   }
 
-  injectVercelAnalytics({ framework: "react-router" });
+  injectVercelAnalytics({
+    beforeSend: (event) => ({ ...event, url: redactSearch(event.url) }),
+    framework: "react-router",
+  });
 
   if (initialized || !projectToken || !host) {
     return;
@@ -43,11 +49,28 @@ export function initAnalytics() {
     api_host: host,
     autocapture: false,
     capture_pageview: "history_change",
+    // Searches can hold a name or email, and `next` can carry a search along.
+    custom_personal_data_properties: ["q", "next"],
+    // Off until the visitor allows it; see syncReplay.
     disable_session_recording: true,
     disable_surveys: true,
+    enable_recording_console_log: false,
+    mask_personal_data_properties: true,
     persistence: "memory",
     person_profiles: "identified_only",
+    session_recording: replayPrivacyOptions,
   });
+  syncReplay();
+  subscribeReplayChoice(syncReplay);
+}
+
+/** Starts or stops session replay to match the visitor's current choice. */
+function syncReplay() {
+  if (readReplayChoice() === "allowed") {
+    posthog.startSessionRecording();
+  } else {
+    posthog.stopSessionRecording();
+  }
 }
 
 export function track<Event extends keyof AnalyticsEvents>(

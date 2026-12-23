@@ -36,8 +36,10 @@ export function IdeaReviewQueue({ ideas }: { ideas: CommunityIdeaSummary[] }) {
             {ideas.map((idea) => (
               <article className={styles.card} key={idea.id}>
                 <div>
-                  <h2>{idea.title}</h2>
-                  <p className={styles.multiline}>{idea.summary}</p>
+                  <h2 data-replay="mask">{idea.title}</h2>
+                  <p className={styles.multiline} data-replay="mask">
+                    {idea.summary}
+                  </p>
                 </div>
                 <div className={styles.actions}>
                   <ButtonLink to={localizedPath(`/ideas/${idea.slug}`)}>

@@ -22,7 +22,7 @@ export function IdeaTimelineEntryMeta({
     <div className={styles.entryMeta}>
       {isOrganizerUpdate ? <span className={styles.updateBadge}>{t("Update")}</span> : null}
       {/* The server blanks the organizer's name for viewers who may not see it. */}
-      <strong>{authorDisplayName || t("Organizer")}</strong>
+      <strong data-replay="mask">{authorDisplayName || t("Organizer")}</strong>
       <time dateTime={createdAt}>
         {new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(new Date(createdAt))}
       </time>

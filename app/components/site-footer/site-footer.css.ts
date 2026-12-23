@@ -78,6 +78,17 @@ export const link = style({
   },
 });
 
+export const linkButton = style([
+  link,
+  {
+    padding: 0,
+    border: 0,
+    background: "transparent",
+    textAlign: "left",
+    cursor: "pointer",
+  },
+]);
+
 export const icon = style({
   width: 16,
   height: 16,

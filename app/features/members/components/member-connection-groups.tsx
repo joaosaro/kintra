@@ -51,7 +51,7 @@ export function MemberConnectionGroups({ connections }: MemberConnectionGroupsPr
             <span className={styles.relationshipType}>
               {t(relationshipLabels[group.relationship])}
             </span>
-            <ul>
+            <ul data-replay="mask">
               {visibleConnections.map((connection) => (
                 <li key={connection.id}>
                   <Link to={localizedPath(`/organizations/${connection.slug}`)}>
@@ -70,7 +70,7 @@ export function MemberConnectionGroups({ connections }: MemberConnectionGroupsPr
                   +{hiddenConnections.length}
                 </summary>
                 <div>
-                  <ul>
+                  <ul data-replay="mask">
                     {hiddenConnections.map((connection) => (
                       <li key={connection.id}>
                         <Link to={localizedPath(`/organizations/${connection.slug}`)}>

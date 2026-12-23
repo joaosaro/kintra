@@ -1,28 +1,45 @@
 # Browser Storage Register
 
 Status: implemented inventory
-Version: 2026-11-17
+Version: 2026-12-23
 Owner: engineering and privacy
 Review: before every production release that changes browser storage or third-party scripts
 
 Kintrae uses only storage needed to provide authentication or remember a choice
 made by the visitor. It does not use advertising, device fingerprinting, or
-cross-site tracking. A consent banner would therefore add friction without
-recording a meaningful optional choice.
+cross-site tracking. The only optional processing is session replay, which asks
+first; see below.
 
 ## Analytics
 
 Kintrae uses PostHog Cloud EU (Frankfurt) for aggregate audience measurement:
-page views and two outcome events (`organization_shared`,
-`organization_submitted`). PostHog is configured with `persistence: "memory"`,
+page views and outcome events (`organization_shared`, `organization_submitted`,
+and sign-in steps). PostHog is configured with `persistence: "memory"`,
 so it sets no cookies and writes nothing to local or session storage; a visitor
 is not recognised across page loads. Visitors and accounts are never identified
-(no `identify`, email, name, or user id), autocapture, session replay, and
-surveys are disabled, and it runs in production builds only. Retention follows
+(no `identify`, email, name, or user id), autocapture and surveys
+are disabled, search text (`q`, `next`) is masked in page addresses, and it runs in production builds only. Retention follows
 the PostHog project setting; keep it at the shortest period that serves the
 purpose. Lawful basis: legitimate interest (Art. 6(1)(f)), with no device
 access, so no ePrivacy consent is required. Re-run this assessment before
-enabling replay, autocapture, identification, or persistent storage.
+enabling autocapture, identification, or persistent storage.
+
+### Session replay
+
+PostHog session replay records pages, clicks, and scrolling on every route, only
+after the visitor chooses Allow in the replay banner. Lawful basis: consent
+(Art. 6(1)(a) and ePrivacy). Both answers have equal weight, nothing is recorded
+before an answer, and Recording choice in the footer changes it at any time.
+Declining or withdrawing stops recording immediately in every open tab.
+
+Typed text is masked. Rendered emails, member names, private messages, claims,
+reports, and unpublished details carry `data-replay` markers; page queries,
+request bodies, headers, and console logs are not recorded. The rules are in
+`app/lib/replay-privacy.ts` and the choice in `app/lib/replay-choice.ts`.
+
+Before enabling Record user sessions in the PostHog project: accept the DPA,
+limit who can watch recordings, record the replay retention period here and in
+the public notice, and have qualified counsel confirm this assessment.
 
 Kintrae also uses Vercel Web Analytics as a redundant page-view count, so
 audience figures survive a PostHog outage or misconfiguration. The script and
@@ -40,8 +57,9 @@ only. Lawful basis and ePrivacy position are the same as for PostHog.
 | `kintra.discovery.locationFilter.v2`          | Kintrae, local storage    | Restore the last selected discovery region, city, or neighborhood | Until browser data is cleared or the key changes          | User-requested preference                                |
 | `kintrae:discovery-intro:v1`                  | Kintrae, local storage    | Remember that the discovery introduction was dismissed            | Until browser data is cleared or the key changes          | User-requested preference                                |
 | `kintrae:profile-nudge:v1`                    | Kintrae, local storage    | Remember that the profile name and picture tip was closed         | Until browser data is cleared or the key changes          | User-requested preference                                |
+| `kintrae:replay-choice:v1`                    | Kintrae, local storage    | Remember whether the visitor allowed session replay               | Until the answer changes or browser data is cleared       | Strictly necessary to respect the choice                 |
 
-The three local-storage records contain no account identifier and are not sent to
+The local-storage records contain no account identifier and are not sent to
 Kintrae. The location preference is a named public area, not precise device
 location. Kintrae does not request browser geolocation permission.
 
