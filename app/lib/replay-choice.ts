@@ -4,12 +4,6 @@ let reopened = false;
 
 export type ReplayChoice = "allowed" | "declined";
 
-/** Replay runs only where PostHog does: production builds with a configured project. */
-export const isReplayAvailable =
-  import.meta.env.PROD &&
-  Boolean(import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN) &&
-  Boolean(import.meta.env.VITE_PUBLIC_POSTHOG_HOST);
-
 /** The visitor's answer, or null when they have not been asked yet. */
 export function readReplayChoice(): ReplayChoice | null {
   try {

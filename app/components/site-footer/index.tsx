@@ -7,7 +7,7 @@ import { aboutTabs, getAboutTabPath, parseAboutTab } from "~/features/about/abou
 import { legalLinkLabels } from "~/features/legal/components/legal-page-labels";
 import { unlocalizePath } from "~/lib/i18n";
 import { useLocalizedPath } from "~/lib/i18n-react";
-import { isReplayAvailable, reopenReplayChoice } from "~/lib/replay-choice";
+import { reopenReplayChoice } from "~/lib/replay-choice";
 import { instagramUrl } from "~/lib/seo";
 
 import { footerLegalGroups } from "./footer-link-groups";
@@ -66,7 +66,7 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
-              {group.label === "Legal" && isReplayAvailable ? (
+              {group.label === "Legal" ? (
                 <li>
                   <button className={styles.linkButton} type="button" onClick={reopenReplayChoice}>
                     {t("Recording choice")}

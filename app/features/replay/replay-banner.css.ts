@@ -1,4 +1,4 @@
-import { style } from "@vanilla-extract/css";
+import { keyframes, style } from "@vanilla-extract/css";
 
 import { vars } from "~/styles/theme.css";
 import { zIndex } from "~/styles/z-index";
@@ -21,6 +21,12 @@ export const banner = style({
   background: vars.color.white,
   boxShadow: vars.shadow.floating,
   color: vars.color.ink,
+  selectors: {
+    // Waits for the discovery introduction, or any other modal, to close.
+    "body:has(dialog[open]) &": {
+      display: "none",
+    },
+  },
   "@media": {
     "screen and (max-width: 620px)": {
       flexDirection: "column",
@@ -28,6 +34,23 @@ export const banner = style({
     },
   },
 });
+
+const appear = keyframes({
+  from: {
+    visibility: "hidden",
+  },
+  to: {
+    visibility: "visible",
+  },
+});
+
+/** The short delay lets the introduction open first, so the question never flashes behind it. */
+export const firstVisitBanner = style([
+  banner,
+  {
+    animation: `${appear} 1ms 500ms both`,
+  },
+]);
 
 export const text = style({
   margin: 0,

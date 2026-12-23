@@ -30,7 +30,7 @@ export function ReplayBanner({ focusOnOpen = false, onChoose }: ReplayBannerProp
   return (
     <section
       aria-labelledby={titleId}
-      className={styles.banner}
+      className={focusOnOpen ? styles.banner : styles.firstVisitBanner}
       data-replay-banner=""
       ref={ref}
       tabIndex={-1}
