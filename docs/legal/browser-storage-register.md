@@ -1,7 +1,7 @@
 # Browser Storage Register
 
 Status: implemented inventory
-Version: 2026-12-23
+Version: 2026-12-24
 Owner: engineering and privacy
 Review: before every production release that changes browser storage or third-party scripts
 
@@ -37,9 +37,17 @@ reports, and unpublished details carry `data-replay` markers; page queries,
 request bodies, headers, and console logs are not recorded. The rules are in
 `app/lib/replay-privacy.ts` and the choice in `app/lib/replay-choice.ts`.
 
-Before enabling Record user sessions in the PostHog project: accept the DPA,
-limit who can watch recordings, record the replay retention period here and in
-the public notice, and have qualified counsel confirm this assessment.
+PostHog keeps recordings for 30 days, set in the project's replay settings. The
+owner confirmed on 2026-12-24 that the DPA is signed, that they are the only
+member of the PostHog organization, and that recording is still off. Changing the
+period affects only new recordings and needs an update here and in the public
+notice.
+
+Before enabling session recording in the PostHog project: publish the
+controller's name and contact, and have qualified counsel confirm this
+assessment.
+
+### Vercel Web Analytics
 
 Kintrae also uses Vercel Web Analytics as a redundant page-view count, so
 audience figures survive a PostHog outage or misconfiguration. The script and

@@ -266,7 +266,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           title: "Session recording",
           paragraphs: [
             "If you choose Allow, PostHog records the pages you see, your clicks, and your scrolling, so we can find what is confusing and fix it. Recording covers every page, including account pages. The basis is your consent, and Kintrae works the same if you say no.",
-            "What you type is hidden, and so are the emails, member names, private messages, and unpublished details shown on the page. Recordings are stored in the EU and are not linked to your account.",
+            "What you type is hidden, and so are the emails, member names, private messages, and unpublished details shown on the page. Recordings are stored in the EU, kept for 30 days, and not linked to your account.",
             "To change your answer, select Recording choice at the bottom of any page. Recording stops as soon as you choose No thanks.",
           ],
         },
@@ -649,7 +649,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           title: "Gravação de sessões",
           paragraphs: [
             "Se escolheres Permitir, o PostHog grava as páginas que vês, os teus cliques e o deslocamento na página, para percebermos o que causa confusão e o corrigirmos. A gravação abrange todas as páginas, incluindo as da conta. A base legal é o teu consentimento, e a Kintrae funciona da mesma forma se não permitires.",
-            "O que escreves fica oculto, tal como os emails, nomes de membros, mensagens privadas e dados não publicados que aparecem na página. As gravações são guardadas na UE e não são associadas à tua conta.",
+            "O que escreves fica oculto, tal como os emails, nomes de membros, mensagens privadas e dados não publicados que aparecem na página. As gravações são guardadas na UE durante 30 dias e não são associadas à tua conta.",
             "Para mudares a resposta, seleciona Escolha de gravação no fundo de qualquer página. A gravação para assim que escolhes Não permitir.",
           ],
         },
