@@ -120,7 +120,7 @@ export function AdminUsersDirectoryTab({
                 return (
                   <tr key={user.userId}>
                     <td className={styles.tableCell}>
-                      <div className={styles.userCell}>
+                      <div className={styles.userCell} data-replay="mask">
                         <span className={styles.primaryText}>{user.displayName}</span>
                         <span className={styles.secondaryText}>{user.email}</span>
                       </div>
@@ -151,10 +151,11 @@ export function AdminUsersDirectoryTab({
                             <input name="q" type="hidden" value={filters.query} />
                             <input name="role" type="hidden" value={filters.role} />
                             <label className={styles.compactField}>
-                              <span className={styles.visuallyHidden}>
+                              <span className={styles.visuallyHidden} data-replay="mask">
                                 {t("New role for {{name}}", { name: user.displayName })}
                               </span>
                               <select
+                                data-replay="mask"
                                 aria-label={t("New role for {{name}}", { name: user.displayName })}
                                 className={styles.compactSelect}
                                 defaultValue={user.role}

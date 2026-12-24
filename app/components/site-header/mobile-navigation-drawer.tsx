@@ -102,7 +102,7 @@ export function MobileNavigationDrawer({
         <div className={styles.mobileAccount}>
           {user ? (
             <>
-              <div className={styles.mobileIdentity}>
+              <div className={styles.mobileIdentity} data-replay="mask">
                 <UserAvatar user={user} />
                 <div>
                   <strong>{user.name}</strong>

@@ -86,28 +86,35 @@ export function OwnershipReviewPage({
                   <div className={styles.cardHeader}>
                     <div>
                       <h2 className={styles.cardTitle}>{claim.organizationName}</h2>
-                      <p className={styles.muted}>{claim.organizationEmail}</p>
+                      <p className={styles.muted} data-replay="mask">
+                        {claim.organizationEmail}
+                      </p>
                     </div>
                     <span className={styles.status}>{claim.status.replace("_", " ")}</span>
                   </div>
                   <p>
-                    <strong>{t("Requested by")}:</strong> {getClaimantLabel(claim)}
+                    <strong>{t("Requested by")}:</strong>{" "}
+                    <span data-replay="mask">{getClaimantLabel(claim)}</span>
                   </p>
                   {claim.claimantEmail ? (
                     <p>
-                      <strong>{t("Email")}:</strong> {claim.claimantEmail}
+                      <strong>{t("Email")}:</strong>{" "}
+                      <span data-replay="mask">{claim.claimantEmail}</span>
                     </p>
                   ) : null}
                   <p>
-                    <strong>{t("Relationship")}:</strong> {claim.relationship.replaceAll("_", " ")}
+                    <strong>{t("Relationship")}:</strong>{" "}
+                    <span data-replay="mask">{claim.relationship.replaceAll("_", " ")}</span>
                   </p>
                   {claim.roleTitle ? (
                     <p>
-                      <strong>{t("Role or title")}:</strong> {claim.roleTitle}
+                      <strong>{t("Role or title")}:</strong>{" "}
+                      <span data-replay="mask">{claim.roleTitle}</span>
                     </p>
                   ) : null}
                   <p className={styles.multiline}>
-                    <strong>{t("Verification note")}:</strong> {claim.verificationNote}
+                    <strong>{t("Verification note")}:</strong>{" "}
+                    <span data-replay="mask">{claim.verificationNote}</span>
                   </p>
                   <Form className={styles.form} method="post" reloadDocument>
                     <input name="claimId" type="hidden" value={claim.id} />

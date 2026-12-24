@@ -26,9 +26,11 @@ export function ProfileSettingsForm({ nameError, settings }: ProfileSettingsForm
         label={t("Display name")}
         error={nameError}
         hint={
-          settings.account.name
-            ? t("Your sign-in account uses “{{name}}”.", { name: settings.account.name })
-            : undefined
+          settings.account.name ? (
+            <span data-replay="mask">
+              {t("Your sign-in account uses “{{name}}”.", { name: settings.account.name })}
+            </span>
+          ) : undefined
         }
         required
       >

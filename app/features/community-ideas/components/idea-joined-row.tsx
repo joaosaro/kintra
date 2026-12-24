@@ -78,10 +78,10 @@ export function IdeaJoinedRow({ idea, isAuthenticated, isParticipant }: Props) {
               <li key={member.id}>
                 <IdeaMemberAvatar member={member} />
                 <div>
-                  <strong>{member.displayName}</strong>
+                  <strong data-replay="mask">{member.displayName}</strong>
                   {" · "}
                   {t(getCommunityIdeaParticipationLabel(member.participationType) as TKey)}
-                  {member.introNote ? <p>{member.introNote}</p> : null}
+                  {member.introNote ? <p data-replay="mask">{member.introNote}</p> : null}
                 </div>
               </li>
             ))}

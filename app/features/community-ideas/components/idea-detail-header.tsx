@@ -5,6 +5,7 @@ import { Icon } from "~/components/icons";
 import {
   getCommunityIdeaStatusLabel,
   getCommunityIdeaTypeLabel,
+  isCommunityIdeaPublic,
 } from "~/lib/community-ideas/validation";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
@@ -38,8 +39,18 @@ export function IdeaDetailHeader({ canDelete, canEdit, idea }: Props) {
           <IdeaOwnerMenu canDelete={canDelete} canEdit={canEdit} slug={idea.slug} />
         ) : null}
       </div>
-      <h1 className={styles.title}>{idea.title}</h1>
-      <p className={styles.summary}>{idea.summary}</p>
+      <h1
+        className={styles.title}
+        data-replay={isCommunityIdeaPublic(idea.status) ? undefined : "mask"}
+      >
+        {idea.title}
+      </h1>
+      <p
+        className={styles.summary}
+        data-replay={isCommunityIdeaPublic(idea.status) ? undefined : "mask"}
+      >
+        {idea.summary}
+      </p>
       <div className={styles.meta}>
         {idea.status !== "open" ? (
           <span className={styles.statusPill}>
@@ -56,7 +67,7 @@ export function IdeaDetailHeader({ canDelete, canEdit, idea }: Props) {
           {t(getCommunityIdeaTypeLabel(idea.ideaType) as TKey)}
         </span>
         {idea.creatorDisplayName ? (
-          <span className={styles.metaItem}>
+          <span className={styles.metaItem} data-replay="mask">
             {t("Started by {{name}}", { name: idea.creatorDisplayName })}
           </span>
         ) : null}

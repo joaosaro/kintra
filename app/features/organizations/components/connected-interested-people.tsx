@@ -40,7 +40,7 @@ export function ConnectedInterestedPeople({ labelledBy, people }: ConnectedInter
             />
           ))}
         </span>
-        <span>
+        <span data-replay="mask">
           {t("{{first}}, {{second}} and {{count}} more", {
             count: people.length - 2,
             first,

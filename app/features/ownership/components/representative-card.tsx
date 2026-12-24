@@ -29,8 +29,14 @@ export function RepresentativeCard({
     <article className={styles.card}>
       <div className={styles.cardHeader}>
         <div>
-          <h3 className={styles.cardTitle}>{name}</h3>
-          {representative.email ? <p className={styles.muted}>{representative.email}</p> : null}
+          <h3 className={styles.cardTitle} data-replay="mask">
+            {name}
+          </h3>
+          {representative.email ? (
+            <p className={styles.muted} data-replay="mask">
+              {representative.email}
+            </p>
+          ) : null}
         </div>
         {isViewer ? <span className={styles.status}>{t("You")}</span> : null}
       </div>
@@ -39,7 +45,7 @@ export function RepresentativeCard({
           <summary className={styles.disclosureSummary}>{action}</summary>
           <Form className={styles.form} method="post">
             <input name="userId" type="hidden" value={representative.userId} />
-            <p className={styles.muted}>
+            <p className={styles.muted} data-replay="mask">
               {isViewer
                 ? t("You will no longer be able to edit this profile.")
                 : t("{{name}} will no longer be able to edit this profile.", { name })}{" "}

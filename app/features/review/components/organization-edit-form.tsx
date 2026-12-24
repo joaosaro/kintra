@@ -105,7 +105,7 @@ export function OrganizationEditForm({
                 : t("Kintrae managed")}
             </span>
           </div>
-          <h1>{submission.name || t("Untitled submission")}</h1>
+          <h1 data-replay="mask">{submission.name || t("Untitled submission")}</h1>
         </header>
 
         <Form

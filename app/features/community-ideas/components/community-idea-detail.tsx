@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { SiteHeader } from "~/components/site-header";
+import { isCommunityIdeaPublic } from "~/lib/community-ideas/validation";
 
 import * as styles from "./community-idea-detail.css";
 import * as pageStyles from "./community-ideas.css";
@@ -51,7 +52,12 @@ export function CommunityIdeaDetail({
 
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>{t("About this idea")}</h2>
-          <p className={styles.description}>{idea.description}</p>
+          <p
+            className={styles.description}
+            data-replay={isCommunityIdeaPublic(idea.status) ? undefined : "mask"}
+          >
+            {idea.description}
+          </p>
         </section>
 
         <IdeaTimeline canPostUpdate={isOwner} canReply={canReply} idea={idea} />

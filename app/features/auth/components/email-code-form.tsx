@@ -223,7 +223,7 @@ export function EmailCodeForm({ next }: EmailCodeFormProps) {
   }
 
   const statusRegion = (
-    <p aria-live="polite" className={styles.status} id={statusId}>
+    <p aria-live="polite" className={styles.status} data-replay="mask" id={statusId}>
       {error ? (
         <span className={styles.error}>{getErrorMessage(t, error)}</span>
       ) : sentTo ? (

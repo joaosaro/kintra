@@ -22,7 +22,7 @@ export function AccountMenu({ counts, navState, onNavigate, user }: AccountMenuP
 
   return (
     <div className={styles.accountMenu}>
-      <div className={styles.accountIdentity}>
+      <div className={styles.accountIdentity} data-replay="mask">
         <strong>{user.name}</strong>
         <span className={styles.accountEmail}>{user.email}</span>
       </div>

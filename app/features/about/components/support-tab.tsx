@@ -38,7 +38,7 @@ export function SupportTab({ formToken }: { formToken: string }) {
       <div className={styles.joinCard}>
         {user ? (
           <>
-            <p>{t("We will reply to {{email}}.", { email: user.email })}</p>
+            <p data-replay="mask">{t("We will reply to {{email}}.", { email: user.email })}</p>
             <LegalLinks pages={["privacy", "data-rights"]} />
             <Form className={styles.joinForm} method="post">
               <input name="intent" type="hidden" value="support-contact" />
