@@ -6,10 +6,11 @@ import { ButtonLink } from "~/components/ui/button";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
 import { AccountDefaultsSection } from "./account-defaults-section";
+import { ContactPreferencesSection } from "./contact-preferences-section";
 import { ProfileSettingsForm } from "./profile-settings-form";
 import * as styles from "./user-profile.css";
 
-import type { ProfileSettingsError } from "~/lib/profile/profile-settings";
+import type { ProfileSettingsError, ProfileSettingsIntent } from "~/lib/profile/profile-settings";
 import type {
   ProfileSettings,
   ProfileSettingsActionResult,
@@ -29,6 +30,12 @@ const errorMessages = {
   saveFailed: "We could not save your profile. Try again.",
 } as const satisfies Record<ProfileSettingsError, string>;
 
+const successMessages = {
+  contactPreferences: "Your email preferences were saved.",
+  save: "Your profile was saved.",
+  useAccount: "Your profile now uses your sign-in account details.",
+} as const satisfies Record<ProfileSettingsIntent, string>;
+
 export function ProfileSettingsPage({ result, settings }: ProfileSettingsPageProps) {
   const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
@@ -46,20 +53,15 @@ export function ProfileSettingsPage({ result, settings }: ProfileSettingsPagePro
             {t("Choose how your name and picture appear to other people on Kintrae.")}
           </p>
         </header>
-        {result?.ok ? (
-          <Alert tone="success">
-            {t(
-              result.saved === "useAccount"
-                ? "Your profile now uses your sign-in account details."
-                : "Your profile was saved.",
-            )}
-          </Alert>
-        ) : null}
+        {result?.ok ? <Alert tone="success">{t(successMessages[result.saved])}</Alert> : null}
         {error && !nameError ? <Alert tone="error">{t(errorMessages[error])}</Alert> : null}
         <ProfileSettingsForm
           nameError={nameError ? t(errorMessages[error]) : undefined}
           settings={settings}
         />
+        {settings.contactPreferences ? (
+          <ContactPreferencesSection preferences={settings.contactPreferences} />
+        ) : null}
         <AccountDefaultsSection account={settings.account} email={settings.email} />
         <ButtonLink to={localizedPath("/profile")}>{t("Back to profile")}</ButtonLink>
       </main>

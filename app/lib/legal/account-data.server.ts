@@ -15,6 +15,12 @@ type ExportQuery = {
 const exportQueries: readonly ExportQuery[] = [
   { name: "profile", table: "profiles", select: "*", column: "id" },
   { name: "role", table: "user_roles", select: "role, created_at, updated_at", column: "user_id" },
+  {
+    name: "contact_preferences",
+    table: "contact_preference_events",
+    select: "kind, enabled, notice_version, created_at",
+    column: "user_id",
+  },
   { name: "spaces_submitted", table: "spaces", select: "*", column: "submitter_id" },
   { name: "initiatives_submitted", table: "initiatives", select: "*", column: "submitter_id" },
   {

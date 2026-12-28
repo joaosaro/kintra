@@ -1556,6 +1556,20 @@ const en = {
     "To change them later, open Menu and choose Your profile.",
   "Your profile now uses your sign-in account details.":
     "Your profile now uses your sign-in account details.",
+  "Emails about your communities": "Emails about your communities",
+  "Messages about submissions, claims and corrections are sent either way.":
+    "Messages about submissions, claims and corrections are sent either way.",
+  "Help with my community's profile": "Help with my community's profile",
+  "Occasional reminders about what is missing.": "Occasional reminders about what is missing.",
+  "Invitations to share and be featured": "Invitations to share and be featured",
+  "Ideas for sharing your page, inviting members to show their connection, taking part and appearing on Kintrae's social media.":
+    "Ideas for sharing your page, taking part and appearing on Kintrae's social media.",
+  "You can change this at any time.": "You can change this at any time.",
+  "Read the community contact policy": "Read the community contact policy",
+  "Profile completion reminders are on by default. You can turn them off in your profile settings.":
+    "Profile completion reminders are on by default. You can turn them off in your profile settings.",
+  "Save email preferences": "Save email preferences",
+  "Your email preferences were saved.": "Your email preferences were saved.",
   "Your profile was saved.": "Your profile was saved.",
   "Choose a JPEG, PNG or WebP image.": "Choose a JPEG, PNG or WebP image.",
   "We could not read that image. Try a different file.":
