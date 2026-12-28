@@ -40,6 +40,57 @@ channel. Silence, an account, accepting the terms or uploading a photo is not
 consent. Do not send an email whose purpose is to ask for marketing consent until
 counsel has answered whether that is itself direct marketing.
 
+## Member preferences
+
+Representatives with an account choose in profile settings. `reminders`
+(completion reminders, on by default, GDPR 6(1)(f) with opt-out) may only point
+out what is missing: no sharing or social media asks. `invitations` (off by
+default) is the consent for optional invitations to that member. A refusal
+received by email wins over a switch that is still on: add it to the suppression
+register.
+
+Before writing to a person, run this in the Supabase SQL editor:
+
+```sql
+with input(address) as (values ('name@example.org')),
+account as (
+  select u.id from auth.users u, input where lower(u.email) = lower(input.address)
+),
+member as (
+  select account.id,
+    exists (select 1 from public.spaces_representatives r where r.user_id = account.id)
+      or exists (select 1 from public.initiatives_representatives r where r.user_id = account.id)
+      as represents
+  from account
+),
+latest as (
+  select distinct on (e.kind) e.kind, e.enabled
+  from public.contact_preference_events e
+  join account on account.id = e.user_id
+  order by e.kind, e.created_at desc
+)
+select
+  input.address,
+  case
+    when member.id is null then 'no account'
+    when not member.represents then 'account, not a representative'
+    else 'representative'
+  end as status,
+  case when member.represents then
+    coalesce((select enabled from latest where kind = 'reminders'), true)
+  end as reminders,
+  case when member.represents then
+    coalesce((select enabled from latest where kind = 'invitations'), false)
+  end as invitations
+from input
+left join member on true;
+```
+
+Check the suppression register whatever the result: someone who refused by email
+may still show a switch that is on. Empty `reminders` and `invitations` are not
+permission: follow the recipient table above. A community's contact address may
+differ from its representative's account address.
+
 ## Classification before sending
 
 Record for each contact:

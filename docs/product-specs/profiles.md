@@ -208,3 +208,11 @@ information is optional and not set by ordinary contributors.
   approved organization owner.
 - Curator-only controls and safety fields should not appear to public visitors
   or ordinary contributors.
+
+## Email preferences
+
+Members who represent a community see two switches in profile settings:
+profile completion reminders (on by default) and invitations to share and be
+featured (off by default). Service messages about submissions, claims and
+corrections are not affected. Every change is recorded. Other members see no
+switches.

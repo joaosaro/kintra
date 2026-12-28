@@ -30,6 +30,7 @@ test("avatar files must be small supported images", () => {
 
 test("profile settings intents accept known values only", () => {
   assert.equal(parseProfileSettingsIntent("useAccount"), "useAccount");
+  assert.equal(parseProfileSettingsIntent("contactPreferences"), "contactPreferences");
   assert.equal(parseProfileSettingsIntent("removePhoto"), null);
   assert.equal(parseProfileSettingsIntent(null), null);
 });

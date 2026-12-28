@@ -186,3 +186,51 @@ test("optional invitations are never bundled into the terms or presented as sett
     assert.match(component, new RegExp(phrase));
   }
 });
+
+test("the legal pages say reminders are on by default and invitations are off", async () => {
+  const component = await readFile(legalPagePath, "utf8");
+
+  for (const phrase of [
+    "Profile reminders are on by default",
+    "Os lembretes sobre o perfil estão ativos por defeito",
+    "Invitations are off by default",
+    "Os convites estão desligados por defeito",
+    "/profile/settings",
+  ]) {
+    assert.match(component, new RegExp(phrase));
+  }
+});
+
+test("the email choices are described as covering only reminders and invitations", async () => {
+  const [component, section, rules] = await Promise.all([
+    readFile(legalPagePath, "utf8"),
+    readFile(
+      new URL(
+        "../../app/features/profile/components/contact-preferences-section.tsx",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+    readFile(new URL("../../docs/legal/outreach-email-rules.md", import.meta.url), "utf8"),
+  ]);
+
+  assert.doesNotMatch(component, /you choose these emails|escolhes? estes emails/);
+
+  for (const phrase of [
+    "whether to get profile reminders and invitations",
+    "se quer receber lembretes sobre o perfil e convites",
+    "se queres receber lembretes sobre o perfil e convites",
+    "switch invitations off in your profile settings",
+    "desligar os convites nas definições do perfil",
+    "desligar os convites nas definições do teu perfil",
+    "Refusals sent by email or through the form",
+    "As recusas enviadas por email ou pelo formulário",
+  ]) {
+    assert.match(component, new RegExp(phrase));
+  }
+
+  assert.match(section, /inviting members to show their connection/);
+  assert.match(section, /You can change this at any time\./);
+  assert.match(section, /\/legal\/outreach/);
+  assert.match(rules, /Check the suppression register whatever the result/);
+});

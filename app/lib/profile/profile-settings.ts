@@ -8,7 +8,7 @@ export const AVATAR_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 
 export const MAX_DISPLAY_NAME_LENGTH = 80;
 
-export const profileSettingsIntents = ["save", "useAccount"] as const;
+export const profileSettingsIntents = ["save", "useAccount", "contactPreferences"] as const;
 
 export type ProfileSettingsIntent = (typeof profileSettingsIntents)[number];
 

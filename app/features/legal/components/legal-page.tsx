@@ -58,7 +58,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
         "A plain-language overview of the data used to operate a bilingual community directory.",
       notice:
         "Kintrae is live, but the controller's legal identity, physical address, direct contact, and registration or tax identifiers are not published yet. Until they are, use the data-rights request form for any question about your data.",
-      version: "Version 0.4 · 28 December 2026 · Controller identity pending",
+      version: "Version 0.5 · 28 December 2026 · Controller identity pending",
       sections: [
         {
           id: "project",
@@ -85,7 +85,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
             "Messages sent to the team and operational records needed to secure, moderate, troubleshoot, and improve the service.",
             "Technical data about errors and use, such as error reports, page-load timings, browser type, and cookieless page views.",
             "Public or third-party sources used to verify directory records, including public organization websites and contact pages.",
-            "Contact details of community representatives, where we found them, the emails we exchange, and whether you asked us to stop.",
+            "Contact details of community representatives, where we found them, the emails we exchange, your email choices, and whether you asked us to stop.",
           ],
         },
         {
@@ -106,10 +106,21 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           ],
         },
         {
+          id: "email-choices",
+          title: "Your email choices",
+          paragraphs: [
+            "If you have an account and represent a community, you choose in your profile settings whether to get profile reminders and invitations. This does not change messages about submissions, claims and corrections.",
+            "Profile reminders are on by default. They only point out what is missing, based on our legitimate interest in an accurate directory, and you can switch them off.",
+            "Invitations are off by default. We send them to you only if you switch them on (consent), and you can switch them off again.",
+            "We keep a history of your choices. It is part of your data export and is deleted with your account.",
+          ],
+          link: { to: "/profile/settings", label: "Open profile settings" },
+        },
+        {
           id: "saying-no",
           title: "Saying no",
           paragraphs: [
-            "You can stop optional invitations at any time, without giving a reason. Reply to an email one of us wrote to you, or use the data-rights request form.",
+            "You can stop optional invitations at any time, without giving a reason. Reply to an email one of us wrote to you, or use the data-rights request form. With an account, you can also switch invitations off in your profile settings.",
             "If you gave consent, you can withdraw it the same way. This does not affect what was done before.",
             "You can also object to other uses based on our legitimate interest, including messages about your community's page.",
           ],
@@ -130,7 +141,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           title: "Retention",
           paragraphs: [
             "Kintrae should keep each record only as long as needed for its stated purpose, safety, dispute handling, and any justified legal retention. The final retention schedule must cover accounts, submissions, claims, messages, reports, moderation records, logs, backups, and deleted-account content.",
-            "If a community does not reply, we review or delete its contact details after six months. If you ask us to stop, we keep only the minimum record needed to respect that, for as long as it is needed.",
+            "If a community does not reply, we review or delete its contact details after six months. Refusals sent by email or through the form are kept only as the minimum record needed to respect them, for as long as it is needed.",
           ],
         },
         {
@@ -420,7 +431,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
       description: "Why Kintrae may email community representatives, and how you stay in control.",
       notice:
         "If you represent a community, we may email you about its page. You can refuse optional messages at any time.",
-      version: "Version 0.2 · 28 December 2026",
+      version: "Version 0.3 · 28 December 2026",
       sections: [
         {
           id: "why",
@@ -448,6 +459,16 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           ],
         },
         {
+          id: "email-choices",
+          title: "Your email choices",
+          paragraphs: [
+            "If you have an account and represent a community, you choose in your profile settings whether to get profile reminders and invitations. This does not change messages about submissions, claims and corrections.",
+            "Profile reminders are on by default. They only point out what is missing on the page, and you can switch them off.",
+            "Invitations are off by default. We send them to you only if you switch them on.",
+          ],
+          link: { to: "/profile/settings", label: "Open profile settings" },
+        },
+        {
           id: "addresses",
           title: "Organisation and personal addresses",
           paragraphs: [
@@ -470,9 +491,9 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "saying-no",
           title: "Saying no",
           paragraphs: [
-            "Reply to an email one of us wrote to you, or use the data-rights request form. It is free, you do not need to give a reason, and it does not affect how your community is listed.",
+            "Reply to an email one of us wrote to you, or use the data-rights request form. With an account, you can also switch invitations off in your profile settings. It is free, you do not need to give a reason, and it does not affect how your community is listed.",
             "After you refuse optional invitations, we may still send service messages about a profile you manage.",
-            "We keep only the minimum record needed to respect your refusal. If a community does not reply, we review or delete its contact details after six months.",
+            "Refusals sent by email or through the form are kept only as the minimum record needed to respect them. If a community does not reply, we review or delete its contact details after six months.",
           ],
           link: {
             to: "/legal/data-rights/request",
@@ -535,7 +556,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
         "Uma visão clara dos dados usados para operar um diretório comunitário bilingue.",
       notice:
         "A Kintrae já está disponível ao público, mas a identidade legal do responsável, a morada física, o contacto direto e os identificadores de registo ou fiscais ainda não estão publicados. Até lá, utilize o formulário de direitos sobre os dados para qualquer questão sobre os seus dados.",
-      version: "Versão 0.4 · 28 de dezembro de 2026 · Identidade do responsável pendente",
+      version: "Versão 0.5 · 28 de dezembro de 2026 · Identidade do responsável pendente",
       sections: [
         {
           id: "project",
@@ -562,7 +583,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
             "Mensagens enviadas à equipa e registos operacionais necessários para segurança, moderação, suporte e melhoria do serviço.",
             "Dados técnicos sobre erros e utilização, como relatórios de erros, tempos de carregamento, tipo de navegador e visualizações de página sem cookies.",
             "Fontes públicas ou de terceiros usadas para verificar registos do diretório, incluindo sites e páginas de contacto de organizações.",
-            "Contactos de representantes de comunidades, onde os encontrámos, os emails trocados e se nos pediu para parar.",
+            "Contactos de representantes de comunidades, onde os encontrámos, os emails trocados, as suas escolhas de email e se nos pediu para parar.",
           ],
         },
         {
@@ -583,10 +604,21 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           ],
         },
         {
+          id: "email-choices",
+          title: "As suas escolhas de email",
+          paragraphs: [
+            "Se tem conta e representa uma comunidade, escolhe nas definições do perfil se quer receber lembretes sobre o perfil e convites. Isto não altera as mensagens sobre propostas, pedidos de representação e correções.",
+            "Os lembretes sobre o perfil estão ativos por defeito. Apenas indicam o que falta, com base no nosso interesse legítimo em manter o diretório correto, e pode desligá-los.",
+            "Os convites estão desligados por defeito. Só os enviamos se os ativar (consentimento), e pode voltar a desligá-los.",
+            "Guardamos o histórico das suas escolhas. Faz parte da exportação dos seus dados e é eliminado com a conta.",
+          ],
+          link: { to: "/profile/settings", label: "Abrir as definições do perfil" },
+        },
+        {
           id: "saying-no",
           title: "Recusar contactos",
           paragraphs: [
-            "Pode parar os convites opcionais a qualquer momento, sem ter de justificar. Responda a um email que lhe tenhamos escrito ou use o formulário de direitos sobre os dados.",
+            "Pode parar os convites opcionais a qualquer momento, sem ter de justificar. Responda a um email que lhe tenhamos escrito ou use o formulário de direitos sobre os dados. Com conta, também pode desligar os convites nas definições do perfil.",
             "Se deu consentimento, pode retirá-lo da mesma forma. Isto não afeta o que foi feito antes.",
             "Também se pode opor a outras utilizações baseadas no nosso interesse legítimo, incluindo mensagens sobre a página da sua comunidade.",
           ],
@@ -610,7 +642,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           title: "Conservação",
           paragraphs: [
             "A Kintrae deve conservar cada registo apenas durante o tempo necessário para a finalidade, segurança, resolução de litígios e conservação legal justificada. O prazo final deve abranger contas, contribuições, pedidos, mensagens, denúncias, moderação, registos técnicos, cópias de segurança e conteúdos de contas eliminadas.",
-            "Se uma comunidade não responder, revemos ou eliminamos os contactos ao fim de seis meses. Se pedir para pararmos, guardamos apenas o registo mínimo necessário para respeitar esse pedido, enquanto for preciso.",
+            "Se uma comunidade não responder, revemos ou eliminamos os contactos ao fim de seis meses. As recusas enviadas por email ou pelo formulário ficam apenas no registo mínimo necessário para as respeitar, enquanto for preciso.",
           ],
         },
         {
@@ -897,7 +929,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
         "Porque é que a Kintrae pode enviar emails a representantes de comunidades e como decides o que queres receber.",
       notice:
         "Se representas uma comunidade, podemos enviar-te um email sobre a página dela. Podes recusar mensagens opcionais a qualquer momento.",
-      version: "Versão 0.2 · 28 de dezembro de 2026",
+      version: "Versão 0.3 · 28 de dezembro de 2026",
       sections: [
         {
           id: "why",
@@ -925,6 +957,16 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           ],
         },
         {
+          id: "email-choices",
+          title: "As tuas escolhas de email",
+          paragraphs: [
+            "Se tens conta e representas uma comunidade, escolhes nas definições do perfil se queres receber lembretes sobre o perfil e convites. Isto não altera as mensagens sobre propostas, pedidos de representação e correções.",
+            "Os lembretes sobre o perfil estão ativos por defeito. Apenas indicam o que falta na página, e podes desligá-los.",
+            "Os convites estão desligados por defeito. Só os enviamos se os ativares.",
+          ],
+          link: { to: "/profile/settings", label: "Abrir as definições do perfil" },
+        },
+        {
           id: "addresses",
           title: "Endereços de organizações e pessoais",
           paragraphs: [
@@ -947,9 +989,9 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "saying-no",
           title: "Recusar contactos",
           paragraphs: [
-            "Responde a um email que te tenhamos escrito ou usa o formulário de direitos sobre os dados. É gratuito, não precisas de justificar e não afeta a forma como a tua comunidade aparece no diretório.",
+            "Responde a um email que te tenhamos escrito ou usa o formulário de direitos sobre os dados. Com conta, também podes desligar os convites nas definições do teu perfil. É gratuito, não precisas de justificar e não afeta a forma como a tua comunidade aparece no diretório.",
             "Depois de recusares convites opcionais, podemos continuar a enviar mensagens de serviço sobre um perfil que geres.",
-            "Guardamos apenas o registo mínimo necessário para respeitar a tua recusa. Se uma comunidade não responder, revemos ou eliminamos os contactos ao fim de seis meses.",
+            "As recusas enviadas por email ou pelo formulário ficam apenas no registo mínimo necessário para as respeitar. Se uma comunidade não responder, revemos ou eliminamos os contactos ao fim de seis meses.",
           ],
           link: {
             to: "/legal/data-rights/request",
