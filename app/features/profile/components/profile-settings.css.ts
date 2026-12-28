@@ -126,3 +126,55 @@ export const profileIdentity = style({
   gap: 20,
   marginTop: 28,
 });
+
+export const preferences = style({
+  maxWidth: 720,
+  marginTop: 56,
+  paddingTop: 28,
+  borderTop: `1px solid ${vars.color.lineStrong}`,
+});
+
+export const preferencesTitle = style({
+  margin: "0 0 10px",
+  fontSize: 28,
+  fontWeight: 560,
+});
+
+export const preferencesIntro = style({
+  margin: "0 0 20px",
+  color: vars.color.muted,
+  lineHeight: 1.6,
+});
+
+export const preferencesForm = style({
+  display: "grid",
+  gap: 20,
+});
+
+export const preference = style({
+  display: "flex",
+  alignItems: "flex-start",
+  gap: 12,
+  cursor: "pointer",
+});
+
+export const preferenceInput = style({
+  width: 20,
+  height: 20,
+  flex: "0 0 auto",
+  margin: "2px 0 0",
+  accentColor: vars.color.ink,
+});
+
+export const preferenceLabel = style({
+  display: "block",
+  fontWeight: 650,
+});
+
+export const preferenceHint = style({
+  display: "block",
+  marginTop: 4,
+  color: vars.color.muted,
+  fontSize: 14,
+  lineHeight: 1.5,
+});

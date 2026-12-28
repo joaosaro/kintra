@@ -1581,6 +1581,17 @@ const pt = {
     "Para os alterares mais tarde, abre o Menu e escolhe O teu perfil.",
   "Your profile now uses your sign-in account details.":
     "O teu perfil usa agora os dados da tua conta de início de sessão.",
+  "Emails about your communities": "Emails sobre as tuas comunidades",
+  "Messages about submissions, claims and corrections are sent either way.":
+    "As mensagens sobre propostas, pedidos de representação e correções são sempre enviadas.",
+  "Help with my community's profile": "Ajuda com o perfil da minha comunidade",
+  "Occasional reminders about what is missing.":
+    "Lembretes ocasionais sobre o que falta preencher.",
+  "Invitations to share and be featured": "Convites para partilhar e divulgar",
+  "Ideas for sharing your page, taking part and appearing on Kintrae's social media.":
+    "Sugestões para partilhares a página, participares e apareceres nas redes sociais da Kintrae.",
+  "Save email preferences": "Guardar preferências de email",
+  "Your email preferences were saved.": "As tuas preferências de email foram guardadas.",
   "Your profile was saved.": "O teu perfil foi guardado.",
   "Choose a JPEG, PNG or WebP image.": "Escolhe uma imagem JPEG, PNG ou WebP.",
   "We could not read that image. Try a different file.":
