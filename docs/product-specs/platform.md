@@ -22,6 +22,15 @@ user. After sign-in, the app returns them only to a safe destination
 inside the product. Logout removes the authenticated session from the app
 experience.
 
+The sign-in page names the reason when the visitor arrived from adding a
+community, from a profile's people panel, or from the invitation below.
+
+Signed-out visitors who open a third different community profile in one visit
+see one small invitation to create an account, floating at the edge of that
+profile. It never blocks the page or takes focus. Closing it is remembered in
+that browser. The count of profiles opened is held in memory for the current
+page load and is never stored or sent.
+
 A signed-in user can see their profile page with name, email, assigned role,
 saved organizations, and member affiliations. Navigation adapts for member,
 curator, and admin roles.

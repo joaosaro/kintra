@@ -2,9 +2,10 @@ import { useTranslation } from "react-i18next";
 
 import { ButtonLink } from "~/components/ui/button";
 import { useLocalizedPath } from "~/lib/i18n-react";
-import { groupConnectedPeople } from "~/lib/members/member-connections";
+import { getPublicConnectionPreview, groupConnectedPeople } from "~/lib/members/member-connections";
 
 import { ConnectedPeopleGroups } from "./connected-people-groups";
+import { ConnectedPeopleTeaser } from "./connected-people-teaser";
 import { ConnectedPersonAvatar } from "./connected-person-avatar";
 import * as styles from "./organization-profile.css";
 
@@ -21,8 +22,6 @@ export type PeopleConnectedPanelProps = {
   stats: PublicMemberAffiliationStats;
 };
 
-// Signed-out visitors see this synthetic, blurred preview instead of people.
-const anonymousPreviewRoles = ["Member", "Supporter", "Interested"] as const;
 const leadAvatarCount = 4;
 
 export function PeopleConnectedPanel({
@@ -36,6 +35,11 @@ export function PeopleConnectedPanel({
   const isVisibleHere = memberAffiliation !== null;
   const hasConnections =
     stats.total > 0 || stats.members.some((member) => member.connectionRole === "owner");
+  // Signed-out visitors get the public total only; their page data holds no people.
+  const publicPreview = isAuthenticated
+    ? null
+    : getPublicConnectionPreview(organization.connectionCount);
+  const hasPeopleToShow = isAuthenticated ? hasConnections : publicPreview !== null;
   const groups = groupConnectedPeople(stats.members);
   const leadPeople = groups.flatMap((group) => group.people).slice(0, leadAvatarCount);
   const fallbackAvatarCount = Math.max(
@@ -66,74 +70,46 @@ export function PeopleConnectedPanel({
     </div>
   ) : null;
 
-  if (isAuthenticated && !hasConnections && claimNotice) {
-    return <section className={styles.connectedPanel}>{claimNotice}</section>;
+  // Nobody connected: no people section for anyone, signed in or not.
+  if (!hasPeopleToShow) {
+    return claimNotice ? <section className={styles.connectedPanel}>{claimNotice}</section> : null;
   }
 
-  if (isAuthenticated && !hasConnections) {
-    return null;
+  if (publicPreview) {
+    return (
+      <section className={styles.connectedPanel} aria-labelledby="people-connected-title">
+        {claimNotice}
+        <ConnectedPeopleTeaser organizationSlug={organization.slug} preview={publicPreview} />
+      </section>
+    );
   }
 
-  // From here the visitor is either signed out or signed in with people to show.
   return (
     <section className={styles.connectedPanel} aria-labelledby="people-connected-title">
       {claimNotice}
       <div className={styles.connectedLead}>
-        <div
-          className={`${styles.connectedAvatars} ${!isAuthenticated ? styles.connectedMemberBlurred : ""}`}
-          aria-hidden="true"
-        >
-          {isAuthenticated
-            ? leadPeople.map((person) => (
-                <ConnectedPersonAvatar
-                  avatarUrl={person.avatarUrl}
-                  displayName={person.displayName}
-                  key={person.userId}
-                />
-              ))
-            : anonymousPreviewRoles.map((role) => <span key={role}>••</span>)}
-          {Array.from({ length: hasConnections ? fallbackAvatarCount : 1 }, (_, index) => (
+        <div className={styles.connectedAvatars} aria-hidden="true">
+          {leadPeople.map((person) => (
+            <ConnectedPersonAvatar
+              avatarUrl={person.avatarUrl}
+              displayName={person.displayName}
+              key={person.userId}
+            />
+          ))}
+          {Array.from({ length: fallbackAvatarCount }, (_, index) => (
             <span key={`fallback-${index}`} />
           ))}
         </div>
         <div>
           <p className={styles.connectedKicker}>{t("People connected here")}</p>
-          <h2 id="people-connected-title">
-            {isAuthenticated && hasConnections
-              ? t("{{count}} connected", { count: stats.total })
-              : t("Who else is here?")}
-          </h2>
+          <h2 id="people-connected-title">{t("{{count}} connected", { count: stats.total })}</h2>
         </div>
       </div>
       <div className={styles.connectedBody}>
-        {isAuthenticated ? (
-          <>
-            <ConnectedPeopleGroups groups={groups} />
-            <p className={styles.connectedStatus}>
-              {isVisibleHere ? t("You are showing up here") : t("Add your connection")}
-            </p>
-          </>
-        ) : (
-          <>
-            <div className={styles.connectedMembers} aria-hidden="true">
-              {anonymousPreviewRoles.map((role) => (
-                <span
-                  className={`${styles.connectedPerson} ${styles.connectedMemberBlurred}`}
-                  key={role}
-                >
-                  <span className={styles.connectedPersonAvatar}>••</span>
-                  <span>{t(role)}</span>
-                </span>
-              ))}
-            </div>
-            <ButtonLink
-              size="sm"
-              to={`${localizedPath("/login")}?next=${encodeURIComponent(localizedPath(`/organizations/${organization.slug}`))}`}
-            >
-              {t("Sign in to see who is connected here")}
-            </ButtonLink>
-          </>
-        )}
+        <ConnectedPeopleGroups groups={groups} />
+        <p className={styles.connectedStatus}>
+          {isVisibleHere ? t("You are showing up here") : t("Add your connection")}
+        </p>
       </div>
     </section>
   );

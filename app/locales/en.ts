@@ -2,6 +2,12 @@ const en = {
   "Your name, photo and connection are visible to anyone signed in to Kintrae.":
     "Your name, photo and connection are visible to anyone signed in to Kintrae.",
   "Sign in to see who is connected here": "Sign in to see who is connected here",
+  "Names and pictures are visible once you sign in.":
+    "Names and pictures are visible once you sign in.",
+  "Found a few communities you like?": "Found a few communities you like?",
+  "Create an account to save them and see who is connected to each one. No password needed.":
+    "Create an account to save them and see who is connected to each one. No password needed.",
+  "Create an account": "Create an account",
   "Kintrae member": "Kintrae member",
   Members: "Members",
   Supporters: "Supporters",
@@ -510,6 +516,8 @@ const en = {
     "Sign in to Kintrae with Google, Discord, or an email code.",
   "Sign in to add yours": "Sign in to add yours",
   "Sign in to add a community": "Sign in to add a community",
+  "Sign in to see who is connected": "Sign in to see who is connected",
+  "Sign in or create your account": "Sign in or create your account",
   "About 5 minutes": "About 5 minutes",
   "You'll need the type of community, its name and where it is (city or neighborhood).":
     "You'll need the type of community, its name and where it is (city or neighborhood).",
@@ -753,7 +761,6 @@ const en = {
   "Your connection": "Your connection",
   "{{count}} connected": "{{count}} connected",
   "+{{count}} more": "+{{count}} more",
-  "Who else is here?": "Who else is here?",
   "Want to be seen here too?": "Want to be seen here too?",
   "Sign in to add your connection": "Sign in to add your connection",
   "A small public nod, not official proof or management access.":

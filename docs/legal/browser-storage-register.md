@@ -1,7 +1,7 @@
 # Browser Storage Register
 
 Status: implemented inventory
-Version: 2026-11-17
+Version: 2026-12-28
 Owner: engineering and privacy
 Review: before every production release that changes browser storage or third-party scripts
 
@@ -13,8 +13,11 @@ recording a meaningful optional choice.
 ## Analytics
 
 Kintrae uses PostHog Cloud EU (Frankfurt) for aggregate audience measurement:
-page views and two outcome events (`organization_shared`,
-`organization_submitted`). PostHog is configured with `persistence: "memory"`,
+page views and a small set of named events that carry no personal data:
+sign-in steps (`login_email_requested`, `login_code_verified`,
+`login_code_failed`), outcomes (`organization_shared`,
+`organization_submitted`), and use of the sign-up prompts (`join_prompt_shown`,
+`join_prompt_dismissed`, `sign_in_prompt_clicked`). PostHog is configured with `persistence: "memory"`,
 so it sets no cookies and writes nothing to local or session storage; a visitor
 is not recognised across page loads. Visitors and accounts are never identified
 (no `identify`, email, name, or user id), autocapture, session replay, and
@@ -40,9 +43,11 @@ only. Lawful basis and ePrivacy position are the same as for PostHog.
 | `kintra.discovery.locationFilter.v2`          | Kintrae, local storage    | Restore the last selected discovery region, city, or neighborhood | Until browser data is cleared or the key changes          | User-requested preference                                |
 | `kintrae:discovery-intro:v1`                  | Kintrae, local storage    | Remember that the discovery introduction was dismissed            | Until browser data is cleared or the key changes          | User-requested preference                                |
 | `kintrae:profile-nudge:v1`                    | Kintrae, local storage    | Remember that the profile name and picture tip was closed         | Until browser data is cleared or the key changes          | User-requested preference                                |
+| `kintrae:join-prompt:v1`                      | Kintrae, local storage    | Remember that the sign-up invitation was closed                   | Until browser data is cleared or the key changes          | User-requested preference                                |
 
-The three local-storage records contain no account identifier and are not sent to
-Kintrae. The location preference is a named public area, not precise device
+The four local-storage records contain no account identifier and are not sent to
+Kintrae. The sign-up invitation counts the community profiles opened during the
+current page load in memory only; that count is never written to the device. The location preference is a named public area, not precise device
 location. Kintrae does not request browser geolocation permission.
 
 ## External Requests

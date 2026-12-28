@@ -91,3 +91,22 @@ export function groupConnectedPeople(people: ConnectedPerson[]): ConnectedPeople
     }))
     .filter((group) => group.people.length > 0);
 }
+
+const publicConnectionPreviewAvatars = 4;
+
+export type PublicConnectionPreview = { avatarCount: number; total: number };
+
+/**
+ * What a signed-out visitor may see about connections: the public total and
+ * how many placeholder shapes stand in for people. Null when there is nobody
+ * to show, so a missing or odd count never renders "0 people".
+ */
+export function getPublicConnectionPreview(
+  count: number | null | undefined,
+): PublicConnectionPreview | null {
+  if (typeof count !== "number" || !Number.isInteger(count) || count <= 0) {
+    return null;
+  }
+
+  return { avatarCount: Math.min(count, publicConnectionPreviewAvatars), total: count };
+}

@@ -264,7 +264,8 @@ of `owner_user_id`.
 
 Authenticated organization viewers can read all member-affiliation rows and
 their connected member profiles. Anonymous viewers do not receive affiliation
-records; the application may show aggregate counts and blurred placeholders.
+records; the application shows the aggregate count beside count-matched
+blank placeholders.
 
 Submission media remains in the private `submission-photos` bucket. Storage and
 photo-metadata policies allow contributors to manage media only on their own
@@ -336,9 +337,11 @@ Pending/rejected claims do not appear. No wider directory or claim fields are
 returned. Auth-sensitive responses remain private and uncached.
 
 Anonymous requests skip all connection and owner-identity reads and return an
-empty connection payload. The UI always displays synthetic blurred avatar/name
-placeholders and an accessible localized sign-in link. No actual identities or
-counts are implied by this preview.
+empty connection payload. The profile detail query reads the public
+`connection_count` aggregate, the same field the discovery index uses. With a
+positive count the UI shows that total, up to four blank blurred shapes, and an
+accessible localized sign-in link; with none it shows no people section. No
+identity reaches anonymous HTML or loader data.
 
 `public_position_status`, `public_position_text`,
 `religious_affiliation_status`, and `religious_affiliation_text` are

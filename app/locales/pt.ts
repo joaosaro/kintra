@@ -5,6 +5,12 @@ const pt = {
     "O teu nome, fotografia e ligação são visíveis a qualquer pessoa com sessão iniciada no Kintrae.",
   "Sign in to see who is connected here":
     "Inicia sessão para ver quem está ligado a esta organização",
+  "Names and pictures are visible once you sign in.":
+    "Os nomes e as fotografias ficam visíveis depois de iniciares sessão.",
+  "Found a few communities you like?": "Encontraste comunidades de que gostas?",
+  "Create an account to save them and see who is connected to each one. No password needed.":
+    "Cria uma conta para as guardares e veres quem está ligado a cada uma. Não precisas de palavra-passe.",
+  "Create an account": "Criar conta",
   "Kintrae member": "Membro da Kintrae",
   Members: "Membros",
   Supporters: "Apoiantes",
@@ -515,6 +521,8 @@ const pt = {
     "Entra na Kintrae com Google, Discord ou um código por email.",
   "Sign in to add yours": "Entra para adicionar a tua",
   "Sign in to add a community": "Entra para adicionar uma comunidade",
+  "Sign in to see who is connected": "Entra para ver quem está ligado",
+  "Sign in or create your account": "Entra ou cria a tua conta",
   "About 5 minutes": "Cerca de 5 minutos",
   "You'll need the type of community, its name and where it is (city or neighborhood).":
     "Vais precisar do tipo de comunidade, do nome e de onde fica (cidade ou bairro).",
@@ -764,7 +772,6 @@ const pt = {
   "Your connection": "A tua ligação",
   "{{count}} connected": "{{count}} ligações",
   "+{{count}} more": "+{{count}} mais",
-  "Who else is here?": "Quem mais está aqui?",
   "Want to be seen here too?": "Também queres aparecer aqui?",
   "Sign in to add your connection": "Inicia sessão para adicionar a tua ligação",
   "A small public nod, not official proof or management access.":

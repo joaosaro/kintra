@@ -32,6 +32,10 @@ const suppressionTemplatePath = new URL(
   "../../docs/outreach/suppression-register.template.csv",
   import.meta.url,
 );
+const browserStorageRegisterPath = new URL(
+  "../../docs/legal/browser-storage-register.md",
+  import.meta.url,
+);
 
 test("legal page registry includes accessibility, outreach, and editorial standards", async () => {
   const [component, route] = await Promise.all([
@@ -141,4 +145,31 @@ test("privacy page names the monitoring and analytics providers in both language
       assert.match(privacy, new RegExp(provider));
     }
   }
+});
+
+test("the storage notice names every Kintrae local-storage key from the register in both languages", async () => {
+  const [component, register] = await Promise.all([
+    readFile(legalPagePath, "utf8"),
+    readFile(browserStorageRegisterPath, "utf8"),
+  ]);
+  const localStorageKeys = register
+    .split("\n")
+    .filter((line) => line.startsWith("|") && line.includes("local storage"))
+    .map((line) => /`([^`]+)`/.exec(line)?.[1])
+    .filter((key): key is string => Boolean(key));
+
+  assert.ok(localStorageKeys.includes("kintrae:join-prompt:v1"));
+
+  for (const key of localStorageKeys) {
+    // Once in the English notice and once in the Portuguese one.
+    assert.equal(component.split(key).length - 1, 2, `${key} is missing from a storage notice`);
+  }
+});
+
+test("the privacy notice tells signed-out visitors they see a count, not a blurred preview", async () => {
+  const component = await readFile(legalPagePath, "utf8");
+
+  assert.doesNotMatch(component, /blurred preview|pré-visualização desfocada/);
+  assert.match(component, /Signed-out visitors see only how many people are connected/);
+  assert.match(component, /vê apenas quantas pessoas estão ligadas/);
 });
