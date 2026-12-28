@@ -4,6 +4,10 @@ const en = {
   "Sign in to see who is connected here": "Sign in to see who is connected here",
   "Names and pictures are visible once you sign in.":
     "Names and pictures are visible once you sign in.",
+  "Found a few communities you like?": "Found a few communities you like?",
+  "Create an account to save them and see who is connected to each one. No password needed.":
+    "Create an account to save them and see who is connected to each one. No password needed.",
+  "Create an account": "Create an account",
   "Kintrae member": "Kintrae member",
   Members: "Members",
   Supporters: "Supporters",

@@ -92,9 +92,12 @@ A small floating card on community profile pages, for signed-out visitors only.
 - **Counting:** in memory only. Nothing is written to the device for the
   count. It resets on a full page load, so visitors who open profiles in new
   tabs may never see the prompt. That is accepted.
-- **Placement:** bottom right on desktop, along the bottom edge on mobile.
+- **Placement:** bottom left on desktop, along the bottom edge on mobile.
   Not modal, does not take focus, no backdrop. It appears only on profile
-  pages, so it never covers the map or result cards.
+  pages, so it never covers the map or result cards. Bottom right was the
+  first choice, but there it covered Save, Share, and the people panel's
+  sign-in button. Any fixed corner covers something at some scroll position;
+  bottom left covers the section tabs only until the visitor scrolls.
 - **Closing:** a close button. Closing stores
   `kintrae:join-prompt:v1 = "dismissed"` in local storage, like the existing
   tips, and the prompt does not return in that browser. Selecting the button

@@ -7,6 +7,10 @@ const pt = {
     "Inicia sessão para ver quem está ligado a esta organização",
   "Names and pictures are visible once you sign in.":
     "Os nomes e as fotografias ficam visíveis depois de iniciares sessão.",
+  "Found a few communities you like?": "Encontraste comunidades de que gostas?",
+  "Create an account to save them and see who is connected to each one. No password needed.":
+    "Cria uma conta para as guardares e veres quem está ligado a cada uma. Não precisas de palavra-passe.",
+  "Create an account": "Criar conta",
   "Kintrae member": "Membro da Kintrae",
   Members: "Membros",
   Supporters: "Apoiantes",

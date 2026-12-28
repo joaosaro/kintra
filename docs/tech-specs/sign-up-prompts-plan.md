@@ -382,7 +382,7 @@ Expected: FAIL, the module does not exist.
 - Link target: the localized `/login` path with `next` set to the current pathname and `context=join-prompt`.
 - Events: `join_prompt_shown` once per page load when the prompt first opens; the close button tracks `join_prompt_dismissed` then calls `dismiss()`; the link tracks `sign_in_prompt_clicked` with `source: "join_prompt"` then calls `hide()`, so only an explicit close is stored.
 - Styles: copy the surface from `app/components/site-header/profile-nudge.css.ts` (tinted background, border, radius, shadow, padding), without the caret.
-- Position: `fixed`, `zIndex: zIndex.nudge`. Desktop: `right: 24`, `bottom: 24`, `width: 360`. At `screen and (max-width: 900px)`: `left: 12`, `right: 12`, `bottom: calc(12px + env(safe-area-inset-bottom))`, `width: auto`.
+- Position: `fixed`, `zIndex: zIndex.nudge`. Desktop: `left: 24`, `bottom: 24`, `width: 360` (bottom right covered Save, Share, and the people panel). At `screen and (max-width: 900px)`: `left: 12`, `right: 12`, `bottom: calc(12px + env(safe-area-inset-bottom))`, `width: auto`.
 - No entrance animation.
 
 - [ ] **Step 7: Mount it on the profile route**

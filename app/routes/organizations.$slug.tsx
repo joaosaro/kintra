@@ -1,5 +1,6 @@
 import { data } from "react-router";
 
+import { JoinPrompt } from "~/features/auth/components/join-prompt";
 import { OrganizationProfile } from "~/features/organizations/components/organization-profile";
 import { isCurator } from "~/lib/auth/require-curator.server";
 import { categoryRecordsFromMatches, createCategoryCatalog } from "~/lib/categories/catalog";
@@ -162,14 +163,20 @@ export function meta({ loaderData, location, matches }: Route.MetaArgs) {
 
 export default function OrganizationRoute({ loaderData }: Route.ComponentProps) {
   return (
-    <OrganizationProfile
-      isAuthenticated={loaderData.isAuthenticated}
-      isCurator={loaderData.isCurator}
-      isOwner={loaderData.isOwner}
-      isSaved={loaderData.isSaved}
-      memberAffiliation={loaderData.memberAffiliation}
-      organization={loaderData.organization}
-      publicAffiliationStats={loaderData.publicAffiliationStats}
-    />
+    <>
+      <OrganizationProfile
+        isAuthenticated={loaderData.isAuthenticated}
+        isCurator={loaderData.isCurator}
+        isOwner={loaderData.isOwner}
+        isSaved={loaderData.isSaved}
+        memberAffiliation={loaderData.memberAffiliation}
+        organization={loaderData.organization}
+        publicAffiliationStats={loaderData.publicAffiliationStats}
+      />
+      <JoinPrompt
+        isAuthenticated={loaderData.isAuthenticated}
+        slug={loaderData.organization.slug}
+      />
+    </>
   );
 }
