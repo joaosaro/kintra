@@ -73,6 +73,7 @@ const legacySummaryFields = `
 const detailFields = `
   has_verified_owner,
   ${summaryFields},
+  connection_count,
   id,
   acronym,
   entrance_criteria,

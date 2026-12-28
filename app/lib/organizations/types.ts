@@ -61,7 +61,7 @@ export type OrganizationSummary = {
   religiousAffiliationStatus: ReligiousAffiliationStatus | null;
   /** Discovery browse priority; only set on summaries built from the index. */
   listingScore?: number;
-  /** People connected to the entry; only set on summaries built from the index. */
+  /** People connected to the entry: the public total, set on index summaries and profile details. */
   connectionCount?: number;
 };
 

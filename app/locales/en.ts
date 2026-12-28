@@ -2,6 +2,8 @@ const en = {
   "Your name, photo and connection are visible to anyone signed in to Kintrae.":
     "Your name, photo and connection are visible to anyone signed in to Kintrae.",
   "Sign in to see who is connected here": "Sign in to see who is connected here",
+  "Names and pictures are visible once you sign in.":
+    "Names and pictures are visible once you sign in.",
   "Kintrae member": "Kintrae member",
   Members: "Members",
   Supporters: "Supporters",
@@ -755,7 +757,6 @@ const en = {
   "Your connection": "Your connection",
   "{{count}} connected": "{{count}} connected",
   "+{{count}} more": "+{{count}} more",
-  "Who else is here?": "Who else is here?",
   "Want to be seen here too?": "Want to be seen here too?",
   "Sign in to add your connection": "Sign in to add your connection",
   "A small public nod, not official proof or management access.":

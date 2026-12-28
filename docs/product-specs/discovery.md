@@ -139,8 +139,9 @@ received and spent (`moneyReceived`, `moneySpent`, `moneyUpdatedOn`).
 Each community in the result list shows a people icon with the
 number of people connected to it, for every visitor. Nothing is shown when nobody is connected.
 The number is the same total as the profile's "People connected here" panel:
-every member affiliation plus the approved owner. Only the aggregate is public;
-who is connected stays behind sign-in (see `member-affiliations.md`).
+every member affiliation plus the approved owner. Signed-out visitors see that
+total on the profile too. Only the aggregate is public; who is connected stays
+behind sign-in (see `member-affiliations.md`).
 
 ### Responsive And State Behavior
 

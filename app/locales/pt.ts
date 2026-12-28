@@ -5,6 +5,8 @@ const pt = {
     "O teu nome, fotografia e ligação são visíveis a qualquer pessoa com sessão iniciada no Kintrae.",
   "Sign in to see who is connected here":
     "Inicia sessão para ver quem está ligado a esta organização",
+  "Names and pictures are visible once you sign in.":
+    "Os nomes e as fotografias ficam visíveis depois de iniciares sessão.",
   "Kintrae member": "Membro da Kintrae",
   Members: "Membros",
   Supporters: "Apoiantes",
@@ -766,7 +768,6 @@ const pt = {
   "Your connection": "A tua ligação",
   "{{count}} connected": "{{count}} ligações",
   "+{{count}} more": "+{{count}} mais",
-  "Who else is here?": "Quem mais está aqui?",
   "Want to be seen here too?": "Também queres aparecer aqui?",
   "Sign in to add your connection": "Inicia sessão para adicionar a tua ligação",
   "A small public nod, not official proof or management access.":
