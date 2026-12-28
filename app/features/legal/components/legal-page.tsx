@@ -22,6 +22,7 @@ type LegalSection = {
   title: string;
   paragraphs?: string[];
   bullets?: string[];
+  link?: { to: string; label: string };
 };
 
 type LegalCopy = {
@@ -41,7 +42,7 @@ const navItems: Array<{ id: LegalPageId; label: Record<"en" | "pt", string> }> =
   { id: "cookies", label: { en: "Storage and cookies", pt: "Armazenamento e cookies" } },
   { id: "reporting", label: { en: "Report content", pt: "Denunciar conteúdo" } },
   { id: "accessibility", label: { en: "Accessibility", pt: "Acessibilidade" } },
-  { id: "outreach", label: { en: "Outreach", pt: "Contacto comunitário" } },
+  { id: "outreach", label: { en: "Community contact", pt: "Contacto comunitário" } },
   {
     id: "editorial-standards",
     label: { en: "Editorial standards", pt: "Critérios editoriais" },
@@ -57,8 +58,15 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
         "A plain-language overview of the data used to operate a bilingual community directory.",
       notice:
         "Kintrae is live, but the controller's legal identity, physical address, direct contact, and registration or tax identifiers are not published yet. Until they are, use the data-rights request form for any question about your data.",
-      version: "Version 0.3 · 28 December 2026 · Controller identity pending",
+      version: "Version 0.4 · 28 December 2026 · Controller identity pending",
       sections: [
+        {
+          id: "project",
+          title: "A civic, non-commercial project",
+          paragraphs: [
+            "Kintrae is a civic project that helps people find and take part in local communities. It is free to use, sells nothing and carries no advertising.",
+          ],
+        },
         {
           id: "controller",
           title: "Controller and contact",
@@ -77,6 +85,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
             "Messages sent to the team and operational records needed to secure, moderate, troubleshoot, and improve the service.",
             "Technical data about errors and use, such as error reports, page-load timings, browser type, and cookieless page views.",
             "Public or third-party sources used to verify directory records, including public organization websites and contact pages.",
+            "Contact details of community representatives, where we found them, the emails we exchange, and whether you asked us to stop.",
           ],
         },
         {
@@ -87,12 +96,33 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           ],
         },
         {
+          id: "community-contact",
+          title: "When we contact community representatives",
+          paragraphs: [
+            "Service messages are about your community's page: to check or correct its information, follow up on a submission or claim, or help you manage the profile. We rely on providing a service you asked for or, if you did not ask, on our legitimate interest in keeping the directory accurate. They contain no promotion.",
+            "Optional invitations ask you to share your community's page, let members know they can show their connection, take part, or be featured on Kintrae's social media. They are always your choice.",
+            "When we write to an organisation with its own legal personality, at the organisation's own address, we rely on our legitimate interest in making local communities known, and you can refuse at any time. We write to a person's own address, or to an informal group, with an optional invitation only if they agreed beforehand (consent).",
+            "These legal bases are our current assessment and have not yet been confirmed by a Portuguese lawyer.",
+          ],
+        },
+        {
+          id: "saying-no",
+          title: "Saying no",
+          paragraphs: [
+            "You can stop optional invitations at any time, without giving a reason. Reply to an email one of us wrote to you, or use the data-rights request form.",
+            "If you gave consent, you can withdraw it the same way. This does not affect what was done before.",
+            "You can also object to other uses based on our legitimate interest, including messages about your community's page.",
+          ],
+          link: { to: "/legal/data-rights/request", label: "Open the data-rights request form" },
+        },
+        {
           id: "sharing",
           title: "Recipients and transfers",
           paragraphs: [
             "Kintrae uses these service providers: Vercel for hosting and page-view counts, Supabase for sign-in, database, and files, Resend for email (including sign-in codes), Google or Discord if you choose to sign in with them, OpenFreeMap and Cloudflare for map tiles, Photon and Nominatim for location search, PostHog for usage statistics and, if you allow it, session recording, and Sentry for error monitoring.",
             "Sentry receives error reports, server warnings, and a sample of performance measurements, stored in the European Union (Frankfurt). They can include your browser type, the address of a page that was not found, and, for some errors while you are signed in, your internal account number. Kintrae sets Sentry up not to collect names, email addresses, cookies, or form contents, not to store IP addresses, and not to record your screen.",
             "PostHog also stores its data in the European Union (Frankfurt). Resend stores email data in the United States. Kintrae is still confirming the contract terms, retention periods, and transfer safeguards of some providers.",
+            "Emails we write by hand are sent one at a time from a kintrae.org address using Gmail (Google). Email sent to kintrae.org is routed by Cloudflare.",
           ],
         },
         {
@@ -100,6 +130,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           title: "Retention",
           paragraphs: [
             "Kintrae should keep each record only as long as needed for its stated purpose, safety, dispute handling, and any justified legal retention. The final retention schedule must cover accounts, submissions, claims, messages, reports, moderation records, logs, backups, and deleted-account content.",
+            "If a community does not reply, we review or delete its contact details after six months. If you ask us to stop, we keep only the minimum record needed to respect that, for as long as it is needed.",
           ],
         },
         {
@@ -118,20 +149,36 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
         "Rules for directory records, community ideas, contributions, and participation.",
       notice:
         "These terms are a product draft for counsel review. The verified controller identity, service classification, age model, moderation process, and final contact details must be approved before launch.",
-      version: "Version 0.1 · 10 September 2026 · Draft for legal review",
+      version: "Version 0.2 · 28 December 2026 · Draft for legal review",
       sections: [
         {
           id: "service",
           title: "What Kintrae provides",
           paragraphs: [
             "Kintrae helps people discover community organizations, spaces, initiatives, and opportunities to participate. Directory records are reviewed editorial content, not guarantees, endorsements, or proof that an organization is safe, active, or officially represented.",
+            "Kintrae is a civic, non-commercial project and is free to use.",
           ],
+        },
+        {
+          id: "community-emails",
+          title: "Emails about communities",
+          paragraphs: [
+            "If you submit, claim or manage a community, we may email you about that request or page. Accepting these terms is not consent to optional invitations. The community contact policy explains the difference and how to say no.",
+          ],
+          link: { to: "/legal/outreach", label: "Read the community contact policy" },
         },
         {
           id: "user-content",
           title: "Your content",
           paragraphs: [
             "Only submit information you are allowed to share. Do not upload images, names, logos, or documents without the necessary rights and permissions. Do not include private details, identity documents, passwords, medical information, or sensitive information about another person. You remain responsible for the accuracy and lawfulness of what you submit.",
+          ],
+        },
+        {
+          id: "photos",
+          title: "Photos",
+          paragraphs: [
+            "Permission to show a photo in the directory does not allow Kintrae to use it in its own social media posts or other promotion. We ask you separately first. When someone shares a link to a community page, the preview may show the page's photo or logo.",
           ],
         },
         {
@@ -173,8 +220,15 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
       description: "Provider identification and direct contact information for the service.",
       notice:
         "Kintrae is live, but this page is incomplete. The provider's legal name, address, direct email, and applicable registration or tax identifiers are not published yet.",
-      version: "Version 0.2 · 23 December 2026 · Identity details pending confirmation",
+      version: "Version 0.3 · 28 December 2026 · Identity details pending confirmation",
       sections: [
+        {
+          id: "purpose",
+          title: "Who we are and why",
+          paragraphs: [
+            "Kintrae is currently a project operated by its product team. It is a civic project that helps people find and take part in local communities. It is free to use, sells nothing and has no commercial purpose. The provider details below will be published once confirmed.",
+          ],
+        },
         {
           id: "provider",
           title: "Provider details",
@@ -197,7 +251,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "contact",
           title: "Contact routes",
           paragraphs: [
-            "Use the team contact route on the About page for a general message, and the data-rights request form for questions about your data. A dedicated legal and privacy address is not available yet.",
+            "Use the team contact route on the About page for a general message (you need to be signed in), and the data-rights request form for questions about your data. You can also reply to an email one of us wrote to you. A dedicated legal and privacy address is not available yet.",
           ],
         },
       ],
@@ -361,39 +415,75 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
       ],
     },
     outreach: {
-      eyebrow: "Outreach",
-      title: "Community outreach email rules",
-      description:
-        "How Kintrae should contact organizations respectfully while building and correcting the directory.",
+      eyebrow: "Community contact",
+      title: "Community contact policy",
+      description: "Why Kintrae may email community representatives, and how you stay in control.",
       notice:
-        "Outreach should be one-to-one, source-based, and easy to stop. Natural-person marketing must not be sent without the required prior consent.",
-      version: "Version 0.1 · 23 September 2026",
+        "If you represent a community, we may email you about its page. You can refuse optional messages at any time.",
+      version: "Version 0.2 · 28 December 2026",
       sections: [
         {
-          id: "classification",
-          title: "Before sending",
+          id: "why",
+          title: "Why you might hear from us",
+          paragraphs: [
+            "Kintrae is a free, civic, non-commercial directory of local communities. We may write to keep community pages accurate and to invite communities to take part.",
+          ],
+        },
+        {
+          id: "service",
+          title: "Service messages",
+          paragraphs: [
+            "These are about your community's page: checking or correcting information, following up on a submission or claim, or helping you manage the profile. They contain no promotion.",
+          ],
+        },
+        {
+          id: "invitations",
+          title: "Optional invitations",
+          paragraphs: ["These are invitations you are free to ignore or refuse, for example to:"],
           bullets: [
-            "Record the source of the contact address and whether it appears to belong to an organization, role address, or natural person.",
-            "Classify the message as civic research, service communication, or marketing before sending.",
-            "Use public general or role addresses where possible. Treat named or personal addresses with extra care.",
-            "Do not send natural-person marketing unless the required prior consent has been recorded.",
+            "share your community's page;",
+            "let members know they can show their connection (each person decides; signed-in people can see it);",
+            "take part in Kintrae;",
+            "be featured on Kintrae's social media.",
+          ],
+        },
+        {
+          id: "addresses",
+          title: "Organisation and personal addresses",
+          paragraphs: [
+            "We may send an optional invitation to an organisation with its own legal personality, at the organisation's own address, unless it has refused.",
+            "A person's own or named address, or an informal group without legal personality, receives optional invitations only with consent given beforehand. When we are unsure, we treat the address as personal.",
+            "Being non-commercial does not by itself remove the need for consent. These rules reflect our current assessment and have not yet been confirmed by a Portuguese lawyer.",
           ],
         },
         {
           id: "message",
-          title: "Message rules",
+          title: "What every email includes",
+          paragraphs: ["We write to each recipient individually."],
           bullets: [
-            "Identify Kintrae and why the person or organization is being contacted.",
-            "Send individually or with recipient addresses hidden from each other.",
-            "Include a working stop-contact route in every outreach message.",
-            "Avoid sensitive inferences, hidden-location details, or unnecessary personal data in email bodies.",
+            "Who is writing and why.",
+            "How to ask us to stop.",
+            "No sensitive information or hidden locations.",
           ],
         },
         {
-          id: "objections",
-          title: "Objections and retention",
+          id: "saying-no",
+          title: "Saying no",
           paragraphs: [
-            "Objections should be honored promptly. Keep only the minimal suppression record needed to avoid re-contact. Unresponsive outreach leads should be deleted or reviewed after the retention period in the retention schedule.",
+            "Reply to an email one of us wrote to you, or use the data-rights request form. It is free, you do not need to give a reason, and it does not affect how your community is listed.",
+            "After you refuse optional invitations, we may still send service messages about a profile you manage.",
+            "We keep only the minimum record needed to respect your refusal. If a community does not reply, we review or delete its contact details after six months.",
+          ],
+          link: {
+            to: "/legal/data-rights/request",
+            label: "Ask us to stop through the data-rights request form",
+          },
+        },
+        {
+          id: "photos",
+          title: "Photos and social media",
+          paragraphs: [
+            "Before featuring your community on Kintrae's social media, we ask you separately, including which photos we may use. A photo in the directory is not permission to use it in our posts or other promotion. When someone shares a link to a community page, the preview may show the page's photo or logo.",
           ],
         },
       ],
@@ -445,8 +535,15 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
         "Uma visão clara dos dados usados para operar um diretório comunitário bilingue.",
       notice:
         "A Kintrae já está disponível ao público, mas a identidade legal do responsável, a morada física, o contacto direto e os identificadores de registo ou fiscais ainda não estão publicados. Até lá, utilize o formulário de direitos sobre os dados para qualquer questão sobre os seus dados.",
-      version: "Versão 0.3 · 28 de dezembro de 2026 · Identidade do responsável pendente",
+      version: "Versão 0.4 · 28 de dezembro de 2026 · Identidade do responsável pendente",
       sections: [
+        {
+          id: "project",
+          title: "Um projeto cívico e não comercial",
+          paragraphs: [
+            "A Kintrae é um projeto cívico que ajuda as pessoas a descobrir comunidades locais e a participar nelas. É de utilização gratuita, não vende nada e não tem publicidade.",
+          ],
+        },
         {
           id: "controller",
           title: "Responsável e contacto",
@@ -465,6 +562,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
             "Mensagens enviadas à equipa e registos operacionais necessários para segurança, moderação, suporte e melhoria do serviço.",
             "Dados técnicos sobre erros e utilização, como relatórios de erros, tempos de carregamento, tipo de navegador e visualizações de página sem cookies.",
             "Fontes públicas ou de terceiros usadas para verificar registos do diretório, incluindo sites e páginas de contacto de organizações.",
+            "Contactos de representantes de comunidades, onde os encontrámos, os emails trocados e se nos pediu para parar.",
           ],
         },
         {
@@ -475,12 +573,36 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           ],
         },
         {
+          id: "community-contact",
+          title: "Quando contactamos representantes de comunidades",
+          paragraphs: [
+            "As mensagens de serviço são sobre a página da sua comunidade: para confirmar ou corrigir a informação, dar seguimento a uma proposta ou a um pedido de representação, ou ajudar a gerir o perfil. Baseamo-nos na prestação de um serviço que pediu ou, se não o pediu, no nosso interesse legítimo em manter o diretório correto. Não incluem promoção.",
+            "Os convites opcionais propõem partilhar a página da comunidade, dar a conhecer aos membros que podem indicar a sua ligação, participar ou ter a comunidade divulgada nas redes sociais da Kintrae. A decisão é sempre sua.",
+            "Quando escrevemos a uma organização com personalidade jurídica, para o endereço da própria organização, baseamo-nos no nosso interesse legítimo em dar a conhecer comunidades locais, e pode recusar a qualquer momento. Só enviamos um convite opcional para o endereço de uma pessoa, ou a um grupo informal, se tiver havido aceitação prévia (consentimento).",
+            "Estas bases legais correspondem à nossa avaliação atual e ainda não foram confirmadas por um jurista português.",
+          ],
+        },
+        {
+          id: "saying-no",
+          title: "Recusar contactos",
+          paragraphs: [
+            "Pode parar os convites opcionais a qualquer momento, sem ter de justificar. Responda a um email que lhe tenhamos escrito ou use o formulário de direitos sobre os dados.",
+            "Se deu consentimento, pode retirá-lo da mesma forma. Isto não afeta o que foi feito antes.",
+            "Também se pode opor a outras utilizações baseadas no nosso interesse legítimo, incluindo mensagens sobre a página da sua comunidade.",
+          ],
+          link: {
+            to: "/legal/data-rights/request",
+            label: "Abrir formulário de direitos sobre os dados",
+          },
+        },
+        {
           id: "sharing",
           title: "Destinatários e transferências",
           paragraphs: [
             "A Kintrae usa estes prestadores: Vercel para alojamento e contagem de visualizações de página, Supabase para início de sessão, base de dados e ficheiros, Resend para email (incluindo os códigos de acesso), Google ou Discord se escolher iniciar sessão com eles, OpenFreeMap e Cloudflare para os mapas, Photon e Nominatim para a pesquisa de locais, PostHog para estatísticas de utilização e, se o permitir, gravação de sessões, e Sentry para monitorização de erros.",
             "O Sentry recebe relatórios de erros, avisos do servidor e uma amostra de medições de desempenho, guardados na União Europeia (Frankfurt). Podem incluir o tipo de navegador, o endereço de uma página que não foi encontrada e, em alguns erros com sessão iniciada, o número interno da sua conta. A Kintrae configura o Sentry para não recolher nomes, emails, cookies nem o conteúdo de formulários, não guardar endereços IP e não gravar o ecrã.",
             "O PostHog também guarda os dados na União Europeia (Frankfurt). A Resend guarda os dados de email nos Estados Unidos. A Kintrae ainda está a confirmar os termos contratuais, os prazos de conservação e as salvaguardas de transferência de alguns prestadores.",
+            "Os emails que escrevemos manualmente são enviados um a um, a partir de um endereço kintrae.org, através do Gmail (Google). Os emails enviados para kintrae.org são encaminhados pela Cloudflare.",
           ],
         },
         {
@@ -488,6 +610,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           title: "Conservação",
           paragraphs: [
             "A Kintrae deve conservar cada registo apenas durante o tempo necessário para a finalidade, segurança, resolução de litígios e conservação legal justificada. O prazo final deve abranger contas, contribuições, pedidos, mensagens, denúncias, moderação, registos técnicos, cópias de segurança e conteúdos de contas eliminadas.",
+            "Se uma comunidade não responder, revemos ou eliminamos os contactos ao fim de seis meses. Se pedir para pararmos, guardamos apenas o registo mínimo necessário para respeitar esse pedido, enquanto for preciso.",
           ],
         },
         {
@@ -505,20 +628,36 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
       description: "Regras para registos, ideias comunitárias, contribuições e participação.",
       notice:
         "Estes termos são um rascunho de produto para revisão jurídica. A identidade do responsável, classificação do serviço, modelo etário, processo de moderação e contactos finais devem ser aprovados antes do lançamento.",
-      version: "Versão 0.1 · 10 de setembro de 2026 · Rascunho para revisão jurídica",
+      version: "Versão 0.2 · 28 de dezembro de 2026 · Rascunho para revisão jurídica",
       sections: [
         {
           id: "service",
           title: "O que a Kintrae disponibiliza",
           paragraphs: [
             "A Kintrae ajuda a descobrir organizações, espaços, iniciativas e oportunidades comunitárias. Os registos são conteúdo editorial revisto, não garantias, recomendações ou prova de que uma organização é segura, ativa ou oficialmente representada.",
+            "A Kintrae é um projeto cívico, não comercial, e de utilização gratuita.",
           ],
+        },
+        {
+          id: "community-emails",
+          title: "Emails sobre comunidades",
+          paragraphs: [
+            "Se propuseres, pedires para representar ou gerires uma comunidade, podemos enviar-te emails sobre esse pedido ou essa página. Aceitar estes termos não significa consentir em receber convites opcionais. A política de contacto comunitário explica a diferença e como recusar.",
+          ],
+          link: { to: "/legal/outreach", label: "Ler a política de contacto comunitário" },
         },
         {
           id: "user-content",
           title: "Os teus conteúdos",
           paragraphs: [
             "Envia apenas informação que podes partilhar. Não carregues imagens, nomes, logótipos ou documentos sem os direitos e permissões necessários. Não incluas dados privados, documentos de identificação, palavras-passe, informação médica ou dados sensíveis de outra pessoa. És responsável pela exatidão e legalidade do que submetes.",
+          ],
+        },
+        {
+          id: "photos",
+          title: "Fotografias",
+          paragraphs: [
+            "A autorização para mostrar uma fotografia no diretório não permite que a Kintrae a use em publicações próprias nas redes sociais ou noutra divulgação. Antes disso, pedimos autorização em separado. Quando alguém partilha a ligação para a página de uma comunidade, a pré-visualização pode mostrar a fotografia ou o logótipo da página.",
           ],
         },
         {
@@ -560,8 +699,15 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
       description: "Identificação do prestador e contacto direto do serviço.",
       notice:
         "A Kintrae já está disponível ao público, mas esta página está incompleta. O nome legal, a morada, o email direto e os identificadores de registo ou fiscais do prestador ainda não estão publicados.",
-      version: "Versão 0.2 · 23 de dezembro de 2026 · Dados de identidade pendentes",
+      version: "Versão 0.3 · 28 de dezembro de 2026 · Dados de identidade pendentes",
       sections: [
+        {
+          id: "purpose",
+          title: "Quem somos e porquê",
+          paragraphs: [
+            "A Kintrae é atualmente um projeto desenvolvido pela sua equipa de produto. É um projeto cívico que ajuda as pessoas a descobrir comunidades locais e a participar nelas. É de utilização gratuita, não vende nada e não tem fins comerciais. Os dados do prestador indicados abaixo serão publicados depois de confirmados.",
+          ],
+        },
         {
           id: "provider",
           title: "Dados do prestador",
@@ -584,7 +730,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "contact",
           title: "Contactos",
           paragraphs: [
-            "Utiliza o contacto da equipa na página Sobre para uma mensagem geral e o formulário de direitos sobre os dados para questões sobre os teus dados. Ainda não existe um endereço próprio para assuntos legais e de privacidade.",
+            "Para uma mensagem geral, utiliza o contacto da equipa na página Sobre (é preciso iniciar sessão). Para questões sobre os teus dados, usa o formulário de direitos sobre os dados. Também podes responder a um email que te tenhamos escrito. Ainda não existe um endereço próprio para assuntos legais e de privacidade.",
           ],
         },
       ],
@@ -746,38 +892,75 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
     },
     outreach: {
       eyebrow: "Contacto comunitário",
-      title: "Regras para emails de contacto comunitário",
+      title: "Política de contacto comunitário",
       description:
-        "Como a Kintrae deve contactar organizações de forma respeitosa ao construir e corrigir o diretório.",
+        "Porque é que a Kintrae pode enviar emails a representantes de comunidades e como decides o que queres receber.",
       notice:
-        "O contacto deve ser individual, baseado numa fonte e fácil de parar. Marketing dirigido a pessoas singulares não deve ser enviado sem o consentimento prévio exigido.",
-      version: "Versão 0.1 · 23 de setembro de 2026",
+        "Se representas uma comunidade, podemos enviar-te um email sobre a página dela. Podes recusar mensagens opcionais a qualquer momento.",
+      version: "Versão 0.2 · 28 de dezembro de 2026",
       sections: [
         {
-          id: "classification",
-          title: "Antes de enviar",
+          id: "why",
+          title: "Porque podes receber um contacto nosso",
+          paragraphs: [
+            "A Kintrae é um diretório cívico, gratuito e não comercial de comunidades locais. Podemos escrever para manter as páginas das comunidades corretas e para convidar comunidades a participar.",
+          ],
+        },
+        {
+          id: "service",
+          title: "Mensagens de serviço",
+          paragraphs: [
+            "São sobre a página da tua comunidade: confirmar ou corrigir informação, dar seguimento a uma proposta ou a um pedido de representação, ou ajudar-te a gerir o perfil. Não incluem promoção.",
+          ],
+        },
+        {
+          id: "invitations",
+          title: "Convites opcionais",
+          paragraphs: ["São convites que podes ignorar ou recusar, por exemplo para:"],
           bullets: [
-            "Regista a fonte do endereço e se parece pertencer a uma organização, função ou pessoa singular.",
-            "Classifica a mensagem como investigação cívica, comunicação de serviço ou marketing antes do envio.",
-            "Usa endereços gerais ou funcionais públicos sempre que possível. Trata endereços nominativos ou pessoais com cuidado adicional.",
-            "Não envies marketing a pessoas singulares sem registo do consentimento prévio exigido.",
+            "partilhar a página da tua comunidade;",
+            "dar a conhecer aos membros que podem indicar a sua ligação (cada pessoa decide; quem tem sessão iniciada pode vê-la);",
+            "participar na Kintrae;",
+            "ter a comunidade divulgada nas redes sociais da Kintrae.",
+          ],
+        },
+        {
+          id: "addresses",
+          title: "Endereços de organizações e pessoais",
+          paragraphs: [
+            "Podemos enviar um convite opcional a uma organização com personalidade jurídica, para o endereço da própria organização, salvo se esta tiver recusado.",
+            "O endereço pessoal ou nominativo de alguém, ou um grupo informal sem personalidade jurídica, só recebe convites opcionais com consentimento prévio. Em caso de dúvida, tratamos o endereço como pessoal.",
+            "O facto de o projeto não ser comercial não dispensa, por si só, o consentimento. Estas regras refletem a nossa avaliação atual e ainda não foram confirmadas por um jurista português.",
           ],
         },
         {
           id: "message",
-          title: "Regras da mensagem",
+          title: "O que tem cada email",
+          paragraphs: ["Escrevemos a cada destinatário individualmente."],
           bullets: [
-            "Identifica a Kintrae e o motivo do contacto.",
-            "Envia individualmente ou com os endereços dos destinatários ocultos entre si.",
-            "Inclui em cada mensagem uma forma funcional de parar contactos futuros.",
-            "Evita inferências sensíveis, detalhes de localização oculta ou dados pessoais desnecessários no corpo do email.",
+            "Quem escreve e porquê.",
+            "Como pedir para pararmos.",
+            "Sem informação sensível nem localizações ocultas.",
           ],
         },
         {
-          id: "objections",
-          title: "Oposição e conservação",
+          id: "saying-no",
+          title: "Recusar contactos",
           paragraphs: [
-            "As oposições devem ser respeitadas prontamente. Guarda apenas o registo mínimo necessário para evitar novo contacto. Contactos sem resposta devem ser eliminados ou revistos após o prazo definido no calendário de conservação.",
+            "Responde a um email que te tenhamos escrito ou usa o formulário de direitos sobre os dados. É gratuito, não precisas de justificar e não afeta a forma como a tua comunidade aparece no diretório.",
+            "Depois de recusares convites opcionais, podemos continuar a enviar mensagens de serviço sobre um perfil que geres.",
+            "Guardamos apenas o registo mínimo necessário para respeitar a tua recusa. Se uma comunidade não responder, revemos ou eliminamos os contactos ao fim de seis meses.",
+          ],
+          link: {
+            to: "/legal/data-rights/request",
+            label: "Pede-nos para parar através do formulário de direitos sobre os dados",
+          },
+        },
+        {
+          id: "photos",
+          title: "Fotografias e redes sociais",
+          paragraphs: [
+            "Antes de divulgar a tua comunidade nas redes sociais da Kintrae, pedimos-te autorização em separado, incluindo que fotografias podemos usar. Uma fotografia no diretório não é uma autorização para a usarmos nas nossas publicações ou noutra divulgação. Quando alguém partilha a ligação para a página de uma comunidade, a pré-visualização pode mostrar a fotografia ou o logótipo da página.",
           ],
         },
       ],
@@ -870,6 +1053,13 @@ export function LegalPage({ locale, page }: { locale: "en" | "pt"; page: LegalPa
                       <li key={bullet}>{bullet}</li>
                     ))}
                   </ul>
+                ) : null}
+                {section.link ? (
+                  <p className={styles.paragraph}>
+                    <Link className={styles.inlineLink} to={localizedPath(section.link.to)}>
+                      {section.link.label}
+                    </Link>
+                  </p>
                 ) : null}
               </section>
             ))}

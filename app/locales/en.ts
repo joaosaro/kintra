@@ -54,7 +54,7 @@ const en = {
   "Storage and cookies": "Storage and cookies",
   "Report content": "Report content",
   Accessibility: "Accessibility",
-  Outreach: "Outreach",
+  "Community contact": "Community contact",
   "Editorial standards": "Editorial standards",
   "About - Kintrae": "About - Kintrae",
   "About Kintrae's purpose and values.": "About Kintrae's purpose and values.",

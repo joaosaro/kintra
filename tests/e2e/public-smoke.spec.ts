@@ -58,9 +58,9 @@ const englishPolicyPages = [
     path: "/en/legal/accessibility",
   },
   {
-    footerLabel: "Outreach",
-    heading: "Community outreach email rules",
-    navLabel: "Outreach",
+    footerLabel: "Community contact",
+    heading: "Community contact policy",
+    navLabel: "Community contact",
     path: "/en/legal/outreach",
   },
   {

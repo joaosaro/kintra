@@ -9,6 +9,6 @@ export const legalLinkLabels: Record<LegalPageId, keyof typeof en> = {
   cookies: "Storage and cookies",
   reporting: "Report content",
   accessibility: "Accessibility",
-  outreach: "Outreach",
+  outreach: "Community contact",
   "editorial-standards": "Editorial standards",
 };
