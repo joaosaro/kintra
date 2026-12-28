@@ -1,4 +1,4 @@
-import { style } from "@vanilla-extract/css";
+import { globalStyle, style } from "@vanilla-extract/css";
 
 import { vars } from "~/styles/theme.css";
 import { zIndex } from "~/styles/z-index";
@@ -30,6 +30,12 @@ export const prompt = style({
       width: "auto",
     },
   },
+});
+
+// The card is fixed over the page, so keyboard focus could land underneath it.
+// While it is open, the page scrolls focused controls clear of the bottom edge.
+globalStyle(`html:has(${prompt})`, {
+  scrollPaddingBottom: 240,
 });
 
 export const body = style({

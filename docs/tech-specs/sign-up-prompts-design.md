@@ -96,8 +96,14 @@ A small floating card on community profile pages, for signed-out visitors only.
   Not modal, does not take focus, no backdrop. It appears only on profile
   pages, so it never covers the map or result cards. Bottom right was the
   first choice, but there it covered Save, Share, and the people panel's
-  sign-in button. Any fixed corner covers something at some scroll position;
-  bottom left covers the section tabs only until the visitor scrolls.
+  sign-in button.
+- **What it covers.** A fixed card always sits over something. Measured on a
+  real profile: on desktop it sits over the bottom left of the reading column,
+  and over the section tabs until the visitor scrolls. On a phone (390 by 844)
+  it sits over the section tabs, Save, and Share on first paint, and they clear
+  after about 200 pixels of scrolling. This is accepted for now.
+- **Keyboard:** while the card is open the page keeps a bottom scroll padding,
+  so a focused control is scrolled clear of the card.
 - **Closing:** a close button. Closing stores
   `kintrae:join-prompt:v1 = "dismissed"` in local storage, like the existing
   tips, and the prompt does not return in that browser. Selecting the button
@@ -211,6 +217,10 @@ results list shows small counts today.
 - `docs/product-specs/platform.md`: the soft prompt in the authentication
   journey.
 - `docs/legal/browser-storage-register.md`: the new key and the event list.
+- `docs/legal/vendor-transfer-register.md`: the PostHog event description.
+- `app/features/legal/components/legal-page.tsx`: the public privacy notice
+  (what signed-out visitors see) and the public storage notice (the new key),
+  in both languages, with new version lines.
 
 ## Left to the builder
 

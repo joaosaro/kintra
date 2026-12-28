@@ -57,7 +57,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
         "A plain-language overview of the data used to operate a bilingual community directory.",
       notice:
         "Kintrae is live, but the controller's legal identity, physical address, direct contact, and registration or tax identifiers are not published yet. Until they are, use the data-rights request form for any question about your data.",
-      version: "Version 0.2 · 23 December 2026 · Controller identity pending",
+      version: "Version 0.3 · 28 December 2026 · Controller identity pending",
       sections: [
         {
           id: "controller",
@@ -72,7 +72,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           bullets: [
             "Account details such as name, email address, profile image, locale, and authentication records.",
             "Contribution details such as organization information, contact details, source links, location choices, supporting notes, profile claims, and uploaded media.",
-            "Community participation details such as ideas, replies, memberships, and personal affiliations. Organization connections, including approved representatives, are visible to anyone signed in to Kintrae. Signed-out visitors see only a blurred preview without personal details.",
+            "Community participation details such as ideas, replies, memberships, and personal affiliations. Organization connections, including approved representatives, are visible to anyone signed in to Kintrae. Signed-out visitors see only how many people are connected to an organization, never who they are.",
             "A proportionate age confirmation for public posting. Kintrae does not collect government ID for this check by default.",
             "Messages sent to the team and operational records needed to secure, moderate, troubleshoot, and improve the service.",
             "Technical data about errors and use, such as error reports, page-load timings, browser type, and cookieless page views.",
@@ -247,7 +247,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
         "A short notice about authentication, language preference, and external requests.",
       notice:
         "Kintrae counts page views and a few actions without cookies. It does not use advertising or cross-site tracking, and a release check blocks known trackers until a separate consent and vendor assessment is completed.",
-      version: "Version 0.3 · 23 December 2026",
+      version: "Version 0.4 · 28 December 2026",
       sections: [
         {
           id: "essential",
@@ -258,6 +258,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
             "kintra.discovery.locationFilter.v2 — Kintrae local storage; remembers your last discovery area until you clear browser data; a user-requested preference and not used for tracking.",
             "kintrae:discovery-intro:v1 — Kintrae local storage; remembers that you dismissed the discovery introduction until you clear browser data; a user-requested interface preference.",
             "kintrae:profile-nudge:v1 — Kintrae local storage; remembers that you closed the tip about your name and picture until you clear browser data; a user-requested interface preference.",
+            "kintrae:join-prompt:v1 — Kintrae local storage; remembers that you closed the invitation to create an account until you clear browser data; a user-requested interface preference.",
           ],
         },
         {
@@ -272,7 +273,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "choices",
           title: "Your choices",
           paragraphs: [
-            "You can clear the two saved preferences in your browser without losing your account or public access. Blocking authentication cookies prevents sign-in. Because Kintrae currently uses no optional tracking storage, it does not show a cookie-consent banner.",
+            "You can clear the saved preferences in your browser without losing your account or public access. Blocking authentication cookies prevents sign-in. Because Kintrae currently uses no optional tracking storage, it does not show a cookie-consent banner.",
           ],
         },
       ],
@@ -434,7 +435,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
         "Uma visão clara dos dados usados para operar um diretório comunitário bilingue.",
       notice:
         "A Kintrae já está disponível ao público, mas a identidade legal do responsável, a morada física, o contacto direto e os identificadores de registo ou fiscais ainda não estão publicados. Até lá, utilize o formulário de direitos sobre os dados para qualquer questão sobre os seus dados.",
-      version: "Versão 0.2 · 23 de dezembro de 2026 · Identidade do responsável pendente",
+      version: "Versão 0.3 · 28 de dezembro de 2026 · Identidade do responsável pendente",
       sections: [
         {
           id: "controller",
@@ -449,7 +450,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           bullets: [
             "Dados de conta, como nome, email, imagem de perfil, idioma e registos de autenticação.",
             "Dados de contribuições, como informação sobre organizações, contactos, fontes, escolhas de localização, notas, pedidos de representação e conteúdos multimédia.",
-            "Dados de participação comunitária, como ideias, respostas, membros e afiliações pessoais. As ligações a organizações, incluindo representantes aprovados, são visíveis a qualquer pessoa com sessão iniciada no Kintrae. Quem não tem sessão iniciada vê apenas uma pré-visualização desfocada, sem dados pessoais.",
+            "Dados de participação comunitária, como ideias, respostas, membros e afiliações pessoais. As ligações a organizações, incluindo representantes aprovados, são visíveis a qualquer pessoa com sessão iniciada no Kintrae. Quem não tem sessão iniciada vê apenas quantas pessoas estão ligadas a uma organização, nunca quem são.",
             "Uma confirmação proporcional de idade para publicação pública. A Kintrae não recolhe documento de identificação para esta verificação por defeito.",
             "Mensagens enviadas à equipa e registos operacionais necessários para segurança, moderação, suporte e melhoria do serviço.",
             "Dados técnicos sobre erros e utilização, como relatórios de erros, tempos de carregamento, tipo de navegador e visualizações de página sem cookies.",
@@ -619,7 +620,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
       description: "Um aviso breve sobre autenticação, idioma e pedidos externos.",
       notice:
         "A Kintrae conta visualizações de página e algumas ações sem usar cookies. Não utiliza publicidade nem rastreamento entre sites, e uma verificação de lançamento bloqueia rastreadores conhecidos até existir uma avaliação própria de consentimento e prestadores.",
-      version: "Versão 0.3 · 23 de dezembro de 2026",
+      version: "Versão 0.4 · 28 de dezembro de 2026",
       sections: [
         {
           id: "essential",
@@ -630,6 +631,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
             "kintra.discovery.locationFilter.v2 — armazenamento local da Kintrae; recorda a última área de pesquisa até limpares os dados do navegador; preferência pedida por ti, não usada para rastreamento.",
             "kintrae:discovery-intro:v1 — armazenamento local da Kintrae; recorda que fechaste a introdução à pesquisa até limpares os dados do navegador; preferência de interface pedida por ti.",
             "kintrae:profile-nudge:v1 — armazenamento local da Kintrae; recorda que fechaste a sugestão sobre o teu nome e fotografia até limpares os dados do navegador; preferência de interface pedida por ti.",
+            "kintrae:join-prompt:v1 — armazenamento local da Kintrae; recorda que fechaste o convite para criar conta até limpares os dados do navegador; preferência de interface pedida por ti.",
           ],
         },
         {
@@ -644,7 +646,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
           id: "choices",
           title: "As tuas escolhas",
           paragraphs: [
-            "Podes limpar as duas preferências guardadas no navegador sem perder a conta nem o acesso público. Bloquear os cookies de autenticação impede o início de sessão. Como a Kintrae não usa armazenamento opcional de rastreamento, não apresenta um banner de consentimento de cookies.",
+            "Podes limpar as preferências guardadas no navegador sem perder a conta nem o acesso público. Bloquear os cookies de autenticação impede o início de sessão. Como a Kintrae não usa armazenamento opcional de rastreamento, não apresenta um banner de consentimento de cookies.",
           ],
         },
       ],
