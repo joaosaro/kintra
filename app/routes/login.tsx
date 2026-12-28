@@ -7,7 +7,7 @@ import { SubmitCommunityLoginPanel } from "~/features/auth/components/submit-com
 import { LegalLinks } from "~/features/legal/components/legal-links";
 import { isCompleteCode, isValidEmail, normalizeEmail } from "~/lib/auth/email-code";
 import { requestEmailCode, verifyEmailCode } from "~/lib/auth/email-code.server";
-import { parseLoginContext } from "~/lib/auth/login-context";
+import { getLoginHeading, parseLoginContext } from "~/lib/auth/login-context";
 import { getSafeReturnPath } from "~/lib/auth/redirects";
 import { normalizeLocale, translate } from "~/lib/i18n";
 import { useLocalizedPath } from "~/lib/i18n-react";
@@ -139,6 +139,7 @@ export default function Login({ loaderData }: Route.ComponentProps) {
     search.set("context", loaderData.context);
   }
   const isSubmittingCommunity = loaderData.context === "submit-community";
+  const heading = getLoginHeading(loaderData.context);
 
   return (
     <main className={styles.page}>
@@ -147,11 +148,9 @@ export default function Login({ loaderData }: Route.ComponentProps) {
           <Wordmark size={34} />
         </Link>
         <div className={styles.content}>
-          <p className={styles.eyebrow}>
-            {isSubmittingCommunity ? t("Add a community") : t("Your local network")}
-          </p>
+          <p className={styles.eyebrow}>{t(heading.eyebrow)}</p>
           <h1 className={styles.title} id="login-title">
-            {isSubmittingCommunity ? t("Sign in to add a community") : t("Sign in to Kintrae")}
+            {t(heading.title)}
           </h1>
           {isSubmittingCommunity ? (
             <SubmitCommunityLoginPanel />

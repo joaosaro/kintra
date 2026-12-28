@@ -33,8 +33,8 @@ saving:
   identity."
 
 After selecting a relationship, the connection appears on the organization
-page. Anonymous visitors see member details blurred; signed-in visitors see the
-member list and relationship counts.
+page. Anonymous visitors see only how many people are connected; signed-in
+visitors see the member list and relationship counts.
 
 Members can change the relationship type or remove the affiliation at any time.
 
@@ -52,8 +52,8 @@ For signed-in members, a profile may show a secondary personal action such as
 "I'm connected here" or "Add to my profile." The action should open relationship
 choices and explain that the connection appears on the organization page.
 
-Public visitors see a synthetic blurred preview. Signed-in visitors see the
-actual connection count and full list.
+Public visitors see the connection total and a sign-in link, never who is
+connected. Signed-in visitors see the same total and the full list.
 
 All signed-in visitors see the full list of connections for spaces and initiatives,
 including every representative. No existing connection, representation, or
@@ -74,11 +74,15 @@ rows whose stored visibility is `private`. There is no private connection settin
 in this flow. The composer explains that names, photos, and connections are
 visible to anyone signed in to Kintrae; members may remove their connection.
 
-Signed-out visitors always see an illustrative blurred avatar/name preview with a
-sign-in link. It is synthetic, hidden from assistive technology, and does not
-indicate an actual count. The discovery list shows every visitor the total
-number of people connected to each entry, as an aggregate only. Real names, avatar URLs, user IDs, and relationship
-records are absent from anonymous HTML and loader data.
+Signed-out visitors see the real total of people connected, a line saying
+names and pictures are visible after sign-in, and a sign-in link. Up to four
+blank blurred shapes stand beside the total, one per person; they are
+decorative, carry no initials or roles, and are hidden from assistive
+technology. When nobody is connected, signed-out visitors see no people
+section at all, the same as signed-in visitors and the discovery list. The
+total is the aggregate the discovery list already shows every visitor. Real
+names, avatar URLs, user IDs, and relationship records are absent from
+anonymous HTML and loader data.
 
 ## Member Profile Journey
 
@@ -125,8 +129,8 @@ Required rules:
 
 - Show new affiliations on the organization page by default.
 - Let members remove affiliations without curator approval.
-- Show affiliation records on organization pages, with member details blurred
-  for anonymous visitors.
+- Show affiliation records on organization pages to signed-in visitors;
+  anonymous visitors see the total only.
 - Affiliation counts may raise an entry's discovery listing order, capped so
   they never outweigh ownership, how to join, or recency (see `discovery.md`).
 - Let signed-in visitors see the member list.
@@ -143,7 +147,8 @@ The first implementation should include:
 - organization profiles show connection totals and connected member names to
   signed-in visitors
 - member account/profile area lists the member's own affiliations
-- anonymous member details are blurred on organization profiles
+- anonymous visitors see the connection total on organization profiles, not
+  who is connected
 - no notifications, invitations, endorsements, or comments
 
 ## Future Scope
@@ -161,5 +166,6 @@ Future iterations may add:
 - Affiliation is not verification.
 - Affiliation is not ownership.
 - Affiliation is not a public popularity signal.
-- Anonymous member details remain blurred across public surfaces.
+- Anonymous visitors never receive member details on any public surface; only
+  the total is public.
 - Kintrae should support belonging while making community connections visible.

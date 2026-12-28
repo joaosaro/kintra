@@ -16,11 +16,14 @@ let initialized = false;
  * addresses or names here.
  */
 type AnalyticsEvents = {
+  join_prompt_dismissed: undefined;
+  join_prompt_shown: undefined;
   login_code_failed: { reason: EmailCodeFailureReason };
   login_code_verified: { new_user: boolean };
   login_email_requested: undefined;
   organization_shared: undefined;
   organization_submitted: undefined;
+  sign_in_prompt_clicked: { source: "connections" | "join_prompt" };
 };
 
 /**

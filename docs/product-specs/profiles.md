@@ -53,8 +53,8 @@ such as member, supporter, or interested. This is
 separate from saving. Every signed-in visitor can see all connections, including
 approved owners, on space and initiative pages, even without a connection to that
 organization. Members can edit or remove their own affiliation. Signed-out
-visitors see synthetic blurred avatars and names with a sign-in link; their
-page data contains no connected identities.
+visitors see how many people are connected, with a sign-in link, and nothing
+when nobody is; their page data contains no connected identities.
 
 The profile should make the difference clear:
 
@@ -202,7 +202,8 @@ information is optional and not set by ordinary contributors.
 - Organization pages show the full connection list to all signed-in users.
   Each connected person links to their member profile (see
   `member-affiliations.md`).
-- Signed-out pages show a blurred illustrative preview without real identities.
+- Signed-out pages show the real connection total without identities, and no
+  people section when nobody is connected.
 - Representative-managed status should be visible when a profile has an
   approved organization owner.
 - Curator-only controls and safety fields should not appear to public visitors

@@ -1,7 +1,7 @@
 # Browser Storage Register
 
 Status: implemented inventory
-Version: 2026-12-24
+Version: 2026-12-28
 Owner: engineering and privacy
 Review: before every production release that changes browser storage or third-party scripts
 
@@ -13,8 +13,11 @@ first; see below.
 ## Analytics
 
 Kintrae uses PostHog Cloud EU (Frankfurt) for aggregate audience measurement:
-page views and outcome events (`organization_shared`, `organization_submitted`,
-and sign-in steps). PostHog is configured with `persistence: "memory"`,
+page views and a small set of named events that carry no personal data:
+sign-in steps (`login_email_requested`, `login_code_verified`,
+`login_code_failed`), outcomes (`organization_shared`,
+`organization_submitted`), and use of the sign-up prompts (`join_prompt_shown`,
+`join_prompt_dismissed`, `sign_in_prompt_clicked`). PostHog is configured with `persistence: "memory"`,
 so it sets no cookies and writes nothing to local or session storage; a visitor
 is not recognised across page loads. Visitors and accounts are never identified
 (no `identify`, email, name, or user id), autocapture and surveys
@@ -38,12 +41,13 @@ request bodies, headers, and console logs are not recorded. The rules are in
 `app/lib/replay-privacy.ts` and the choice in `app/lib/replay-choice.ts`.
 
 PostHog keeps recordings for 30 days, set in the project's replay settings. The
-owner confirmed on 2026-12-24 that the DPA is signed, that they are the only
+owner confirmed on 2026-12-24 that they are the only
 member of the PostHog organization, and that recording is still off. Changing the
 period affects only new recordings and needs an update here and in the public
 notice.
 
-Before enabling session recording in the PostHog project: publish the
+Before enabling session recording in the PostHog project: replace the DPA, which
+names the project Kintrae and not the person responsible for it, publish the
 controller's name and contact, and have qualified counsel confirm this
 assessment.
 
@@ -65,10 +69,12 @@ only. Lawful basis and ePrivacy position are the same as for PostHog.
 | `kintra.discovery.locationFilter.v2`          | Kintrae, local storage    | Restore the last selected discovery region, city, or neighborhood | Until browser data is cleared or the key changes          | User-requested preference                                |
 | `kintrae:discovery-intro:v1`                  | Kintrae, local storage    | Remember that the discovery introduction was dismissed            | Until browser data is cleared or the key changes          | User-requested preference                                |
 | `kintrae:profile-nudge:v1`                    | Kintrae, local storage    | Remember that the profile name and picture tip was closed         | Until browser data is cleared or the key changes          | User-requested preference                                |
+| `kintrae:join-prompt:v1`                      | Kintrae, local storage    | Remember that the sign-up invitation was closed                   | Until browser data is cleared or the key changes          | User-requested preference                                |
 | `kintrae:replay-choice:v1`                    | Kintrae, local storage    | Remember whether the visitor allowed session replay               | Until the answer changes or browser data is cleared       | Strictly necessary to respect the choice                 |
 
 The local-storage records contain no account identifier and are not sent to
-Kintrae. The location preference is a named public area, not precise device
+Kintrae. The sign-up invitation counts the community profiles opened during the
+current page load in memory only; that count is never written to the device. The location preference is a named public area, not precise device
 location. Kintrae does not request browser geolocation permission.
 
 ## External Requests
