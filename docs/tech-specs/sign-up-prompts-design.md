@@ -93,8 +93,9 @@ A small floating card on community profile pages, for signed-out visitors only.
   count. It resets on a full page load, so visitors who open profiles in new
   tabs may never see the prompt. That is accepted.
 - **Placement:** bottom left on desktop, along the bottom edge on mobile.
-  Not modal, does not take focus, no backdrop. It appears only on profile
-  pages, so it never covers the map or result cards. Bottom right was the
+  Not modal, does not take focus, no backdrop. It appears only on
+  community profiles. Umbrella pages, which are a list and map, neither show it
+  nor count toward the trigger, so it never covers the map or result cards. Bottom right was the
   first choice, but there it covered Save, Share, and the people panel's
   sign-in button.
 - **What it covers.** A fixed card always sits over something. Measured on a
@@ -103,7 +104,8 @@ A small floating card on community profile pages, for signed-out visitors only.
   it sits over the section tabs, Save, and Share on first paint, and they clear
   after about 200 pixels of scrolling. This is accepted for now.
 - **Keyboard:** while the card is open the page keeps a bottom scroll padding,
-  so a focused control is scrolled clear of the card.
+  so a focused control is scrolled clear of the card. The page also grows by the
+  same amount, so the last footer links can scroll clear too.
 - **Closing:** a close button. Closing stores
   `kintrae:join-prompt:v1 = "dismissed"` in local storage, like the existing
   tips, and the prompt does not return in that browser. Selecting the button

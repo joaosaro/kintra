@@ -4,6 +4,8 @@ import { vars } from "~/styles/theme.css";
 import { zIndex } from "~/styles/z-index";
 
 const closeSize = 32;
+// Room kept free at the bottom of the page while the card is open.
+const promptClearance = 240;
 
 /**
  * Same surface as the profile tip, floating at the page edge instead of hanging
@@ -35,7 +37,13 @@ export const prompt = style({
 // The card is fixed over the page, so keyboard focus could land underneath it.
 // While it is open, the page scrolls focused controls clear of the bottom edge.
 globalStyle(`html:has(${prompt})`, {
-  scrollPaddingBottom: 240,
+  scrollPaddingBottom: promptClearance,
+});
+
+// Scroll padding adds no room of its own, so the page also grows by the same
+// amount; otherwise the last footer links could never scroll clear of the card.
+globalStyle(`body:has(${prompt})`, {
+  paddingBottom: promptClearance,
 });
 
 export const body = style({

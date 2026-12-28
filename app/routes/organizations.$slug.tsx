@@ -173,10 +173,13 @@ export default function OrganizationRoute({ loaderData }: Route.ComponentProps) 
         organization={loaderData.organization}
         publicAffiliationStats={loaderData.publicAffiliationStats}
       />
-      <JoinPrompt
-        isAuthenticated={loaderData.isAuthenticated}
-        slug={loaderData.organization.slug}
-      />
+      {/* Umbrella pages are a list and map, which the prompt must not cover. */}
+      {loaderData.organization.isUmbrella ? null : (
+        <JoinPrompt
+          isAuthenticated={loaderData.isAuthenticated}
+          slug={loaderData.organization.slug}
+        />
+      )}
     </>
   );
 }
