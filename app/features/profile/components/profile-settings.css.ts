@@ -178,3 +178,8 @@ export const preferenceHint = style({
   fontSize: 14,
   lineHeight: 1.5,
 });
+
+export const preferencesLink = style({
+  color: vars.color.ink,
+  textDecoration: "underline",
+});

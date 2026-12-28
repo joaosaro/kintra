@@ -86,8 +86,9 @@ from input
 left join member on true;
 ```
 
-Empty `reminders` and `invitations` are not permission: follow the recipient
-table above and the suppression register. A community's contact address may
+Check the suppression register whatever the result: someone who refused by email
+may still show a switch that is on. Empty `reminders` and `invitations` are not
+permission: follow the recipient table above. A community's contact address may
 differ from its representative's account address.
 
 ## Classification before sending

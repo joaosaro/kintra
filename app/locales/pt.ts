@@ -1583,13 +1583,16 @@ const pt = {
     "O teu perfil usa agora os dados da tua conta de início de sessão.",
   "Emails about your communities": "Emails sobre as tuas comunidades",
   "Messages about submissions, claims and corrections are sent either way.":
-    "As mensagens sobre propostas, pedidos de representação e correções são sempre enviadas.",
+    "As mensagens sobre propostas, pedidos de representação e correções continuam a ser enviadas, seja qual for a tua escolha.",
   "Help with my community's profile": "Ajuda com o perfil da minha comunidade",
   "Occasional reminders about what is missing.":
     "Lembretes ocasionais sobre o que falta preencher.",
-  "Invitations to share and be featured": "Convites para partilhar e divulgar",
-  "Ideas for sharing your page, taking part and appearing on Kintrae's social media.":
-    "Sugestões para partilhares a página, participares e apareceres nas redes sociais da Kintrae.",
+  "Invitations to share and be featured":
+    "Convites para partilhar a página e ter a comunidade divulgada",
+  "Ideas for sharing your page, inviting members to show their connection, taking part and appearing on Kintrae's social media.":
+    "Sugestões para partilhares a página, convidares membros a indicar a sua ligação, participares e teres a comunidade nas redes sociais da Kintrae.",
+  "You can change this at any time.": "Podes mudar isto a qualquer momento.",
+  "Read the community contact policy": "Ler a política de contacto comunitário",
   "Save email preferences": "Guardar preferências de email",
   "Your email preferences were saved.": "As tuas preferências de email foram guardadas.",
   "Your profile was saved.": "O teu perfil foi guardado.",

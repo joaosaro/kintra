@@ -1,8 +1,9 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
-import { Form, useNavigation } from "react-router";
+import { Form, Link, useNavigation } from "react-router";
 
 import { Button } from "~/components/ui/button";
+import { useLocalizedPath } from "~/lib/i18n-react";
 
 import * as styles from "./profile-settings.css";
 
@@ -19,7 +20,7 @@ const options = [
     name: "reminders",
   },
   {
-    hint: "Ideas for sharing your page, taking part and appearing on Kintrae's social media.",
+    hint: "Ideas for sharing your page, inviting members to show their connection, taking part and appearing on Kintrae's social media.",
     label: "Invitations to share and be featured",
     name: "invitations",
   },
@@ -29,6 +30,7 @@ export function ContactPreferencesSection({ preferences }: ContactPreferencesSec
   const { t } = useTranslation();
   const navigation = useNavigation();
   const id = useId();
+  const localizedPath = useLocalizedPath();
   const saving =
     navigation.state === "submitting" &&
     navigation.formData?.get("intent") === "contactPreferences";
@@ -39,7 +41,11 @@ export function ContactPreferencesSection({ preferences }: ContactPreferencesSec
         {t("Emails about your communities")}
       </h2>
       <p className={styles.preferencesIntro}>
-        {t("Messages about submissions, claims and corrections are sent either way.")}
+        {t("Messages about submissions, claims and corrections are sent either way.")}{" "}
+        {t("You can change this at any time.")}{" "}
+        <Link className={styles.preferencesLink} to={localizedPath("/legal/outreach")}>
+          {t("Read the community contact policy")}
+        </Link>
       </p>
       {/* Remount on new values so the boxes show what was saved. */}
       <Form

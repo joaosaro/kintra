@@ -1,3 +1,4 @@
+/** Date of the switch and legal copy a member saw. Bump it when that copy changes. */
 export const CONTACT_NOTICE_VERSION = "2026-12-28";
 
 export type ContactPreferences = {
