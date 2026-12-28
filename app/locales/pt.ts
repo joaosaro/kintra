@@ -1593,6 +1593,8 @@ const pt = {
     "Sugestões para partilhares a página, convidares membros a indicar a sua ligação, participares e teres a comunidade nas redes sociais da Kintrae.",
   "You can change this at any time.": "Podes mudar isto a qualquer momento.",
   "Read the community contact policy": "Ler a política de contacto comunitário",
+  "Profile completion reminders are on by default. You can turn them off in your profile settings.":
+    "Os lembretes para completar o perfil estão ativos por defeito. Podes desligá-los nas definições do teu perfil.",
   "Save email preferences": "Guardar preferências de email",
   "Your email preferences were saved.": "As tuas preferências de email foram guardadas.",
   "Your profile was saved.": "O teu perfil foi guardado.",

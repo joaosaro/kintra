@@ -1566,6 +1566,8 @@ const en = {
     "Ideas for sharing your page, taking part and appearing on Kintrae's social media.",
   "You can change this at any time.": "You can change this at any time.",
   "Read the community contact policy": "Read the community contact policy",
+  "Profile completion reminders are on by default. You can turn them off in your profile settings.":
+    "Profile completion reminders are on by default. You can turn them off in your profile settings.",
   "Save email preferences": "Save email preferences",
   "Your email preferences were saved.": "Your email preferences were saved.",
   "Your profile was saved.": "Your profile was saved.",
