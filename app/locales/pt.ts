@@ -515,6 +515,8 @@ const pt = {
     "Entra na Kintrae com Google, Discord ou um código por email.",
   "Sign in to add yours": "Entra para adicionar a tua",
   "Sign in to add a community": "Entra para adicionar uma comunidade",
+  "Sign in to see who is connected": "Entra para ver quem está ligado",
+  "Sign in or create your account": "Entra ou cria a tua conta",
   "About 5 minutes": "Cerca de 5 minutos",
   "You'll need the type of community, its name and where it is (city or neighborhood).":
     "Vais precisar do tipo de comunidade, do nome e de onde fica (cidade ou bairro).",
