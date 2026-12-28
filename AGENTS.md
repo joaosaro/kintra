@@ -141,6 +141,9 @@ Use these rules when creating or refactoring React components:
   systems.
 - Prefer explicit composition over generic component factories. Add an
   abstraction only when it removes real duplication or clarifies ownership.
+- Mark rendered personal or unpublished data with `data-replay="mask"` (text) or
+  `data-replay="hide"` (photos, maps) so session replay never records it. See
+  `app/lib/replay-privacy.ts`.
 - Preserve accessibility when extracting components: keep labels,
   `aria-*` attributes, keyboard handlers, focus behavior, and semantic elements
   with the interactive component that owns them.

@@ -128,5 +128,5 @@ export function LocationPickerMap({
     mapRef.current.flyTo({ center, zoom: startZoom, duration: 600 });
   }, [isLoaded, hasCoords, startLng, startLat, startZoom]);
 
-  return <div ref={containerRef} className={className} />;
+  return <div ref={containerRef} className={className} data-replay="hide" />;
 }

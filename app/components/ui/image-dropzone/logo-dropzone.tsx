@@ -93,7 +93,7 @@ export function LogoDropzone({
           })}
         />
         {hasImage ? (
-          <div className={styles.logoPreview}>
+          <div className={styles.logoPreview} data-replay="hide">
             <img
               src={visibleUrl}
               alt={t("{{name}} logo", {

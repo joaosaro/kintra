@@ -10,7 +10,11 @@ type Props = {
 
 export function IdeaMemberAvatar({ member, titled = false }: Props) {
   return (
-    <span className={styles.avatar} title={titled ? member.displayName : undefined}>
+    <span
+      data-replay="hide"
+      className={styles.avatar}
+      title={titled ? member.displayName : undefined}
+    >
       {member.avatarUrl ? (
         <img src={member.avatarUrl} alt="" referrerPolicy="no-referrer" />
       ) : (

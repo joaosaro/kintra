@@ -21,8 +21,8 @@ export function SortablePhoto({ item, onRemove }: { item: PhotoItem; onRemove: (
       className={`${styles.photoCard} ${isDragging ? styles.dragging : ""}`}
       style={{ transform: CSS.Transform.toString(transform), transition }}
     >
-      <img src={item.previewUrl} alt="" className={styles.photoImage} />
-      <div className={styles.photoActions}>
+      <img data-replay="hide" src={item.previewUrl} alt="" className={styles.photoImage} />
+      <div className={styles.photoActions} data-replay="mask">
         <IconButton
           type="button"
           aria-label={t("Drag {{name}} to reorder", { name: item.name })}

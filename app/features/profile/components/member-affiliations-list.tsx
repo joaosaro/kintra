@@ -39,7 +39,7 @@ export function MemberAffiliationsList({ affiliations }: MemberAffiliationsListP
       ) : (
         <div className={styles.affiliationList}>
           {affiliations.map((affiliation) => (
-            <div className={styles.affiliationItem} key={affiliation.id}>
+            <div data-replay="mask" className={styles.affiliationItem} key={affiliation.id}>
               <div>
                 <p className={styles.affiliationMeta}>
                   {t(relationshipLabels[affiliation.relationship])} /{" "}

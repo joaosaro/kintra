@@ -1,6 +1,13 @@
 import type en from "./en";
 
 const pt = {
+  "Can we record how you use Kintrae?": "Podemos gravar como usas o Kintrae?",
+  "It shows us what is confusing. What you type and private details stay hidden.":
+    "Mostra-nos o que causa confusão. O que escreves e os dados privados ficam ocultos.",
+  "How recording works": "Como funciona a gravação",
+  "No thanks": "Não permitir",
+  Allow: "Permitir",
+  "Recording choice": "Escolha de gravação",
   "Your name, photo and connection are visible to anyone signed in to Kintrae.":
     "O teu nome, fotografia e ligação são visíveis a qualquer pessoa com sessão iniciada no Kintrae.",
   "Sign in to see who is connected here":

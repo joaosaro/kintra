@@ -13,7 +13,9 @@ function field(label: string, value: string | number | null | undefined) {
   return (
     <div className={styles.field}>
       <dt>{label}</dt>
-      <dd>{value === null || value === undefined || value === "" ? "—" : value}</dd>
+      <dd data-replay="mask">
+        {value === null || value === undefined || value === "" ? "—" : value}
+      </dd>
     </div>
   );
 }
@@ -40,8 +42,10 @@ export function SubmissionCard({
     <article className={styles.card}>
       <div className={styles.cardHeader}>
         <div>
-          <h2 className={styles.cardTitle}>{submission.name || "Untitled"}</h2>
-          <div className={styles.cardMeta}>
+          <h2 className={styles.cardTitle} data-replay="mask">
+            {submission.name || "Untitled"}
+          </h2>
+          <div className={styles.cardMeta} data-replay="mask">
             <span>{category ?? "No category"}</span>
             <span>·</span>
             <span>{submission.city}</span>
@@ -105,7 +109,7 @@ export function SubmissionCard({
       </dl>
 
       {photos.length > 0 && (
-        <div className={styles.photos}>
+        <div className={styles.photos} data-replay="hide">
           {photos.map((photo) =>
             photo.signedUrl ? (
               <img

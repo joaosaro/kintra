@@ -164,6 +164,11 @@ export function parseCommunityIdeaJoinForm(formData: FormData): {
   };
 }
 
+/** Whether anyone can open the idea; drafts, reviews, and rejections stay private. */
+export function isCommunityIdeaPublic(status: CommunityIdeaStatus) {
+  return status === "open" || status === "paused" || status === "launched";
+}
+
 export function getCommunityIdeaStatusLabel(status: CommunityIdeaStatus) {
   const labels: Record<CommunityIdeaStatus, string> = {
     closed: "Closed",

@@ -1,4 +1,11 @@
 const en = {
+  "Can we record how you use Kintrae?": "Can we record how you use Kintrae?",
+  "It shows us what is confusing. What you type and private details stay hidden.":
+    "It shows us what is confusing. What you type and private details stay hidden.",
+  "How recording works": "How recording works",
+  "No thanks": "No thanks",
+  Allow: "Allow",
+  "Recording choice": "Recording choice",
   "Your name, photo and connection are visible to anyone signed in to Kintrae.":
     "Your name, photo and connection are visible to anyone signed in to Kintrae.",
   "Sign in to see who is connected here": "Sign in to see who is connected here",

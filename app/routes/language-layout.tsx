@@ -1,6 +1,7 @@
 import { Outlet } from "react-router";
 
 import { SiteFooter } from "~/components/site-footer";
+import { ReplayPrompt } from "~/features/replay/replay-prompt";
 import { normalizeLocale } from "~/lib/i18n";
 
 import type { Route } from "./+types/language-layout";
@@ -21,6 +22,7 @@ export function loader({ params }: Route.LoaderArgs) {
 export default function LanguageLayout() {
   return (
     <>
+      <ReplayPrompt />
       <Outlet />
       <SiteFooter />
     </>

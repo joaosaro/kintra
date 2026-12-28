@@ -32,7 +32,7 @@ export function ProfileNudge({ placement, user }: ProfileNudgeProps) {
     <aside className={styles.nudge[placement]} aria-labelledby={titleId}>
       <UserAvatar user={user} />
       <div className={styles.body}>
-        <p className={styles.title} id={titleId}>
+        <p className={styles.title} data-replay="mask" id={titleId}>
           {t("You appear as {{name}}", { name: user.name })}
         </p>
         <p className={styles.text}>

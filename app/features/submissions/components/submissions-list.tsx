@@ -45,7 +45,7 @@ export function SubmissionsList({ submissions }: { submissions: SubmissionRecord
                   <span className={styles.status}>
                     {t(getSubmissionStatusLabel(submission.status) as TKey)}
                   </span>
-                  <h2>{submission.name || t("Untitled submission")}</h2>
+                  <h2 data-replay="mask">{submission.name || t("Untitled submission")}</h2>
                   <p>
                     {t("Updated")}{" "}
                     {new Intl.DateTimeFormat(locale, {

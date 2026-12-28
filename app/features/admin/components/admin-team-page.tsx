@@ -117,8 +117,12 @@ export function AdminTeamPage({ feedback, joinRequests, locale }: AdminTeamPageP
                     <tr key={request.id}>
                       <td className={styles.tableCell}>
                         <div className={styles.userCell}>
-                          <span className={styles.primaryText}>{request.displayName}</span>
-                          <span className={styles.secondaryText}>{request.email}</span>
+                          <span className={styles.primaryText} data-replay="mask">
+                            {request.displayName}
+                          </span>
+                          <span className={styles.secondaryText} data-replay="mask">
+                            {request.email}
+                          </span>
                           <span className={styles.secondaryText}>
                             {formatDate(locale, request.createdAt)}
                           </span>
@@ -138,7 +142,7 @@ export function AdminTeamPage({ feedback, joinRequests, locale }: AdminTeamPageP
                         </div>
                       </td>
                       <td className={styles.tableCell}>
-                        <span className={styles.secondaryText}>
+                        <span className={styles.secondaryText} data-replay="mask">
                           {request.message || t("No note added.")}
                         </span>
                       </td>

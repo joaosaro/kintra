@@ -30,7 +30,11 @@ export function PublicationSettingsSection({
           hint={t("Used in the public URL: /organizations/{slug}")}
           error={errors.slug}
           after={
-            slug ? <span className={styles.slugPreview}>/organizations/{slug}</span> : undefined
+            slug ? (
+              <span className={styles.slugPreview} data-replay="mask">
+                /organizations/{slug}
+              </span>
+            ) : undefined
           }
         >
           <TextInput

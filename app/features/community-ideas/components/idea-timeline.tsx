@@ -57,7 +57,9 @@ export function IdeaTimeline({ canPostUpdate, canReply, idea }: Props) {
                         authorDisplayName={reply.authorDisplayName}
                         createdAt={reply.createdAt}
                       />
-                      <p className={styles.entryBody}>{reply.body}</p>
+                      <p className={styles.entryBody} data-replay="mask">
+                        {reply.body}
+                      </p>
                     </li>
                   ))}
                 </ol>

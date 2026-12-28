@@ -5,6 +5,7 @@ import {
   addViewedProfile,
   shouldShowJoinPrompt,
 } from "~/lib/auth/join-prompt";
+import { readReplayPrompt, subscribeReplayChoice } from "~/lib/replay-choice";
 
 const listeners = new Set<() => void>();
 // Profiles opened during this page load. Held in memory only and never written
@@ -40,10 +41,12 @@ function notify() {
 }
 
 function subscribe(listener: () => void) {
+  const unsubscribeReplayChoice = subscribeReplayChoice(listener);
   listeners.add(listener);
   window.addEventListener("storage", listener);
 
   return () => {
+    unsubscribeReplayChoice();
     listeners.delete(listener);
     window.removeEventListener("storage", listener);
   };
@@ -86,6 +89,8 @@ export function useJoinPrompt(slug: string, isAuthenticated: boolean) {
   const isOpen = useSyncExternalStore(
     subscribe,
     () =>
+      // Both sit at the bottom edge, so the session replay question goes first.
+      readReplayPrompt() === "closed" &&
       shouldShowJoinPrompt({
         dismissed: readDismissed(),
         isAuthenticated,

@@ -57,7 +57,7 @@ export function SubmissionDetail({
             <p className={styles.eyebrow}>
               {t(getSubmissionStatusLabel(submission.status) as TKey)}
             </p>
-            <h1>{submission.name || t("Untitled submission")}</h1>
+            <h1 data-replay="mask">{submission.name || t("Untitled submission")}</h1>
           </div>
           {submission.status === "pending_review" && (
             <div className={styles.rowActions}>
@@ -76,23 +76,23 @@ export function SubmissionDetail({
         <dl className={styles.details}>
           <div>
             <dt>{t("Description")}</dt>
-            <dd>{display(submission.description)}</dd>
+            <dd data-replay="mask">{display(submission.description)}</dd>
           </div>
           <div>
             <dt>{t("How to join")}</dt>
-            <dd>{display(submission.howToJoin)}</dd>
+            <dd data-replay="mask">{display(submission.howToJoin)}</dd>
           </div>
           <div>
             <dt>{t("Entrance criteria")}</dt>
-            <dd>{display(submission.entranceCriteria)}</dd>
+            <dd data-replay="mask">{display(submission.entranceCriteria)}</dd>
           </div>
           <div>
             <dt>{t("Category")}</dt>
-            <dd>{display(category)}</dd>
+            <dd data-replay="mask">{display(category)}</dd>
           </div>
           <div>
             <dt>{t("Legal form")}</dt>
-            <dd>
+            <dd data-replay="mask">
               {display(
                 submission.organizationLegalForm
                   ? t(legalFormLabels[submission.organizationLegalForm] as TKey)
@@ -102,7 +102,7 @@ export function SubmissionDetail({
           </div>
           <div>
             <dt>{t("Entity type")}</dt>
-            <dd>
+            <dd data-replay="mask">
               {display(
                 submission.organizationType
                   ? t(organizationTypeLabels[submission.organizationType] as TKey)
@@ -112,15 +112,15 @@ export function SubmissionDetail({
           </div>
           <div>
             <dt>{t("Neighborhood")}</dt>
-            <dd>{display(submission.neighborhood)}</dd>
+            <dd data-replay="mask">{display(submission.neighborhood)}</dd>
           </div>
           <div>
             <dt>{t("Address")}</dt>
-            <dd>{display(submission.address)}</dd>
+            <dd data-replay="mask">{display(submission.address)}</dd>
           </div>
           <div>
             <dt>{t("Location privacy")}</dt>
-            <dd>
+            <dd data-replay="mask">
               {display(
                 submission.locationVisibility
                   ? t(locationVisibilityLabels[submission.locationVisibility])
@@ -130,7 +130,7 @@ export function SubmissionDetail({
           </div>
           <div>
             <dt>{t("Coordinates")}</dt>
-            <dd>
+            <dd data-replay="mask">
               {submission.latitude === null
                 ? t("Not added")
                 : `${submission.latitude}, ${submission.longitude}`}
@@ -138,28 +138,28 @@ export function SubmissionDetail({
           </div>
           <div>
             <dt>{t("Contact email")}</dt>
-            <dd>{display(submission.contactEmail)}</dd>
+            <dd data-replay="mask">{display(submission.contactEmail)}</dd>
           </div>
           <div>
             <dt>{t("Website")}</dt>
-            <dd>{display(submission.websiteUrl)}</dd>
+            <dd data-replay="mask">{display(submission.websiteUrl)}</dd>
           </div>
           <div>
             <dt>{t("Your relationship")}</dt>
-            <dd>{display(submission.submitterRelationship)}</dd>
+            <dd data-replay="mask">{display(submission.submitterRelationship)}</dd>
           </div>
           <div>
             <dt>{t("Source")}</dt>
-            <dd>{display(submission.sourceUrl)}</dd>
+            <dd data-replay="mask">{display(submission.sourceUrl)}</dd>
           </div>
           <div>
             <dt>{t("Supporting note")}</dt>
-            <dd>{display(submission.supportingNote)}</dd>
+            <dd data-replay="mask">{display(submission.supportingNote)}</dd>
           </div>
         </dl>
 
         {photos.length > 0 && (
-          <section className={styles.gallery}>
+          <section className={styles.gallery} data-replay="hide">
             <h2>{t("Photos")}</h2>
             <div>
               {photos.map((photo) => (

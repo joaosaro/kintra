@@ -14,21 +14,25 @@ export function IdeaModerationDecision({ decision }: Props) {
   return (
     <section className={styles.moderation}>
       <h2>{t("Moderation decision")}</h2>
-      <p>{decision.outcomeSummary}</p>
+      <p data-replay="mask">{decision.outcomeSummary}</p>
       <p>
-        <strong>{t("Factual basis")}:</strong> {decision.factualBasis}
+        <strong>{t("Factual basis")}:</strong>{" "}
+        <span data-replay="mask">{decision.factualBasis}</span>
       </p>
       <p>
-        <strong>{t("Policy or legal ground")}:</strong> {decision.policyOrLegalGround}
+        <strong>{t("Policy or legal ground")}:</strong>{" "}
+        <span data-replay="mask">{decision.policyOrLegalGround}</span>
       </p>
       {decision.restrictionScope ? (
         <p>
-          <strong>{t("Restriction scope")}:</strong> {decision.restrictionScope}
+          <strong>{t("Restriction scope")}:</strong>{" "}
+          <span data-replay="mask">{decision.restrictionScope}</span>
         </p>
       ) : null}
       {decision.restrictionDuration ? (
         <p>
-          <strong>{t("Restriction duration")}:</strong> {decision.restrictionDuration}
+          <strong>{t("Restriction duration")}:</strong>{" "}
+          <span data-replay="mask">{decision.restrictionDuration}</span>
         </p>
       ) : null}
       <p>
@@ -36,7 +40,8 @@ export function IdeaModerationDecision({ decision }: Props) {
       </p>
       {decision.redressInformation ? (
         <p>
-          <strong>{t("Redress information")}:</strong> {decision.redressInformation}
+          <strong>{t("Redress information")}:</strong>{" "}
+          <span data-replay="mask">{decision.redressInformation}</span>
         </p>
       ) : null}
     </section>

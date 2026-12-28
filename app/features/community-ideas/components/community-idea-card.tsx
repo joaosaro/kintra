@@ -4,7 +4,10 @@ import { Link } from "react-router";
 import { Icon } from "~/components/icons";
 import { CategoryMark } from "~/components/ui/category-mark";
 import { useCategories } from "~/lib/categories/use-categories";
-import { getCommunityIdeaParticipationLabel } from "~/lib/community-ideas/validation";
+import {
+  getCommunityIdeaParticipationLabel,
+  isCommunityIdeaPublic,
+} from "~/lib/community-ideas/validation";
 import { useLocalizedPath } from "~/lib/i18n-react";
 
 import { ideaNeedPresentation } from "../idea-needs";
@@ -31,7 +34,10 @@ export function CommunityIdeaCard({ idea }: Props) {
   const moreNeeds = idea.participationNeeds.length - needs.length;
 
   return (
-    <article className={styles.card}>
+    <article
+      className={styles.card}
+      data-replay={isCommunityIdeaPublic(idea.status) ? undefined : "mask"}
+    >
       <div className={styles.top}>
         <div className={styles.body}>
           <div className={styles.meta}>
@@ -78,7 +84,7 @@ export function CommunityIdeaCard({ idea }: Props) {
           </span>
         )}
         {idea.creatorDisplayName ? (
-          <span>{t("By {{name}}", { name: idea.creatorDisplayName })}</span>
+          <span data-replay="mask">{t("By {{name}}", { name: idea.creatorDisplayName })}</span>
         ) : null}
       </div>
     </article>

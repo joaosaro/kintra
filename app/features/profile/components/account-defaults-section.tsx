@@ -30,7 +30,7 @@ export function AccountDefaultsSection({ account, email }: AccountDefaultsSectio
       </p>
       <div className={styles.accountIdentity}>
         <ProfileAvatar name={accountName} size="md" src={account.avatarUrl} />
-        <span>{accountName}</span>
+        <span data-replay="mask">{accountName}</span>
       </div>
       <Form method="post">
         <Button type="submit" name="intent" value="useAccount" loading={restoring}>

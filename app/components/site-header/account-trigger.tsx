@@ -31,7 +31,9 @@ export function AccountTrigger({
       onClick={onClick}
     >
       <UserAvatar user={user} />
-      <span className={styles.accountName}>{user.name}</span>
+      <span className={styles.accountName} data-replay="mask">
+        {user.name}
+      </span>
       {accountPendingCount > 0 ? (
         <span className={styles.summaryPill}>{accountPendingCount}</span>
       ) : null}
