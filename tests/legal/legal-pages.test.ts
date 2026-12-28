@@ -76,10 +76,10 @@ test("public legal copy exposes remaining baseline routes", async () => {
 
   for (const phrase of [
     "Accessibility scope and feedback",
-    "Community outreach email rules",
+    "Community contact policy",
     "Sensitive classification standards",
     "Âmbito de acessibilidade e feedback",
-    "Regras para emails de contacto comunitário",
+    "Política de contacto comunitário",
     "Critérios para classificações sensíveis",
   ]) {
     assert.match(component, new RegExp(phrase));
@@ -172,4 +172,17 @@ test("the privacy notice tells signed-out visitors they see a count, not a blurr
   assert.doesNotMatch(component, /blurred preview|pré-visualização desfocada/);
   assert.match(component, /Signed-out visitors see only how many people are connected/);
   assert.match(component, /vê apenas quantas pessoas estão ligadas/);
+});
+
+test("optional invitations are never bundled into the terms or presented as settled law", async () => {
+  const component = await readFile(legalPagePath, "utf8");
+
+  for (const phrase of [
+    "Accepting these terms is not consent to optional invitations",
+    "Aceitar estes termos não significa consentir em receber convites opcionais",
+    "have not yet been confirmed by a Portuguese lawyer",
+    "ainda não foram confirmadas por um jurista português",
+  ]) {
+    assert.match(component, new RegExp(phrase));
+  }
 });

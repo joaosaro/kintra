@@ -50,7 +50,7 @@ const pt = {
   "Storage and cookies": "Armazenamento e cookies",
   "Report content": "Denunciar conteúdo",
   Accessibility: "Acessibilidade",
-  Outreach: "Contacto comunitário",
+  "Community contact": "Contacto comunitário",
   "Editorial standards": "Critérios editoriais",
   "About - Kintrae": "Sobre - Kintrae",
   "About Kintrae's purpose and values.": "Sobre a missão e valores do Kintrae.",
