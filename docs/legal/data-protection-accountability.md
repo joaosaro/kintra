@@ -1,7 +1,7 @@
 # Data Protection Accountability Record
 
 Status: implemented engineering baseline; counsel and controller approval open
-Version: 2026-09-23
+Version: 2026-12-28
 Review date: 2026-12-16, and before any material new processing
 Owner: Kintrae controller representative (legal identity must be completed before launch)
 
@@ -23,6 +23,8 @@ flowchart LR
   V[Visitor/member/contributor] -->|account, submissions, ideas, notices| K[Kintrae — controller]
   K -->|auth, DB, storage| S[Supabase — processor]
   K -->|transactional email| R[Resend — processor]
+  K -->|manual email| M[Google Gmail — terms to confirm]
+  V -->|replies to kintrae.org| C[Cloudflare Email Routing — role to confirm]
   K -->|error reports, traces| E[Sentry — processor]
   V -->|OAuth| G[Google — independent controller / processor role to confirm]
   V -->|map tiles/IP| O[OpenFreeMap + Cloudflare — role to confirm]
@@ -53,7 +55,8 @@ safeguards must be confirmed contractually before launch.
 | Moderation and legal notices      | Receive reports and make defensible decisions        | Reporter contact, URLs, allegations, affected-user data, reasons, redress, audit | Art. 6(1)(c) where law requires; otherwise 6(1)(f). Art. 9 may occur in allegations and is restricted                                            | Curators, affected user/reporter where required, authorities where lawful | Decision and audit 3 years after closure; preserve longer only for live claim/legal hold                     | Public insert/no public read, curator RLS, reason fields, append-only audit events                    |
 | Security and incident response    | Prevent abuse, investigate incidents, protect claims | IP and request metadata at infrastructure; access/error/security logs            | Art. 6(1)(c) and 6(1)(f)                                                                                                                         | Hosting/security processors; authorities if legally required              | Routine logs 90 days; incident evidence 3 years or legal hold                                                | Least privilege, redaction, no raw form bodies/tokens/hidden coordinates                              |
 | Legal requests and data rights    | Verify and answer rights/authority requests          | Identity evidence, request, search results, correspondence, decision             | Art. 6(1)(c); 6(1)(f) for claims defense                                                                                                         | Requester, counsel, competent authority                                   | Request file 3 years after closure; minimal objection/suppression evidence 6 years subject to counsel review | Identity proportionality, secure delivery, case audit, third-party redaction                          |
-| Outreach                          | Proportionate contact with organizations             | Organization/contact email, source, classification, response/opt-out             | Art. 6(1)(f) only after recipient/ePrivacy classification; consent where required                                                                | Email provider and recipient                                              | Unresponsive lead 6 months; suppression entry minimal and indefinite while needed                            | Individual sending, identity, opt-out, suppression list                                               |
+| Outreach: service messages        | Check listings, follow up, help representatives      | Representatives; contact, source, correspondence                                 | Art. 6(1)(b) where requested; otherwise 6(1)(f), LIA below                                                                                       | Google (Gmail), Cloudflare (inbound routing), recipient                   | Unresponsive lead 6 months                                                                                   | Individual sending, sender identity, stop route                                                       |
+| Outreach: optional invitations    | Invite communities to share, take part, be featured  | Representatives; contact, classification, consent evidence, objection            | Organisations with legal personality: 6(1)(f), Lei 41/2004 art. 13-A(2). People and informal groups: 6(1)(a), art. 13-A(1). Counsel review open  | Google (Gmail), Cloudflare (inbound routing), recipient                   | Unresponsive lead 6 months; consent evidence and suppression entry minimal, while needed                     | DGC list check, individual sending, suppression register                                              |
 
 ## Lawful-basis and legitimate-interest assessments
 
@@ -82,6 +85,19 @@ needed. Legal obligations are mapped to a named obligation in each case record.
   no public report reads, least-privilege curators, neutral status language,
   evidence checks, redress, and fixed retention. Outcome: provisionally
   permissible, with legal-obligation basis used where a specific duty applies.
+
+### Community contact LIA
+
+- Purpose: keep listings accurate, and make local communities known through a
+  free, non-commercial directory.
+- Necessity: a short one-to-one email to a published organisation address is the
+  least intrusive way to reach a representative.
+- Balance: an organisation can expect a factual message about its public listing.
+  Volunteers using a personal address may not expect invitations, so those need
+  consent. Controls: separate message kinds, source record, stop route, free
+  refusal with no effect on the listing, suppression, six-month review. Outcome:
+  provisionally permissible; counsel review open. Rules:
+  [outreach email rules](./outreach-email-rules.md).
 
 ### Mapping/geocoding LIA
 
@@ -124,6 +140,8 @@ GDPR Article 36 prior consultation with CNPD before processing begins.
 | ------------------------ | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------- |
 | Supabase                 | Auth, database, files; processor                                                      | Confirm project region, subprocessors, and any third-country support; document adequacy/SCCs as applicable | DPA, TOMs, subprocessor list, deletion/backup terms                | Open — engineering/privacy |
 | Resend                   | Names, emails, minimized workflow mail; processor                                     | Confirm sending/log region and transfers                                                                   | DPA, SCC/adequacy basis, subprocessor and retention settings       | Open — operations          |
+| Google Gmail             | Manual outreach: addresses, message content, replies                                  | Account type and transfer mechanism not confirmed                                                          | A consumer account carries no Article 28 processor terms           | Open — controller          |
+| Cloudflare Email Routing | Inbound mail to `kintrae.org`: sender, recipient, content in transit                  | Confirm processing locations and transfers                                                                 | DPA, subprocessor list, log retention                              | Open — controller          |
 | Google OAuth             | Login identifiers; role depends on configuration                                      | Confirm regional/transfer terms                                                                            | OAuth terms, privacy notice, controller/processor analysis         | Open — privacy             |
 | OpenFreeMap / Cloudflare | IP, referer, map requests; role to confirm                                            | Confirm edge processing/transfers                                                                          | Terms, privacy, attribution, retention                             | Open — engineering         |
 | Photon                   | Typed geocoding queries and network data; role to confirm                             | Public service deployment must be identified                                                               | Policy/terms, rate limits, no sensitive data; proxy decision       | Open — engineering         |
@@ -138,6 +156,7 @@ security measures, transfer basis, and owner sign-off.
 
 - Controller identity and sign-off: **open**
 - Portuguese counsel — Article 9 bases and consent design: **open**
+- Portuguese counsel — outreach bases, direct-marketing classification and consent: **open**
 - Portuguese counsel — DSA classification/contacts/exemptions: **open**
 - DPIA residual-risk acceptance: **open**
 - CNPD prior-consultation decision (if residual high risk remains): **open**
