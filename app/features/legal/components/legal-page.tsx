@@ -58,7 +58,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
         "A plain-language overview of the data used to operate a bilingual community directory.",
       notice:
         "Kintrae is live, but the controller's legal identity, physical address, direct contact, and registration or tax identifiers are not published yet. Until they are, use the data-rights request form for any question about your data.",
-      version: "Version 0.4 · 28 December 2026 · Controller identity pending",
+      version: "Version 0.5 · 28 December 2026 · Controller identity pending",
       sections: [
         {
           id: "project",
@@ -104,6 +104,17 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
             "When we write to an organisation with its own legal personality, at the organisation's own address, we rely on our legitimate interest in making local communities known, and you can refuse at any time. We write to a person's own address, or to an informal group, with an optional invitation only if they agreed beforehand (consent).",
             "These legal bases are our current assessment and have not yet been confirmed by a Portuguese lawyer.",
           ],
+        },
+        {
+          id: "email-choices",
+          title: "Your email choices",
+          paragraphs: [
+            "If you have an account and represent a community, you choose these emails in your profile settings.",
+            "Profile reminders are on by default. They only point out what is missing, based on our legitimate interest in an accurate directory, and you can switch them off.",
+            "Invitations are off by default. We send them to you only if you switch them on (consent), and you can switch them off again.",
+            "We keep a history of your choices. It is part of your data export and is deleted with your account.",
+          ],
+          link: { to: "/profile/settings", label: "Open profile settings" },
         },
         {
           id: "saying-no",
@@ -410,7 +421,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
       description: "Why Kintrae may email community representatives, and how you stay in control.",
       notice:
         "If you represent a community, we may email you about its page. You can refuse optional messages at any time.",
-      version: "Version 0.2 · 28 December 2026",
+      version: "Version 0.3 · 28 December 2026",
       sections: [
         {
           id: "why",
@@ -436,6 +447,16 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
             "take part in Kintrae;",
             "be featured on Kintrae's social media.",
           ],
+        },
+        {
+          id: "email-choices",
+          title: "Your email choices",
+          paragraphs: [
+            "If you have an account and represent a community, you choose these emails in your profile settings.",
+            "Profile reminders are on by default. They only point out what is missing on the page, and you can switch them off.",
+            "Invitations are off by default. We send them to you only if you switch them on.",
+          ],
+          link: { to: "/profile/settings", label: "Open profile settings" },
         },
         {
           id: "addresses",
@@ -525,7 +546,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
         "Uma visão clara dos dados usados para operar um diretório comunitário bilingue.",
       notice:
         "A Kintrae já está disponível ao público, mas a identidade legal do responsável, a morada física, o contacto direto e os identificadores de registo ou fiscais ainda não estão publicados. Até lá, utilize o formulário de direitos sobre os dados para qualquer questão sobre os seus dados.",
-      version: "Versão 0.4 · 28 de dezembro de 2026 · Identidade do responsável pendente",
+      version: "Versão 0.5 · 28 de dezembro de 2026 · Identidade do responsável pendente",
       sections: [
         {
           id: "project",
@@ -571,6 +592,17 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
             "Quando escrevemos a uma organização com personalidade jurídica, para o endereço da própria organização, baseamo-nos no nosso interesse legítimo em dar a conhecer comunidades locais, e pode recusar a qualquer momento. Só enviamos um convite opcional para o endereço de uma pessoa, ou a um grupo informal, se tiver havido aceitação prévia (consentimento).",
             "Estas bases legais correspondem à nossa avaliação atual e ainda não foram confirmadas por um jurista português.",
           ],
+        },
+        {
+          id: "email-choices",
+          title: "As suas escolhas de email",
+          paragraphs: [
+            "Se tem conta e representa uma comunidade, escolhe estes emails nas definições do perfil.",
+            "Os lembretes sobre o perfil estão ativos por defeito. Apenas indicam o que falta, com base no nosso interesse legítimo em manter o diretório correto, e pode desligá-los.",
+            "Os convites estão desligados por defeito. Só os enviamos se os ativar (consentimento), e pode voltar a desligá-los.",
+            "Guardamos o histórico das suas escolhas. Faz parte da exportação dos seus dados e é eliminado com a conta.",
+          ],
+          link: { to: "/profile/settings", label: "Abrir as definições do perfil" },
         },
         {
           id: "saying-no",
@@ -876,7 +908,7 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
         "Porque é que a Kintrae pode enviar emails a representantes de comunidades e como decides o que queres receber.",
       notice:
         "Se representas uma comunidade, podemos enviar-te um email sobre a página dela. Podes recusar mensagens opcionais a qualquer momento.",
-      version: "Versão 0.2 · 28 de dezembro de 2026",
+      version: "Versão 0.3 · 28 de dezembro de 2026",
       sections: [
         {
           id: "why",
@@ -902,6 +934,16 @@ const copy: Record<"en" | "pt", Record<LegalPageId, LegalCopy>> = {
             "participar na Kintrae;",
             "ter a comunidade divulgada nas redes sociais da Kintrae.",
           ],
+        },
+        {
+          id: "email-choices",
+          title: "As tuas escolhas de email",
+          paragraphs: [
+            "Se tens conta e representas uma comunidade, escolhes estes emails nas definições do perfil.",
+            "Os lembretes sobre o perfil estão ativos por defeito. Apenas indicam o que falta na página, e podes desligá-los.",
+            "Os convites estão desligados por defeito. Só os enviamos se os ativares.",
+          ],
+          link: { to: "/profile/settings", label: "Abrir as definições do perfil" },
         },
         {
           id: "addresses",

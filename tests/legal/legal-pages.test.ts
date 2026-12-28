@@ -186,3 +186,17 @@ test("optional invitations are never bundled into the terms or presented as sett
     assert.match(component, new RegExp(phrase));
   }
 });
+
+test("the legal pages say reminders are on by default and invitations are off", async () => {
+  const component = await readFile(legalPagePath, "utf8");
+
+  for (const phrase of [
+    "Profile reminders are on by default",
+    "Os lembretes sobre o perfil estão ativos por defeito",
+    "Invitations are off by default",
+    "Os convites estão desligados por defeito",
+    "/profile/settings",
+  ]) {
+    assert.match(component, new RegExp(phrase));
+  }
+});
