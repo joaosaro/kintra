@@ -186,6 +186,10 @@ test("account export returns portable account and linked-record sections", async
   assert.equal(exported.records.saved_spaces.length, 1);
   assert.ok("data_rights_requests" in exported.records);
   assert.ok("media_rights_attestations" in exported.records);
+  assert.ok("contact_preferences" in exported.records);
+  assert.ok(
+    log.some((entry) => entry.table === "contact_preference_events" && entry.column === "user_id"),
+  );
   assert.ok(log.some((entry) => entry.table === "profiles" && entry.column === "id"));
 });
 

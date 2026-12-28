@@ -2,6 +2,7 @@ import { getAccountIdentity } from "~/lib/auth/user";
 import { isUploadedFile } from "~/lib/submissions/files";
 import { processImageUpload } from "~/lib/submissions/image-processing.server";
 
+import { loadContactPreferences, saveContactPreferences } from "./contact-preferences.server";
 import {
   AVATAR_BUCKET,
   AVATAR_SIZE,
@@ -11,6 +12,7 @@ import {
   validateAvatarFile,
 } from "./profile-settings";
 
+import type { ContactPreferences } from "./contact-preferences";
 import type { ProfileSettingsError, ProfileSettingsIntent } from "./profile-settings";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import type { AccountIdentity } from "~/lib/auth/user";
@@ -19,6 +21,7 @@ import type { ProcessedImage } from "~/lib/submissions/image-processing.server";
 export type ProfileSettings = {
   account: AccountIdentity;
   avatarUrl: string | null;
+  contactPreferences: ContactPreferences | null;
   email: string;
   name: string;
 };
@@ -108,6 +111,7 @@ export async function getProfileSettings(
   return {
     account,
     avatarUrl: String(data.avatar_url ?? "").trim() || null,
+    contactPreferences: await loadContactPreferences(supabase, user.id),
     email: user.email ?? "",
     name: String(data.display_name ?? "").trim() || getAccountDisplayName(user, account),
   };
@@ -119,6 +123,19 @@ export async function runProfileSettingsAction(
   formData: FormData,
 ): Promise<ProfileSettingsActionResult> {
   const intent = parseProfileSettingsIntent(formData.get("intent")) ?? "save";
+
+  if (intent === "contactPreferences") {
+    try {
+      await saveContactPreferences(supabase, user.id, formData);
+    } catch (error) {
+      console.error("Contact preferences save failed.", error);
+
+      return { error: "saveFailed", ok: false };
+    }
+
+    return { ok: true, saved: intent };
+  }
+
   let previousAvatarUrl: string | null;
 
   try {

@@ -29,6 +29,8 @@ The collaboration, support and error-report forms are rate limited per sender an
 
 Nine emails go to the person a decision or sign-in is about. Review outcomes are written in the recipient's profile language (Portuguese or English). Sign-in codes are bilingual in one email.
 
+The three emails that make someone a representative (claim approved, owner assigned, representative added) also say that profile completion reminders are on by default and link to profile settings (`app/lib/notifications/review-outcome-emails.ts`).
+
 | Email                   | Sent when                                                                                             | Subject (English)                                 | Link in email                               | Code                                                                                                       |
 | ----------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | Sign-in code            | A person asks for a code on the login page (new or existing account)                                  | {code} é o teu código Kintrae / your Kintrae code | None; 6-digit code, valid 10 minutes        | Supabase Auth; `supabase/templates/confirmation.html` and `magic_link.html`, set in `supabase/config.toml` |
